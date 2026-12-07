@@ -1,6 +1,7 @@
 fastapi>=0.115
 uvicorn[standard]>=0.30
 sqlmodel>=0.0.22
+sqlalchemy[asyncio]>=2.0  # async uchun greenlet kerak (SQLAlchemy 2.1 uni o'zi o'rnatmaydi)
 aiosqlite>=0.20
 asyncpg>=0.29
 alembic>=1.13
