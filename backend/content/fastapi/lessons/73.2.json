@@ -1,0 +1,62 @@
+{
+ "id": "73.2",
+ "topic": 73,
+ "title": "Sozlamalar, istisnolar va mavzu xulosasi",
+ "html": "<p><code>telemetry</code> lug'ati orqali nimani kuzatishni tanlash mumkin. Masalan, salomatlik tekshiruvi kabi tez-tez chaqiriladigan yo'llarni chiqarib tashlash va ichki bosqich span'larini o'chirish:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> opentelemetry.sdk.trace <span class=\"k\">import</span> TracerProvider\n<span class=\"k\">from</span> opentelemetry.sdk.trace.export <span class=\"k\">import</span> SimpleSpanProcessor\n<span class=\"k\">from</span> opentelemetry.sdk.trace.export.in_memory_span_exporter <span class=\"k\">import</span> InMemorySpanExporter\n\neksporter = InMemorySpanExporter()\nprovayder = TracerProvider()\nprovayder.add_span_processor(SimpleSpanProcessor(eksporter))\n\n\n<span class=\"k\">def</span> kuzatilmasin(scope) -&gt; <span class=\"t\">bool</span>:\n    <span class=\"k\">return</span> scope.get(<span class=\"s\">\"path\"</span>) == <span class=\"s\">\"/salomatlik\"</span>\n\n\napp = FastAPI(telemetry={\n    <span class=\"s\">\"tracer_provider\"</span>: provayder,\n    <span class=\"s\">\"operation_spans\"</span>: <span class=\"k\">False</span>,\n    <span class=\"s\">\"exclude\"</span>: kuzatilmasin,\n    <span class=\"s\">\"metrics\"</span>: <span class=\"k\">False</span>,\n    <span class=\"s\">\"logs\"</span>: <span class=\"k\">False</span>,\n})\n\n\n@app.get(<span class=\"s\">\"/salomatlik\"</span>)\n<span class=\"k\">def</span> salomatlik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ok\"</span>}\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>]\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/salomatlik\"</span>, <span class=\"s\">\"/kurslar\"</span>, <span class=\"s\">\"/salomatlik\"</span>]:\n    mijoz.get(yol)\n<span class=\"t\">print</span>([s.name <span class=\"k\">for</span> s <span class=\"k\">in</span> eksporter.get_finished_spans()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code><span class=\"s\">\"operation_spans\"</span>: <span class=\"k\">False</span>,</code></td><td><code>operation_spans=False</code> — faqat so'rov span'i; bog'liqliklar, endpoint va seriyalash bosqichlari alohida o'lchanmaydi.</td></tr><tr><td>12</td><td><code><span class=\"k\">def</span> kuzatilmasin(scope) -&gt; <span class=\"t\">bool</span>:</code></td><td><code>exclude</code> — funksiya: ASGI <code>scope</code> ini oladi va <code>True</code> qaytarsa, shu so'rov kuzatilmaydi. Monitoring har necha soniyada chaqiradigan endpoint'lar trace tizimini shovqin bilan to'ldirmasin.</td></tr><tr><td>38</td><td><code><span class=\"t\">print</span>([s.name <span class=\"k\">for</span> s <span class=\"k\">in</span> eksporter.get_finished_spans()])</code></td><td>Uchta so'rovdan faqat bittasi (<code>/kurslar</code>) kuzatildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['GET /kurslar']</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th><code>telemetry</code> kaliti</th><th>Standart</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>tracer_provider</code>, <code>meter_provider</code>, <code>logger_provider</code></td><td>global</td><td>O'z provayderingiz</td></tr><tr><td><code>tracing</code></td><td><code>True</code></td><td>So'rov va WebSocket span'lari</td></tr><tr><td><code>operation_spans</code></td><td><code>True</code></td><td>Bog'liqlik, endpoint, seriyalash, fon vazifasi span'lari</td></tr><tr><td><code>metrics</code></td><td><code>True</code></td><td>HTTP metrikalari</td></tr><tr><td><code>logs</code></td><td><code>True</code></td><td>Tekshiruv xatolari va istisnolarni log'ga yozish</td></tr><tr><td><code>exclude</code></td><td><code>None</code></td><td><code>scope</code> → <code>True</code> bo'lsa so'rov kuzatilmaydi</td></tr><tr><td><code>auto_configure</code></td><td><code>FASTAPI_OTEL_AUTO_CONFIGURE</code> ga qarab</td><td>Muhit o'zgaruvchilaridan OTLP eksporterlarini qo'shish</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu imkoniyat FastAPI'ning yangi versiyalarida paydo bo'lgan va tez o'zgarishi mumkin (Starlette'dagi <code>OpenTelemetryMiddleware</code> ham \"tajribaviy\" deb belgilangan). Loyihaga qo'shishdan oldin o'zingizdagi FastAPI versiyasi hujjatini tekshiring. Span atributlariga maxfiy ma'lumot (parol, token) yozmang — trace tizimini ko'p odam ko'radi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>telemetry={...}</code> — nimani kuzatishni tanlash: <code>operation_spans</code>, <code>exclude</code> (funksiya), <code>metrics</code>, <code>logs</code>.</li><li>Monitoring yo'llarini <code>exclude</code> qiling.</li><li>Span atributlarida maxfiy ma'lumot bo'lmasin.</li><li>Keyingi mavzu: WebSocket'larni testlash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "So'rovni kuzatuvdan chiqaradigan funksiya beriladigan <code>telemetry</code> kaliti?"
+  },
+  {
+   "q": "Ichki bosqich span'larini o'chiradigan kalit?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>exclude</code> funksiyasi <code>True</code> qaytarsa?",
+   "options": [
+    "404",
+    "So'rov kuzatilmaydi",
+    "So'rov yopiladi",
+    "Faqat metrika"
+   ]
+  },
+  {
+   "q": "<code>operation_spans=False</code>?",
+   "options": [
+    "Faqat log",
+    "Hech narsa kuzatilmaydi",
+    "Xato",
+    "Faqat so'rov span'i qoladi"
+   ]
+  },
+  {
+   "q": "Span atributiga token yozish?",
+   "options": [
+    "Tavsiya etiladi",
+    "Mumkin emas — ko'pchilik ko'radi",
+    "Farqi yo'q",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>auto_configure</code> nima qiladi?",
+   "options": [
+    "Ilovani qayta ishga tushiradi",
+    "Kesh",
+    "CORS",
+    "Muhit o'zgaruvchilaridan OTLP eksporterlarini qo'shadi"
+   ]
+  },
+  {
+   "q": "Metrika misoli?",
+   "options": [
+    "Soniyadagi so'rovlar soni",
+    "Bitta so'rov yo'li",
+    "Parol",
+    "Kod qatori"
+   ]
+  }
+ ]
+}

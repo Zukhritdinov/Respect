@@ -1,0 +1,83 @@
+{
+ "id": "14.1",
+ "topic": 14,
+ "title": "Lokal va global o'zgaruvchilar",
+ "html": "<p>Bir xil nom turli joyda turli narsani bildirishi mumkin. Nom qayerda \"ko'rinishi\" — uning <b>doirasi</b> (scope).</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Uyda \"Ali\" desangiz — ukangiz. Maktabda \"Ali\" — sinfdoshingiz. Nom bitta, lekin qayerda aytilganiga qarab odam boshqa.</div>\n<p class=\"ex-title\">🧪 Lokal nom tashqarida yo'q</p>\n<pre><span class=\"k\">def</span> hisobla():\n    natija = 42\n    <span class=\"t\">print</span>(<span class=\"s\">\"Ichkarida:\"</span>, natija)\n\n\nhisobla()\n<span class=\"t\">print</span>(natija)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>natija = 42</code></td><td>Funksiya ichida yaratilgan nom — <b>lokal</b>: har chaqiruvda yangidan paydo bo'ladi, funksiya tugagach yo'qoladi.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(natija)</code></td><td>Tashqarida bunday nom yo'q. Natija kerak bo'lsa — <code>return</code> qiling.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ichkarida: 42\nTraceback (most recent call last):\n  ...\nNameError: name 'natija' is not defined</pre></details>\n<pre>soliq = 12\nx = <span class=\"s\">\"global\"</span>\n\n\n<span class=\"k\">def</span> soliq_bilan(narx):\n    <span class=\"k\">return</span> narx * (100 + soliq) // 100\n\n\n<span class=\"k\">def</span> f():\n    x = <span class=\"s\">\"lokal\"</span>\n    <span class=\"k\">return</span> x\n\n\n<span class=\"t\">print</span>(soliq_bilan(10000), f(), x)\n<span class=\"k\">if</span> <span class=\"k\">True</span>:\n    blokda = <span class=\"s\">\"ko'rinadi\"</span>\n<span class=\"t\">print</span>(blokda)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>soliq = 12</code></td><td>Fayl darajasidagi nom — <b>global</b>.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> narx * (100 + soliq) // 100</code></td><td>Funksiya global nomni <b>o'qiy</b> oladi.</td></tr><tr><td>10</td><td><code>x = <span class=\"s\">\"lokal\"</span></code></td><td>Qiymat berilgani uchun bu yangi, lokal <code>x</code>. Tashqaridagiga tegmadi.</td></tr><tr><td>16</td><td><code>blokda = <span class=\"s\">\"ko'rinadi\"</span></code></td><td><code>if</code> va <code>for</code> bloklari doira <b>yaratmaydi</b> — nom tashqarida ham ko'rinadi. Doirani faqat funksiya (va klass, comprehension) yaratadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">11200 lokal global\nko'rinadi</pre></details>\n<h2>LEGB — qidirish tartibi</h2>\n<table><thead><tr><th>Harf</th><th>Qayerda</th><th>Misol</th></tr></thead><tbody><tr><td><b>L</b>ocal</td><td>Shu funksiya ichida</td><td>Parametrlar, ichida berilgan nomlar</td></tr><tr><td><b>E</b>nclosing</td><td>Tashqi funksiyada</td><td>14.2</td></tr><tr><td><b>G</b>lobal</td><td>Fayl darajasida</td><td><code>soliq</code></td></tr><tr><td><b>B</b>uilt-in</td><td>Python'ning tayyorlari</td><td><code>len</code>, <code>print</code></td></tr></tbody></table>\n<p>Python nomni shu tartibda qidiradi va <b>birinchi</b> topganini oladi. Shuning uchun tayyor nomlarni yopib qo'yish mumkin — xavfli xato:</p>\n<pre><span class=\"t\">list</span> = [1, 2, 3]\n<span class=\"k\">try</span>:\n    <span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"ab\"</span>))\n<span class=\"k\">except</span> <span class=\"t\">TypeError</span> <span class=\"k\">as</span> xato:\n    <span class=\"t\">print</span>(<span class=\"s\">\"TypeError:\"</span>, xato)\n<span class=\"k\">del</span> <span class=\"t\">list</span>\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"ab\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">list</span> = [1, 2, 3]</code></td><td>Global <code>list</code> nomi tayyor <code>list</code> ni <b>yopib qo'ydi</b> (B dan oldin G topiladi).</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"ab\"</span>))</code></td><td>Endi <code>list(...)</code> — ro'yxatni funksiya kabi chaqirish. Xato matni g'alati tuyuladi.</td></tr><tr><td>6</td><td><code><span class=\"k\">del</span> <span class=\"t\">list</span></code></td><td>O'z nomimizni o'chirsak, tayyori yana ko'rinadi. Yaxshisi — bunday nom bermaslik: <code>list</code>, <code>sum</code>, <code>max</code>, <code>str</code>, <code>id</code>...</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError: 'list' object is not callable\n['a', 'b']</pre></details>\n<h2>global — globalni o'zgartirish</h2>\n<p class=\"ex-title\">🧪 UnboundLocalError</p>\n<pre>hisob = 0\n\n\n<span class=\"k\">def</span> oshir():\n    hisob += 1\n\n\noshir()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>hisob += 1</code></td><td>Funksiyada <code>hisob</code> ga qiymat berilyapti, demak Python uni <b>lokal</b> deb hisoblaydi — butun funksiya uchun. Lekin qo'shishdan oldin lokal <code>hisob</code> hali yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nUnboundLocalError: cannot access local variable 'hisob' where it is not associated with a value</pre></details>\n<pre>hisob = 0\n\n\n<span class=\"k\">def</span> oshir():\n    <span class=\"k\">global</span> hisob\n    hisob += 1\n\n\n<span class=\"k\">def</span> oshirilgan(son):\n    <span class=\"k\">return</span> son + 1\n\n\noshir()\noshir()\n<span class=\"t\">print</span>(hisob)\nhisob = oshirilgan(hisob)\n<span class=\"t\">print</span>(hisob)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">global</span> hisob</code></td><td>\"Bu nom — global\" degan ko'rsatma. Endi tashqaridagi o'zgaradi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> oshirilgan(son):</code></td><td>Yaxshiroq yo'l: qiymatni parametr qilib olish va yangisini qaytarish.</td></tr><tr><td>16</td><td><code>hisob = oshirilgan(hisob)</code></td><td>O'zgarish chaqirgan joyda ko'rinib turibdi — yashirin ta'sir yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n3</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>global</code> ni kam ishlating: kim, qachon o'zgartirganini topish qiyinlashadi. O'zgarmas sozlamalarni (<code>SOLIQ = 12</code>) o'qish esa bemalol.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Funksiya ichidagi nom — lokal; fayl darajasidagi — global.</li><li>Qidirish: L → E → G → B.</li><li><code>if</code>/<code>for</code> doira yaratmaydi.</li><li>Ichkarida qiymat berilsa — lokal; globalni o'zgartirish uchun <code>global</code> (kam).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 1\n<span class=\"k\">def</span> f():\n    x = 2\nf()\n<span class=\"t\">print</span>(x)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 1\n<span class=\"k\">def</span> f():\n    <span class=\"k\">global</span> x\n    x = 2\nf()\n<span class=\"t\">print</span>(x)</pre>"
+  },
+  {
+   "q": "LEGB dagi B harfi nima? (inglizcha bir so'z)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Funksiya ichida yaratilgan nom?",
+   "options": [
+    "Global",
+    "Doimiy",
+    "Built-in",
+    "Lokal"
+   ]
+  },
+  {
+   "q": "Funksiya global nomni o'qiy oladimi?",
+   "options": [
+    "Yo'q",
+    "Faqat global bilan",
+    "Faqat sonni",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>hisob += 1</code> (global hisob, <code>global</code> siz)?",
+   "options": [
+    "0",
+    "Ishlaydi",
+    "UnboundLocalError",
+    "NameError"
+   ]
+  },
+  {
+   "q": "<code>if</code> ichida yaratilgan nom tashqarida?",
+   "options": [
+    "None",
+    "Ko'rinadi",
+    "Ko'rinmaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>sum = 0</code> dan keyin <code>sum([1, 2])</code>?",
+   "options": [
+    "TypeError",
+    "None",
+    "0",
+    "3"
+   ]
+  },
+  {
+   "q": "Qidirish tartibi?",
+   "options": [
+    "G, L, B, E",
+    "L, E, G, B",
+    "B, G, E, L",
+    "L, G, B, E"
+   ]
+  },
+  {
+   "q": "<code>global</code> o'rniga yaxshiroq?",
+   "options": [
+    "print",
+    "import",
+    "Ko'proq global",
+    "Parametr va return"
+   ]
+  }
+ ]
+}

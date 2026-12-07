@@ -1,0 +1,74 @@
+{
+ "id": "26.1",
+ "topic": 26,
+ "title": "Iteratorlar: for sikli qanday ishlaydi",
+ "html": "<p><code>for</code> matn, ro'yxat, lug'at, fayl, <code>range</code> — hammasi bilan ishlaydi. Qanday qilib? Ichida <b>iterator protokoli</b> bor: \"keyingisini ber\" deyaverasiz, tugaguncha.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kitob — <b>iterable</b> (o'qisa bo'ladigan). Xatcho'p — <b>iterator</b>: qayerga kelganini eslaydi. Bitta kitobga ikki odam ikki xatcho'p qo'yishi mumkin.</div>\n<pre>r = [<span class=\"s\">\"a\"</span>, <span class=\"s\">\"b\"</span>]\nx = <span class=\"t\">iter</span>(r)\ny = <span class=\"t\">iter</span>(r)\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(x), <span class=\"t\">next</span>(x), <span class=\"t\">next</span>(y))\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(x, <span class=\"s\">\"tugadi\"</span>))\n<span class=\"t\">print</span>(<span class=\"t\">iter</span>(x) <span class=\"k\">is</span> x, <span class=\"t\">hasattr</span>(r, <span class=\"s\">\"__next__\"</span>))\n<span class=\"t\">next</span>(x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>x = <span class=\"t\">iter</span>(r)</code></td><td><code>iter</code> — ro'yxatdan yangi iterator (xatcho'p) oladi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(x), <span class=\"t\">next</span>(x), <span class=\"t\">next</span>(y))</code></td><td><code>next</code> — keyingi element. Ikki iterator mustaqil: <code>y</code> hali boshida.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(x, <span class=\"s\">\"tugadi\"</span>))</code></td><td>Tugaganda ikkinchi argument qaytadi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">iter</span>(x) <span class=\"k\">is</span> x, <span class=\"t\">hasattr</span>(r, <span class=\"s\">\"__next__\"</span>))</code></td><td>Iterator o'ziga iterator. Ro'yxat esa iterator emas, faqat iterable.</td></tr><tr><td>7</td><td><code><span class=\"t\">next</span>(x)</code></td><td>Standart qiymat berilmasa, tugaganini <code>StopIteration</code> bilan aytadi. <code>for</code> uni o'zi ushlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">a b a\ntugadi\nTrue False\nTraceback (most recent call last):\n  ...\nStopIteration: </pre></details>\n<p>Demak, <code>for x in r:</code> aslida shunday ishlaydi:</p>\n<pre>mevalar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>]\nit = <span class=\"t\">iter</span>(mevalar)\n<span class=\"k\">while</span> <span class=\"k\">True</span>:\n    <span class=\"k\">try</span>:\n        meva = <span class=\"t\">next</span>(it)\n    <span class=\"k\">except</span> <span class=\"t\">StopIteration</span>:\n        <span class=\"k\">break</span>\n    <span class=\"t\">print</span>(meva)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>it = <span class=\"t\">iter</span>(mevalar)</code></td><td>1-qadam: to'plamdan iterator olinadi.</td></tr><tr><td>5</td><td><code>meva = <span class=\"t\">next</span>(it)</code></td><td>2-qadam: keyingisi so'raladi; har aylanishda shu qator qayta ishlaydi.</td></tr><tr><td>6</td><td><code><span class=\"k\">except</span> <span class=\"t\">StopIteration</span>:</code></td><td>3-qadam: tugaganda sikl jimgina to'xtaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">olma\nnok</pre></details>\n<h2>Bir martalik iteratorlar</h2>\n<pre>juftlar = <span class=\"t\">zip</span>([1, 2, 3], <span class=\"s\">\"abc\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(juftlar))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(juftlar))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(juftlar))\nsonlar = <span class=\"t\">iter</span>(<span class=\"t\">range</span>(6))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">zip</span>(sonlar, sonlar)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(juftlar))</code></td><td>Birinchi juftlikni qo'lda oldik.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(juftlar))</code></td><td>Qolganlari. Boshiga qaytmaydi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(juftlar))</code></td><td>Endi bo'sh: <code>map</code>, <code>filter</code>, <code>zip</code>, <code>enumerate</code>, fayl va generatorlar — bir martalik.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">zip</span>(sonlar, sonlar)))</code></td><td>Hiyla: <b>bitta</b> iterator ikki marta berildi, shuning uchun juft-juft ajratdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">(1, 'a')\n[(2, 'b'), (3, 'c')]\n[]\n[(0, 1), (2, 3), (4, 5)]</pre></details>\n<h2>O'z iteratoringiz</h2>\n<pre><span class=\"k\">class</span> Sanoq:\n    <span class=\"k\">def</span> __init__(self, n):\n        self.n = n\n\n    <span class=\"k\">def</span> __iter__(self):\n        <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(self.n, 0, -1):\n            <span class=\"k\">yield</span> i\n\n\ns = Sanoq(3)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(s), <span class=\"t\">list</span>(s), <span class=\"t\">sum</span>(s), 2 <span class=\"k\">in</span> s, <span class=\"t\">max</span>(s))\na, *b = s\n<span class=\"t\">print</span>(a, b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">def</span> __iter__(self):</code></td><td><code>__iter__</code> bo'lsa, obyekt iterable. Eng oson yozilishi — <code>yield</code> bilan (keyingi dars). Har chaqiruvda <b>yangi</b> iterator, shuning uchun qayta-qayta o'qiladi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(s), <span class=\"t\">list</span>(s), <span class=\"t\">sum</span>(s), 2 <span class=\"k\">in</span> s, <span class=\"t\">max</span>(s))</code></td><td>Endi <code>list</code>, <code>sum</code>, <code>in</code>, <code>max</code>, unpacking — hammasi o'zi ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[3, 2, 1] [3, 2, 1] 6 True 3\n3 [2, 1]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Iterable — <code>iter()</code> beradigan; iterator — <code>next()</code> beradigan.</li><li>Tugaganda <code>StopIteration</code>; <code>for</code> uni o'zi ushlaydi.</li><li><code>zip</code>, <code>map</code>, fayl, generator — bir martalik.</li><li>O'z klassingiz: <code>__iter__</code> + <code>yield</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">i = <span class=\"t\">iter</span>([5, 6])\n<span class=\"t\">next</span>(i)\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(i))</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print(next(iter([]), 0))</code>"
+  },
+  {
+   "q": "Iterator tugaganda chiqadigan istisno?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Iterable va iterator farqi?",
+   "options": [
+    "Iterator — ro'yxat",
+    "Farqi yo'q",
+    "Iterable — funksiya",
+    "Kitob va xatcho'p kabi"
+   ]
+  },
+  {
+   "q": "<code>iter(r)</code> ikki marta?",
+   "options": [
+    "Nusxa ro'yxat",
+    "Ikki mustaqil iterator",
+    "Bitta",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>list(z); list(z)</code> (z — zip)?",
+   "options": [
+    "Teskari",
+    "Xato",
+    "Ikkinchisi bo'sh",
+    "Bir xil"
+   ]
+  },
+  {
+   "q": "<code>for</code> StopIteration'ni?",
+   "options": [
+    "Chaqirmaydi",
+    "Yashirmaydi",
+    "O'zi ushlaydi",
+    "Ko'taradi"
+   ]
+  },
+  {
+   "q": "Klassni <code>for</code> ga moslash uchun?",
+   "options": [
+    "__call__",
+    "__len__",
+    "__iter__",
+    "__for__"
+   ]
+  },
+  {
+   "q": "<code>zip(it, it)</code> (bitta iterator)?",
+   "options": [
+    "Xato",
+    "Juft-juft ajratadi",
+    "Bo'sh",
+    "Takrorlaydi"
+   ]
+  }
+ ]
+}

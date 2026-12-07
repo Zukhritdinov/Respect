@@ -1,0 +1,56 @@
+{
+ "id": "13.9",
+ "topic": 13,
+ "title": "Yopilmalar va IIFE",
+ "html": "<div class=\"theory\"><p>IIFE va yopilma birgalikda: o'zgaruvchi IIFE ichida yashirin turadi, tashqariga faqat u bilan ishlaydigan funksiyalar chiqariladi (\"modul\" naqshi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Modul</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> counter = (<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> count = <span class=\"n\">0</span>;                 <span class=\"c\">// yashirin</span>\n  <span class=\"k\">return</span> {\n    inc: <span class=\"k\">function</span>() { <span class=\"k\">return</span> ++count; },\n    reset: <span class=\"k\">function</span>() { count = <span class=\"n\">0</span>; },\n  };\n})();\nconsole.log(counter.inc(), counter.inc());  <span class=\"c\">// 1 2</span>\ncounter.reset();\nconsole.log(counter.inc());                 <span class=\"c\">// 1</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let counter = (function() {\\n  let count = 0;                 // yashirin\\n  return {\\n    inc: function() { return ++count; },\\n    reset: function() { count = 0; },\\n  };\\n})();\\nconsole.log(counter.inc(), counter.inc());  // 1 2\\ncounter.reset();\\nconsole.log(counter.inc());                 // 1&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">IIFE bilan <code>bank</code> moduli yasang: <code>put(sum)</code> balansga qo'shadi, <code>get()</code> balansni qaytaradi.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> bank = (<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> balance = <span class=\"n\">0</span>;\n  <span class=\"k\">return</span> {\n    put: <span class=\"k\">function</span>(sum) { balance += sum; },\n    get: <span class=\"k\">function</span>() { <span class=\"k\">return</span> balance; },\n  };\n})();\nbank.put(<span class=\"n\">100</span>);\nbank.put(<span class=\"n\">50</span>);\nconsole.log(bank.get());  <span class=\"c\">// 150</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let bank = (function() {\\n  let balance = 0;\\n  return {\\n    put: function(sum) { balance += sum; },\\n    get: function() { return balance; },\\n  };\\n})();\\nbank.put(100);\\nbank.put(50);\\nconsole.log(bank.get());  // 150&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "\"Modul\" naqshi nima?",
+   "options": [
+    "Global kod",
+    "Massivlar birlashmasi",
+    "O'zgaruvchi IIFE ichida yashirin, tashqariga faqat funksiyalar chiqadi",
+    "Fayllarni import qilish"
+   ]
+  },
+  {
+   "q": "<code>counter.inc(), counter.inc()</code> keyin <code>counter.reset(); counter.inc()</code>?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "q": "Tashqaridan <code>counter.count</code> ni o'qisa?",
+   "options": [
+    "0",
+    "<code>undefined</code>",
+    "Joriy son",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>bank.put(100); bank.put(50); bank.get()</code>?",
+   "options": [
+    "150",
+    "50",
+    "100",
+    "0"
+   ]
+  },
+  {
+   "q": "Bu naqshning foydasi?",
+   "options": [
+    "Ma'lumotni faqat ruxsat etilgan funksiyalar orqali o'zgartirish",
+    "Kamroq kod",
+    "Xatolarni yashirish",
+    "Tezlik"
+   ]
+  }
+ ],
+ "source_n": 273
+}

@@ -1,0 +1,62 @@
+{
+ "id": "105.1",
+ "topic": 105,
+ "title": "Reja, muhit va modellar",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Daftar tutganmisiz? Yangi sahifa yozasiz, varaqlab topasiz, xatoni tuzatasiz, keraksizini yirtasiz. Dasturlashda bu to'rt harakat <b>CRUD</b> deyiladi: create, read, update, delete. Birinchi loyiha — raqamli daftarning orqa qismi (backend).</div>\n<p>Kod yozishdan oldin <b>xarita</b> chizamiz: foydalanuvchi nima qiladi, qanday so'rov ketadi, qanday javob keladi:</p>\n<table><thead><tr><th>Harakat</th><th>So'rov</th><th>Javob</th></tr></thead><tbody><tr><td>Yangi eslatma</td><td><code>POST /notes</code></td><td>201 va eslatma, xato tana — 422</td></tr><tr><td>Hammasini ko'rish, qidirish</td><td><code>GET /notes?q=...&amp;tag=...</code></td><td>200 va ro'yxat</td></tr><tr><td>Bittasini ochish</td><td><code>GET /notes/{id}</code></td><td>200 yoki 404</td></tr><tr><td>Tahrirlash</td><td><code>PATCH /notes/{id}</code></td><td>200, 404 yoki 422</td></tr><tr><td>O'chirish</td><td><code>DELETE /notes/{id}</code></td><td>204 yoki 404</td></tr></tbody></table>\n<p>Muhitni tayyorlaymiz (3.1). Har loyihaga alohida <code>.venv</code> — paketlar aralashmaydi:</p>\n<pre class=\"shell\">mkdir eslatmalar\ncd eslatmalar\npython -m venv .venv\n.venv\\Scripts\\activate\npip install \"fastapi[standard]\" pytest</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Linux va macOS'da muhit <code>source .venv/bin/activate</code> bilan yoqiladi. Keyingi darslarda butun ilova bitta <code>main.py</code> da bo'ladi; qismlarga bo'lishni 4-loyihada qilamiz.</div>\n<h3>Uch model — uch vazifa</h3>\n<p>Mijoz <code>id</code> va yaratilgan vaqtni <b>o'zi belgilamasligi</b> kerak, tahrirda esa hamma maydon ixtiyoriy. Shuning uchun bitta emas, uchta model yozamiz (20-mavzu):</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timezone\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, ValidationError\n\nTitle = Annotated[<span class=\"t\">str</span>, Field(min_length=1, max_length=100)]\nText = Annotated[<span class=\"t\">str</span>, Field(max_length=10_000)]\nTags = Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Field(max_length=20)]\n\n\n<span class=\"k\">class</span> NoteCreate(BaseModel):\n    title: Title\n    text: Text = <span class=\"s\">\"\"</span>\n    tags: Tags = []\n\n\n<span class=\"k\">class</span> Note(NoteCreate):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    created_at: datetime\n\n\n<span class=\"k\">class</span> NoteUpdate(BaseModel):\n    title: Title | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    text: Text | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    tags: Tags | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\nkeldi = NoteCreate.model_validate({<span class=\"s\">\"title\"</span>: <span class=\"s\">\"Non olish\"</span>, <span class=\"s\">\"id\"</span>: 777})\n<span class=\"t\">print</span>(keldi)\neslatma = Note(<span class=\"t\">id</span>=1, created_at=datetime(2026, 1, 5, tzinfo=timezone.utc), **keldi.model_dump())\n<span class=\"t\">print</span>(eslatma.<span class=\"t\">id</span>, eslatma.title, eslatma.tags)\n<span class=\"t\">print</span>(<span class=\"s\">\"tahrir:\"</span>, NoteUpdate(text=<span class=\"s\">\"2 ta\"</span>).model_dump(exclude_unset=<span class=\"k\">True</span>))\n<span class=\"k\">for</span> tana <span class=\"k\">in</span> [{}, {<span class=\"s\">\"title\"</span>: <span class=\"s\">\"\"</span>}, {<span class=\"s\">\"title\"</span>: <span class=\"s\">\"x\"</span> * 101}]:\n    <span class=\"k\">try</span>:\n        NoteCreate.model_validate(tana)\n    <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(e.errors()[0][<span class=\"s\">\"type\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>Title = Annotated[<span class=\"t\">str</span>, Field(min_length=1, max_length=100)]</code></td><td>Qoidani bir marta yozib, ikki modelda ishlatamiz. Chegara — himoya ham: kimdir 1 GB sarlavha yubora olmaydi.</td></tr><tr><td>14</td><td><code>tags: Tags = []</code></td><td>Pydantic har obyektga yangi ro'yxat beradi. Oddiy funksiyada <code>def f(x=[])</code> esa xavfli — hamma chaqiruv bitta ro'yxatni bo'lishadi.</td></tr><tr><td>17</td><td><code><span class=\"k\">class</span> Note(NoteCreate):</code></td><td>Meros: <code>NoteCreate</code> maydonlari + server to'ldiradigan ikkitasi.</td></tr><tr><td>28</td><td><code>keldi = NoteCreate.model_validate({<span class=\"s\">\"title\"</span>: <span class=\"s\">\"Non olish\"</span>, <span class=\"s\">\"id\"</span>: 777})</code></td><td>Mijoz <code>id: 777</code> yubordi — modelda yo'q, e'tiborsiz qoldi. Id'ni server beradi.</td></tr><tr><td>32</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"tahrir:\"</span>, NoteUpdate(text=<span class=\"s\">\"2 ta\"</span>).model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>exclude_unset</code> — faqat <b>yuborilgan</b> maydonlar (29-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">title='Non olish' text='' tags=[]\n1 Non olish []\ntahrir: {'text': '2 ta'}\nmissing\nstring_too_short\nstring_too_long</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"105.1\"><div class=\"card\"><b>🧪 Harakatni tanlang.</b> <select id=\"pm0_s\" onchange=\"pjMap()\"><option value=\"0\">Yangi eslatma yozish</option><option value=\"1\">Hamma eslatmalarni ko'rish</option><option value=\"2\">Bitta eslatmani ochish</option><option value=\"3\">Eslatmani tahrirlash</option><option value=\"4\">Eslatmani o'chirish</option><option value=\"5\">Qidirish</option></select><pre id=\"pm0_o\" style=\"min-height:90px\"></pre></div></div>\n<div data-sim=\"105.2\"><div class=\"card\"><b>🧪 Mini-Swagger (1-qadam).</b> Faqat <code>GET /</code> yozilgan; qolgan manzillar 404 beradi:<div id=\"pj1\"></div></div></div>\n<div data-sim=\"105.3\"><div class=\"card\"><b>🧪 NoteCreate'ni sinab ko'ring.</b> title <input id=\"pm1_t\" value=\"Non olish\" oninput=\"pjM()\" style=\"width:110px\"> text <input id=\"pm1_x\" value=\"\" oninput=\"pjM()\" style=\"width:110px\"> tags (vergul bilan) <input id=\"pm1_g\" value=\"uy, bozor\" oninput=\"pjM()\" style=\"width:110px\"><pre id=\"pm1_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Avval xarita (so'rov → javob), keyin kod.</li><li>Yaratish, javob va tahrir uchun alohida modellar.</li><li>Matn va ro'yxatlarga yuqori chegara qo'ying.</li><li>Keyingi dars: yaratish, ro'yxat va 404.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Yaratilganda qaytadigan status kod?"
+  },
+  {
+   "q": "Faqat yuborilgan maydonlarni oladigan <code>model_dump</code> parametri? (<code>...=True</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eslatma <code>id</code> sini kim belgilaydi?",
+   "options": [
+    "Server",
+    "Mijoz",
+    "Brauzer",
+    "Swagger"
+   ]
+  },
+  {
+   "q": "<code>Note(NoteCreate)</code> bu?",
+   "options": [
+    "Meros",
+    "Import",
+    "Nusxa",
+    "Funksiya"
+   ]
+  },
+  {
+   "q": "Nega <code>max_length</code> kerak?",
+   "options": [
+    "Chiroyli ko'rinish",
+    "Haddan katta ma'lumotdan himoya",
+    "Tezroq yozish",
+    "Majburiy sintaksis"
+   ]
+  },
+  {
+   "q": "Tahrir modelida maydonlar?",
+   "options": [
+    "Ixtiyoriy",
+    "Yo'q",
+    "Hammasi majburiy",
+    "Faqat id"
+   ]
+  },
+  {
+   "q": "Modelda yo'q maydon yuborilsa (standart holat)?",
+   "options": [
+    "Server to'xtaydi",
+    "Saqlanadi",
+    "500",
+    "E'tiborsiz qoladi"
+   ]
+  }
+ ]
+}

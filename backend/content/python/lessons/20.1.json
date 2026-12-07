@@ -1,0 +1,83 @@
+{
+ "id": "20.1",
+ "topic": 20,
+ "title": "Klass, obyekt va __init__",
+ "html": "<p>Talabaning ismi, bali va \"baho qo'shish\" amali — bir-biriga tegishli. Ularni alohida o'zgaruvchi va funksiyalarda saqlasak, chalkashadi. <b>Klass</b> ma'lumot va uning ustidagi amallarni <b>bitta joyga</b> to'playdi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Klass — uy <b>chizmasi</b>: xonalar, eshiklar qayerda bo'lishi. Obyekt — chizma bo'yicha qurilgan <b>haqiqiy uy</b>. Bitta chizmadan yuzta uy qursa bo'ladi, har birining devori o'z rangida.</div>\n<pre><span class=\"k\">class</span> Talaba:\n    <span class=\"k\">def</span> __init__(self, ism, ball=0):\n        self.ism = ism\n        self.ball = ball\n\n\na = Talaba(<span class=\"s\">\"Ali\"</span>, 85)\nb = Talaba(<span class=\"s\">\"Lola\"</span>)\n<span class=\"t\">print</span>(a.ism, a.ball, b.ism, b.ball)\nb.ball = 92\n<span class=\"t\">print</span>(b.ball, a.ball, <span class=\"t\">type</span>(a).<span class=\"t\">__name__</span>, a <span class=\"k\">is</span> b)\n<span class=\"t\">print</span>(a.__dict__)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">class</span> Talaba:</code></td><td>Klass nomi Katta harfdan boshlanadi.</td></tr><tr><td>2</td><td><code><span class=\"k\">def</span> __init__(self, ism, ball=0):</code></td><td><code>__init__</code> — <b>boshlang'ich sozlash</b>: obyekt yaratilganda o'zi chaqiriladi. <code>self</code> — hozir yaratilayotgan obyekt.</td></tr><tr><td>3</td><td><code>self.ism = ism</code></td><td><code>self.ism</code> — obyektning <b>atributi</b>. O'ngdagi <code>ism</code> — kelgan parametr. Nomlari bir xil, lekin boshqa narsa.</td></tr><tr><td>7</td><td><code>a = Talaba(<span class=\"s\">\"Ali\"</span>, 85)</code></td><td>Klassni funksiyadek chaqirdik: obyekt yaraldi va <code>__init__(obyekt, \"Ali\", 85)</code> bajarildi. <code>self</code> ni Python o'zi beradi.</td></tr><tr><td>10</td><td><code>b.ball = 92</code></td><td>Atributni o'zgartirdik — faqat <code>b</code> da. Har obyektning o'z qiymatlari bor.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(a.__dict__)</code></td><td>Obyekt atributlari ichkarida lug'atda turadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali 85 Lola 0\n92 85 Talaba False\n{'ism': 'Ali', 'ball': 85}</pre></details>\n<p class=\"ex-title\">🧪 self unutilsa</p>\n<pre><span class=\"k\">class</span> Talaba:\n    <span class=\"k\">def</span> __init__(ism):\n        <span class=\"k\">pass</span>\n\n\nTalaba(<span class=\"s\">\"Ali\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">def</span> __init__(ism):</code></td><td>Birinchi parametr har doim obyektning o'zi. Python ikkita narsa berdi (obyekt va \"Ali\"), bizda joy bitta.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: Talaba.__init__() takes 1 positional argument but 2 were given</pre></details>\n<h2>Yo'q atribut</h2>\n<pre><span class=\"k\">class</span> Talaba:\n    <span class=\"k\">def</span> __init__(self, ism):\n        self.ism = ism\n\n\nt = Talaba(<span class=\"s\">\"Ali\"</span>)\nt.sinf = <span class=\"s\">\"9-A\"</span>\n<span class=\"t\">print</span>(t.sinf, <span class=\"t\">hasattr</span>(t, <span class=\"s\">\"ball\"</span>), <span class=\"t\">getattr</span>(t, <span class=\"s\">\"ball\"</span>, 0))\n<span class=\"t\">print</span>(t.bal)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>t.sinf = <span class=\"s\">\"9-A\"</span></code></td><td>Python atributni keyin ham qo'shishga ruxsat beradi. Lekin yaxshi odat — hammasini <code>__init__</code> da e'lon qilish.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(t.sinf, <span class=\"t\">hasattr</span>(t, <span class=\"s\">\"ball\"</span>), <span class=\"t\">getattr</span>(t, <span class=\"s\">\"ball\"</span>, 0))</code></td><td>Atribut bor-yo'qligini tekshirish va xavfsiz o'qish.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(t.bal)</code></td><td>Imlo xatosi — <code>AttributeError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">9-A False 0\nTraceback (most recent call last):\n  ...\nAttributeError: 'Talaba' object has no attribute 'bal'</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Klass — chizma, obyekt — undan yasalgan narsa.</li><li><code>__init__</code> obyekt yaratilganda ishlaydi; <code>self</code> — o'sha obyekt.</li><li><code>self.nom = ...</code> — atribut; har obyektda alohida.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __init__(self, x):\n        self.x = x * 2\n<span class=\"t\">print</span>(A(5).x)</pre>"
+  },
+  {
+   "q": "Obyekt yaratilganda o'zi chaqiriladigan metod?"
+  },
+  {
+   "q": "Metodning birinchi parametri odatda qanday nomlanadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Klass nima?",
+   "options": [
+    "Modul",
+    "Obyekt",
+    "Obyektlar chizmasi",
+    "Funksiya turi"
+   ]
+  },
+  {
+   "q": "<code>self</code> nima?",
+   "options": [
+    "Ota klass",
+    "Kalit so'z",
+    "Klass nomi",
+    "Joriy obyekt"
+   ]
+  },
+  {
+   "q": "<code>__init__</code> qachon chaqiriladi?",
+   "options": [
+    "Klass yozilganda",
+    "Dastur oxirida",
+    "Qo'lda",
+    "Obyekt yaratilganda"
+   ]
+  },
+  {
+   "q": "<code>a.ball = 5</code> boshqa obyektga ta'sir qiladimi?",
+   "options": [
+    "Xato",
+    "Faqat keyingilariga",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>self.ism = ism</code> dagi ikki <code>ism</code>?",
+   "options": [
+    "Atribut va parametr",
+    "Bir xil narsa",
+    "Ikki atribut",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Klass nomi qanday yoziladi?",
+   "options": [
+    "kichik_harf",
+    "KATTA",
+    "_chiziq",
+    "KattaHarf bilan"
+   ]
+  },
+  {
+   "q": "Yo'q atributni o'qish?",
+   "options": [
+    "0",
+    "NameError",
+    "None",
+    "AttributeError"
+   ]
+  }
+ ]
+}

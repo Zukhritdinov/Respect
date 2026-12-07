@@ -1,0 +1,62 @@
+{
+ "id": "78.2",
+ "topic": 78,
+ "title": "lru_cache, Depends va testlarda almashtirish, mavzu xulosasi",
+ "html": "<p>Sozlamalarni har so'rovda qayta o'qish (<code>.env</code> faylni ochish) isrof. <code>functools.lru_cache</code> bilan ular <b>bir marta</b> yaratiladi. Sozlamalarni endpoint'larga <code>Depends</code> orqali bersangiz, testda ularni 50.2-darsdagidek osongina almashtirish mumkin:</p>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> lru_cache\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings\n\n\n<span class=\"k\">class</span> Sozlamalar(BaseSettings):\n    ilova_nomi: <span class=\"t\">str</span> = <span class=\"s\">\"Respect School API\"</span>\n    texnik_ishlar: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n\n\nyaratildi = []\n\n\n@lru_cache\n<span class=\"k\">def</span> sozlamalar_olish() -&gt; Sozlamalar:\n    yaratildi.append(1)\n    <span class=\"k\">return</span> Sozlamalar()\n\n\nSozlamalarDep = Annotated[Sozlamalar, Depends(sozlamalar_olish)]\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/holat\"</span>)\n<span class=\"k\">def</span> holat(s: SozlamalarDep):\n    <span class=\"k\">if</span> s.texnik_ishlar:\n        <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"texnik ishlar olib borilmoqda\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ishlayapti\"</span>, <span class=\"s\">\"ilova\"</span>: s.ilova_nomi}\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/holat\"</span>).json(), mijoz.get(<span class=\"s\">\"/holat\"</span>).json()[<span class=\"s\">\"holat\"</span>])\n<span class=\"t\">print</span>(<span class=\"s\">\"necha marta yaratildi:\"</span>, <span class=\"t\">len</span>(yaratildi))\n\napp.dependency_overrides[sozlamalar_olish] = <span class=\"k\">lambda</span>: Sozlamalar(texnik_ishlar=<span class=\"k\">True</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"testda:\"</span>, mijoz.get(<span class=\"s\">\"/holat\"</span>).json())\napp.dependency_overrides.clear()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>17</td><td><code>@lru_cache</code></td><td><code>@lru_cache</code> — funksiya birinchi chaqiruvda natijani eslab qoladi, keyingilarida o'shani qaytaradi. Sozlamalar bir marta o'qiladi.</td></tr><tr><td>23</td><td><code>SozlamalarDep = Annotated[Sozlamalar, Depends(sozlamalar_olish)]</code></td><td>Taxallus (30-mavzu) — endpoint'larda qisqa yozuv.</td></tr><tr><td>36</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"necha marta yaratildi:\"</span>, <span class=\"t\">len</span>(yaratildi))</code></td><td>Ikki so'rov — lekin sozlamalar faqat bir marta yaratildi.</td></tr><tr><td>38</td><td><code>app.dependency_overrides[sozlamalar_olish] = <span class=\"k\">lambda</span>: Sozlamalar(texnik_ishlar=<span class=\"k\">True</span>)</code></td><td>Testda sozlamani almashtirish: muhit o'zgaruvchilariga tegmasdan \"texnik ishlar\" rejimini sinaymiz. Konstruktorga berilgan qiymat muhitdagidan ustun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'holat': 'ishlayapti', 'ilova': 'Respect School API'} ishlayapti\nnecha marta yaratildi: 1\ntestda: {'holat': 'texnik ishlar olib borilmoqda'}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Sozlamalarni modul darajasida <code>sozlamalar = Sozlamalar()</code> qilib yaratish ham mumkin va oddiyroq. Lekin unda testda almashtirish qiyinlashadi va modul import qilinishi bilanoq <code>.env</code> talab qilinadi. <code>Depends(sozlamalar_olish)</code> + <code>lru_cache</code> — ikkala muammoni hal qiladi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Sozlamalar klassi</td><td><code>class Sozlamalar(BaseSettings): ...</code></td></tr><tr><td><code>.env</code> dan o'qish</td><td><code>model_config = SettingsConfigDict(env_file=\".env\")</code></td></tr><tr><td>Maxfiy qiymat</td><td><code>maxfiy_kalit: SecretStr</code> → <code>.get_secret_value()</code></td></tr><tr><td>Bir marta yaratish</td><td><code>@lru_cache def sozlamalar_olish(): return Sozlamalar()</code></td></tr><tr><td>Endpoint'ga berish</td><td><code>s: Annotated[Sozlamalar, Depends(sozlamalar_olish)]</code></td></tr><tr><td>Testda almashtirish</td><td><code>app.dependency_overrides[sozlamalar_olish] = lambda: Sozlamalar(...)</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"78.2\"><div class=\"card\"><b>🧪 Simulyator — fayl necha marta o'qiladi?</b> <label><input type=\"checkbox\" id=\"sb_c\" checked onchange=\"stB('reset')\"> @lru_cache bor</label> <label><input type=\"checkbox\" id=\"sb_o\" onchange=\"stB('reset')\"> test override yoqilgan</label>\n<button class=\"b\" onclick=\"stB('req')\">📨 GET /info</button> <button class=\"b\" onclick=\"stB('reset')\">↺</button>\n<pre id=\"sb_out\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@lru_cache</code> — sozlamalar bir marta o'qiladi.</li><li><code>Depends(sozlamalar_olish)</code> — endpoint'larga berish va testda almashtirish.</li><li>Konstruktorga berilgan qiymat muhit o'zgaruvchisidan ustun.</li><li>Keyingi mavzu: OpenAPI webhook'lari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Funksiya natijasini eslab qoladigan dekorator? (<code>@functools....</code>)"
+  },
+  {
+   "q": "Testda sozlamalarni almashtirish uchun ishlatiladigan ilova atributi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@lru_cache</code> sozlamalarda nima beradi?",
+   "options": [
+    "Muddati",
+    "Bir marta yaratish",
+    "Shifrlash",
+    "Tekshiruv"
+   ]
+  },
+  {
+   "q": "Sozlamalarni Depends orqali berish foydasi?",
+   "options": [
+    "Tezlik",
+    "Xavfsizlik",
+    "Majburiy",
+    "Testda almashtirish oson"
+   ]
+  },
+  {
+   "q": "<code>Sozlamalar(texnik_ishlar=True)</code> va muhitda TEXNIK_ISHLAR=false?",
+   "options": [
+    "Konstruktordagi True ustun",
+    "Muhit ustun",
+    "Tasodifiy",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Modul darajasida <code>Sozlamalar()</code> kamchiligi?",
+   "options": [
+    "Ishlamaydi",
+    "Sekin",
+    "Import paytida .env kerak, testda almashtirish qiyin",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Bir necha so'rovda lru_cache'li funksiya necha marta bajariladi?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  }
+ ]
+}

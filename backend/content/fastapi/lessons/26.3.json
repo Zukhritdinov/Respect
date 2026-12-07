@@ -1,0 +1,62 @@
+{
+ "id": "26.3",
+ "topic": 26,
+ "title": "exception_handler va 422 formatini o'zgartirish, mavzu xulosasi",
+ "html": "<p>Katta ilovada xatolar biznes mantiqda paydo bo'ladi: \"mahsulot tugagan\", \"balans yetarli emas\". Har birida <code>HTTPException</code> yozish o'rniga, o'z istisno klassingizni yaratib, uni <b>bir marta</b> HTTP javobiga aylantirish qoidasini yozish mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> TugaganXato(<span class=\"t\">Exception</span>):\n    <span class=\"k\">def</span> __init__(self, mahsulot: <span class=\"t\">str</span>):\n        self.mahsulot = mahsulot\n\n\n@app.exception_handler(TugaganXato)\n<span class=\"k\">async</span> <span class=\"k\">def</span> tugagan_handler(request: Request, exc: TugaganXato):\n    <span class=\"k\">return</span> JSONResponse(status_code=409, content={<span class=\"s\">\"kod\"</span>: <span class=\"s\">\"TUGAGAN\"</span>, <span class=\"s\">\"xabar\"</span>: <span class=\"s\">f\"{exc.mahsulot} omborda qolmagan\"</span>})\n\n\nOMBOR = {<span class=\"s\">\"olma\"</span>: 5, <span class=\"s\">\"anor\"</span>: 0}\n\n\n@app.post(<span class=\"s\">\"/savat/{nom}\"</span>)\n<span class=\"k\">def</span> savatga(nom: <span class=\"t\">str</span>):\n    <span class=\"k\">if</span> OMBOR.get(nom, 0) == 0:\n        <span class=\"k\">raise</span> TugaganXato(nom)\n    <span class=\"k\">return</span> {<span class=\"s\">\"qoshildi\"</span>: nom}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">class</span> TugaganXato(<span class=\"t\">Exception</span>):</code></td><td>O'z istisno klassimiz — oddiy Python <code>Exception</code> dan meros. U HTTP haqida hech narsa bilmaydi: biznes qatlamda bemalol ishlatiladi.</td></tr><tr><td>12</td><td><code>@app.exception_handler(TugaganXato)</code></td><td><code>@app.exception_handler(Klass)</code> — \"shu turdagi istisno ko'tarilsa, bu funksiya javob yasasin\".</td></tr><tr><td>14</td><td><code><span class=\"k\">return</span> JSONResponse(status_code=409, content={<span class=\"s\">\"kod\"</span>: <span class=\"s\">\"TUGAGAN\"</span>, <span class=\"s\">\"xabar\"</span>: <span class=\"s\">f\"{exc.mahsulot} omborda qolmagan\"</span>})</code></td><td><code>JSONResponse</code> — javobni to'liq o'zimiz yasaymiz: status kodi va tana. Bu yerda <code>detail</code> kaliti yo'q — format bizning qo'limizda.</td></tr><tr><td>23</td><td><code><span class=\"k\">raise</span> TugaganXato(nom)</code></td><td>Endpoint faqat biznes istisnosini ko'taradi; HTTP'ga aylantirish — handler'ning ishi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /savat/olma\n← 200\n{\"qoshildi\": \"olma\"}\n\n→ POST /savat/anor\n← 409\n{\"kod\": \"TUGAGAN\", \"xabar\": \"anor omborda qolmagan\"}</pre></details>\n<h2>422 formatini o'zgartirish</h2>\n<p>FastAPI'ning standart 422 javobi batafsil, lekin ba'zan frontend boshqa format kutadi. Tekshiruv xatosi — <code>RequestValidationError</code> istisnosi, unga ham handler yozish mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.exceptions <span class=\"k\">import</span> RequestValidationError\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n\napp = FastAPI()\n\n\n@app.exception_handler(RequestValidationError)\n<span class=\"k\">async</span> <span class=\"k\">def</span> tekshiruv_handler(request: Request, exc: RequestValidationError):\n    maydonlar = [<span class=\"s\">\".\"</span>.join(<span class=\"t\">str</span>(q) <span class=\"k\">for</span> q <span class=\"k\">in</span> xato[<span class=\"s\">\"loc\"</span>][1:]) <span class=\"k\">for</span> xato <span class=\"k\">in</span> exc.errors()]\n    <span class=\"k\">return</span> JSONResponse(status_code=422, content={<span class=\"s\">\"xato\"</span>: <span class=\"s\">\"Ma'lumot noto'g'ri\"</span>, <span class=\"s\">\"maydonlar\"</span>: maydonlar})\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>, sahifa: <span class=\"t\">int</span> = 1):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid, <span class=\"s\">\"sahifa\"</span>: sahifa}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>maydonlar = [<span class=\"s\">\".\"</span>.join(<span class=\"t\">str</span>(q) <span class=\"k\">for</span> q <span class=\"k\">in</span> xato[<span class=\"s\">\"loc\"</span>][1:]) <span class=\"k\">for</span> xato <span class=\"k\">in</span> exc.errors()]</code></td><td><code>exc.errors()</code> — standart xatolar ro'yxati (<code>type</code>, <code>loc</code>, <code>msg</code>...). <code>loc[1:]</code> — manbani (<code>path</code>, <code>query</code>) tashlab, maydon yo'lini nuqta bilan birlashtiramiz.</td></tr><tr><td>11</td><td><code><span class=\"k\">return</span> JSONResponse(status_code=422, content={<span class=\"s\">\"xato\"</span>: <span class=\"s\">\"Ma'lumot noto'g'ri\"</span>, <span class=\"s\">\"maydonlar\"</span>: maydonlar})</code></td><td>Yangi, soddalashtirilgan format. U butun ilovadagi barcha endpoint'larga ta'sir qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/abc?sahifa=x\n← 422\n{\"xato\": \"Ma'lumot noto'g'ri\", \"maydonlar\": [\"kid\", \"sahifa\"]}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> 422 formatini o'zgartirishdan oldin o'ylab ko'ring: standart format FastAPI hujjatida va <code>/docs</code> da tasvirlangan, ko'plab vositalar uni tushunadi. O'zgartirsangiz, frontend bilan kelishib oling va yangi formatni hujjatlang.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Vazifa</th><th>Yechim</th></tr></thead><tbody><tr><td>Endpoint'dan xato qaytarish</td><td><code>raise HTTPException(status_code=404, detail=...)</code></td></tr><tr><td>Mashina uchun xato kodi</td><td><code>detail={\"kod\": \"...\", \"xabar\": \"...\"}</code></td></tr><tr><td>Xato javobiga sarlavha</td><td><code>HTTPException(..., headers={...})</code></td></tr><tr><td>Biznes istisnolari</td><td>O'z klassi + <code>@app.exception_handler(Klass)</code></td></tr><tr><td>422 formatini o'zgartirish</td><td><code>@app.exception_handler(RequestValidationError)</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"26.2\"><div class=\"card\"><b>🦄 Simulyator:</b> GET /unicorns/<input id=\"x2n\" value=\"yolo\" style=\"width:90px\" oninput=\"er2()\"> <small>(\"yolo\" ni sinab ko'ring)</small>\n<div id=\"x2e\" style=\"font-size:40px;min-height:50px;transition:transform .4s\"></div>\n<pre id=\"x2o\" style=\"min-height:90px\"></pre></div></div>\n<div data-sim=\"26.3\"><div class=\"card\"><b>🧪 Simulyator:</b> GET /items/<input id=\"x3i\" value=\"foo\" style=\"width:80px\" oninput=\"er3()\"> (<code>item_id: int</code>)\nrejim: <select id=\"x3m\" onchange=\"er3()\"><option value=\"d\">default (422 JSON)</option><option value=\"p\">plain text (400)</option><option value=\"b\">body bilan (422)</option></select>\n<pre id=\"x3o\" style=\"min-height:130px\"></pre><small>Xato matnlari taxminiy.</small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>O'z istisnolaringizni bir marta HTTP javobiga aylantiring — biznes kodi HTTP'dan mustaqil qoladi.</li><li><code>RequestValidationError</code> handler'i 422 formatini butun ilova uchun o'zgartiradi.</li><li>Kutilmagan xatolar baribir 500 bo'ladi — ularni loglarda kuzating (51-mavzu).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "O'z istisnongiz uchun javob yasaydigan dekorator? (<code>@app....(Klass)</code>)"
+  },
+  {
+   "q": "Tekshiruv (422) xatosi qaysi istisno klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "O'z istisno klassini HTTP javobiga aylantirish?",
+   "options": [
+    "Middleware majburiy",
+    "Mumkin emas",
+    "<code>@app.exception_handler(Klass)</code>",
+    "<code>try/except</code> har endpoint'da"
+   ]
+  },
+  {
+   "q": "Handler qanday javob qaytaradi?",
+   "options": [
+    "<code>HTTPException</code>",
+    "<code>JSONResponse(status_code=..., content=...)</code>",
+    "Lug'at",
+    "Matn"
+   ]
+  },
+  {
+   "q": "<code>RequestValidationError</code> handler'i nimaga ta'sir qiladi?",
+   "options": [
+    "Faqat 500 ga",
+    "Hech narsaga",
+    "Faqat bitta endpoint'ga",
+    "Butun ilovadagi barcha 422 javoblarga"
+   ]
+  },
+  {
+   "q": "Biznes istisnosi nega HTTP bilmasligi kerak?",
+   "options": [
+    "Tezlik",
+    "Farqi yo'q",
+    "Biznes kodi veb qatlamdan mustaqil va qayta ishlatiladigan bo'lsin",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Handler yozilmagan kutilmagan xato?",
+   "options": [
+    "500",
+    "404",
+    "422",
+    "200"
+   ]
+  }
+ ]
+}

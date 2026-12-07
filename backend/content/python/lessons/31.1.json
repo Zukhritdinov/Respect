@@ -1,0 +1,74 @@
+{
+ "id": "31.1",
+ "topic": 31,
+ "title": "async, await va vazifalar",
+ "html": "<p>Dastur serverdan javob <b>kutayotganda</b> hech narsa qilmay turadi. <code>asyncio</code> shu kutish vaqtida boshqa ishni bajarish imkonini beradi. FastAPI va aiogram (Telegram bot) shunga qurilgan.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bitta oshpaz: qozon qaynaguncha salat to'g'raydi. Ikkita odam kerak emas — <b>kutishdan</b> foydalandi.</div>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> taom(nom, sekund):\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"boshlandi\"</span>)\n    <span class=\"k\">await</span> asyncio.sleep(sekund)\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"tayyor\"</span>)\n    <span class=\"k\">return</span> nom.upper()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    boshi = time.perf_counter()\n    natija = <span class=\"k\">await</span> asyncio.gather(taom(<span class=\"s\">\"osh\"</span>, 0.2), taom(<span class=\"s\">\"salat\"</span>, 0.05), taom(<span class=\"s\">\"choy\"</span>, 0.1))\n    <span class=\"t\">print</span>(natija, <span class=\"s\">\"0.3 dan tez:\"</span>, time.perf_counter() - boshi &lt; 0.3)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> taom(nom, sekund):</code></td><td><code>async def</code> — <b>korutina</b> funksiya. Chaqirilganda bajarilmaydi, korutina obyektini beradi.</td></tr><tr><td>7</td><td><code><span class=\"k\">await</span> asyncio.sleep(sekund)</code></td><td><code>await</code> — \"kutyapman, boshqalar ishlasin\". <code>asyncio.sleep</code> — kutishning o'rinbosari (tarmoq, baza).</td></tr><tr><td>14</td><td><code>natija = <span class=\"k\">await</span> asyncio.gather(taom(<span class=\"s\">\"osh\"</span>, 0.2), taom(<span class=\"s\">\"salat\"</span>, 0.05), taom(<span class=\"s\">\"choy\"</span>, 0.1))</code></td><td><code>gather</code> uchalasini birga boshlaydi. Natijalar <b>yozilgan</b> tartibda qaytadi, tayyor bo'lgan tartibda emas.</td></tr><tr><td>18</td><td><code>asyncio.run(main())</code></td><td>Asinxron dunyoning eshigi: bir marta chaqiriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">osh boshlandi\nsalat boshlandi\nchoy boshlandi\nsalat tayyor\nchoy tayyor\nosh tayyor\n['OSH', 'SALAT', 'CHOY'] 0.3 dan tez: True</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>time.sleep()</code> va <code>requests.get()</code> <code>async</code> ichida <b>hammani</b> to'xtatadi. <code>await asyncio.sleep()</code> va async kutubxonalar (<code>httpx.AsyncClient</code>) ishlating. Batafsil — FastAPI kursining 2-mavzusi.</div>\n<h2>Ketma-ket await — birga emas</h2>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> sorov(n):\n    <span class=\"k\">await</span> asyncio.sleep(0.1)\n    <span class=\"k\">return</span> n * n\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    t = time.perf_counter()\n    a = [<span class=\"k\">await</span> sorov(i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\n    ketma_ket = time.perf_counter() - t\n\n    t = time.perf_counter()\n    <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.TaskGroup() <span class=\"k\">as</span> guruh:\n        vazifalar = [guruh.create_task(sorov(i)) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\n    birga = time.perf_counter() - t\n    <span class=\"t\">print</span>(a, [v.result() <span class=\"k\">for</span> v <span class=\"k\">in</span> vazifalar], <span class=\"s\">\"birga kamida 2 baravar tez:\"</span>, ketma_ket &gt; 2 * birga)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>a = [<span class=\"k\">await</span> sorov(i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]</code></td><td>Har biri tugagach keyingisi boshlanadi: 0.3 soniya.</td></tr><tr><td>16</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.TaskGroup() <span class=\"k\">as</span> guruh:</code></td><td><code>TaskGroup</code> (3.11+): ichida boshlangan hamma vazifalar <code>with</code> tugaguncha kutiladi.</td></tr><tr><td>17</td><td><code>vazifalar = [guruh.create_task(sorov(i)) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]</code></td><td><code>create_task</code> — vazifani <b>darrov</b> fonda boshlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 1, 4] [0, 1, 4] birga kamida 2 baravar tez: True</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>async def</code> + <code>await</code>; kirish eshigi — <code>asyncio.run(main())</code>.</li><li>Ketma-ket <code>await</code> — navbat; <code>gather</code>/<code>TaskGroup</code> — birga.</li><li>Bloklovchi kod hammani to'xtatadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Korutinani kutish kalit so'zi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> asyncio\n<span class=\"k\">async</span> <span class=\"k\">def</span> f(): <span class=\"k\">return</span> 5\n<span class=\"t\">print</span>(asyncio.run(f()))</pre>"
+  },
+  {
+   "q": "Bir nechtasini birga kutuvchi <code>asyncio</code> funksiyasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>async def f()</code> ni <code>f()</code> deb chaqirish?",
+   "options": [
+    "Xato",
+    "None",
+    "Natija",
+    "Korutina obyekti"
+   ]
+  },
+  {
+   "q": "asyncio nimani tezlashtiradi?",
+   "options": [
+    "Hisoblashni",
+    "Hammasini",
+    "Kutishni",
+    "Diskni"
+   ]
+  },
+  {
+   "q": "<code>async</code> ichida <code>time.sleep(5)</code>?",
+   "options": [
+    "Tezroq",
+    "Faqat shu",
+    "Hamma vazifa to'xtaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>gather</code> natijalari tartibi?",
+   "options": [
+    "Yozilgan tartibda",
+    "Tasodifiy",
+    "Tugash tartibida",
+    "Teskari"
+   ]
+  },
+  {
+   "q": "Ketma-ket uch <code>await</code> (har biri 1 s)?",
+   "options": [
+    "9 s",
+    "0",
+    "~3 s",
+    "~1 s"
+   ]
+  },
+  {
+   "q": "<code>create_task</code> qachon boshlaydi?",
+   "options": [
+    "Oxirida",
+    "Hech qachon",
+    "await da",
+    "Darrov (fonda)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "23.7",
+ "topic": 23,
+ "title": "Klass nomi bo'yicha qidirish",
+ "html": "<div class=\"theory\"><p><code>document.getElementsByClassName('www')</code> — shu klassli elementlar (nuqtasiz!). U ham \"jonli\" to'plam.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. getElementsByClassName</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"www\"</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"www\"</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.getElementsByClassName(<span class=\"s\">'www'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {\n  elem.style.color = <span class=\"s\">'green'</span>;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p class=\\&quot;www\\&quot;&gt;1&lt;/p&gt;\\n&lt;p class=\\&quot;www\\&quot;&gt;2&lt;/p&gt;\\n&lt;p&gt;3&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elems = document.getElementsByClassName(&#x27;www&#x27;);\\nfor (let elem of elems) {\\n  elem.style.color = &#x27;green&#x27;;\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>price</code> klassli elementlardagi sonlar yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;span</span> <span class=\"t\">class</span>=<span class=\"s\">\"price\"</span><span class=\"k\">&gt;</span>100<span class=\"k\">&lt;/span</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;span</span> <span class=\"t\">class</span>=<span class=\"s\">\"price\"</span><span class=\"k\">&gt;</span>250<span class=\"k\">&lt;/span</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;span</span> <span class=\"t\">class</span>=<span class=\"s\">\"price\"</span><span class=\"k\">&gt;</span>50<span class=\"k\">&lt;/span</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> el <span class=\"k\">of</span> document.getElementsByClassName(<span class=\"s\">'price'</span>)) {\n  sum += Number(el.textContent);\n}\nconsole.log(sum);   <span class=\"c\">// 400</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;span class=\\&quot;price\\&quot;&gt;100&lt;/span&gt;\\n&lt;span class=\\&quot;price\\&quot;&gt;250&lt;/span&gt;\\n&lt;span class=\\&quot;price\\&quot;&gt;50&lt;/span&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = 0;\\nfor (let el of document.getElementsByClassName(&#x27;price&#x27;)) {\\n  sum += Number(el.textContent);\\n}\\nconsole.log(sum);   // 400&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>getElementsByClassName('www')</code> da nuqta yoziladimi?",
+   "options": [
+    "Ha",
+    "Faqat bir klassda",
+    "Ixtiyoriy",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Bu to'plam jonlimi?",
+   "options": [
+    "Ha",
+    "Faqat id da",
+    "Yo'q",
+    "Faqat birinchi chaqiruvda"
+   ]
+  },
+  {
+   "q": "<code>getElementsByClassName('.www')</code> natijasi?",
+   "options": [
+    "Bo'sh to'plam",
+    "www klassli elementlar",
+    "Xato",
+    "<code>null</code>"
+   ]
+  },
+  {
+   "q": "Shu klassli hamma elementni yashil qilish?",
+   "options": [
+    "<code>elems.style.color</code>",
+    "<code>elems.green()</code>",
+    "Sikl bilan <code>elem.style.color = 'green'</code>",
+    "CSS siz iloji yo'q"
+   ]
+  },
+  {
+   "q": "querySelectorAll('.www') bilan farqi?",
+   "options": [
+    "querySelectorAll jonli",
+    "Biri id bo'yicha",
+    "Jonli va statik",
+    "Farqi yo'q"
+   ]
+  }
+ ],
+ "source_n": 391
+}

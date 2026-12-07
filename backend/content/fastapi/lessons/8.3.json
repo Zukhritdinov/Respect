@@ -1,0 +1,62 @@
+{
+ "id": "8.3",
+ "topic": 8,
+ "title": "Xavfsiz sahifalash va mavzu xulosasi",
+ "html": "<p>5.4-darsda ochiq qolgan muammoni eslang: <code>limit=-1</code> xatosiz qabul qilinib, g'alati natija berardi, <code>limit=1000000</code> esa serverni ortiqcha yuklashi mumkin edi. Endi chegaralar bilan buni tuzatamiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path, Query\n\napp = FastAPI()\n\nBAHOLAR = {1: [5, 4, 5, 3, 5, 4], 2: [3, 4]}\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}/baholar\"</span>)\n<span class=\"k\">def</span> baholar(\n    kitob_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)],\n    skip: Annotated[<span class=\"t\">int</span>, Query(ge=0)] = 0,\n    limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=100)] = 3,\n):\n    royxat = BAHOLAR.get(kitob_id, [])\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"baholar\"</span>: royxat[skip : skip + limit], <span class=\"s\">\"jami\"</span>: <span class=\"t\">len</span>(royxat)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>skip: Annotated[<span class=\"t\">int</span>, Query(ge=0)] = 0,</code></td><td><code>skip</code> manfiy bo'lmasin: <code>ge=0</code>.</td></tr><tr><td>14</td><td><code>limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=100)] = 3,</code></td><td><code>limit</code> kamida 1, ko'pi bilan 100. Yuqori chegara — serverni himoya qilish: hech kim bitta so'rovda million yozuv so'ray olmaydi.</td></tr><tr><td>17</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"baholar\"</span>: royxat[skip : skip + limit], <span class=\"s\">\"jami\"</span>: <span class=\"t\">len</span>(royxat)}</code></td><td>Javobga <code>jami</code> ham qo'shildi — frontend nechta sahifa borligini hisoblashi uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/1/baholar\n← 200\n{\"kitob_id\": 1, \"baholar\": [5, 4, 5], \"jami\": 6}\n\n→ GET /kitoblar/1/baholar?skip=3\n← 200\n{\"kitob_id\": 1, \"baholar\": [3, 5, 4], \"jami\": 6}\n\n→ GET /kitoblar/1/baholar?limit=-1\n← 422\n{\"detail\": [{\"type\": \"greater_than_equal\", \"loc\": [\"query\", \"limit\"], \"msg\": \"Input should be greater than or equal to 1\", \"input\": \"-1\", \"ctx\": {\"ge\": 1}}]}\n\n→ GET /kitoblar/1/baholar?limit=500\n← 422\n{\"detail\": [{\"type\": \"less_than_equal\", \"loc\": [\"query\", \"limit\"], \"msg\": \"Input should be less than or equal to 100\", \"input\": \"500\", \"ctx\": {\"le\": 100}}]}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Yuqori chegara (<code>le=100</code>) — kichik, lekin muhim xavfsizlik chorasi. Usiz bitta yomon niyatli so'rov butun bazani o'qishga majbur qilishi mumkin. Real loyihalarda deyarli har bir ro'yxat endpoint'ida shunday chegara bo'ladi.</div>\n<h2>Mavzu xulosasi (7–8-mavzular)</h2>\n<table><thead><tr><th>Qoida</th><th>Tur</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Uzunlik</td><td><code>str</code></td><td><code>Query(min_length=3, max_length=50)</code></td></tr><tr><td>Andoza</td><td><code>str</code></td><td><code>Query(pattern=r\"^...$\")</code> (<code>regex=</code> emas)</td></tr><tr><td>Son chegarasi</td><td><code>int</code>, <code>float</code></td><td><code>Path(ge=1)</code>, <code>Query(gt=0, le=100)</code></td></tr><tr><td>Ro'yxat</td><td><code>list[...]</code></td><td><code>Annotated[list[str], Query()]</code></td></tr><tr><td>Hujjat</td><td>har qanday</td><td><code>title=</code>, <code>description=</code>, <code>deprecated=True</code></td></tr><tr><td>Boshqa nom</td><td>har qanday</td><td><code>Query(alias=\"nom-chiziqcha\")</code></td></tr><tr><td>O'z qoidangiz</td><td>har qanday</td><td><code>Annotated[str, AfterValidator(funksiya)]</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"8.5\"><div class=\"card\"><b>🧪 Simulyator.</b> PUT /books/<input id=\"np_b\" type=\"number\" value=\"7\" oninput=\"npA()\" style=\"width:70px\">/rate?stars=<input id=\"np_s\" type=\"number\" value=\"4\" oninput=\"npA()\" style=\"width:60px\">\n<pre id=\"np_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ro'yxat endpoint'larida <code>skip: ge=0</code> va <code>limit: ge=1, le=...</code> — standart amaliyot.</li><li><code>Path()</code> va <code>Query()</code> bir xil argumentlarni qabul qiladi; farqi — qaysi manbaga tegishli.</li><li>Keyingi mavzuda ko'p query parametrlarini bitta Pydantic modeliga yig'ishni o'rganamiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>limit</code> ko'pi bilan 100 bo'lishi uchun qaysi argument? (<code>...=100</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=50)] = 10): <span class=\"k\">return</span> limit\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?limit=50\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>limit</code> ga yuqori chegara qo'yiladi?",
+   "options": [
+    "Tezlik uchun ahamiyatsiz",
+    "Serverni haddan tashqari katta so'rovlardan himoya qilish uchun",
+    "Hujjat chiroyli bo'lishi uchun",
+    "Majburiy talab"
+   ]
+  },
+  {
+   "q": "<code>skip: Annotated[int, Query(ge=0)]</code> va <code>?skip=-5</code>?",
+   "options": [
+    "422",
+    "200, skip=-5",
+    "200, skip=0",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>Path()</code> va <code>Query()</code> farqi?",
+   "options": [
+    "Qaysi manbaga tegishli ekanida; argumentlari deyarli bir xil",
+    "Farqi yo'q, bir xil narsa",
+    "Path faqat matn uchun",
+    "Query son chegarasini bilmaydi"
+   ]
+  },
+  {
+   "q": "Javobga <code>jami</code> qo'shish nega foydali?",
+   "options": [
+    "Frontend sahifalar sonini hisoblaydi",
+    "Tezlik uchun",
+    "Xatolarni yashiradi",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>limit=0</code> va <code>Query(ge=1)</code> — natija?",
+   "options": [
+    "200, limit=1",
+    "500",
+    "422 greater_than_equal",
+    "200, bo'sh ro'yxat"
+   ]
+  }
+ ]
+}

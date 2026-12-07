@@ -1,0 +1,65 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "pattern va majburiy parametrlar",
+ "html": "<p>Uzunlik yetmaydi, matnning <b>ko'rinishi</b> ham muhim bo'lgan holatlar bor: telefon raqami, mahsulot kodi, faqat kichik lotin harflari. Buning uchun <code>pattern</code> argumentiga <b>muntazam ifoda</b> (regular expression, regex) beriladi (Python kursi, 23-mavzu).</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/mahsulot\"</span>)\n<span class=\"k\">def</span> mahsulot(kod: Annotated[<span class=\"t\">str</span>, Query(pattern=<span class=\"s\">r\"^[A-Z]{2}-\\d{3}$\"</span>)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kod\"</span>: kod}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> mahsulot(kod: Annotated[<span class=\"t\">str</span>, Query(pattern=<span class=\"s\">r\"^[A-Z]{2}-\\d{3}$\"</span>)]):</code></td><td>Andoza: <code>^</code> — boshi, <code>[A-Z]{2}</code> — ikkita katta harf, <code>-</code> — chiziqcha, <code>\\d{3}</code> — uchta raqam, <code>$</code> — oxiri. <code>r\"...\"</code> — xom satr, <code>\\</code> belgisi o'zgarmasin uchun. Standart qiymat yo'q — demak parametr <b>majburiy</b>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /mahsulot?kod=AB-123\n← 200\n{\"kod\": \"AB-123\"}\n\n→ GET /mahsulot?kod=ab-123\n← 422\n{\"detail\": [{\"type\": \"string_pattern_mismatch\", \"loc\": [\"query\", \"kod\"], \"msg\": \"String should match pattern '^[A-Z]{2}-\\\\d{3}$'\", \"input\": \"ab-123\", \"ctx\": {\"pattern\": \"^[A-Z]{2}-\\\\d{3}$\"}}]}\n\n→ GET /mahsulot\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"query\", \"kod\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Xato xabarida <code>\\\\d</code> ko'rinishi sizni chalg'itmasin: JSON ichida <code>\\</code> belgisining o'zi <code>\\\\</code> deb yoziladi. Andoza aslida <code>^[A-Z]{2}-\\d{3}$</code>.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>^</code> va <code>$</code> ni unutmang. Ularsiz <code>[A-Z]{2}-\\d{3}</code> andozasi <code>xxAB-123yy</code> ga ham mos keladi, chunki andoza matnning <b>istalgan joyidan</b> topilsa yetarli.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eski kodlarda <code>Query(regex=\"...\")</code> uchraydi. Bu argument <b>eskirgan</b>: FastAPI hozir ham uni qabul qiladi, lekin \"<code>regex</code> has been deprecated, please use <code>pattern</code> instead\" ogohlantirishini chiqaradi. Bundan ham xavflisi: SQLModel'ning <code>Field(regex=...)</code> argumenti umuman tekshirmaydi — jimgina e'tiborsiz qoldiriladi (42-mavzuda ko'ramiz). Har doim <code>pattern=</code> yozing.</div>\n<h2>Majburiy parametr: eski <code>...</code> belgisi</h2>\n<p>Ba'zi darsliklarda majburiy parametr <code>Query(default=...)</code> yoki <code>Query(...)</code> deb yozilgan — bu yerda <code>...</code> (Ellipsis) \"standart qiymat yo'q\" degani. <code>Annotated</code> bilan bunga hojat yo'q: standart qiymat yozmaslikning o'zi yetarli.</p>\n<table><thead><tr><th>Maqsad</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Majburiy</td><td><code>kod: Annotated[str, Query(pattern=...)]</code></td></tr><tr><td>Ixtiyoriy (<code>None</code>)</td><td><code>kod: Annotated[str | None, Query(pattern=...)] = None</code></td></tr><tr><td>Standart qiymatli</td><td><code>kod: Annotated[str, Query(pattern=...)] = \"AA-000\"</code></td></tr><tr><td>Majburiy, lekin <code>None</code> ham ruxsat</td><td><code>kod: Annotated[str | None, Query()]</code> — mijoz parametrni yuborishi shart</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"7.3\"><div class=\"card\"><b>🧪 Validatsiya laboratoriyasi</b><br>\n<code>q</code> qiymati: <input id=\"lq\" value=\"fixedquery\" size=\"14\" oninput=\"vl()\"> min_length: <input id=\"lmin\" type=\"number\" value=\"3\" style=\"width:60px\" oninput=\"vl()\"> max_length: <input id=\"lmax\" type=\"number\" value=\"50\" style=\"width:60px\" oninput=\"vl()\"><br>\npattern: <select id=\"lpat\" onchange=\"vl()\"><option value=\"\">(yo'q)</option><option value=\"^fixedquery$\">^fixedquery$</option><option value=\"^[a-z]+$\">^[a-z]+$</option></select>\n<div class=\"chips\"><span onclick=\"$('#lq').value='ab';vl()\">ab</span><span onclick=\"$('#lq').value='fixedquery';vl()\">fixedquery</span><span onclick=\"$('#lq').value='fixedquery2';vl()\">fixedquery2</span><span onclick=\"$('#lq').value='x'.repeat(51);vl()\">51 ta x</span></div>\n<pre id=\"lo\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"7.4\"><div class=\"card\"><b>🧪 Simulyator:</b> imzoni tanlang<br>\n<select id=\"sm\" onchange=\"sv()\"><option value=\"opt\">Annotated[str | None, Query(min_length=3)] = None</option><option value=\"def\">Annotated[str, Query(min_length=3)] = \"fixedquery\"</option><option value=\"req\">Annotated[str, Query(min_length=3)]  (majburiy)</option><option value=\"reqn\">Annotated[str | None, Query(min_length=3)]  (default yo'q)</option></select><br>\n<code>GET </code><input id=\"su\" value=\"/items/?q=abc\" size=\"30\" oninput=\"sv()\">\n<div class=\"chips\"><span onclick=\"$('#su').value='/items/';sv()\">(q yo'q)</span><span onclick=\"$('#su').value='/items/?q=';sv()\">?q=</span><span onclick=\"$('#su').value='/items/?q=None';sv()\">?q=None</span><span onclick=\"$('#su').value='/items/?q=ab';sv()\">?q=ab</span><span onclick=\"$('#su').value='/items/?q=abc';sv()\">?q=abc</span></div>\n<pre id=\"so\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>pattern=r\"^...$\"</code> — matn ko'rinishini muntazam ifoda bilan tekshirish.</li><li><code>^</code> va <code>$</code> — butun matn andozaga mos kelishi uchun.</li><li><code>regex=</code> eskirgan; SQLModel'da esa umuman ishlamaydi — faqat <code>pattern=</code>.</li><li>Majburiylikni standart qiymatning yo'qligi belgilaydi; <code>...</code> ga hojat yo'q.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Matnni muntazam ifoda bilan tekshiradigan <code>Query</code> argumenti nomi? (yangi nom)"
+  },
+  {
+   "q": "Andozada \"matn boshi\" qaysi belgi bilan belgilanadi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(t: Annotated[<span class=\"t\">str</span>, Query(pattern=<span class=\"s\">r\"^\\d+$\"</span>)]): <span class=\"k\">return</span> t\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?t=12a\"</span>).json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"type\"</span>])</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Query(regex=\"^a\")</code> bugun?",
+   "options": [
+    "Ishlaydi, lekin eskirgan — <code>pattern</code> ishlatish kerak",
+    "Asosiy usul",
+    "Xato beradi",
+    "Tekshirmaydi"
+   ]
+  },
+  {
+   "q": "<code>pattern=r\"[0-9]{3}\"</code> (^ va $ siz) — <code>\"ab123cd\"</code> o'tadimi?",
+   "options": [
+    "422 missing",
+    "Ha, chunki andoza matn ichida topiladi",
+    "Yo'q",
+    "Faqat raqamlar bo'lsa"
+   ]
+  },
+  {
+   "q": "<code>kod: Annotated[str, Query(pattern=...)]</code> (standart qiymatsiz) — berilmasa?",
+   "options": [
+    "422 missing",
+    "Bo'sh matn",
+    "None",
+    "200"
+   ]
+  },
+  {
+   "q": "SQLModel <code>Field(regex=...)</code> bilan nima bo'ladi?",
+   "options": [
+    "To'g'ri tekshiradi",
+    "Tekshiruv jimgina ishlamaydi",
+    "422 qaytaradi",
+    "Server ishga tushmaydi"
+   ]
+  },
+  {
+   "q": "<code>Query(...)</code> dagi <code>...</code> nimani anglatadi?",
+   "options": [
+    "Xato",
+    "Ro'yxat",
+    "Istalgan qiymat",
+    "Standart qiymat yo'q — majburiy (eski yozuv)"
+   ]
+  }
+ ]
+}

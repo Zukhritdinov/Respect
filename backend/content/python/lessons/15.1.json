@@ -1,0 +1,74 @@
+{
+ "id": "15.1",
+ "topic": 15,
+ "title": "lambda — bir qatorli funksiya",
+ "html": "<p>Ba'zan funksiya <b>bir marta</b>, bir joyda kerak bo'ladi. Uning uchun <code>def</code> yozib, nom o'ylash ortiqcha. <code>lambda</code> — nomsiz, bir qatorli funksiya.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Mehmonga yo'l ko'rsatish uchun rasmiy qo'llanma yozmaysiz, qog'oz parchasiga ikki og'iz yozib berasiz. <code>lambda</code> — o'sha qog'oz parchasi.</div>\n<pre><span class=\"k\">def</span> kvadrat(x):\n    <span class=\"k\">return</span> x * x\n\n\nkvadrat2 = <span class=\"k\">lambda</span> x: x * x\n<span class=\"t\">print</span>(kvadrat(5), kvadrat2(5))\n<span class=\"t\">print</span>((<span class=\"k\">lambda</span> a, b=10: a + b)(3))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>kvadrat2 = <span class=\"k\">lambda</span> x: x * x</code></td><td><code>lambda parametrlar: ifoda</code>. <code>return</code> yozilmaydi — ifoda natijasi o'zi qaytadi. (Bu yerda solishtirish uchun nomladik; aslida nom kerak bo'lsa <code>def</code> yozing.)</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>((<span class=\"k\">lambda</span> a, b=10: a + b)(3))</code></td><td>Standart qiymat ham bo'ladi. Qavsga olib, darrov chaqirdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">25 25\n13</pre></details>\n<h2>Asl joyi: key=</h2>\n<pre>talabalar = [(<span class=\"s\">\"Lola\"</span>, 92), (<span class=\"s\">\"Ali\"</span>, 85), (<span class=\"s\">\"Bek\"</span>, 92)]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[1]))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(talabalar, key=<span class=\"k\">lambda</span> t: (-t[1], t[0])))\n<span class=\"t\">print</span>(<span class=\"t\">max</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[1])[0])\nsozlar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"Anor\"</span>, <span class=\"s\">\"banan\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(sozlar, key=<span class=\"k\">lambda</span> s: s[-1]), <span class=\"t\">min</span>(sozlar, key=<span class=\"k\">lambda</span> s: s.lower()))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[1]))</code></td><td>Har juftlikdan ballini oladi — ball bo'yicha saralash.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(talabalar, key=<span class=\"k\">lambda</span> t: (-t[1], t[0])))</code></td><td><b>Ikki mezon</b>: kalit — tuple. Avval ball (manfiy — kamayish tartibida), teng bo'lsa ism bo'yicha.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">max</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[1])[0])</code></td><td>Eng yuqori balli talaba. Teng bo'lsa — birinchisi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(sozlar, key=<span class=\"k\">lambda</span> s: s[-1]), <span class=\"t\">min</span>(sozlar, key=<span class=\"k\">lambda</span> s: s.lower()))</code></td><td>Oxirgi harf bo'yicha; keyin katta-kichik harfga qaramay eng kichigi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[('Ali', 85), ('Lola', 92), ('Bek', 92)]\n[('Bek', 92), ('Lola', 92), ('Ali', 85)]\nLola\n['olma', 'banan', 'Anor'] Anor</pre></details>\n<h2>Shart va funksiyalar jadvali</h2>\n<pre>amallar = {\n    <span class=\"s\">\"+\"</span>: <span class=\"k\">lambda</span> a, b: a + b,\n    <span class=\"s\">\"-\"</span>: <span class=\"k\">lambda</span> a, b: a - b,\n    <span class=\"s\">\"/\"</span>: <span class=\"k\">lambda</span> a, b: a / b <span class=\"k\">if</span> b <span class=\"k\">else</span> <span class=\"s\">\"nolga bo'lib bo'lmaydi\"</span>,\n}\n<span class=\"k\">for</span> ifoda <span class=\"k\">in</span> [<span class=\"s\">\"6 + 3\"</span>, <span class=\"s\">\"6 - 3\"</span>, <span class=\"s\">\"6 / 0\"</span>]:\n    a, amal, b = ifoda.split()\n    <span class=\"t\">print</span>(ifoda, <span class=\"s\">\"=\"</span>, amallar[amal](<span class=\"t\">int</span>(a), <span class=\"t\">int</span>(b)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>amallar = {</code></td><td>Belgi → funksiya. Uzun <code>if/elif</code> zanjiri o'rniga lug'at (6.2).</td></tr><tr><td>4</td><td><code><span class=\"s\">\"/\"</span>: <span class=\"k\">lambda</span> a, b: a / b <span class=\"k\">if</span> b <span class=\"k\">else</span> <span class=\"s\">\"nolga bo'lib bo'lmaydi\"</span>,</code></td><td>Lambda ichida qisqa shart (6.3) ishlatish mumkin. <code>if</code> bloki esa mumkin emas.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(ifoda, <span class=\"s\">\"=\"</span>, amallar[amal](<span class=\"t\">int</span>(a), <span class=\"t\">int</span>(b)))</code></td><td>Lug'atdan funksiyani oldik va darrov chaqirdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">6 + 3 = 9\n6 - 3 = 3\n6 / 0 = nolga bo'lib bo'lmaydi</pre></details>\n<h2>Cheklovlari</h2>\n<p class=\"ex-title\">🧪 Lambda ichida buyruq yozib bo'lmaydi</p>\n<pre>f = <span class=\"k\">lambda</span> x: <span class=\"k\">return</span> x</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>f = <span class=\"k\">lambda</span> x: <span class=\"k\">return</span> x</code></td><td>Lambda tanasi faqat bitta <b>ifoda</b>. <code>return</code>, <code>if:</code> bloki, <code>for:</code>, <code>=</code> — buyruqlar, ular sig'maydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    f = lambda x: return x\n                  ^^^^^^\nSyntaxError: invalid syntax</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Qoida: bir qarashda tushunilmasa yoki ikki joyda kerak bo'lsa — <code>def</code>. Tayyor funksiya bo'lsa, lambda kerak emas: <code>key=lambda s: len(s)</code> emas, <code>key=len</code>.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>lambda x: ifoda</code> — nomsiz kichik funksiya.</li><li>Asl joyi — <code>key=</code> kabi argumentlar.</li><li>Ikki mezon: <code>key=lambda t: (-t[1], t[0])</code>.</li><li>Faqat bitta ifoda; murakkab bo'lsa — <code>def</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print((lambda x: x * 3)(4))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(sorted([3, -5, 1], key=lambda x: abs(x)))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(max([\"a\", \"ccc\", \"bb\"], key=lambda s: len(s)))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>lambda</code> tanasi nima bo'lishi mumkin?",
+   "options": [
+    "Bitta ifoda",
+    "Sikl",
+    "Bir nechta qator",
+    "return"
+   ]
+  },
+  {
+   "q": "<code>key=lambda t: (-t[1], t[0])</code>?",
+   "options": [
+    "Faqat ism",
+    "Ikkalasi o'sish",
+    "Ball kamayish, ism o'sish",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>key=lambda s: len(s)</code> o'rniga?",
+   "options": [
+    "key=s.len",
+    "key=\"len\"",
+    "key=len()",
+    "key=len"
+   ]
+  },
+  {
+   "q": "Lambda'ni nomlash kerak bo'lsa?",
+   "options": [
+    "Taqiqlangan",
+    "Shart",
+    "def yozgan ma'qul",
+    "global kerak"
+   ]
+  },
+  {
+   "q": "<code>(lambda: 7)()</code>?",
+   "options": [
+    "Xato",
+    "7",
+    "lambda",
+    "None"
+   ]
+  },
+  {
+   "q": "Lambda ichida <code>if</code>?",
+   "options": [
+    "Faqat elif",
+    "Mumkin emas",
+    "Faqat qisqa shart (a if s else b)",
+    "Blok"
+   ]
+  }
+ ]
+}

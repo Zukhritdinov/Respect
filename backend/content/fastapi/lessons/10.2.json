@@ -1,0 +1,62 @@
+{
+ "id": "10.2",
+ "topic": 10,
+ "title": "Bir nechta body parametri",
+ "html": "<p>Bitta so'rovda ikki xil ma'lumot kerak bo'lsin: mahsulot va uni qo'shayotgan sotuvchi. Ikkalasi uchun alohida model yozib, ikkalasini ham parametr qilamiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n<span class=\"k\">class</span> Sotuvchi(BaseModel):\n    ism: <span class=\"t\">str</span>\n    dokon: <span class=\"t\">str</span>\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> qosh(mahsulot: Mahsulot, sotuvchi: Sotuvchi):\n    <span class=\"k\">return</span> {<span class=\"s\">\"mahsulot\"</span>: mahsulot.nom, <span class=\"s\">\"sotuvchi\"</span>: <span class=\"s\">f\"{sotuvchi.ism} ({sotuvchi.dokon})\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code><span class=\"k\">def</span> qosh(mahsulot: Mahsulot, sotuvchi: Sotuvchi):</code></td><td>Ikkita body parametri. FastAPI ularni bitta JSON obyekti ichida, <b>parametr nomlari bilan</b> kutadi: <code>{\"mahsulot\": {...}, \"sotuvchi\": {...}}</code>.</td></tr><tr><td>19</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"mahsulot\"</span>: mahsulot.nom, <span class=\"s\">\"sotuvchi\"</span>: <span class=\"s\">f\"{sotuvchi.ism} ({sotuvchi.dokon})\"</span>}</code></td><td>Har bir parametr o'z modeli sifatida keladi va alohida tekshiriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /mahsulotlar\n  body: {\"mahsulot\": {\"nom\": \"Choynak\", \"narx\": 85000}, \"sotuvchi\": {\"ism\": \"Dilnoza\", \"dokon\": \"Chorsu\"}}\n← 200\n{\"mahsulot\": \"Choynak\", \"sotuvchi\": \"Dilnoza (Chorsu)\"}\n\n→ POST /mahsulotlar\n  body: {\"nom\": \"Choynak\", \"narx\": 85000}\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"mahsulot\"], \"msg\": \"Field required\", \"input\": null}, {\"type\": \"missing\", \"loc\": [\"body\", \"sotuvchi\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Muhim nuqta: body parametri <b>bitta</b> bo'lganda JSON to'g'ridan-to'g'ri model maydonlaridan iborat edi (<code>{\"nom\": ..., \"narx\": ...}</code>). <b>Ikkita</b> bo'lishi bilanoq shakl o'zgaradi: endi har bir model o'z parametr nomi ostida turadi. Ikkinchi so'rov eski shaklda yuborildi — va FastAPI <code>mahsulot</code> ham, <code>sotuvchi</code> ham topilmaganini aytdi.</p>\n<table><thead><tr><th>Body parametrlari</th><th>Kutiladigan JSON</th></tr></thead><tbody><tr><td><code>mahsulot: Mahsulot</code></td><td><code>{\"nom\": \"Choynak\", \"narx\": 85000}</code></td></tr><tr><td><code>mahsulot: Mahsulot, sotuvchi: Sotuvchi</code></td><td><code>{\"mahsulot\": {\"nom\": ...}, \"sotuvchi\": {\"ism\": ...}}</code></td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ishlab turgan API'da ikkinchi body parametrini qo'shish — <b>buzuvchi o'zgarish</b> (breaking change): eski frontend yuborayotgan JSON endi 422 oladi. Buni oldindan rejalashtiring yoki 10.3-darsdagi <code>embed=True</code> bilan boshidanoq bir xil shaklni tanlang.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"10.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m2e\" value=\"multi\"><code>PUT </code><input id=\"m2u\" value=\"/items/5\" size=\"18\" oninput=\"mbs('m2')\">\n<textarea id=\"m2b\" rows=\"9\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m2')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m2',3)\">to'g'ri</span><span onclick=\"mset('m2',4)\">user yo'q</span><span onclick=\"mset('m2',5)\">ichma-ich xato</span></div>\n<pre id=\"m2o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bir nechta model parametri — bitta JSON obyekti, har bir model o'z nomi ostida.</li><li>Bitta body parametridan ikkitaga o'tish JSON shaklini o'zgartiradi.</li><li><code>/docs</code> dagi namunaviy JSON qaysi shakl kutilayotganini doim to'g'ri ko'rsatadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ikki body parametri (<code>a: A</code>, <code>b: B</code>) bo'lsa, JSON'ning yuqori darajadagi kalitlari nima bo'ladi? (vergul bilan)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> A(BaseModel):\n    x: <span class=\"t\">int</span>\n<span class=\"k\">class</span> B(BaseModel):\n    y: <span class=\"t\">int</span>\napp = FastAPI()\n@app.post(<span class=\"s\">\"/s\"</span>)\n<span class=\"k\">def</span> f(a: A, b: B): <span class=\"k\">return</span> a.x + b.y\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/s\"</span>, json={<span class=\"s\">\"a\"</span>: {<span class=\"s\">\"x\"</span>: 3}, <span class=\"s\">\"b\"</span>: {<span class=\"s\">\"y\"</span>: 4}}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(m: Mahsulot, s: Sotuvchi)</code> — JSON shakli?",
+   "options": [
+    "<code>{...mahsulot maydonlari, ...sotuvchi maydonlari}</code>",
+    "<code>{\"m\": {...}, \"s\": {...}}</code>",
+    "Ikki alohida so'rov",
+    "<code>[{...}, {...}]</code>"
+   ]
+  },
+  {
+   "q": "Bitta body parametrli endpoint'ga ikkinchisini qo'shsak, eski frontend?",
+   "options": [
+    "Ishlashda davom etadi",
+    "Avtomatik moslashadi",
+    "500 oladi",
+    "422 oladi — JSON shakli o'zgardi"
+   ]
+  },
+  {
+   "q": "Eski shaklda yuborilganda nechta xato qaytdi?",
+   "options": [
+    "1",
+    "3",
+    "2 (mahsulot va sotuvchi topilmadi)",
+    "0"
+   ]
+  },
+  {
+   "q": "Qaysi shakl kutilayotganini qayerdan ko'rish mumkin?",
+   "options": [
+    "Terminaldan",
+    "Brauzer konsolidan",
+    "<code>/docs</code> dagi namunaviy JSON'dan",
+    "Faqat koddan"
+   ]
+  },
+  {
+   "q": "<code>def f(m: Mahsulot)</code> (bitta body) — JSON shakli?",
+   "options": [
+    "Matn",
+    "<code>{\"nom\": ..., \"narx\": ...}</code>",
+    "<code>{\"m\": {...}}</code>",
+    "<code>[...]</code>"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "67.2",
+ "topic": 67,
+ "title": "Sof ASGI middleware va mavzu xulosasi",
+ "html": "<p><code>@app.middleware(\"http\")</code> qulay, lekin u faqat oddiy HTTP so'rovlar uchun va har javobni to'liq obyektga aylantiradi. Tayyor middleware'lar esa <b>sof ASGI</b> klasslari: ular <code>scope</code>, <code>receive</code>, <code>send</code> bilan past darajada ishlaydi, oqimli javoblar va WebSocket'larni ham buzmaydi. O'zingizning shunday middleware'ingiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">class</span> VersiyaHeader:\n    <span class=\"k\">def</span> __init__(self, app, versiya: <span class=\"t\">str</span>):\n        self.app = app\n        self.versiya = versiya.encode()\n\n    <span class=\"k\">async</span> <span class=\"k\">def</span> __call__(self, scope, receive, send):\n        <span class=\"k\">if</span> scope[<span class=\"s\">\"type\"</span>] != <span class=\"s\">\"http\"</span>:\n            <span class=\"k\">await</span> self.app(scope, receive, send)\n            <span class=\"k\">return</span>\n\n        <span class=\"k\">async</span> <span class=\"k\">def</span> yuborish(xabar):\n            <span class=\"k\">if</span> xabar[<span class=\"s\">\"type\"</span>] == <span class=\"s\">\"http.response.start\"</span>:\n                xabar[<span class=\"s\">\"headers\"</span>] = <span class=\"t\">list</span>(xabar.get(<span class=\"s\">\"headers\"</span>, [])) + [(<span class=\"s\">b\"x-ilova-versiya\"</span>, self.versiya)]\n            <span class=\"k\">await</span> send(xabar)\n\n        <span class=\"k\">await</span> self.app(scope, receive, yuborish)\n\n\napp = FastAPI()\napp.add_middleware(VersiyaHeader, versiya=<span class=\"s\">\"2.3.0\"</span>)\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> bosh():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ok\"</span>: <span class=\"k\">True</span>}\n\n\nr = TestClient(app).get(<span class=\"s\">\"/\"</span>)\n<span class=\"t\">print</span>(r.status_code, r.headers[<span class=\"s\">\"x-ilova-versiya\"</span>], r.json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">def</span> __init__(self, app, versiya: <span class=\"t\">str</span>):</code></td><td>Birinchi argument — ichki ilova (keyingi qatlam), qolganlari — <code>add_middleware</code> ga berilgan sozlamalar.</td></tr><tr><td>10</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> __call__(self, scope, receive, send):</code></td><td>ASGI interfeysi: <code>scope</code> — so'rov ma'lumoti, <code>receive</code> — tanani o'qish, <code>send</code> — javobni yuborish.</td></tr><tr><td>11</td><td><code><span class=\"k\">if</span> scope[<span class=\"s\">\"type\"</span>] != <span class=\"s\">\"http\"</span>:</code></td><td>Faqat HTTP so'rovlariga aralashamiz; WebSocket va <code>lifespan</code> hodisalari o'zgarishsiz o'tadi.</td></tr><tr><td>16</td><td><code><span class=\"k\">if</span> xabar[<span class=\"s\">\"type\"</span>] == <span class=\"s\">\"http.response.start\"</span>:</code></td><td><code>http.response.start</code> — javobning status va header'lari ketayotgan xabar. Shu yerda header qo'shamiz; tana bo'laklari (<code>http.response.body</code>) tegilmasdan o'tadi.</td></tr><tr><td>24</td><td><code>app.add_middleware(VersiyaHeader, versiya=<span class=\"s\">\"2.3.0\"</span>)</code></td><td><code>add_middleware(Klass, **sozlamalar)</code> — FastAPI klassni o'zi yaratadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 2.3.0 {'ok': True}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Middleware</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>CORSMiddleware</code></td><td>Boshqa origin'larga ruxsat (41)</td></tr><tr><td><code>GZipMiddleware</code></td><td>Javobni siqish</td></tr><tr><td><code>TrustedHostMiddleware</code></td><td>Ruxsat etilgan domenlar</td></tr><tr><td><code>HTTPSRedirectMiddleware</code></td><td>http → https</td></tr><tr><td><code>@app.middleware(\"http\")</code></td><td>Tez yoziladigan oddiy middleware (40)</td></tr><tr><td>Sof ASGI klass</td><td>Past daraja, oqim va WebSocket'ni buzmaydi</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Tayyor middleware'lar — sof ASGI klasslari; <code>add_middleware(Klass, ...)</code> bilan.</li><li>O'z ASGI middleware'ingiz: <code>__init__(app, ...)</code> va <code>async __call__(scope, receive, send)</code>.</li><li>Oxirgi qo'shilgan middleware eng tashqi qatlam (40.2).</li><li>Keyingi mavzu: ichki ilovalar — <code>mount</code> bilan alohida FastAPI ilovasini ulash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "ASGI ilovasi chaqirilganda oladigan uchta argument: scope, receive va ...?"
+  },
+  {
+   "q": "Javob header'lari qaysi ASGI xabarida yuboriladi? (<code>http.response....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sof ASGI middleware afzalligi?",
+   "options": [
+    "Tezroq yoziladi",
+    "Oqim va WebSocket'ni buzmaydi",
+    "Yozish oson",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>scope[\"type\"]</code> qiymatlari?",
+   "options": [
+    "start, end",
+    "json, html",
+    "get, post",
+    "http, websocket, lifespan"
+   ]
+  },
+  {
+   "q": "Header'lar qachon qo'shiladi?",
+   "options": [
+    "http.response.start xabarida",
+    "Har doim",
+    "http.response.body da",
+    "receive da"
+   ]
+  },
+  {
+   "q": "Middleware klassining birinchi argumenti?",
+   "options": [
+    "Sozlama",
+    "Ichki ilova",
+    "Response",
+    "Request"
+   ]
+  },
+  {
+   "q": "Header nomi va qiymati ASGI'da qanday turda?",
+   "options": [
+    "int",
+    "str",
+    "dict",
+    "bytes"
+   ]
+  }
+ ]
+}

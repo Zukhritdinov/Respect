@@ -1,0 +1,65 @@
+{
+ "id": "15.1",
+ "topic": 15,
+ "title": "Cookie nima va uni qanday o'qiymiz",
+ "html": "<p>HTTP \"xotirasiz\" protokol: har bir so'rov alohida, server oldingi so'rovni eslamaydi. Lekin saytlar sizni \"taniydi\" — tanlagan tilingiz, savatchangiz, kirganingiz saqlanib turadi. Buning eng keng tarqalgan vositasi — <b>cookie</b>: server brauzerga kichik <code>nom=qiymat</code> juftligini beradi, brauzer esa uni keyingi har bir so'rovda serverga qaytarib yuboradi.</p>\n<p>Cookie so'rovda <code>Cookie</code> sarlavhasi (header) ichida keladi: <code>Cookie: sessiya=abc123; til=ru</code>. FastAPI'da uni o'qish uchun parametr <code>Cookie()</code> bilan belgilanadi — xuddi <code>Query()</code> va <code>Path()</code> kabi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/sozlamalar\"</span>)\n<span class=\"k\">def</span> sozlamalar(til: Annotated[<span class=\"t\">str</span>, Cookie()] = <span class=\"s\">\"uz\"</span>, sessiya: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Cookie()] = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"til\"</span>: til, <span class=\"s\">\"sessiya\"</span>: sessiya}\n\n\n@app.get(<span class=\"s\">\"/kabinet\"</span>)\n<span class=\"k\">def</span> kabinet(sessiya: Annotated[<span class=\"t\">str</span>, Cookie()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sessiya\"</span>: sessiya}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI</code></td><td><code>Cookie</code> — FastAPI'dan import qilinadi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> sozlamalar(til: Annotated[<span class=\"t\">str</span>, Cookie()] = <span class=\"s\">\"uz\"</span>, sessiya: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Cookie()] = <span class=\"k\">None</span>):</code></td><td><code>Cookie()</code> belgisi bo'lmasa, <code>til</code> oddiy query parametri bo'lib qolardi. Standart qiymat va <code>None</code> qoidalari avvalgidek: <code>til</code> standart qiymatli, <code>sessiya</code> ixtiyoriy.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> kabinet(sessiya: Annotated[<span class=\"t\">str</span>, Cookie()]):</code></td><td>Standart qiymatsiz cookie — majburiy. U bo'lmasa, 422 va <code>loc</code> da manba <code>\"cookie\"</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /sozlamalar\n← 200\n{\"til\": \"uz\", \"sessiya\": null}\n\n→ GET /sozlamalar\n  Cookie: sessiya=abc123; til=ru\n← 200\n{\"til\": \"ru\", \"sessiya\": \"abc123\"}\n\n→ GET /kabinet\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"cookie\", \"sessiya\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Ikkinchi so'rovda bitta <code>Cookie</code> sarlavhasida ikki juftlik keldi (<code>;</code> bilan ajratilgan) — FastAPI ularni nomlari bo'yicha mos parametrlarga taqsimladi.</p>\n<table><thead><tr><th>Manba</th><th>Vosita</th><th>Xatodagi <code>loc</code></th></tr></thead><tbody><tr><td>Path</td><td><code>Path()</code></td><td><code>[\"path\", nom]</code></td></tr><tr><td>Query</td><td><code>Query()</code></td><td><code>[\"query\", nom]</code></td></tr><tr><td>Cookie</td><td><code>Cookie()</code></td><td><code>[\"cookie\", nom]</code></td></tr><tr><td>Header</td><td><code>Header()</code> (16-mavzu)</td><td><code>[\"header\", nom]</code></td></tr><tr><td>Body</td><td>model yoki <code>Body()</code></td><td><code>[\"body\", ...]</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"15.1\"><div class=\"card\"><b>🧪 Simulyator:</b> brauzer so'rovi<br>\n<code>Cookie:</code> <input id=\"cki\" value=\"ads_id=abc123; theme=dark\" size=\"34\" oninput=\"ckq()\"> <code>URL:</code> <input id=\"cku\" value=\"/items/\" size=\"14\" oninput=\"ckq()\"><br>\n<label><input type=\"radio\" name=\"ckm\" value=\"1\" checked onchange=\"ckq()\"> <code>Annotated[str | None, Cookie()]</code></label> &nbsp; <label><input type=\"radio\" name=\"ckm\" value=\"0\" onchange=\"ckq()\"> <code>ads_id: str | None = None</code> (Cookie'siz)</label>\n<div class=\"chips\"><span onclick=\"$('#cku').value='/items/?ads_id=q1';ckq()\">?ads_id=q1 qo'shish</span><span onclick=\"$('#cki').value='theme=dark';ckq()\">cookie'siz</span></div>\n<pre id=\"cko\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Cookie — server bergan, brauzer har so'rovda qaytaradigan <code>nom=qiymat</code> juftligi.</li><li>O'qish: <code>Annotated[str | None, Cookie()] = None</code>; usiz parametr query bo'lib qoladi.</li><li>Majburiy cookie bo'lmasa — 422, <code>loc: [\"cookie\", nom]</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Cookie parametrini belgilash uchun FastAPI'dagi vosita nomi?"
+  },
+  {
+   "q": "Majburiy cookie bo'lmasa, 422 javobidagi <code>loc</code> ning birinchi elementi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(rang: Annotated[<span class=\"t\">str</span>, Cookie()] = <span class=\"s\">\"oq\"</span>): <span class=\"k\">return</span> rang\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>, headers={<span class=\"s\">\"Cookie\"</span>: <span class=\"s\">\"rang=qora\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Cookie so'rovda qayerda keladi?",
+   "options": [
+    "Path'da",
+    "Query satrida",
+    "<code>Cookie</code> sarlavhasida",
+    "Body'da"
+   ]
+  },
+  {
+   "q": "<code>til: Annotated[str, Cookie()] = \"uz\"</code>, cookie yuborilmadi — <code>til</code>?",
+   "options": [
+    "\"uz\"",
+    "422",
+    "None",
+    "\"\""
+   ]
+  },
+  {
+   "q": "<code>Cookie()</code> belgisi unutilsa, <code>til: str = \"uz\"</code> qayerdan o'qiladi?",
+   "options": [
+    "Body",
+    "Cookie",
+    "Query",
+    "Header"
+   ]
+  },
+  {
+   "q": "Nega cookie kerak?",
+   "options": [
+    "Faqat reklama uchun",
+    "Body o'rniga",
+    "Tezlik uchun",
+    "HTTP xotirasiz — server mijozni keyingi so'rovda tanishi uchun"
+   ]
+  },
+  {
+   "q": "<code>Cookie: a=1; b=2</code> sarlavhasida nechta cookie?",
+   "options": [
+    "0",
+    "3",
+    "2",
+    "1"
+   ]
+  }
+ ]
+}

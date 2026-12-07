@@ -1,0 +1,56 @@
+{
+ "id": "20.7",
+ "topic": 20,
+ "title": "Bitta ishlovchini bir nechta elementga bog'lash",
+ "html": "<div class=\"theory\">\n<p>Bitta funksiyani bir nechta elementga ishlovchi qilib bog'lash mumkin. Shunda kod takrorlanmaydi: funksiya <b>bir marta</b> yoziladi va xohlagancha elementga ulanadi.</p>\n<div class=\"tip\">Keyinroq (356–357-darslar) <code>this</code> o'rganiladi. U orqali funksiya qaysi element bosilganini aniqlay oladi.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bitta func — ikki tugma</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button1\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"button1\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button2\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"button2\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {                      <span class=\"c\">// umumiy ishlovchi funksiya</span>\n  console.log(<span class=\"s\">'!!!'</span>);\n}\n\n<span class=\"k\">let</span> button1 = document.querySelector(<span class=\"s\">'#button1'</span>);\n<span class=\"k\">let</span> button2 = document.querySelector(<span class=\"s\">'#button2'</span>);\n\nbutton1.addEventListener(<span class=\"s\">'click'</span>, func); <span class=\"c\">// ikkala tugmaga ham</span>\nbutton2.addEventListener(<span class=\"s\">'click'</span>, func); <span class=\"c\">// bitta funksiya bog'landi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;button1\\&quot; type=\\&quot;submit\\&quot; value=\\&quot;button1\\&quot;&gt;\\n&lt;input id=\\&quot;button2\\&quot; type=\\&quot;submit\\&quot; value=\\&quot;button2\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {                      // umumiy ishlovchi funksiya\\n  console.log(&#x27;!!!&#x27;);\\n}\\n\\nlet button1 = document.querySelector(&#x27;#button1&#x27;);\\nlet button2 = document.querySelector(&#x27;#button2&#x27;);\\n\\nbutton1.addEventListener(&#x27;click&#x27;, func); // ikkala tugmaga ham\\nbutton2.addEventListener(&#x27;click&#x27;, func); // bitta funksiya bog&#x27;landi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">5 ta abzats (<code>#elem1</code> … <code>#elem5</code>) va <code>func</code> funksiyasi berilgan: u konsolga <code>'message'</code> chiqaradi. Shu funksiyani 5 ta abzatsning hammasiga bog'lang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem1\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem2\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem3\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem4\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem5\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"c\">/* abzatslar bosiladigan ekanini ko'rsatish uchun */</span>\n<span class=\"k\">p</span><span class=\"k\"> </span>{\n  <span class=\"t\">cursor</span>: pointer;           <span class=\"c\">/* sichqoncha \"qo'l\" ko'rinishiga o'tadi */</span>\n}\n<span class=\"k\">p:hover</span><span class=\"k\"> </span>{\n  <span class=\"t\">background</span>: #fef3c7;       <span class=\"c\">/* ustiga kelganda och sariq fon */</span>\n}</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {                      <span class=\"c\">// berilgan funksiya</span>\n  console.log(<span class=\"s\">'message'</span>);\n}\n\n<span class=\"k\">let</span> elem1 = document.querySelector(<span class=\"s\">'#elem1'</span>); <span class=\"c\">// har bir abzatsni olamiz</span>\n<span class=\"k\">let</span> elem2 = document.querySelector(<span class=\"s\">'#elem2'</span>);\n<span class=\"k\">let</span> elem3 = document.querySelector(<span class=\"s\">'#elem3'</span>);\n<span class=\"k\">let</span> elem4 = document.querySelector(<span class=\"s\">'#elem4'</span>);\n<span class=\"k\">let</span> elem5 = document.querySelector(<span class=\"s\">'#elem5'</span>);\n\nelem1.addEventListener(<span class=\"s\">'click'</span>, func); <span class=\"c\">// har biriga bitta func</span>\nelem2.addEventListener(<span class=\"s\">'click'</span>, func);\nelem3.addEventListener(<span class=\"s\">'click'</span>, func);\nelem4.addEventListener(<span class=\"s\">'click'</span>, func);\nelem5.addEventListener(<span class=\"s\">'click'</span>, func);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem1\\&quot;&gt;text&lt;/p&gt;\\n&lt;p id=\\&quot;elem2\\&quot;&gt;text&lt;/p&gt;\\n&lt;p id=\\&quot;elem3\\&quot;&gt;text&lt;/p&gt;\\n&lt;p id=\\&quot;elem4\\&quot;&gt;text&lt;/p&gt;\\n&lt;p id=\\&quot;elem5\\&quot;&gt;text&lt;/p&gt;&quot;, &quot;css&quot;: &quot;/* abzatslar bosiladigan ekanini ko&#x27;rsatish uchun */\\np {\\n  cursor: pointer;           /* sichqoncha \\&quot;qo&#x27;l\\&quot; ko&#x27;rinishiga o&#x27;tadi */\\n}\\np:hover {\\n  background: #fef3c7;       /* ustiga kelganda och sariq fon */\\n}&quot;, &quot;js&quot;: &quot;function func() {                      // berilgan funksiya\\n  console.log(&#x27;message&#x27;);\\n}\\n\\nlet elem1 = document.querySelector(&#x27;#elem1&#x27;); // har bir abzatsni olamiz\\nlet elem2 = document.querySelector(&#x27;#elem2&#x27;);\\nlet elem3 = document.querySelector(&#x27;#elem3&#x27;);\\nlet elem4 = document.querySelector(&#x27;#elem4&#x27;);\\nlet elem5 = document.querySelector(&#x27;#elem5&#x27;);\\n\\nelem1.addEventListener(&#x27;click&#x27;, func); // har biriga bitta func\\nelem2.addEventListener(&#x27;click&#x27;, func);\\nelem3.addEventListener(&#x27;click&#x27;, func);\\nelem4.addEventListener(&#x27;click&#x27;, func);\\nelem5.addEventListener(&#x27;click&#x27;, func);&quot;}\"></div>\n</div>\n<div class=\"note\">5 marta takrorlanish noqulay. 358–359-darslarda <code>querySelectorAll</code> va sikl bilan buni 3 qatorda qilishni o'rganamiz.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bitta funksiyani bir nechta elementga bog'lash mumkinmi?",
+   "options": [
+    "Faqat ikkitaga",
+    "Yo'q",
+    "Ha",
+    "Faqat anonim bo'lsa"
+   ]
+  },
+  {
+   "q": "Ikki tugmaga bitta func bog'langan. Ikkinchisi bosilsa?",
+   "options": [
+    "Xato",
+    "Hech narsa",
+    "func ishlaydi",
+    "Birinchi tugma bosiladi"
+   ]
+  },
+  {
+   "q": "Bunday holatda qaysi element bosilganini qanday bilish mumkin?",
+   "options": [
+    "<code>this</code> orqali",
+    "<code>button1</code> o'zgaruvchisi",
+    "<code>event.id</code> shart",
+    "Iloji yo'q"
+   ]
+  },
+  {
+   "q": "Bitta ishlovchidan foydalanishning foydasi?",
+   "options": [
+    "Kod bir marta yoziladi",
+    "Tezroq yuklanadi",
+    "CSS kerak bo'lmaydi",
+    "Xato bo'lmaydi"
+   ]
+  },
+  {
+   "q": "<code>button1.addEventListener('click', func); button2.addEventListener('click', func);</code> — nechta funksiya yozildi?",
+   "options": [
+    "2",
+    "4",
+    "0",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 345
+}

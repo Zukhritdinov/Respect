@@ -1,0 +1,56 @@
+{
+ "id": "11.5",
+ "topic": 11,
+ "title": "Qo'llash",
+ "html": "<div class=\"theory\"><p>Amaliy misol: massivning har bir elementiga uzatilgan funksiyani qo'llab, yangi massiv qaytaruvchi funksiya. Bu keyinroq o'rganiladigan <code>map</code> metodining soddalashtirilgan ko'rinishi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. O'zimizning map</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> each(arr, func) {\n  <span class=\"k\">let</span> res = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n    res.push(func(elem));\n  }\n  <span class=\"k\">return</span> res;\n}\nconsole.log(each([<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>], <span class=\"k\">function</span>(n) { <span class=\"k\">return</span> n * <span class=\"n\">2</span>; }));  <span class=\"c\">// [2, 4, 6]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function each(arr, func) {\\n  let res = [];\\n  for (let elem of arr) {\\n    res.push(func(elem));\\n  }\\n  return res;\\n}\\nconsole.log(each([1, 2, 3], function(n) { return n * 2; }));  // [2, 4, 6]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>each</code> funksiyasidan foydalanib, satrlar massivi elementlarini katta harfga o'tkazing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> each(arr, func) {\n  <span class=\"k\">let</span> res = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n    res.push(func(elem));\n  }\n  <span class=\"k\">return</span> res;\n}\nconsole.log(each([<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>], <span class=\"k\">function</span>(s) { <span class=\"k\">return</span> s.toUpperCase(); }));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function each(arr, func) {\\n  let res = [];\\n  for (let elem of arr) {\\n    res.push(func(elem));\\n  }\\n  return res;\\n}\\nconsole.log(each([&#x27;a&#x27;, &#x27;b&#x27;], function(s) { return s.toUpperCase(); }));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>each(arr, f)</code> darsda nima qaytaradi?",
+   "options": [
+    "Hech narsa",
+    "f qo'llangan elementlardan yangi massiv",
+    "Asl massivni",
+    "Bitta son"
+   ]
+  },
+  {
+   "q": "<code>each([1, 2, 3], n =&gt; n * 2)</code>?",
+   "options": [
+    "12",
+    "<code>[1, 2, 3]</code>",
+    "<code>[2, 4, 6]</code>",
+    "<code>[3, 4, 5]</code>"
+   ]
+  },
+  {
+   "q": "<code>each(['a', 'b'], s =&gt; s.toUpperCase())</code>?",
+   "options": [
+    "<code>['A', 'B']</code>",
+    "<code>['a', 'b']</code>",
+    "<code>'AB'</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "each asl massivni o'zgartiradimi?",
+   "options": [
+    "Yo'q, yangi <code>res</code> massiv yasaydi",
+    "Faqat birinchi elementni",
+    "Ha",
+    "Faqat sonlarni"
+   ]
+  },
+  {
+   "q": "Keyinroq o'rganiladigan qaysi metod each ga o'xshaydi?",
+   "options": [
+    "<code>push</code>",
+    "<code>join</code>",
+    "<code>map</code>",
+    "<code>slice</code>"
+   ]
+  }
+ ],
+ "source_n": 245
+}

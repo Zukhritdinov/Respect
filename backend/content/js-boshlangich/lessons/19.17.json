@@ -1,0 +1,56 @@
+{
+ "id": "19.17",
+ "topic": 19,
+ "title": "Momentlar farqi",
+ "html": "<div class=\"theory\"><p>Ikki moment orasidagi farq: kerakli momentlarni yaratib, ayiramiz va birlikka o'tkazamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Yoz boshigacha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> summer = <span class=\"k\">new</span> Date(now.getFullYear(), <span class=\"n\">5</span>, <span class=\"n\">1</span>);\n<span class=\"k\">if</span> (summer &lt; now) summer.setFullYear(summer.getFullYear() + <span class=\"n\">1</span>);\nconsole.log(Math.ceil((summer - now) / <span class=\"n\">86400000</span>) + <span class=\"s\">' kun'</span>);   <span class=\"c\">// 86400000 ms = 1 kun</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet summer = new Date(now.getFullYear(), 5, 1);\\nif (summer &lt; now) summer.setFullYear(summer.getFullYear() + 1);\\nconsole.log(Math.ceil((summer - now) / 86400000) + &#x27; kun&#x27;);   // 86400000 ms = 1 kun&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Keyingi tug'ilgan kuningizgacha (masalan, 15-may) necha kun qolganini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> bd = <span class=\"k\">new</span> Date(now.getFullYear(), <span class=\"n\">4</span>, <span class=\"n\">15</span>);\n<span class=\"k\">if</span> (bd &lt; now) bd.setFullYear(bd.getFullYear() + <span class=\"n\">1</span>);\nconsole.log(Math.ceil((bd - now) / (<span class=\"n\">1000</span> * <span class=\"n\">60</span> * <span class=\"n\">60</span> * <span class=\"n\">24</span>)));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet bd = new Date(now.getFullYear(), 4, 15);\\nif (bd &lt; now) bd.setFullYear(bd.getFullYear() + 1);\\nconsole.log(Math.ceil((bd - now) / (1000 * 60 * 60 * 24)));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ikki moment orasidagi farq qanday hisoblanadi?",
+   "options": [
+    "Iloji yo'q",
+    "Satrlarni ulash",
+    "Oylarni qo'shish",
+    "Momentlarni yaratib, ayirib, birlikka o'tkazish"
+   ]
+  },
+  {
+   "q": "Bir kunda necha millisekund?",
+   "options": [
+    "3 600 000",
+    "86 400",
+    "86 400 000",
+    "1 440"
+   ]
+  },
+  {
+   "q": "Tug'ilgan kun bu yil o'tgan bo'lsa nima qilinadi?",
+   "options": [
+    "Xato",
+    "Natija manfiy qoldiriladi",
+    "Yilini +1 qilinadi",
+    "0 chiqariladi"
+   ]
+  },
+  {
+   "q": "Qolgan kunlarda nega <code>Math.ceil</code>?",
+   "options": [
+    "Bugungi qolgan qismni ham bir kun deb hisoblash uchun",
+    "Xato bermaslik uchun",
+    "Kerak emas",
+    "Pastga yaxlitlash uchun"
+   ]
+  },
+  {
+   "q": "Date obyektlarini <code>&lt;</code> bilan taqqoslash mumkinmi?",
+   "options": [
+    "Faqat bir xil yilda",
+    "Ha",
+    "Yo'q",
+    "Faqat getTime bilan"
+   ]
+  }
+ ],
+ "source_n": 329
+}

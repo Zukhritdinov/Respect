@@ -1,0 +1,56 @@
+{
+ "id": "7.12",
+ "topic": 7,
+ "title": "Massiv qismlari: slice, concat, reverse",
+ "html": "<div class=\"theory\"><p><code>arr.slice(start, end)</code> — massivning bir qismini (nusxasini) qaytaradi. <code>arr.concat(arr2)</code> — birlashtiradi. <code>arr.reverse()</code> — tartibni teskari qiladi (asl massivni o'zgartiradi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. slice va concat</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.slice(<span class=\"n\">1</span>, <span class=\"n\">3</span>));     <span class=\"c\">// [2, 3]</span>\nconsole.log(arr.slice(-<span class=\"n\">2</span>));       <span class=\"c\">// [4, 5]</span>\nconsole.log([<span class=\"n\">1</span>, <span class=\"n\">2</span>].concat([<span class=\"n\">3</span>, <span class=\"n\">4</span>])); <span class=\"c\">// [1, 2, 3, 4]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.slice(1, 3));     // [2, 3]\\nconsole.log(arr.slice(-2));       // [4, 5]\\nconsole.log([1, 2].concat([3, 4])); // [1, 2, 3, 4]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>[1, 2, 3, 4, 5]</code> dan <code>[2, 3, 4]</code> qismini oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.slice(<span class=\"n\">1</span>, <span class=\"n\">4</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.slice(1, 4));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>[1,2,3,4,5].slice(1, 3)</code>?",
+   "options": [
+    "<code>[1, 2, 3]</code>",
+    "<code>[1, 2]</code>",
+    "<code>[2, 3, 4]</code>",
+    "<code>[2, 3]</code>"
+   ]
+  },
+  {
+   "q": "Massivning <code>slice</code> metodi asl massivni o'zgartiradimi?",
+   "options": [
+    "Uzunligini kamaytiradi",
+    "Ha",
+    "Yo'q, nusxa qaytaradi",
+    "Faqat manfiy indeksda"
+   ]
+  },
+  {
+   "q": "<code>[1, 2].concat([3, 4])</code>?",
+   "options": [
+    "<code>[[1, 2], [3, 4]]</code>",
+    "<code>[1, 2, 3, 4]</code>",
+    "<code>[4, 6]</code>",
+    "<code>'1234'</code>"
+   ]
+  },
+  {
+   "q": "<code>reverse()</code> asl massivni o'zgartiradimi?",
+   "options": [
+    "Faqat nusxada",
+    "Ha",
+    "Faqat satrda",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>[1,2,3,4,5].slice(-2)</code>?",
+   "options": [
+    "<code>[3, 4, 5]</code>",
+    "<code>[1, 2]</code>",
+    "<code>[5]</code>",
+    "<code>[4, 5]</code>"
+   ]
+  }
+ ],
+ "source_n": 196
+}

@@ -1,0 +1,56 @@
+{
+ "id": "27.17",
+ "topic": 27,
+ "title": "Universal delegatsiya",
+ "html": "<div class=\"theory\"><p>Agar <code>li</code> ichida boshqa teglar bo'lsa (<code>&lt;li&gt;&lt;b&gt;..&lt;/b&gt;&lt;/li&gt;</code>), <code>event.target</code> — <code>b</code> bo'lib qoladi. Universal usul: <code>event.target.closest('li')</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. closest bilan</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>qalin<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span> qism va oddiy matn<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;i</span><span class=\"k\">&gt;</span>kursiv<span class=\"k\">&lt;/i</span><span class=\"k\">&gt;</span> qism<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#list'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  <span class=\"k\">let</span> li = event.target.closest(<span class=\"s\">'li'</span>);\n  <span class=\"k\">if</span> (li &amp;&amp; <span class=\"k\">this</span>.contains(li)) {\n    li.style.background = <span class=\"s\">'#dfd'</span>;\n  }\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;\\n  &lt;li&gt;&lt;b&gt;qalin&lt;/b&gt; qism va oddiy matn&lt;/li&gt;\\n  &lt;li&gt;&lt;i&gt;kursiv&lt;/i&gt; qism&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#list&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  let li = event.target.closest(&#x27;li&#x27;);\\n  if (li &amp;&amp; this.contains(li)) {\\n    li.style.background = &#x27;#dfd&#x27;;\\n  }\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kartochkalar ichidagi istalgan joy bosilganda butun kartochka belgilansin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"cards\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"card\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;h4</span><span class=\"k\">&gt;</span>Olma<span class=\"k\">&lt;/h4</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Narxi: <span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>5000<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"card\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;h4</span><span class=\"k\">&gt;</span>Nok<span class=\"k\">&lt;/h4</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Narxi: <span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>7000<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.card</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #aaa; <span class=\"t\">margin</span>: 5px; <span class=\"t\">padding</span>: 5px; <span class=\"t\">cursor</span>: pointer; }\n<span class=\"k\">.active</span><span class=\"k\"> </span>{ <span class=\"t\">border-color</span>: green; <span class=\"t\">background</span>: #efe; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#cards'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  <span class=\"k\">let</span> card = event.target.closest(<span class=\"s\">'.card'</span>);\n  <span class=\"k\">if</span> (card) card.classList.toggle(<span class=\"s\">'active'</span>);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;cards\\&quot;&gt;\\n  &lt;div class=\\&quot;card\\&quot;&gt;&lt;h4&gt;Olma&lt;/h4&gt;&lt;p&gt;Narxi: &lt;b&gt;5000&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;\\n  &lt;div class=\\&quot;card\\&quot;&gt;&lt;h4&gt;Nok&lt;/h4&gt;&lt;p&gt;Narxi: &lt;b&gt;7000&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.card { border: 1px solid #aaa; margin: 5px; padding: 5px; cursor: pointer; }\\n.active { border-color: green; background: #efe; }&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#cards&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  let card = event.target.closest(&#x27;.card&#x27;);\\n  if (card) card.classList.toggle(&#x27;active&#x27;);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>&lt;li&gt;&lt;b&gt;..&lt;/b&gt;&lt;/li&gt;</code> da b bosilsa event.target?",
+   "options": [
+    "null",
+    "ul",
+    "b",
+    "li"
+   ]
+  },
+  {
+   "q": "Universal usul?",
+   "options": [
+    "<code>this</code>",
+    "<code>event.target.closest('li')</code>",
+    "<code>event.target.parentElement</code> doim",
+    "<code>event.li</code>"
+   ]
+  },
+  {
+   "q": "<code>li &amp;&amp; this.contains(li)</code> nima uchun?",
+   "options": [
+    "Xato",
+    "li topilgani va aynan shu ro'yxatga tegishliligini tekshirish",
+    "Tezlik",
+    "Majburiy emas"
+   ]
+  },
+  {
+   "q": "closest hech narsa topmasa?",
+   "options": [
+    "Xato",
+    "document",
+    "<code>null</code>",
+    "this"
+   ]
+  },
+  {
+   "q": "<code>elem.contains(other)</code> nima qaytaradi?",
+   "options": [
+    "Klass bormi",
+    "Matn bormi",
+    "other elem ichida (yoki o'zi) bo'lsa true",
+    "Doim true"
+   ]
+  }
+ ],
+ "source_n": 432
+}

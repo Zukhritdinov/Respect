@@ -1,0 +1,56 @@
+{
+ "id": "1.54",
+ "topic": 1,
+ "title": "Satrning oxirgi belgisi",
+ "html": "<div class=\"theory\">\n<p>Oxirgi belgining indeksi <b>uzunlikdan bitta kam</b>: <code>str[str.length - 1]</code>. Chunki indekslar 0 dan boshlanadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Oxirgi belgi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'abcde'</span>;\nconsole.log(str[str.length - <span class=\"n\">1</span>]);  <span class=\"c\">// 'e'  (length = 5, indeks 4)</span>\nconsole.log(str[str.length - <span class=\"n\">2</span>]);  <span class=\"c\">// 'd'  — oxiridan ikkinchisi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;abcde&#x27;;\\nconsole.log(str[str.length - 1]);  // &#x27;e&#x27;  (length = 5, indeks 4)\\nconsole.log(str[str.length - 2]);  // &#x27;d&#x27;  — oxiridan ikkinchisi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Satr berilgan. Uning oxirgi belgisini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'JavaScript'</span>;\n<span class=\"k\">let</span> last = str[str.length - <span class=\"n\">1</span>];  <span class=\"c\">// uzunlik - 1</span>\nconsole.log(last);               <span class=\"c\">// 't'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;JavaScript&#x27;;\\nlet last = str[str.length - 1];  // uzunlik - 1\\nconsole.log(last);               // &#x27;t&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Satrning oxirgi belgisi qanday olinadi?",
+   "options": [
+    "<code>str[str.length]</code>",
+    "<code>str[str.length - 1]</code>",
+    "<code>str.last</code>",
+    "<code>str[-1]</code>"
+   ]
+  },
+  {
+   "q": "<code>'abcde'[5]</code> natijasi?",
+   "options": [
+    "'e'",
+    "''",
+    "undefined",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let s = 'abcde'; s[s.length - 2]</code> natijasi?",
+   "options": [
+    "'c'",
+    "undefined",
+    "'d'",
+    "'e'"
+   ]
+  },
+  {
+   "q": "Nega oxirgi indeks <code>length - 1</code>?",
+   "options": [
+    "length noto'g'ri sanagani uchun",
+    "Oxirgi belgi yashirin",
+    "Bo'sh joy hisobiga",
+    "Indekslar 0 dan boshlangani uchun"
+   ]
+  },
+  {
+   "q": "<code>'salom'[ 'salom'.length - 1 ]</code> natijasi?",
+   "options": [
+    "'o'",
+    "undefined",
+    "'m'",
+    "'s'"
+   ]
+  }
+ ],
+ "source_n": 53
+}

@@ -1,0 +1,56 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "div, span, blok va satr elementlari, global atributlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Blok va satr elementlari farqini bilish, div va span ni qachon ishlatishni tushunish, id, class, title, hidden, lang va data-* atributlarini qo'llash.</p>\n<div class=\"theory\"><h2>Blok va satr elementlari</h2>\n<p>HTML elementlarining ko'pchiligi ikki xil joylashadi:</p>\n<ul><li><strong>Blok</strong> elementlar yangi qatordan boshlanadi va butun enni egallaydi: <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;table&gt;</code>.</li><li><strong>Satr</strong> (inline) elementlar matn ichida oqadi va faqat kerakli joyni egallaydi: <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;code&gt;</code>.</li></ul></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p style=\\&quot;background:#dbeafe\\&quot;&gt;Paragraf — blok (butun en)&lt;/p&gt;\\n&lt;div style=\\&quot;background:#fde68a\\&quot;&gt;div — blok&lt;/div&gt;\\n&lt;p&gt;Matn ichida &lt;span style=\\&quot;background:#bbf7d0\\&quot;&gt;span&lt;/span&gt;, &lt;a href=\\&quot;#\\&quot;&gt;havola&lt;/a&gt; va &lt;strong&gt;strong&lt;/strong&gt; — hammasi satr ichida.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 190, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p>Ko'rinishni CSS (<code>display</code>) bilan o'zgartirish mumkin, lekin elementni <strong>ma'nosiga</strong> qarab tanlang.</p>\n<h2>div va span — ma'nosiz qutilar</h2>\n<ul><li><code>&lt;div&gt;</code> — <strong>blok</strong> quti: bir nechta elementni guruhlash (masalan, CSS bilan kartochka yasash uchun).</li><li><code>&lt;span&gt;</code> — <strong>satr</strong> quti: matnning bir qismini ajratish (masalan, rang berish uchun).</li></ul>\n<p>Ularning hech qanday ma'nosi yo'q. Avval mos semantik element bormi — qarang (<code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;strong&gt;</code>...). Bo'lmasa — <code>div</code> yoki <code>span</code>.</p>\n<h2>Global atributlar</h2>\n<p>Bu atributlarni <strong>istalgan</strong> elementga yozish mumkin:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Atribut</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>id</code></td><td>sahifada <strong>yagona</strong> nom: havola (<code>#id</code>), label, JavaScript uchun</td></tr><tr><td><code>class</code></td><td>bir nechta elementga umumiy nom (CSS uchun); bo'sh joy bilan bir nechta klass</td></tr><tr><td><code>title</code></td><td>maslahat matni</td></tr><tr><td><code>hidden</code></td><td>elementni yashiradi</td></tr><tr><td><code>lang</code></td><td>shu element tili (masalan, inglizcha iqtibos)</td></tr><tr><td><code>dir</code></td><td>yozuv yo'nalishi: <code>rtl</code> (arab, ibroniy)</td></tr><tr><td><code>tabindex</code></td><td>Tab tugmasi bilan fokuslanish tartibi</td></tr><tr><td><code>data-*</code></td><td>o'zingizning ma'lumotlaringiz (JavaScript o'qiydi)</td></tr></tbody></table></div></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;kirish\\&quot; class=\\&quot;matn muhim\\&quot;&gt;id va ikkita klassli paragraf&lt;/p&gt;\\n&lt;p title=\\&quot;Salom!\\&quot;&gt;Ustimga sichqonchani olib keling&lt;/p&gt;\\n&lt;p hidden&gt;Men yashirinman — ko&#x27;rinmayman&lt;/p&gt;\\n&lt;p lang=\\&quot;en\\&quot;&gt;This paragraph is in English.&lt;/p&gt;\\n&lt;p dir=\\&quot;rtl\\&quot;&gt;Bu matn o&#x27;ngdan chapga tekislanadi&lt;/p&gt;\\n&lt;button data-mahsulot-id=\\&quot;42\\&quot; data-narx=\\&quot;15000\\&quot;&gt;Savatga qo&#x27;shish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-warn\"><div class=\"callout-title\">id takrorlanmasin</div><p>Bitta sahifada ikkita elementga bir xil <code>id</code> berish — xato. Takrorlanadigan nom kerak bo'lsa, <code>class</code> ishlating.</p></div>\n<h2>data-* atributlari</h2>\n<p><code>data-</code> bilan boshlanadigan atributlar — o'zingiz o'ylab topgan ma'lumotlar uchun. Brauzer ularni ko'rsatmaydi, JavaScript esa oson o'qiydi (<code>tugma.dataset.narx</code>). Masalan, mahsulot kartochkasida id, narx, kategoriya.</p></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Klass va id</p><div class=\"task-q\"><p>Birinchi paragrafga <code>id=\"asosiy\"</code>, ikkala paragrafga ham <code>class=\"izoh\"</code> bering.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Birinchi izoh&lt;/p&gt;\\n&lt;p&gt;Ikkinchi izoh&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;p#asosiy&quot;, &quot;@matn&quot;, &quot;=Birinchi izoh&quot;], [&quot;p.izoh&quot;, &quot;@soni&quot;, &quot;2&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p id=\\&quot;asosiy\\&quot; class=\\&quot;izoh\\&quot;&gt;Birinchi izoh&lt;/p&gt;\\n&lt;p class=\\&quot;izoh\\&quot;&gt;Ikkinchi izoh&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Rangli so&#x27;z</p><div class=\"task-q\"><p>Paragrafdagi \"qizil\" so'zini <code>&lt;span class=\"qizil\"&gt;</code> ga o'rang (CSS tayyor).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Svetoforning qizil chirog&#x27;ida to&#x27;xtang.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;.qizil { color: red; font-weight: bold; }&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;span.qizil&quot;, &quot;@matn&quot;, &quot;=qizil&quot;], [&quot;span.qizil&quot;, &quot;color&quot;, &quot;red&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Svetoforning &lt;span class=\\&quot;qizil\\&quot;&gt;qizil&lt;/span&gt; chirog&#x27;ida to&#x27;xtang.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;.qizil { color: red; font-weight: bold; }&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Mahsulot kartochkasi</p><div class=\"task-q\"><p>Do'kon uchun mahsulot kartochkasini yasaymiz.</p><ol class=\"steps\"><li><p><code>&lt;div class=\"card\"&gt;</code> yarating, ichida <code>&lt;h3&gt;</code> (mahsulot nomi) bo'lsin.</p></li><li><p>Kartochkaga paragraf qo'shing, unda narx <code>&lt;span class=\"narx\"&gt;</code> ichida bo'lsin.</p></li><li><p>Kartochkaga <code>data-id=\"101\"</code> atributini bering.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- kartochka --&gt;&quot;, &quot;css&quot;: &quot;.card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; width: 220px; }\\n.narx { color: #16a34a; font-weight: bold; }&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;div.card h3&quot;, &quot;@bor&quot;, &quot;ha&quot;]], [[&quot;div.card p span.narx&quot;, &quot;@bor&quot;, &quot;ha&quot;]], [[&quot;div.card&quot;, &quot;@attr:data-id&quot;, &quot;=101&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;div class=\\&quot;card\\&quot; data-id=\\&quot;101\\&quot;&gt;\\n  &lt;h3&gt;Choynak&lt;/h3&gt;\\n  &lt;p&gt;Narxi: &lt;span class=\\&quot;narx\\&quot;&gt;45 000 so&#x27;m&lt;/span&gt;&lt;/p&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; width: 220px; }\\n.narx { color: #16a34a; font-weight: bold; }&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/div\" target=\"_blank\" rel=\"noopener\">div</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/span\" target=\"_blank\" rel=\"noopener\">span</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Global_attributes\" target=\"_blank\" rel=\"noopener\">Global attributes</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Global_attributes/data-*\" target=\"_blank\" rel=\"noopener\">data-*</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Qaysi biri blok element?</p>",
+   "options": [
+    "<code>&lt;a&gt;</code>",
+    "<code>&lt;div&gt;</code>",
+    "<code>&lt;strong&gt;</code>",
+    "<code>&lt;span&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;span&gt;</code> nima uchun ishlatiladi?</p>",
+   "options": [
+    "Sahifa navigatsiyasi uchun",
+    "Matnning bir qismini ma'nosiz ajratish uchun (masalan, uslub berish)",
+    "Rasm qo'yish uchun",
+    "Yangi qatorga o'tish uchun"
+   ]
+  },
+  {
+   "q": "<p>Sahifada yagona bo'lishi shart bo'lgan atribut?</p>",
+   "options": [
+    "<code>id</code>",
+    "<code>data-id</code>",
+    "<code>class</code>",
+    "<code>title</code>"
+   ]
+  },
+  {
+   "q": "<p><code>hidden</code> atributi nima qiladi?</p>",
+   "options": [
+    "Matnni qalin qiladi",
+    "Elementni shaffof qiladi, joyi qoladi",
+    "Elementni o'chiradi",
+    "Elementni yashiradi"
+   ]
+  },
+  {
+   "q": "<p>O'zingizning ma'lumotingizni elementda saqlash uchun qaysi atributlar?</p>",
+   "options": [
+    "<code>value-*</code>",
+    "<code>data-*</code>",
+    "<code>my-*</code>",
+    "<code>info-*</code>"
+   ]
+  }
+ ],
+ "source": "11-div-span-atributlar"
+}

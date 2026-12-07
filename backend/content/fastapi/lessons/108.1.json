@@ -1,0 +1,62 @@
+{
+ "id": "108.1",
+ "topic": 108,
+ "title": "Tuzilma, sozlamalar va admin kaliti",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kichik do'konda bitta odam hammasini qiladi. Do'kon kattalashgach bo'limlar paydo bo'ladi: kassa, ombor, buxgalteriya. Kod ham shunday: bitta <code>main.py</code> endi torlik qiladi.</div>\n<table><thead><tr><th>Fayl</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>app/config.py</code></td><td>Sozlamalar (<code>.env</code> dan)</td></tr><tr><td><code>app/database.py</code></td><td>Engine va <code>SessionDep</code></td></tr><tr><td><code>app/models.py</code></td><td>Jadvallar va so'rov/javob modellari</td></tr><tr><td><code>app/deps.py</code></td><td>Umumiy bog'liqliklar: admin, sahifalash</td></tr><tr><td><code>app/notifications.py</code></td><td>Xabar yuborish</td></tr><tr><td><code>app/routers/products.py</code>, <code>orders.py</code></td><td>Endpoint'lar</td></tr><tr><td><code>app/main.py</code></td><td>Hammasini ulaydi</td></tr><tr><td><code>tests/</code></td><td>Testlar</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Importlar <b>bir tomonga</b> qaraydi: <code>main → routers → deps → database → config</code>. <code>database.py</code> hech qachon <code>routers</code> ni import qilmasin — aks holda doiraviy import xatosi (43.2). Papkalarda <code>__init__.py</code> bo'lsin, ilova <code>fastapi dev app/main.py</code> bilan ishga tushadi.</div>\n<h3>Admin kalitini tekshirish</h3>\n<p>Mahsulotni faqat admin qo'shadi. Hozircha oddiy yechim — maxfiy kalit <code>X-API-Key</code> header'ida. Ikki tuzoq bor: kalitni <code>==</code> bilan solishtirish va kalitga <b>standart qiymat</b> berish:</p>\n<pre><span class=\"k\">from</span> secrets <span class=\"k\">import</span> compare_digest\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> APIKeyHeader\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> Field, SecretStr, ValidationError\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings\n\n\n<span class=\"k\">class</span> Settings(BaseSettings):\n    admin_api_key: SecretStr = Field(min_length=20)\n\n\n<span class=\"k\">try</span>:\n    Settings()\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"kalitsiz:\"</span>, e.errors()[0][<span class=\"s\">\"type\"</span>])\nsettings = Settings(admin_api_key=<span class=\"s\">\"juda-uzun-admin-kaliti-123\"</span>)\napi_key = APIKeyHeader(name=<span class=\"s\">\"X-API-Key\"</span>)\n\n\n<span class=\"k\">def</span> require_admin(kalit: Annotated[<span class=\"t\">str</span>, Depends(api_key)]) -&gt; <span class=\"k\">None</span>:\n    togri = settings.admin_api_key.get_secret_value()\n    <span class=\"k\">if</span> <span class=\"k\">not</span> compare_digest(kalit.encode(), togri.encode()):\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Admin kaliti noto'g'ri\"</span>)\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/products\"</span>, status_code=201, dependencies=[Depends(require_admin)])\n<span class=\"k\">def</span> create_product():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ok\"</span>: <span class=\"k\">True</span>}\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> h <span class=\"k\">in</span> [{}, {<span class=\"s\">\"X-API-Key\"</span>: <span class=\"s\">\"admin-dev-key\"</span>}, {<span class=\"s\">\"X-API-Key\"</span>: <span class=\"s\">\"juda-uzun-admin-kaliti-123\"</span>}]:\n    r = mijoz.post(<span class=\"s\">\"/products\"</span>, headers=h)\n    <span class=\"t\">print</span>(h, <span class=\"s\">\"-&gt;\"</span>, r.status_code, r.json())\n<span class=\"t\">print</span>(app.openapi()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"securitySchemes\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>admin_api_key: SecretStr = Field(min_length=20)</code></td><td>Standart qiymat yo'q: kalit qo'yilmagan server umuman ishga tushmaydi (107.4).</td></tr><tr><td>20</td><td><code>api_key = APIKeyHeader(name=<span class=\"s\">\"X-API-Key\"</span>)</code></td><td><code>APIKeyHeader</code> — kalit yo'q bo'lsa o'zi 401 beradi va <code>/docs</code> da <b>Authorize</b> tugmasini chiqaradi.</td></tr><tr><td>25</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> compare_digest(kalit.encode(), togri.encode()):</code></td><td><code>compare_digest</code> — solishtirish vaqti kalitning nechta belgisi to'g'riligini oshkor qilmaydi (64-mavzu). <code>encode()</code> — unda lotin bo'lmagan belgi yuborilsa ham xato chiqmaydi.</td></tr><tr><td>32</td><td><code>@app.post(<span class=\"s\">\"/products\"</span>, status_code=201, dependencies=[Depends(require_admin)])</code></td><td>Natijasi kerak bo'lmagan bog'liqlik — dekoratorda (33-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kalitsiz: missing\n{} -&gt; 401 {'detail': 'Not authenticated'}\n{'X-API-Key': 'admin-dev-key'} -&gt; 401 {'detail': \"Admin kaliti noto'g'ri\"}\n{'X-API-Key': 'juda-uzun-admin-kaliti-123'} -&gt; 201 {'ok': True}\n{'APIKeyHeader': {'type': 'apiKey', 'in': 'header', 'name': 'X-API-Key'}}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"108.1\"><div class=\"card\"><select id=\"sht_s\" onchange=\"shtA()\"><option>app/config.py</option><option>app/database.py</option><option>app/models.py</option><option>app/deps.py</option><option>app/notifications.py</option><option>app/routers/products.py</option><option>app/routers/orders.py</option><option>app/main.py</option><option>tests/conftest.py</option><option>tests/test_products.py</option><option>tests/test_orders.py</option></select><pre id=\"sht_o\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"108.5\"><div class=\"card\"><b>🧪 Sinab ko'ring:</b> <select id=\"shd_e\" onchange=\"shdA()\"><option value=\"GET\">GET /products</option><option value=\"POST\">POST /products</option></select> kalit: <input id=\"shd_k\" value=\"\" placeholder=\"X-API-Key\" oninput=\"shdA()\"><pre id=\"shd_o\" style=\"min-height:90px\"></pre><small>To'g'ri kalit: <code>admin-dev-key</code></small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Katta ilova bo'limlarga bo'linadi; importlar bir tomonga qaraydi.</li><li>Maxfiy kalitga standart qiymat yo'q; <code>compare_digest</code> bilan solishtiriladi.</li><li><code>APIKeyHeader</code> — 401 va hujjat tayyor.</li><li>Keyingi dars: modellar va katalog.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Kalitlarni vaqt sizdirmasdan solishtiruvchi funksiya?"
+  },
+  {
+   "q": "Header'dagi kalit uchun FastAPI xavfsizlik klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>database.py</code> <code>routers</code> ni import qilsa?",
+   "options": [
+    "Majburiy",
+    "Doiraviy import xavfi",
+    "Tezlashadi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Nega standart kalit xavfli?",
+   "options": [
+    "Unutilsa ham ilova ishlayveradi",
+    "Uzun",
+    "Sekin",
+    "Xavfli emas"
+   ]
+  },
+  {
+   "q": "<code>==</code> bilan solishtirish muammosi?",
+   "options": [
+    "Sekin",
+    "Xato beradi",
+    "Muammo yo'q",
+    "Vaqt orqali sizish"
+   ]
+  },
+  {
+   "q": "Natijasi kerak bo'lmagan bog'liqlik qayerda?",
+   "options": [
+    "return",
+    "dependencies=[...]",
+    "lifespan",
+    "Body"
+   ]
+  },
+  {
+   "q": "<code>__init__.py</code> nima uchun?",
+   "options": [
+    "Baza",
+    "Test",
+    "Ilovani yoqadi",
+    "Papkani paket qiladi"
+   ]
+  }
+ ]
+}

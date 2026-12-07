@@ -1,0 +1,56 @@
+{
+ "id": "20.15",
+ "topic": 20,
+ "title": "Istisno atributlar (className, htmlFor)",
+ "html": "<div class=\"theory\">\n<p>Ba'zi atributlarning xossa nomi atribut nomidan <b>farq qiladi</b>. Sababi: <code>class</code> va <code>for</code> JavaScript da band (zahiralangan) so'zlar.</p>\n<table class=\"tbl\">\n  <tr><th>HTML atribut</th><th>JS xossa</th></tr>\n  <tr><td><code>class</code></td><td><code>elem.className</code></td></tr>\n  <tr><td><code>for</code> (label da)</td><td><code>elem.htmlFor</code></td></tr>\n</table>\n<p><code>className</code> barcha klasslarni bitta <b>satr</b> qilib qaytaradi, masalan <code>'aaa bbb'</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. className bilan klasslarni o'qish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"aaa bbb\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nconsole.log(elem.className); <span class=\"c\">// 'aaa bbb'</span>\nconsole.log(elem.<span class=\"k\">class</span>);     <span class=\"c\">// undefined — bunday xossa yo'q!</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; class=\\&quot;aaa bbb\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nconsole.log(elem.className); // &#x27;aaa bbb&#x27;\\nconsole.log(elem.class);     // undefined — bunday xossa yo&#x27;q!&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>&lt;div id=\"elem\" class=\"content no-gap\"&gt;&lt;/div&gt;</code> va tugma berilgan. Tugma bosilganda div ning <code>class</code> atributini o'qib, ekranga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"content no-gap\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span><span class=\"k\">&gt;</span>class ni o'qish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"result\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n<span class=\"k\">let</span> result = document.querySelector(<span class=\"s\">'#result'</span>);\n\nbutton.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  result.textContent = elem.className; <span class=\"c\">// 'content no-gap'</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; class=\\&quot;content no-gap\\&quot;&gt;&lt;/div&gt;\\n&lt;button id=\\&quot;button\\&quot;&gt;class ni o&#x27;qish&lt;/button&gt;\\n&lt;p id=\\&quot;result\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet button = document.querySelector(&#x27;#button&#x27;);\\nlet result = document.querySelector(&#x27;#result&#x27;);\\n\\nbutton.addEventListener(&#x27;click&#x27;, function() {\\n  result.textContent = elem.className; // &#x27;content no-gap&#x27;\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>&lt;div id=\"elem\"&gt;&lt;/div&gt;</code> va tugma berilgan. Tugma bosilganda div ning <code>class</code> atributiga biror CSS klass yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>Men divman<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span><span class=\"k\">&gt;</span>Klass berish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"c\">/* JS beradigan klass uchun stil */</span>\n<span class=\"k\">.active</span><span class=\"k\"> </span>{\n  <span class=\"t\">background</span>: #fde68a;     <span class=\"c\">/* sariq fon */</span>\n  <span class=\"t\">padding</span>: 8px;\n  <span class=\"t\">font-weight</span>: bold;       <span class=\"c\">/* qalin yozuv */</span>\n}</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n\nbutton.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  elem.className = <span class=\"s\">'active'</span>; <span class=\"c\">// div ga \"active\" klassi yoziladi va CSS ishlaydi</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot;&gt;Men divman&lt;/div&gt;\\n&lt;button id=\\&quot;button\\&quot;&gt;Klass berish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;/* JS beradigan klass uchun stil */\\n.active {\\n  background: #fde68a;     /* sariq fon */\\n  padding: 8px;\\n  font-weight: bold;       /* qalin yozuv */\\n}&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet button = document.querySelector(&#x27;#button&#x27;);\\n\\nbutton.addEventListener(&#x27;click&#x27;, function() {\\n  elem.className = &#x27;active&#x27;; // div ga \\&quot;active\\&quot; klassi yoziladi va CSS ishlaydi\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\"><code>&lt;div id=\"elem\" class=\"aaa bbb ccc\"&gt;&lt;/div&gt;</code> va tugma berilgan. Tugma bosilganda div ning CSS klasslari massivini oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"aaa bbb ccc\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span><span class=\"k\">&gt;</span>Massiv olish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n\nbutton.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> classes = elem.className.split(<span class=\"s\">' '</span>); <span class=\"c\">// satrni bo'sh joy bo'yicha bo'lamiz</span>\n  console.log(classes);                    <span class=\"c\">// ['aaa', 'bbb', 'ccc']</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; class=\\&quot;aaa bbb ccc\\&quot;&gt;&lt;/div&gt;\\n&lt;button id=\\&quot;button\\&quot;&gt;Massiv olish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet button = document.querySelector(&#x27;#button&#x27;);\\n\\nbutton.addEventListener(&#x27;click&#x27;, function() {\\n  let classes = elem.className.split(&#x27; &#x27;); // satrni bo&#x27;sh joy bo&#x27;yicha bo&#x27;lamiz\\n  console.log(classes);                    // [&#x27;aaa&#x27;, &#x27;bbb&#x27;, &#x27;ccc&#x27;]\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "class atributining JS xossasi?",
+   "options": [
+    "<code>cssClass</code>",
+    "<code>class</code>",
+    "<code>classes</code>",
+    "<code>className</code>"
+   ]
+  },
+  {
+   "q": "label dagi for atributining xossasi?",
+   "options": [
+    "<code>htmlFor</code>",
+    "<code>for</code>",
+    "<code>forId</code>",
+    "<code>labelFor</code>"
+   ]
+  },
+  {
+   "q": "<code>elem.class</code> nima qaytaradi?",
+   "options": [
+    "Massiv",
+    "Xato",
+    "<code>undefined</code>",
+    "Klasslar satri"
+   ]
+  },
+  {
+   "q": "<code>class=\"aaa bbb\"</code> uchun <code>className</code>?",
+   "options": [
+    "<code>['aaa', 'bbb']</code>",
+    "<code>'aaa bbb'</code>",
+    "<code>'aaa'</code>",
+    "2"
+   ]
+  },
+  {
+   "q": "Nega bu ikki atribut istisno?",
+   "options": [
+    "class va for JS da zahiralangan so'zlar",
+    "Tasodifan",
+    "Ular eskirgan",
+    "Ular faqat CSS da"
+   ]
+  }
+ ],
+ "source_n": 353
+}

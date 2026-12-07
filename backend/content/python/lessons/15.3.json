@@ -1,0 +1,86 @@
+{
+ "id": "15.3",
+ "topic": 15,
+ "title": "Eng foydali built-in funksiyalar",
+ "html": "<p>Python'da 70 ga yaqin tayyor funksiya bor — import shart emas. Ko'pini bilasiz, bu dars — amaliy jamlanma.</p>\n<h2>Sonlar</h2>\n<pre><span class=\"t\">print</span>(<span class=\"t\">abs</span>(-7), <span class=\"t\">round</span>(3.14159, 2), <span class=\"t\">round</span>(1250, -2))\n<span class=\"t\">print</span>(<span class=\"t\">pow</span>(2, 10), <span class=\"t\">pow</span>(2, 10, 1000), <span class=\"t\">divmod</span>(17, 5))\n<span class=\"t\">print</span>(<span class=\"t\">min</span>(4, 9, 2), <span class=\"t\">max</span>([4, 9, 2]), <span class=\"t\">sum</span>([1, 2], 100))\n<span class=\"t\">print</span>(<span class=\"t\">bin</span>(10), <span class=\"t\">hex</span>(255), <span class=\"t\">int</span>(<span class=\"s\">\"1010\"</span>, 2), <span class=\"t\">int</span>(<span class=\"s\">\"ff\"</span>, 16))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">abs</span>(-7), <span class=\"t\">round</span>(3.14159, 2), <span class=\"t\">round</span>(1250, -2))</code></td><td><code>round</code> ning manfiy xonasi — yuzliklargacha yaxlitlash. 1250 aniq o'rtada: juft tomonga (4.3).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">pow</span>(2, 10), <span class=\"t\">pow</span>(2, 10, 1000), <span class=\"t\">divmod</span>(17, 5))</code></td><td>Uch argumentli <code>pow</code> — darajaning qoldig'i. <code>divmod</code> — bo'linma va qoldiq birga.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">min</span>(4, 9, 2), <span class=\"t\">max</span>([4, 9, 2]), <span class=\"t\">sum</span>([1, 2], 100))</code></td><td><code>sum</code> ning ikkinchi argumenti — boshlang'ich qiymat.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bin</span>(10), <span class=\"t\">hex</span>(255), <span class=\"t\">int</span>(<span class=\"s\">\"1010\"</span>, 2), <span class=\"t\">int</span>(<span class=\"s\">\"ff\"</span>, 16))</code></td><td>Ikkilik va o'n oltilik ko'rinish; teskarisi — <code>int(matn, asos)</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">7 3.14 1200\n1024 24 (3, 2)\n2 9 103\n0b1010 0xff 10 255</pre></details>\n<h2>Tekshirish: any va all</h2>\n<pre>parol = <span class=\"s\">\"Salom2026\"</span>\nshartlar = {\n    <span class=\"s\">\"uzunligi 8+\"</span>: <span class=\"t\">len</span>(parol) &gt;= 8,\n    <span class=\"s\">\"raqam bor\"</span>: <span class=\"t\">any</span>(c.isdigit() <span class=\"k\">for</span> c <span class=\"k\">in</span> parol),\n    <span class=\"s\">\"katta harf bor\"</span>: <span class=\"t\">any</span>(c.isupper() <span class=\"k\">for</span> c <span class=\"k\">in</span> parol),\n    <span class=\"s\">\"faqat harf va raqam\"</span>: <span class=\"t\">all</span>(c.isalnum() <span class=\"k\">for</span> c <span class=\"k\">in</span> parol),\n}\n<span class=\"t\">print</span>(<span class=\"t\">all</span>(shartlar.values()))\n<span class=\"t\">print</span>([nom <span class=\"k\">for</span> nom, ok <span class=\"k\">in</span> {**shartlar, <span class=\"s\">\"belgi bor\"</span>: <span class=\"k\">False</span>}.items() <span class=\"k\">if</span> <span class=\"k\">not</span> ok])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"s\">\"raqam bor\"</span>: <span class=\"t\">any</span>(c.isdigit() <span class=\"k\">for</span> c <span class=\"k\">in</span> parol),</code></td><td><code>any</code> — kamida bitta belgi raqammi? Topishi bilan to'xtaydi.</td></tr><tr><td>6</td><td><code><span class=\"s\">\"faqat harf va raqam\"</span>: <span class=\"t\">all</span>(c.isalnum() <span class=\"k\">for</span> c <span class=\"k\">in</span> parol),</code></td><td><code>all</code> — hammasi shartga mosmi?</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>([nom <span class=\"k\">for</span> nom, ok <span class=\"k\">in</span> {**shartlar, <span class=\"s\">\"belgi bor\"</span>: <span class=\"k\">False</span>}.items() <span class=\"k\">if</span> <span class=\"k\">not</span> ok])</code></td><td>Bajarilmagan shartlar ro'yxati — foydalanuvchiga aniq xabar berish uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\n['belgi bor']</pre></details>\n<h2>Turlar</h2>\n<pre><span class=\"t\">print</span>(<span class=\"t\">type</span>(<span class=\"k\">True</span>) <span class=\"k\">is</span> <span class=\"t\">int</span>, <span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>), <span class=\"t\">isinstance</span>(3, (<span class=\"t\">int</span>, <span class=\"t\">float</span>)))\n<span class=\"t\">print</span>(<span class=\"t\">callable</span>(<span class=\"t\">len</span>), <span class=\"t\">callable</span>(5))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"ab\"</span>), <span class=\"t\">tuple</span>([1]), <span class=\"t\">set</span>([1, 1]), <span class=\"t\">dict</span>(a=1))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(<span class=\"k\">True</span>) <span class=\"k\">is</span> <span class=\"t\">int</span>, <span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>), <span class=\"t\">isinstance</span>(3, (<span class=\"t\">int</span>, <span class=\"t\">float</span>)))</code></td><td><code>type(x) is int</code> — <b>aynan</b> shu turmi; <code>isinstance</code> — shu tur yoki uning avlodimi (<code>bool</code> — <code>int</code> avlodi). Odatda <code>isinstance</code> ishlatiladi, bir nechta tur ham berish mumkin.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">callable</span>(<span class=\"t\">len</span>), <span class=\"t\">callable</span>(5))</code></td><td><code>callable</code> — qavs bilan chaqirsa bo'ladimi?</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False True True\nTrue False\n['a', 'b'] (1,) {1} {'a': 1}</pre></details>\n<h2>Belgilar, tartib va yordam</h2>\n<pre><span class=\"t\">print</span>(<span class=\"t\">ord</span>(<span class=\"s\">\"A\"</span>), <span class=\"t\">chr</span>(65), <span class=\"t\">chr</span>(1071), <span class=\"t\">ord</span>(<span class=\"s\">\"\\n\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.join(<span class=\"t\">chr</span>(<span class=\"t\">ord</span>(c) + 1) <span class=\"k\">for</span> c <span class=\"k\">in</span> <span class=\"s\">\"abc\"</span>))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">reversed</span>([1, 2, 3])), <span class=\"t\">sorted</span>(<span class=\"s\">\"bca\"</span>), <span class=\"t\">list</span>(<span class=\"t\">zip</span>(<span class=\"s\">\"ab\"</span>, [1, 2])))\n<span class=\"t\">print</span>(<span class=\"s\">\"upper\"</span> <span class=\"k\">in</span> <span class=\"t\">dir</span>(<span class=\"t\">str</span>), <span class=\"t\">len</span>.<span class=\"t\">__doc__</span>)\n<span class=\"t\">print</span>(<span class=\"t\">repr</span>(<span class=\"s\">\"a\\n\"</span>), <span class=\"s\">f\"{'ha'!r}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">ord</span>(<span class=\"s\">\"A\"</span>), <span class=\"t\">chr</span>(65), <span class=\"t\">chr</span>(1071), <span class=\"t\">ord</span>(<span class=\"s\">\"\\n\"</span>))</code></td><td><code>ord</code> — belgining raqami, <code>chr</code> — raqamning belgisi (Unicode).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.join(<span class=\"t\">chr</span>(<span class=\"t\">ord</span>(c) + 1) <span class=\"k\">for</span> c <span class=\"k\">in</span> <span class=\"s\">\"abc\"</span>))</code></td><td>Har harfni bittaga surish — eng oddiy shifr.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"upper\"</span> <span class=\"k\">in</span> <span class=\"t\">dir</span>(<span class=\"t\">str</span>), <span class=\"t\">len</span>.<span class=\"t\">__doc__</span>)</code></td><td><code>dir</code> — obyektning hamma metodlari, <code>__doc__</code> — hujjati. Interaktiv rejimda <code>help(str.split)</code> yozib o'qing.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">repr</span>(<span class=\"s\">\"a\\n\"</span>), <span class=\"s\">f\"{'ha'!r}\"</span>)</code></td><td><code>repr</code> — \"dasturchi ko'rinishi\": qo'shtirnoq va maxsus belgilar ko'rinadi. Xato qidirishda juda foydali.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">65 A Я 10\nbcd\n[3, 2, 1] ['a', 'b', 'c'] [('a', 1), ('b', 2)]\nTrue Return the number of items in a container.\n'a\\n' 'ha'</pre></details>\n<h2>Ko'p ma'lumotli amaliy misol</h2>\n<pre><span class=\"k\">from</span> operator <span class=\"k\">import</span> itemgetter\n\nsavdo = [\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"non\"</span>, <span class=\"s\">\"narx\"</span>: 4000, <span class=\"s\">\"soni\"</span>: 30},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"sut\"</span>, <span class=\"s\">\"narx\"</span>: 12000, <span class=\"s\">\"soni\"</span>: 5},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"choy\"</span>, <span class=\"s\">\"narx\"</span>: 25000, <span class=\"s\">\"soni\"</span>: 4},\n]\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(s[<span class=\"s\">\"narx\"</span>] * s[<span class=\"s\">\"soni\"</span>] <span class=\"k\">for</span> s <span class=\"k\">in</span> savdo))\n<span class=\"k\">for</span> s <span class=\"k\">in</span> <span class=\"t\">sorted</span>(savdo, key=itemgetter(<span class=\"s\">\"soni\"</span>), reverse=<span class=\"k\">True</span>):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{s['nom']:&lt;6}{s['narx'] * s['soni']:&gt;9,}\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">any</span>(s[<span class=\"s\">\"soni\"</span>] &lt; 5 <span class=\"k\">for</span> s <span class=\"k\">in</span> savdo), <span class=\"t\">max</span>(savdo, key=itemgetter(<span class=\"s\">\"narx\"</span>))[<span class=\"s\">\"nom\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> operator <span class=\"k\">import</span> itemgetter</code></td><td><code>itemgetter(\"soni\")</code> — <code>lambda s: s[\"soni\"]</code> ning tayyor, tezroq varianti.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sum</span>(s[<span class=\"s\">\"narx\"</span>] * s[<span class=\"s\">\"soni\"</span>] <span class=\"k\">for</span> s <span class=\"k\">in</span> savdo))</code></td><td>Generator bilan jami tushum: oraliq ro'yxat yasalmaydi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(<span class=\"t\">any</span>(s[<span class=\"s\">\"soni\"</span>] &lt; 5 <span class=\"k\">for</span> s <span class=\"k\">in</span> savdo), <span class=\"t\">max</span>(savdo, key=itemgetter(<span class=\"s\">\"narx\"</span>))[<span class=\"s\">\"nom\"</span>])</code></td><td>Tugayotgan mahsulot bormi va eng qimmati qaysi?</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">280000\nnon     120,000\nsut      60,000\nchoy    100,000\nTrue choy</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu nomlarni o'zgaruvchi qilmang: <code>list</code>, <code>dict</code>, <code>sum</code>, <code>max</code>, <code>min</code>, <code>id</code>, <code>type</code>, <code>input</code>, <code>str</code> (14.1).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sonlar: <code>abs</code>, <code>round</code>, <code>pow</code>, <code>divmod</code>, <code>bin</code>, <code>hex</code>.</li><li><code>any</code>/<code>all</code> + generator — ixcham tekshiruv.</li><li><code>isinstance(x, (int, float))</code> — tur tekshiruvi.</li><li><code>ord</code>/<code>chr</code>, <code>repr</code>, <code>dir</code>, <code>help</code> — tadqiqot uchun.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(divmod(20, 6))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(all(x &gt; 0 for x in [1, 2, -3]))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(int(\"101\", 2))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(chr(ord(\"a\") + 2))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>isinstance(True, int)</code>?",
+   "options": [
+    "True",
+    "None",
+    "False",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>any([0, \"\", None])</code>?",
+   "options": [
+    "None",
+    "True",
+    "Xato",
+    "False"
+   ]
+  },
+  {
+   "q": "<code>round(1250, -2)</code>?",
+   "options": [
+    "1300",
+    "1200",
+    "1250",
+    "12"
+   ]
+  },
+  {
+   "q": "<code>hex(255)</code>?",
+   "options": [
+    "255",
+    "'ff'",
+    "'0xff'",
+    "'0b11'"
+   ]
+  },
+  {
+   "q": "<code>repr(\"a\\n\")</code> nega foydali?",
+   "options": [
+    "Ko'rinmas belgilar ko'rinadi",
+    "Tarjima",
+    "Tez",
+    "Chiroyli"
+   ]
+  },
+  {
+   "q": "<code>itemgetter(\"x\")</code> nimaga teng?",
+   "options": [
+    "x()",
+    "\"x\"",
+    "d.x",
+    "lambda d: d[\"x\"]"
+   ]
+  },
+  {
+   "q": "<code>sum([1, 2], 100)</code>?",
+   "options": [
+    "3",
+    "Xato",
+    "100",
+    "103"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "9.2",
+ "topic": 9,
+ "title": "Lokal o'zgaruvchilar",
+ "html": "<div class=\"theory\"><p>Funksiya <b>ichida</b> e'lon qilingan o'zgaruvchi — <b>lokal</b>. U faqat shu funksiya ichida mavjud, tashqarida ko'rinmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Lokal o'zgaruvchi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> num = <span class=\"n\">1</span>;          <span class=\"c\">// lokal</span>\n  console.log(num);\n}\nfunc();\n<span class=\"c\">// console.log(num);    // xato: num tashqarida mavjud emas</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  let num = 1;          // lokal\\n  console.log(num);\\n}\\nfunc();\\n// console.log(num);    // xato: num tashqarida mavjud emas&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod xatolik beradi. Funksiya natijasini tashqarida ishlatishni to'g'rilang.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> res = <span class=\"n\">2</span> + <span class=\"n\">3</span>;\n}\nfunc();\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  let res = 2 + 3;\\n}\\nfunc();\\nconsole.log(res);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> res = <span class=\"n\">2</span> + <span class=\"n\">3</span>;\n  <span class=\"k\">return</span> res;           <span class=\"c\">// natijani qaytaramiz</span>\n}\n<span class=\"k\">let</span> res = func();\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  let res = 2 + 3;\\n  return res;           // natijani qaytaramiz\\n}\\nlet res = func();\\nconsole.log(res);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Lokal o'zgaruvchi nima?",
+   "options": [
+    "Har qanday const",
+    "Funksiya ichida e'lon qilingan o'zgaruvchi",
+    "Global o'zgaruvchi",
+    "Massiv elementi"
+   ]
+  },
+  {
+   "q": "<code>function f() { let num = 1; } f(); console.log(num);</code>?",
+   "options": [
+    "0",
+    "1",
+    "Xato: num aniqlanmagan",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "Lokal natijani tashqarida ishlatish uchun nima qilinadi?",
+   "options": [
+    "Iloji yo'q",
+    "console.log qilinadi",
+    "Global e'lon qilinadi doim",
+    "<code>return</code> qilib, o'zgaruvchiga yoziladi"
+   ]
+  },
+  {
+   "q": "Lokal o'zgaruvchi funksiya qayta chaqirilganda eski qiymatini saqlaydimi?",
+   "options": [
+    "Ha",
+    "Faqat son bo'lsa",
+    "Yo'q, har safar yangidan yaratiladi",
+    "Faqat ikkinchi chaqiruvda"
+   ]
+  },
+  {
+   "q": "Ikki funksiyada bir xil nomli lokal o'zgaruvchi bo'lsa?",
+   "options": [
+    "Ikkinchisi birinchisini o'chiradi",
+    "Biri global bo'ladi",
+    "Xato",
+    "Ular bir-biriga ta'sir qilmaydi"
+   ]
+  }
+ ],
+ "source_n": 218
+}

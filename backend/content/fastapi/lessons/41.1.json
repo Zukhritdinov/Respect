@@ -1,0 +1,62 @@
+{
+ "id": "41.1",
+ "topic": 41,
+ "title": "Origin va brauzer tekshiruvi",
+ "html": "<p>Frontend <code>https://respect.uz</code> da, API esa <code>https://api.respect.uz</code> da ishlaydi deylik. Frontend'dagi JavaScript API'ga <code>fetch</code> qiladi — va brauzer javobni <b>bloklaydi</b>. Sababi — brauzerning \"bir xil manba\" (same-origin) siyosati. <b>Origin</b> — protokol + domen + port: <code>https://respect.uz:443</code>. Ulardan biri farq qilsa, origin boshqa:</p>\n<table><thead><tr><th>Sahifa</th><th>So'rov manzili</th><th>Bir xil origin?</th></tr></thead><tbody><tr><td><code>https://respect.uz</code></td><td><code>https://respect.uz/api</code></td><td>Ha</td></tr><tr><td><code>https://respect.uz</code></td><td><code>https://api.respect.uz</code></td><td>Yo'q (domen)</td></tr><tr><td><code>http://localhost:5173</code></td><td><code>http://localhost:8000</code></td><td>Yo'q (port)</td></tr><tr><td><code>http://respect.uz</code></td><td><code>https://respect.uz</code></td><td>Yo'q (protokol)</td></tr></tbody></table>\n<p>Boshqa origin'ga so'rovda brauzer <code>Origin</code> header'ini qo'shadi. Server javobida <code>Access-Control-Allow-Origin</code> header'i bo'lsa va u shu origin'ga mos kelsa, brauzer javobni JavaScript'ga beradi. FastAPI'da bu header'larni <code>CORSMiddleware</code> qo'yadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.middleware.cors <span class=\"k\">import</span> CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[<span class=\"s\">\"https://respect.uz\"</span>, <span class=\"s\">\"http://localhost:5173\"</span>],\n)\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>app.add_middleware(</code></td><td><code>add_middleware</code> — tayyor middleware klassini qo'shish (40.2-dars).</td></tr><tr><td>8</td><td><code>allow_origins=[<span class=\"s\">\"https://respect.uz\"</span>, <span class=\"s\">\"http://localhost:5173\"</span>],</code></td><td>Ruxsat etilgan origin'lar ro'yxati — protokol va port bilan, oxirida <code>/</code> siz. Ishlab chiqishdagi Vite serveri ham qo'shilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kurslar\n  Origin: https://respect.uz\n← 200\n  access-control-allow-origin: https://respect.uz\n[\"Python\", \"FastAPI\"]\n\n→ GET /kurslar\n  Origin: https://yomon-sayt.com\n← 200\n[\"Python\", \"FastAPI\"]</pre></details>\n<p>Diqqat qiling: ikkinchi so'rovga ham server <b>200 va to'liq javob</b> qaytardi — faqat <code>Access-Control-Allow-Origin</code> header'i yo'q. Javobni <code>yomon-sayt.com</code> dagi JavaScript'dan <b>brauzer</b> yashiradi, server emas.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> CORS — serverni himoya qilish vositasi <b>emas</b>. U brauzerdagi foydalanuvchini boshqa saytlardan himoya qiladi. <code>curl</code>, Postman yoki boshqa server CORS'ga umuman qaramaydi. API'ni himoyalash — autentifikatsiya (36–39) vazifasi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"41.1\"><div class=\"card\"><b>🧪 Simulyator — origin taqqoslagich:</b> ikkita manzil bir origin'mi?\nA: <input id=\"c1a\" value=\"http://localhost:8080\" style=\"width:230px\" oninput=\"coA()\"><br>B: <input id=\"c1b\" value=\"http://localhost\" style=\"width:230px\" oninput=\"coA()\">\n<pre id=\"c1o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Origin = protokol + domen + port.</li><li>Brauzer boshqa origin javobini faqat <code>Access-Control-Allow-Origin</code> mos bo'lsa JavaScript'ga beradi.</li><li><code>app.add_middleware(CORSMiddleware, allow_origins=[...])</code>.</li><li>CORS faqat brauzer siyosati; server javobni baribir qaytaradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Origin qaysi uch qismdan iborat? (protokol, domen va ...)"
+  },
+  {
+   "q": "Brauzer javobni beradimi-yo'qligini hal qiladigan javob header'i?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>http://localhost:5173</code> va <code>http://localhost:8000</code> bir xil originmi?",
+   "options": [
+    "Faqat HTTPS da",
+    "Ha",
+    "Faqat GET uchun",
+    "Yo'q, port farq qiladi"
+   ]
+  },
+  {
+   "q": "Ruxsat etilmagan origin'ga server javob qaytaradimi?",
+   "options": [
+    "Yo'q, 403",
+    "Ulanishni uzadi",
+    "Ha, faqat CORS header'isiz",
+    "404"
+   ]
+  },
+  {
+   "q": "CORS nimani himoya qiladi?",
+   "options": [
+    "Brauzerdagi foydalanuvchini",
+    "Serverni",
+    "Bazani",
+    "Parollarni"
+   ]
+  },
+  {
+   "q": "<code>Origin</code> header'ini kim qo'shadi?",
+   "options": [
+    "Brauzer",
+    "Dasturchi har doim",
+    "Server",
+    "FastAPI"
+   ]
+  },
+  {
+   "q": "Postman CORS'ga qaraydimi?",
+   "options": [
+    "Faqat POST",
+    "Ha",
+    "Yo'q",
+    "Faqat cookie bilan"
+   ]
+  }
+ ]
+}

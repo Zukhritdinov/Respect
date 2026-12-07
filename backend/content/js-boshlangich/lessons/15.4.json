@@ -1,0 +1,56 @@
+{
+ "id": "15.4",
+ "topic": 15,
+ "title": "every metodi",
+ "html": "<div class=\"theory\"><p><code>arr.every(callback)</code> — <b>barcha</b> elementlar uchun callback <code>true</code> qaytarsa <code>true</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Hammasi musbatmi?</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log([<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>].every(n =&gt; n &gt; <span class=\"n\">0</span>));    <span class=\"c\">// true</span>\nconsole.log([<span class=\"n\">1</span>, -<span class=\"n\">2</span>, <span class=\"n\">3</span>].every(n =&gt; n &gt; <span class=\"n\">0</span>));   <span class=\"c\">// false</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log([1, 2, 3].every(n =&gt; n &gt; 0));    // true\\nconsole.log([1, -2, 3].every(n =&gt; n &gt; 0));   // false&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivdagi barcha elementlar noldan kattaligini tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">5</span>, <span class=\"n\">3</span>, <span class=\"n\">8</span>];\nconsole.log(arr.every(n =&gt; n &gt; <span class=\"n\">0</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [5, 3, 8];\\nconsole.log(arr.every(n =&gt; n &gt; 0));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Barcha elementlar uchun qiymat × indeks 30 dan kichikligini tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.every((n, i) =&gt; n * i &lt; <span class=\"n\">30</span>));  <span class=\"c\">// true (eng kattasi 5*4=20)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.every((n, i) =&gt; n * i &lt; 30));  // true (eng kattasi 5*4=20)&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>every</code> qachon <code>true</code> qaytaradi?",
+   "options": [
+    "Doim",
+    "Kamida bittasi mos bo'lsa",
+    "Barcha elementlar shartga mos bo'lsa",
+    "Hech biri mos bo'lmasa"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3].every(n =&gt; n &gt; 0)</code>?",
+   "options": [
+    "<code>false</code>",
+    "3",
+    "<code>true</code>",
+    "<code>[1, 2, 3]</code>"
+   ]
+  },
+  {
+   "q": "<code>[1, -2, 3].every(n =&gt; n &gt; 0)</code>?",
+   "options": [
+    "<code>[1, 3]</code>",
+    "<code>true</code>",
+    "<code>false</code>",
+    "-2"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3, 4, 5].every((n, i) =&gt; n * i &lt; 30)</code>?",
+   "options": [
+    "<code>true</code>",
+    "20",
+    "<code>false</code>",
+    "<code>[0, 2, 6, 12, 20]</code>"
+   ]
+  },
+  {
+   "q": "<code>[].every(n =&gt; n &gt; 0)</code>?",
+   "options": [
+    "<code>true</code>",
+    "<code>false</code>",
+    "<code>undefined</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 283
+}

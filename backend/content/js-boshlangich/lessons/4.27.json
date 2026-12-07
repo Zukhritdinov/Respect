@@ -1,0 +1,56 @@
+{
+ "id": "4.27",
+ "topic": 4,
+ "title": "break ning ixtiyoriyligi",
+ "html": "<div class=\"theory\"><p><code>break</code> qo'yilmasa, mos <code>case</code> dan keyingi barcha <code>case</code>lar ham bajariladi (\"tushib ketish\"). Bundan bir nechta qiymatni bitta blokka birlashtirishda foydalaniladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bir nechta case bitta blokka</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">2</span>;\n<span class=\"k\">switch</span> (num) {\n  <span class=\"k\">case</span> <span class=\"n\">1</span>:\n  <span class=\"k\">case</span> <span class=\"n\">2</span>:            <span class=\"c\">// 1 yoki 2 bo'lsa</span>\n    console.log(<span class=\"s\">'kichik'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"n\">3</span>:\n    console.log(<span class=\"s\">'katta'</span>);\n    <span class=\"k\">break</span>;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 2;\\nswitch (num) {\\n  case 1:\\n  case 2:            // 1 yoki 2 bo&#x27;lsa\\n    console.log(&#x27;kichik&#x27;);\\n    break;\\n  case 3:\\n    console.log(&#x27;katta&#x27;);\\n    break;\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>month</code> — oy raqami (1–12). <code>switch</code> yordamida fasl nomini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> month = <span class=\"n\">4</span>;\n<span class=\"k\">switch</span> (month) {\n  <span class=\"k\">case</span> <span class=\"n\">12</span>: <span class=\"k\">case</span> <span class=\"n\">1</span>: <span class=\"k\">case</span> <span class=\"n\">2</span>:\n    console.log(<span class=\"s\">'qish'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"n\">3</span>: <span class=\"k\">case</span> <span class=\"n\">4</span>: <span class=\"k\">case</span> <span class=\"n\">5</span>:\n    console.log(<span class=\"s\">'bahor'</span>);   <span class=\"c\">// 4 — bahor</span>\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"n\">6</span>: <span class=\"k\">case</span> <span class=\"n\">7</span>: <span class=\"k\">case</span> <span class=\"n\">8</span>:\n    console.log(<span class=\"s\">'yoz'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    console.log(<span class=\"s\">'kuz'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let month = 4;\\nswitch (month) {\\n  case 12: case 1: case 2:\\n    console.log(&#x27;qish&#x27;);\\n    break;\\n  case 3: case 4: case 5:\\n    console.log(&#x27;bahor&#x27;);   // 4 — bahor\\n    break;\\n  case 6: case 7: case 8:\\n    console.log(&#x27;yoz&#x27;);\\n    break;\\n  default:\\n    console.log(&#x27;kuz&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "break qo'yilmasa nima bo'ladi?",
+   "options": [
+    "Keyingi case lar ham bajariladi",
+    "switch to'xtaydi",
+    "Xato chiqadi",
+    "default bajariladi faqat"
+   ]
+  },
+  {
+   "q": "<code>case 1: case 2: console.log('kichik'); break;</code> — n = 1 bo'lsa?",
+   "options": [
+    "Xato",
+    "kichik",
+    "Hech narsa",
+    "1"
+   ]
+  },
+  {
+   "q": "month = 4 bo'lsa (3,4,5 — bahor) qaysi fasl?",
+   "options": [
+    "bahor",
+    "yoz",
+    "kuz",
+    "qish"
+   ]
+  },
+  {
+   "q": "<code>switch (1) { case 1: a='bir'; case 2: a='ikki'; }</code> dan keyin a?",
+   "options": [
+    "Xato",
+    "undefined",
+    "'bir'",
+    "'ikki'"
+   ]
+  },
+  {
+   "q": "break ning foydali tomoni?",
+   "options": [
+    "default ni o'chiradi",
+    "Mos blokdan keyin switch dan chiqadi",
+    "Shartni inkor qiladi",
+    "Kodni takrorlaydi"
+   ]
+  }
+ ],
+ "source_n": 129
+}

@@ -1,0 +1,3100 @@
+{
+ "slug": "python",
+ "topics": [
+  {
+   "id": 1,
+   "group": "1-daraja: Asoslar",
+   "title": "Python bilan tanishuv",
+   "emoji": "🐍",
+   "description": "Dastur nima, Python kodingizni qanday bajaradi, o'rnatish, print(), izohlar va input().",
+   "lessons": [
+    {
+     "id": "1.1",
+     "title": "Dastur nima va Python uni qanday bajaradi?",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "1.2",
+     "title": "Python'ni o'rnatish va ishga tushirish",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "1.3",
+     "title": "print(), izohlar va kod tuzilishi",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "1.4",
+     "title": "input() — foydalanuvchi bilan muloqot",
+     "quiz": 6,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>tanishuv.py</code> faylini yarating. Dastur foydalanuvchidan ismi, shahri va sevimli fanini so'rasin, so'ng <code>Salom, Ali! Siz Toshkentdansiz va matematikani yaxshi ko'rasiz.</code> ko'rinishida javob bersin.</p><p>2) Foydalanuvchidan ikkita son so'rab, ularning yig'indisini va ayirmasini chiqaring. <code>int()</code> ni unutmang — avval usiz sinab, nima bo'lishini ko'ring.</p><p>3) <code>print()</code> ning <code>sep</code> parametri yordamida bitta qatorda <code>01.09.2026</code> sanasini chiqaring, <code>end</code> yordamida esa ikkita <code>print</code> natijasini bitta qatorga joylang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 2,
+   "group": "1-daraja: Asoslar",
+   "title": "O'zgaruvchilar va ma'lumot turlari",
+   "emoji": "🏷️",
+   "description": "O'zgaruvchi nima (nom va obyekt), nomlash qoidalari, int, float, str, bool, None va type().",
+   "lessons": [
+    {
+     "id": "2.1",
+     "title": "O'zgaruvchi nima?",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "2.2",
+     "title": "O'zgaruvchilarni nomlash qoidalari",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "2.3",
+     "title": "Sonlar: int va float",
+     "quiz": 8,
+     "exercises": 4
+    },
+    {
+     "id": "2.4",
+     "title": "Matn (str), mantiqiy tur (bool) va None",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "2.5",
+     "title": "Dinamik tiplash, type() va isinstance()",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>profil.py</code> dasturini yozing: foydalanuvchidan ismi, yoshi (int) va bo'yi (float, metrda) so'ralsin. So'ng f-string bilan bitta gap chiqarilsin, masalan: <code>Aziz 14 yoshda, bo'yi 1.62 m.</code></p><p>2) Har bir kiritilgan qiymat uchun <code>type()</code> ni ham chiqaring. <code>input()</code> dan kelgan qiymat avval qaysi turda bo'lganini va nima uchun ekanini izohda yozing.</p><p>3) Qog'ozda chizing: <code>a = 5</code>, <code>b = a</code>, <code>a = 8</code> qatorlaridan keyin qaysi nom qaysi qiymatni ko'rsatadi? Keyin kod bilan tekshiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 3,
+   "group": "1-daraja: Asoslar",
+   "title": "Operatorlar",
+   "emoji": "➗",
+   "description": "Arifmetik, taqqoslash, mantiqiy, biriktirish, in/is va bitwise operatorlar hamda ularning ustuvorligi.",
+   "lessons": [
+    {
+     "id": "3.1",
+     "title": "Arifmetik operatorlar",
+     "quiz": 8,
+     "exercises": 4
+    },
+    {
+     "id": "3.2",
+     "title": "Taqqoslash va mantiqiy operatorlar",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "3.3",
+     "title": "Biriktirish operatorlari",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "3.4",
+     "title": "in, is, bitwise va ustuvorlik",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>soat.py</code>: foydalanuvchi sekundlar sonini kiritadi (masalan 3725). Dastur uni soat, daqiqa va sekundga ajratsin: <code>1 soat 2 daqiqa 5 sekund</code>. <code>//</code> va <code>%</code> dan foydalaning.</p><p>2) Kiritilgan son juft yoki toqligini <code>True</code>/<code>False</code> ko'rinishida chiqaring, so'ng uning oxirgi raqamini ham chiqaring. Manfiy son kiritib ham sinab ko'ring — natijani tushuntiring.</p><p>3) Kinoteatr shartini yozing: yosh 12 dan katta <b>va</b> chipta bor <b>yoki</b> ota-onasi bilan. Avval qavssiz, keyin qavsli variantni yozib, natijalar qachon farq qilishini toping.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 4,
+   "group": "1-daraja: Asoslar",
+   "title": "Tur o'zgartirish",
+   "emoji": "🔄",
+   "description": "int(), float(), str(), bool(), har bir qiymatning rost/yolg'onligi va kasr sonlar bilan aniq hisoblash.",
+   "lessons": [
+    {
+     "id": "4.1",
+     "title": "Son va matn o'rtasida aylantirish",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "4.2",
+     "title": "Har qanday qiymat rost yoki yolg'on",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "4.3",
+     "title": "Kasr sonlar: yaxlitlash va aniq hisoblash",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>kalkulyator.py</code>: foydalanuvchi ikki kasr son kiritadi (vergul bilan yozsa ham ishlashi uchun avval <code>.replace(\",\", \".\")</code> qiling). Yig'indi, ayirma, ko'paytma va bo'linmani 2 xonali aniqlikda (<code>:.2f</code>) chiqaring.</p><p>2) Quyidagi qiymatlarning har biri rost yoki yolg'onligini oldin qog'ozda taxmin qiling, keyin <code>bool()</code> bilan tekshiring: <code>0</code>, <code>\"0\"</code>, <code>\"\"</code>, <code>\" \"</code>, <code>None</code>, <code>[]</code>, <code>[None]</code>, <code>0.0001</code>. Qaysilarida adashdingiz va nima uchun?</p><p>3) Mahsulot narxi 19 990 so'm, soni 7 ta, chegirma 15%. Jami summani avval <code>float</code> bilan, keyin tiyinlarda <code>int</code> bilan hisoblang va ikkala natijani solishtiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 5,
+   "group": "1-daraja: Asoslar",
+   "title": "Satrlar (str)",
+   "emoji": "🔤",
+   "description": "Indeks va kesish, satr metodlari, qidirish, split/join, tekshiruv metodlari va f-string formatlash.",
+   "lessons": [
+    {
+     "id": "5.1",
+     "title": "Indeks va kesish (slicing)",
+     "quiz": 8,
+     "exercises": 4
+    },
+    {
+     "id": "5.2",
+     "title": "Harf registri va tozalash metodlari",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "5.3",
+     "title": "Qidirish va almashtirish",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "5.4",
+     "title": "split(), join() va tekshiruv metodlari",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "5.5",
+     "title": "f-string bilan formatlash va maxsus belgilar",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>ism_formatlash.py</code>: foydalanuvchi to'liq ismini tartibsiz kiritadi (masalan <code>  aLI   valiYEV </code>). Dastur uni <code>Ali Valiyev</code> ko'rinishiga keltirsin va bosh harflarini (<code>A.V.</code>) ham chiqarsin.</p><p>2) Kiritilgan gapdagi so'zlar soni, <code>a</code> harfi necha marta uchrashi (katta-kichigidan qat'i nazar) va gapning teskari ko'rinishini chiqaring.</p><p>3) Telefon raqamini (<code>+998901234567</code>) <code>+998 90 123-45-67</code> ko'rinishida chiqaring, keyin yashirin ko'rinishda: <code>+998 <b> </b>*-**-67</code>. Kesishdan foydalaning.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 6,
+   "group": "1-daraja: Asoslar",
+   "title": "Shart operatorlari",
+   "emoji": "🔀",
+   "description": "if, else, elif, ichma-ich shartlar, qisqa shartli ifoda va match-case.",
+   "lessons": [
+    {
+     "id": "6.1",
+     "title": "if va else — dastur qaror qabul qiladi",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "6.2",
+     "title": "elif va murakkab shartlar",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "6.3",
+     "title": "Qisqa shart va match-case",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>kalkulyator2.py</code>: foydalanuvchi ikki son va amal belgisini (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) kiritadi. <code>match</code> yordamida natijani chiqaring; nolga bo'lishda va noma'lum belgida tushunarli xabar bersin.</p><p>2) Kiritilgan yil kabisa yilimi? Qoida: 4 ga bo'linsa kabisa, lekin 100 ga bo'linsa — kabisa emas, ammo 400 ga bo'linsa — yana kabisa. <code>and</code>/<code>or</code> bilan bitta shart yozing va 2000, 1900, 2024, 2026 yillarida tekshiring.</p><p>3) BMI (tana massasi indeksi) kalkulyatori: vazn (kg) va bo'y (m) so'rang, <code>bmi = vazn / boy ** 2</code> ni hisoblang va <code>elif</code> bilan toifani chiqaring: &lt; 18.5 — kam vazn, &lt; 25 — normal, &lt; 30 — ortiqcha, aks holda — semizlik.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 7,
+   "group": "1-daraja: Asoslar",
+   "title": "Sikllar (takrorlash)",
+   "emoji": "🔁",
+   "description": "for va range(), while, break/continue/pass, sikldagi else, ichma-ich sikllar, enumerate, zip va ko'p uchraydigan tuzoqlar.",
+   "lessons": [
+    {
+     "id": "7.1",
+     "title": "for sikli va range()",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "7.2",
+     "title": "while sikli",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "7.3",
+     "title": "break, continue, pass va sikldagi else",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "7.4",
+     "title": "Ichma-ich sikllar, enumerate, zip va tuzoqlar",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>sonni_top.py</code>: dastur son \"o'ylaydi\" (<code>sir = 42</code>). Foydalanuvchi topguncha so'rasin, har safar \"kattaroq\"/\"kichikroq\" desin, oxirida nechta urinish bo'lganini chiqarsin.</p><p>2) 1 dan 50 gacha: 3 ga bo'linsa <code>Fizz</code>, 5 ga bo'linsa <code>Buzz</code>, ikkalasiga bo'linsa <code>FizzBuzz</code>, bo'lmasa sonning o'zi chiqsin.</p><p>3) Foydalanuvchi kiritgan <code>n</code> uchun shakl (n = 4 da):<br>1<br>1 2<br>1 2 3<br>1 2 3 4</p><p>4) Ikki ro'yxat bering: mahsulotlar va narxlar. <code>zip</code> va <code>enumerate</code> bilan raqamlangan narxlar jadvalini chiqaring, oxirida jamini yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 8,
+   "group": "1-daraja: Asoslar",
+   "title": "Ro'yxatlar (list)",
+   "emoji": "📋",
+   "description": "Ro'yxat yaratish, o'zgartirish, kesmalar, metodlar, saralash, nusxa va havola farqi, ichma-ich ro'yxatlar.",
+   "lessons": [
+    {
+     "id": "8.1",
+     "title": "Ro'yxat yaratish va elementlarga murojaat",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "8.2",
+     "title": "Ro'yxat metodlari: qo'shish va o'chirish",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "8.3",
+     "title": "Saralash va hisoblash funksiyalari",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "8.4",
+     "title": "Nusxa, havola va ichma-ich ro'yxatlar",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>xarid.py</code>: menyu — 1) qo'shish 2) o'chirish 3) ko'rsatish 4) chiqish. <code>while True</code>, <code>append</code>, <code>remove</code> va <code>enumerate</code> ishlating; yo'q narsani o'chirganda dastur yiqilmasin.</p><p>2) 10 ta bal kiritilsin: o'rtacha, eng katta, eng kichik va o'rtachadan yuqori ballar ro'yxati chiqsin.</p><p>3) Ro'yxatning takrorlarini, tartibini saqlagan holda olib tashlang (<code>[3, 1, 3, 2, 1]</code> → <code>[3, 1, 2]</code>).</p><p>4) 3×3 jadval yarating va bosh diagonalidagi sonlar yig'indisini toping.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 9,
+   "group": "1-daraja: Asoslar",
+   "title": "Tuple va unpacking",
+   "emoji": "📦",
+   "description": "O'zgarmas ketma-ketlik, bitta elementli tuple tuzog'i, namedtuple, qiymatlarni ajratib olish va yulduzcha.",
+   "lessons": [
+    {
+     "id": "9.1",
+     "title": "Tuple — o'zgarmas ro'yxat",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "9.2",
+     "title": "Unpacking — qiymatlarni ajratib olish",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>namedtuple</code> bilan <code>Mahsulot</code> (nom, narx, soni) yarating. 3 ta mahsulot uchun jami qiymatni hisoblang.</p><p>2) Ballar ro'yxatidan eng yuqori va eng pastini tashlab, qolganlarining o'rtachasini toping (<code>sorted</code> va yulduzcha bilan).</p><p>3) Foydalanuvchi <code>12:45:30</code> ko'rinishida vaqt kiritsin; uni soat, daqiqa, soniyaga oching va jami soniyani chiqaring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 10,
+   "group": "1-daraja: Asoslar",
+   "title": "To'plamlar: set va frozenset",
+   "emoji": "🎯",
+   "description": "Takrorlanmas qiymatlar, tez tekshirish, birlashma va kesishma, qism to'plam, o'zgarmas frozenset.",
+   "lessons": [
+    {
+     "id": "10.1",
+     "title": "set — takrorlanmas qiymatlar to'plami",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "10.2",
+     "title": "Set amallari va frozenset",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Foydalanuvchi ikki gap kiritsin. Umumiy so'zlar, faqat birinchisida va faqat ikkinchisida bor so'zlarni chiqaring.</p><p>2) Tashrif jurnali (ismlar ro'yxati, takrorlar bilan) berilgan: nechta turli odam kelgan va kim bir martadan ko'p kelgan?</p><p>3) Vakansiya talablari va nomzod bilimlari to'plam bo'lsin: mos keladimi, nimalar yetishmaydi, necha foiz mos?</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 11,
+   "group": "1-daraja: Asoslar",
+   "title": "Lug'atlar (dict)",
+   "emoji": "📖",
+   "description": "Kalit va qiymat, get, metodlar, sikllar, sanash va guruhlash, ichma-ich lug'atlar.",
+   "lessons": [
+    {
+     "id": "11.1",
+     "title": "Lug'at yaratish va qiymatga murojaat",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "11.2",
+     "title": "Lug'at metodlari va sikllar",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "11.3",
+     "title": "Sanash, guruhlash va ichma-ich lug'atlar",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Telefon kitobi: qo'shish, qidirish, o'chirish, hammasini alifbo tartibida chiqarish (<code>while</code> menyu bilan).</p><p>2) Matndagi har harf necha marta uchrashini sanang va eng ko'p uchragan 3 tasini chiqaring.</p><p>3) Talabalar ro'yxati (ism, fan, baho) dan har fan bo'yicha o'rtacha bahoni hisoblang.</p><p>4) Ikki lug'at — eski va yangi narxlar. Qo'shilgan, o'chgan va narxi o'zgargan mahsulotlarni chiqaring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 12,
+   "group": "1-daraja: Asoslar",
+   "title": "Comprehension'lar",
+   "emoji": "⚡",
+   "description": "Ro'yxat, lug'at va to'plamni bir qatorda yasash, filtr va tanlov, jadvallar, generator ifodalari.",
+   "lessons": [
+    {
+     "id": "12.1",
+     "title": "List comprehension",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "12.2",
+     "title": "Lug'at, to'plam va generator ifodalari",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 1 dan 100 gacha 3 va 5 ga bo'linadigan sonlar kvadratlari ro'yxatini bitta comprehension bilan yasang.</p><p>2) Narxlar lug'atidan 10 000 dan qimmatlarini tanlab, 15% chegirma bilan yangi lug'at yasang.</p><p>3) 3×4 jadvalni transponirlang (qator va ustunlarni almashtiring) — avval sikl, keyin comprehension bilan.</p><p>4) Parol kuchli ekanini <code>any</code> va <code>all</code> bilan tekshiring: uzunligi 8+, kamida bitta raqam, kamida bitta katta harf.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 13,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Funksiyalar",
+   "emoji": "🧩",
+   "description": "def va return, parametrlar, standart va nomli argumentlar, *args va **kwargs, docstring, tur izohlari, yaxshi funksiya qoidalari.",
+   "lessons": [
+    {
+     "id": "13.1",
+     "title": "Funksiya yaratish va chaqirish",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "13.2",
+     "title": "Standart va nomli argumentlar",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "13.3",
+     "title": "*args va **kwargs",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "13.4",
+     "title": "Docstring, tur izohlari va yaxshi funksiya",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>kalkulyator.py</code>: <code>qosh</code>, <code>ayir</code>, <code>kopaytir</code>, <code>bol</code> funksiyalari (nolga bo'lishda <code>None</code>). Ularni lug'atga solib, menyu yozing.</p><p>2) <code>ortacha(*ballar, yaxlitlash=1)</code> — istalgan sondagi ball; bo'sh bo'lsa 0.</p><p>3) <code>parol_kuchi(parol: str) -&gt; str</code> — \"kuchsiz\", \"o'rta\", \"kuchli\"; docstring va tur izohlari bilan, kamida 5 ta turli parolda sinang.</p><p>4) Avvalgi uy vazifalaringizdan birini oling va uni kamida 3 ta kichik funksiyaga bo'ling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 14,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Ko'rinish doirasi va closure",
+   "emoji": "🔭",
+   "description": "Lokal va global nomlar, LEGB qoidasi, global va nonlocal, ichki funksiyalar, closure va uning tuzog'i.",
+   "lessons": [
+    {
+     "id": "14.1",
+     "title": "Lokal va global o'zgaruvchilar",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "14.2",
+     "title": "Ichki funksiyalar va closure",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>bank(balans)</code> closure yozing: qaytgan funksiya <code>(\"qo'sh\", 500)</code> yoki <code>(\"ol\", 200)</code> qabul qilsin, pul yetmasa rad etsin.</p><p>2) <code>parol_tekshir(urinishlar=3)</code> closure: 3 ta xato urinishdan keyin \"bloklandi\" qaytarsin.</p><p>3) Eski dasturingizdagi <code>global</code> larni toping va parametr/<code>return</code> ga almashtiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 15,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "lambda va built-in funksiyalar",
+   "emoji": "🛠️",
+   "description": "Bir qatorli funksiyalar, key=, map, filter, reduce va eng foydali tayyor funksiyalar.",
+   "lessons": [
+    {
+     "id": "15.1",
+     "title": "lambda — bir qatorli funksiya",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "15.2",
+     "title": "map, filter va reduce",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "15.3",
+     "title": "Eng foydali built-in funksiyalar",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Talabalar lug'atlar ro'yxatini ball bo'yicha kamayish, teng bo'lsa ism bo'yicha saralang (bitta <code>key</code> bilan).</p><p>2) <code>input</code> dan kelgan sonlar qatoridan musbatlarini tanlang, kvadratga oshiring va yig'indisini toping: bir marta <code>map</code>/<code>filter</code> bilan, bir marta comprehension bilan. Qaysi biri o'qishliroq?</p><p>3) Sezar shifri: <code>shifrla(matn, siljish)</code> va <code>och(matn, siljish)</code> — faqat lotin harflari suriladi, qolgani o'zgarmaydi.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 16,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Rekursiya",
+   "emoji": "🪆",
+   "description": "O'zini chaqiradigan funksiya, asosiy holat, faktorial, Fibonachchi, memoizatsiya, chuqurlik chegarasi va qachon sikl afzal.",
+   "lessons": [
+    {
+     "id": "16.1",
+     "title": "Rekursiya nima?",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "16.2",
+     "title": "Fibonachchi, chegaralar va rekursiya yoki sikl",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>daraja(a, n)</code> — <code>a</code> ning <code>n</code>-darajasini rekursiya bilan (<code>n</code> manfiy bo'lsa ham) hisoblang.</p><p>2) <code>tekisla(royxat)</code> — istalgan chuqurlikdagi ro'yxatni tekis qiling; bir marta rekursiya, bir marta stek bilan.</p><p>3) Izohlar daraxti: <code>{\"matn\": ..., \"javoblar\": [...]}</code>. Hammasini surilishi bilan chiqaring va nechta izoh borligini sanang.</p><p>4) Xanoy minoralari: 3 ta disk uchun ko'chirishlar ro'yxatini chiqaring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 17,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Xatolar bilan ishlash",
+   "emoji": "🛡️",
+   "description": "Xato turlari, try/except/else/finally, raise, o'z xato turingiz, assert va with.",
+   "lessons": [
+    {
+     "id": "17.1",
+     "title": "Xato turlari va try/except",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "17.2",
+     "title": "Bir nechta except, else va finally",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "17.3",
+     "title": "raise, o'z xato turingiz, assert va with",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>kalkulyator.py</code>: ikki son va amal so'rang; noto'g'ri son, noto'g'ri amal va nolga bo'lishda tushunarli xabar chiqsin, dastur yiqilmasin.</p><p>2) <code>YoshXatosi(ValueError)</code> yarating; <code>ro'yxatdan_otish(ism, yosh)</code> 0–120 dan tashqarida uni chiqarsin.</p><p>3) <code>vaqt_olchagich</code> kontekst menejeri yozing: <code>with</code> ichidagi kod necha soniya ishlaganini chiqarsin (xato bo'lsa ham).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 18,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Modullar, pip va venv",
+   "emoji": "📚",
+   "description": "import usullari, standart kutubxona (math, random, datetime), o'z modulingiz, __name__, paketlar, pip va virtual muhit.",
+   "lessons": [
+    {
+     "id": "18.1",
+     "title": "import va standart kutubxona",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "18.2",
+     "title": "O'z modulingiz, __name__ va paketlar",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "18.3",
+     "title": "pip va virtual muhit (venv)",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>matn_vosita.py</code> moduli: <code>sozlar_soni</code>, <code>unlilar_soni</code>, <code>teskari</code>. <code>__main__</code> qismida sinovlar. Boshqa fayldan import qiling.</p><p>2) Tug'ilgan kunni so'rab, necha kun yashaganini va keyingi tug'ilgan kungacha necha kun qolganini chiqaring.</p><p>3) Yangi papkada <code>.venv</code> yarating, <code>rich</code> paketini o'rnating, <code>requirements.txt</code> hosil qiling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 19,
+   "group": "2-daraja: Funksiyalar va modullar",
+   "title": "Fayllar, CSV va JSON",
+   "emoji": "🗂️",
+   "description": "Matnli fayllarni o'qish va yozish, rejimlar, kodlash, pathlib, CSV va JSON formatlari.",
+   "lessons": [
+    {
+     "id": "19.1",
+     "title": "Matnli faylni o'qish va yozish",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "19.2",
+     "title": "pathlib — fayl yo'llari bilan ishlash",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "19.3",
+     "title": "CSV va JSON",
+     "quiz": 7,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>vazifalar.py</code>: vazifalar <code>vazifalar.json</code> da saqlansin — qo'shish, bajarildi deb belgilash, o'chirish, ro'yxat. Dastur qayta yoqilganda yo'qolmasin.</p><p>2) Papkadagi hamma <code>.txt</code> fayllarni topib, har birining qatorlari va so'zlari sonini CSV ga yozing.</p><p>3) Katta log fayldan (<code>rglob</code> bilan) \"ERROR\" so'zi bor qatorlarni alohida faylga ko'chiring — faylni to'liq xotiraga olmasdan.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 20,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "Klass va obyekt",
+   "emoji": "🏗️",
+   "description": "OOP g'oyasi, class, obyekt, __init__ va self, metodlar, klass va obyekt atributlari, __str__.",
+   "lessons": [
+    {
+     "id": "20.1",
+     "title": "Klass, obyekt va __init__",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "20.2",
+     "title": "Metodlar, klass va obyekt atributlari",
+     "quiz": 7,
+     "exercises": 3
+    },
+    {
+     "id": "20.3",
+     "title": "__str__, __repr__ va amaliyot",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Kitob</code> (nom, muallif, sahifa, oqilgan=0): <code>oqi(n)</code>, <code>foiz()</code>, <code>tugadimi()</code>, <code>__str__</code>, <code>__repr__</code>.</p><p>2) <code>BankHisob</code>: egasi, balans; pul qo'shish, yechish, boshqa hisobga o'tkazish. Noto'g'ri summada <code>ValueError</code>. Nechta hisob ochilganini klass atributida sanang.</p><p>3) <code>Kutubxona</code> klassi ichida <code>Kitob</code> lar: qo'shish, muallif bo'yicha qidirish, o'qilmaganlarni chiqarish.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 21,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "Meros (inheritance)",
+   "emoji": "🧬",
+   "description": "Ota va bola klasslar, super(), metodni qayta yozish, isinstance/issubclass, ko'p darajali va ko'p merosli klasslar, MRO.",
+   "lessons": [
+    {
+     "id": "21.1",
+     "title": "Meros va super()",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "21.2",
+     "title": "Metodni qayta yozish va isinstance",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "21.3",
+     "title": "Ko'p darajali va ko'p merosli klasslar, MRO",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Shakl</code> → <code>Doira</code>, <code>Tortburchak</code>, <code>Kvadrat(Tortburchak)</code>: <code>yuza()</code>, <code>perimetr()</code>, <code>__str__</code>. Aralash ro'yxatning umumiy yuzini toping.</p><p>2) <code>Hisob</code> → <code>JamgarmaHisob</code> (foiz qo'shadi), <code>KreditHisob</code> (limitgacha minusga tushadi). <code>yech</code> ni qayta yozing.</p><p>3) <code>VaqtMixin</code>: obyekt yaratilgan vaqtni saqlaydi va \"necha soniya oldin\" ni aytadi. Uni ikki klassga qo'shing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 22,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "Inkapsulyatsiya va property",
+   "emoji": "🔒",
+   "description": "Public, _protected va __private kelishuvlari, name mangling, getter/setter va @property.",
+   "lessons": [
+    {
+     "id": "22.1",
+     "title": "Public, _protected va __private",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "22.2",
+     "title": "@property — getter va setter",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Harorat</code>: <code>selsiy</code> property (−273.15 dan past bo'lmasin), <code>farengeyt</code> — o'qish va yozish mumkin bo'lgan hisoblanadigan property.</p><p>2) <code>Foydalanuvchi</code>: <code>email</code> setter'da tekshirilsin (<code>@</code> va <code>.</code>), parol xeshlab saqlansin (<code>hashlib.sha256</code> — mashq uchun), <code>tekshir(parol)</code>.</p><p>3) Eski klassingizdagi ochiq atributni property'ga aylantiring; undan foydalanadigan kod o'zgarmasligiga ishonch hosil qiling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 23,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "Polimorfizm va maxsus metodlar",
+   "emoji": "🎭",
+   "description": "Polimorfizm, duck typing, __len__/__eq__/__lt__/__add__ kabi maxsus metodlar va Python'da \"method overloading\".",
+   "lessons": [
+    {
+     "id": "23.1",
+     "title": "Polimorfizm va duck typing",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "23.2",
+     "title": "Maxsus (dunder) metodlar",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "23.3",
+     "title": "Python'da \"method overloading\"",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Vektor(x, y)</code>: <code>+</code>, <code>-</code>, <code>*</code> (songa), <code>==</code>, <code>abs()</code> (<code>__abs__</code>), <code>repr</code>, <code>bool</code> (nol vektor — yolg'on).</p><p>2) <code>Playlist</code>: <code>len</code>, <code>[]</code>, <code>in</code>, <code>for</code>, <code>+</code> (ikki playlist), <code>__str__</code>.</p><p>3) <code>Doira</code>, <code>Kvadrat</code>, <code>Uchburchak</code> — <code>yuza()</code>; <code>eng_katta(shakllar)</code> funksiyasi turini tekshirmasin.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 24,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "Abstraksiya",
+   "emoji": "🧱",
+   "description": "abc moduli, abstrakt klass va metodlar, interfeys g'oyasi va amaliy misol: to'lov tizimlari.",
+   "lessons": [
+    {
+     "id": "24.1",
+     "title": "Abstrakt klass va abstrakt metod",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "24.2",
+     "title": "Amaliy: to'lov tizimi va Protocol",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Saqlovchi(ABC)</code>: <code>saqla(kalit, qiymat)</code>, <code>oqi(kalit)</code>. <code>XotiraSaqlovchi</code> va <code>JsonSaqlovchi</code> yozing; dastur qaysi biri ekanini bilmasin.</p><p>2) <code>Xodim(ABC)</code> — <code>oylik()</code> abstrakt, <code>hisobot()</code> qolip metod. Uch xil xodim turi.</p><p>3) <code>Protocol</code> bilan <code>Saralanadigan</code> shartnomasini yozing va mypy bilan tekshiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 25,
+   "group": "3-daraja: Obyektga yo'naltirilgan dasturlash (OOP)",
+   "title": "classmethod, dataclass va Enum",
+   "emoji": "🧰",
+   "description": "Klass va statik metodlar, @dataclass bilan qisqa klasslar, Enum, IntEnum, StrEnum va auto().",
+   "lessons": [
+    {
+     "id": "25.1",
+     "title": "@classmethod va @staticmethod",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "25.2",
+     "title": "@dataclass — ma'lumot klasslarini qisqa yozish",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "25.3",
+     "title": "Enum — nomlangan doimiy qiymatlar",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Kitob</code> dataclass (frozen, order=narx bo'yicha), <code>csv_qatoridan</code> classmethod bilan. 5 ta kitobni narx bo'yicha saralang.</p><p>2) <code>BuyurtmaHolati</code> Enum: ruxsat etilgan o'tishlar (<code>YANGI → TOLANDI → YETKAZILDI</code>, istalganidan <code>BEKOR</code>). Noto'g'ri o'tishda xato.</p><p>3) Fayl ruxsatlari uchun <code>Flag</code>: <code>rwx</code> matnidan <code>Ruxsat</code> yasovchi classmethod.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 26,
+   "group": "4-daraja: Professional Python",
+   "title": "Iteratorlar va generatorlar",
+   "emoji": "♾️",
+   "description": "iter() va next(), iterator protokoli, yield, generator funksiyalar, cheksiz ketma-ketliklar va itertools.",
+   "lessons": [
+    {
+     "id": "26.1",
+     "title": "Iteratorlar: for sikli qanday ishlaydi",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "26.2",
+     "title": "Generatorlar va yield",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>bolaklar(r, n)</code> generatori: ro'yxatni n tadan bo'lib bersin (<code>[1..7], 3</code> → <code>[1,2,3] [4,5,6] [7]</code>).</p><p>2) Cheksiz <code>tub_sonlar()</code> generatori; birinchi 20 tasi va 1000 dan katta birinchi tub son.</p><p>3) Katta CSV fayldan generatorlar zanjiri bilan: o'qish → filtrlash → hisoblash (faylni to'liq xotiraga olmasdan).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 27,
+   "group": "4-daraja: Professional Python",
+   "title": "Dekoratorlar",
+   "emoji": "🎀",
+   "description": "Funksiyani o'rab olish, @ belgisi, functools.wraps, parametrli dekoratorlar, klass dekoratorlari va amaliy misollar.",
+   "lessons": [
+    {
+     "id": "27.1",
+     "title": "Dekorator nima?",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "27.2",
+     "title": "Parametrli dekoratorlar va amaliyot",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>@faqat_musbat</code> — argumentlar ichida manfiy son bo'lsa <code>ValueError</code>.</p><p>2) <code>@kesh(soniya=2)</code> — natijani 2 soniya eslab qoladi.</p><p>3) <code>@ruxsat(\"admin\")</code> — global <code>joriy_rol</code> mos kelmasa <code>PermissionError</code>; <code>wraps</code> bilan.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 28,
+   "group": "4-daraja: Professional Python",
+   "title": "Tur izohlari va mypy",
+   "emoji": "🏷️",
+   "description": "To'plamlar va None turlari, TypedDict, Literal, umumiy (generic) funksiyalar, mypy bilan xatoni oldindan topish.",
+   "lessons": [
+    {
+     "id": "28.1",
+     "title": "Turlarni to'g'ri yozish",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "28.2",
+     "title": "mypy va umumiy (generic) kod",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 13-mavzudagi uy vazifalaringizga to'liq tur izohlari yozing va <code>mypy --strict</code> ni toza o'tkazing.</p><p>2) <code>Natija[T]</code> generic dataclass: <code>qiymat: T | None</code>, <code>xato: str | None</code>; <code>yoki(standart: T) -&gt; T</code> metodi.</p><p>3) API javobi uchun <code>TypedDict</code> lar (foydalanuvchi, manzil, buyurtmalar) yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 29,
+   "group": "4-daraja: Professional Python",
+   "title": "Standart kutubxona: collections, vaqt, re",
+   "emoji": "🧳",
+   "description": "Counter, defaultdict, deque, vaqt mintaqalari bilan sana, regulyar ifodalar va sqlite3 bilan tanishuv.",
+   "lessons": [
+    {
+     "id": "29.1",
+     "title": "collections: Counter, defaultdict, deque",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "29.2",
+     "title": "Vaqt mintaqalari, regulyar ifodalar va sqlite3",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Matn fayldan eng ko'p uchragan 10 so'z (<code>Counter</code>, <code>re</code>), \"to'xtash so'zlari\"ni hisobga olmasdan.</p><p>2) Log qatorlaridan (<code>2026-01-05 14:30:01 ERROR baza: uzildi</code>) <code>re</code> bilan vaqt, daraja va xabarni ajrating; darajalar bo'yicha sanang.</p><p>3) <code>sqlite3</code> bilan kontaktlar: jadval, qo'shish, qidirish, o'chirish — fayl bazada saqlansin.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 30,
+   "group": "4-daraja: Professional Python",
+   "title": "pytest, xato qidirish va PEP 8",
+   "emoji": "🧪",
+   "description": "Avtomatik testlar, parametrlash, fixture'lar, testni sinash, logging, breakpoint va toza kod qoidalari.",
+   "lessons": [
+    {
+     "id": "30.1",
+     "title": "pytest bilan avtomatik testlar",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "30.2",
+     "title": "Xato qidirish, logging va PEP 8",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 13 va 20-mavzu uy vazifalaringizga kamida 10 ta pytest testi yozing; kodni 3 joyda buzib, testlar sezishini ko'ring.</p><p>2) <code>print</code> ishlatgan dasturingizni <code>logging</code> ga o'tkazing: DEBUG, INFO, ERROR.</p><p>3) <code>ruff</code> ni o'rnatib, eski dasturlaringizni tekshiring va formatlang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 31,
+   "group": "4-daraja: Professional Python",
+   "title": "asyncio asoslari",
+   "emoji": "⚡",
+   "description": "async/await, vazifalar, TaskGroup, vaqt chegarasi, navbat, semafor va xatolar — FastAPI va aiogram kurslariga ko'prik.",
+   "lessons": [
+    {
+     "id": "31.1",
+     "title": "async, await va vazifalar",
+     "quiz": 6,
+     "exercises": 3
+    },
+    {
+     "id": "31.2",
+     "title": "Vaqt chegarasi, navbat, xatolar va bekor qilish",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 10 ta soxta sayt (<code>asyncio.sleep</code> turli vaqt) — hammasini semafor (3) va har biriga 2 soniya chegara bilan \"yuklang\"; natijalarni jadvalda chiqaring.</p><p>2) Async navbat bilan \"restoran\": 2 ofitsiant buyurtma qo'shadi, 3 oshpaz pishiradi.</p><p>3) Telegram bot skeletini o'ylang: xabarlar async generatordan kelsin, har biri alohida vazifada qayta ishlansin.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 32,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "1-loyiha: Kalkulyator",
+   "emoji": "🧮",
+   "description": "Matndagi ifodani (amallar tartibi va qavslar bilan) hisoblaydigan kalkulyator: tokenlar, rekursiya, o'z xato turi va testlar.",
+   "lessons": [
+    {
+     "id": "32.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Daraja (<code>^</code>) amalini qo'shing: ko'paytirishdan kuchli, o'ngdan chapga (<code>2^3^2 = 512</code>). Testlari bilan.</p><p>2) O'zgaruvchilar: <code>x = 5</code>, keyin <code>x * 2</code>.</p><p>3) Tarixni faylga saqlang va dastur ochilganda ko'rsating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 33,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "2-loyiha: \"Sonni top\" o'yini",
+   "emoji": "🎯",
+   "description": "O'yin mantig'ini kirish-chiqishdan ajratish, klass, ikkilik qidiruv va tasodifni testlash.",
+   "lessons": [
+    {
+     "id": "33.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Daraja tanlash: oson (1–50), o'rta, qiyin (1–1000, 10 urinish). Rekordlarni JSON faylda saqlang.</p><p>2) Teskari o'yin: siz son o'ylaysiz, kompyuter topadi (aldashni sezsin).</p><p>3) Ikki o'yinchi navbat bilan topadigan rejim.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 34,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "3-loyiha: Kontaktlar daftari (JSON)",
+   "emoji": "📇",
+   "description": "Ma'lumotni faylda saqlash, telefonni bir xil ko'rinishga keltirish, qidirish va xavfsiz yozish.",
+   "lessons": [
+    {
+     "id": "34.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Har kontaktga teglar (oila, ish) va teg bo'yicha filtr.</p><p>2) CSV ga eksport va CSV dan import (xato qatorlarni hisobot qilib).</p><p>3) Tug'ilgan kunlar: yaqin 30 kundagilarni ko'rsating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 35,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "4-loyiha: Baholar tahlili (CSV)",
+   "emoji": "📊",
+   "description": "CSV o'qish, xato qatorlarni hisobotga yig'ish, guruhlash va statistika, matnli diagramma.",
+   "lessons": [
+    {
+     "id": "35.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Natijani yangi CSV ga yozing.</p><p>2) <code>argparse</code> bilan: <code>python tahlil.py baholar.csv --kalit fan --eng 3</code>.</p><p>3) Har o'quvchining fanlar bo'yicha o'sishini (oy ustuni qo'shib) ko'rsating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 36,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "5-loyiha: Bank hisobi (OOP va xatolar)",
+   "emoji": "🏦",
+   "description": "Balansni emas, amallarni saqlash; meros, xatolar oilasi, xavfsiz o'tkazma va inkapsulyatsiya.",
+   "lessons": [
+    {
+     "id": "36.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Amalni bekor qilish: teskari amal qo'shiladi (o'chirilmaydi!).</p><p>2) Oylik hisobot: kirim, chiqim, eng katta xarajat.</p><p>3) Hisoblarni JSON faylga saqlang va tiklang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 37,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "6-loyiha: Kutubxona tizimi",
+   "emoji": "📚",
+   "description": "dataclass, abstrakt klass, qoidalar, sana bilan ishlash va to'liq test to'plami.",
+   "lessons": [
+    {
+     "id": "37.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <b>Muhim:</b> erta qaytarilganda jarima 0 bo'lishini tekshiruvchi test yozing va \"jarima manfiy\" buzishini sezishini ko'rsating.</p><p>2) Navbat: nusxa qolmasa, a'zo navbatga yozilsin; qaytarilganda birinchisiga xabar.</p><p>3) Saqlash: JSON fayl (sanalarni <code>isoformat</code> bilan).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 38,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "7-loyiha: Matn va parol tahlilchisi",
+   "emoji": "🔎",
+   "description": "Regulyar ifodalar, argparse bilan buyruq qatori dasturi, chiqish kodlari va CLI'ni testlash.",
+   "lessons": [
+    {
+     "id": "38.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 5,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>--json</code> bayrog'i: natijani JSON qilib chiqaring.</p><p>2) Papkadagi hamma <code>.txt</code> ni tahlil qiling (<code>rglob</code>).</p><p>3) Parolning taxminiy buzish vaqtini hisoblang (belgilar to'plami ^ uzunlik).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 39,
+   "group": "5-daraja: Amaliy loyihalar",
+   "title": "8-loyiha: Vazifalar menejeri (SQLite)",
+   "emoji": "✅",
+   "description": "SQLite bazasi, CHECK cheklovlari, xavfsiz so'rovlar, tartiblash va pytest — kursning yakuniy loyihasi.",
+   "lessons": [
+    {
+     "id": "39.1",
+     "title": "Loyiha: kod, testlar va kengaytirish",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Teglar: ikkinchi jadval va bog'lanish (bir vazifa — ko'p teg).</p><p>2) <code>argparse</code> bilan buyruqlar: <code>qosh</code>, <code>royxat</code>, <code>bajar</code>, <code>kechikkan</code>.</p><p>3) Statistika: haftada nechta bajarildi, o'rtacha necha kunda.</p><p>4) <b>Yakuniy:</b> o'z g'oyangizdagi dasturni yozing — kamida 3 modul, baza yoki fayl, 10+ test.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  }
+ ],
+ "extra_questions": {
+  "1": [
+   {
+    "q": "Python 2 dagi <code>print \"Salom\"</code> yozuvi Python 3 da nima beradi?",
+    "options": [
+     "Salom",
+     "SyntaxError",
+     "print Salom",
+     "Hech narsa"
+    ]
+   },
+   {
+    "q": "<code>print(\"a\", \"b\", sep=\"\\n\")</code> natijasi?",
+    "options": [
+     "a\\nb",
+     "a b",
+     "ab",
+     "a va b alohida qatorlarda"
+    ]
+   },
+   {
+    "q": "Foydalanuvchi <code>10</code> kiritdi: <code>x = input()</code>. <code>print(x * 2)</code> nima chiqaradi?",
+    "options": [
+     "1010",
+     "20",
+     "Xato",
+     "10 10"
+    ]
+   },
+   {
+    "q": "Windows terminalida <code>salom.py</code> ni ishga tushiruvchi buyruq?",
+    "options": [
+     "<code>print(salom.py)</code>",
+     "<code>&gt;&gt;&gt; salom.py</code>",
+     "<code>py salom.py</code>",
+     "<code>input salom.py</code>"
+    ]
+   },
+   {
+    "q": "Qaysi biri izoh?",
+    "options": [
+     "<code># narxni hisoblaymiz</code>",
+     "<code>&lt;!-- narx --&gt;</code>",
+     "<code>print(\"# narx\")</code>",
+     "<code>// narx</code>"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "q": "Qaysi nom to'g'ri VA PEP 8 ga mos?",
+    "options": [
+     "<code>umumiy-ball</code>",
+     "<code>UmumiyBall</code>",
+     "<code>umumiy_ball</code>",
+     "<code>1umumiy_ball</code>"
+    ]
+   },
+   {
+    "q": "<code>a = 3</code> keyin <code>b = a</code> keyin <code>a = 10</code>. <code>b</code> nechaga teng?",
+    "options": [
+     "10",
+     "Xato",
+     "3",
+     "13"
+    ]
+   },
+   {
+    "q": "<code>print(type(10 / 2))</code> natijasi?",
+    "options": [
+     "<code>5.0</code>",
+     "<code>5</code>",
+     "<code>&lt;class 'float'&gt;</code>",
+     "<code>&lt;class 'int'&gt;</code>"
+    ]
+   },
+   {
+    "q": "<code>print(\"5\" * 3)</code> natijasi?",
+    "options": [
+     "555",
+     "15",
+     "Xato",
+     "5 5 5"
+    ]
+   },
+   {
+    "q": "Qaysi qiymat \"qiymat yo'q\" ma'nosini bildiradi?",
+    "options": [
+     "<code>False</code>",
+     "<code>None</code>",
+     "<code>\"\"</code>",
+     "<code>0</code>"
+    ]
+   },
+   {
+    "q": "Python'da turi kimga tegishli?",
+    "options": [
+     "Obyektga (qiymatga)",
+     "Faylga",
+     "O'zgaruvchi nomiga",
+     "Funksiyaga"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "q": "<code>17 // 5 + 17 % 5</code> natijasi?",
+    "options": [
+     "6.4",
+     "2",
+     "3",
+     "5"
+    ]
+   },
+   {
+    "q": "<code>x = 3; x **= 2; x -= 1</code> dan keyin <code>x</code>?",
+    "options": [
+     "9",
+     "8",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "q": "<code>not (5 &gt; 3 and 2 &gt; 1)</code> natijasi?",
+    "options": [
+     "False",
+     "None",
+     "Xato",
+     "True"
+    ]
+   },
+   {
+    "q": "<code>\"Ali\" != \"ali\"</code> natijasi?",
+    "options": [
+     "Xato",
+     "None",
+     "True",
+     "False"
+    ]
+   },
+   {
+    "q": "<code>10 - 2 ** 3</code> natijasi?",
+    "options": [
+     "512",
+     "2",
+     "64",
+     "16"
+    ]
+   },
+   {
+    "q": "Qaysi ifoda <code>True</code> beradi?",
+    "options": [
+     "<code>7 % 2 == 1</code>",
+     "<code>7 // 2 == 3.5</code>",
+     "<code>7 ** 0 == 0</code>",
+     "<code>7 / 2 == 3</code>"
+    ]
+   },
+   {
+    "q": "<code>0 or \"standart\"</code> natijasi?",
+    "options": [
+     "True",
+     "\"standart\"",
+     "0",
+     "False"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "q": "<code>int(\"7\") + float(\"0.5\")</code> natijasi?",
+    "options": [
+     "70.5",
+     "7.5",
+     "Xato",
+     "\"70.5\""
+    ]
+   },
+   {
+    "q": "Qaysi qiymat rost hisoblanadi?",
+    "options": [
+     "<code>\"\"</code>",
+     "<code>None</code>",
+     "<code>0</code>",
+     "<code>\"False\"</code>"
+    ]
+   },
+   {
+    "q": "<code>int(9.99)</code> natijasi?",
+    "options": [
+     "9",
+     "9.99",
+     "10",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>f\"{2/3:.3f}\"</code> natijasi?",
+    "options": [
+     "2/3",
+     "0.667",
+     "0.666",
+     "0.67"
+    ]
+   },
+   {
+    "q": "<code>None or 0 or \"x\"</code> natijasi?",
+    "options": [
+     "False",
+     "0",
+     "None",
+     "\"x\""
+    ]
+   },
+   {
+    "q": "<code>str(10) + str(5)</code> natijasi?",
+    "options": [
+     "\"105\"",
+     "15",
+     "\"15\"",
+     "Xato"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "q": "<code>\"Respect\"[2:5]</code> natijasi?",
+    "options": [
+     "\"pec\"",
+     "\"spe\"",
+     "\"esp\"",
+     "\"spec\""
+    ]
+   },
+   {
+    "q": "<code>\"Ali\".lower() == \"ALI\".lower()</code> natijasi?",
+    "options": [
+     "False",
+     "Xato",
+     "True",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>\"a,b,,c\".split(\",\")</code> nechta element qaytaradi?",
+    "options": [
+     "4",
+     "2",
+     "5",
+     "3"
+    ]
+   },
+   {
+    "q": "<code>\"olma\".replace(\"a\", \"\")</code> natijasi?",
+    "options": [
+     "Xato",
+     "\"lma\"",
+     "\"olm\"",
+     "\"olma\""
+    ]
+   },
+   {
+    "q": "<code>f\"{3:&gt;3}\"</code> natijasi?",
+    "options": [
+     "\"003\"",
+     "\"3  \"",
+     "\"  3\"",
+     "\" 3 \""
+    ]
+   },
+   {
+    "q": "Qaysi metod topilmasa −1 qaytaradi?",
+    "options": [
+     "<code>index()</code>",
+     "<code>split()</code>",
+     "<code>find()</code>",
+     "<code>count()</code>"
+    ]
+   },
+   {
+    "q": "Satr metodlari asl satrni o'zgartiradimi?",
+    "options": [
+     "Faqat <code>upper</code>",
+     "Ha",
+     "Faqat <code>strip</code>",
+     "Yo'q, yangi satr qaytaradi"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "q": "Qaysi kod <code>IndentationError</code> beradi?",
+    "options": [
+     "<code>if x:</code> dan keyingi qator surilmagan",
+     "<code>if x:</code> dan keyin 4 bo'sh joyli qator",
+     "Blokdan keyin bo'sh joysiz qator",
+     "<code>else:</code> <code>if</code> bilan bir xil darajada"
+    ]
+   },
+   {
+    "q": "<code>x = 5</code> bo'lsa: <code>if x &gt; 3: print(\"A\")</code> keyin alohida <code>if x &gt; 1: print(\"B\")</code>. Nima chiqadi?",
+    "options": [
+     "Faqat A",
+     "Faqat B",
+     "A va B",
+     "Hech narsa"
+    ]
+   },
+   {
+    "q": "<code>x = 5</code> bo'lsa: <code>if x &gt; 3: print(\"A\")</code> <code>elif x &gt; 1: print(\"B\")</code>. Nima chiqadi?",
+    "options": [
+     "Faqat B",
+     "Hech narsa",
+     "Faqat A",
+     "A va B"
+    ]
+   },
+   {
+    "q": "<code>\"ok\" if \"\" else \"bo'sh\"</code> natijasi?",
+    "options": [
+     "Xato",
+     "\"\"",
+     "\"ok\"",
+     "\"bo'sh\""
+    ]
+   },
+   {
+    "q": "2000-yil kabisa yilimi (4 ga bo'linadi, 100 ga bo'linadi, 400 ga bo'linadi)?",
+    "options": [
+     "Ha",
+     "Aniqlab bo'lmaydi",
+     "Yo'q",
+     "Faqat Python 2 da"
+    ]
+   },
+   {
+    "q": "<code>if not ism:</code> qachon rost?",
+    "options": [
+     "<code>ism</code> bo'sh matn yoki None bo'lsa",
+     "Hech qachon",
+     "Har doim",
+     "<code>ism</code> da biror matn bo'lsa"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "q": "<code>for i in range(0, 10, 3)</code> sonlari?",
+    "options": [
+     "0, 3, 6",
+     "0, 3, 6, 9",
+     "0, 3, 6, 9, 12",
+     "3, 6, 9"
+    ]
+   },
+   {
+    "q": "<code>n = 5; while n &gt; 0: n -= 2</code> dan keyin <code>n</code>?",
+    "options": [
+     "-1",
+     "0",
+     "1",
+     "-2"
+    ]
+   },
+   {
+    "q": "Sikl <code>break</code> bilan tugasa, <code>else</code> bloki?",
+    "options": [
+     "Bajarilmaydi",
+     "Bajariladi",
+     "Ikki marta",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>for s in r[:]</code> da <code>r[:]</code> nima uchun?",
+    "options": [
+     "Tezlik uchun",
+     "Majburiy",
+     "Teskari yurish uchun",
+     "Nusxa bo'ylab yurish uchun"
+    ]
+   },
+   {
+    "q": "<code>sum(range(1, 4))</code>?",
+    "options": [
+     "4",
+     "6",
+     "10",
+     "3"
+    ]
+   },
+   {
+    "q": "<code>while (x := f()) &gt; 0:</code> da <code>:=</code>?",
+    "options": [
+     "Natijani nomlab, darrov tekshiradi",
+     "Tenglikni tekshiradi",
+     "x ni o'chiradi",
+     "Xato"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "q": "<code>[1, 2, 3][-1]</code>?",
+    "options": [
+     "3",
+     "1",
+     "2",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>a.extend(\"ab\")</code> (<code>a = []</code>)?",
+    "options": [
+     "['ab']",
+     "['a', 'b']",
+     "Xato",
+     "[]"
+    ]
+   },
+   {
+    "q": "<code>sorted(a)</code> va <code>a.sort()</code> farqi?",
+    "options": [
+     "Farqi yo'q",
+     "Birinchisi yangi ro'yxat qaytaradi",
+     "Ikkinchisi yangi qaytaradi",
+     "Birinchisi tez"
+    ]
+   },
+   {
+    "q": "Mustaqil nusxa (bir qavatli)?",
+    "options": [
+     "b = a",
+     "b == a",
+     "b is a",
+     "b = a.copy()"
+    ]
+   },
+   {
+    "q": "<code>a[1:3] = []</code>?",
+    "options": [
+     "1 va 2-elementlarni o'chiradi",
+     "Bo'sh ro'yxat qo'shadi",
+     "None",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>len([[1, 2], [3]])</code>?",
+    "options": [
+     "Xato",
+     "3",
+     "1",
+     "2"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "q": "<code>()</code> nima?",
+    "options": [
+     "Bo'sh tuple",
+     "None",
+     "Bo'sh ro'yxat",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>(1, 2, 3)[1:]</code>?",
+    "options": [
+     "2",
+     "Xato",
+     "[2, 3]",
+     "(2, 3)"
+    ]
+   },
+   {
+    "q": "<code>a, b, *c = range(5)</code> da <code>c</code>?",
+    "options": [
+     "[2, 3, 4]",
+     "range(2, 5)",
+     "(2, 3, 4)",
+     "2"
+    ]
+   },
+   {
+    "q": "namedtuple maydoniga murojaat?",
+    "options": [
+     "t-&gt;ism",
+     "t.ism",
+     "t{ism}",
+     "t(ism)"
+    ]
+   },
+   {
+    "q": "<code>tuple([1, 2])</code>?",
+    "options": [
+     "((1, 2))",
+     "(1, 2)",
+     "Xato",
+     "[1, 2]"
+    ]
+   },
+   {
+    "q": "Tuple ichidagi ro'yxatga <code>append</code>?",
+    "options": [
+     "Ishlaydi",
+     "TypeError",
+     "Yangi tuple",
+     "Jim turadi"
+    ]
+   }
+  ],
+  "10": [
+   {
+    "q": "<code>set([1, 1, 2])</code>?",
+    "options": [
+     "Xato",
+     "[1, 2]",
+     "{1, 2}",
+     "{1, 1, 2}"
+    ]
+   },
+   {
+    "q": "Ikkala to'plamda ham bori?",
+    "options": [
+     "-",
+     "|",
+     "&amp;",
+     "^"
+    ]
+   },
+   {
+    "q": "<code>discard</code> va <code>remove</code> farqi?",
+    "options": [
+     "remove jim",
+     "discard xato bermaydi",
+     "Farqi yo'q",
+     "discard hammasini o'chiradi"
+    ]
+   },
+   {
+    "q": "<code>len(set(\"aabb\"))</code>?",
+    "options": [
+     "Xato",
+     "1",
+     "4",
+     "2"
+    ]
+   },
+   {
+    "q": "<code>{1, 2} == {2, 1}</code>?",
+    "options": [
+     "None",
+     "Xato",
+     "False",
+     "True"
+    ]
+   },
+   {
+    "q": "Bo'sh to'plam?",
+    "options": [
+     "set()",
+     "[]",
+     "{}",
+     "()"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "q": "<code>{\"a\": 1}[\"a\"]</code>?",
+    "options": [
+     "{'a'}",
+     "1",
+     "KeyError",
+     "a"
+    ]
+   },
+   {
+    "q": "Kalitni xavfsiz o'qish?",
+    "options": [
+     "d-&gt;k",
+     "d[k]",
+     "d.k",
+     "d.get(k)"
+    ]
+   },
+   {
+    "q": "<code>len({\"a\": 1, \"b\": 2})</code>?",
+    "options": [
+     "1",
+     "4",
+     "2",
+     "3"
+    ]
+   },
+   {
+    "q": "<code>d.setdefault(\"x\", []).append(1)</code>?",
+    "options": [
+     "x → None",
+     "Hech narsa",
+     "Xato",
+     "x → [1]"
+    ]
+   },
+   {
+    "q": "<code>{1: \"a\", True: \"b\"}</code> nechta kalit?",
+    "options": [
+     "2",
+     "Xato",
+     "1",
+     "0"
+    ]
+   },
+   {
+    "q": "<code>dict(zip(\"ab\", [1, 2]))</code>?",
+    "options": [
+     "{'a': 1, 'b': 2}",
+     "[('a', 1)]",
+     "{1: 'a', 2: 'b'}",
+     "Xato"
+    ]
+   }
+  ],
+  "12": [
+   {
+    "q": "<code>[c for c in \"ab\"]</code>?",
+    "options": [
+     "'ab'",
+     "['a', 'b']",
+     "{'a', 'b'}",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Tanlov <code>if-else</code> joyi?",
+    "options": [
+     "Farqi yo'q",
+     "Boshida",
+     "Alohida qatorda",
+     "Oxirida"
+    ]
+   },
+   {
+    "q": "Lug'at comprehension belgisi?",
+    "options": [
+     "Yulduzcha",
+     "Faqat qiymat",
+     "Kvadrat qavs",
+     "kalit: qiymat"
+    ]
+   },
+   {
+    "q": "<code>sum([x for x in r])</code> o'rniga tejamli?",
+    "options": [
+     "sum(x for x in r)",
+     "sum[x]",
+     "sum{x}",
+     "r.sum()"
+    ]
+   },
+   {
+    "q": "<code>[x for x in a if x]</code> nima qiladi?",
+    "options": [
+     "Xato",
+     "Hammasini oladi",
+     "Saralaydi",
+     "Yolg'on qiymatlarni tashlaydi"
+    ]
+   },
+   {
+    "q": "<code>[[1, 2], [3]]</code> ni tekislash?",
+    "options": [
+     "[n for q in j for n in q]",
+     "[q for n in j]",
+     "sum(j)",
+     "j.flat()"
+    ]
+   }
+  ],
+  "13": [
+   {
+    "q": "<code>def f(): pass</code>, <code>print(f())</code>?",
+    "options": [
+     "Xato",
+     "pass",
+     "0",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>def f(a, *, b)</code> ni to'g'ri chaqirish?",
+    "options": [
+     "f(a)",
+     "f(1, 2)",
+     "f(1, b=2)",
+     "f(b=2, 1)"
+    ]
+   },
+   {
+    "q": "<code>def f(x=[])</code> xavfi?",
+    "options": [
+     "Xavf yo'q",
+     "Sekin",
+     "Ro'yxat chaqiruvlar orasida umumiy",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>f(*\"ab\")</code> nimaga teng?",
+    "options": [
+     "f([\"a\"])",
+     "f(\"ab\")",
+     "f(\"a\", \"b\")",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Funksiyani argument qilib berish mumkinmi?",
+    "options": [
+     "Ha",
+     "Yo'q",
+     "Faqat lambda",
+     "Faqat len"
+    ]
+   },
+   {
+    "q": "<code>return</code> ning vazifasi?",
+    "options": [
+     "Import",
+     "Qaytadan boshlash",
+     "Qiymat qaytarish va tugatish",
+     "Ekranga chiqarish"
+    ]
+   }
+  ],
+  "14": [
+   {
+    "q": "<code>x = 5; def f(): print(x)</code>; <code>f()</code>?",
+    "options": [
+     "5",
+     "NameError",
+     "None",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>for</code> dan keyin sikl o'zgaruvchisi?",
+    "options": [
+     "Oxirgi qiymat bilan qoladi",
+     "0",
+     "O'chadi",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>max = 10</code> dan keyin <code>max(1, 2)</code>?",
+    "options": [
+     "1",
+     "TypeError",
+     "10",
+     "2"
+    ]
+   },
+   {
+    "q": "Enclosing doira qayer?",
+    "options": [
+     "Python",
+     "Blok",
+     "Tashqi funksiya",
+     "Fayl"
+    ]
+   },
+   {
+    "q": "<code>f(2)(3)</code> nima?",
+    "options": [
+     "f(2) + 3",
+     "f qaytargan funksiyani 3 bilan chaqirish",
+     "f(6)",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Closure holatini kim o'zgartira oladi?",
+    "options": [
+     "Faqat ichki funksiya (nonlocal)",
+     "Hamma",
+     "Hech kim",
+     "Faqat global"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "q": "<code>list(map(str, [1, 2]))</code>?",
+    "options": [
+     "[1, 2]",
+     "Xato",
+     "'12'",
+     "['1', '2']"
+    ]
+   },
+   {
+    "q": "<code>sorted([\"bb\", \"a\"], key=len)</code>?",
+    "options": [
+     "[1, 2]",
+     "['bb', 'a']",
+     "['a', 'bb']",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>all([])</code>?",
+    "options": [
+     "True",
+     "Xato",
+     "False",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>(lambda *a: sum(a))(1, 2, 3)</code>?",
+    "options": [
+     "6",
+     "(1, 2, 3)",
+     "Xato",
+     "3"
+    ]
+   },
+   {
+    "q": "<code>filter</code> natijasini ko'rish?",
+    "options": [
+     "list(...)",
+     "str(...)",
+     "len(...)",
+     "print yetadi"
+    ]
+   },
+   {
+    "q": "<code>max([\"b\", \"A\"], key=str.lower)</code>?",
+    "options": [
+     "A",
+     "Xato",
+     "bA",
+     "b"
+    ]
+   }
+  ],
+  "16": [
+   {
+    "q": "Rekursiya nima?",
+    "options": [
+     "Xato",
+     "Funksiyaning o'zini chaqirishi",
+     "Modul",
+     "Sikl turi"
+    ]
+   },
+   {
+    "q": "<code>def f(n): return f(n - 1)</code> ; <code>f(5)</code>?",
+    "options": [
+     "0",
+     "RecursionError",
+     "5",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>fib(6)</code> (0, 1, 1, 2, 3, 5, 8...)?",
+    "options": [
+     "13",
+     "5",
+     "8",
+     "6"
+    ]
+   },
+   {
+    "q": "Ro'yxat rekursiyasida odatiy ajratish?",
+    "options": [
+     "oxirgi()",
+     "len",
+     "birinchi, *qolgan",
+     "sort"
+    ]
+   },
+   {
+    "q": "Memoizatsiya nima?",
+    "options": [
+     "Xotirani tozalash",
+     "Siqish",
+     "Hisoblanganni eslab qolish",
+     "Saralash"
+    ]
+   },
+   {
+    "q": "Chuqurlik chegarasini oshirish?",
+    "options": [
+     "Eng yaxshi yechim",
+     "Odatda noto'g'ri yo'l",
+     "Mumkin emas",
+     "Shart"
+    ]
+   }
+  ],
+  "17": [
+   {
+    "q": "<code>open(\"yoq.txt\")</code>?",
+    "options": [
+     "TypeError",
+     "ValueError",
+     "None",
+     "FileNotFoundError"
+    ]
+   },
+   {
+    "q": "<code>finally</code> qachon?",
+    "options": [
+     "Xato bo'lsa",
+     "Har doim",
+     "Xato bo'lmasa",
+     "Hech qachon"
+    ]
+   },
+   {
+    "q": "Bir <code>except</code> da ikki tur?",
+    "options": [
+     "except A or B:",
+     "except (A, B):",
+     "except A and B:",
+     "except [A, B]:"
+    ]
+   },
+   {
+    "q": "Hamma xatoni jim yutish?",
+    "options": [
+     "Yomon odat",
+     "Majburiy",
+     "Tez",
+     "Yaxshi"
+    ]
+   },
+   {
+    "q": "<code>assert 1 == 2</code>?",
+    "options": [
+     "ValueError",
+     "False",
+     "AssertionError",
+     "None"
+    ]
+   },
+   {
+    "q": "Xato turini bilish?",
+    "options": [
+     "x.type",
+     "str(x)",
+     "type(x).__name__",
+     "x.name()"
+    ]
+   }
+  ],
+  "18": [
+   {
+    "q": "<code>import math as m</code> dan keyin?",
+    "options": [
+     "math.sqrt(4)",
+     "as.sqrt(4)",
+     "m.sqrt(4)",
+     "sqrt(4)"
+    ]
+   },
+   {
+    "q": "<code>timedelta(days=1)</code> nima?",
+    "options": [
+     "Soat",
+     "Sana",
+     "Vaqt mintaqasi",
+     "Davomiylik"
+    ]
+   },
+   {
+    "q": "<code>python -m venv .venv</code> necha marta?",
+    "options": [
+     "Hech qachon",
+     "Loyihaga bir marta",
+     "Har kuni",
+     "Har ochganda"
+    ]
+   },
+   {
+    "q": "<code>random.sample(r, 2)</code>?",
+    "options": [
+     "Takrorsiz 2 ta",
+     "Takrorli 2 ta",
+     "Aralashtiradi",
+     "Saralaydi"
+    ]
+   },
+   {
+    "q": "Paket ichidagi nisbiy import?",
+    "options": [
+     "from x import y",
+     "import .x",
+     "from / import",
+     "from .x import y"
+    ]
+   },
+   {
+    "q": "<code>date.weekday()</code> yakshanba?",
+    "options": [
+     "1",
+     "0",
+     "7",
+     "6"
+    ]
+   }
+  ],
+  "19": [
+   {
+    "q": "Rejim yozilmasa <code>open</code>?",
+    "options": [
+     "x",
+     "w",
+     "a",
+     "r"
+    ]
+   },
+   {
+    "q": "<code>Path(\"a\") / \"b\"</code>?",
+    "options": [
+     "ab",
+     "a/b yo'li",
+     "Bo'lish xatosi",
+     "0"
+    ]
+   },
+   {
+    "q": "JSON <code>null</code> Python'da?",
+    "options": [
+     "\"\"",
+     "0",
+     "False",
+     "None"
+    ]
+   },
+   {
+    "q": "<code>f.closed</code> with dan keyin?",
+    "options": [
+     "True",
+     "None",
+     "Xato",
+     "False"
+    ]
+   },
+   {
+    "q": "DictReader har qatorni qanday beradi?",
+    "options": [
+     "Tuple",
+     "Lug'at",
+     "Set",
+     "Matn"
+    ]
+   },
+   {
+    "q": "<code>ensure_ascii=False</code> nima uchun?",
+    "options": [
+     "Xato bo'lmasin",
+     "Harflar o'zicha qolsin",
+     "Tezlik",
+     "Fayl kichik"
+    ]
+   }
+  ],
+  "20": [
+   {
+    "q": "<code>Talaba(\"Ali\")</code> nima?",
+    "options": [
+     "Klass",
+     "Yangi obyekt",
+     "Metod",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Metodda <code>self</code> ni unutsangiz?",
+    "options": [
+     "NameError doim",
+     "None",
+     "Ishlaydi",
+     "TypeError"
+    ]
+   },
+   {
+    "q": "<code>a.__dict__</code>?",
+    "options": [
+     "Metodlar",
+     "Xato",
+     "Klass nomi",
+     "Obyekt atributlari lug'ati"
+    ]
+   },
+   {
+    "q": "Klass atributini hammaga o'zgartirish?",
+    "options": [
+     "self.nom = x",
+     "global nom",
+     "obyekt.nom = x",
+     "Klass.nom = x"
+    ]
+   },
+   {
+    "q": "<code>hasattr(t, \"x\")</code>?",
+    "options": [
+     "x atributi bormi",
+     "x ni o'chiradi",
+     "Xato",
+     "x ni yaratadi"
+    ]
+   },
+   {
+    "q": "OOP'ning foydasi?",
+    "options": [
+     "Kod tezroq ishlaydi",
+     "Fayl kichik",
+     "Ma'lumot va amal bir joyda",
+     "Kam xotira"
+    ]
+   }
+  ],
+  "21": [
+   {
+    "q": "<code>class B(A)</code> da A?",
+    "options": [
+     "Modul",
+     "Obyekt",
+     "Ota klass",
+     "Bola klass"
+    ]
+   },
+   {
+    "q": "<code>super().__init__()</code> qayerda yoziladi?",
+    "options": [
+     "Hech qayerda",
+     "Bola __init__ ida",
+     "Ota __init__ ida",
+     "Klassdan tashqarida"
+    ]
+   },
+   {
+    "q": "Talaba va Odam munosabati?",
+    "options": [
+     "Meros",
+     "Tarkib",
+     "Mixin",
+     "Yo'q"
+    ]
+   },
+   {
+    "q": "<code>isinstance(True, int)</code>?",
+    "options": [
+     "None",
+     "Xato",
+     "True",
+     "False"
+    ]
+   },
+   {
+    "q": "Uyda oshxona bor?",
+    "options": [
+     "Meros",
+     "Override",
+     "Tarkib",
+     "MRO"
+    ]
+   },
+   {
+    "q": "Bola metodi ota metodini to'liq almashtirishi?",
+    "options": [
+     "super() chaqirmaydi",
+     "Mumkin emas",
+     "super() shart",
+     "Xato"
+    ]
+   }
+  ],
+  "22": [
+   {
+    "q": "<code>_x</code> nimani bildiradi?",
+    "options": [
+     "Taqiqlangan",
+     "Ichki, kelishuv",
+     "Konstanta",
+     "Global"
+    ]
+   },
+   {
+    "q": "<code>@property</code> qavssiz o'qiladimi?",
+    "options": [
+     "Yo'q",
+     "Faqat setter bilan",
+     "Faqat int",
+     "Ha"
+    ]
+   },
+   {
+    "q": "<code>_Klass__x</code> qayerdan keladi?",
+    "options": [
+     "Meros",
+     "Name mangling",
+     "Xato",
+     "Import"
+    ]
+   },
+   {
+    "q": "Hisoblanadigan atribut foydasi?",
+    "options": [
+     "Doim yangi qiymat",
+     "Majburiy",
+     "Kam kod",
+     "Tezroq"
+    ]
+   },
+   {
+    "q": "Setter nega kerak?",
+    "options": [
+     "O'chirish",
+     "Meros",
+     "O'qish",
+     "Yozishda tekshirish"
+    ]
+   },
+   {
+    "q": "Inkapsulyatsiya hayotiy misoli?",
+    "options": [
+     "Ko'zgu",
+     "Daryo",
+     "Soya",
+     "Bankomat"
+    ]
+   }
+  ],
+  "23": [
+   {
+    "q": "<code>a == b</code> metodi?",
+    "options": [
+     "__is__",
+     "__cmp__",
+     "__same__",
+     "__eq__"
+    ]
+   },
+   {
+    "q": "<code>x in a</code> metodi?",
+    "options": [
+     "__in__",
+     "__has__",
+     "__contains__",
+     "__find__"
+    ]
+   },
+   {
+    "q": "Duck typing kafolati?",
+    "options": [
+     "Yozilganda",
+     "Import paytida",
+     "To'liq",
+     "Yo'q, xato chaqirilganda chiqadi"
+    ]
+   },
+   {
+    "q": "<code>__repr__</code> nima qaytaradi?",
+    "options": [
+     "None",
+     "Ro'yxat",
+     "Matn",
+     "Son"
+    ]
+   },
+   {
+    "q": "Teng obyektlar xeshi?",
+    "options": [
+     "Teng bo'lishi shart",
+     "0",
+     "Har xil",
+     "Farqi yo'q"
+    ]
+   },
+   {
+    "q": "<code>len()</code> polimorfmi?",
+    "options": [
+     "Ha",
+     "Yo'q",
+     "Faqat list",
+     "Faqat str"
+    ]
+   }
+  ],
+  "24": [
+   {
+    "q": "<code>@abstractmethod</code> qayerda ishlaydi?",
+    "options": [
+     "ABC avlodida",
+     "Istalgan funksiyada",
+     "Faqat __init__ da",
+     "Modulda"
+    ]
+   },
+   {
+    "q": "Abstrakt klassning foydasi?",
+    "options": [
+     "Yashirin",
+     "Tezroq",
+     "Xato erta bilinadi",
+     "Kam xotira"
+    ]
+   },
+   {
+    "q": "Mashina ruli misoli nima?",
+    "options": [
+     "Rekursiya",
+     "Meros",
+     "Abstraksiya",
+     "Closure"
+    ]
+   },
+   {
+    "q": "<code>...</code> (uch nuqta) tana sifatida?",
+    "options": [
+     "Izoh",
+     "Bo'sh tana",
+     "Xato",
+     "Cheksiz sikl"
+    ]
+   },
+   {
+    "q": "Bola hamma abstraktni yozsa?",
+    "options": [
+     "Abstrakt qoladi",
+     "Obyekt yaratiladi",
+     "Ogohlantirish",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Duck typing'ning rasmiy ko'rinishi?",
+    "options": [
+     "ABC",
+     "Protocol",
+     "dataclass",
+     "Enum"
+    ]
+   }
+  ],
+  "25": [
+   {
+    "q": "<code>@staticmethod</code> ga nima uzatiladi?",
+    "options": [
+     "cls",
+     "self",
+     "Faqat berilgan argumentlar",
+     "Ikkalasi"
+    ]
+   },
+   {
+    "q": "dataclass maydoni qanday e'lon qilinadi?",
+    "options": [
+     "field nom",
+     "nom = tur",
+     "nom: tur",
+     "self.nom"
+    ]
+   },
+   {
+    "q": "Enum nima uchun?",
+    "options": [
+     "Tezlik",
+     "Saralash",
+     "Sanash",
+     "Ruxsat etilgan qiymatlar ro'yxati"
+    ]
+   },
+   {
+    "q": "<code>asdict(x)</code>?",
+    "options": [
+     "Nusxa",
+     "Tuple",
+     "JSON matn",
+     "Lug'at"
+    ]
+   },
+   {
+    "q": "<code>cls</code> bola klassda?",
+    "options": [
+     "None",
+     "object",
+     "Ota klass",
+     "Bola klass"
+    ]
+   },
+   {
+    "q": "<code>list(Holat)</code>?",
+    "options": [
+     "A'zolar tartib bilan",
+     "Qiymatlar",
+     "Nomlar",
+     "Xato"
+    ]
+   }
+  ],
+  "26": [
+   {
+    "q": "<code>next(g)</code> generator tugagan bo'lsa?",
+    "options": [
+     "Boshidan",
+     "0",
+     "StopIteration",
+     "None"
+    ]
+   },
+   {
+    "q": "Iterable'ga misol?",
+    "options": [
+     "None",
+     "list",
+     "int",
+     "float"
+    ]
+   },
+   {
+    "q": "Fayl obyekti nima?",
+    "options": [
+     "Iterator",
+     "Matn",
+     "Ro'yxat",
+     "Lug'at"
+    ]
+   },
+   {
+    "q": "<code>(x for x in r)</code> nima?",
+    "options": [
+     "Set",
+     "Ro'yxat",
+     "Generator",
+     "Tuple"
+    ]
+   },
+   {
+    "q": "<code>pairwise([1, 2, 3])</code>?",
+    "options": [
+     "[1,2,3]",
+     "(1,3)",
+     "(1,2), (2,3)",
+     "(1,2), (3,)"
+    ]
+   },
+   {
+    "q": "<code>__iter__</code> ni yield bilan yozish foydasi?",
+    "options": [
+     "Qayta-qayta o'qiladi",
+     "Tezroq",
+     "Bir martalik",
+     "Majburiy"
+    ]
+   }
+  ],
+  "27": [
+   {
+    "q": "<code>@</code> belgisi nima?",
+    "options": [
+     "f = d(f) ning qisqasi",
+     "Izoh",
+     "Meros",
+     "Import"
+    ]
+   },
+   {
+    "q": "Dekorator asosi?",
+    "options": [
+     "Rekursiya",
+     "Closure va funksiya-qiymat",
+     "Meros",
+     "Sikl"
+    ]
+   },
+   {
+    "q": "<code>f.__name__</code> o'ralgandan keyin asl bo'lishi uchun?",
+    "options": [
+     "@wraps(f)",
+     "return f",
+     "global f",
+     "f.name"
+    ]
+   },
+   {
+    "q": "Dekorator chaqiruvlar orasida holat saqlashi?",
+    "options": [
+     "Mumkin emas",
+     "Faqat global",
+     "Mumkin (closure)",
+     "Faqat klassda"
+    ]
+   },
+   {
+    "q": "<code>@lru_cache</code> qaysi funksiyaga yaramaydi?",
+    "options": [
+     "Sof hisob",
+     "Har safar boshqacha natija beradigan",
+     "fib",
+     "faktorial"
+    ]
+   },
+   {
+    "q": "O'rovchi nega <code>*args, **kwargs</code>?",
+    "options": [
+     "Tez",
+     "Shart emas",
+     "Argumentlarni bilmaymiz",
+     "Chiroyli"
+    ]
+   }
+  ],
+  "28": [
+   {
+    "q": "<code>Callable[[str], int]</code>?",
+    "options": [
+     "Ro'yxat",
+     "str olib int qaytaradigan funksiya",
+     "Klass",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>NotRequired</code> qayerda?",
+    "options": [
+     "Importda",
+     "TypedDict kalitida",
+     "Enum'da",
+     "Funksiyada"
+    ]
+   },
+   {
+    "q": "<code>reveal_type(x)</code> kim uchun?",
+    "options": [
+     "Python",
+     "Brauzer",
+     "Foydalanuvchi",
+     "mypy"
+    ]
+   },
+   {
+    "q": "Literal foydasi?",
+    "options": [
+     "Saralash",
+     "Xato qiymat oldindan bilinadi",
+     "Tarjima",
+     "Tezlik"
+    ]
+   },
+   {
+    "q": "<code>type X = ...</code> qaysi versiyadan?",
+    "options": [
+     "2.7",
+     "3.14",
+     "3.6",
+     "3.12"
+    ]
+   },
+   {
+    "q": "Tur izohlarini kim haqiqatan tekshiradi (ishlash paytida)?",
+    "options": [
+     "mypy",
+     "Hech kim",
+     "Pydantic/FastAPI",
+     "Python"
+    ]
+   }
+  ],
+  "29": [
+   {
+    "q": "Anagramma tekshirish?",
+    "options": [
+     "len(a) == len(b)",
+     "a == b",
+     "Counter(a) == Counter(b)",
+     "set(a) == set(b)"
+    ]
+   },
+   {
+    "q": "<code>re.sub(r\"\\s+\", \" \", m)</code>?",
+    "options": [
+     "Bo'ladi",
+     "O'chiradi",
+     "Xato",
+     "Ortiqcha bo'shliqlarni bittaga keltiradi"
+    ]
+   },
+   {
+    "q": "<code>deque.rotate(1)</code>?",
+    "options": [
+     "Boshi o'chadi",
+     "Saralaydi",
+     "Teskari",
+     "Oxirgisi boshiga"
+    ]
+   },
+   {
+    "q": "<code>timezone.utc</code>?",
+    "options": [
+     "None",
+     "Mahalliy",
+     "Toshkent",
+     "UTC mintaqa"
+    ]
+   },
+   {
+    "q": "<code>bisect</code> nima beradi?",
+    "options": [
+     "Yangi ro'yxat",
+     "Sonini",
+     "Qiymatni",
+     "O'rnini"
+    ]
+   },
+   {
+    "q": "<code>sqlite3.connect(\":memory:\")</code>?",
+    "options": [
+     "Xotirada, o'chsa yo'qoladi",
+     "Faylda",
+     "Serverda",
+     "Xato"
+    ]
+   }
+  ],
+  "30": [
+   {
+    "q": "<code>assert 2 + 2 == 5</code> testda?",
+    "options": [
+     "Ogohlantirish",
+     "Test yiqiladi",
+     "None",
+     "O'tadi"
+    ]
+   },
+   {
+    "q": "Test fayli nomi?",
+    "options": [
+     "dokon.test",
+     "sinov.py",
+     "test_dokon.py",
+     "dokon_tests"
+    ]
+   },
+   {
+    "q": "<code>log.exception()</code> qayerda?",
+    "options": [
+     "finally",
+     "try ichida",
+     "except ichida",
+     "Istalgan joyda"
+    ]
+   },
+   {
+    "q": "pdb'da keyingi qator?",
+    "options": [
+     "c",
+     "s",
+     "q",
+     "n"
+    ]
+   },
+   {
+    "q": "Importlar tartibi?",
+    "options": [
+     "Alifbo",
+     "O'ziniki birinchi",
+     "Tasodifiy",
+     "Standart, o'rnatilgan, o'ziniki"
+    ]
+   },
+   {
+    "q": "Testlar tartibi o'zgarsa?",
+    "options": [
+     "Farq qiladi",
+     "Xato",
+     "Baribir o'tishi kerak",
+     "Yiqiladi"
+    ]
+   }
+  ],
+  "31": [
+   {
+    "q": "<code>await</code> qayerda ishlaydi?",
+    "options": [
+     "Hamma joyda",
+     "Modulda",
+     "Klassda",
+     "async def ichida"
+    ]
+   },
+   {
+    "q": "asyncio nechta oqimda?",
+    "options": [
+     "40",
+     "CPU soni",
+     "Bitta",
+     "Cheksiz"
+    ]
+   },
+   {
+    "q": "Og'ir hisob uchun asyncio?",
+    "options": [
+     "Shart",
+     "Yordam bermaydi",
+     "Xato",
+     "Tezlatadi"
+    ]
+   },
+   {
+    "q": "<code>task.cancel()</code>?",
+    "options": [
+     "Boshlaydi",
+     "Natija oladi",
+     "Vazifani bekor qiladi",
+     "Kutadi"
+    ]
+   },
+   {
+    "q": "FastAPI nimaga qurilgan?",
+    "options": [
+     "Django",
+     "asyncio (ASGI)",
+     "Flask",
+     "threading yolg'iz"
+    ]
+   },
+   {
+    "q": "<code>asyncio.run</code> necha marta?",
+    "options": [
+     "Siklda",
+     "Odatda bir marta",
+     "Har funksiyada",
+     "Hech qachon"
+    ]
+   }
+  ],
+  "32": [
+   {
+    "q": "Token nima?",
+    "options": [
+     "Xato",
+     "Ifodaning mayda bo'lagi",
+     "Funksiya",
+     "Parol"
+    ]
+   },
+   {
+    "q": "<code>asos()</code> nimani o'qiydi?",
+    "options": [
+     "Amal",
+     "Faqat son",
+     "Faqat qavs",
+     "Son, minus yoki qavs"
+    ]
+   },
+   {
+    "q": "Amallar lug'ati qiymatlari?",
+    "options": [
+     "Klasslar",
+     "Sonlar",
+     "Matnlar",
+     "Funksiyalar"
+    ]
+   },
+   {
+    "q": "<code>2 3</code> nega xato?",
+    "options": [
+     "Ortiqcha token",
+     "Bo'sh joy taqiqlangan",
+     "Son katta",
+     "Qavs yo'q"
+    ]
+   },
+   {
+    "q": "Loyihada rekursiya qayerda?",
+    "options": [
+     "Qavs ichida had() qayta chaqiriladi",
+     "Yo'q",
+     "Tarixda",
+     "input da"
+    ]
+   }
+  ],
+  "33": [
+   {
+    "q": "Ikkilik qidiruv sharti?",
+    "options": [
+     "Tasodifiy",
+     "Tartiblangan oraliq",
+     "Juft son",
+     "Ro'yxat"
+    ]
+   },
+   {
+    "q": "Tasodifni testlash yo'li?",
+    "options": [
+     "sleep",
+     "Qiymatni tashqaridan berish",
+     "Testlamaslik",
+     "Ko'p marta urinish"
+    ]
+   },
+   {
+    "q": "<code>random.randint(5, 9)</code> 9 ni beradimi?",
+    "options": [
+     "Ba'zan 10",
+     "Ha",
+     "Faqat 5",
+     "Yo'q"
+    ]
+   },
+   {
+    "q": "Mantiq va ekran ajratilsa?",
+    "options": [
+     "Bot yoki saytda ham ishlaydi",
+     "Murakkab",
+     "Farqi yo'q",
+     "Sekin"
+    ]
+   },
+   {
+    "q": "<code>try/except ValueError</code> o'yinda?",
+    "options": [
+     "Tasodifni",
+     "Faylni",
+     "Son bo'lmagan matnni ushlaydi",
+     "Yutqazishni"
+    ]
+   }
+  ],
+  "34": [
+   {
+    "q": "Ma'lumot qayerda saqlanadi?",
+    "options": [
+     "Bazada",
+     "JSON faylda",
+     "Xotirada",
+     "Internetda"
+    ]
+   },
+   {
+    "q": "<code>\" \".join(ism.split())</code>?",
+    "options": [
+     "Katta harf",
+     "Teskari",
+     "Bo'ladi",
+     "Ortiqcha bo'shliqlarni olib tashlaydi"
+    ]
+   },
+   {
+    "q": "Regex <code>[^0-9]</code>?",
+    "options": [
+     "Harflar",
+     "Raqam bo'lmaganlar",
+     "Raqamlar",
+     "Boshi"
+    ]
+   },
+   {
+    "q": "<code>dict.pop(k, None)</code>?",
+    "options": [
+     "KeyError",
+     "Qo'shadi",
+     "Yo'q bo'lsa None",
+     "0"
+    ]
+   },
+   {
+    "q": "Xabarni kim chiqaradi?",
+    "options": [
+     "Test",
+     "Chaqirgan kod",
+     "Klass",
+     "JSON"
+    ]
+   }
+  ],
+  "35": [
+   {
+    "q": "DictReader nima beradi?",
+    "options": [
+     "Tuple",
+     "Set",
+     "Lug'atlar",
+     "Matn"
+    ]
+   },
+   {
+    "q": "<code>defaultdict(list)</code> nega?",
+    "options": [
+     "Tozalash",
+     "Saralash",
+     "Sanash",
+     "Guruhlash"
+    ]
+   },
+   {
+    "q": "Saralash kaliti <code>(-q[2], q[0])</code>?",
+    "options": [
+     "Faqat nom",
+     "Xato",
+     "O'rtacha kamayish, nom o'sish",
+     "Aksincha"
+    ]
+   },
+   {
+    "q": "<code>newline=\"\"</code>?",
+    "options": [
+     "Bezak",
+     "Kodlash",
+     "Xato",
+     "csv uchun kerak"
+    ]
+   },
+   {
+    "q": "Bo'sh ro'yxatda hisobot?",
+    "options": [
+     "0",
+     "Xato",
+     "[]",
+     "None"
+    ]
+   }
+  ],
+  "36": [
+   {
+    "q": "<code>@staticmethod _tekshir</code>?",
+    "options": [
+     "Obyektga bog'liq emas",
+     "Xato",
+     "Abstrakt",
+     "Klass kerak"
+    ]
+   },
+   {
+    "q": "<code>compare=False</code> maydonda?",
+    "options": [
+     "Majburiy",
+     "Tenglikda hisobga olinmaydi",
+     "O'chiriladi",
+     "Yashirin"
+    ]
+   },
+   {
+    "q": "Enum nega?",
+    "options": [
+     "JSON uchun",
+     "Faqat ikki tur bo'lsin",
+     "Son uchun",
+     "Tezlik"
+    ]
+   },
+   {
+    "q": "Pul turi?",
+    "options": [
+     "bool",
+     "str",
+     "int",
+     "float"
+    ]
+   },
+   {
+    "q": "Vaqt qaysi mintaqada?",
+    "options": [
+     "Yo'q",
+     "Toshkent",
+     "Mahalliy",
+     "UTC"
+    ]
+   }
+  ],
+  "37": [
+   {
+    "q": "<code>dataclass</code> + <code>ABC</code> birga?",
+    "options": [
+     "Mumkin emas",
+     "Mumkin",
+     "Faqat frozen",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>field(default_factory=dict)</code>?",
+    "options": [
+     "None",
+     "Xato",
+     "Har a'zoga yangi lug'at",
+     "Umumiy"
+    ]
+   },
+   {
+    "q": "<code>timedelta(days=14)</code>?",
+    "options": [
+     "Sana",
+     "Son",
+     "14 kun",
+     "14 soat"
+    ]
+   },
+   {
+    "q": "<code>__len__</code> nima qaytaradi?",
+    "options": [
+     "Matn",
+     "Kitob turlari",
+     "Nusxalar soni",
+     "A'zolar"
+    ]
+   },
+   {
+    "q": "Kutubxona qoidani biladimi?",
+    "options": [
+     "Ha, if bilan",
+     "A'zodan so'raydi",
+     "Bazadan",
+     "Yo'q"
+    ]
+   }
+  ],
+  "38": [
+   {
+    "q": "<code>add_subparsers</code> nima uchun?",
+    "options": [
+     "Bir nechta buyruq (matn, parol)",
+     "Rang",
+     "Log",
+     "Yordam"
+    ]
+   },
+   {
+    "q": "<code>type=Path</code> argumentda?",
+    "options": [
+     "O'qiydi",
+     "Tekshiradi",
+     "Yo'l obyektiga aylantiradi",
+     "Yaratadi"
+    ]
+   },
+   {
+    "q": "<code>most_common(3)</code>?",
+    "options": [
+     "Xato",
+     "Eng ko'p 3 ta",
+     "3 marta uchragan",
+     "Birinchi 3 ta"
+    ]
+   },
+   {
+    "q": "<code>raise SystemExit(main())</code>?",
+    "options": [
+     "Yopadi xolos",
+     "Xato chiqaradi",
+     "Qayta ishga tushiradi",
+     "Chiqish kodini beradi"
+    ]
+   },
+   {
+    "q": "Noto'g'ri buyruqda argparse?",
+    "options": [
+     "None",
+     "Jim",
+     "Qayta so'raydi",
+     "SystemExit va yordam"
+    ]
+   }
+  ],
+  "39": [
+   {
+    "q": "<code>with self._baza:</code> nima beradi?",
+    "options": [
+     "Tezlashtiradi",
+     "Nusxalaydi",
+     "Yopadi",
+     "Tranzaksiya: xatoda qaytaradi"
+    ]
+   },
+   {
+    "q": "<code>lastrowid</code>?",
+    "options": [
+     "Versiya",
+     "Yangi yozuv id si",
+     "Qatorlar soni",
+     "Oxirgi xato"
+    ]
+   },
+   {
+    "q": "<code>muddat IS NULL</code> tartibda nega?",
+    "options": [
+     "Xato",
+     "Tezlik",
+     "Muddatsizlar oxirida tursin",
+     "Majburiy"
+    ]
+   },
+   {
+    "q": "<code>yield x; x.yop()</code> fixture'da?",
+    "options": [
+     "Kesh",
+     "Generator xatosi",
+     "Testdan keyin tozalash",
+     "Ikki test"
+    ]
+   },
+   {
+    "q": "JSON o'rniga baza qachon?",
+    "options": [
+     "Faqat internetda",
+     "Ko'p yozuv, qidirish, tartiblash",
+     "Har doim",
+     "Hech qachon"
+    ]
+   }
+  ]
+ }
+}

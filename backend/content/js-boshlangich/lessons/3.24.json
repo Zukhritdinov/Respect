@@ -1,0 +1,56 @@
+{
+ "id": "3.24",
+ "topic": 3,
+ "title": "Obyektlar bilan xatolarni topish",
+ "html": "<div class=\"theory\"><p>Xatolarni toping va tuzating.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod 'Ali' ni chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> user = {name: <span class=\"s\">'Ali'</span>};\nconsole.log(user[name]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let user = {name: &#x27;Ali&#x27;};\\nconsole.log(user[name]);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> user = {name: <span class=\"s\">'Ali'</span>};\nconsole.log(user[<span class=\"s\">'name'</span>]);  <span class=\"c\">// XATO edi: qo'shtirnoq yo'q edi (yoki user.name)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let user = {name: &#x27;Ali&#x27;};\\nconsole.log(user[&#x27;name&#x27;]);  // XATO edi: qo&#x27;shtirnoq yo&#x27;q edi (yoki user.name)&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Kod obyekt elementlari sonini chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>};\nconsole.log(obj.length);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3};\\nconsole.log(obj.length);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>};\nconsole.log(Object.keys(obj).length);  <span class=\"c\">// XATO edi: obyektda length yo'q</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3};\\nconsole.log(Object.keys(obj).length);  // XATO edi: obyektda length yo&#x27;q&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Kod <code>key</code> o'zgaruvchisidagi kalit bo'yicha qiymatni chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>};\n<span class=\"k\">let</span> key = <span class=\"s\">'b'</span>;\nconsole.log(obj.key);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2};\\nlet key = &#x27;b&#x27;;\\nconsole.log(obj.key);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>};\n<span class=\"k\">let</span> key = <span class=\"s\">'b'</span>;\nconsole.log(obj[key]);  <span class=\"c\">// XATO edi: obj.key \"key\" nomli xossani qidiradi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2};\\nlet key = &#x27;b&#x27;;\\nconsole.log(obj[key]);  // XATO edi: obj.key \\&quot;key\\&quot; nomli xossani qidiradi&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Kod obyekt yaratishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a = <span class=\"n\">1</span>, b = <span class=\"n\">2</span>};\nconsole.log(obj);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a = 1, b = 2};\\nconsole.log(obj);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>};  <span class=\"c\">// XATO edi: obyektda = emas, : ishlatiladi</span>\nconsole.log(obj);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2};  // XATO edi: obyektda = emas, : ishlatiladi\\nconsole.log(obj);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>console.log(user[name])</code> 'Ali' ni chiqarmadi. Tuzatish?",
+   "options": [
+    "<code>user[[name]]</code>",
+    "<code>user(name)</code>",
+    "<code>user-&gt;name</code>",
+    "<code>user['name']</code> yoki <code>user.name</code>"
+   ]
+  },
+  {
+   "q": "Obyekt elementlari sonini <code>obj.length</code> bilan olish xatosi?",
+   "options": [
+    "Obyektda length yo'q: <code>Object.keys(obj).length</code> kerak",
+    "Qavs kerak: length()",
+    "length katta harfda yoziladi",
+    "Xato yo'q"
+   ]
+  },
+  {
+   "q": "<code>obj.key</code> key o'zgaruvchisidagi kalitni olmadi. Tuzatish?",
+   "options": [
+    "<code>obj.{key}</code>",
+    "<code>obj['key']</code>",
+    "<code>obj[key]</code>",
+    "<code>obj.key()</code>"
+   ]
+  },
+  {
+   "q": "<code>let o = {first-name: 'Ali'};</code> — xato nima?",
+   "options": [
+    "Satr noto'g'ri",
+    "Vergul yo'q",
+    "Defisli kalit qo'shtirnoqda bo'lishi kerak",
+    "let ortiqcha"
+   ]
+  },
+  {
+   "q": "<code>alert(obj)</code> [object Object] chiqardi. Ichini ko'rish uchun?",
+   "options": [
+    "<code>alert(obj.length)</code>",
+    "<code>prompt(obj)</code>",
+    "<code>alert(typeof obj)</code>",
+    "<code>console.log(obj)</code>"
+   ]
+  }
+ ],
+ "source_n": 102
+}

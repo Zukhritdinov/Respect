@@ -1,0 +1,85 @@
+{
+ "id": "4.1",
+ "topic": 4,
+ "title": "LIKE — andoza bo'yicha qidirish",
+ "html": "<p><code>=</code> aniq tenglikni tekshiradi. Ko'pincha esa «<b>A</b> bilan boshlanadigan», «ichida <b>ov</b> bor» kabi qidiruv kerak. Buning uchun <code>LIKE</code> va ikki maxsus belgi bor:</p>\n<table><thead><tr><th>Belgi</th><th>Ma'nosi</th><th>Misol</th><th>Mos keladi</th></tr></thead><tbody><tr><td><code>%</code></td><td>istalgan sondagi belgi (0 ta ham)</td><td><code>'Sa%'</code></td><td>Sardor, Sabina, Sa</td></tr><tr><td><code>_</code></td><td>aynan bitta belgi</td><td><code>'_li'</code></td><td>Ali (Vali emas — u 4 harf)</td></tr></tbody></table>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'S%'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'S%'</span>;</code></td><td><code>S</code> bilan boshlanib, keyin istalgan narsa (<code>%</code>) keladigan ismlar: Sardor, Sevara va hokazo.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th></tr></thead><tbody><tr><td>Shoxrux</td><td>Saidov</td></tr><tr><td>Shahzoda</td><td>Saidova</td></tr><tr><td>Sardor</td><td>Toshmatov</td></tr><tr><td>Sherzod</td><td>Mirzayev</td></tr><tr><td>Sevara</td><td>Ro'ziyeva</td></tr><tr><td>Sabina</td><td>Nazarova</td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya\nFROM oquvchilar\nWHERE ism LIKE &#x27;S%&#x27;;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"k\">DISTINCT</span> familiya\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> familiya <span class=\"k\">LIKE</span> <span class=\"s\">'%ova'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> familiya <span class=\"k\">LIKE</span> <span class=\"s\">'%ova'</span>;</code></td><td><code>ova</code> bilan <b>tugaydigan</b> familiyalar — bizning bazada bular qizlarning familiyalari.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th></tr></thead><tbody><tr><td>Qodirova</td></tr><tr><td>Yusupova</td></tr><tr><td>Saidova</td></tr><tr><td>Nazarova</td></tr><tr><td>Rahimova</td></tr><tr><td>Toshmatova</td></tr><tr><td>Karimova</td></tr><tr><td>Hamidova</td></tr></tbody></table><p class=\"muted small\">8 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT DISTINCT familiya\nFROM oquvchilar\nWHERE familiya LIKE &#x27;%ova&#x27;;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'_a%'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'_a%'</span>;</code></td><td>Birinchi harf istalgan bitta belgi (<code>_</code>), ikkinchisi albatta <code>a</code>: Sardor, Madina, Laylo…</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th></tr></thead><tbody><tr><td>Jahongir</td></tr><tr><td>Zarina</td></tr><tr><td>Vali</td></tr><tr><td>Sardor</td></tr><tr><td>Madina</td></tr><tr><td>Laylo</td></tr><tr><td>Kamola</td></tr><tr><td>Malika</td></tr><tr><td>Jasur</td></tr><tr><td>Sabina</td></tr></tbody></table><p class=\"muted small\">10 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism\nFROM oquvchilar\nWHERE ism LIKE &#x27;_a%&#x27;;\"></div>\n<h2>Katta-kichik harf</h2>\n<p>PostgreSQL'da <code>LIKE</code> katta-kichik harfni <b>farqlaydi</b>: <code>'sh%'</code> Shoxruxni topmaydi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'sh%'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> ism <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> ism <span class=\"k\">LIKE</span> <span class=\"s\">'sh%'</span>;</code></td><td>Kichik <code>sh</code> bilan boshlanadigan ism yo'q — hamma ism katta harf bilan yozilgan. Natija bo'sh.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th></tr></thead><tbody></tbody></table><p class=\"muted small\">0 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism FROM oquvchilar WHERE ism LIKE &#x27;sh%&#x27;;\"></div>\n<p>Harfni farqlamaydigan qidiruv uchun PostgreSQL'da <b><code>ILIKE</code></b> bor (I — insensitive):</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> ism <span class=\"k\">ILIKE</span> <span class=\"s\">'sh%'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> ism <span class=\"k\">ILIKE</span> <span class=\"s\">'sh%'</span>;</code></td><td><code>ILIKE</code> — <code>LIKE</code> ning katta-kichik harfga e'tibor bermaydigan varianti: Shoxrux, Shahzoda, Sherzod.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th></tr></thead><tbody><tr><td>Shoxrux</td></tr><tr><td>Shahzoda</td></tr><tr><td>Sherzod</td></tr></tbody></table><p class=\"muted small\">3 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism\nFROM oquvchilar\nWHERE ism ILIKE &#x27;sh%&#x27;;\"></div>\n<p><code>ILIKE</code> faqat PostgreSQL'da bor. Boshqa bazalarga ham ko'chadigan usul — ikkala tomonni <code>lower()</code> bilan kichik harfga keltirish: <code>WHERE lower(ism) LIKE 'sh%'</code>.</p>\n<h2>Tutuq belgisi va % ni qidirish</h2>\n<p>Familiyasida tutuq belgisi bor o'quvchilar (<code>Ro'ziyev</code>): andozada ham tutuq belgisi ikki marta yoziladi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> familiya <span class=\"k\">LIKE</span> <span class=\"s\">'%''%'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> familiya <span class=\"k\">LIKE</span> <span class=\"s\">'%''%'</span>;</code></td><td><code>%</code> + <code>''</code> (bitta tutuq belgisi) + <code>%</code> — ichida qayerdadir tutuq belgisi bor familiyalar.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th></tr></thead><tbody><tr><td>Zarina</td><td>Ro'ziyeva</td></tr><tr><td>Sevara</td><td>Ro'ziyeva</td></tr></tbody></table><p class=\"muted small\">2 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya\nFROM oquvchilar\nWHERE familiya LIKE &#x27;%&#x27;&#x27;%&#x27;;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>%</code> yoki <code>_</code> belgisining o'zini qidirish kerak bo'lsa, <code>ESCAPE</code> ishlatiladi: <code>WHERE izoh LIKE '%50!%%' ESCAPE '!'</code> — «50%» matnini topadi. Bu kamdan-kam kerak bo'ladi.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>LIKE '%ov%'</code> kabi <code>%</code> bilan <b>boshlanadigan</b> qidiruv indeksdan foydalana olmaydi: katta jadvalda baza har qatorni ko'rib chiqadi. Kichik jadvalda farqi sezilmaydi (indekslarni keyingi mavzularda ko'ramiz).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>%</code> — istalgan sondagi belgi, <code>_</code> — bitta belgi.</li><li><code>NOT LIKE</code> — andozaga mos kelmaydiganlar.</li><li><code>LIKE</code> harfni farqlaydi, <code>ILIKE</code> — farqlamaydi; boshqa bazalar uchun — <code>lower()</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ismi <code>M</code> harfi bilan boshlanadigan o'quvchilarning ismi va familiyasini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Ismi <code>a</code> harfi bilan <b>tugaydigan</b> o'quvchilarning ismini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Nomida <code>tili</code> so'zi bor fanlarni chiqaring (<code>nomi</code> ustuni).",
+   "kind": "sql"
+  },
+  {
+   "q": "Familiyasi <code>ov</code> bilan <b>tugamaydigan</b> o'quvchilarning familiyasini chiqaring (<code>NOT LIKE</code>).",
+   "kind": "sql"
+  },
+  {
+   "q": "Ismida <code>z</code> yoki <code>Z</code> harfi bor o'quvchilarning ismini chiqaring (harfni farqlamaydigan qidiruv).",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>LIKE 'A%'</code> nimani topadi?",
+   "options": [
+    "A bilan boshlanadiganlarni",
+    "Ichida A borlarni",
+    "A bilan tugaydiganlarni",
+    "Faqat 'A' ni"
+   ]
+  },
+  {
+   "q": "<code>_</code> belgisi nechta belgini bildiradi?",
+   "options": [
+    "Ikkita",
+    "Istalgan son",
+    "Aynan bitta",
+    "Nol yoki bitta"
+   ]
+  },
+  {
+   "q": "<code>'_li'</code> andozasiga mos ism?",
+   "options": [
+    "li",
+    "Alisher",
+    "Vali",
+    "Ali"
+   ]
+  },
+  {
+   "q": "Katta-kichik harfni farqlamaydigan LIKE?",
+   "options": [
+    "NLIKE",
+    "ILIKE",
+    "SIMILAR",
+    "LIKE"
+   ]
+  },
+  {
+   "q": "<code>WHERE ism LIKE 'sh%'</code> Shoxruxni topadimi?",
+   "options": [
+    "Faqat ILIKE bilan birga",
+    "Ha",
+    "Xato",
+    "Yo'q, LIKE harfni farqlaydi"
+   ]
+  },
+  {
+   "q": "Ichida qayerdadir <code>ov</code> bor familiyalar?",
+   "options": [
+    "LIKE '_ov_'",
+    "LIKE 'ov%'",
+    "LIKE '%ov%'",
+    "LIKE '%ov'"
+   ]
+  }
+ ]
+}

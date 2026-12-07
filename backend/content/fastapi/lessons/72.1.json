@@ -1,0 +1,62 @@
+{
+ "id": "72.1",
+ "topic": 72,
+ "title": "lifespan: yield'dan oldin va keyin",
+ "html": "<p>Ba'zi ishlar har so'rovda emas, butun ilova uchun <b>bir marta</b> bajarilishi kerak: katta ML modelini xotiraga yuklash, ma'lumotlar bazasi ulanishlar hovuzini ochish, keshni isitish. Va ilova to'xtaganda — ulanishlarni yopish, navbatdagi ishlarni saqlash. 42-mavzuda jadvallarni yaratish uchun shu vosita — <b>lifespan</b> — ishlatilgan edi. Endi batafsil:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">def</span> model_yukla():\n    <span class=\"t\">print</span>(<span class=\"s\">\"model yuklanmoqda (bir marta)...\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"Assalomu alaykum\"</span>, <span class=\"s\">\"rahmat\"</span>: <span class=\"s\">\"Katta rahmat\"</span>}\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    lugat = model_yukla()\n    <span class=\"k\">yield</span> {<span class=\"s\">\"lugat\"</span>: lugat}\n    <span class=\"t\">print</span>(<span class=\"s\">\"ilova to'xtadi: resurslar yopildi\"</span>)\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(<span class=\"s\">\"/tarjima/{soz}\"</span>)\n<span class=\"k\">def</span> tarjima(soz: <span class=\"t\">str</span>, request: Request):\n    <span class=\"k\">return</span> {<span class=\"s\">\"soz\"</span>: soz, <span class=\"s\">\"tarjima\"</span>: request.state.lugat.get(soz, <span class=\"s\">\"?\"</span>)}\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"TestClient yaratilmoqda\"</span>)\n<span class=\"k\">with</span> TestClient(app) <span class=\"k\">as</span> mijoz:\n    <span class=\"t\">print</span>(<span class=\"s\">\"so'rovlar:\"</span>)\n    <span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/tarjima/salom\"</span>).json())\n    <span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/tarjima/rahmat\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"tamom\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):</code></td><td><code>@asynccontextmanager</code> + <code>async def</code> + bitta <code>yield</code> — 35-mavzudagi <code>yield</code> li bog'liqlik g'oyasi, lekin butun ilova uchun.</td></tr><tr><td>14</td><td><code>lugat = model_yukla()</code></td><td><code>yield</code> dan oldingi kod — server birinchi so'rovni qabul qilishdan <b>oldin</b>.</td></tr><tr><td>15</td><td><code><span class=\"k\">yield</span> {<span class=\"s\">\"lugat\"</span>: lugat}</code></td><td><code>yield</code> qiymati (lug'at) — har so'rovning <code>request.state</code> iga tushadi. Global o'zgaruvchisiz resurs berish usuli.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"ilova to'xtadi: resurslar yopildi\"</span>)</code></td><td><code>yield</code> dan keyingi kod — server to'xtaganda (Ctrl+C, qayta joylash).</td></tr><tr><td>24</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"soz\"</span>: soz, <span class=\"s\">\"tarjima\"</span>: request.state.lugat.get(soz, <span class=\"s\">\"?\"</span>)}</code></td><td><code>request.state.lugat</code> — lifespan bergan resurs.</td></tr><tr><td>28</td><td><code><span class=\"k\">with</span> TestClient(app) <span class=\"k\">as</span> mijoz:</code></td><td><code>TestClient</code> bilan lifespan faqat <code>with</code> ichida ishlaydi (50.2-dars).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TestClient yaratilmoqda\nmodel yuklanmoqda (bir marta)...\nso'rovlar:\n{'soz': 'salom', 'tarjima': 'Assalomu alaykum'}\n{'soz': 'rahmat', 'tarjima': 'Katta rahmat'}\nilova to'xtadi: resurslar yopildi\ntamom</pre></details>\n<p>Chop etilgan tartibga qarang: model <b>bir marta</b>, birinchi so'rovdan oldin yuklandi; ikki so'rov uni qayta yuklamasdan ishlatdi; yopish kodi esa <code>with</code> tugaganda bajarildi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eski maqolalardagi <code>@app.on_event(\"startup\")</code> va <code>@app.on_event(\"shutdown\")</code> <b>eskirgan</b>. Bundan tashqari, <code>lifespan</code> berilsa, <code>on_event</code> ishlovchilari umuman chaqirilmaydi — ikkalasini aralashtirmang. Ishga tushirish va to'xtatish kodi bitta funksiyada turishi ham qulay: ochilgan resurs o'sha yerda yopiladi.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ichki ilovalarning (68, <code>mount</code>) o'z <code>lifespan</code> i chaqirilmaydi — faqat asosiy ilovaniki. Umumiy resurslarni asosiy ilovaning lifespan'ida oching.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"72.1\"><div class=\"card\"><b>🧪 Simulyator — server hayoti.</b>\n<button class=\"b\" onclick=\"lfA('start')\">▶ Serverni ishga tushirish</button> <button class=\"b\" onclick=\"lfA('req')\">📨 /predict?x=2</button> <button class=\"b\" onclick=\"lfA('stop')\">⏹ To'xtatish</button> <button class=\"b\" onclick=\"lfA('reset')\">↺</button>\n<pre id=\"lf_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@asynccontextmanager async def lifespan(app): ...; yield ...; ...</code> va <code>FastAPI(lifespan=lifespan)</code>.</li><li><code>yield</code> dan oldin — ishga tushish, keyin — to'xtash; bir marta.</li><li><code>yield {\"nom\": resurs}</code> — resurs <code>request.state.nom</code> orqali endpoint'larga keladi.</li><li><code>@app.on_event</code> eskirgan; lifespan bilan aralashtirmang.</li><li>Keyingi mavzu: OpenTelemetry — ilovani kuzatish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Lifespan funksiyasini kontekst menejeriga aylantiradigan dekorator? (<code>@contextlib....</code>)"
+  },
+  {
+   "q": "Lifespan <code>yield</code> qilgan lug'atdagi resurs endpoint'da qayerdan olinadi? (<code>request....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Lifespan'dagi <code>yield</code> dan oldingi kod qachon?",
+   "options": [
+    "Server so'rov qabul qilishdan oldin, bir marta",
+    "To'xtashda",
+    "Hech qachon",
+    "Har so'rovda"
+   ]
+  },
+  {
+   "q": "<code>yield</code> dan keyingi kod?",
+   "options": [
+    "Har so'rovdan keyin",
+    "Darhol",
+    "Server to'xtaganda",
+    "Xatoda"
+   ]
+  },
+  {
+   "q": "<code>@app.on_event(\"startup\")</code> hozir?",
+   "options": [
+    "Eskirgan",
+    "Yangi",
+    "Majburiy",
+    "Tavsiya etiladi"
+   ]
+  },
+  {
+   "q": "lifespan berilsa on_event?",
+   "options": [
+    "Xato",
+    "Chaqirilmaydi",
+    "Ikkalasi ishlaydi",
+    "on_event ustun"
+   ]
+  },
+  {
+   "q": "Ichki (mount qilingan) ilova lifespan'i?",
+   "options": [
+    "Ikki marta",
+    "Chaqiriladi",
+    "Xato",
+    "Chaqirilmaydi"
+   ]
+  }
+ ]
+}

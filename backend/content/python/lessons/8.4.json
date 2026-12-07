@@ -1,0 +1,86 @@
+{
+ "id": "8.4",
+ "topic": 8,
+ "title": "Nusxa, havola va ichma-ich ro'yxatlar",
+ "html": "<h2>Ikki nom — bitta ro'yxat</h2>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bitta uyning ikki kaliti bor. Biri bilan kirib devorni bo'yasangiz, ikkinchisi bilan kirgan odam ham bo'yalgan devorni ko'radi. <code>b = a</code> — <b>ikkinchi kalit</b>, ikkinchi uy emas.</div>\n<pre>a = [1, 2, 3]\nb = a\nb.append(4)\n<span class=\"t\">print</span>(a, a <span class=\"k\">is</span> b)\nc = a[:]\nc.append(5)\n<span class=\"t\">print</span>(a, c, a <span class=\"k\">is</span> c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>b = a</code></td><td>Nusxa olinmadi! Endi ikki nom bitta ro'yxatni ko'rsatadi (2.1).</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(a, a <span class=\"k\">is</span> b)</code></td><td><code>b</code> orqali o'zgartirdik, <code>a</code> da ham ko'rindi. <code>is</code> — ayni o'sha obyektmi?</td></tr><tr><td>5</td><td><code>c = a[:]</code></td><td><code>a[:]</code> — yangi ro'yxat. <code>a.copy()</code> va <code>list(a)</code> ham shunday.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(a, c, a <span class=\"k\">is</span> c)</code></td><td>Endi <code>c</code> mustaqil: o'zgarishi <code>a</code> ga ta'sir qilmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, 2, 3, 4] True\n[1, 2, 3, 4] [1, 2, 3, 4, 5] False</pre></details>\n<h2><code>+</code> va <code>+=</code> bir xil emas</h2>\n<pre>a = [1]\nb = a\na = a + [2]\n<span class=\"t\">print</span>(a, b)\na = [1]\nb = a\na += [2]\n<span class=\"t\">print</span>(a, b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>a = a + [2]</code></td><td><code>a + [2]</code> <b>yangi</b> ro'yxat yasadi, <code>a</code> endi o'shani ko'rsatadi. <code>b</code> eskisida qoldi.</td></tr><tr><td>7</td><td><code>a += [2]</code></td><td><code>+=</code> esa ro'yxatni <b>joyida</b> o'zgartiradi (<code>extend</code> kabi) — <code>b</code> da ham ko'rindi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, 2] [1]\n[1, 2] [1, 2]</pre></details>\n<h2>Ichma-ich ro'yxat — jadval</h2>\n<pre>jadval = [\n    [1, 2, 3],\n    [4, 5, 6],\n]\n<span class=\"t\">print</span>(jadval[1][0], <span class=\"t\">len</span>(jadval), <span class=\"t\">len</span>(jadval[0]))\n<span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval:\n    <span class=\"t\">print</span>(*qator, sep=<span class=\"s\">\" | \"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"t\">print</span>(jadval[1][0], <span class=\"t\">len</span>(jadval), <span class=\"t\">len</span>(jadval[0]))</code></td><td><code>jadval[1]</code> — ikkinchi qator, uning <code>[0]</code> i — birinchi ustun.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(*qator, sep=<span class=\"s\">\" | \"</span>)</code></td><td><code>*qator</code> ro'yxatni alohida qiymatlarga ochib beradi: <code>print(1, 2, 3, sep=...)</code> (13.3).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 2 3\n1 | 2 | 3\n4 | 5 | 6</pre></details>\n<h2>Sayoz nusxa tuzog'i</h2>\n<p><code>a[:]</code> va <code>copy()</code> faqat <b>birinchi qavatni</b> nusxalaydi. Ichki ro'yxatlar umumiy qoladi. To'liq nusxa uchun <code>copy.deepcopy</code>:</p>\n<pre><span class=\"k\">import</span> copy\n\nasl = [[1, 2], [3, 4]]\nsayoz = asl[:]\nchuqur = copy.deepcopy(asl)\nasl[0].append(99)\n<span class=\"t\">print</span>(<span class=\"s\">\"sayoz:\"</span>, sayoz)\n<span class=\"t\">print</span>(<span class=\"s\">\"chuqur:\"</span>, chuqur)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> copy</code></td><td><code>copy</code> moduli Python bilan birga keladi (import — 18-mavzu).</td></tr><tr><td>4</td><td><code>sayoz = asl[:]</code></td><td>Tashqi ro'yxat yangi, lekin ichkaridagi <code>[1, 2]</code> <b>o'sha-o'sha</b>.</td></tr><tr><td>5</td><td><code>chuqur = copy.deepcopy(asl)</code></td><td>Hamma qavatlar nusxalanadi.</td></tr><tr><td>6</td><td><code>asl[0].append(99)</code></td><td>Ichki ro'yxatni o'zgartirdik: sayoz nusxada ham ko'rindi, chuqurda yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sayoz: [[1, 2, 99], [3, 4]]\nchuqur: [[1, 2], [3, 4]]</pre></details>\n<h2>Tuzoq: <code>[[0] * 3] * 2</code></h2>\n<pre>xato = [[0] * 3] * 2\nxato[0][0] = 1\n<span class=\"t\">print</span>(xato)\ntogri = []\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2):\n    togri.append([0] * 3)\ntogri[0][0] = 1\n<span class=\"t\">print</span>(togri)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>xato = [[0] * 3] * 2</code></td><td>Ichki ro'yxat <b>bitta</b>, <code>* 2</code> uni ikki marta ko'rsatdi xolos.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(xato)</code></td><td>Bitta katak o'zgardi, lekin ikkala qatorda ko'rindi.</td></tr><tr><td>6</td><td><code>togri.append([0] * 3)</code></td><td>Har aylanishda yangi <code>[0] * 3</code>. Qisqaroq yozilishi 12-mavzuda.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[[1, 0, 0], [1, 0, 0]]\n[[1, 0, 0], [0, 0, 0]]</pre></details>\n<table><thead><tr><th>Amal</th><th>Tezligi (ro'yxat uzun bo'lsa)</th></tr></thead><tbody><tr><td><code>a[i]</code>, <code>append</code>, oxirgisini <code>pop()</code></td><td>Juda tez</td></tr><tr><td><code>insert(0, x)</code>, <code>pop(0)</code></td><td>Sekin — hammasi suriladi</td></tr><tr><td><code>x in a</code>, <code>index</code>, <code>count</code></td><td>Sekin — birma-bir ko'radi (tezi: <code>set</code>, 10-mavzu)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>b = a</code> — nusxa emas, ikkinchi nom.</li><li><code>a[:]</code>, <code>copy()</code>, <code>list(a)</code> — sayoz nusxa; <code>deepcopy</code> — to'liq.</li><li><code>a += [...]</code> joyida o'zgartiradi, <code>a = a + [...]</code> yangi yasaydi.</li><li>Jadvalni <code>[[0] * 3] * 2</code> bilan yaratmang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [1, 2]\nb = a\nb[0] = 9\n<span class=\"t\">print</span>(a)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [1, 2]\nb = a[:]\nb[0] = 9\n<span class=\"t\">print</span>(a)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">j = [[1, 2], [3, 4]]\n<span class=\"t\">print</span>(j[1][0])</pre>"
+  },
+  {
+   "q": "Ichki ro'yxatlarni ham nusxalaydigan funksiya? (<code>copy....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>b = a</code> (ro'yxat) nima qiladi?",
+   "options": [
+    "Ikkinchi nom beradi",
+    "Bo'sh ro'yxat",
+    "Xato",
+    "Nusxa oladi"
+   ]
+  },
+  {
+   "q": "<code>a is b</code> nimani tekshiradi?",
+   "options": [
+    "Ayni bir obyektmi",
+    "Qiymati tengmi",
+    "Turi bir xilmi",
+    "Uzunligi"
+   ]
+  },
+  {
+   "q": "<code>a += [2]</code> dan keyin <code>b</code> (<code>b = a</code> edi)?",
+   "options": [
+    "O'zgarmaydi",
+    "None",
+    "U ham o'zgaradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>a = a + [2]</code> dan keyin <code>b</code>?",
+   "options": [
+    "Xato",
+    "O'zgarmaydi",
+    "U ham o'zgaradi",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>asl[:]</code> ichki ro'yxatlarni?",
+   "options": [
+    "Umumiy qoldiradi",
+    "Nusxalaydi",
+    "O'chiradi",
+    "Saralaydi"
+   ]
+  },
+  {
+   "q": "<code>[[0] * 2] * 3</code> xavfi?",
+   "options": [
+    "Sekin",
+    "Qatorlar bitta ro'yxat",
+    "Xato beradi",
+    "Xavf yo'q"
+   ]
+  },
+  {
+   "q": "Uzun ro'yxatda eng sekin amal?",
+   "options": [
+    "insert(0, x)",
+    "a[5]",
+    "pop()",
+    "append(x)"
+   ]
+  }
+ ]
+}

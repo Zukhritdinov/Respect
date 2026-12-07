@@ -1,0 +1,74 @@
+{
+ "id": "21.3",
+ "topic": 21,
+ "title": "Ko'p darajali va ko'p merosli klasslar, MRO",
+ "html": "<p><b>Ko'p darajali:</b> A → B → C (bobo, ota, nabira). <b>Ko'p merosli:</b> bitta klassning bir nechta otasi. Python metodni qaysi tartibda qidiradi? Javob — <b>MRO</b> (Method Resolution Order):</p>\n<pre><span class=\"k\">class</span> Uchuvchi:\n    <span class=\"k\">def</span> harakat(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"uchadi\"</span>\n\n\n<span class=\"k\">class</span> Suzuvchi:\n    <span class=\"k\">def</span> harakat(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"suzadi\"</span>\n\n    <span class=\"k\">def</span> nafas(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"suv ostida\"</span>\n\n\n<span class=\"k\">class</span> Ordak(Uchuvchi, Suzuvchi):\n    <span class=\"k\">pass</span>\n\n\no = Ordak()\n<span class=\"t\">print</span>(o.harakat(), o.nafas())\n<span class=\"t\">print</span>([k.<span class=\"t\">__name__</span> <span class=\"k\">for</span> k <span class=\"k\">in</span> Ordak.__mro__])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"k\">class</span> Ordak(Uchuvchi, Suzuvchi):</code></td><td>Ikki ota. Tartib muhim: <b>chapdan o'ngga</b>.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(o.harakat(), o.nafas())</code></td><td><code>harakat</code> ikkalasida bor — chapdagisi yutdi. <code>nafas</code> faqat <code>Suzuvchi</code> da.</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>([k.<span class=\"t\">__name__</span> <span class=\"k\">for</span> k <span class=\"k\">in</span> Ordak.__mro__])</code></td><td>Qidirish ro'yxati: klassning o'zi, otalari tartib bilan, oxirida <code>object</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">uchadi suv ostida\n['Ordak', 'Uchuvchi', 'Suzuvchi', 'object']</pre></details>\n<h2>super() va MRO</h2>\n<p><code>super()</code> aslida \"otam\" emas, \"<b>MRO'dagi keyingisi</b>\". Ko'p merosda har klass <code>super()</code> ni chaqirsa, zanjirdagi hammasi bir martadan ishlaydi:</p>\n<pre><span class=\"k\">class</span> Asos:\n    <span class=\"k\">def</span> saqla(self):\n        <span class=\"k\">return</span> [<span class=\"s\">\"saqlandi\"</span>]\n\n\n<span class=\"k\">class</span> Jurnal(Asos):\n    <span class=\"k\">def</span> saqla(self):\n        <span class=\"k\">return</span> [<span class=\"s\">\"jurnalga yozildi\"</span>] + <span class=\"t\">super</span>().saqla()\n\n\n<span class=\"k\">class</span> Tekshir(Asos):\n    <span class=\"k\">def</span> saqla(self):\n        <span class=\"k\">return</span> [<span class=\"s\">\"tekshirildi\"</span>] + <span class=\"t\">super</span>().saqla()\n\n\n<span class=\"k\">class</span> Hujjat(Tekshir, Jurnal):\n    <span class=\"k\">pass</span>\n\n\n<span class=\"t\">print</span>(Hujjat().saqla())\n<span class=\"t\">print</span>(<span class=\"s\">\" -&gt; \"</span>.join(k.<span class=\"t\">__name__</span> <span class=\"k\">for</span> k <span class=\"k\">in</span> Hujjat.__mro__))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">class</span> Tekshir(Asos):</code></td><td><code>Tekshir</code> ning otasi <code>Asos</code>, lekin bu yerda <code>super()</code> <b><code>Jurnal</code></b> ga o'tdi — MRO'da keyingisi u.</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>(Hujjat().saqla())</code></td><td>Uchala qadam ham bajarildi, <code>Asos</code> esa faqat bir marta.</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\" -&gt; \"</span>.join(k.<span class=\"t\">__name__</span> <span class=\"k\">for</span> k <span class=\"k\">in</span> Hujjat.__mro__))</code></td><td>\"Olmos\" shakli: umumiy ota eng oxirida turadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['tekshirildi', 'jurnalga yozildi', 'saqlandi']\nHujjat -&gt; Tekshir -&gt; Jurnal -&gt; Asos -&gt; object</pre></details>\n<h2>Mixin — kichik qo'shimcha</h2>\n<pre><span class=\"k\">import</span> json\n\n\n<span class=\"k\">class</span> JsonMixin:\n    <span class=\"k\">def</span> json(self):\n        <span class=\"k\">return</span> json.dumps(self.__dict__, ensure_ascii=<span class=\"k\">False</span>)\n\n\n<span class=\"k\">class</span> Nuqta(JsonMixin):\n    <span class=\"k\">def</span> __init__(self, x, y):\n        self.x, self.y = x, y\n\n\n<span class=\"k\">class</span> Shahar(JsonMixin):\n    <span class=\"k\">def</span> __init__(self, nom):\n        self.nom = nom\n\n\n<span class=\"t\">print</span>(Nuqta(1, 2).json(), Shahar(<span class=\"s\">\"Xiva\"</span>).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">class</span> JsonMixin:</code></td><td><b>Mixin</b> — o'zi mustaqil obyekt emas, boshqalarga bitta imkoniyat qo'shadigan klass.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(Nuqta(1, 2).json(), Shahar(<span class=\"s\">\"Xiva\"</span>).json())</code></td><td>Ikki begona klass bir xil imkoniyat oldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\"x\": 1, \"y\": 2} {\"nom\": \"Xiva\"}</pre></details>\n<p class=\"ex-title\">🧪 Mumkin bo'lmagan tartib</p>\n<pre><span class=\"k\">class</span> A: ...\n<span class=\"k\">class</span> B(A): ...\n\n\n<span class=\"k\">class</span> C(A, B): ...</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">class</span> C(A, B): ...</code></td><td>\"A oldin\" deyapmiz, lekin <code>B</code> — <code>A</code> ning bolasi va undan oldin turishi shart. Python bunday klassni yaratmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: Cannot create a consistent method resolution order (MRO) for bases A, B</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ko'p merosni kam ishlating. Chalkashsa — tarkib (21.1) deyarli har doim soddaroq.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>MRO — metod qidirish tartibi: <code>Klass.__mro__</code>.</li><li><code>super()</code> — MRO'dagi keyingi klass.</li><li>Mixin — bitta imkoniyat qo'shuvchi klass.</li><li>Ko'p meros o'rniga ko'pincha tarkib yaxshi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    x = 1\n<span class=\"k\">class</span> B:\n    x = 2\n<span class=\"k\">class</span> C(B, A): <span class=\"k\">pass</span>\n<span class=\"t\">print</span>(C.x)</pre>"
+  },
+  {
+   "q": "Metod qidirish tartibini saqlaydigan klass atributi?"
+  },
+  {
+   "q": "Bitta imkoniyat qo'shuvchi yordamchi klass nima deyiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>class C(A, B)</code> da ikkalasida <code>f</code> bo'lsa?",
+   "options": [
+    "Ikkalasi",
+    "Xato",
+    "A niki",
+    "B niki"
+   ]
+  },
+  {
+   "q": "MRO oxirida nima turadi?",
+   "options": [
+    "Klassning o'zi",
+    "object",
+    "Birinchi ota",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>super()</code> ko'p merosda?",
+   "options": [
+    "object",
+    "MRO'dagi keyingi klass",
+    "Doim birinchi ota",
+    "Oxirgi ota"
+   ]
+  },
+  {
+   "q": "Mixin nima?",
+   "options": [
+    "Qo'shimcha imkoniyat klassi",
+    "Modul",
+    "Xato turi",
+    "Mustaqil obyekt"
+   ]
+  },
+  {
+   "q": "<code>class C(A, B)</code>, bu yerda <code>B(A)</code>?",
+   "options": [
+    "B yutadi",
+    "A yutadi",
+    "TypeError",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "Chalkash ko'p meros o'rniga?",
+   "options": [
+    "Tarkib",
+    "Nusxa kod",
+    "Global",
+    "lambda"
+   ]
+  }
+ ]
+}

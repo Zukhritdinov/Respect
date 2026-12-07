@@ -1,0 +1,62 @@
+{
+ "id": "108.5",
+ "topic": 108,
+ "title": "Fon vazifasi va bekor qilish",
+ "html": "<p>Buyurtmadan keyin email yuboriladi. Uni kutib o'tirmaslik uchun <code>BackgroundTasks</code> (46-mavzu) ishlatamiz. Uch savolni sinab ko'ramiz: buyurtma rad etilsa xat ketadimi? Xat yuborishda xato bo'lsa nima bo'ladi?</p>\n<pre><span class=\"k\">import</span> logging\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> BackgroundTasks, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nlogging.disable(logging.CRITICAL)\nyuborildi = []\nsmtp_ishlayapti = <span class=\"k\">True</span>\n\n\n<span class=\"k\">def</span> send_email(kimga: <span class=\"t\">str</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">if</span> <span class=\"k\">not</span> smtp_ishlayapti:\n        <span class=\"k\">raise</span> <span class=\"t\">ConnectionError</span>(<span class=\"s\">\"SMTP ishlamayapti\"</span>)\n    yuborildi.append(kimga)\n\n\n<span class=\"k\">def</span> notify(kimga: <span class=\"t\">str</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">try</span>:\n        send_email(kimga)\n    <span class=\"k\">except</span> <span class=\"t\">Exception</span>:\n        logging.getLogger(<span class=\"s\">\"dokon\"</span>).exception(<span class=\"s\">\"xat yuborilmadi: %s\"</span>, kimga)\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/orders\"</span>, status_code=201)\n<span class=\"k\">def</span> create_order(email: <span class=\"t\">str</span>, soni: <span class=\"t\">int</span>, background: BackgroundTasks, himoyali: <span class=\"t\">bool</span> = <span class=\"k\">True</span>):\n    background.add_task(notify <span class=\"k\">if</span> himoyali <span class=\"k\">else</span> send_email, email)\n    <span class=\"k\">if</span> soni &gt; 10:\n        <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"yetarli emas\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"ok\"</span>: <span class=\"k\">True</span>}\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(<span class=\"s\">\"oddiy:\"</span>, mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"a@a.uz\"</span>, <span class=\"s\">\"soni\"</span>: 1}).status_code, yuborildi)\n<span class=\"t\">print</span>(<span class=\"s\">\"rad etildi:\"</span>, mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"b@b.uz\"</span>, <span class=\"s\">\"soni\"</span>: 99}).status_code, yuborildi)\nsmtp_ishlayapti = <span class=\"k\">False</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"xat xatosi (himoyali):\"</span>, mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"c@c.uz\"</span>, <span class=\"s\">\"soni\"</span>: 1}).status_code)\n<span class=\"k\">try</span>:\n    mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"d@d.uz\"</span>, <span class=\"s\">\"soni\"</span>: 1, <span class=\"s\">\"himoyali\"</span>: <span class=\"k\">False</span>})\n<span class=\"k\">except</span> <span class=\"t\">ConnectionError</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"himoyasiz: server tomonda istisno —\"</span>, e)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>20</td><td><code><span class=\"k\">except</span> <span class=\"t\">Exception</span>:</code></td><td>Fon vazifasi ichidagi xato mijozga yetib bormaydi, shuning uchun uni o'zimiz <b>logga</b> yozamiz.</td></tr><tr><td>29</td><td><code>background.add_task(notify <span class=\"k\">if</span> himoyali <span class=\"k\">else</span> send_email, email)</code></td><td>Vazifa navbatga qo'yildi, lekin endpoint istisno bilan tugasa — bajarilmaydi.</td></tr><tr><td>37</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"rad etildi:\"</span>, mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"b@b.uz\"</span>, <span class=\"s\">\"soni\"</span>: 99}).status_code, yuborildi)</code></td><td>Ro'yxat o'zgarmadi: rad etilgan buyurtma uchun xat ketmadi.</td></tr><tr><td>43</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"himoyasiz: server tomonda istisno —\"</span>, e)</code></td><td>Javob allaqachon ketgan, lekin ushlanmagan xato serverda \"portladi\" (TestClient uni ko'rsatadi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">oddiy: 201 ['a@a.uz']\nrad etildi: 409 ['a@a.uz']\nxat xatosi (himoyali): 201\nhimoyasiz: server tomonda istisno — SMTP ishlamayapti</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>BackgroundTasks</code> server xotirasida yashaydi: server o'sha paytda o'chsa, xat <b>yo'qoladi</b>. Yo'qolishi mumkin bo'lmagan ish uchun navbat (Celery, ARQ) yoki bazadagi \"yuborilishi kerak\" jadvali (outbox) ishlatiladi. Vazifaga sessiya yoki model obyektini emas, oddiy qiymatlarni bering — sessiya yopilgan bo'lishi mumkin.</div>\n<h3>Bekor qilish — faqat bir marta</h3>\n<p>Bekor qilishda mahsulotlar omborga qaytadi. Tugma ikki marta bosilsa, ombor ikki marta oshib ketmasin. Avvalgi kodda 6 ta parallel so'rovning hammasi 200 bo'lishi mumkin edi. Holat o'zgarishini ham atomik qilamiz:</p>\n<pre><span class=\"k\">import</span> threading\n\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, update\n\n\n<span class=\"k\">class</span> Order(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    status: <span class=\"t\">str</span> = <span class=\"s\">\"new\"</span>\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    stock: <span class=\"t\">int</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite:///dokon.db\"</span>)\ntosiq = threading.Barrier(2)\n\n\n<span class=\"k\">def</span> sodda(s: Session) -&gt; <span class=\"t\">str</span>:\n    order = s.get(Order, 1)\n    <span class=\"k\">if</span> order.status != <span class=\"s\">\"new\"</span>:\n        <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n    tosiq.wait()\n    order.status = <span class=\"s\">\"cancelled\"</span>\n    s.<span class=\"t\">exec</span>(update(Product).values(stock=Product.stock + 5))\n    s.commit()\n    <span class=\"k\">return</span> <span class=\"s\">\"200\"</span>\n\n\n<span class=\"k\">def</span> atomik(s: Session) -&gt; <span class=\"t\">str</span>:\n    tosiq.wait()\n    r = s.<span class=\"t\">exec</span>(update(Order).where(Order.<span class=\"t\">id</span> == 1, Order.status == <span class=\"s\">\"new\"</span>).values(status=<span class=\"s\">\"cancelled\"</span>))\n    <span class=\"k\">if</span> r.rowcount == 0:\n        <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n    s.<span class=\"t\">exec</span>(update(Product).values(stock=Product.stock + 5))\n    s.commit()\n    <span class=\"k\">return</span> <span class=\"s\">\"200\"</span>\n\n\n<span class=\"k\">def</span> ishga_tushir(usul, natija):\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        natija.append(usul(s))\n\n\n<span class=\"k\">for</span> usul <span class=\"k\">in</span> [sodda, atomik]:\n    SQLModel.metadata.drop_all(engine)\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.add_all([Order(<span class=\"t\">id</span>=1), Product(<span class=\"t\">id</span>=1, stock=5)])\n        s.commit()\n    natija = []\n    oqimlar = [threading.Thread(target=ishga_tushir, args=(usul, natija)) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2)]\n    [o.start() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    [o.join() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{usul.__name__}: {sorted(natija)} ombor: 5 -&gt; {s.get(Product, 1).stock}\"</span>)\nengine.dispose()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>21</td><td><code>order = s.get(Order, 1)</code></td><td>Ikkala so'rov ham <code>new</code> holatini ko'rdi.</td></tr><tr><td>26</td><td><code>s.<span class=\"t\">exec</span>(update(Product).values(stock=Product.stock + 5))</code></td><td>Ombor atomik oshirilsa ham foydasi yo'q: amal <b>ikki marta</b> bajarildi, 5 ta yo'q mahsulot paydo bo'ldi.</td></tr><tr><td>33</td><td><code>r = s.<span class=\"t\">exec</span>(update(Order).where(Order.<span class=\"t\">id</span> == 1, Order.status == <span class=\"s\">\"new\"</span>).values(status=<span class=\"s\">\"cancelled\"</span>))</code></td><td>Holatni o'zgartirish — qulf vazifasida: faqat <b>bittasi</b> <code>new → cancelled</code> qila oladi.</td></tr><tr><td>34</td><td><code><span class=\"k\">if</span> r.rowcount == 0:</code></td><td>Qolganlari 0 qator o'zgartiradi → 409.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sodda: ['200', '200'] ombor: 5 -&gt; 15\natomik: ['200', '409'] ombor: 5 -&gt; 10</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"108.9\"><div class=\"card\"><b>🧪 Taqqoslang:</b> <select id=\"shb_m\" onchange=\"shbA()\"><option value=\"sync\">Fon vazifasiz (hammasi javobdan oldin)</option><option value=\"bg\">BackgroundTasks bilan</option></select> <button class=\"b\" onclick=\"shbA()\">▶ Ishga tushirish</button><pre id=\"shb_o\" style=\"min-height:120px\"></pre></div></div>\n<div data-sim=\"108.10\"><div id=\"sp6\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Fon vazifasi: muvaffaqiyatdan keyin bajariladi, xatosini o'zi logga yozadi.</li><li>Yo'qolmasligi kerak bo'lgan ish — navbat yoki outbox.</li><li>Holat almashinuvi atomik: <code>WHERE status = 'new'</code>.</li><li>Keyingi dars: to'liq kod va testlar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Endpoint istisno bilan tugasa, fon vazifasi bajariladimi? (ha/yo'q)"
+  },
+  {
+   "q": "Holatni qulf kabi ishlatish uchun <code>WHERE</code> sharti: <code>status = '___'</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Fon vazifasida xato bo'lsa mijoz?",
+   "options": [
+    "Kutadi",
+    "Javobni allaqachon olgan",
+    "409 oladi",
+    "500 oladi"
+   ]
+  },
+  {
+   "q": "Vazifaga nima beriladi?",
+   "options": [
+    "Ochiq fayl",
+    "Sessiya",
+    "Request",
+    "Oddiy qiymatlar"
+   ]
+  },
+  {
+   "q": "Server o'chsa navbatdagi BackgroundTasks?",
+   "options": [
+    "Qayta urinadi",
+    "Saqlanadi",
+    "Boshqa serverga o'tadi",
+    "Yo'qoladi"
+   ]
+  },
+  {
+   "q": "Ikki parallel bekor (atomik)?",
+   "options": [
+    "200 va 409",
+    "200 va 200",
+    "500",
+    "409 va 409"
+   ]
+  },
+  {
+   "q": "Outbox nima?",
+   "options": [
+    "Log",
+    "Yuborilishi kerak ishlar jadvali",
+    "Kesh",
+    "Email papkasi"
+   ]
+  }
+ ]
+}

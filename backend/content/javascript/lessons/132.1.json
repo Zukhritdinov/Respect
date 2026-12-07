@@ -1,0 +1,74 @@
+{
+ "id": "132.1",
+ "topic": 132,
+ "title": "template va slot",
+ "html": "<p><code>&lt;template&gt;</code> — ko'rsatilmaydigan, bajarilmaydigan <b>tayyor qolip</b>. Nusxasini olib, to'ldirib, qo'yamiz — <code>innerHTML</code> ga satr yopishtirishdan xavfsizroq va tezroq.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Pechene qolipi: qolipning o'zi yeyilmaydi, lekin undan istagancha bir xil pechene chiqadi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;template&gt;\n  &lt;li&gt;&lt;b&gt;&lt;/b&gt; &lt;span&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;/template&gt;\n&lt;ul&gt;&lt;/ul&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> qolip = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"template\"</span>);\n<span class=\"k\">const</span> royxat = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"ul\"</span>);\n<span class=\"k\">const</span> kitoblar = [\n  { nom: <span class=\"s\">\"Sarob\"</span>, narx: 40 },\n  { nom: <span class=\"s\">\"&lt;img src=x onerror=alert(1)&gt;\"</span>, narx: 0 },\n];\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> k <span class=\"k\">of</span> kitoblar) {\n  <span class=\"k\">const</span> nusxa = qolip.content.cloneNode(<span class=\"k\">true</span>);\n  nusxa.querySelector(<span class=\"s\">\"b\"</span>).textContent = k.nom;\n  nusxa.querySelector(<span class=\"s\">\"span\"</span>).textContent = k.narx + <span class=\"s\">\" ming\"</span>;\n  royxat.append(nusxa);\n}\n<span class=\"t\">console</span>.log(royxat.children.length, royxat.querySelectorAll(<span class=\"s\">\"img\"</span>).length);\n<span class=\"t\">console</span>.log(royxat.lastElementChild.textContent.trim());\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"li\"</span>).length, qolip.content.children.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">const</span> nusxa = qolip.content.cloneNode(<span class=\"k\">true</span>);</code></td><td><code>content</code> — qolip ichi (<code>DocumentFragment</code>). Asl nusxa turaveradi.</td></tr><tr><td>10</td><td><code>nusxa.querySelector(<span class=\"s\">\"b\"</span>).textContent = k.nom;</code></td><td><code>textContent</code> — matnni <b>matn</b> sifatida qo'yadi. Zararli <code>&lt;img onerror&gt;</code> bajarilmadi, shunchaki yozuv bo'lib ko'rindi (137).</td></tr><tr><td>16</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"li\"</span>).length, qolip.content.children.length);</code></td><td>Qolip ichidagi <code>&lt;li&gt;</code> hujjat qidiruvida yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 0\n&lt;img src=x onerror=alert(1)&gt; 0 ming\n2 1</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;template&gt;\\n  &lt;li&gt;&lt;b&gt;&lt;/b&gt; &lt;span&gt;&lt;/span&gt;&lt;/li&gt;\\n&lt;/template&gt;\\n&lt;ul&gt;&lt;/ul&gt;&quot;, &quot;js&quot;: &quot;const qolip = document.querySelector(\\&quot;template\\&quot;);\\nconst royxat = document.querySelector(\\&quot;ul\\&quot;);\\nconst kitoblar = [\\n  { nom: \\&quot;Sarob\\&quot;, narx: 40 },\\n  { nom: \\&quot;&lt;img src=x onerror=alert(1)&gt;\\&quot;, narx: 0 },\\n];\\n\\nfor (const k of kitoblar) {\\n  const nusxa = qolip.content.cloneNode(true);\\n  nusxa.querySelector(\\&quot;b\\&quot;).textContent = k.nom;\\n  nusxa.querySelector(\\&quot;span\\&quot;).textContent = k.narx + \\&quot; ming\\&quot;;\\n  royxat.append(nusxa);\\n}\\nconsole.log(royxat.children.length, royxat.querySelectorAll(\\&quot;img\\&quot;).length);\\nconsole.log(royxat.lastElementChild.textContent.trim());\\nconsole.log(document.querySelectorAll(\\&quot;li\\&quot;).length, qolip.content.children.length);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Slot: tashqi mazmun ichki joyga</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;template id=\"karta\"&gt;\n  &lt;header&gt;&lt;slot name=\"sarlavha\"&gt;Nomsiz&lt;/slot&gt;&lt;/header&gt;\n  &lt;slot&gt;&lt;/slot&gt;\n  &lt;footer&gt;&lt;slot name=\"pastki\"&gt;Izoh yo'q&lt;/slot&gt;&lt;/footer&gt;\n&lt;/template&gt;\n\n&lt;karta-teg&gt;\n  &lt;h3 slot=\"sarlavha\"&gt;Sarob&lt;/h3&gt;\n  &lt;p&gt;Abdulla Qahhor&lt;/p&gt;\n  &lt;p&gt;Roman&lt;/p&gt;\n&lt;/karta-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> KartaTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  constructor() {\n    <span class=\"k\">super</span>();\n    <span class=\"k\">const</span> qolip = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#karta\"</span>);\n    <span class=\"k\">this</span>.attachShadow({ mode: <span class=\"s\">\"open\"</span> }).append(qolip.content.cloneNode(<span class=\"k\">true</span>));\n    <span class=\"k\">this</span>.shadowRoot.querySelector(<span class=\"s\">\"slot:not([name])\"</span>).addEventListener(<span class=\"s\">\"slotchange\"</span>, (e) =&gt; {\n      <span class=\"t\">console</span>.log(<span class=\"s\">\"mazmun:\"</span>, e.target.assignedElements().map((x) =&gt; x.textContent));\n    });\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"karta-teg\"</span>, KartaTeg);\n\n<span class=\"k\">const</span> k = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"karta-teg\"</span>);\n<span class=\"k\">const</span> nomli = k.shadowRoot.querySelector(<span class=\"s\">'slot[name=\"sarlavha\"]'</span>);\n<span class=\"t\">console</span>.log(nomli.assignedElements()[0].textContent);\n<span class=\"t\">console</span>.log(k.shadowRoot.querySelector(<span class=\"s\">'slot[name=\"pastki\"]'</span>).assignedElements().length);\n<span class=\"t\">console</span>.log(k.querySelector(<span class=\"s\">\"h3\"</span>).assignedSlot.name, k.children.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">this</span>.shadowRoot.querySelector(<span class=\"s\">\"slot:not([name])\"</span>).addEventListener(<span class=\"s\">\"slotchange\"</span>, (e) =&gt; {</code></td><td>Nomsiz slot — <code>slot</code> atributi yo'q hamma mazmun uchun. <code>slotchange</code> — mazmun o'zgarganda.</td></tr><tr><td>15</td><td><code><span class=\"t\">console</span>.log(nomli.assignedElements()[0].textContent);</code></td><td><code>slot=\"sarlavha\"</code> li element nomli slotga tushdi.</td></tr><tr><td>16</td><td><code><span class=\"t\">console</span>.log(k.shadowRoot.querySelector(<span class=\"s\">'slot[name=\"pastki\"]'</span>).assignedElements().length);</code></td><td>Hech narsa berilmagan slotda ichidagi <b>zaxira</b> matn ko'rinadi: \"Izoh yo'q\".</td></tr><tr><td>17</td><td><code><span class=\"t\">console</span>.log(k.querySelector(<span class=\"s\">\"h3\"</span>).assignedSlot.name, k.children.length);</code></td><td>Muhim: element o'z joyida (yorug' DOM'da) <b>qoladi</b>, faqat slot ichida <b>ko'rsatiladi</b>. Uni sahifa CSS'i bezaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Sarob\n0\nsarlavha 3\nmazmun: [\"Abdulla Qahhor\", \"Roman\"]</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;template id=\\&quot;karta\\&quot;&gt;\\n  &lt;header&gt;&lt;slot name=\\&quot;sarlavha\\&quot;&gt;Nomsiz&lt;/slot&gt;&lt;/header&gt;\\n  &lt;slot&gt;&lt;/slot&gt;\\n  &lt;footer&gt;&lt;slot name=\\&quot;pastki\\&quot;&gt;Izoh yo&#x27;q&lt;/slot&gt;&lt;/footer&gt;\\n&lt;/template&gt;\\n\\n&lt;karta-teg&gt;\\n  &lt;h3 slot=\\&quot;sarlavha\\&quot;&gt;Sarob&lt;/h3&gt;\\n  &lt;p&gt;Abdulla Qahhor&lt;/p&gt;\\n  &lt;p&gt;Roman&lt;/p&gt;\\n&lt;/karta-teg&gt;&quot;, &quot;js&quot;: &quot;class KartaTeg extends HTMLElement {\\n  constructor() {\\n    super();\\n    const qolip = document.querySelector(\\&quot;#karta\\&quot;);\\n    this.attachShadow({ mode: \\&quot;open\\&quot; }).append(qolip.content.cloneNode(true));\\n    this.shadowRoot.querySelector(\\&quot;slot:not([name])\\&quot;).addEventListener(\\&quot;slotchange\\&quot;, (e) =&gt; {\\n      console.log(\\&quot;mazmun:\\&quot;, e.target.assignedElements().map((x) =&gt; x.textContent));\\n    });\\n  }\\n}\\ncustomElements.define(\\&quot;karta-teg\\&quot;, KartaTeg);\\n\\nconst k = document.querySelector(\\&quot;karta-teg\\&quot;);\\nconst nomli = k.shadowRoot.querySelector(&#x27;slot[name=\\&quot;sarlavha\\&quot;]&#x27;);\\nconsole.log(nomli.assignedElements()[0].textContent);\\nconsole.log(k.shadowRoot.querySelector(&#x27;slot[name=\\&quot;pastki\\&quot;]&#x27;).assignedElements().length);\\nconsole.log(k.querySelector(\\&quot;h3\\&quot;).assignedSlot.name, k.children.length);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Server HTML'ni soya bilan birga yuborishi ham mumkin: <code>&lt;template shadowrootmode=\"open\"&gt;</code> (deklarativ soya) — JavaScript yuklanguncha ham ko'rinadi.</div>\n<table><thead><tr><th>Savol</th><th>Javob</th></tr></thead><tbody><tr><td>Qachon custom element?</td><td>Bir nechta loyihada/frameworkda qayta ishlatiladigan bo'lak</td></tr><tr><td>React/Vue borida kerakmi?</td><td>Odatda o'sha framework komponenti yetadi</td></tr><tr><td>Shadow DOM har doim kerakmi?</td><td>Yo'q: uslub aralashishi muammo bo'lsagina</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>&lt;template&gt;</code> + <code>content.cloneNode(true)</code>.</li><li>Ma'lumotni <code>textContent</code> bilan — XSS yo'q.</li><li><code>&lt;slot&gt;</code>, <code>&lt;slot name&gt;</code>, zaxira mazmun, <code>slotchange</code>.</li><li>Slotdagi element yorug' DOM'da qoladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Qolip ichini beruvchi xossa?"
+  },
+  {
+   "q": "Tashqi mazmun tushadigan ichki teg?"
+  },
+  {
+   "q": "Chuqur nusxa olish: <code>cloneNode(____)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>template</code> ichidagi skript bajariladimi?",
+   "options": [
+    "Faqat module",
+    "Yuklanganda",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>textContent</code> ga HTML?",
+   "options": [
+    "O'chadi",
+    "Xato",
+    "Matn bo'lib ko'rinadi",
+    "Bajariladi"
+   ]
+  },
+  {
+   "q": "Nomsiz slot?",
+   "options": [
+    "slot atributi yo'qlarga",
+    "Birinchisiga",
+    "Xato",
+    "Hech kimga"
+   ]
+  },
+  {
+   "q": "Slot bo'sh bo'lsa?",
+   "options": [
+    "Yashirinadi",
+    "Bo'sh",
+    "Xato",
+    "Zaxira mazmun"
+   ]
+  },
+  {
+   "q": "Slotdagi elementni kim bezaydi?",
+   "options": [
+    "Hech kim",
+    "Faqat soya",
+    "JS",
+    "Sahifa CSS'i"
+   ]
+  },
+  {
+   "q": "<code>slotchange</code>?",
+   "options": [
+    "Slot mazmuni o'zgardi",
+    "Atribut",
+    "Yuklandi",
+    "CSS o'zgardi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "5.4",
+ "topic": 5,
+ "title": "Sahifalash va mavzu xulosasi",
+ "html": "<p>Ro'yxatda minglab yozuv bo'lsa, ularni bitta javobda yuborish sekin va keraksiz. Shuning uchun API'lar ma'lumotni <b>sahifalab</b> beradi. Eng keng tarqalgan usul — ikki query parametri: <code>skip</code> (nechta yozuvni o'tkazib yuborish) va <code>limit</code> (nechta yozuv qaytarish).</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\nMENYU = [\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Osh\"</span>, <span class=\"s\">\"turi\"</span>: <span class=\"s\">\"taom\"</span>, <span class=\"s\">\"narx\"</span>: 35000},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Lag'mon\"</span>, <span class=\"s\">\"turi\"</span>: <span class=\"s\">\"taom\"</span>, <span class=\"s\">\"narx\"</span>: 30000},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Somsa\"</span>, <span class=\"s\">\"turi\"</span>: <span class=\"s\">\"taom\"</span>, <span class=\"s\">\"narx\"</span>: 8000},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Choy\"</span>, <span class=\"s\">\"turi\"</span>: <span class=\"s\">\"ichimlik\"</span>, <span class=\"s\">\"narx\"</span>: 5000},\n    {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Ayron\"</span>, <span class=\"s\">\"turi\"</span>: <span class=\"s\">\"ichimlik\"</span>, <span class=\"s\">\"narx\"</span>: 7000},\n]\n\n\n@app.get(<span class=\"s\">\"/menyu\"</span>)\n<span class=\"k\">def</span> menyu(turi: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, max_narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, skip: <span class=\"t\">int</span> = 0, limit: <span class=\"t\">int</span> = 3):\n    natija = MENYU\n    <span class=\"k\">if</span> turi <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        natija = [t <span class=\"k\">for</span> t <span class=\"k\">in</span> natija <span class=\"k\">if</span> t[<span class=\"s\">\"turi\"</span>] == turi]\n    <span class=\"k\">if</span> max_narx <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        natija = [t <span class=\"k\">for</span> t <span class=\"k\">in</span> natija <span class=\"k\">if</span> t[<span class=\"s\">\"narx\"</span>] &lt;= max_narx]\n    <span class=\"k\">return</span> [t[<span class=\"s\">\"nom\"</span>] <span class=\"k\">for</span> t <span class=\"k\">in</span> natija[skip : skip + limit]]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">def</span> menyu(turi: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, max_narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, skip: <span class=\"t\">int</span> = 0, limit: <span class=\"t\">int</span> = 3):</code></td><td>To'rtta query parametri: ikkita ixtiyoriy filtr va sahifalash uchun ikkita standart qiymatli parametr.</td></tr><tr><td>17</td><td><code><span class=\"k\">if</span> turi <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:</code></td><td>Filtrlar faqat berilganda qo'llanadi — har biri ro'yxatni toraytiradi (comprehension, Python kursi 12-mavzu).</td></tr><tr><td>21</td><td><code><span class=\"k\">return</span> [t[<span class=\"s\">\"nom\"</span>] <span class=\"k\">for</span> t <span class=\"k\">in</span> natija[skip : skip + limit]]</code></td><td>Sahifalash eng oxirida: avval filtrlaymiz, keyin natijadan kerakli bo'lakni kesib olamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /menyu\n← 200\n[\"Osh\", \"Lag'mon\", \"Somsa\"]\n\n→ GET /menyu?skip=3\n← 200\n[\"Choy\", \"Ayron\"]\n\n→ GET /menyu?turi=taom&amp;max_narx=30000\n← 200\n[\"Lag'mon\", \"Somsa\"]\n\n→ GET /menyu?limit=-1\n← 200\n[\"Osh\", \"Lag'mon\", \"Somsa\", \"Choy\"]</pre></details>\n<p>Birinchi sahifa — <code>skip=0</code>, ikkinchi sahifa — <code>skip=3</code> (<code>limit</code> ga teng qadam). Filtrlar va sahifalash bir-biriga xalaqit bermaydi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Oxirgi so'rovga qarang: <code>limit=-1</code> xato bermadi, aksincha <code>[0:-1]</code> kesimi sababli \"oxirgisidan tashqari hammasi\" qaytdi. Kimdir <code>limit=1000000</code> ham yuborishi mumkin. <code>int</code> turi faqat \"bu son\" ekanini tekshiradi, \"0 dan 100 gacha\" kabi chegaralarni emas. Chegaralar <code>Query(ge=0, le=100)</code> bilan 7-mavzuda qo'yiladi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Yozilishi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>def f(q: str)</code></td><td>Majburiy query parametri</td></tr><tr><td><code>def f(limit: int = 10)</code></td><td>Standart qiymatli, <code>int</code> ga o'giriladi</td></tr><tr><td><code>def f(til: str | None = None)</code></td><td>Ixtiyoriy; berilmasa <code>None</code></td></tr><tr><td><code>def f(aktiv: bool = False)</code></td><td><code>true/1/yes/on</code> → <code>True</code></td></tr><tr><td><code>@app.get(\"/a/{x}\")</code> + <code>def f(x: int, q: str = \"\")</code></td><td>Path va query birga</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"5.7\"><div class=\"card\"><b>🧪 Simulyator.</b> 12 ta element. skip: <input id=\"pg_s\" type=\"number\" value=\"0\" min=\"0\" max=\"20\" oninput=\"pgA()\" style=\"width:60px\"> limit: <input id=\"pg_l\" type=\"number\" value=\"5\" min=\"0\" max=\"20\" oninput=\"pgA()\" style=\"width:60px\">\n<pre id=\"pg_o\" style=\"min-height:190px\"></pre></div></div>\n<div data-sim=\"5.8\"><div class=\"card\"><b>🧪 Simulyator.</b> kategoriya <select id=\"qm_c\" onchange=\"qmA()\"><option value=\"\">hammasi</option><option>main</option><option>soup</option><option>starter</option></select> max narx <input id=\"qm_p\" type=\"number\" placeholder=\"∞\" oninput=\"qmA()\" style=\"width:70px\"> <label><input id=\"qm_v\" type=\"checkbox\" onchange=\"qmA()\"> vegan</label> qidiruv <input id=\"qm_q\" oninput=\"qmA()\" style=\"width:90px\">\n<pre id=\"qm_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sahifalash: <code>skip</code> va <code>limit</code> query parametrlari; avval filtr, keyin kesish.</li><li>Tur izohi qiymat turini tekshiradi, lekin chegaralarni emas — bu 7-mavzuda.</li><li>Query parametrlari — filtr, tartib va sahifa uchun; resursning o'zi path'da.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Sahifalashda \"nechta yozuvni o'tkazib yuborish\" parametri odatda qanday nomlanadi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\nS = <span class=\"t\">list</span>(<span class=\"t\">range</span>(10))\n@app.get(<span class=\"s\">\"/s\"</span>)\n<span class=\"k\">def</span> f(skip: <span class=\"t\">int</span> = 0, limit: <span class=\"t\">int</span> = 3): <span class=\"k\">return</span> S[skip:skip + limit]\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/s?skip=6\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>limit=10</code> bo'lsa, 3-sahifa uchun <code>skip</code> qancha?",
+   "options": [
+    "30",
+    "3",
+    "20",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>limit: int = 3</code> va <code>?limit=-1</code> — FastAPI nima qiladi?",
+   "options": [
+    "400",
+    "422",
+    "limit=3 ni ishlatadi",
+    "Qabul qiladi (son bo'lgani uchun)"
+   ]
+  },
+  {
+   "q": "Filtr va sahifalash qaysi tartibda qo'llanishi kerak?",
+   "options": [
+    "Bir vaqtda",
+    "Farqi yo'q",
+    "Avval filtr, keyin kesish",
+    "Avval kesish, keyin filtr"
+   ]
+  },
+  {
+   "q": "Nega API butun ro'yxatni bitta javobda bermaydi?",
+   "options": [
+    "JSON ruxsat bermaydi",
+    "HTTP taqiqlaydi",
+    "Brauzer ko'tarmaydi",
+    "Sekin va keraksiz trafik"
+   ]
+  },
+  {
+   "q": "<code>?turi=taom&amp;max_narx=30000</code> — nechta filtr ishladi?",
+   "options": [
+    "0",
+    "4",
+    "1",
+    "2"
+   ]
+  }
+ ]
+}

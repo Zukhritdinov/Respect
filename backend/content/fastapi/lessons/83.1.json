@@ -1,0 +1,65 @@
+{
+ "id": "83.1",
+ "topic": 83,
+ "title": "val_json_bytes va ser_json_bytes",
+ "html": "<p>JSON — faqat matn. Rasm, imzo yoki shifrlangan ma'lumot esa baytlar. Ularni JSON ichida yuborish <b>shart</b> bo'lsa, Base64 matniga aylantiriladi. Pydantic'da <code>bytes</code> maydon bor, lekin standart holatda u Base64'ni <b>ochmaydi</b> — matnni shundayligicha baytga aylantiradi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Oddiy(BaseModel):\n    data: <span class=\"t\">bytes</span>\n\n\n<span class=\"k\">class</span> Base64li(BaseModel):\n    model_config = {<span class=\"s\">\"val_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>, <span class=\"s\">\"ser_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>}\n    data: <span class=\"t\">bytes</span>\n\n\n@app.post(<span class=\"s\">\"/oddiy\"</span>)\n<span class=\"k\">def</span> oddiy(b: Oddiy):\n    <span class=\"k\">return</span> {<span class=\"s\">\"uzunligi\"</span>: <span class=\"t\">len</span>(b.data), <span class=\"s\">\"ichida\"</span>: <span class=\"t\">repr</span>(b.data)}\n\n\n@app.post(<span class=\"s\">\"/base64\"</span>)\n<span class=\"k\">def</span> base64li(b: Base64li):\n    <span class=\"k\">return</span> {<span class=\"s\">\"uzunligi\"</span>: <span class=\"t\">len</span>(b.data), <span class=\"s\">\"ichida\"</span>: <span class=\"t\">repr</span>(b.data)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>data: <span class=\"t\">bytes</span></code></td><td>Standart: <code>\"c2Fsb20=\"</code> matni 8 baytga aylandi — Base64 ochilmadi.</td></tr><tr><td>12</td><td><code>model_config = {<span class=\"s\">\"val_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>, <span class=\"s\">\"ser_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>}</code></td><td><code>val_json_bytes=\"base64\"</code> — kirishda Base64'ni ochish; <code>ser_json_bytes=\"base64\"</code> — javobda Base64'ga o'rash.</td></tr><tr><td>23</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"uzunligi\"</span>: <span class=\"t\">len</span>(b.data), <span class=\"s\">\"ichida\"</span>: <span class=\"t\">repr</span>(b.data)}</code></td><td>Endpoint'ga tayyor baytlar keldi (<code>salom</code>, 5 bayt). Noto'g'ri Base64 — 422.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /oddiy\n  body: {\"data\": \"c2Fsb20=\"}\n← 200\n{\"uzunligi\": 8, \"ichida\": \"b'c2Fsb20='\"}\n\n→ POST /base64\n  body: {\"data\": \"c2Fsb20=\"}\n← 200\n{\"uzunligi\": 5, \"ichida\": \"b'salom'\"}\n\n→ POST /base64\n  body: {\"data\": \"!!!\"}\n← 422\n{\"detail\": [{\"type\": \"bytes_invalid_encoding\", \"loc\": [\"body\", \"data\"], \"msg\": \"Data should be valid base64: Invalid symbol 33, offset 0.\", \"input\": \"!!!\", \"ctx\": {\"encoding\": \"base64\", \"encoding_error\": \"Invalid symbol 33, offset 0.\"}}]}</pre></details>\n<h3>Tuzoq: javobdagi alifbo boshqacha</h3>\n<p>Base64'ning ikki alifbosi bor: <b>standart</b> (<code>+</code> va <code>/</code>) va <b>URL-xavfsiz</b> (<code>-</code> va <code>_</code>). Pydantic kirishda ikkalasini ham qabul qiladi, javobda esa <b>URL-xavfsiz</b> alifboni ishlatadi:</p>\n<pre><span class=\"k\">import</span> base64\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Fayl(BaseModel):\n    model_config = {<span class=\"s\">\"val_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>, <span class=\"s\">\"ser_json_bytes\"</span>: <span class=\"s\">\"base64\"</span>}\n    data: <span class=\"t\">bytes</span>\n\n\njpeg_boshi = <span class=\"t\">bytes</span>([0xFF, 0xD8, 0xFF, 0xE0])\n<span class=\"t\">print</span>(<span class=\"s\">\"standart:    \"</span>, base64.b64encode(jpeg_boshi).decode())\n<span class=\"t\">print</span>(<span class=\"s\">\"URL-xavfsiz: \"</span>, base64.urlsafe_b64encode(jpeg_boshi).decode())\n\nstandart = Fayl.model_validate_json(<span class=\"s\">'{\"data\": \"/9j/4A==\"}'</span>)\nurl_xavfsiz = Fayl.model_validate_json(<span class=\"s\">'{\"data\": \"_9j_4A==\"}'</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"ikkalasi bir xil o'qildi:\"</span>, standart == url_xavfsiz)\n<span class=\"t\">print</span>(<span class=\"s\">\"javobda:\"</span>, standart.model_dump_json())\n\nhajm = 300_000\n<span class=\"t\">print</span>(<span class=\"s\">\"300 KB rasm Base64'da:\"</span>, <span class=\"t\">len</span>(base64.b64encode(<span class=\"t\">bytes</span>(hajm))), <span class=\"s\">\"belgi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"standart:    \"</span>, base64.b64encode(jpeg_boshi).decode())</code></td><td>Standart alifboda <code>/</code> bor — URL va fayl nomlarida muammo tug'diradi.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"URL-xavfsiz: \"</span>, base64.urlsafe_b64encode(jpeg_boshi).decode())</code></td><td>URL-xavfsiz alifboda <code>/</code> → <code>_</code>, <code>+</code> → <code>-</code>.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"javobda:\"</span>, standart.model_dump_json())</code></td><td>Javob URL-xavfsiz alifboda. Brauzerdagi <code>atob()</code> esa faqat standart alifboni tushunadi — frontend avval <code>-</code> ni <code>+</code> ga, <code>_</code> ni <code>/</code> ga almashtirishi kerak.</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"300 KB rasm Base64'da:\"</span>, <span class=\"t\">len</span>(base64.b64encode(<span class=\"t\">bytes</span>(hajm))), <span class=\"s\">\"belgi\"</span>)</code></td><td>Base64 hajmni uchdan bir qismga (33%) oshiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">standart:     /9j/4A==\nURL-xavfsiz:  _9j_4A==\nikkalasi bir xil o'qildi: True\njavobda: {\"data\":\"_9j_4A==\"}\n300 KB rasm Base64'da: 400000 belgi</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Katta fayllarni Base64'da yubormang: hajm 33% ortadi va butun fayl xotiraga yuklanadi. Yuklash uchun <code>UploadFile</code> (24), yuborish uchun <code>FileResponse</code> (53) ishlating. Base64 — faqat kichik ma'lumot JSON ichida bo'lishi <b>shart</b> bo'lsa.</div>\n<table><thead><tr><th>Sozlama</th><th>Qachon</th><th>Standart</th></tr></thead><tbody><tr><td><code>val_json_bytes</code></td><td>Kirish: JSON → baytlar</td><td><code>utf8</code> (Base64 ochilmaydi)</td></tr><tr><td><code>ser_json_bytes</code></td><td>Javob: baytlar → JSON</td><td><code>utf8</code> (UTF-8 bo'lmagan baytlarda xato)</td></tr><tr><td><code>\"base64\"</code></td><td>Ikkalasi uchun</td><td>Kirish: ikkala alifbo; javob: URL-xavfsiz</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"83.1\"><div class=\"card\"><b>🧪 Simulyator — base64.</b> Matn: <input id=\"b6_t\" value=\"hello\" oninput=\"b64A()\"> yoki base64: <input id=\"b6_b\" value=\"\" placeholder=\"aGVsbG8=\" oninput=\"b64A(1)\">\n<pre id=\"b6_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart <code>bytes</code> maydon Base64'ni ochmaydi.</li><li><code>model_config = {\"val_json_bytes\": \"base64\", \"ser_json_bytes\": \"base64\"}</code>.</li><li>Javob URL-xavfsiz alifboda (<code>-</code>, <code>_</code>) — brauzer <code>atob()</code> uchun almashtirish kerak.</li><li>Hajm +33%; katta fayllar uchun <code>UploadFile</code>/<code>FileResponse</code>.</li><li>Keyingi mavzu: qat'iy Content-Type tekshiruvi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "JSON'dan o'qishda Base64'ni ochadigan sozlama nomi?"
+  },
+  {
+   "q": "Javobda baytlarni Base64'ga o'raydigan sozlama nomi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> base64\n<span class=\"t\">print</span>(base64.b64encode(<span class=\"s\">b\"abc\"</span>).decode())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Standart <code>data: bytes</code> ga <code>\"c2Fsb20=\"</code> kelsa?",
+   "options": [
+    "None",
+    "5 bayt — ochiladi",
+    "8 bayt — matn shundayligicha",
+    "422"
+   ]
+  },
+  {
+   "q": "Base64 hajmni qancha oshiradi?",
+   "options": [
+    "10%",
+    "Taxminan 33%",
+    "Oshirmaydi",
+    "2 baravar"
+   ]
+  },
+  {
+   "q": "Pydantic javobda qaysi alifboni ishlatadi?",
+   "options": [
+    "URL-xavfsiz (- va _)",
+    "Standart (+ va /)",
+    "Hex",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "Noto'g'ri Base64 kelsa?",
+   "options": [
+    "200",
+    "Bo'sh baytlar",
+    "500",
+    "422"
+   ]
+  },
+  {
+   "q": "10 MB rasm yuborish uchun?",
+   "options": [
+    "UploadFile",
+    "Query",
+    "Header",
+    "Base64 JSON"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "5.14",
+ "topic": 5,
+ "title": "break buyrug'i",
+ "html": "<div class=\"theory\"><p><code>break</code> siklni <b>darhol to'xtatadi</b>. Kerakli element topilgandan keyin qolganlarini tekshirish shart bo'lmaganda ishlatiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Birinchi manfiy son</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">3</span>, <span class=\"n\">5</span>, -<span class=\"n\">2</span>, <span class=\"n\">7</span>, -<span class=\"n\">1</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">if</span> (elem &lt; <span class=\"n\">0</span>) {\n    console.log(<span class=\"s\">'topildi:'</span>, elem);  <span class=\"c\">// -2</span>\n    <span class=\"k\">break</span>;                          <span class=\"c\">// sikldan chiqamiz</span>\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [3, 5, -2, 7, -1];\\nfor (let elem of arr) {\\n  if (elem &lt; 0) {\\n    console.log(&#x27;topildi:&#x27;, elem);  // -2\\n    break;                          // sikldan chiqamiz\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massiv elementlarini 0 uchraguncha birma-bir chiqaring, 0 da to'xtang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">0</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">if</span> (elem === <span class=\"n\">0</span>) {\n    <span class=\"k\">break</span>;\n  }\n  console.log(elem);   <span class=\"c\">// 1, 2, 3</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 0, 4, 5];\\nfor (let elem of arr) {\\n  if (elem === 0) {\\n    break;\\n  }\\n  console.log(elem);   // 1, 2, 3\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Massiv boshidan birinchi manfiy songacha bo'lgan elementlar yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">2</span>, <span class=\"n\">4</span>, <span class=\"n\">1</span>, -<span class=\"n\">5</span>, <span class=\"n\">3</span>];\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">if</span> (elem &lt; <span class=\"n\">0</span>) {\n    <span class=\"k\">break</span>;\n  }\n  sum += elem;\n}\nconsole.log(sum);  <span class=\"c\">// 7</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [2, 4, 1, -5, 3];\\nlet sum = 0;\\nfor (let elem of arr) {\\n  if (elem &lt; 0) {\\n    break;\\n  }\\n  sum += elem;\\n}\\nconsole.log(sum);  // 7&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Massivdagi birinchi 3 sonining o'rnini (indeksini) toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">5</span>, <span class=\"n\">8</span>, <span class=\"n\">3</span>, <span class=\"n\">9</span>, <span class=\"n\">3</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n  <span class=\"k\">if</span> (arr[i] === <span class=\"n\">3</span>) {\n    console.log(i);   <span class=\"c\">// 2</span>\n    <span class=\"k\">break</span>;\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [5, 8, 3, 9, 3];\\nfor (let i = 0; i &lt; arr.length; i++) {\\n  if (arr[i] === 3) {\\n    console.log(i);   // 2\\n    break;\\n  }\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">1 dan boshlab nechta butun sonni qo'shganda yig'indi 100 dan oshadi?</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">let</span> i = <span class=\"n\">0</span>;\n<span class=\"k\">while</span> (<span class=\"k\">true</span>) {          <span class=\"c\">// cheksiz sikl, break bilan chiqamiz</span>\n  i++;\n  sum += i;\n  <span class=\"k\">if</span> (sum &gt; <span class=\"n\">100</span>) {\n    <span class=\"k\">break</span>;\n  }\n}\nconsole.log(i);         <span class=\"c\">// 14</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = 0;\\nlet i = 0;\\nwhile (true) {          // cheksiz sikl, break bilan chiqamiz\\n  i++;\\n  sum += i;\\n  if (sum &gt; 100) {\\n    break;\\n  }\\n}\\nconsole.log(i);         // 14&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "break nima qiladi?",
+   "options": [
+    "Siklni qayta boshlaydi",
+    "Xato chiqaradi",
+    "Joriy iteratsiyani o'tkazib yuboradi",
+    "Siklni darhol to'xtatadi"
+   ]
+  },
+  {
+   "q": "<code>for (let e of [3, 5, -2, 7]) { if (e &lt; 0) break; console.log(e); }</code> nima chiqaradi?",
+   "options": [
+    "3, 5, -2",
+    "3, 5",
+    "3, 5, 7",
+    "-2"
+   ]
+  },
+  {
+   "q": "[2, 4, 1, -5, 3] da birinchi manfiy songacha yig'indi?",
+   "options": [
+    "10",
+    "2",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "q": "[5, 8, 3, 9, 3] da birinchi 3 ning indeksi?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "q": "break qachon foydali?",
+   "options": [
+    "Hech qachon",
+    "Kerakli element topilgach qolganini tekshirish shart bo'lmaganda",
+    "Har doim",
+    "Faqat cheksiz siklda"
+   ]
+  }
+ ],
+ "source_n": 155
+}

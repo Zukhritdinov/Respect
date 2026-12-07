@@ -1,0 +1,65 @@
+{
+ "id": "93.2",
+ "topic": 93,
+ "title": "CMD shakli, .dockerignore, Compose va mavzu xulosasi",
+ "html": "<p><code>CMD</code> ni ikki xil yozish mumkin va farqi muhim. <b>Exec</b> shaklida (<code>CMD [\"uvicorn\", ...]</code>) konteynerning birinchi jarayoni — Uvicorn'ning o'zi. <b>Shell</b> shaklida (<code>CMD uvicorn ...</code>) birinchi jarayon — qobiq (<code>sh</code>), Uvicorn esa uning bolasi. <code>docker stop</code> signalni birinchi jarayonga yuboradi; qobiq uni uzatmasa, Uvicorn to'g'ri to'xtamaydi: lifespan yopilmaydi, so'rovlar uziladi va 10 soniyadan keyin jarayon majburan o'ldiriladi.</p>\n<table><thead><tr><th></th><th>Exec: <code>CMD [\"uvicorn\", \"app.main:app\"]</code></th><th>Shell: <code>CMD uvicorn app.main:app</code></th></tr></thead><tbody><tr><td>Birinchi jarayon</td><td>Uvicorn</td><td><code>sh</code></td></tr><tr><td><code>docker stop</code> signali</td><td>Uvicorn oladi</td><td>Uvicorn'ga yetmasligi mumkin</td></tr><tr><td>Lifespan yopilishi</td><td>Ha</td><td>Yo'q bo'lishi mumkin</td></tr></tbody></table>\n<h3>.dockerignore</h3>\n<p><code>COPY</code> keraksiz va maxfiy fayllarni ham olib ketmasin. <code>.dockerignore</code> <code>.gitignore</code> kabi ishlaydi:</p>\n<pre class=\"shell\"># .dockerignore\n.venv\n.git\n.env\n__pycache__\n*.db\ntests</pre>\n<h3>Ishchilar va klaster</h3>\n<ul><li><b>Bitta server, Docker Compose</b>: konteyner ichida <code>--workers 4</code> mumkin.</li><li><b>Kubernetes va shunga o'xshash klaster</b>: har konteynerda <b>bitta</b> jarayon; nusxalar sonini klaster boshqaradi, xotira chegarasi ham aniq bo'ladi.</li><li>Eski <code>tiangolo/uvicorn-gunicorn-fastapi</code> tayyor imiji <b>eskirgan</b> — o'z Dockerfile'ingizni yozing.</li></ul>\n<h3>Compose: ilova, baza, migratsiya birga</h3>\n<pre class=\"shell\"># compose.yaml\nservices:\n  baza:\n    image: postgres:17\n    environment:\n      POSTGRES_PASSWORD: ${BAZA_PAROL}\n    volumes: [baza_malumot:/var/lib/postgresql/data]\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 10\n\n  migratsiya:\n    build: .\n    command: [\"alembic\", \"upgrade\", \"head\"]\n    env_file: .env\n    depends_on:\n      baza: {condition: service_healthy}\n\n  api:\n    build: .\n    env_file: .env\n    ports: [\"127.0.0.1:8000:8000\"]\n    restart: unless-stopped\n    depends_on:\n      migratsiya: {condition: service_completed_successfully}\n\nvolumes:\n  baza_malumot:</pre>\n<p>Bu yerda 91-mavzudagi savollar javob topgan: migratsiya <b>bir marta</b>, baza tayyor bo'lgach va ilovadan oldin; <code>restart</code> — qayta ko'tarish; <code>volumes</code> — konteyner o'chsa ham baza ma'lumoti qoladi; <code>127.0.0.1:8000</code> — ilova faqat proksi (90) uchun ochiq.</p>\n<p>Konteyner salomatligini tekshirish buyrug'i 87-mavzudagi <code>/tirik</code> endpoint'iga so'rov yuboradi va natijani <b>chiqish kodi</b> bilan bildiradi. Uni imijga qo'shimcha dastur o'rnatmasdan, Python'ning o'zi bilan yozish mumkin:</p>\n<p class=\"ex-title\">📄 tekshir.py</p><pre class=\"\"><span class=\"k\">import</span> sys\n<span class=\"k\">import</span> urllib.request\n\n<span class=\"k\">try</span>:\n    <span class=\"k\">with</span> urllib.request.urlopen(sys.argv[1], timeout=2) <span class=\"k\">as</span> r:\n        sys.<span class=\"t\">exit</span>(0 <span class=\"k\">if</span> r.status == 200 <span class=\"k\">else</span> 1)\n<span class=\"k\">except</span> <span class=\"t\">OSError</span>:\n    sys.<span class=\"t\">exit</span>(1)</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n<span class=\"k\">import</span> threading\n<span class=\"k\">import</span> time\n\n<span class=\"k\">import</span> uvicorn\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/tirik\"</span>)\n<span class=\"k\">def</span> tirik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ok\"</span>}\n\n\nserver = uvicorn.Server(uvicorn.Config(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=0, log_level=<span class=\"s\">\"critical\"</span>))\noqim = threading.Thread(target=server.run)\noqim.start()\n<span class=\"k\">while</span> <span class=\"k\">not</span> server.started:\n    time.sleep(0.01)\nmanzil = <span class=\"s\">f\"http://127.0.0.1:{server.servers[0].sockets[0].getsockname()[1]}\"</span>\n\n\n<span class=\"k\">def</span> tekshir(yol: <span class=\"t\">str</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> subprocess.run([sys.executable, <span class=\"s\">\"tekshir.py\"</span>, manzil + yol]).returncode\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"ishlayapti:\"</span>, tekshir(<span class=\"s\">\"/tirik\"</span>), <span class=\"s\">\"| yo'q yo'l:\"</span>, tekshir(<span class=\"s\">\"/yoq\"</span>))\nserver.should_exit = <span class=\"k\">True</span>\noqim.join()\n<span class=\"t\">print</span>(<span class=\"s\">\"server o'chgan:\"</span>, tekshir(<span class=\"s\">\"/tirik\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>26</td><td><code><span class=\"k\">return</span> subprocess.run([sys.executable, <span class=\"s\">\"tekshir.py\"</span>, manzil + yol]).returncode</code></td><td>Dockerfile'da: <code>HEALTHCHECK CMD [\"python\", \"tekshir.py\", \"http://127.0.0.1:8000/tirik\"]</code>. Chiqish kodi 0 — sog'lom, 1 — nosog'lom.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"ishlayapti:\"</span>, tekshir(<span class=\"s\">\"/tirik\"</span>), <span class=\"s\">\"| yo'q yo'l:\"</span>, tekshir(<span class=\"s\">\"/yoq\"</span>))</code></td><td>404 ham, o'chgan server ham 1 qaytardi (<code>HTTPError</code> — <code>OSError</code> avlodi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ishlayapti: 0 | yo'q yo'l: 1\nserver o'chgan: 1</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Qoida</th><th>Sabab</th></tr></thead><tbody><tr><td>Avval kutubxona, keyin kod</td><td>Kesh</td></tr><tr><td><code>CMD</code> exec shaklida</td><td>To'g'ri to'xtash</td></tr><tr><td><code>.dockerignore</code> da <code>.env</code>, <code>.git</code>, <code>.venv</code></td><td>Sirlar va hajm</td></tr><tr><td><code>USER</code> — root emas</td><td>Xavfsizlik</td></tr><tr><td>Migratsiya alohida xizmat</td><td>Bir marta</td></tr><tr><td><code>volumes</code></td><td>Ma'lumot yo'qolmasin</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>CMD [\"...\"]</code> (exec) — signal Uvicorn'ga yetadi, lifespan yopiladi.</li><li><code>.dockerignore</code> — sirlar va keraksiz fayllar imijga tushmasin.</li><li>Compose: baza → migratsiya → ilova tartibi <code>depends_on</code> bilan.</li><li>Klasterda konteynerga bitta jarayon.</li><li>Keyingi bo'lim: amaliy retseptlar (How-To).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Keraksiz fayllarni imijdan chiqarib qo'yadigan fayl nomi?"
+  },
+  {
+   "q": "<code>CMD [\"uvicorn\", ...]</code> qanday shakl deyiladi?"
+  },
+  {
+   "q": "Sog'lom konteyner tekshiruvining chiqish kodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Shell shaklidagi CMD muammosi?",
+   "options": [
+    "To'xtatish signali Uvicorn'ga yetmasligi mumkin",
+    "Sekin",
+    "Muammo yo'q",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>volumes</code> nima uchun?",
+   "options": [
+    "Log",
+    "Konteyner o'chsa ham ma'lumot qolsin",
+    "Tezlik",
+    "Tarmoq"
+   ]
+  },
+  {
+   "q": "Migratsiya qaysi tartibda?",
+   "options": [
+    "Bir vaqtda",
+    "Faqat qo'lda",
+    "Ilova → migratsiya",
+    "Baza tayyor → migratsiya → ilova"
+   ]
+  },
+  {
+   "q": "<code>ports: [\"127.0.0.1:8000:8000\"]</code>?",
+   "options": [
+    "HTTPS",
+    "Faqat shu kompyuterdan (proksi uchun)",
+    "Hammaga ochiq",
+    "Yopiq"
+   ]
+  },
+  {
+   "q": "<code>.env</code> ni <code>.dockerignore</code> ga qo'shish?",
+   "options": [
+    "Ha — sirlar imijga tushmasin",
+    "Faqat testda",
+    "Farqi yo'q",
+    "Yo'q"
+   ]
+  }
+ ]
+}

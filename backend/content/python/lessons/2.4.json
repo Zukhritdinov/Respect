@@ -1,0 +1,86 @@
+{
+ "id": "2.4",
+ "topic": 2,
+ "title": "Matn (str), mantiqiy tur (bool) va None",
+ "html": "<h2>str — matn</h2>\n<p>Matn (inglizcha *string*, qisqacha <code>str</code>) qo'shtirnoq ichida yoziladi. Bitta <code>'...'</code> yoki qo'sh <code>\"...\"</code> qo'shtirnoqning farqi yo'q — qaysi biri qulay bo'lsa, shuni ishlating. Bir necha qatorli matn uchun uch qo'shtirnoq <code>\"\"\"...\"\"\"</code> bor:</p>\n<pre>a = <span class=\"s\">\"Salom\"</span>\nb = <span class=\"s\">'Salom'</span>\nc = <span class=\"s\">\"\"\"Birinchi qator\nIkkinchi qator\"\"\"</span>\n<span class=\"t\">print</span>(a == b)\n<span class=\"t\">print</span>(c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>b = <span class=\"s\">'Salom'</span></code></td><td>Bitta qo'shtirnoq — xuddi shu matn.</td></tr><tr><td>3</td><td><code>c = \"\"\"Birinchi qator</code></td><td>Uch qo'shtirnoq bilan boshlangan matn keyingi qatorga ham davom etadi va uch qo'shtirnoq bilan yopiladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(a == b)</code></td><td><code>a</code> va <code>b</code> bir xil matn, shuning uchun <code>True</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nBirinchi qator\nIkkinchi qator</pre></details>\n<p>O'zbek tilida apostrof ko'p uchraydi. Matn ichida apostrof bo'lsa, tashqarida qo'sh qo'shtirnoq ishlating:</p>\n<pre>gap = <span class=\"s\">\"O'zbekiston go'zal\"</span>\n<span class=\"t\">print</span>(gap)\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(gap))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>gap = <span class=\"s\">\"O'zbekiston go'zal\"</span></code></td><td>Qo'sh qo'shtirnoq ichida apostrof oddiy belgi bo'lib qoladi. Agar tashqarida bitta qo'shtirnoq bo'lganda, Python matn apostrofda tugadi deb o'ylardi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(gap))</code></td><td><code>len()</code> — matndagi belgilar soni. Bo'sh joy va apostroflar ham belgi hisoblanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">O'zbekiston go'zal\n18</pre></details>\n<h2>Matnlarni birlashtirish va takrorlash</h2>\n<pre>ism = <span class=\"s\">\"Ali\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"Salom, \"</span> + ism + <span class=\"s\">\"!\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"-\"</span> * 10)\n<span class=\"t\">print</span>(<span class=\"s\">f\"{ism} 15 yoshda\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Salom, \"</span> + ism + <span class=\"s\">\"!\"</span>)</code></td><td><code>+</code> matnlarni yopishtiradi. Bo'sh joyni o'zingiz qo'yishingiz kerak — shuning uchun <code>\"Salom, \"</code> oxirida bo'sh joy bor.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"-\"</span> * 10)</code></td><td><code>*</code> matnni takrorlaydi: 10 ta chiziqcha.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{ism} 15 yoshda\"</span>)</code></td><td><b>f-string</b>: qo'shtirnoq oldidagi <code>f</code> harfi \"bu matnga qiymatlar qo'yiladi\" degani. <code>{}</code> ichidagi nom o'rniga uning qiymati qo'yiladi. Bu eng qulay usul.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali!\n----------\nAli 15 yoshda</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Matn va sonni <code>+</code> bilan qo'shib bo'lmaydi: <code>\"Yosh: \" + 15</code> → <code>TypeError</code>. Python \"yopishtiraymi yoki qo'shaymi?\" degan savolni o'zi hal qilmaydi. f-string ishlating yoki sonni <code>str(15)</code> bilan matnga aylantiring.</div>\n<pre>yosh = 15\n<span class=\"t\">print</span>(<span class=\"s\">\"Yosh: \"</span> + yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Yosh: \"</span> + yosh)</code></td><td>Xabar aynan muammoni aytadi: \"matnga faqat matn qo'shish mumkin, son (<code>int</code>) emas\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: can only concatenate str (not \"int\") to str</pre></details>\n<h2>bool — rost yoki yolg'on</h2>\n<p><code>bool</code> turida faqat ikkita qiymat bor: <code>True</code> (rost) va <code>False</code> (yolg'on). Ular odatda savolga javob sifatida paydo bo'ladi — masalan, ikki sonni solishtirganda:</p>\n<pre>katta = 10 &gt; 3\n<span class=\"t\">print</span>(katta)\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(katta))\n<span class=\"t\">print</span>(5 == 6)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>katta = 10 &gt; 3</code></td><td>\"10 3 dan kattami?\" degan savolning javobi — <code>True</code> — <code>katta</code> nomiga bog'lanadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(5 == 6)</code></td><td>\"5 6 ga tengmi?\" — yo'q, <code>False</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\n&lt;class 'bool'&gt;\nFalse</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>True</code> va <code>False</code> bosh harf bilan yoziladi. <code>true</code> deb yozsangiz, Python uni noma'lum nom deb tushunib <code>NameError</code> beradi.</div>\n<h2>None — \"qiymat yo'q\"</h2>\n<p><code>None</code> — \"hozircha hech qanday qiymat yo'q\" degan ma'noni bildiruvchi maxsus qiymat. Masalan, foydalanuvchi telefon raqamini hali kiritmagan bo'lsa:</p>\n<pre>telefon = <span class=\"k\">None</span>\n<span class=\"t\">print</span>(telefon)\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(telefon))\n<span class=\"t\">print</span>(telefon <span class=\"k\">is</span> <span class=\"k\">None</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(telefon))</code></td><td><code>None</code> ning o'z turi bor — <code>NoneType</code>. Bu turda faqat bitta qiymat bor: <code>None</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(telefon <span class=\"k\">is</span> <span class=\"k\">None</span>)</code></td><td><code>None</code> ni tekshirishning to'g'ri usuli — <code>is None</code>. Nega aynan <code>is</code> ekanini 3.4-darsda tushuntiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">None\n&lt;class 'NoneType'&gt;\nTrue</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>None</code>, <code>0</code> va <code>\"\"</code> (bo'sh matn) — uch xil narsa: <code>0</code> — son, <code>\"\"</code> — uzunligi nolga teng matn, <code>None</code> esa umuman qiymat yo'qligini bildiradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>str</code> — matn: <code>'...'</code>, <code>\"...\"</code> yoki ko'p qatorli <code>\"\"\"...\"\"\"</code>.</li><li>Apostrofli matnni qo'sh qo'shtirnoqqa oling: <code>\"go'zal\"</code>.</li><li><code>len()</code> — belgilar soni; <code>+</code> — yopishtirish; <code>*</code> — takrorlash.</li><li>f-string: <code>f\"{ism} salom\"</code>; matn + son → <code>TypeError</code>.</li><li><code>bool</code> — faqat <code>True</code> yoki <code>False</code> (bosh harf bilan); <code>None</code> — qiymat yo'q.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(len(\"Python\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"ab\" * 3)</code>"
+  },
+  {
+   "q": "Natija nima? <code>ism = \"Vali\"</code> keyin <code>print(f\"Salom {ism}\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(7 &gt; 9)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"Salom\"</code> va <code>'Salom'</code> farqi?",
+   "options": [
+    "Birinchisi matn, ikkinchisi belgi",
+    "Birinchisi tezroq",
+    "Farqi yo'q, ikkalasi ham bir xil matn",
+    "Ikkinchisi xato"
+   ]
+  },
+  {
+   "q": "<code>len(\"Toshkent\")</code> natijasi?",
+   "options": [
+    "Toshkent",
+    "7",
+    "9",
+    "8"
+   ]
+  },
+  {
+   "q": "<code>\"Yosh: \" + 20</code> nima beradi?",
+   "options": [
+    "TypeError",
+    "Yosh: 20",
+    "Yosh: + 20",
+    "20"
+   ]
+  },
+  {
+   "q": "<code>ism = \"Ali\"</code> bo'lsa, <code>f\"{ism}!\"</code> nima?",
+   "options": [
+    "f Ali!",
+    "Ali!",
+    "ism!",
+    "{ism}!"
+   ]
+  },
+  {
+   "q": "Qaysi biri to'g'ri bool qiymat?",
+   "options": [
+    "<code>true</code>",
+    "<code>True</code>",
+    "<code>TRUE</code>",
+    "<code>\"True\"</code>"
+   ]
+  },
+  {
+   "q": "<code>type(None)</code> natijasi?",
+   "options": [
+    "<code>&lt;class 'bool'&gt;</code>",
+    "<code>&lt;class 'NoneType'&gt;</code>",
+    "<code>None</code>",
+    "<code>&lt;class 'None'&gt;</code>"
+   ]
+  },
+  {
+   "q": "O'zbekcha <code>go'zal</code> so'zini matnga qanday yozish qulay?",
+   "options": [
+    "<code>'go'zal'</code>",
+    "<code>\"go'zal\"</code>",
+    "<code>(go'zal)</code>",
+    "<code>go'zal</code>"
+   ]
+  }
+ ]
+}

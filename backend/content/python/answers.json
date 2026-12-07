@@ -1,0 +1,3391 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [
+    [
+     "print"
+    ],
+    [
+     "interpretator",
+     "interpreter"
+    ],
+    [
+     "baytkod",
+     "bytecode",
+     "bayt-kod"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    3,
+    3,
+    3,
+    2
+   ],
+   "explain": [
+    "Xuddi retsept kabi — qadamlar ketma-ket bajariladi.",
+    "Avval kompilyatsiya (baytkod), keyin bajarish.",
+    "Yozuv xatosi birinchi (tekshirish) bosqichida topiladi.",
+    "<code>print</code> — ekranga chiqarish buyrug'i.",
+    "Katta-kichik harf muhim; qavssiz yozuv — Python 2 dan qolgan.",
+    "Kod PVM orqali bajarilgani uchun; ko'p vazifalarda bu sezilmaydi."
+   ]
+  },
+  "1.2": {
+   "exercises": [
+    [
+     "--version",
+     "-V"
+    ],
+    [
+     ".py"
+    ],
+    [
+     "exit()",
+     "quit()"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    3,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "<code>py</code> ishga tushirgich PATH sozlanmagan bo'lsa ham ishlaydi.",
+    "REPL — yozgan buyrug'ingizni darhol bajaradigan rejim.",
+    "Terminalda ishga tushirgich va fayl nomi yoziladi.",
+    "REPL ifoda natijasini darhol ko'rsatadi.",
+    "Natija hisoblanadi, lekin <code>print()</code> bo'lmasa ekranga chiqmaydi.",
+    "Python PATH'da bo'lsa, <code>python</code> buyrug'i istalgan papkadan ishlaydi."
+   ]
+  },
+  "1.3": {
+   "exercises": [
+    [
+     "abc"
+    ],
+    [
+     "1+2"
+    ],
+    [
+     "#"
+    ],
+    [
+     "\\n"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    1
+   ],
+   "explain": [
+    "Vergul bilan berilgan qiymatlar orasiga standart holatda bitta bo'sh joy qo'yiladi.",
+    "<code>end</code> oxirgi belgini almashtiradi; yangi qatorga o'tilmaydi.",
+    "Izoh odamlar uchun; Python uni o'tkazib yuboradi.",
+    "Python avval butun faylni tekshiradi.",
+    "<code>\\t</code> — tabulyatsiya belgisi.",
+    "Masalan: <code>SyntaxError: unterminated string literal</code>.",
+    "<code>sep</code> qiymatlar orasiga qo'yiladi."
+   ]
+  },
+  "1.4": {
+   "exercises": [
+    [
+     "input"
+    ],
+    [
+     "45"
+    ],
+    [
+     "9"
+    ],
+    [
+     "int"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    1,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "Foydalanuvchi <code>7</code> yozsa ham <code>\"7\"</code> matni qaytadi.",
+    "Ikkala qiymat matn, <code>+</code> ularni yopishtiradi.",
+    "Avval <code>input</code> matn oladi, keyin <code>int()</code> uni songa aylantiradi.",
+    "Harflarni butun songa aylantirib bo'lmaydi.",
+    "Bo'sh joy faqat chiroyli ko'rinish uchun; u bo'lmasa ham xato bo'lmaydi.",
+    "<code>=</code> o'ng tarafdagi natijani chapdagi nomga saqlaydi. Batafsil — keyingi mavzuda."
+   ]
+  },
+  "2.1": {
+   "exercises": [
+    [
+     "10"
+    ],
+    [
+     "7"
+    ],
+    [
+     "NameError"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    0,
+    2,
+    0,
+    0
+   ],
+   "explain": [
+    "Tenglikni tekshirish uchun <code>==</code> ishlatiladi.",
+    "Nom endi 9 ga bog'langan.",
+    "Avval o'ng taraf hisoblanadi: 3 + 1 = 4.",
+    "<code>b</code> 3 ga bog'langan edi; <code>a</code> ning yangi qiymati unga ta'sir qilmaydi.",
+    "Python tanimagan nom uchun <code>NameError</code> beradi.",
+    "Bu axlat yig'ish (garbage collection)."
+   ]
+  },
+  "2.2": {
+   "exercises": [
+    [
+     "talaba_ismi"
+    ],
+    [
+     "35"
+    ],
+    [
+     "True"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    3,
+    2,
+    2,
+    3
+   ],
+   "explain": [
+    "Raqam bilan boshlanmaydi, bo'sh joy va <code>-</code> bo'lmaydi.",
+    "Python katta-kichik harfni farqlaydi.",
+    "<code>for</code> — kalit so'z; qolganlari oddiy nomlar.",
+    "<code>print</code> endi son; sonni funksiya kabi chaqirib bo'lmaydi.",
+    "O'zgaruvchilar uchun snake_case.",
+    "Nomda faqat harf, raqam va <code>_</code>."
+   ]
+  },
+  "2.3": {
+   "exercises": [
+    [
+     "3.0"
+    ],
+    [
+     "5"
+    ],
+    [
+     "4.6"
+    ],
+    [
+     "float"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    1,
+    2,
+    1,
+    3,
+    3,
+    3
+   ],
+   "explain": [
+    "10 — butun son.",
+    "<code>/</code> bo'lish har doim <code>float</code> qaytaradi.",
+    "<code>int()</code> kasr qismni kesadi, yaxlitlamaydi.",
+    "0.1 ni ikkilik tizimda aniq yozib bo'lmaydi.",
+    "Vergul qiymatlarni ajratadi; kasr qism nuqta bilan yoziladi.",
+    "O'rtadagi qiymat juft songa yaxlitlanadi.",
+    "<code>int</code> va <code>float</code> aralashsa, natija <code>float</code>.",
+    "Python <code>int</code> lari o'zi kattalashib boradi."
+   ]
+  },
+  "2.4": {
+   "exercises": [
+    [
+     "6"
+    ],
+    [
+     "ababab"
+    ],
+    [
+     "Salom Vali"
+    ],
+    [
+     "False"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "explain": [
+    "Bitta va qo'sh qo'shtirnoq bir xil ishlaydi.",
+    "T-o-s-h-k-e-n-t — 8 ta belgi.",
+    "Matnga son qo'shib bo'lmaydi; <code>f\"Yosh: {20}\"</code> yoki <code>str(20)</code> kerak.",
+    "f-string <code>{}</code> o'rniga qiymatni qo'yadi.",
+    "Bosh harf bilan; qo'shtirnoq ichidagi esa matn.",
+    "<code>None</code> ning o'z turi bor — <code>NoneType</code>.",
+    "Qo'sh qo'shtirnoq ichida apostrof muammosiz yoziladi."
+   ]
+  },
+  "2.5": {
+   "exercises": [
+    [
+     "False"
+    ],
+    [
+     "6"
+    ],
+    [
+     "str"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    0,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "Python'da o'zgaruvchi e'lon qilishda tur yozish shart emas.",
+    "2.5 — <code>float</code>, ro'yxatda <code>float</code> bor.",
+    "True = 1, False = 0.",
+    "Tur izohi faqat yordamchi; Python uni majburlamaydi.",
+    "Qo'shtirnoq ichida — matn.",
+    "True va False — 1 va 0 ning maxsus ko'rinishi."
+   ]
+  },
+  "3.1": {
+   "exercises": [
+    [
+     "5"
+    ],
+    [
+     "3"
+    ],
+    [
+     "4.0"
+    ],
+    [
+     "-5"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    2
+   ],
+   "explain": [
+    "20 da 6 to'liq uch marta bor.",
+    "6 × 3 = 18, qoldiq 2.",
+    "Juft sonning 2 ga bo'lgandagi qoldig'i 0.",
+    "<code>//</code> pastga (kichik tomonga) yaxlitlaydi.",
+    "Operandlardan biri <code>float</code> — natija ham <code>float</code>.",
+    "<code><b></code> o'ngdan chapga bajariladi: 3 </b> 2 = 9, keyin 2 ** 9 = 512.",
+    "Nolga bo'lish taqiqlangan.",
+    "Matnni songa ko'paytirish — takrorlash."
+   ]
+  },
+  "3.2": {
+   "exercises": [
+    [
+     "False"
+    ],
+    [
+     "False"
+    ],
+    [
+     "True"
+    ],
+    [
+     "False"
+    ]
+   ],
+   "quiz": [
+    3,
+    2,
+    1,
+    3,
+    2,
+    0,
+    0
+   ],
+   "explain": [
+    "\"Katta yoki teng\" — teng bo'lgani uchun <code>True</code>.",
+    "<code>and</code> uchun ikkalasi ham rost bo'lishi kerak.",
+    "<code>or</code> uchun bittasi rost bo'lsa yetarli.",
+    "Bu <code>1 &lt; 5 and 5 &lt; 3</code> degani; ikkinchisi yolg'on.",
+    "Katta harflar kodlari kichik harflarnikidan kichik.",
+    "Birinchi shart yolg'on — ikkinchisi bajarilmaydi (short-circuit).",
+    "Ikkala shart ham bajarilishi kerak — <code>and</code>."
+   ]
+  },
+  "3.3": {
+   "exercises": [
+    [
+     "10"
+    ],
+    [
+     "3"
+    ],
+    [
+     "3.0"
+    ],
+    [
+     "hisob += 1",
+     "hisob+=1"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "<code>x = x * 3</code> = 12.",
+    "Hisobla va yana o'sha nomga bog'la.",
+    "10 ni 3 ga bo'lganda qoldiq 1.",
+    "Python'da bunday operator yo'q.",
+    "Matn takrorlanadi.",
+    "<code>/</code> har doim <code>float</code> beradi: 4.0.",
+    "Avval <code>summa = 0</code> kabi boshlang'ich qiymat berish kerak."
+   ]
+  },
+  "3.4": {
+   "exercises": [
+    [
+     "True"
+    ],
+    [
+     "6"
+    ],
+    [
+     "2"
+    ],
+    [
+     "x is None"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    1,
+    3,
+    0,
+    1,
+    0
+   ],
+   "explain": [
+    "\"python\" ichida \"py\" bor.",
+    "<code>None</code> yagona obyekt — <code>is</code> bilan tekshiriladi; <code>=</code> esa bog'lash.",
+    "Qiymatlari teng, lekin ikki alohida obyekt.",
+    "Qiymatlarni <code>==</code> bilan solishtiring.",
+    "Ko'paytirish birinchi: 10 + 3.",
+    "<code>not</code> birinchi: <code>False or True</code> → <code>True</code>.",
+    "<code>&amp;</code> — bitwise operator; Python'da <code>&amp;&amp;</code> yo'q."
+   ]
+  },
+  "4.1": {
+   "exercises": [
+    [
+     "16"
+    ],
+    [
+     "88"
+    ],
+    [
+     "9"
+    ],
+    [
+     "7"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    1,
+    0,
+    3,
+    1,
+    1
+   ],
+   "explain": [
+    "Matn songa aylanib, keyin qo'shiladi.",
+    "<code>int()</code> nuqtali matnni qabul qilmaydi.",
+    "Python kasr qismni faqat nuqta bilan tushunadi.",
+    "Kasr son matnga shundayligicha aylanadi.",
+    "Chetdagi bo'sh joylar e'tiborsiz qoldiriladi.",
+    "Avval kasr songa, keyin butun songa.",
+    "O'n oltilik tizimda ff = 15·16 + 15 = 255."
+   ]
+  },
+  "4.2": {
+   "exercises": [
+    [
+     "False"
+    ],
+    [
+     "True"
+    ],
+    [
+     "yo'q"
+    ],
+    [
+     "0"
+    ]
+   ],
+   "quiz": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0,
+    3
+   ],
+   "explain": [
+    "Nol (kasr ko'rinishida ham) — yolg'on.",
+    "Bo'sh bo'lmagan har qanday matn — rost.",
+    "Birinchisi yolg'on, shuning uchun ikkinchisi qaytadi.",
+    "<code>5</code> rost — <code>and</code> ikkinchi qiymatni qaytaradi.",
+    "Bo'sh ro'yxat — yolg'on.",
+    "0 yolg'on, shuning uchun 10 olinadi — bu ba'zan kutilmagan xatoga olib keladi.",
+    "Har bir <code>True</code> 1 ga teng."
+   ]
+  },
+  "4.3": {
+   "exercises": [
+    [
+     "3.14"
+    ],
+    [
+     "1,500,000"
+    ],
+    [
+     "50%"
+    ],
+    [
+     "decimal"
+    ]
+   ],
+   "quiz": [
+    3,
+    3,
+    3,
+    0,
+    0,
+    2,
+    3
+   ],
+   "explain": [
+    "Bir xonagacha yaxlitlanadi: 7.456 → 7.5.",
+    "O'rtadagi qiymat juft songa yaxlitlanadi.",
+    "<code>float</code> kichik xatolarni to'playdi.",
+    "Decimal o'nli kasrlarni aniq hisoblaydi.",
+    "f-string asl qiymatni o'zgartirmaydi.",
+    "Kasr sonlar aniq teng bo'lmasligi mumkin.",
+    "Matn kiritilganidek aniq saqlanadi."
+   ]
+  },
+  "5.1": {
+   "exercises": [
+    [
+     "T"
+    ],
+    [
+     "t"
+    ],
+    [
+     "Tosh"
+    ],
+    [
+     "cba"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    0,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "explain": [
+    "Indeks 0 dan boshlanadi: S=0, a=1.",
+    "−1 — m, −2 — o.",
+    "1 va 2-indekslar; 3 kirmaydi.",
+    "Bunday indeks yo'q.",
+    "Kesishda chegaradan chiqish xato emas.",
+    "Qadam −1 bilan kesish; satrlarda <code>reverse()</code> metodi yo'q.",
+    "Satr o'zgarmas tur.",
+    "<code>s[-3]</code> — faqat bitta belgi."
+   ]
+  },
+  "5.2": {
+   "exercises": [
+    [
+     "PYTHON"
+    ],
+    [
+     "Samarqand Shahri"
+    ],
+    [
+     "ok"
+    ],
+    [
+     "aBc"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "Faqat birinchi harf katta bo'ladi.",
+    "Natija saqlanmadi; asl satr o'zgarmaydi.",
+    "O'rtadagi bo'sh joy qoladi.",
+    "Avval bir xil registrga keltiramiz.",
+    "Ikkala chetdan <code>x</code> lar olib tashlanadi.",
+    "Zanjir chapdan o'ngga.",
+    "Faqat chap tomon tozalanadi."
+   ]
+  },
+  "5.3": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "-1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "1000000"
+    ]
+   ],
+   "quiz": [
+    3,
+    1,
+    3,
+    0,
+    3,
+    3,
+    2
+   ],
+   "explain": [
+    "o=0, l=1, m=2.",
+    "<code>find()</code> −1 qaytaradi, <code>index()</code> xato beradi.",
+    "<code>count</code> ustma-ust tushmaydigan bo'laklarni sanaydi.",
+    "Registr farq qiladi; avval <code>.lower()</code> qilish kerak.",
+    "Natija — matn; songa aylantirish uchun <code>float()</code> kerak.",
+    "Faqat birinchi 2 tasi almashtiriladi.",
+    "Variantlar tuple ko'rinishida beriladi."
+   ]
+  },
+  "5.4": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "1+2+3"
+    ],
+    [
+     "b"
+    ],
+    [
+     "False"
+    ]
+   ],
+   "quiz": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    3,
+    3
+   ],
+   "explain": [
+    "Bo'sh joylar bo'yicha ro'yxatga ajratiladi.",
+    "Ajratuvchi faqat bo'laklar orasiga qo'yiladi.",
+    "<code>-</code> belgisi raqam emas.",
+    "Harflar va raqamlar — <code>isalnum</code> uchun mos.",
+    "Bitta bo'lak ikki nomga yetmaydi.",
+    "Ortiqcha bo'sh joylar tozalanadi.",
+    "<code>\", \".join(royxat)</code>."
+   ]
+  },
+  "5.5": {
+   "exercises": [
+    [
+     "005"
+    ],
+    [
+     "2.718"
+    ],
+    [
+     "**x**"
+    ],
+    [
+     "16"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    1,
+    3,
+    0,
+    3
+   ],
+   "explain": [
+    "Bir xonagacha yaxlitlanadi.",
+    "5 xonaga, oldi nol bilan to'ldiriladi.",
+    "<code>&gt;</code> — o'ngga.",
+    "<code>=</code> ifoda va qiymatni birga chiqaradi.",
+    "Raw satr yoki <code>\\\\</code> ishlating.",
+    "Oxirgi <code>\\</code> qo'shtirnoqni \"yutib\" yuboradi.",
+    "Minglar vergul bilan ajratiladi."
+   ]
+  },
+  "6.1": {
+   "exercises": [
+    [
+     ":"
+    ],
+    [
+     "kichik"
+    ],
+    [
+     "B"
+    ],
+    [
+     "4"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    2,
+    1,
+    3,
+    0,
+    2
+   ],
+   "explain": [
+    "Shart rost bo'lsagina blok ishlaydi.",
+    "Python blokni qator boshidagi bo'sh joyga qarab aniqlaydi.",
+    "<code>:</code> majburiy.",
+    "Shart yo rost, yo yolg'on.",
+    "Nol — yolg'on qiymat.",
+    "Tekshirish <code>==</code> bilan va oxirida <code>:</code>.",
+    "U blokka tegishli emas."
+   ]
+  },
+  "6.2": {
+   "exercises": [
+    [
+     "iliq"
+    ],
+    [
+     "nol"
+    ],
+    [
+     "elif"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "90 ≥ 86 — birinchi shart rost.",
+    "Python birinchi rost shartdan keyin qolganlarini tekshirmaydi.",
+    "<code>\"yakshanba\"</code> — bo'sh bo'lmagan matn, doim rost.",
+    "<code>in</code> to'plam ichida bor-yo'qligini tekshiradi.",
+    "<code>else</code> — \"qolgan barcha hollarda\".",
+    "Bir xil surilgan <code>if</code> va <code>else</code> juftlik bo'ladi.",
+    "Ikkinchi shart bajarilmadi."
+   ]
+  },
+  "6.3": {
+   "exercises": [
+    [
+     "yo'q"
+    ],
+    [
+     "20"
+    ],
+    [
+     "_"
+    ],
+    [
+     "kam"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    2,
+    0,
+    3,
+    0,
+    1
+   ],
+   "explain": [
+    "Shart rost — birinchi qiymat.",
+    "Shart yolg'on — <code>-x</code> = 3 olinadi.",
+    "Python 3.10 da qo'shilgan.",
+    "<code>else</code> ga o'xshash \"istalgan qiymat\".",
+    "<code>as</code> mos kelgan qiymatni nomga bog'laydi.",
+    "Faqat bitta <code>case</code> bajariladi.",
+    "Ko'p variant uchun <code>if</code>/<code>elif</code> yoki <code>match</code>."
+   ]
+  },
+  "7.1": {
+   "exercises": [
+    [
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "10"
+    ],
+    [
+     "2, 7, 12, 17"
+    ],
+    [
+     "aabbcc"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    0,
+    3,
+    0,
+    0,
+    1
+   ],
+   "explain": [
+    "0, 1, 2, 3, 4 — 5 ta qiymat.",
+    "Oxiri kirmaydi.",
+    "10, 8, 6, 4, 2 — 0 kirmaydi.",
+    "Oxirgi qiymat kirmagani uchun 11.",
+    "Natija noto'g'ri chiqadi.",
+    "Bo'sh matnda element yo'q.",
+    "Nomni o'zimiz tanlaymiz."
+   ]
+  },
+  "7.2": {
+   "exercises": [
+    [
+     "-2"
+    ],
+    [
+     "64"
+    ],
+    [
+     ":="
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    2,
+    1,
+    1,
+    2,
+    3
+   ],
+   "explain": [
+    "Yolg'on bo'lsa, tana bajarilmaydi.",
+    "3 da shart yolg'on.",
+    "<code>i += 1</code> unutilgan.",
+    "Shart darrov yolg'on.",
+    "Nomlab tekshirish.",
+    "Oxirgi raqam va qolgani.",
+    "Soni noma'lum."
+   ]
+  },
+  "7.3": {
+   "exercises": [
+    [
+     "4"
+    ],
+    [
+     "0134"
+    ],
+    [
+     "tugadi"
+    ],
+    [
+     "pass"
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    0,
+    1,
+    3,
+    0,
+    3
+   ],
+   "explain": [
+    "Sikldan keyingi qatordan davom etadi.",
+    "Faqat joriy aylanish qisqaradi.",
+    "\"To'xtatilmadi\".",
+    "<code>break</code> bo'lmadi-ku.",
+    "Shart doim rost.",
+    "Joy egallaydi.",
+    "7.4 da batafsil."
+   ]
+  },
+  "7.4": {
+   "exercises": [
+    [
+     "******"
+    ],
+    [
+     "[(0, 'a'), (1, 'b')]"
+    ],
+    [
+     "[(1, 'x'), (2, 'y')]"
+    ]
+   ],
+   "quiz": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    1
+   ],
+   "explain": [
+    "4 × 5.",
+    "1 dan sanaydi.",
+    "Eng qisqasi bo'yicha.",
+    "Ma'lumot yo'qolmasin.",
+    "Nusxa bo'ylab yuring.",
+    "O'zi turgan siklni.",
+    "Aynan shu uchun."
+   ]
+  },
+  "8.1": {
+   "exercises": [
+    [
+     "30"
+    ],
+    [
+     "[1, 9, 3]"
+    ],
+    [
+     "[1, 2, 3, 4]"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "explain": [
+    "O'rinlar 0, 1, 2.",
+    "Kesma yumshoq.",
+    "Mutable.",
+    "Takrorlash.",
+    "Birlashadi.",
+    "Bo'sh kesma.",
+    "5 &lt; 7."
+   ]
+  },
+  "8.2": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "5 [6, 7]"
+    ],
+    [
+     "None"
+    ],
+    [
+     "append",
+     "append()"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "explain": [
+    "Birma-bir.",
+    "Butunligicha.",
+    "Olib beradi.",
+    "Avval <code>in</code>.",
+    "Metod None qaytaradi.",
+    "0-o'rin.",
+    "Faqat bittasini."
+   ]
+  },
+  "8.3": {
+   "exercises": [
+    [
+     "[3, 2, 1]"
+    ],
+    [
+     "['a', 'bb', 'ccc']"
+    ],
+    [
+     "[2, 1] [1, 2]"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    3,
+    3,
+    1,
+    1,
+    3
+   ],
+   "explain": [
+    "Yangi ro'yxat.",
+    "Python o'zi chaqiradi.",
+    "Matn sifatida: \"1\" &lt; \"9\".",
+    "Ikki mezon uchun qulay.",
+    "<code>default=</code> bering.",
+    "Solishtirib bo'lmaydi.",
+    "Joyida o'zgartiradi."
+   ]
+  },
+  "8.4": {
+   "exercises": [
+    [
+     "[9, 2]"
+    ],
+    [
+     "[1, 2]"
+    ],
+    [
+     "3"
+    ],
+    [
+     "deepcopy",
+     "copy.deepcopy"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   "explain": [
+    "Bitta obyekt.",
+    "<code>==</code> — qiymat.",
+    "Joyida.",
+    "Yangi ro'yxat.",
+    "Sayoz.",
+    "Bir katak — hammasida.",
+    "Hammasi suriladi."
+   ]
+  },
+  "9.1": {
+   "exercises": [
+    [
+     "int"
+    ],
+    [
+     "(5,)",
+     "5,"
+    ],
+    [
+     "(1, 2, 3)"
+    ],
+    [
+     "([1, 5], 2)"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    2,
+    3
+   ],
+   "explain": [
+    "Qavs ixtiyoriy.",
+    "O'zgarmas.",
+    "Vergul tuple yasadi.",
+    "O'zgarmas.",
+    "count va index.",
+    "Asli qoladi.",
+    "O'zgarmas, har o'rni ma'noli."
+   ]
+  },
+  "9.2": {
+   "exercises": [
+    [
+     "[2, 3]"
+    ],
+    [
+     "2 1"
+    ],
+    [
+     "[]"
+    ],
+    [
+     "6"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    2,
+    1,
+    3,
+    1,
+    0
+   ],
+   "explain": [
+    "Soni mos emas.",
+    "Bo'sh ro'yxat.",
+    "Faqat bitta yulduzcha.",
+    "O'ng tomon avval hisoblanadi.",
+    "Kelishuv.",
+    "Ochib soladi.",
+    "Shakl mos bo'lsin."
+   ]
+  },
+  "10.1": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "set()"
+    ],
+    [
+     "['a', 'l', 'm', 'o', 's']"
+    ],
+    [
+     "discard",
+     "discard()"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    1,
+    1,
+    2,
+    3,
+    3
+   ],
+   "explain": [
+    "Bo'sh lug'at.",
+    "Takror yo'q.",
+    "Harflarga ajraladi.",
+    "Indeks yo'q.",
+    "Deyarli bir zumda.",
+    "discard jim.",
+    "<code>sorted</code> ishlating."
+   ]
+  },
+  "10.2": {
+   "exercises": [
+    [
+     "{2, 3}"
+    ],
+    [
+     "{1}"
+    ],
+    [
+     "True"
+    ],
+    [
+     "frozenset"
+    ]
+   ],
+   "quiz": [
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "Faqat bittasida bor.",
+    "Amal faqat set bilan; metod ro'yxatni ham oladi.",
+    "Qat'iy qism to'plam emas.",
+    "O'zgaruvchan.",
+    "Ayirmada tartib muhim.",
+    "Kesishmaydi.",
+    "O'zgarmas."
+   ]
+  },
+  "11.1": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "0"
+    ],
+    [
+     "{'a': 9}"
+    ],
+    [
+     "False"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    1,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "get xavfsiz.",
+    "Standart — None.",
+    "Kalitlar tekshiriladi.",
+    "Oxirgisi qoladi.",
+    "O'zgaruvchan.",
+    "O'ngdagi yutadi.",
+    "3.7+."
+   ]
+  },
+  "11.2": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "['x', 'y']"
+    ],
+    [
+     "5 0"
+    ],
+    [
+     "a"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    0,
+    3,
+    1,
+    1,
+    0
+   ],
+   "explain": [
+    "Kalitlar.",
+    "Ochib olinadi.",
+    "Jonli ko'rinish.",
+    "Standart qiymat.",
+    "<code>list(d)</code>.",
+    "Solishtirish mezoni.",
+    "Tartib ahamiyatsiz."
+   ]
+  },
+  "11.3": {
+   "exercises": [
+    [
+     "{'a': 2, 'b': 1}"
+    ],
+    [
+     "2"
+    ],
+    [
+     "7"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    1,
+    2,
+    3,
+    2,
+    0
+   ],
+   "explain": [
+    "Uchrashlar soni.",
+    "get esa qo'ymaydi.",
+    "Qo'yib ketadi.",
+    "get zanjiri xavfsiz.",
+    "Ichma-ich.",
+    "Kerakligi bo'lsa yetadi.",
+    "key kerak."
+   ]
+  },
+  "12.1": {
+   "exercises": [
+    [
+     "[0, 10, 20]"
+    ],
+    [
+     "[1, 3, 5]"
+    ],
+    [
+     "['t', 'j']"
+    ],
+    [
+     "['x1', 'x2', 'y1', 'y2']"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    3,
+    0,
+    2,
+    1,
+    1
+   ],
+   "explain": [
+    "Har birining kvadrati.",
+    "else siz.",
+    "Boshida bo'lsa else shart.",
+    "Ichkarida qoladi.",
+    "Ikki sikl.",
+    "8.4 tuzog'i yo'q.",
+    "O'qishli bo'lsin."
+   ]
+  },
+  "12.2": {
+   "exercises": [
+    [
+     "{1: 1, 2: 4}"
+    ],
+    [
+     "6"
+    ],
+    [
+     "True"
+    ],
+    [
+     "[]"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    0,
+    3,
+    0,
+    0,
+    2
+   ],
+   "explain": [
+    "To'plam.",
+    "Tuple emas.",
+    "Bir martalik.",
+    "Kerak bo'lganda hisoblaydi.",
+    "Qarshi misol yo'q.",
+    "Bittasi ham yo'q.",
+    "Kalit bitta."
+   ]
+  },
+  "13.1": {
+   "exercises": [
+    [
+     "5"
+    ],
+    [
+     "None"
+    ],
+    [
+     "1"
+    ],
+    [
+     "return"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    0,
+    3,
+    0,
+    2,
+    2
+   ],
+   "explain": [
+    "Tana chaqirilganda bajariladi.",
+    "Standart.",
+    "Funksiyaning o'zi.",
+    "E'londa va chaqiruvda.",
+    "Funksiya tugadi.",
+    "Darhol chiqadi.",
+    "Ikkinchi nom."
+   ]
+  },
+  "13.2": {
+   "exercises": [
+    [
+     "11 3"
+    ],
+    [
+     "4"
+    ],
+    [
+     "[1]"
+    ],
+    [
+     "*"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2
+   ],
+   "explain": [
+    "Standartli keyin yoziladi.",
+    "a ikki marta berildi.",
+    "Ro'yxat tuzog'i.",
+    "Faqat nom bilan.",
+    "Yangi bog'lanish.",
+    "Bitta obyekt.",
+    "Ichkarida yangi yasaladi."
+   ]
+  },
+  "13.3": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "{'x': 1}"
+    ],
+    [
+     "12"
+    ],
+    [
+     "()"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    0,
+    2
+   ],
+   "explain": [
+    "O'zgarmas.",
+    "Nom → qiymat.",
+    "Ochildi.",
+    "Tartib noto'g'ri.",
+    "Ortig'i args'ga ketadi.",
+    "Alohida qiymatlar.",
+    "Tekshiruv yo'qoladi."
+   ]
+  },
+  "13.4": {
+   "exercises": [
+    [
+     "Salom"
+    ],
+    [
+     "(1, 2)"
+    ],
+    [
+     "-> str",
+     "->str"
+    ]
+   ],
+   "quiz": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Uch qo'shtirnoq.",
+    "Izoh xolos.",
+    "Ochib olinadi.",
+    "Fe'l.",
+    "Natijani return qiling.",
+    "Hujjat.",
+    "Chekka holat."
+   ]
+  },
+  "14.1": {
+   "exercises": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "built-in",
+     "builtin",
+     "built in"
+    ]
+   ],
+   "quiz": [
+    3,
+    3,
+    2,
+    1,
+    0,
+    1,
+    3
+   ],
+   "explain": [
+    "Tashqarida yo'q.",
+    "O'zgartirish uchun global.",
+    "Lokal deb hisoblanadi.",
+    "Blok doira emas.",
+    "Yopib qo'yildi.",
+    "Ichkaridan tashqariga.",
+    "Yashirin ta'sir yo'q."
+   ]
+  },
+  "14.2": {
+   "exercises": [
+    [
+     "15"
+    ],
+    [
+     "nonlocal"
+    ],
+    [
+     "2"
+    ]
+   ],
+   "quiz": [
+    3,
+    0,
+    0,
+    3,
+    1,
+    2,
+    3
+   ],
+   "explain": [
+    "Eslab qoladi.",
+    "Qavs — chaqiruv.",
+    "Har chaqiruv o'ziniki.",
+    "Lokal deb hisoblanadi.",
+    "Oxirgi qiymat chiqadi.",
+    "Standart qiymat.",
+    "20-mavzu."
+   ]
+  },
+  "15.1": {
+   "exercises": [
+    [
+     "12"
+    ],
+    [
+     "[1, 3, -5]"
+    ],
+    [
+     "ccc"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    3,
+    2,
+    1,
+    2
+   ],
+   "explain": [
+    "Natijasi o'zi qaytadi.",
+    "Tuple solishtiriladi.",
+    "Tayyor funksiya.",
+    "O'qishli.",
+    "Parametrsiz.",
+    "Ifoda."
+   ]
+  },
+  "15.2": {
+   "exercises": [
+    [
+     "[1, 2]"
+    ],
+    [
+     "[2, 3]"
+    ],
+    [
+     "6"
+    ],
+    [
+     "functools"
+    ]
+   ],
+   "quiz": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   "explain": [
+    "list() kerak.",
+    "Elementning o'zi.",
+    "Bir martalik.",
+    "Juft-juft.",
+    "O'qishliroq.",
+    "import math.",
+    "Uchinchi argument."
+   ]
+  },
+  "15.3": {
+   "exercises": [
+    [
+     "(3, 2)"
+    ],
+    [
+     "False"
+    ],
+    [
+     "5"
+    ],
+    [
+     "c"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    1,
+    2,
+    0,
+    3,
+    3
+   ],
+   "explain": [
+    "bool — int avlodi.",
+    "Hammasi yolg'on.",
+    "Aniq o'rtada — juft tomonga.",
+    "Matn.",
+    "Xato qidirishda.",
+    "Kalit bo'yicha oladi.",
+    "Boshlang'ich qiymat."
+   ]
+  },
+  "16.1": {
+   "exercises": [
+    [
+     "10"
+    ],
+    [
+     "cba"
+    ],
+    [
+     "asosiy holat",
+     "asosiy holat (base case)",
+     "base case"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "To'xtash uchun.",
+    "Python to'xtatadi.",
+    "Lokal.",
+    "0! = 1.",
+    "Asosiy holatga yaqinlashsin.",
+    "Qaytish yo'lida."
+   ]
+  },
+  "16.2": {
+   "exercises": [
+    [
+     "6"
+    ],
+    [
+     "13"
+    ],
+    [
+     "lru_cache",
+     "@lru_cache",
+     "cache",
+     "@cache"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "Shoxlanish.",
+    "Memoizatsiya.",
+    "sys.getrecursionlimit().",
+    "Chuqurlik noma'lum.",
+    "RecursionError bo'lmaydi.",
+    "Oddiy takrorlash.",
+    "Cheksiz aylanmasin."
+   ]
+  },
+  "17.1": {
+   "exercises": [
+    [
+     "ValueError"
+    ],
+    [
+     "xato"
+    ],
+    [
+     "IndexError"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    0,
+    2
+   ],
+   "explain": [
+    "Kalit yo'q.",
+    "Turlar mos emas.",
+    "except ga o'tadi.",
+    "Xato yuqoriga ketadi.",
+    "Obyekt.",
+    "Dastur ishga tushmaydi.",
+    "Sabab oxirida."
+   ]
+  },
+  "17.2": {
+   "exercises": [
+    [
+     "B"
+    ],
+    [
+     "F 1"
+    ],
+    [
+     "finally"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    0,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "Aniqdan umumiyga.",
+    "try tinch tugasa.",
+    "Har doim.",
+    "NameError ham Exception.",
+    "Yuqoriga.",
+    "Fayl, ulanish."
+   ]
+  },
+  "17.3": {
+   "exercises": [
+    [
+     "raise"
+    ],
+    [
+     "a"
+    ],
+    [
+     "with"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    1,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "Istisnolar otasi.",
+    "O'zgarishsiz.",
+    "__cause__.",
+    "assert o'chirilishi mumkin.",
+    "Kontekst menejeri.",
+    "Meros."
+   ]
+  },
+  "18.1": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "9"
+    ],
+    [
+     "as"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    1,
+    0,
+    1,
+    2
+   ],
+   "explain": [
+    "To'g'ridan nom.",
+    "Chalkashlik.",
+    "Bir xil urug'.",
+    "Oldindan aytib bo'lmaydi.",
+    "parse.",
+    "Joyida."
+   ]
+  },
+  "18.2": {
+   "exercises": [
+    [
+     "import hisob"
+    ],
+    [
+     "__main__",
+     "\"__main__\"",
+     "'__main__'"
+    ],
+    [
+     "__init__.py"
+    ]
+   ],
+   "quiz": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "explain": [
+    "Xotirada.",
+    "Faqat to'g'ridan.",
+    "Sizniki topiladi.",
+    "Nisbiy import.",
+    "pip install.",
+    "Uchinchi fayl."
+   ]
+  },
+  "18.3": {
+   "exercises": [
+    [
+     "python -m venv .venv"
+    ],
+    [
+     "pip install requests",
+     "python -m pip install requests"
+    ],
+    [
+     "-r"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": [
+    "Alohida quti.",
+    "Terminal boshida.",
+    "requirements.txt yetadi.",
+    "requirements uchun.",
+    "Ombor.",
+    "Ro'yxatdan."
+   ]
+  },
+  "19.1": {
+   "exercises": [
+    [
+     "a",
+     "\"a\""
+    ],
+    [
+     "ab"
+    ],
+    [
+     "\"utf-8\"",
+     "'utf-8'",
+     "utf-8",
+     "\"utf8\""
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    1,
+    0,
+    2,
+    3
+   ],
+   "explain": [
+    "Ehtiyot bo'ling.",
+    "\\n ni o'zingiz.",
+    "Bittadan.",
+    "Bor bo'lsa xato.",
+    "Baytlar.",
+    "r yaratmaydi."
+   ]
+  },
+  "19.2": {
+   "exercises": [
+    [
+     ".txt"
+    ],
+    [
+     "b"
+    ],
+    [
+     "rglob",
+     "rglob()"
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    0,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "Path amali.",
+    "Xavfsiz.",
+    "Qaytmaydi.",
+    "recursive.",
+    "Faqat yo'l.",
+    "Ishga tushgan joyga bog'liq emas."
+   ]
+  },
+  "19.3": {
+   "exercises": [
+    [
+     "[1, True, None]"
+    ],
+    [
+     "{\"a\": [1, 2]}"
+    ],
+    [
+     "str",
+     "matn"
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "explain": [
+    "loads teskarisi.",
+    "Kalit matn.",
+    "csv moduli.",
+    "Windows.",
+    "default=str.",
+    "Xavfsiz saqlash.",
+    "Jadval."
+   ]
+  },
+  "20.1": {
+   "exercises": [
+    [
+     "10"
+    ],
+    [
+     "__init__",
+     "__init__()"
+    ],
+    [
+     "self"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    3,
+    3,
+    0,
+    3,
+    3
+   ],
+   "explain": [
+    "Qolip.",
+    "Python o'zi beradi.",
+    "Avtomatik.",
+    "Har birida alohida.",
+    "Nomi bir xil xolos.",
+    "Kelishuv.",
+    "getattr xavfsiz."
+   ]
+  },
+  "20.2": {
+   "exercises": [
+    [
+     "5"
+    ],
+    [
+     "1"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    0,
+    2,
+    2,
+    2,
+    3
+   ],
+   "explain": [
+    "self = h.",
+    "self. shart.",
+    "Hammaga.",
+    "Yozish obyektga.",
+    "__init__ da yarating.",
+    "h.a().b().",
+    "Ichkaridan."
+   ]
+  },
+  "20.3": {
+   "exercises": [
+    [
+     "salom"
+    ],
+    [
+     "[A()]"
+    ],
+    [
+     "__repr__",
+     "__repr__()"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    1,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "Bo'lmasa __repr__.",
+    "Ro'yxat ichida.",
+    "return.",
+    "print ham ishlatadi.",
+    "Qavssiz.",
+    "Himoya."
+   ]
+  },
+  "21.1": {
+   "exercises": [
+    [
+     "1"
+    ],
+    [
+     "super()",
+     "super"
+    ],
+    [
+     "(Odam)"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "explain": [
+    "Qayta yozmaslik.",
+    "super() kerak.",
+    "Meros.",
+    "Ichida bor.",
+    "Yuqoriga.",
+    "MRO bo'yicha keyingisi."
+   ]
+  },
+  "21.2": {
+   "exercises": [
+    [
+     "AB"
+    ],
+    [
+     "True"
+    ],
+    [
+     "object"
+    ]
+   ],
+   "quiz": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    2
+   ],
+   "explain": [
+    "Almashtirish.",
+    "Kengaytirish.",
+    "self — bola.",
+    "Meros.",
+    "Aynan klass.",
+    "Teskarisi."
+   ]
+  },
+  "21.3": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "__mro__",
+     "mro"
+    ],
+    [
+     "mixin"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    1,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "Chapdan o'ngga.",
+    "Eng ustki ota.",
+    "Zanjir.",
+    "Aralashtiriladi.",
+    "Ziddiyatli tartib.",
+    "Ichida saqlash."
+   ]
+  },
+  "22.1": {
+   "exercises": [
+    [
+     "_A__x"
+    ],
+    [
+     "1"
+    ],
+    [
+     "5"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   "explain": [
+    "To'smaydi.",
+    "Nomi o'zgargan.",
+    "_Klass__pin bilan topiladi.",
+    "Bir joyda.",
+    "Name mangling.",
+    "Ikki tomonida __."
+   ]
+  },
+  "22.2": {
+   "exercises": [
+    [
+     "@property",
+     "property"
+    ],
+    [
+     "@ball.setter",
+     "ball.setter"
+    ],
+    [
+     "7"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    0,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "O'zini chaqiradi.",
+    "Tekshiruv.",
+    "Faqat o'qish.",
+    "Keyin aylantirsa bo'ladi.",
+    "del bilan tozalanadi.",
+    "Ruxsat etilganlar."
+   ]
+  },
+  "23.1": {
+   "exercises": [
+    [
+     "[1, 2]"
+    ],
+    [
+     "duck typing"
+    ],
+    [
+     "5"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    3,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "Ko'p shakl.",
+    "Qobiliyat yetadi.",
+    "Duck typing.",
+    "if/elif.",
+    "Chaqirilganda.",
+    "Ochiq kengayish."
+   ]
+  },
+  "23.2": {
+   "exercises": [
+    [
+     "__add__",
+     "__add__()"
+    ],
+    [
+     "__len__",
+     "__len__()"
+    ],
+    [
+     "3 True"
+    ],
+    [
+     "10"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    0,
+    2,
+    3,
+    2
+   ],
+   "explain": [
+    "is kabi.",
+    "Keyin TypeError.",
+    "Xeshlanmaydi.",
+    "Chapda 0.",
+    "Qolganini yasaydi.",
+    "Kesma ham.",
+    "Chaqirish."
+   ]
+  },
+  "23.3": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "singledispatch",
+     "@singledispatch"
+    ],
+    [
+     "1 3"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    2,
+    3,
+    2,
+    2
+   ],
+   "explain": [
+    "Nom qayta bog'landi.",
+    "Bitta metod.",
+    "Tur.",
+    "@singledispatch li.",
+    "Aniqrog'i.",
+    "21.2."
+   ]
+  },
+  "24.1": {
+   "exercises": [
+    [
+     "ABC"
+    ],
+    [
+     "@abstractmethod",
+     "abstractmethod"
+    ],
+    [
+     "TypeError"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    3,
+    0,
+    3,
+    1
+   ],
+   "explain": [
+    "TypeError.",
+    "Shartnoma.",
+    "Kech bilinadi.",
+    "tasvir misoli.",
+    "Shartnoma.",
+    "@property + @abstractmethod."
+   ]
+  },
+  "24.2": {
+   "exercises": [
+    [
+     "Protocol"
+    ],
+    [
+     "@runtime_checkable",
+     "runtime_checkable"
+    ],
+    [
+     "qolip metod",
+     "template method"
+    ]
+   ],
+   "quiz": [
+    3,
+    0,
+    2,
+    3,
+    1,
+    0
+   ],
+   "explain": [
+    "Qadamlar tartibi.",
+    "Shartnoma.",
+    "Shakl yetadi.",
+    "Faqat nom.",
+    "Meros.",
+    "Shartnoma."
+   ]
+  },
+  "25.1": {
+   "exercises": [
+    [
+     "cls"
+    ],
+    [
+     "5"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    3
+   ],
+   "explain": [
+    "cls(...).",
+    "Chaqirilgan klass.",
+    "Mustaqil.",
+    "Meros.",
+    "Klass orqali.",
+    "Yaratadi."
+   ]
+  },
+  "25.2": {
+   "exercises": [
+    [
+     "A(x=1)"
+    ],
+    [
+     "frozen"
+    ],
+    [
+     "__post_init__",
+     "__post_init__()"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    3,
+    1,
+    2
+   ],
+   "explain": [
+    "Izoh xolos.",
+    "default_factory.",
+    "Asli qoladi.",
+    "&lt; &gt; &lt;= &gt;=.",
+    "dataclasses.asdict.",
+    "O'zgarmas."
+   ]
+  },
+  "25.3": {
+   "exercises": [
+    [
+     "5 X"
+    ],
+    [
+     "auto()",
+     "auto"
+    ],
+    [
+     "StrEnum"
+    ]
+   ],
+   "quiz": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    0
+   ],
+   "explain": [
+    "Yopiq ro'yxat.",
+    "StrEnum'da True.",
+    "Kvadrat qavs.",
+    "Yagona obyekt.",
+    "| bilan.",
+    "int sifatida."
+   ]
+  },
+  "26.1": {
+   "exercises": [
+    [
+     "6"
+    ],
+    [
+     "0"
+    ],
+    [
+     "StopIteration"
+    ]
+   ],
+   "quiz": [
+    3,
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "explain": [
+    "Biri manba, biri holat.",
+    "Ikki xatcho'p.",
+    "Bir martalik.",
+    "Sikl tugaydi.",
+    "Protokol.",
+    "Ikkalasi bir manbadan."
+   ]
+  },
+  "26.2": {
+   "exercises": [
+    [
+     "[1, 2]"
+    ],
+    [
+     "['a', 'b']"
+    ],
+    [
+     "islice"
+    ],
+    [
+     "[1, 3, 6]"
+    ]
+   ],
+   "quiz": [
+    0,
+    2,
+    0,
+    0,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "next kerak.",
+    "Holat saqlanadi.",
+    "islice ishlating.",
+    "Uzatish.",
+    "Xotira.",
+    "Ketma-ket.",
+    "Ikki tomonlama."
+   ]
+  },
+  "27.1": {
+   "exercises": [
+    [
+     "jurnal(f)"
+    ],
+    [
+     "wraps",
+     "@wraps"
+    ],
+    [
+     "10"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    1,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "O'raydi.",
+    "Bir marta.",
+    "Unutmang.",
+    "orovchi nomi chiqadi.",
+    "Argumentlarni uzatish.",
+    "Qog'ozga o'rash."
+   ]
+  },
+  "27.2": {
+   "exercises": [
+    [
+     "3"
+    ],
+    [
+     "aaa"
+    ],
+    [
+     "AB!"
+    ]
+   ],
+   "quiz": [
+    1,
+    2,
+    0,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "Keyin funksiyani o'raydi.",
+    "a(b(f)).",
+    "Lug'atga yozadi.",
+    "Chaqirgan bilsin.",
+    "@dataclass ham shunday.",
+    "16.2."
+   ]
+  },
+  "28.1": {
+   "exercises": [
+    [
+     "list[str] | None",
+     "None | list[str]"
+    ],
+    [
+     "Literal"
+    ],
+    [
+     "[int, int]",
+     "[int,int]"
+    ]
+   ],
+   "quiz": [
+    3,
+    2,
+    3,
+    1,
+    3,
+    1
+   ],
+   "explain": [
+    "Uzunlik ixtiyoriy.",
+    "Keng tur.",
+    "Faqat izoh.",
+    "Vositalar.",
+    "Tekshirilmaydi.",
+    "is not None."
+   ]
+  },
+  "28.2": {
+   "exercises": [
+    [
+     "--strict"
+    ],
+    [
+     "[T]"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "quiz": [
+    0,
+    1,
+    3,
+    2,
+    0,
+    2
+   ],
+   "explain": [
+    "Statik.",
+    "T.",
+    "Hammasi mumkin.",
+    "Tushunadi.",
+    "Eng foydali.",
+    "Faqat mypy aytadi."
+   ]
+  },
+  "29.1": {
+   "exercises": [
+    [
+     "2"
+    ],
+    [
+     "[2, 3]"
+    ],
+    [
+     "list"
+    ]
+   ],
+   "quiz": [
+    2,
+    2,
+    1,
+    1,
+    3,
+    1
+   ],
+   "explain": [
+    "Nol.",
+    "Ehtiyot.",
+    "popleft.",
+    "Saralangan.",
+    "Eng kichigi boshida.",
+    "Tarix."
+   ]
+  },
+  "29.2": {
+   "exercises": [
+    [
+     "['1', '22']"
+    ],
+    [
+     "fullmatch",
+     "re.fullmatch"
+    ],
+    [
+     "?"
+    ]
+   ],
+   "quiz": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "Ko'rsatishda mahalliy.",
+    "Tekshiring.",
+    "Eng uzun/qisqa.",
+    "Raw satr.",
+    "In'eksiya.",
+    "Taxmin qilmaydi."
+   ]
+  },
+  "30.1": {
+   "exercises": [
+    [
+     "test_"
+    ],
+    [
+     "raises"
+    ],
+    [
+     "@pytest.fixture",
+     "pytest.fixture"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    0,
+    0,
+    1,
+    3
+   ],
+   "explain": [
+    "Avtomatik.",
+    "Chekka holatlar.",
+    "Mustaqillik.",
+    "Bo'shliq.",
+    "0, bo'sh, manfiy.",
+    "Keyin tuzatish."
+   ]
+  },
+  "30.2": {
+   "exercises": [
+    [
+     "breakpoint()",
+     "breakpoint"
+    ],
+    [
+     "x=5"
+    ],
+    [
+     "FoydalanuvchiXizmati"
+    ]
+   ],
+   "quiz": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "explain": [
+    "Eng kichik misol.",
+    "Kodga tegmasdan.",
+    "Pastroq.",
+    "PEP 8.",
+    "Aniq.",
+    "Avtomatik."
+   ]
+  },
+  "31.1": {
+   "exercises": [
+    [
+     "await"
+    ],
+    [
+     "5"
+    ],
+    [
+     "gather",
+     "asyncio.gather"
+    ]
+   ],
+   "quiz": [
+    3,
+    2,
+    2,
+    0,
+    2,
+    3
+   ],
+   "explain": [
+    "await kerak.",
+    "I/O.",
+    "Bloklaydi.",
+    "Argumentlar.",
+    "Navbat.",
+    "Keyingi bo'shliqda."
+   ]
+  },
+  "31.2": {
+   "exercises": [
+    [
+     "timeout"
+    ],
+    [
+     "Semaphore"
+    ],
+    [
+     "to_thread"
+    ]
+   ],
+   "quiz": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    3
+   ],
+   "explain": [
+    "Ichidagisi bekor.",
+    "Serverni asrash.",
+    "Xavfsiz.",
+    "Bosim.",
+    "await qadamlar.",
+    "Qolgani davom etadi."
+   ]
+  },
+  "32.1": {
+   "exercises": [
+    [
+     "eval",
+     "eval()"
+    ],
+    [
+     "tokenlar",
+     "token",
+     "tokens"
+    ],
+    [
+     "12"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    0,
+    3,
+    3
+   ],
+   "explain": [
+    "Xavfsizlik.",
+    "had → kopaytma → asos.",
+    "while sikli.",
+    "Aniq ushlash.",
+    "Chekka holat."
+   ]
+  },
+  "33.1": {
+   "exercises": [
+    [
+     "10"
+    ],
+    [
+     "ikkilik qidiruv",
+     "binary search",
+     "ikkilik"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "quiz": [
+    2,
+    2,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "Qayta ishlatish.",
+    "Tasodifni boshqarish.",
+    "2⁷ = 128.",
+    "Qoida.",
+    "Himoya."
+   ]
+  },
+  "34.1": {
+   "exercises": [
+    [
+     "tmp_path"
+    ],
+    [
+     "json.dumps",
+     "dumps"
+    ],
+    [
+     "9012"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    3,
+    2,
+    2
+   ],
+   "explain": [
+    "Qidirish oson.",
+    "Registr farqsiz.",
+    "19.3.",
+    "FileNotFoundError.",
+    "Meros."
+   ]
+  },
+  "35.1": {
+   "exercises": [
+    [
+     "median",
+     "statistics.median"
+    ],
+    [
+     "getattr",
+     "getattr()"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "explain": [
+    "Aytamiz.",
+    "Umumlashtirish.",
+    "O'rtadagi.",
+    "25.2.",
+    "int() kerak."
+   ]
+  },
+  "36.1": {
+   "exercises": [
+    [
+     "amallardan",
+     "amallar",
+     "tarixdan"
+    ],
+    [
+     "tuple"
+    ],
+    [
+     "True"
+    ]
+   ],
+   "quiz": [
+    3,
+    1,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Hisoblanadi.",
+    "Pul yo'qdan paydo bo'lmasin.",
+    "Meros.",
+    "bool tekshiruvi.",
+    "BankXatosi."
+   ]
+  },
+  "37.1": {
+   "exercises": [
+    [
+     "parametr",
+     "parametr sifatida",
+     "argument"
+    ],
+    [
+     "__contains__",
+     "__contains__()"
+    ],
+    [
+     "6"
+    ]
+   ],
+   "quiz": [
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "explain": [
+    "Polimorfizm.",
+    "Parametr qiling.",
+    "Abstrakt.",
+    "Bo'shliq.",
+    "Toza xabar."
+   ]
+  },
+  "38.1": {
+   "exercises": [
+    [
+     "argparse"
+    ],
+    [
+     "0"
+    ],
+    [
+     "capsys"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "None bo'lsa sys.argv.",
+    "Noldan farqli.",
+    "Orqaga havola.",
+    "Keyin bo'shliq bo'lsin.",
+    "getpass."
+   ]
+  },
+  "39.1": {
+   "exercises": [
+    [
+     "?"
+    ],
+    [
+     "CHECK"
+    ],
+    [
+     "rowcount"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "? ishlating.",
+    "rowcount.",
+    "Tartibi to'g'ri.",
+    "ESCAPE.",
+    "q[\"nom\"].",
+    "Oxirgi chiziq."
+   ]
+  }
+ },
+ "extra": {
+  "1": [
+   1,
+   3,
+   0,
+   2,
+   0
+  ],
+  "2": [
+   2,
+   2,
+   2,
+   0,
+   1,
+   0
+  ],
+  "3": [
+   3,
+   1,
+   0,
+   2,
+   1,
+   0,
+   1
+  ],
+  "4": [
+   1,
+   3,
+   0,
+   1,
+   3,
+   0
+  ],
+  "5": [
+   1,
+   2,
+   0,
+   2,
+   2,
+   2,
+   3
+  ],
+  "6": [
+   0,
+   2,
+   2,
+   3,
+   0,
+   0
+  ],
+  "7": [
+   1,
+   0,
+   0,
+   3,
+   1,
+   0
+  ],
+  "8": [
+   0,
+   1,
+   1,
+   3,
+   0,
+   3
+  ],
+  "9": [
+   0,
+   3,
+   0,
+   1,
+   1,
+   0
+  ],
+  "10": [
+   2,
+   2,
+   1,
+   3,
+   3,
+   0
+  ],
+  "11": [
+   1,
+   3,
+   2,
+   3,
+   2,
+   0
+  ],
+  "12": [
+   1,
+   1,
+   3,
+   0,
+   3,
+   0
+  ],
+  "13": [
+   3,
+   2,
+   2,
+   2,
+   0,
+   2
+  ],
+  "14": [
+   0,
+   0,
+   1,
+   2,
+   1,
+   0
+  ],
+  "15": [
+   3,
+   2,
+   0,
+   0,
+   0,
+   3
+  ],
+  "16": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "17": [
+   3,
+   1,
+   1,
+   0,
+   2,
+   2
+  ],
+  "18": [
+   2,
+   3,
+   1,
+   0,
+   3,
+   3
+  ],
+  "19": [
+   3,
+   1,
+   3,
+   0,
+   1,
+   1
+  ],
+  "20": [
+   1,
+   3,
+   3,
+   3,
+   0,
+   2
+  ],
+  "21": [
+   2,
+   1,
+   0,
+   2,
+   2,
+   0
+  ],
+  "22": [
+   1,
+   3,
+   1,
+   0,
+   3,
+   3
+  ],
+  "23": [
+   3,
+   2,
+   3,
+   2,
+   0,
+   0
+  ],
+  "24": [
+   0,
+   2,
+   2,
+   1,
+   1,
+   1
+  ],
+  "25": [
+   2,
+   2,
+   3,
+   3,
+   3,
+   0
+  ],
+  "26": [
+   2,
+   1,
+   0,
+   2,
+   2,
+   0
+  ],
+  "27": [
+   0,
+   1,
+   0,
+   2,
+   1,
+   2
+  ],
+  "28": [
+   1,
+   1,
+   3,
+   1,
+   3,
+   2
+  ],
+  "29": [
+   2,
+   3,
+   3,
+   3,
+   3,
+   0
+  ],
+  "30": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   2
+  ],
+  "31": [
+   3,
+   2,
+   1,
+   2,
+   1,
+   1
+  ],
+  "32": [
+   1,
+   3,
+   3,
+   0,
+   0
+  ],
+  "33": [
+   1,
+   1,
+   1,
+   0,
+   2
+  ],
+  "34": [
+   1,
+   3,
+   1,
+   2,
+   1
+  ],
+  "35": [
+   2,
+   3,
+   2,
+   3,
+   2
+  ],
+  "36": [
+   0,
+   1,
+   1,
+   2,
+   3
+  ],
+  "37": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "38": [
+   0,
+   2,
+   1,
+   3,
+   3
+  ],
+  "39": [
+   3,
+   1,
+   2,
+   2,
+   1
+  ]
+ }
+}

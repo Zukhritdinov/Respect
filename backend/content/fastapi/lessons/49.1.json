@@ -1,0 +1,65 @@
+{
+ "id": "49.1",
+ "topic": 49,
+ "title": "app.mount va StaticFiles",
+ "html": "<p>Rasm, CSS, JavaScript, PDF — o'zgarmaydigan fayllar <b>statik</b> fayllar deyiladi. Har biri uchun endpoint yozish shart emas: <code>StaticFiles</code> butun papkani bitta manzilga ulaydi. 48-mavzuda uni frontend build'i uchun ishlatdik; endi batafsil ko'ramiz:</p>\n<p class=\"ex-title\">📄 static/css/asosiy.css</p><pre class=\"out\">body { color: #222; }</pre>\n<p class=\"ex-title\">📄 static/rasm/logo.svg</p><pre class=\"out\">&lt;svg xmlns=\"http://www.w3.org/2000/svg\"/&gt;</pre>\n<p class=\"ex-title\">📄 maxfiy.txt</p><pre class=\"out\">parol=12345</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.staticfiles <span class=\"k\">import</span> StaticFiles\n\napp = FastAPI()\napp.mount(<span class=\"s\">\"/static\"</span>, StaticFiles(directory=<span class=\"s\">\"static\"</span>), name=<span class=\"s\">\"static\"</span>)\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> bosh():\n    <span class=\"k\">return</span> {<span class=\"s\">\"logo\"</span>: app.url_path_for(<span class=\"s\">\"static\"</span>, path=<span class=\"s\">\"rasm/logo.svg\"</span>)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>app.mount(<span class=\"s\">\"/static\"</span>, StaticFiles(directory=<span class=\"s\">\"static\"</span>), name=<span class=\"s\">\"static\"</span>)</code></td><td><code>mount(yo'l, ilova, name=...)</code> — <code>/static</code> bilan boshlanadigan barcha so'rovlarni <code>StaticFiles</code> ga beradi. <code>directory</code> — ishga tushirilgan joyga nisbatan papka.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"logo\"</span>: app.url_path_for(<span class=\"s\">\"static\"</span>, path=<span class=\"s\">\"rasm/logo.svg\"</span>)}</code></td><td><code>name=\"static\"</code> tufayli manzilni kodda qo'lda yozmasdan yasash mumkin: <code>url_path_for(\"static\", path=...)</code>. Prefiks o'zgarsa, havolalar o'zi yangilanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /\n← 200\n{\"logo\": \"/static/rasm/logo.svg\"}\n\n→ GET /static/css/asosiy.css\n← 200\n  content-type: text/css; charset=utf-8\nbody { color: #222; }\n\n\n→ GET /static/yoq.png\n← 404\n{\"detail\": \"Not Found\"}</pre></details>\n<p>Natijadagi muhim narsalar:</p>\n<ul><li><code>Content-Type</code> fayl kengaytmasidan aniqlandi (<code>.css</code> → <code>text/css</code>).</li><li><code>etag</code> va <code>last-modified</code> header'lari avtomatik qo'shildi — brauzer faylni keshlaydi va keyingi safar \"o'zgardimi?\" deb so'raydi (o'zgarmagan bo'lsa server 304 qaytaradi, fayl qayta yuklanmaydi).</li><li>Yo'q fayl — 404.</li><li><code>StaticFiles</code> faqat o'z papkasi ichidagi fayllarni beradi: <code>../maxfiy.txt</code> kabi yo'l bilan papkadan tashqariga chiqib bo'lmaydi (misoldagi <code>maxfiy.txt</code> aynan shu sababli <code>static/</code> dan tashqarida turibdi).</li></ul>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Statik papkaga faqat <b>ommaviy</b> fayllarni qo'ying: <code>StaticFiles</code> autentifikatsiya qilmaydi va papkadagi har bir faylni nomi bilan so'ragan har kimga beradi. <code>.env</code>, zaxira nusxalar yoki foydalanuvchilar yuklagan shaxsiy fayllar u yerda bo'lmasin.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"49.1\"><div class=\"card\"><b>🧪 Simulyator — mount qanday yo'naltiradi?</b> Ilovada: <code>GET /</code>, <code>GET /items</code> route'lari bor; <code>static/</code> ichida: <code>style.css</code>, <code>app.js</code>, <code>img/logo.png</code>.<br>\nmount yo'li <input id=\"sf_m\" value=\"/static\" oninput=\"sf1()\"> so'rov URL <input id=\"sf_u\" value=\"/static/style.css\" size=\"26\" oninput=\"sf1()\">\n<pre id=\"sf_o\" style=\"min-height:130px\"></pre>\n<button class=\"b\" onclick=\"$('#sf_u').value='/static/img/logo.png';sf1()\">logo</button> <button class=\"b\" onclick=\"$('#sf_u').value='/static/nope.png';sf1()\">yo'q fayl</button> <button class=\"b\" onclick=\"$('#sf_u').value='/items';sf1()\">/items</button> <button class=\"b\" onclick=\"$('#sf_u').value='/docs';sf1()\">/docs</button></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>app.mount(\"/static\", StaticFiles(directory=\"static\"), name=\"static\")</code>.</li><li>Content-Type kengaytmadan, keshlash header'lari (<code>etag</code>, <code>last-modified</code>) avtomatik.</li><li><code>url_path_for(\"static\", path=...)</code> — manzilni nom orqali yasash.</li><li>Papkadan tashqariga chiqib bo'lmaydi, lekin papka ichidagi hamma narsa ochiq.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Papkani manzilga ulaydigan ilova metodi?"
+  },
+  {
+   "q": "<code>StaticFiles</code> papkani ko'rsatuvchi parametr nomi?"
+  },
+  {
+   "q": "Fayl o'zgarmagan bo'lsa server qaytaradigan status kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>mount</code> qilingan yo'l ostidagi so'rovlarni kim boshqaradi?",
+   "options": [
+    "Middleware",
+    "Endpoint'lar",
+    "Router",
+    "Ulangan ilova (StaticFiles)"
+   ]
+  },
+  {
+   "q": "<code>StaticFiles</code> autentifikatsiya qiladimi?",
+   "options": [
+    "Yo'q",
+    "Faqat CSS uchun",
+    "Sozlamaga qarab har doim",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>/static/../maxfiy.txt</code>?",
+   "options": [
+    "Yo'naltiriladi",
+    "500",
+    "Beriladi",
+    "Berilmaydi"
+   ]
+  },
+  {
+   "q": "<code>etag</code> nima uchun?",
+   "options": [
+    "Xavfsizlik",
+    "Siqish",
+    "Brauzer keshlashi uchun",
+    "Yo'naltirish"
+   ]
+  },
+  {
+   "q": "<code>name=\"static\"</code> foydasi?",
+   "options": [
+    "Tezlik",
+    "Himoya",
+    "url_path_for bilan manzil yasash",
+    "Majburiy"
+   ]
+  }
+ ]
+}

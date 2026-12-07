@@ -1,0 +1,62 @@
+{
+ "id": "109.6",
+ "topic": 109,
+ "title": "Docker va ishlab chiqarish ro'yxati",
+ "html": "<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Halollik: bu darsdagi <code>Dockerfile</code> va <code>compose.yaml</code> ni men <b>ishga tushirib ko'ra olmadim</b> — tekshiruv muhitimda Docker yo'q. Ilovaning o'zi, migratsiyalar va testlar esa tekshirilgan. Birinchi ishga tushirishda xato chiqsa, matnini yozib yuboring.</div>\n<p>Konteyner (93-mavzu) hamma joyda bir xil muhit beradi. Qatlamlar tartibi kesh uchun muhim: avval kutubxonalar, keyin kod:</p>\n<p class=\"ex-title\">🧪 Dockerfile</p>\n<pre>FROM python:3.14-slim\nWORKDIR /code\nCOPY requirements.txt .\nRUN pip install --no-cache-<span class=\"t\">dir</span> -r requirements.txt\nCOPY alembic.ini .\nCOPY migrations ./migrations\nCOPY app ./app\nRUN useradd --create-home ilova &amp;&amp; mkdir /data &amp;&amp; chown ilova /data\nUSER ilova\nCMD [<span class=\"s\">\"sh\"</span>, <span class=\"s\">\"-c\"</span>, <span class=\"s\">\"alembic upgrade head &amp;&amp; exec fastapi run app/main.py --port 8000\"</span>]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>COPY requirements.txt .</code></td><td>Kod o'zgarganda kutubxonalar qayta o'rnatilmasin — alohida qatlam.</td></tr><tr><td>9</td><td><code>USER ilova</code></td><td>Root emas, oddiy foydalanuvchi: buzib kirilsa ham huquqi kam.</td></tr><tr><td>10</td><td><code>CMD [<span class=\"s\">\"sh\"</span>, <span class=\"s\">\"-c\"</span>, <span class=\"s\">\"alembic upgrade head &amp;&amp; exec fastapi run app/main.py --port 8000\"</span>]</code></td><td>Avval migratsiya, keyin ilova. <code>exec</code> — to'xtatish signali ilovaga to'g'ri yetadi (93.2).</td></tr></tbody></table>\n<p class=\"ex-title\">🧪 compose.yaml</p>\n<pre>services:\n  baza:\n    image: postgres:18\n    environment:\n      POSTGRES_DB: dokon\n      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD kerak}\n    volumes:\n      - baza-data:/var/lib/postgresql\n    healthcheck:\n      test: [<span class=\"s\">\"CMD-SHELL\"</span>, <span class=\"s\">\"pg_isready -U postgres\"</span>]\n      interval: 5s\n      retries: 10\n  api:\n    build: .\n    ports:\n      - <span class=\"s\">\"127.0.0.1:8000:8000\"</span>\n    environment:\n      DATABASE_URL: postgresql+asyncpg://postgres:${DB_PASSWORD}@baza/dokon\n      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY kerak}\n      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD kerak}\n    depends_on:\n      baza:\n        condition: service_healthy\nvolumes:\n  baza-data:</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD kerak}</code></td><td><code>:?</code> — o'zgaruvchi bo'lmasa, Compose ishga tushmaydi. Standart parol yo'q.</td></tr><tr><td>8</td><td><code>- baza-data:/var/lib/postgresql</code></td><td>Doimiy xotira: konteyner o'chsa ham ma'lumot qoladi. (PostgreSQL 18 dan boshlab rasm shu papkani kutadi; eski versiyalarda <code>/var/lib/postgresql/data</code>.)</td></tr><tr><td>16</td><td><code>- <span class=\"s\">\"127.0.0.1:8000:8000\"</span></code></td><td><code>127.0.0.1</code> — port internetga ochilmaydi, oldida HTTPS proksi turadi (90-mavzu).</td></tr><tr><td>23</td><td><code>condition: service_healthy</code></td><td>Baza tayyor bo'lguncha API kutadi — migratsiya yiqilmasin.</td></tr></tbody></table>\n<p><code>requirements.txt</code>: <code>fastapi[standard]</code>, <code>sqlmodel</code>, <code>asyncpg</code>, <code>aiosqlite</code>, <code>alembic</code>, <code>pydantic-settings</code>, <code>pwdlib[argon2]</code>, <code>pyjwt</code>, <code>greenlet</code>. Versiyalarni qotiring (88-mavzu).</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Agar API'ni bir nechta nusxada ishga tushirsangiz, migratsiyani CMD'da emas, <b>alohida bir martalik</b> qadamda bajaring — ikki nusxa bir vaqtda migratsiya qilmasin.</div>\n<h3>Ishga tushirishdan oldingi ro'yxat</h3>\n<table><thead><tr><th>Savol</th><th>Bu loyihada</th></tr></thead><tbody><tr><td>Maxfiy qiymatlar standart emasmi?</td><td>✅ majburiy sozlamalar</td></tr><tr><td>Egalik va rollar testlanganmi?</td><td>✅ 109.7</td></tr><tr><td>Poyga holatlari testlanganmi?</td><td>✅ buyurtma, bekor, ro'yxat</td></tr><tr><td>Migratsiyalar modelga mosmi?</td><td>✅ <code>alembic check</code> testi</td></tr><tr><td>Sog'lik endpoint'i bormi?</td><td>✅ <code>/health</code> (bazani tekshirmaydi)</td></tr><tr><td>PostgreSQL'da sinalganmi?</td><td>❌ siz sinang</td></tr><tr><td>Login urinishlari cheklanganmi?</td><td>❌ proksi yoki Redis</td></tr><tr><td>Zaxira nusxa va tiklash sinovi?</td><td>❌ sozlang</td></tr><tr><td>Log va kuzatuv?</td><td>❌ 73-mavzu</td></tr><tr><td>HTTPS?</td><td>❌ proksi (90-mavzu)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Kutubxonalar kodidan oldin ko'chiriladi; root emas.</li><li>Maxfiy qiymatlar <code>:?</code> bilan majburiy.</li><li>Baza porti va API porti internetga ochiq emas.</li><li>❌ qatorlarni bilib, ataylab hal qiling.</li><li>Keyingi dars: to'liq kod va yakun.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Compose'da o'zgaruvchi bo'lmasa to'xtatuvchi belgi: <code>${NOM__xabar}</code>"
+  },
+  {
+   "q": "Konteynerda ilova qaysi foydalanuvchi bilan ishlamasligi kerak?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>requirements.txt</code> koddan oldin?",
+   "options": [
+    "Chiroy",
+    "Majburiy",
+    "Qatlam keshi",
+    "Xavfsizlik"
+   ]
+  },
+  {
+   "q": "<code>127.0.0.1:8000:8000</code>?",
+   "options": [
+    "Hammaga",
+    "Port faqat shu kompyuterga ochiq",
+    "Yopiq",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Bir nechta nusxa va migratsiya?",
+   "options": [
+    "Alohida bir martalik qadam",
+    "Har nusxada",
+    "Qo'lda SQL",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "Volume bo'lmasa?",
+   "options": [
+    "Farqi yo'q",
+    "Tezroq",
+    "Ma'lumot yo'qoladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>depends_on: service_healthy</code>?",
+   "options": [
+    "Baza tayyorligini kutadi",
+    "Tartib beradi xolos",
+    "Bazani o'chiradi",
+    "Port"
+   ]
+  }
+ ]
+}

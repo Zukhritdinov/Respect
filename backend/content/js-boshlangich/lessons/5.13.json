@@ -1,0 +1,56 @@
+{
+ "id": "5.13",
+ "topic": 5,
+ "title": "Qavslarsiz yozish muammosi",
+ "html": "<div class=\"theory\"><p>Qavslarsiz siklga <b>faqat birinchi</b> buyruq tegishli. Ikkinchi qator sikldan keyin bir marta bajariladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kutilmagan natija</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">3</span>; i++)\n  sum += i;\n  console.log(sum);    <span class=\"c\">// sikl ichida emas! bir marta: 6</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = 0;\\nfor (let i = 1; i &lt;= 3; i++)\\n  sum += i;\\n  console.log(sum);    // sikl ichida emas! bir marta: 6&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Muallif har iteratsiyada <code>i</code> va uning kvadratini chiqarmoqchi edi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">3</span>; i++)\n  console.log(i);\n  console.log(i * i);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let i = 1; i &lt;= 3; i++)\\n  console.log(i);\\n  console.log(i * i);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">3</span>; i++) {\n  console.log(i);\n  console.log(i * i);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let i = 1; i &lt;= 3; i++) {\\n  console.log(i);\\n  console.log(i * i);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let s = 0; for (let i = 1; i &lt;= 3; i++) s += i; console.log(s);</code> console.log necha marta ishlaydi?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "4"
+   ]
+  },
+  {
+   "q": "Yuqoridagi kod nima chiqaradi?",
+   "options": [
+    "1, 3, 6",
+    "0",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "q": "Ikki buyruqni ham siklga kiritish uchun?",
+   "options": [
+    "Ularni <code>{ }</code> ichiga olish",
+    "Bir qatorga yozish",
+    "break qo'shish",
+    "Oralig'iga vergul qo'yish"
+   ]
+  },
+  {
+   "q": "<code>for (let i = 1; i &lt;= 2; i++) console.log('a'); console.log('b');</code> nima chiqaradi?",
+   "options": [
+    "a, a, b",
+    "b",
+    "a, b",
+    "a, b, a, b"
+   ]
+  },
+  {
+   "q": "Bu xatoni tez topish uchun nima yordam beradi?",
+   "options": [
+    "Chekinishni ko'paytirish",
+    "var ishlatish",
+    "Izoh yozish",
+    "Doim figurali qavs qo'yish"
+   ]
+  }
+ ],
+ "source_n": 154
+}

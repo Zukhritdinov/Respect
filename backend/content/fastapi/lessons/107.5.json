@@ -1,0 +1,62 @@
+{
+ "id": "107.5",
+ "topic": 107,
+ "title": "Postlar: egalikni bog'liqlikka chiqarish",
+ "html": "<p>Egalik tekshiruvi har endpoint'da qo'lda yozilsa, bir kuni bittasida <b>unutiladi</b>. Uni bog'liqlikka chiqaramiz: endpoint <code>OwnPost</code> ni so'rasa, qo'liga faqat <b>o'ziniki</b> bo'lgan post tegadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> PostCreate(BaseModel):\n    title: <span class=\"t\">str</span>\n    published: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n\n\n<span class=\"k\">class</span> Post(PostCreate):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    author: <span class=\"t\">str</span>\n\n\napp = FastAPI()\npostlar: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, Post] = {}\n\n\n<span class=\"k\">def</span> joriy(x_kim: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> x_kim <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=401)\n    <span class=\"k\">return</span> x_kim\n\n\nCurrentUser = Annotated[<span class=\"t\">str</span>, Depends(joriy)]\n\n\n<span class=\"k\">def</span> get_own(post_id: <span class=\"t\">int</span>, user: CurrentUser) -&gt; Post:\n    post = postlar.get(post_id)\n    <span class=\"k\">if</span> post <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> (post.author != user <span class=\"k\">and</span> <span class=\"k\">not</span> post.published):\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Post topilmadi\"</span>)\n    <span class=\"k\">if</span> post.author != user:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Bu post sizniki emas\"</span>)\n    <span class=\"k\">return</span> post\n\n\nOwnPost = Annotated[Post, Depends(get_own)]\n\n\n@app.post(<span class=\"s\">\"/posts\"</span>, status_code=201)\n<span class=\"k\">def</span> create_post(data: PostCreate, user: CurrentUser) -&gt; Post:\n    post = Post(**data.model_dump(), <span class=\"t\">id</span>=<span class=\"t\">len</span>(postlar) + 1, author=user)\n    postlar[post.<span class=\"t\">id</span>] = post\n    <span class=\"k\">return</span> post\n\n\n@app.patch(<span class=\"s\">\"/posts/{post_id}/publish\"</span>)\n<span class=\"k\">def</span> publish(post: OwnPost) -&gt; Post:\n    post.published = <span class=\"k\">True</span>\n    <span class=\"k\">return</span> post\n\n\n@app.delete(<span class=\"s\">\"/posts/{post_id}\"</span>, status_code=204)\n<span class=\"k\">def</span> delete_post(post: OwnPost) -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">del</span> postlar[post.<span class=\"t\">id</span>]\n\n\nmijoz = TestClient(app)\nali, vali = {<span class=\"s\">\"X-Kim\"</span>: <span class=\"s\">\"ali\"</span>}, {<span class=\"s\">\"X-Kim\"</span>: <span class=\"s\">\"vali\"</span>}\nr = mijoz.post(<span class=\"s\">\"/posts\"</span>, json={<span class=\"s\">\"title\"</span>: <span class=\"s\">\"Salom\"</span>, <span class=\"s\">\"author\"</span>: <span class=\"s\">\"admin\"</span>, <span class=\"s\">\"id\"</span>: 500}, headers=ali)\n<span class=\"t\">print</span>(r.json())\n<span class=\"k\">for</span> nom, h <span class=\"k\">in</span> [(<span class=\"s\">\"tokensiz\"</span>, {}), (<span class=\"s\">\"begona\"</span>, vali), (<span class=\"s\">\"muallif\"</span>, ali), (<span class=\"s\">\"begona, chop etilgach\"</span>, vali)]:\n    r = mijoz.patch(<span class=\"s\">\"/posts/1/publish\"</span>, headers=h)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{nom}: {r.status_code}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"o'chirish begona:\"</span>, mijoz.delete(<span class=\"s\">\"/posts/1\"</span>, headers=vali).status_code, <span class=\"s\">\"| muallif:\"</span>, mijoz.delete(<span class=\"s\">\"/posts/1\"</span>, headers=ali).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>22</td><td><code><span class=\"k\">def</span> joriy(x_kim: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>O'rinbosar: haqiqiy loyihada bu JWT tekshiruvi (107.4). Soddalik uchun header — <b>haqiqatda bunday qilmang</b>.</td></tr><tr><td>33</td><td><code><span class=\"k\">if</span> post <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> (post.author != user <span class=\"k\">and</span> <span class=\"k\">not</span> post.published):</code></td><td>Begona qoralama — 404 (107.1).</td></tr><tr><td>40</td><td><code>OwnPost = Annotated[Post, Depends(get_own)]</code></td><td>Endpoint parametrida <code>OwnPost</code> — tekshiruvni unutib bo'lmaydi.</td></tr><tr><td>45</td><td><code>post = Post(**data.model_dump(), <span class=\"t\">id</span>=<span class=\"t\">len</span>(postlar) + 1, author=user)</code></td><td><code>author</code> <b>tokendan</b> olinadi. Mijoz yuborgan <code>author</code> va <code>id</code> modelda yo'q — tashlab yuborildi.</td></tr><tr><td>65</td><td><code><span class=\"k\">for</span> nom, h <span class=\"k\">in</span> [(<span class=\"s\">\"tokensiz\"</span>, {}), (<span class=\"s\">\"begona\"</span>, vali), (<span class=\"s\">\"muallif\"</span>, ali), (<span class=\"s\">\"begona, chop etilgach\"</span>, vali)]:</code></td><td>Mijoz o'zini \"admin\" deb yozmoqchi edi. Natijada muallif baribir <code>ali</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'title': 'Salom', 'published': False, 'id': 1, 'author': 'ali'}\ntokensiz: 401\nbegona: 404\nmuallif: 200\nbegona, chop etilgach: 403\no'chirish begona: 403 | muallif: 204</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b>Eng ko'p uchraydigan xavfsizlik xatolaridan biri</b> — raqamni almashtirib begona ma'lumotga kirish (IDOR): <code>/orders/15</code> o'rniga <code>/orders/16</code>. Foydalanuvchi kirgan bo'lishi yetarli emas, resurs <b>uniki</b> ekanini ham tekshirish kerak. 4-loyihada bunga alohida to'xtalamiz.</div>\n<ul><li><code>GET /posts</code> — faqat chop etilganlari; qoralamalar <code>GET /users/me/posts</code> da.</li><li><code>PATCH</code> — <code>null</code> rad etiladi (105.3), <code>updated_at</code> to'ldiriladi.</li><li>Post o'chsa, izohlari ham o'chadi (<code>ondelete=\"CASCADE\"</code>, 106.1).</li></ul>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"107.9\"><div id=\"bm9\"></div></div>\n<div data-sim=\"107.10\"><div id=\"bm10\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Egalik tekshiruvi — bog'liqlikda (<code>OwnPost</code>), endpoint ichida emas.</li><li>Muallif tokendan olinadi, so'rov tanasidan emas.</li><li>Kirgan bo'lish yetarli emas: resurs kimniki?</li><li>Keyingi dars: testlar va to'liq kod.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Raqamni almashtirib begona ma'lumotga kirish hujumi qisqartmasi?"
+  },
+  {
+   "q": "Post muallifi qayerdan olinadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Egalik tekshiruvini bog'liqlikka chiqarish foydasi?",
+   "options": [
+    "Tezroq",
+    "Hujjat uchun",
+    "Majburiy",
+    "Unutib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "Mijoz <code>author: admin</code> yuborsa?",
+   "options": [
+    "500",
+    "Admin bo'ladi",
+    "Yangi foydalanuvchi",
+    "E'tiborsiz — tokendan olinadi"
+   ]
+  },
+  {
+   "q": "IDOR nima?",
+   "options": [
+    "Parol o'g'irlash",
+    "Virus",
+    "ID almashtirib begona resursga kirish",
+    "SQL in'eksiya"
+   ]
+  },
+  {
+   "q": "Qoralamalar ro'yxati qayerda?",
+   "options": [
+    "/docs",
+    "Hech qayerda",
+    "/users/me/posts",
+    "/posts"
+   ]
+  },
+  {
+   "q": "<code>OwnPost</code> ichida 401 ni kim qaytaradi?",
+   "options": [
+    "Baza",
+    "get_own o'zi",
+    "CurrentUser bog'liqligi",
+    "Middleware"
+   ]
+  }
+ ]
+}

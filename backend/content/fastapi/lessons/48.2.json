@@ -1,0 +1,62 @@
+{
+ "id": "48.2",
+ "topic": 48,
+ "title": "app.frontend(): tayyor yechim va mavzu xulosasi",
+ "html": "<p>48.1-darsdagi uch qadamni (assets, hammasini ushlovchi yo'l, <code>index.html</code>) qo'lda yozdik. Yangi FastAPI'da buning uchun tayyor metod bor — <code>app.frontend()</code>. U build papkasini <b>past ustuvorlikda</b> ulaydi: avval oddiy endpoint'lar tekshiriladi, mos kelmasa — fayllar, u ham bo'lmasa — <code>index.html</code>:</p>\n<p class=\"ex-title\">📄 dist/index.html</p><pre class=\"out\">&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;Respect School&lt;/title&gt;&lt;script src=\"/assets/app.js\"&gt;&lt;/script&gt;&lt;/head&gt;\n&lt;body&gt;&lt;div id=\"root\"&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre>\n<p class=\"ex-title\">📄 dist/assets/app.js</p><pre class=\"out\">console.log('salom');</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\napp.frontend(<span class=\"s\">\"/\"</span>, directory=<span class=\"s\">\"dist\"</span>)\n\n\n@app.get(<span class=\"s\">\"/api/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]\n\n\nmijoz = TestClient(app)\nsahifa, json_ = {<span class=\"s\">\"Accept\"</span>: <span class=\"s\">\"text/html\"</span>}, {<span class=\"s\">\"Accept\"</span>: <span class=\"s\">\"application/json\"</span>}\nsinovlar = [(<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/api/kurslar\"</span>, json_), (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/assets/app.js\"</span>, {}), (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/kurs/5\"</span>, sahifa),\n            (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/kurs/5\"</span>, json_), (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/assets/yoq.js\"</span>, {}), (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/api/yoq\"</span>, json_), (<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/api/yoq\"</span>, sahifa), (<span class=\"s\">\"POST\"</span>, <span class=\"s\">\"/kurs/5\"</span>, sahifa)]\n<span class=\"k\">for</span> metod, yol, h <span class=\"k\">in</span> sinovlar:\n    r = mijoz.request(metod, yol, headers=h)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{metod:&lt;4} {yol:&lt;15} {h.get('Accept', '-'):&lt;17} -&gt; {r.status_code} {r.headers['content-type'].split(';')[0]}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>app.frontend(<span class=\"s\">\"/\"</span>, directory=<span class=\"s\">\"dist\"</span>)</code></td><td>Bitta qator: <code>/</code> yo'lidan boshlab <code>dist</code> papkasini berish. <code>fallback=\"auto\"</code> standart: <code>404.html</code> bo'lsa — o'sha, bo'lmasa <code>index.html</code>.</td></tr><tr><td>8</td><td><code>@app.get(<span class=\"s\">\"/api/kurslar\"</span>)</code></td><td>Endpoint <code>frontend</code> dan <b>keyin</b> e'lon qilingan, lekin baribir ishlaydi — <code>mount(\"/\")</code> dan (49.2) muhim farqi shu.</td></tr><tr><td>14</td><td><code>sahifa, json_ = {<span class=\"s\">\"Accept\"</span>: <span class=\"s\">\"text/html\"</span>}, {<span class=\"s\">\"Accept\"</span>: <span class=\"s\">\"application/json\"</span>}</code></td><td><code>Accept</code> header'i muhim: brauzer sahifa so'raganda <code>text/html</code> yuboradi, <code>fetch</code> esa odatda yo'q.</td></tr><tr><td>18</td><td><code>r = mijoz.request(metod, yol, headers=h)</code></td><td>Sahifa so'rovi <code>index.html</code> oladi; JSON so'rovi, yo'q fayl va <code>POST</code> — 404.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">GET  /api/kurslar    application/json  -&gt; 200 application/json\nGET  /assets/app.js  -                 -&gt; 200 text/javascript\nGET  /kurs/5         text/html         -&gt; 200 text/html\nGET  /kurs/5         application/json  -&gt; 404 application/json\nGET  /assets/yoq.js  -                 -&gt; 404 application/json\nGET  /api/yoq        application/json  -&gt; 404 application/json\nGET  /api/yoq        text/html         -&gt; 200 text/html\nPOST /kurs/5         text/html         -&gt; 404 application/json</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Oxirgi qatorlarga qarang: brauzer manzil qatoriga <code>/api/yoq</code> yozilsa (<code>Accept: text/html</code>), 404 emas, <code>index.html</code> qaytadi. Dasturdan (<code>fetch</code>) yuborilgan so'rovda esa to'g'ri 404. Buni ham 404 qilish kerak bo'lsa, 48.1-darsdagi qo'lda yozilgan usul mos.</div>\n<table><thead><tr><th></th><th>Qo'lda (48.1)</th><th><code>app.frontend()</code> (48.2)</th></tr></thead><tbody><tr><td>Kod</td><td>mount + ushlovchi endpoint</td><td>Bitta qator</td></tr><tr><td>E'lon qilish tartibi</td><td>Muhim (oxirida)</td><td>Muhim emas</td></tr><tr><td>Sahifa va API so'rovini ajratish</td><td>Yo'l bo'yicha (<code>api/</code>)</td><td><code>Accept</code> header'i bo'yicha</td></tr><tr><td>Qachon</td><td>Nozik boshqaruv kerak bo'lsa</td><td>Odatiy React/Vue/Vite loyihasi</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Papka yo'q bo'lsa, ilova ishga tushishda xato beradi — build qilishni unutganingiz darhol bilinadi. <code>fastapi dev</code> rejimida (85-mavzu) esa faqat ogohlantiradi: ishlab chiqishda frontend odatda Vite serverida turadi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>app.frontend(\"/\", directory=\"dist\")</code> — build'ni past ustuvorlikda berish.</li><li><code>index.html</code> faqat sahifa so'rovlariga (<code>Accept: text/html</code>, GET/HEAD).</li><li>Endpoint'lar tartibidan qat'i nazar ustun.</li><li>Keyingi mavzu: statik fayllar (<code>StaticFiles</code>) batafsil.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Frontend build papkasini ulaydigan tayyor metod? (<code>app....(\"/\", directory=...)</code>)"
+  },
+  {
+   "q": "<code>index.html</code> qaytishi uchun so'rovning qaysi header'i <code>text/html</code> bo'lishi kerak?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>app.frontend</code> dan keyin e'lon qilingan endpoint?",
+   "options": [
+    "Ishlaydi — endpoint'lar ustun",
+    "Faqat GET",
+    "Xato beradi",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>fetch</code> bilan (<code>Accept: application/json</code>) yo'q yo'l?",
+   "options": [
+    "500",
+    "200 bo'sh",
+    "404",
+    "index.html"
+   ]
+  },
+  {
+   "q": "Yo'q <code>.js</code> fayl so'ralsa?",
+   "options": [
+    "307",
+    "index.html",
+    "Bo'sh fayl",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>POST /kurs/5</code>?",
+   "options": [
+    "404",
+    "201",
+    "200",
+    "index.html"
+   ]
+  },
+  {
+   "q": "Standart <code>fallback</code>?",
+   "options": [
+    "\"index.html\"",
+    "\"auto\"",
+    "\"404.html\"",
+    "None"
+   ]
+  }
+ ]
+}

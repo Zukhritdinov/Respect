@@ -1,0 +1,65 @@
+{
+ "id": "142.2",
+ "topic": 142,
+ "title": "Ko'rinish",
+ "html": "<p class=\"ex-title\">📄 model.mjs</p><pre class=\"out\">export class Vazifalar extends EventTarget {\n  #royxat;\n  #ombor;\n\n  constructor(ombor) {\n    super();\n    this.#ombor = ombor;\n    this.#royxat = this.#yukla();\n  }\n\n  #yukla() {\n    try {\n      const m = JSON.parse(this.#ombor.getItem(\"vazifalar\") ?? \"[]\");\n      return Array.isArray(m) ? m.filter((v) =&gt; typeof v?.matn === \"string\") : [];\n    } catch {\n      return [];\n    }\n  }\n\n  #saqla() {\n    try {\n      this.#ombor.setItem(\"vazifalar\", JSON.stringify(this.#royxat));\n    } catch {\n      // joy yo'q yoki taqiqlangan: ilova saqlamasdan ishlayveradi\n    }\n    this.dispatchEvent(new Event(\"ozgardi\"));\n  }\n\n  qosh(matn) {\n    const toza = matn.trim().replace(/\\s+/g, \" \");\n    if (!toza) return null;\n    const v = { id: crypto.randomUUID(), matn: toza.slice(0, 200), bajarildi: false };\n    this.#royxat = [...this.#royxat, v];\n    this.#saqla();\n    return v.id;\n  }\n\n  almashtir(id) {\n    this.#royxat = this.#royxat.map((v) =&gt; (v.id === id ? { ...v, bajarildi: !v.bajarildi } : v));\n    this.#saqla();\n  }\n\n  ochir(id) {\n    this.#royxat = this.#royxat.filter((v) =&gt; v.id !== id);\n    this.#saqla();\n  }\n\n  tozala() {\n    this.#royxat = this.#royxat.filter((v) =&gt; !v.bajarildi);\n    this.#saqla();\n  }\n\n  ol(filtr = \"hammasi\") {\n    if (filtr === \"faol\") return this.#royxat.filter((v) =&gt; !v.bajarildi);\n    if (filtr === \"bajarilgan\") return this.#royxat.filter((v) =&gt; v.bajarildi);\n    return this.#royxat;\n  }\n\n  get qoldi() {\n    return this.ol(\"faol\").length;\n  }\n}</pre>\n<p class=\"ex-title\">📄 korinish.mjs</p><pre class=\"out\">export function ula(ildiz, model) {\n  const $ = (s) =&gt; ildiz.querySelector(s);\n  const qolip = $(\"template\");\n  let filtr = \"hammasi\";\n\n  function chiz() {\n    $(\"#royxat\").replaceChildren(\n      ...model.ol(filtr).map((v) =&gt; {\n        const li = qolip.content.cloneNode(true).firstElementChild;\n        li.dataset.id = v.id;\n        li.classList.toggle(\"bajarildi\", v.bajarildi);\n        li.querySelector(\"input\").checked = v.bajarildi;\n        li.querySelector(\"span\").textContent = v.matn;\n        li.querySelector(\"button\").setAttribute(\"aria-label\", `O'chirish: ${v.matn}`);\n        return li;\n      }),\n    );\n    $(\"#qoldi\").textContent = `${model.qoldi} ta qoldi`;\n  }\n\n  $(\"form\").addEventListener(\"submit\", (e) =&gt; {\n    e.preventDefault();\n    const maydon = e.currentTarget.elements.matn;\n    if (model.qosh(maydon.value)) maydon.value = \"\";\n    maydon.focus();\n  });\n  $(\"#royxat\").addEventListener(\"click\", (e) =&gt; {\n    const id = e.target.closest(\"li\")?.dataset.id;\n    if (!id) return;\n    if (e.target.matches(\"input\")) model.almashtir(id);\n    if (e.target.closest(\"button\")) model.ochir(id);\n  });\n  $(\"#filtrlar\").addEventListener(\"change\", (e) =&gt; {\n    filtr = e.target.value;\n    chiz();\n  });\n  $(\"#tozala\").addEventListener(\"click\", () =&gt; model.tozala());\n\n  model.addEventListener(\"ozgardi\", chiz);\n  chiz();\n}</pre>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;main&gt;\n  &lt;h1&gt;Vazifalar&lt;/h1&gt;\n  &lt;form&gt;\n    &lt;label&gt;Yangi vazifa &lt;input name=\"matn\" maxlength=\"200\" autocomplete=\"off\"&gt;&lt;/label&gt;\n    &lt;button&gt;Qo'shish&lt;/button&gt;\n  &lt;/form&gt;\n  &lt;fieldset id=\"filtrlar\"&gt;\n    &lt;legend&gt;Ko'rsatish&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=\"radio\" name=\"f\" value=\"hammasi\" checked&gt; Hammasi&lt;/label&gt;\n    &lt;label&gt;&lt;input type=\"radio\" name=\"f\" value=\"faol\"&gt; Faol&lt;/label&gt;\n    &lt;label&gt;&lt;input type=\"radio\" name=\"f\" value=\"bajarilgan\"&gt; Bajarilgan&lt;/label&gt;\n  &lt;/fieldset&gt;\n  &lt;ul id=\"royxat\"&gt;&lt;/ul&gt;\n  &lt;p&gt;&lt;output id=\"qoldi\" aria-live=\"polite\"&gt;&lt;/output&gt; &lt;button type=\"button\" id=\"tozala\"&gt;Bajarilganlarni tozalash&lt;/button&gt;&lt;/p&gt;\n  &lt;template&gt;&lt;li&gt;&lt;label&gt;&lt;input type=\"checkbox\"&gt; &lt;span&gt;&lt;/span&gt;&lt;/label&gt; &lt;button type=\"button\"&gt;✕&lt;/button&gt;&lt;/li&gt;&lt;/template&gt;\n&lt;/main&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { Vazifalar } <span class=\"k\">from</span> <span class=\"s\">\"./model.mjs\"</span>;\n<span class=\"k\">import</span> { ula } <span class=\"k\">from</span> <span class=\"s\">\"./korinish.mjs\"</span>;\n\n<span class=\"t\">localStorage</span>.clear();\n<span class=\"k\">const</span> model = <span class=\"k\">new</span> Vazifalar(<span class=\"t\">localStorage</span>);\nula(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"main\"</span>), model);\n\n<span class=\"k\">const</span> $ = (s) =&gt; <span class=\"t\">document</span>.querySelector(s);\n<span class=\"k\">const</span> matnlar = () =&gt; [...<span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"#royxat li span\"</span>)].map((s) =&gt; s.textContent);\n<span class=\"k\">function</span> yoz(matn) {\n  $(<span class=\"s\">\"form\"</span>).elements.matn.value = matn;\n  $(<span class=\"s\">\"form\"</span>).requestSubmit();\n}\n\nyoz(<span class=\"s\">\"Non olish\"</span>);\nyoz(<span class=\"s\">\"&lt;b&gt;Dars&lt;/b&gt; qilish\"</span>);\nyoz(<span class=\"s\">\"   \"</span>);\n<span class=\"t\">console</span>.log(matnlar(), $(<span class=\"s\">\"#qoldi\"</span>).textContent, <span class=\"t\">document</span>.activeElement.name);\n\n$(<span class=\"s\">\"#royxat input\"</span>).click();\n<span class=\"t\">console</span>.log($(<span class=\"s\">\"#royxat li\"</span>).className, $(<span class=\"s\">\"#qoldi\"</span>).textContent);\n\n$(<span class=\"s\">'#filtrlar [value=\"faol\"]'</span>).click();\n<span class=\"t\">console</span>.log(matnlar(), $(<span class=\"s\">\"#royxat button\"</span>).getAttribute(<span class=\"s\">\"aria-label\"</span>));\n\n$(<span class=\"s\">\"#tozala\"</span>).click();\n$(<span class=\"s\">'#filtrlar [value=\"hammasi\"]'</span>).click();\n<span class=\"t\">console</span>.log(matnlar(), <span class=\"t\">JSON</span>.parse(<span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"vazifalar\"</span>)).length);\n\n<span class=\"k\">const</span> yangi = <span class=\"k\">new</span> Vazifalar(<span class=\"t\">localStorage</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"qayta ochildi:\"</span>, yangi.ol().map((v) =&gt; v.matn));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">const</span> model = <span class=\"k\">new</span> Vazifalar(<span class=\"t\">localStorage</span>);</code></td><td>Haqiqiy brauzerda haqiqiy <code>localStorage</code>.</td></tr><tr><td>16</td><td><code>yoz(<span class=\"s\">\"&lt;b&gt;Dars&lt;/b&gt; qilish\"</span>);</code></td><td>Foydalanuvchi HTML yozsa ham matn bo'lib ko'rinadi (<code>textContent</code>).</td></tr><tr><td>18</td><td><code><span class=\"t\">console</span>.log(matnlar(), $(<span class=\"s\">\"#qoldi\"</span>).textContent, <span class=\"t\">document</span>.activeElement.name);</code></td><td>Qo'shilgach fokus maydonda qoldi — ketma-ket yozish qulay.</td></tr><tr><td>24</td><td><code><span class=\"t\">console</span>.log(matnlar(), $(<span class=\"s\">\"#royxat button\"</span>).getAttribute(<span class=\"s\">\"aria-label\"</span>));</code></td><td>Har o'chirish tugmasining o'z nomi: ekran o'quvchi \"O'chirish: Dars\" deydi, shunchaki \"x\" emas.</td></tr><tr><td>30</td><td><code><span class=\"k\">const</span> yangi = <span class=\"k\">new</span> Vazifalar(<span class=\"t\">localStorage</span>);</code></td><td>Sahifa yangilangandek: ma'lumot joyida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[\"Non olish\", \"&lt;b&gt;Dars&lt;/b&gt; qilish\"] 2 ta qoldi matn\nbajarildi 1 ta qoldi\n[\"&lt;b&gt;Dars&lt;/b&gt; qilish\"] O'chirish: &lt;b&gt;Dars&lt;/b&gt; qilish\n[\"&lt;b&gt;Dars&lt;/b&gt; qilish\"] 1\nqayta ochildi: [\"&lt;b&gt;Dars&lt;/b&gt; qilish\"]</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> O'zingiz sinash: fayllarni bir papkaga qo'ying va <code>npx vite</code> yoki <code>python -m http.server</code> bilan oching (<code>file://</code> da modullar ishlamaydi).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitta <code>chiz()</code> — holatdan DOM; hodisalar faqat modelni o'zgartiradi.</li><li>Delegatsiya + template + <code>textContent</code>.</li><li><code>aria-live</code>, <code>aria-label</code>, fokus.</li><li>Haqiqiy brauzerda ssenariy bilan sinaldi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Holatni qayta chizuvchi funksiyamiz?"
+  },
+  {
+   "q": "DOM bolalarini almashtiruvchi metod?"
+  },
+  {
+   "q": "Ekran o'quvchi yangilanishni aytishi uchun atribut?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Hodisa ishlovchisi nimani o'zgartiradi?",
+   "options": [
+    "CSS'ni",
+    "DOM'ni to'g'ridan",
+    "Modelni",
+    "Serverni"
+   ]
+  },
+  {
+   "q": "<code>file://</code> da modul?",
+   "options": [
+    "Sekin",
+    "Ishlamaydi",
+    "Faqat Chrome",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>aria-label</code> nega?",
+   "options": [
+    "SEO",
+    "Rang",
+    "Tugma nomi",
+    "id"
+   ]
+  },
+  {
+   "q": "Ro'yxat hodisalari?",
+   "options": [
+    "Har li'ga",
+    "Delegatsiya",
+    "onclick",
+    "setInterval"
+   ]
+  },
+  {
+   "q": "XSS?",
+   "options": [
+    "textContent himoyaladi",
+    "CSP kerak",
+    "innerHTML",
+    "Bor"
+   ]
+  }
+ ]
+}

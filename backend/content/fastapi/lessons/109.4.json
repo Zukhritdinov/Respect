@@ -1,0 +1,62 @@
+{
+ "id": "109.4",
+ "topic": 109,
+ "title": "WebSocket: menejerga jonli xabar",
+ "html": "<p>Yangi buyurtma kelganda menejer sahifani yangilamasdan ko'rsin. WebSocket (71-mavzu) kerak, lekin ikki xavf bor. Birinchisi — <b>tokenni manzilga yozish</b> (<code>/ws?token=...</code>): manzillar server va proksi loglarida qoladi. Brauzer WebSocket'ga <code>Authorization</code> header'i qo'sha olmaydi, shuning uchun tokenni <b>birinchi xabar</b> qilib yuboramiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, WebSocket, WebSocketDisconnect\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nTOKENLAR = {<span class=\"s\">\"t-vali\"</span>: <span class=\"s\">\"manager\"</span>, <span class=\"s\">\"t-ali\"</span>: <span class=\"s\">\"customer\"</span>}\napp = FastAPI()\n\n\n@app.websocket(<span class=\"s\">\"/ws/orders\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> orders_feed(ws: WebSocket):\n    <span class=\"k\">await</span> ws.accept()\n    rol = <span class=\"k\">None</span>\n    <span class=\"k\">try</span>:\n        <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.3):\n            xabar = <span class=\"k\">await</span> ws.receive_json()\n        rol = TOKENLAR.get(<span class=\"t\">str</span>(xabar[<span class=\"s\">\"token\"</span>]))\n    <span class=\"k\">except</span> WebSocketDisconnect:\n        <span class=\"k\">return</span>\n    <span class=\"k\">except</span> (<span class=\"t\">TimeoutError</span>, <span class=\"t\">ValueError</span>, <span class=\"t\">KeyError</span>, <span class=\"t\">TypeError</span>):\n        <span class=\"k\">pass</span>\n    <span class=\"k\">if</span> rol <span class=\"k\">not</span> <span class=\"k\">in</span> (<span class=\"s\">\"manager\"</span>, <span class=\"s\">\"admin\"</span>):\n        <span class=\"k\">await</span> ws.close(code=1008)\n        <span class=\"k\">return</span>\n    <span class=\"k\">await</span> ws.send_json({<span class=\"s\">\"event\"</span>: <span class=\"s\">\"tayyor\"</span>})\n    <span class=\"k\">await</span> ws.close()\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> nom, xabar <span class=\"k\">in</span> [(<span class=\"s\">\"menejer\"</span>, <span class=\"s\">'{\"token\": \"t-vali\"}'</span>), (<span class=\"s\">\"mijoz\"</span>, <span class=\"s\">'{\"token\": \"t-ali\"}'</span>), (<span class=\"s\">\"JSON emas\"</span>, <span class=\"s\">\"salom\"</span>), (<span class=\"s\">\"token yo'q\"</span>, <span class=\"s\">\"{}\"</span>), (<span class=\"s\">\"jim turibdi\"</span>, <span class=\"k\">None</span>)]:\n    <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/ws/orders\"</span>) <span class=\"k\">as</span> ws:\n        <span class=\"k\">if</span> xabar:\n            ws.send_text(xabar)\n        <span class=\"k\">try</span>:\n            <span class=\"t\">print</span>(<span class=\"s\">f\"{nom}: {ws.receive_json()}\"</span>)\n        <span class=\"k\">except</span> WebSocketDisconnect <span class=\"k\">as</span> e:\n            <span class=\"t\">print</span>(<span class=\"s\">f\"{nom}: yopildi, kod {e.code}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">await</span> ws.accept()</code></td><td>Avval ulanishni qabul qilamiz — xabar olish uchun shart.</td></tr><tr><td>15</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.3):</code></td><td>Jim turgan ulanish cheksiz joy band qilmasin: loyihada 5 soniya, misolda 0.3.</td></tr><tr><td>20</td><td><code><span class=\"k\">except</span> (<span class=\"t\">TimeoutError</span>, <span class=\"t\">ValueError</span>, <span class=\"t\">KeyError</span>, <span class=\"t\">TypeError</span>):</code></td><td>Buzuq JSON — <code>ValueError</code>, token yo'q — <code>KeyError</code>, JSON ro'yxat bo'lsa — <code>TypeError</code>. Hech biri serverni yiqitmaydi.</td></tr><tr><td>23</td><td><code><span class=\"k\">await</span> ws.close(code=1008)</code></td><td><code>1008</code> — \"qoida buzildi\" kodi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">menejer: {'event': 'tayyor'}\nmijoz: yopildi, kod 1008\nJSON emas: yopildi, kod 1008\ntoken yo'q: yopildi, kod 1008\njim turibdi: yopildi, kod 1008</pre></details>\n<h3>Sekin mijoz hammani kuttirmasin</h3>\n<p>Ikkinchi xavf: xabar tarqatishda bitta \"osilib qolgan\" brauzer. Xabarlarni <b>parallel</b> va vaqt chegarasi bilan yuboramiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n\n<span class=\"k\">class</span> SoxtaWS:\n    <span class=\"k\">def</span> __init__(self, nom: <span class=\"t\">str</span>, kechikish: <span class=\"t\">float</span> = 0, xato: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n        self.nom, self.kechikish, self.xato, self.oldi = nom, kechikish, xato, <span class=\"k\">False</span>\n\n    <span class=\"k\">async</span> <span class=\"k\">def</span> send_json(self, xabar: <span class=\"t\">dict</span>) -&gt; <span class=\"k\">None</span>:\n        <span class=\"k\">if</span> self.xato:\n            <span class=\"k\">raise</span> <span class=\"t\">RuntimeError</span>(<span class=\"s\">\"ulanish uzilgan\"</span>)\n        <span class=\"k\">await</span> asyncio.sleep(self.kechikish)\n        self.oldi = <span class=\"k\">True</span>\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> sodda(active: <span class=\"t\">set</span>, xabar: <span class=\"t\">dict</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">for</span> ws <span class=\"k\">in</span> <span class=\"t\">list</span>(active):\n        <span class=\"k\">try</span>:\n            <span class=\"k\">await</span> ws.send_json(xabar)\n        <span class=\"k\">except</span> <span class=\"t\">Exception</span>:\n            active.discard(ws)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> togri(active: <span class=\"t\">set</span>, xabar: <span class=\"t\">dict</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">async</span> <span class=\"k\">def</span> yubor(ws) -&gt; <span class=\"k\">None</span>:\n        <span class=\"k\">try</span>:\n            <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.2):\n                <span class=\"k\">await</span> ws.send_json(xabar)\n        <span class=\"k\">except</span> <span class=\"t\">Exception</span>:\n            active.discard(ws)\n\n    <span class=\"k\">await</span> asyncio.gather(*(yubor(ws) <span class=\"k\">for</span> ws <span class=\"k\">in</span> <span class=\"t\">list</span>(active)))\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    <span class=\"k\">for</span> usul <span class=\"k\">in</span> [sodda, togri]:\n        active = {SoxtaWS(<span class=\"s\">\"a\"</span>), SoxtaWS(<span class=\"s\">\"b\"</span>), SoxtaWS(<span class=\"s\">\"uzilgan\"</span>, xato=<span class=\"k\">True</span>), SoxtaWS(<span class=\"s\">\"osilgan\"</span>, kechikish=1)}\n        boshi = time.perf_counter()\n        <span class=\"k\">await</span> usul(active, {<span class=\"s\">\"event\"</span>: <span class=\"s\">\"order_created\"</span>})\n        sek = time.perf_counter() - boshi\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{usul.__name__}: 0.6 soniyadan tezmi: {sek &lt; 0.6} | ro'yxatda qoldi: {sorted(w.nom for w in active)}\"</span>)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code><span class=\"k\">try</span>:</code></td><td>Ketma-ket: \"osilgan\" mijoz tugaguncha hamma kutadi.</td></tr><tr><td>27</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.2):</code></td><td>Har mijozga alohida vaqt chegarasi. <code>TimeoutError</code> ham <code>Exception</code> — sekin mijoz ro'yxatdan chiqariladi.</td></tr><tr><td>32</td><td><code><span class=\"k\">await</span> asyncio.gather(*(yubor(ws) <span class=\"k\">for</span> ws <span class=\"k\">in</span> <span class=\"t\">list</span>(active)))</code></td><td><code>gather</code> — hammasiga bir vaqtda.</td></tr><tr><td>36</td><td><code><span class=\"k\">for</span> usul <span class=\"k\">in</span> [sodda, togri]:</code></td><td>Haqiqiy WebSocket o'rnida soxtasi: kechikish va uzilishni aniq boshqaramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sodda: 0.6 soniyadan tezmi: False | ro'yxatda qoldi: ['a', 'b', 'osilgan']\ntogri: 0.6 soniyadan tezmi: True | ro'yxatda qoldi: ['a', 'b']</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ulanishlar ro'yxati <b>bitta jarayon xotirasida</b>. 2 worker bo'lsa, birinchisiga kelgan buyurtma ikkinchisidagi menejerga yetmaydi (92-mavzu). Yechim — Redis Pub/Sub. Bundan tashqari, rol olib qo'yilsa ham <b>ochiq</b> ulanish yopilmaydi: muhim tizimda uni vaqti-vaqti bilan qayta tekshiring.</div>\n<p>Loyihada <code>broadcast</code> <code>BackgroundTasks</code> ichida chaqiriladi: buyurtma beruvchi menejerlarning internetini kutmaydi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"109.11\"><div class=\"card\"><b>🧪 Simulyator.</b> Tugmalarni ketma-ket bosing: avval buyurtma bering (admin ulanmagan), keyin admin ulansin va yana buyurtma bering.<br>\n<button class=\"b\" onclick=\"swsAct('anon')\">Mehmon ulanadi</button> <button class=\"b\" onclick=\"swsAct('cust')\">Mijoz ulanadi</button> <button class=\"b\" onclick=\"swsAct('admin')\">Admin ulanadi</button> <button class=\"b\" onclick=\"swsAct('order')\">Mijoz buyurtma beradi</button> <button class=\"b\" onclick=\"swsAct('off')\">Admin uziladi</button> <button class=\"b\" onclick=\"swsAct('clear')\">Tozalash</button><pre id=\"p5w_o\" style=\"min-height:170px;max-height:260px;overflow:auto\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Token manzilda emas — birinchi xabarda, vaqt chegarasi bilan.</li><li>Buzuq birinchi xabar — 1008, server yiqilmaydi.</li><li>Tarqatish: <code>gather</code> + har mijozga <code>timeout</code>.</li><li>Ko'p worker — Redis Pub/Sub.</li><li>Keyingi dars: migratsiyalar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "\"Qoida buzildi\" WebSocket yopilish kodi?"
+  },
+  {
+   "q": "Vaqt chegarasi uchun kontekst menejeri? (<code>asyncio....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Token nega manzilda bo'lmasin?",
+   "options": [
+    "Uzun",
+    "Sekin",
+    "Taqiqlangan",
+    "Loglarda qoladi"
+   ]
+  },
+  {
+   "q": "Birinchi xabarni cheksiz kutish xavfi?",
+   "options": [
+    "Xato",
+    "Jim ulanishlar joy band qiladi",
+    "Yo'q",
+    "Tez"
+   ]
+  },
+  {
+   "q": "Sekin mijoz ketma-ket tarqatishda?",
+   "options": [
+    "O'zi kutadi",
+    "Uziladi",
+    "Farqi yo'q",
+    "Hammani kuttiradi"
+   ]
+  },
+  {
+   "q": "2 worker'da xabar?",
+   "options": [
+    "Xato",
+    "Yetadi",
+    "Ikki marta",
+    "Boshqa worker mijozlariga yetmaydi"
+   ]
+  },
+  {
+   "q": "Buzuq JSON kelsa?",
+   "options": [
+    "1008 bilan yopiladi",
+    "200",
+    "Server to'xtaydi",
+    "E'tiborsiz"
+   ]
+  }
+ ]
+}

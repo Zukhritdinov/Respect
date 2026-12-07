@@ -1,0 +1,62 @@
+{
+ "id": "107.4",
+ "topic": 107,
+ "title": "JWT: soxta tokenlarni rad etish",
+ "html": "<p>Token ichida faqat foydalanuvchi raqami (<code>sub</code>) va muddat (<code>exp</code>) bor (39-mavzu). Uni <b>hamma o'qiy oladi</b>, lekin kalitsiz o'zgartira olmaydi. Hujumchi nimalarni sinab ko'rishi mumkin? Hammasini o'zimiz sinaymiz:</p>\n<pre><span class=\"k\">import</span> jwt\n\nKALIT = <span class=\"s\">\"juda-uzun-va-maxfiy-kalit-kamida-32-belgi\"</span>\nKELAJAK = 9_999_999_999\n\n\n<span class=\"k\">def</span> kim(token: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">try</span>:\n        payload = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"sub\"</span>, <span class=\"s\">\"exp\"</span>]})\n        <span class=\"k\">return</span> <span class=\"s\">f\"foydalanuvchi {int(payload['sub'])}\"</span>\n    <span class=\"k\">except</span> (jwt.InvalidTokenError, <span class=\"t\">ValueError</span>) <span class=\"k\">as</span> e:\n        <span class=\"k\">return</span> <span class=\"s\">f\"401 ({type(e).__name__})\"</span>\n\n\ntogri = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"1\"</span>, <span class=\"s\">\"exp\"</span>: KELAJAK}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)\nbosh, tana, imzo = togri.split(<span class=\"s\">\".\"</span>)\nboshqa_tana = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"2\"</span>, <span class=\"s\">\"exp\"</span>: KELAJAK}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>).split(<span class=\"s\">\".\"</span>)[1]\nsinovlar = {\n    <span class=\"s\">\"to'g'ri\"</span>: togri,\n    <span class=\"s\">\"muddati o'tgan\"</span>: jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"1\"</span>, <span class=\"s\">\"exp\"</span>: 1}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>),\n    <span class=\"s\">\"boshqa kalit\"</span>: jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"1\"</span>, <span class=\"s\">\"exp\"</span>: KELAJAK}, <span class=\"s\">\"hujumchining-uzun-kaliti-32-belgidan-kop\"</span>, algorithm=<span class=\"s\">\"HS256\"</span>),\n    <span class=\"s\">\"ichi almashtirilgan\"</span>: <span class=\"s\">f\"{bosh}.{boshqa_tana}.{imzo}\"</span>,\n    <span class=\"s\">\"imzosiz (alg=none)\"</span>: jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"1\"</span>, <span class=\"s\">\"exp\"</span>: KELAJAK}, <span class=\"k\">None</span>, algorithm=<span class=\"s\">\"none\"</span>),\n    <span class=\"s\">\"muddatsiz\"</span>: jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"1\"</span>}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>),\n    <span class=\"s\">\"sub son emas\"</span>: jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"admin\"</span>, <span class=\"s\">\"exp\"</span>: KELAJAK}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>),\n}\n<span class=\"k\">for</span> nom, t <span class=\"k\">in</span> sinovlar.items():\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{nom}: {kim(t)}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"kalitsiz ham o'qiladi:\"</span>, jwt.decode(togri, options={<span class=\"s\">\"verify_signature\"</span>: <span class=\"k\">False</span>}))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>payload = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"sub\"</span>, <span class=\"s\">\"exp\"</span>]})</code></td><td><code>algorithms</code> — ro'yxatni <b>server</b> belgilaydi: shuning uchun <code>alg=none</code> hiylasi ishlamaydi. <code>require</code> — muddatsiz token ham rad etiladi.</td></tr><tr><td>11</td><td><code><span class=\"k\">except</span> (jwt.InvalidTokenError, <span class=\"t\">ValueError</span>) <span class=\"k\">as</span> e:</code></td><td><code>ValueError</code> — <code>int(\"admin\")</code> uchun. Ushlamasak, soxta token 500 berardi.</td></tr><tr><td>22</td><td><code><span class=\"s\">\"ichi almashtirilgan\"</span>: <span class=\"s\">f\"{bosh}.{boshqa_tana}.{imzo}\"</span>,</code></td><td>Boshqa tokenning tanasi qo'yildi — imzo mos kelmaydi.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"kalitsiz ham o'qiladi:\"</span>, jwt.decode(togri, options={<span class=\"s\">\"verify_signature\"</span>: <span class=\"k\">False</span>}))</code></td><td>Token shifrlanmagan! Ichiga parol yoki shaxsiy ma'lumot yozmang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">to'g'ri: foydalanuvchi 1\nmuddati o'tgan: 401 (ExpiredSignatureError)\nboshqa kalit: 401 (InvalidSignatureError)\nichi almashtirilgan: 401 (InvalidSignatureError)\nimzosiz (alg=none): 401 (InvalidAlgorithmError)\nmuddatsiz: 401 (MissingRequiredClaimError)\nsub son emas: 401 (ValueError)\nkalitsiz ham o'qiladi: {'sub': '1', 'exp': 9999999999}</pre></details>\n<p>Token to'g'ri bo'lsa ham foydalanuvchi <b>o'chirilgan</b> bo'lishi mumkin — shuning uchun <code>get_current_user</code> uni bazadan qayta o'qiydi va topilmasa 401 qaytaradi.</p>\n<h3>Maxfiy kalit: standart qiymat bo'lmasin</h3>\n<p><code>os.getenv(\"SECRET_KEY\", \"dev-secret\")</code> — xavfli: serverda o'zgaruvchini unutsangiz, ilova <b>ishlayveradi</b>, kaliti esa GitHub'da yotadi. Kalitsiz ilova umuman ishga tushmasin (78-mavzu):</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> Field, SecretStr, ValidationError\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings\n\n\n<span class=\"k\">class</span> Settings(BaseSettings):\n    secret_key: SecretStr = Field(min_length=32)\n\n\n<span class=\"k\">for</span> qiymat <span class=\"k\">in</span> [{}, {<span class=\"s\">\"secret_key\"</span>: <span class=\"s\">\"qisqa\"</span>}, {<span class=\"s\">\"secret_key\"</span>: <span class=\"s\">\"x\"</span> * 40}]:\n    <span class=\"k\">try</span>:\n        s = Settings(**qiymat)\n        <span class=\"t\">print</span>(<span class=\"s\">\"ishga tushdi:\"</span>, s)\n    <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">\"to'xtadi:\"</span>, e.errors()[0][<span class=\"s\">\"type\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>secret_key: SecretStr = Field(min_length=32)</code></td><td>Standart qiymat yo'q — majburiy. <code>SecretStr</code> — logga tushsa ham yulduzcha ko'rinadi.</td></tr><tr><td>9</td><td><code><span class=\"k\">for</span> qiymat <span class=\"k\">in</span> [{}, {<span class=\"s\">\"secret_key\"</span>: <span class=\"s\">\"qisqa\"</span>}, {<span class=\"s\">\"secret_key\"</span>: <span class=\"s\">\"x\"</span> * 40}]:</code></td><td>Misolda qiymat to'g'ridan-to'g'ri berildi; haqiqatda <code>SECRET_KEY</code> muhit o'zgaruvchisidan yoki <code>.env</code> dan o'qiladi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"to'xtadi:\"</span>, e.errors()[0][<span class=\"s\">\"type\"</span>])</code></td><td>Server ishga tushishda to'xtagani — yaxshi: xatoni siz ko'rasiz, hujumchi emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">to'xtadi: missing\nto'xtadi: too_short\nishga tushdi: secret_key=SecretStr('**********')</pre></details>\n<pre class=\"shell\">python -c \"import secrets; print('SECRET_KEY=' + secrets.token_urlsafe(48))\"</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Chiqqan qatorni <code>.env</code> ga qo'ying va <code>.env</code> ni <code>.gitignore</code> ga yozing.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"107.4\"><div class=\"card\"><b>🧪 JWT laboratoriyasi</b> (bu sahifa ichida haqiqiy HMAC-SHA256 hisoblanadi, kalit: <code>dev-secret</code>)<br>\nsub (foydalanuvchi id): <input id=\"jw_s\" value=\"1\" size=\"4\" oninput=\"jwA()\"> amal qilish muddati (daqiqa): <input id=\"jw_e\" type=\"number\" value=\"30\" style=\"width:70px\" oninput=\"jwA()\"><br>\nTekshiruvchi kalit: <input id=\"jw_k\" value=\"dev-secret\" oninput=\"jwA()\"> Hujum: <select id=\"jw_t\" onchange=\"jwA()\"><option value=\"\">yo'q</option><option value=\"payload\">payload'ni o'zgartirish (sub=999)</option></select>\n<pre id=\"jw_o\" style=\"min-height:230px;white-space:pre-wrap;word-break:break-all\"></pre></div></div>\n<div data-sim=\"107.8\"><div id=\"bm8\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>algorithms=[...]</code> va <code>require=[\"sub\", \"exp\"]</code> — majburiy.</li><li>Har qanday buzuq token — 401, 500 emas.</li><li>Foydalanuvchini har so'rovda bazadan tekshiring.</li><li>Maxfiy kalitga standart qiymat bermang.</li><li>Keyingi dars: postlar va egalik.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Tokenda foydalanuvchi raqami saqlanadigan maydon?"
+  },
+  {
+   "q": "Maxfiy qiymatni logda yashiruvchi Pydantic turi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JWT ichini kalitsiz o'qish mumkinmi?",
+   "options": [
+    "Ha",
+    "Faqat HS256",
+    "Faqat server",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>alg=none</code> hiylasidan nima himoya qiladi?",
+   "options": [
+    "exp",
+    "HTTPS",
+    "algorithms ro'yxati",
+    "CORS"
+   ]
+  },
+  {
+   "q": "<code>sub</code> son emas bo'lsa va ushlanmasa?",
+   "options": [
+    "404",
+    "200",
+    "500",
+    "401"
+   ]
+  },
+  {
+   "q": "<code>SECRET_KEY</code> unutilsa yaxshi xatti-harakat?",
+   "options": [
+    "Ogohlantirish",
+    "Tasodifiy kalit har so'rovda",
+    "Ilova ishga tushmaydi",
+    "Standart kalit"
+   ]
+  },
+  {
+   "q": "Token to'g'ri, foydalanuvchi o'chirilgan?",
+   "options": [
+    "500",
+    "200",
+    "409",
+    "401"
+   ]
+  }
+ ]
+}

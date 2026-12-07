@@ -1,0 +1,56 @@
+{
+ "id": "15.2",
+ "topic": 15,
+ "title": "forEach metodi",
+ "html": "<div class=\"theory\"><p><code>arr.forEach(callback)</code> har bir element uchun callback'ni chaqiradi, lekin <b>hech narsa qaytarmaydi</b>. Bu <code>for-of</code> siklining metod ko'rinishi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Elementlarni chiqarish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>];\narr.forEach(<span class=\"k\">function</span>(elem, i) {\n  console.log(i, elem);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;];\\narr.forEach(function(elem, i) {\\n  console.log(i, elem);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>forEach</code> bilan massiv elementlari kvadratlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>];\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\narr.forEach(elem =&gt; {\n  sum += elem ** <span class=\"n\">2</span>;\n});\nconsole.log(sum);   <span class=\"c\">// 30</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4];\\nlet sum = 0;\\narr.forEach(elem =&gt; {\\n  sum += elem ** 2;\\n});\\nconsole.log(sum);   // 30&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>forEach</code> nima qaytaradi?",
+   "options": [
+    "<code>undefined</code> (hech narsa)",
+    "Asl massiv",
+    "Uzunlik",
+    "Yangi massiv"
+   ]
+  },
+  {
+   "q": "forEach qaysi siklning metod ko'rinishi?",
+   "options": [
+    "<code>for-in</code> obyekt uchun",
+    "<code>while</code>",
+    "<code>do-while</code>",
+    "<code>for-of</code>"
+   ]
+  },
+  {
+   "q": "<code>let s = 0; [1, 2, 3, 4].forEach(e =&gt; { s += e ** 2; });</code> — s?",
+   "options": [
+    "10",
+    "16",
+    "30",
+    "100"
+   ]
+  },
+  {
+   "q": "<code>let r = [1, 2].forEach(e =&gt; e * 2);</code> — r?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>[2, 4]</code>",
+    "<code>[1, 2]</code>",
+    "6"
+   ]
+  },
+  {
+   "q": "Yangi massiv kerak bo'lsa qaysi biri to'g'ri?",
+   "options": [
+    "<code>forEach</code>",
+    "Ikkalasi bir xil",
+    "Hech qaysi",
+    "<code>map</code>"
+   ]
+  }
+ ],
+ "source_n": 281
+}

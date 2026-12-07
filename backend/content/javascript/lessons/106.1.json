@@ -1,0 +1,74 @@
+{
+ "id": "106.1",
+ "topic": 106,
+ "title": "Hodisa va ishlovchi",
+ "html": "<p>Sahifa jonli bo'lishi uchun u foydalanuvchining harakatiga <b>javob</b> berishi kerak. Tugma bosildi, matn yozildi, sahifa aylantirildi — bularning har biri <b>hodisa</b> (event). Hodisaga javob beradigan funksiya — <b>ishlovchi</b> (handler).</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Eshik qo'ng'irog'i: qo'ng'iroq chalinishi — hodisa, eshikni ochishga borishingiz — ishlovchi. Siz qo'ng'iroqni kutib turmaysiz, ishingizni qilaverasiz.</div>\n<table><thead><tr><th>Guruh</th><th>Hodisalar</th></tr></thead><tbody><tr><td>Sichqoncha</td><td><code>click</code>, <code>contextmenu</code>, <code>mouseover</code>, <code>mousemove</code></td></tr><tr><td>Klaviatura</td><td><code>keydown</code>, <code>keyup</code></td></tr><tr><td>Forma</td><td><code>submit</code>, <code>input</code>, <code>change</code>, <code>focus</code></td></tr><tr><td>Hujjat</td><td><code>DOMContentLoaded</code>, <code>load</code>, <code>scroll</code></td></tr></tbody></table>\n<h2>Uch xil biriktirish</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;button id=\"a\"&gt;A&lt;/button&gt;\n&lt;button id=\"b\"&gt;B&lt;/button&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> a = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#a\"</span>);\n<span class=\"k\">const</span> b = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#b\"</span>);\n\na.onclick = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"a: birinchi\"</span>);\na.onclick = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"a: ikkinchi\"</span>);\n\nb.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"b: birinchi\"</span>));\nb.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"b: ikkinchi\"</span>));\n\na.click();\nb.click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>a.onclick = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"a: birinchi\"</span>);</code></td><td>Xossa orqali: elementning <code>onclick</code> iga funksiya beriladi.</td></tr><tr><td>5</td><td><code>a.onclick = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"a: ikkinchi\"</span>);</code></td><td>Xossa bitta — ikkinchisi birinchisini <b>o'chirib</b> yubordi.</td></tr><tr><td>7</td><td><code>b.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"b: birinchi\"</span>));</code></td><td><code>addEventListener</code> bilan bir hodisaga istagancha ishlovchi qo'shiladi. Odatda shuni ishlating.</td></tr><tr><td>10</td><td><code>a.click();</code></td><td><code>click()</code> — bosishni kod orqali taqlid qilish. Test uchun qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">a: ikkinchi\nb: birinchi\nb: ikkinchi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button id=\\&quot;a\\&quot;&gt;A&lt;/button&gt;\\n&lt;button id=\\&quot;b\\&quot;&gt;B&lt;/button&gt;&quot;, &quot;js&quot;: &quot;const a = document.querySelector(\\&quot;#a\\&quot;);\\nconst b = document.querySelector(\\&quot;#b\\&quot;);\\n\\na.onclick = () =&gt; console.log(\\&quot;a: birinchi\\&quot;);\\na.onclick = () =&gt; console.log(\\&quot;a: ikkinchi\\&quot;);\\n\\nb.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;b: birinchi\\&quot;));\\nb.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;b: ikkinchi\\&quot;));\\n\\na.click();\\nb.click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<p>Uchinchi yo'l — HTML ichida yozish: <code>&lt;button onclick=\"salom()\"&gt;</code>. Kichik sinov uchun yaraydi, lekin kod va belgilash aralashib ketadi, shuning uchun haqiqiy loyihada ishlatilmaydi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Funksiyaning <b>o'zini</b> bering, chaqiruvini emas: <code>addEventListener(\"click\", salom)</code> — to'g'ri; <code>addEventListener(\"click\", salom())</code> — funksiya darrov bajariladi va natijasi (<code>undefined</code>) beriladi.</div>\n<h2>Hodisa obyekti</h2>\n<p>Brauzer ishlovchiga <b>hodisa obyektini</b> beradi: nima bo'ldi, qayerda, qaysi tugma bilan.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;button&gt;Bos&lt;/button&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> tugma = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>);\n\ntugma.addEventListener(<span class=\"s\">\"click\"</span>, <span class=\"k\">function</span> (hodisa) {\n  <span class=\"t\">console</span>.log(hodisa.type, hodisa.currentTarget === tugma, <span class=\"k\">this</span> === tugma);\n  <span class=\"t\">console</span>.log(hodisa.isTrusted);\n});\ntugma.addEventListener(<span class=\"s\">\"click\"</span>, (hodisa) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"strelka:\"</span>, <span class=\"k\">this</span> === <span class=\"k\">undefined</span> || <span class=\"k\">this</span> === <span class=\"t\">window</span>));\n\ntugma.click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>tugma.addEventListener(<span class=\"s\">\"click\"</span>, <span class=\"k\">function</span> (hodisa) {</code></td><td>Parametr nomi ixtiyoriy: <code>e</code>, <code>event</code>, <code>hodisa</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(hodisa.type, hodisa.currentTarget === tugma, <span class=\"k\">this</span> === tugma);</code></td><td><code>type</code> — hodisa turi, <code>currentTarget</code> — ishlovchi turgan element. Oddiy funksiyada <code>this</code> ham o'sha element.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(hodisa.isTrusted);</code></td><td><code>isTrusted</code> — haqiqiy foydalanuvchi harakatimi? Kod bilan bosilgani uchun <code>false</code>.</td></tr><tr><td>7</td><td><code>tugma.addEventListener(<span class=\"s\">\"click\"</span>, (hodisa) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"strelka:\"</span>, <span class=\"k\">this</span> === <span class=\"k\">undefined</span> || <span class=\"k\">this</span> === <span class=\"t\">window</span>));</code></td><td>Strelkali funksiyaning o'z <code>this</code> i yo'q — <code>currentTarget</code> ni ishlating.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">click true true\nfalse\nstrelka: true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button&gt;Bos&lt;/button&gt;&quot;, &quot;js&quot;: &quot;const tugma = document.querySelector(\\&quot;button\\&quot;);\\n\\ntugma.addEventListener(\\&quot;click\\&quot;, function (hodisa) {\\n  console.log(hodisa.type, hodisa.currentTarget === tugma, this === tugma);\\n  console.log(hodisa.isTrusted);\\n});\\ntugma.addEventListener(\\&quot;click\\&quot;, (hodisa) =&gt; console.log(\\&quot;strelka:\\&quot;, this === undefined || this === window));\\n\\ntugma.click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Olib tashlash va sozlamalar</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;button&gt;Bos&lt;/button&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> t = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>);\n<span class=\"k\">let</span> soni = 0;\n\n<span class=\"k\">function</span> sanash() {\n  soni++;\n}\nt.addEventListener(<span class=\"s\">\"click\"</span>, sanash);\nt.click();\nt.removeEventListener(<span class=\"s\">\"click\"</span>, sanash);\nt.click();\n<span class=\"t\">console</span>.log(<span class=\"s\">\"sanash:\"</span>, soni);\n\nt.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"faqat bir marta\"</span>), { once: <span class=\"k\">true</span> });\nt.click();\nt.click();\n\n<span class=\"k\">const</span> boshqaruv = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();\nt.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"signal bilan\"</span>), { signal: boshqaruv.signal });\nt.click();\nboshqaruv.abort();\nt.click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>t.removeEventListener(<span class=\"s\">\"click\"</span>, sanash);</code></td><td>O'chirish uchun <b>aynan o'sha</b> funksiya beriladi. Nomsiz funksiyani o'chirib bo'lmaydi.</td></tr><tr><td>13</td><td><code>t.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"faqat bir marta\"</span>), { once: <span class=\"k\">true</span> });</code></td><td><code>once: true</code> — bir marta ishlab, o'zi o'chadi.</td></tr><tr><td>17</td><td><code><span class=\"k\">const</span> boshqaruv = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();</code></td><td><code>AbortController</code> bilan bir nechta ishlovchini <b>birdan</b> o'chirish mumkin — nomsiz bo'lsa ham.</td></tr><tr><td>20</td><td><code>boshqaruv.abort();</code></td><td>Shu signalga bog'langan hamma ishlovchilar o'chdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sanash: 1\nfaqat bir marta\nsignal bilan</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button&gt;Bos&lt;/button&gt;&quot;, &quot;js&quot;: &quot;const t = document.querySelector(\\&quot;button\\&quot;);\\nlet soni = 0;\\n\\nfunction sanash() {\\n  soni++;\\n}\\nt.addEventListener(\\&quot;click\\&quot;, sanash);\\nt.click();\\nt.removeEventListener(\\&quot;click\\&quot;, sanash);\\nt.click();\\nconsole.log(\\&quot;sanash:\\&quot;, soni);\\n\\nt.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;faqat bir marta\\&quot;), { once: true });\\nt.click();\\nt.click();\\n\\nconst boshqaruv = new AbortController();\\nt.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;signal bilan\\&quot;), { signal: boshqaruv.signal });\\nt.click();\\nboshqaruv.abort();\\nt.click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Hodisa — nima bo'lgani, ishlovchi — javob beruvchi funksiya.</li><li><code>addEventListener(tur, funksiya)</code> — ko'p ishlovchi; <code>onclick</code> — faqat bitta.</li><li>Hodisa obyekti: <code>type</code>, <code>currentTarget</code>, <code>isTrusted</code>.</li><li><code>removeEventListener</code>, <code>{once: true}</code>, <code>{signal}</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ishlovchi qo'shuvchi metod nomi?"
+  },
+  {
+   "q": "Ishlovchi bir marta ishlab o'chishi uchun parametr: <code>{____: true}</code>"
+  },
+  {
+   "q": "Ishlovchi turgan elementni beruvchi hodisa xossasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>el.onclick</code> ga ikki marta funksiya berilsa?",
+   "options": [
+    "Faqat oxirgisi qoladi",
+    "Xato",
+    "Birinchisi qoladi",
+    "Ikkalasi ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>addEventListener(\"click\", f())</code> xatosi?",
+   "options": [
+    "SyntaxError",
+    "f darrov bajariladi",
+    "Hech narsa",
+    "Ikki marta ishlaydi"
+   ]
+  },
+  {
+   "q": "Nomsiz funksiyani o'chirish?",
+   "options": [
+    "signal bilan",
+    "onclick = null",
+    "Mumkin emas",
+    "removeEventListener bilan"
+   ]
+  },
+  {
+   "q": "Kod bilan <code>el.click()</code> qilinsa <code>isTrusted</code>?",
+   "options": [
+    "false",
+    "undefined",
+    "null",
+    "true"
+   ]
+  },
+  {
+   "q": "Strelkali ishlovchida <code>this</code>?",
+   "options": [
+    "null doim",
+    "Element emas",
+    "hodisa",
+    "Element"
+   ]
+  },
+  {
+   "q": "HTML ichida <code>onclick=\"...\"</code>?",
+   "options": [
+    "Ishlamaydi",
+    "Majburiy",
+    "Haqiqiy loyihada ishlatilmaydi",
+    "Eng yaxshisi"
+   ]
+  }
+ ]
+}

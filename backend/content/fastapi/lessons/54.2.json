@@ -1,0 +1,62 @@
+{
+ "id": "54.2",
+ "topic": 54,
+ "title": "Docstring'ni kesish va openapi_extra, mavzu xulosasi",
+ "html": "<p>27-mavzuda docstring hujjatdagi tavsifga aylanishini ko'rdik. Lekin docstring'da ko'pincha faqat dasturchilar uchun yozilgan qism bo'ladi (parametrlar, ichki eslatmalar). <code>\\f</code> (form feed) belgisidan keyingi hammasi hujjatga tushmaydi. <code>openapi_extra</code> esa endpoint sxemasiga istalgan qo'shimcha ma'lumotni qo'shadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.post(\n    <span class=\"s\">\"/tolov\"</span>,\n    openapi_extra={<span class=\"s\">\"x-narx-darajasi\"</span>: <span class=\"s\">\"premium\"</span>, <span class=\"s\">\"x-cheklov\"</span>: {<span class=\"s\">\"daqiqada\"</span>: 10}},\n)\n<span class=\"k\">def</span> tolov():\n    <span class=\"s\">\"\"\"To'lovni amalga oshiradi.\n\n    Bir daqiqada 10 tadan ko'p so'rov qabul qilinmaydi.\n    \\f\n    Ichki eslatma: provayder javob bermasa, 3 marta qayta urinadi.\n    \"\"\"</span>\n    <span class=\"k\">return</span> {<span class=\"s\">\"ok\"</span>: <span class=\"k\">True</span>}\n\n\nop = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/tolov\"</span>][<span class=\"s\">\"post\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">repr</span>(op[<span class=\"s\">\"description\"</span>]))\n<span class=\"t\">print</span>(op[<span class=\"s\">\"x-narx-darajasi\"</span>], op[<span class=\"s\">\"x-cheklov\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>openapi_extra={<span class=\"s\">\"x-narx-darajasi\"</span>: <span class=\"s\">\"premium\"</span>, <span class=\"s\">\"x-cheklov\"</span>: {<span class=\"s\">\"daqiqada\"</span>: 10}},</code></td><td><code>openapi_extra</code> lug'ati endpoint sxemasiga to'g'ridan-to'g'ri qo'shiladi. Standartda yo'q maydonlar <code>x-</code> bilan boshlanadi (OpenAPI kengaytmalari).</td></tr><tr><td>15</td><td><code>\\f</code></td><td><code>\\f</code> — shu yerdan keyingi matn hujjatga tushmaydi, lekin kodda dasturchi uchun qoladi.</td></tr><tr><td>22</td><td><code><span class=\"t\">print</span>(<span class=\"t\">repr</span>(op[<span class=\"s\">\"description\"</span>]))</code></td><td>Tavsifda faqat <code>\\f</code> gacha bo'lgan qism.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">\"To'lovni amalga oshiradi.\\n\\nBir daqiqada 10 tadan ko'p so'rov qabul qilinmaydi.\"\npremium {'daqiqada': 10}</pre></details>\n<p><code>openapi_extra</code> bilan hatto so'rov tanasi sxemasini ham qo'lda yozish mumkin — masalan, endpoint tanani o'zi o'qiganda (<code>await request.body()</code>, 65-mavzu) va FastAPI uning tuzilishini bilmaganda. Lekin bu kamdan-kam kerak: odatda Pydantic modeli sxemani o'zi yasaydi.</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Sozlama</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>operation_id=\"...\"</code></td><td>Endpoint'ning noyob OpenAPI nomi</td></tr><tr><td><code>generate_unique_id_function=f</code></td><td>Nom yasash qoidasi (ilova/router)</td></tr><tr><td>docstring'da <code>\\f</code></td><td>Undan keyingi qism hujjatga tushmaydi</td></tr><tr><td><code>openapi_extra={...}</code></td><td>Sxemaga qo'shimcha maydonlar (<code>x-...</code>)</td></tr><tr><td><code>include_in_schema=False</code></td><td>Hujjatdan yashirish (27-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"54.2\"><div class=\"card\"><b>🧪 Simulyator 2 — YAML endpoint.</b> Soddalashtirilgan YAML (faqat <code>name:</code> va <code>tags: [a, b]</code>) yozing:<br>\n<textarea id=\"oy_t\" rows=\"3\" style=\"width:100%\" oninput=\"opB()\">name: Portal Gun\ntags: [sci-fi, gadget]</textarea>\n<pre id=\"oy_o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Docstring'dagi <code>\\f</code> dan keyingi matn hujjatga chiqmaydi.</li><li><code>openapi_extra</code> — endpoint sxemasiga qo'lda qo'shimcha; kengaytmalar <code>x-</code> bilan.</li><li>Keyingi mavzu: bitta endpoint'dan turli status kodlar qaytarish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Docstring'ning hujjatga tushmaydigan qismini ajratuvchi belgi?"
+  },
+  {
+   "q": "OpenAPI kengaytma maydonlari qaysi prefiks bilan boshlanadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\\f</code> dan keyingi docstring qismi?",
+   "options": [
+    "Qalin bo'ladi",
+    "Hujjatga tushmaydi",
+    "summary bo'ladi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>openapi_extra</code> ishlashga ta'sir qiladimi?",
+   "options": [
+    "Ha",
+    "Faqat POST",
+    "Yo'q, faqat sxema",
+    "Tekshiruv qo'shadi"
+   ]
+  },
+  {
+   "q": "Standartda yo'q OpenAPI maydon nomi?",
+   "options": [
+    "custom- bilan",
+    "_ bilan",
+    "Istalgan",
+    "x- bilan boshlanadi"
+   ]
+  },
+  {
+   "q": "Tana sxemasini qo'lda yozish qachon kerak?",
+   "options": [
+    "Har doim",
+    "Faqat GET'da",
+    "Hech qachon",
+    "Tana Pydantic'siz o'qilganda"
+   ]
+  },
+  {
+   "q": "Ichki eslatmani hujjatdan yashirish?",
+   "options": [
+    "tags",
+    "deprecated",
+    "include_in_schema",
+    "\\f dan keyin yozish"
+   ]
+  }
+ ]
+}

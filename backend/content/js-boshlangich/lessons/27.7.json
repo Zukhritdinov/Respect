@@ -1,0 +1,56 @@
+{
+ "id": "27.7",
+ "topic": 27,
+ "title": "Standart amalni bekor qilish",
+ "html": "<div class=\"theory\"><p><code>event.preventDefault()</code> brauzerning standart amalini bekor qiladi: havolaga o'tish, formani yuborish, checkbox belgilash va h.k.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Havola ishlamaydi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"https://code.mu\"</span> <span class=\"t\">id</span>=<span class=\"s\">\"link\"</span><span class=\"k\">&gt;</span>code.mu ga o'tish<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#link'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  event.preventDefault();        <span class=\"c\">// o'tish bekor qilindi</span>\n  console.log(<span class=\"s\">\"o'tish to'xtatildi: \"</span> + <span class=\"k\">this</span>.href);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;a href=\\&quot;https://code.mu\\&quot; id=\\&quot;link\\&quot;&gt;code.mu ga o&#x27;tish&lt;/a&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#link&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  event.preventDefault();        // o&#x27;tish bekor qilindi\\n  console.log(\\&quot;o&#x27;tish to&#x27;xtatildi: \\&quot; + this.href);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Forma yuborilganda sahifa yangilanmasin, input qiymati konsolga chiqsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;form</span> <span class=\"t\">id</span>=<span class=\"s\">\"form\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;input</span> <span class=\"t\">name</span>=<span class=\"s\">\"name\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"Ali\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>Yuborish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/form</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#form'</span>).addEventListener(<span class=\"s\">'submit'</span>, <span class=\"k\">function</span>(event) {\n  event.preventDefault();\n  console.log(<span class=\"k\">this</span>.elements.name.value);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;form id=\\&quot;form\\&quot;&gt;\\n  &lt;input name=\\&quot;name\\&quot; value=\\&quot;Ali\\&quot;&gt;\\n  &lt;button&gt;Yuborish&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#form&#x27;).addEventListener(&#x27;submit&#x27;, function(event) {\\n  event.preventDefault();\\n  console.log(this.elements.name.value);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>event.preventDefault()</code> nima qiladi?",
+   "options": [
+    "Ko'tarilishni to'xtatadi",
+    "Ishlovchini uzadi",
+    "Brauzerning standart amalini bekor qiladi",
+    "Sahifani yangilaydi"
+   ]
+  },
+  {
+   "q": "Havolada preventDefault?",
+   "options": [
+    "Xato",
+    "O'tish bo'lmaydi",
+    "Ikki marta o'tadi",
+    "Havola o'chadi"
+   ]
+  },
+  {
+   "q": "Formada submit hodisasida preventDefault?",
+   "options": [
+    "Ikki marta yuboriladi",
+    "Xato",
+    "Forma yuborilmaydi (sahifa yangilanmaydi)",
+    "Forma tozalanadi"
+   ]
+  },
+  {
+   "q": "Checkbox click da preventDefault?",
+   "options": [
+    "Checkbox o'chadi",
+    "Belgi qo'yiladi",
+    "Belgi o'zgarmaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "preventDefault ishlovchining qolgan kodini to'xtatadimi?",
+   "options": [
+    "Ha",
+    "Ba'zan",
+    "Yo'q",
+    "Faqat return bilan"
+   ]
+  }
+ ],
+ "source_n": 422
+}

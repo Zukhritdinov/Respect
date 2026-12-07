@@ -1,0 +1,56 @@
+{
+ "id": "13.2",
+ "topic": 13,
+ "title": "Natijani o'zgaruvchiga yozish",
+ "html": "<div class=\"theory\"><p>IIFE natijasini o'zgaruvchiga yozish mumkin: <code>let res = (function() { return 1; })();</code> — <code>res</code> ga funksiya emas, uning <b>natijasi</b> yoziladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Natija</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> res = (<span class=\"k\">function</span>() {\n  <span class=\"k\">return</span> <span class=\"n\">2</span> + <span class=\"n\">3</span>;\n})();\nconsole.log(res);   <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let res = (function() {\\n  return 2 + 3;\\n})();\\nconsole.log(res);   // 5&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"k\">function</span>() { <span class=\"k\">return</span> <span class=\"n\">1</span>; };\n<span class=\"k\">let</span> b = <span class=\"k\">function</span>() { <span class=\"k\">return</span> <span class=\"n\">1</span>; }();\nconsole.log(<span class=\"k\">typeof</span> a, <span class=\"k\">typeof</span> b);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = function() { return 1; };\\nlet b = function() { return 1; }();\\nconsole.log(typeof a, typeof b);&quot;}\"></div>\n</div>\n<div class=\"note\"><code>'function' 'number'</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let res = (function() { return 2 + 3; })();</code> — res?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>'2+3'</code>",
+    "Funksiya",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>let a = function() { return 1; };</code> — <code>typeof a</code>?",
+   "options": [
+    "<code>'number'</code>",
+    "<code>'undefined'</code>",
+    "<code>'object'</code>",
+    "<code>'function'</code>"
+   ]
+  },
+  {
+   "q": "<code>let b = function() { return 1; }();</code> — <code>typeof b</code>?",
+   "options": [
+    "<code>'function'</code>",
+    "<code>'undefined'</code>",
+    "Xato",
+    "<code>'number'</code>"
+   ]
+  },
+  {
+   "q": "IIFE natijasini saqlash mumkinmi?",
+   "options": [
+    "Ha, o'zgaruvchiga yozib",
+    "Faqat massivga",
+    "Faqat global",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "IIFE <code>return</code> qilmasa, <code>let r = (function() {})();</code> — r?",
+   "options": [
+    "0",
+    "Xato",
+    "Funksiya",
+    "<code>undefined</code>"
+   ]
+  }
+ ],
+ "source_n": 266
+}

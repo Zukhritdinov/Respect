@@ -1,0 +1,74 @@
+{
+ "id": "36.1",
+ "topic": 36,
+ "title": "Token qanday ishlaydi va OAuth2PasswordBearer",
+ "html": "<p>Xavfsizlikda ikki savol bor: <b>autentifikatsiya</b> — \"siz kimsiz?\" va <b>avtorizatsiya</b> — \"sizga bu mumkinmi?\". Har so'rovda login va parol yuborish xavfli va noqulay. Shuning uchun keng tarqalgan usul — <b>token</b>:</p>\n<ol><li>Mijoz login va parolni bir marta maxsus manzilga (masalan, <code>/token</code>) yuboradi.</li><li>Server ularni tekshiradi va <b>token</b> — uzun maxfiy matn qaytaradi.</li><li>Keyingi har bir so'rovda mijoz tokenni <code>Authorization: Bearer &lt;token&gt;</code> header'ida yuboradi.</li><li>Server tokenni tekshirib, foydalanuvchini aniqlaydi.</li></ol>\n<p>Bu sxema OAuth2 standartidagi <b>password</b> oqimi deyiladi. FastAPI'da 3–4-qadamlar uchun tayyor vosita bor — <code>OAuth2PasswordBearer</code>. U 31.2-darsdagi kabi sozlanadigan bog'liqlik: header'dan tokenni ajratib beradi yoki 401 qaytaradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer\n\napp = FastAPI()\n\noauth2_sxema = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>)\n\n\n@app.get(<span class=\"s\">\"/kurslarim\"</span>)\n<span class=\"k\">def</span> kurslarim(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"token\"</span>: token}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>oauth2_sxema = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>)</code></td><td><code>tokenUrl=\"token\"</code> — mijoz tokenni qayerdan olishini bildiradi (38-mavzuda shu manzilni yozamiz). Bu yerda u faqat hujjat uchun, endpoint yaratmaydi.</td></tr><tr><td>12</td><td><code><span class=\"k\">def</span> kurslarim(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]):</code></td><td>Bog'liqlik <code>Authorization</code> header'ini o'qiydi, <code>Bearer</code> so'zini olib tashlaydi va qolgan token matnini beradi.</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"token\"</span>: token}</code></td><td>Diqqat: token hali <b>tekshirilmagan</b> — bu shunchaki mijoz yuborgan matn. Uni tekshirish — 37-mavzu.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kurslarim\n← 401\n  www-authenticate: Bearer\n{\"detail\": \"Not authenticated\"}\n\n→ GET /kurslarim\n  Authorization: Basic YXppejoxMjM=\n← 401\n{\"detail\": \"Not authenticated\"}\n\n→ GET /kurslarim\n  Authorization: Bearer abc123\n← 200\n{\"token\": \"abc123\"}</pre></details>\n<p>Header bo'lmasa yoki u <code>Bearer</code> bilan boshlanmasa — 401 va <code>WWW-Authenticate: Bearer</code> header'i. Bu header standart talabi: u mijozga \"bu yerga Bearer token bilan kirish kerak\" deb aytadi. Endpoint funksiyasi bunday so'rovlarda umuman chaqirilmaydi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Token parolga teng: kim uni qo'lga kiritsa, o'sha foydalanuvchi nomidan ishlaydi. Shuning uchun tokenli API faqat <b>HTTPS</b> orqali ishlashi shart, tokenni esa URL'da (<code>?token=...</code>) yubormang — u server loglari va brauzer tarixida qoladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"36.1\"><div class=\"card\"><b>🎬 Animatsiya:</b> <div id=\"s1s\"></div></div></div>\n<div data-sim=\"36.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/</code> — Authorization header:\n<input id=\"s2h\" value=\"Bearer foobar\" style=\"width:220px\" oninput=\"sc1()\">\n<div class=\"chips\"><span onclick=\"$('#s2h').value='';sc1()\">header yo'q</span><span onclick=\"$('#s2h').value='Basic abc123';sc1()\">Basic abc123</span><span onclick=\"$('#s2h').value='Bearer';sc1()\">Bearer (tokensiz)</span><span onclick=\"$('#s2h').value='Bearer eyJhbGci.abc.def';sc1()\">JWT ko'rinishida</span></div>\n<pre id=\"s2o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Autentifikatsiya — kimligini aniqlash, avtorizatsiya — ruxsatni tekshirish.</li><li>Token oqimi: login/parol → token → har so'rovda <code>Authorization: Bearer &lt;token&gt;</code>.</li><li><code>OAuth2PasswordBearer(tokenUrl=...)</code> tokenni header'dan oladi; yo'q bo'lsa 401 + <code>WWW-Authenticate: Bearer</code>.</li><li>Bog'liqlik tokenni tekshirmaydi — faqat ajratib beradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Token yuboriladigan HTTP header nomi?"
+  },
+  {
+   "q": "<code>Authorization</code> header'ida token oldidan yoziladigan so'z?"
+  },
+  {
+   "q": "Token yo'q bo'lsa <code>OAuth2PasswordBearer</code> qaysi status kodni qaytaradi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Autentifikatsiya nima?",
+   "options": [
+    "Ro'yxatdan o'tish",
+    "Ruxsatni tekshirish",
+    "Foydalanuvchi kimligini aniqlash",
+    "Shifrlash"
+   ]
+  },
+  {
+   "q": "Avtorizatsiya nima?",
+   "options": [
+    "Token yaratish",
+    "Ruxsatni tekshirish",
+    "Kimligini aniqlash",
+    "Parol tiklash"
+   ]
+  },
+  {
+   "q": "<code>OAuth2PasswordBearer</code> tokenni tekshiradimi?",
+   "options": [
+    "JWT ni ochadi",
+    "Ha, to'liq",
+    "Yo'q, faqat header'dan ajratib beradi",
+    "Bazadan qidiradi"
+   ]
+  },
+  {
+   "q": "<code>tokenUrl=\"token\"</code> endpoint yaratadimi?",
+   "options": [
+    "Ha",
+    "Faqat /docs da",
+    "Faqat POST",
+    "Yo'q, faqat hujjat uchun"
+   ]
+  },
+  {
+   "q": "<code>Authorization: Basic ...</code> yuborilsa?",
+   "options": [
+    "403",
+    "200",
+    "422",
+    "401"
+   ]
+  },
+  {
+   "q": "Tokenni URL'da yuborish nega yomon?",
+   "options": [
+    "Sekin",
+    "Uzun",
+    "Loglar va brauzer tarixida qoladi",
+    "Ishlamaydi"
+   ]
+  }
+ ]
+}

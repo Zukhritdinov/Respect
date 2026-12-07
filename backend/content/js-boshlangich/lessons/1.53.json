@@ -1,0 +1,56 @@
+{
+ "id": "1.53",
+ "topic": 1,
+ "title": "Satrlarning o'zgarmasligi",
+ "html": "<div class=\"theory\">\n<p>Satr ichidagi belgini <b>o'zgartirib bo'lmaydi</b>: <code>str[0] = 'x'</code> hech narsa qilmaydi (qat'iy rejimda xato beradi). Satrni o'zgartirish uchun <b>yangi satr</b> tuzib, o'zgaruvchiga qayta yozish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Belgi o'zgarmaydi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'abc'</span>;\nstr[<span class=\"n\">0</span>] = <span class=\"s\">'x'</span>;         <span class=\"c\">// ishlamaydi</span>\nconsole.log(str);     <span class=\"c\">// 'abc'</span>\nstr = <span class=\"s\">'x'</span> + str[<span class=\"n\">1</span>] + str[<span class=\"n\">2</span>];  <span class=\"c\">// yangi satr tuzamiz</span>\nconsole.log(str);     <span class=\"c\">// 'xbc'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;abc&#x27;;\\nstr[0] = &#x27;x&#x27;;         // ishlamaydi\\nconsole.log(str);     // &#x27;abc&#x27;\\nstr = &#x27;x&#x27; + str[1] + str[2];  // yangi satr tuzamiz\\nconsole.log(str);     // &#x27;xbc&#x27;&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let str = 'abc'; str[0] = 'x'; console.log(str);</code> nima chiqaradi?",
+   "options": [
+    "'xbc'",
+    "'abc'",
+    "Xato (oddiy rejimda)",
+    "'x'"
+   ]
+  },
+  {
+   "q": "Satrni o'zgartirish uchun nima qilish kerak?",
+   "options": [
+    "length ni o'zgartirish",
+    "Indeks orqali belgi yozish",
+    "Yangi satr tuzib, o'zgaruvchiga qayta yozish",
+    "Bunday qilib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "Qat'iy rejimda <code>str[0] = 'x'</code> nima qiladi?",
+   "options": [
+    "Satr boshiga x qo'shadi",
+    "Belgini almashtiradi",
+    "Satrni o'chiradi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>let s = 'abc'; s = 'x' + s[1] + s[2];</code> dan keyin s?",
+   "options": [
+    "'abc'",
+    "'xbc'",
+    "'x'",
+    "'xabc'"
+   ]
+  },
+  {
+   "q": "\"Satrlar o'zgarmas\" iborasining ma'nosi?",
+   "options": [
+    "Satr uzunligi doim 0",
+    "Satrli o'zgaruvchiga yangi qiymat yozib bo'lmaydi",
+    "Satr ichidagi belgilarni joyida o'zgartirib bo'lmaydi",
+    "Satrni ulab bo'lmaydi"
+   ]
+  }
+ ],
+ "source_n": 52
+}

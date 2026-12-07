@@ -1,0 +1,56 @@
+{
+ "id": "1.10",
+ "topic": 1,
+ "title": "Qat'iy rejim (use strict)",
+ "html": "<div class=\"theory\">\n<p>Zamonaviy JavaScript da skriptning birinchi qatoriga <code>\"use strict\";</code> yoziladi. Bu <b>qat'iy rejim</b>ni yoqadi: brauzer zamonaviy qoidalarni qo'llaydi va ko'p xatolarni e'tiborsiz qoldirmasdan ko'rsatadi.</p>\n<p>Keyingi misollarda u yozilmaydi, lekin o'z loyihalaringizda doim yoqing.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qat'iy rejim xatoni ko'rsatadi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"s\">\"use strict\"</span>;       <span class=\"c\">// birinchi qator — qat'iy rejim yoqildi</span>\nalert(<span class=\"s\">'text!'</span>);     <span class=\"c\">// oddiy kod</span>\n\nx = <span class=\"n\">5</span>;              <span class=\"c\">// XATO: x e'lon qilinmagan (let yo'q) — konsolda xato chiqadi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;\\&quot;use strict\\&quot;;       // birinchi qator — qat&#x27;iy rejim yoqildi\\nalert(&#x27;text!&#x27;);     // oddiy kod\\n\\nx = 5;              // XATO: x e&#x27;lon qilinmagan (let yo&#x27;q) — konsolda xato chiqadi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Skriptingizda qat'iy rejimni yoqing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"s\">\"use strict\"</span>;              <span class=\"c\">// doim eng birinchi qatorda</span>\nalert(<span class=\"s\">'Qat\\'iy rejim yoqildi'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;\\&quot;use strict\\&quot;;              // doim eng birinchi qatorda\\nalert(&#x27;Qat\\\\&#x27;iy rejim yoqildi&#x27;);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Qat'iy rejim qanday yoqiladi?",
+   "options": [
+    "<code>&lt;script strict&gt;</code> bilan",
+    "Brauzer sozlamalaridan",
+    "Skript boshiga <code>\"use strict\";</code> yozib",
+    "Skript oxiriga <code>strict();</code> yozib"
+   ]
+  },
+  {
+   "q": "Qat'iy rejimning foydasi nima?",
+   "options": [
+    "Konsolni o'chiradi",
+    "Xatolarni avtomatik tuzatadi",
+    "Ko'p xatolarni yashirmasdan ko'rsatadi",
+    "Kodni tezroq yozadi"
+   ]
+  },
+  {
+   "q": "Qat'iy rejimda <code>x = 5;</code> (let siz) yozilsa nima bo'ladi?",
+   "options": [
+    "Hech narsa bo'lmaydi",
+    "x ga 5 yoziladi",
+    "x avtomatik const bo'ladi",
+    "Xato chiqadi: x e'lon qilinmagan"
+   ]
+  },
+  {
+   "q": "<code>\"use strict\";</code> skriptning qayerida turishi kerak?",
+   "options": [
+    "Oxirgi qatorda",
+    "O'rtasida",
+    "Istalgan joyda, farqi yo'q",
+    "Birinchi qatorda"
+   ]
+  },
+  {
+   "q": "O'z loyihalaringizda qat'iy rejim haqida qanday tavsiya berilgan?",
+   "options": [
+    "Doim yoqing",
+    "Hech qachon yoqmang",
+    "Faqat xato chiqqanda yoqing",
+    "Faqat CSS da yoqing"
+   ]
+  }
+ ],
+ "source_n": 9
+}

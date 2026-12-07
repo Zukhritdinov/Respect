@@ -1,0 +1,74 @@
+{
+ "id": "136.1",
+ "topic": 136,
+ "title": "replace va boshqalar",
+ "html": "<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"2026-11-26\"</span>.replace(<span class=\"s\">/(\\d+)-(\\d+)-(\\d+)/</span>, <span class=\"s\">\"$3.$2.$1\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"Ali Valiyev\"</span>.replace(<span class=\"s\">/(?&lt;ism&gt;\\w+) (?&lt;fam&gt;\\w+)/</span>, <span class=\"s\">\"$&lt;fam&gt;, $&lt;ism&gt;\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"a-b-c\"</span>.replace(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"+\"</span>), <span class=\"s\">\"a-b-c\"</span>.replaceAll(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"+\"</span>), <span class=\"s\">\"a-b-c\"</span>.replace(<span class=\"s\">/-/g</span>, <span class=\"s\">\"+\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"narx 10, 20\"</span>.replace(<span class=\"s\">/\\d+/g</span>, (son) =&gt; son * 1.1));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"salom-dunyo-uz\"</span>.replace(<span class=\"s\">/-(\\w)/g</span>, (_, h) =&gt; h.toUpperCase()));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"2026-11-26\"</span>.replace(<span class=\"s\">/(\\d+)-(\\d+)-(\\d+)/</span>, <span class=\"s\">\"$3.$2.$1\"</span>));</code></td><td><code>$1</code>, <code>$2</code> — guruhlar. Tartibni almashtirdik: kun.oy.yil.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"Ali Valiyev\"</span>.replace(<span class=\"s\">/(?&lt;ism&gt;\\w+) (?&lt;fam&gt;\\w+)/</span>, <span class=\"s\">\"$&lt;fam&gt;, $&lt;ism&gt;\"</span>));</code></td><td><code>$&lt;nom&gt;</code> — nomli guruhni nomi bilan qo'yish.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"a-b-c\"</span>.replace(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"+\"</span>), <span class=\"s\">\"a-b-c\"</span>.replaceAll(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"+\"</span>), <span class=\"s\">\"a-b-c\"</span>.replace(<span class=\"s\">/-/g</span>, <span class=\"s\">\"+\"</span>));</code></td><td>Satr berilsa, faqat <b>birinchisi</b> almashadi!</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"narx 10, 20\"</span>.replace(<span class=\"s\">/\\d+/g</span>, (son) =&gt; son * 1.1));</code></td><td>Funksiya: har topilma uchun chaqiriladi, qaytargani qo'yiladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"salom-dunyo-uz\"</span>.replace(<span class=\"s\">/-(\\w)/g</span>, (_, h) =&gt; h.toUpperCase()));</code></td><td>Parametrlar: topilma, guruhlar, o'rin, butun satr. kebab → camelCase.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">26.11.2026\nValiyev, Ali\na+b-c a+b+c a+b+c\nnarx 11, 22\nsalomDunyoUz</pre></details>\n<h2>Shablon dvigateli — 10 qatorda</h2>\n<pre><span class=\"k\">const</span> HTML = { <span class=\"s\">\"&amp;\"</span>: <span class=\"s\">\"&amp;amp;\"</span>, <span class=\"s\">\"&lt;\"</span>: <span class=\"s\">\"&amp;lt;\"</span>, <span class=\"s\">\"&gt;\"</span>: <span class=\"s\">\"&amp;gt;\"</span>, <span class=\"s\">'\"'</span>: <span class=\"s\">\"&amp;quot;\"</span>, <span class=\"s\">\"'\"</span>: <span class=\"s\">\"&amp;#39;\"</span> };\n<span class=\"k\">const</span> himoya = (s) =&gt; <span class=\"t\">String</span>(s).replace(<span class=\"s\">/[&amp;&lt;&gt;\"']/g</span>, (b) =&gt; HTML[b]);\n\n<span class=\"k\">function</span> shablon(matn, malumot) {\n  <span class=\"k\">return</span> matn.replace(<span class=\"s\">/\\{\\{\\s*([\\w.]+)\\s*\\}\\}/g</span>, (_, yol) =&gt; {\n    <span class=\"k\">const</span> qiymat = yol.split(<span class=\"s\">\".\"</span>).reduce((o, k) =&gt; (o != <span class=\"k\">null</span> &amp;&amp; <span class=\"t\">Object</span>.hasOwn(o, k) ? o[k] : <span class=\"k\">undefined</span>), malumot);\n    <span class=\"k\">return</span> himoya(qiymat ?? <span class=\"s\">\"\"</span>);\n  });\n}\n\n<span class=\"t\">console</span>.log(shablon(<span class=\"s\">\"&lt;b&gt;{{ kitob.nom }}&lt;/b&gt; — {{narx}} {{yoq.bu}}\"</span>, { kitob: { nom: <span class=\"s\">\"Olma &amp; &lt;anor&gt;\"</span> }, narx: 5 }));\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(shablon(<span class=\"s\">\"{{constructor.name}}\"</span>, {})));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> himoya = (s) =&gt; <span class=\"t\">String</span>(s).replace(<span class=\"s\">/[&amp;&lt;&gt;\"']/g</span>, (b) =&gt; HTML[b]);</code></td><td>Ma'lumotni HTML'ga qo'yishdan <b>oldin</b> himoyalaymiz (137).</td></tr><tr><td>6</td><td><code><span class=\"k\">const</span> qiymat = yol.split(<span class=\"s\">\".\"</span>).reduce((o, k) =&gt; (o != <span class=\"k\">null</span> &amp;&amp; <span class=\"t\">Object</span>.hasOwn(o, k) ? o[k] : <span class=\"k\">undefined</span>), malumot);</code></td><td><code>Object.hasOwn</code> — faqat o'z xossasi. Busiz <code>constructor</code>, <code>__proto__</code> kabi ichki narsalarga yo'l ochilardi.</td></tr><tr><td>11</td><td><code><span class=\"t\">console</span>.log(shablon(<span class=\"s\">\"&lt;b&gt;{{ kitob.nom }}&lt;/b&gt; — {{narx}} {{yoq.bu}}\"</span>, { kitob: { nom: <span class=\"s\">\"Olma &amp; &lt;anor&gt;\"</span> }, narx: 5 }));</code></td><td>Yo'q yo'l — bo'sh satr, xato emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;b&gt;Olma &amp;amp; &amp;lt;anor&amp;gt;&lt;/b&gt; — 5 \n\"\"</pre></details>\n<h2>split va exec</h2>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"olma, anor;  uzum\"</span>.split(<span class=\"s\">/[,;]\\s*/</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2026-11-26\"</span>.split(<span class=\"s\">/(-)/</span>));\n\n<span class=\"k\">const</span> r = <span class=\"s\">/\\d+/g</span>;\n<span class=\"k\">const</span> s = <span class=\"s\">\"a1 b22\"</span>;\n<span class=\"t\">console</span>.log(r.exec(s)[0], r.lastIndex, r.exec(s)[0], r.lastIndex, r.exec(s), r.lastIndex);\n\n<span class=\"k\">const</span> t = <span class=\"s\">/olma/g</span>;\n<span class=\"t\">console</span>.log(t.test(<span class=\"s\">\"olma\"</span>), t.test(<span class=\"s\">\"olma\"</span>), t.test(<span class=\"s\">\"olma\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"2026-11-26\"</span>.split(<span class=\"s\">/(-)/</span>));</code></td><td>Qavsga olinsa, ajratuvchi ham natijaga kiradi.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(r.exec(s)[0], r.lastIndex, r.exec(s)[0], r.lastIndex, r.exec(s), r.lastIndex);</code></td><td><code>g</code> li qolip qayerda to'xtaganini <b>eslab qoladi</b> (<code>lastIndex</code>). Topolmasa — <code>null</code> va 0 ga qaytadi.</td></tr><tr><td>9</td><td><code><span class=\"t\">console</span>.log(t.test(<span class=\"s\">\"olma\"</span>), t.test(<span class=\"s\">\"olma\"</span>), t.test(<span class=\"s\">\"olma\"</span>));</code></td><td>Mashhur tuzoq: <code>g</code> li <code>test</code> ikkinchi marta <b>false</b> berdi! <code>test</code> uchun <code>g</code> yozmang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'olma', 'anor', 'uzum' ]\n[ '2026', '-', '11', '-', '26' ]\n1 2 22 6 null 0\ntrue false true</pre></details>\n<h2>Tokenizer: sticky bayrog'i</h2>\n<pre><span class=\"k\">const</span> TOKEN = <span class=\"s\">/\\s*(?:(?&lt;son&gt;\\d+(?:\\.\\d+)?)|(?&lt;amal&gt;[-+*\\/()]))/y</span>;\n\n<span class=\"k\">function</span> bolaklar(ifoda) {\n  <span class=\"k\">const</span> natija = [];\n  TOKEN.lastIndex = 0;\n  <span class=\"k\">while</span> (TOKEN.lastIndex &lt; ifoda.trimEnd().length) {\n    <span class=\"k\">const</span> joy = TOKEN.lastIndex;\n    <span class=\"k\">const</span> m = TOKEN.exec(ifoda);\n    <span class=\"k\">if</span> (!m) <span class=\"k\">throw</span> <span class=\"k\">new</span> SyntaxError(<span class=\"s\">`${joy}-o'rinda tushunarsiz: \"${ifoda.slice(joy, joy + 5)}\"`</span>);\n    natija.push(m.groups.son ? <span class=\"t\">Number</span>(m.groups.son) : m.groups.amal);\n  }\n  <span class=\"k\">return</span> natija;\n}\n<span class=\"t\">console</span>.log(bolaklar(<span class=\"s\">\"2.5 * (10 - 4)\"</span>));\n<span class=\"k\">try</span> {\n  bolaklar(<span class=\"s\">\"2 + x\"</span>);\n} <span class=\"k\">catch</span> (x) {\n  <span class=\"t\">console</span>.log(x.message);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> TOKEN = <span class=\"s\">/\\s*(?:(?&lt;son&gt;\\d+(?:\\.\\d+)?)|(?&lt;amal&gt;[-+*\\/()]))/y</span>;</code></td><td><code>y</code> — <b>aynan</b> <code>lastIndex</code> o'rnidan mos kelsin. Dasturlash tili yoki hisoblagich matnni shunday bo'laklaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">if</span> (!m) <span class=\"k\">throw</span> <span class=\"k\">new</span> SyntaxError(<span class=\"s\">`${joy}-o'rinda tushunarsiz: \"${ifoda.slice(joy, joy + 5)}\"`</span>);</code></td><td>Hech biri mos kelmadi — aniq o'rin bilan xabar.</td></tr><tr><td>10</td><td><code>natija.push(m.groups.son ? <span class=\"t\">Number</span>(m.groups.son) : m.groups.amal);</code></td><td>Qaysi guruh topilgan bo'lsa, shunga qarab tur.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[\n  2.5, '*', '(', 10,\n  '-', 4,   ')'\n]\n3-o'rinda tushunarsiz: \" x\"</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>replace</code>: <code>$1</code>, <code>$&lt;nom&gt;</code>, <code>$&amp;</code> yoki funksiya; satr — faqat birinchisi.</li><li>HTML'ga qo'yishdan oldin himoyalang; <code>Object.hasOwn</code>.</li><li><code>g</code> li <code>test</code>/<code>exec</code> <code>lastIndex</code> ni eslaydi — tuzoq.</li><li><code>y</code> — tokenizer.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hamma moslikni satr bo'yicha almashtiruvchi metod?"
+  },
+  {
+   "q": "<code>g</code> li qolip qayerda to'xtaganini saqlaydigan xossa?"
+  },
+  {
+   "q": "Aynan shu o'rindan moslash bayrog'i?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"a-b-c\".replace(\"-\", \"+\")</code>?",
+   "options": [
+    "a-b-c",
+    "a+b+c",
+    "abc",
+    "a+b-c"
+   ]
+  },
+  {
+   "q": "<code>$&amp;</code>?",
+   "options": [
+    "1-guruh",
+    "Dollar",
+    "Oxiri",
+    "Topilganning o'zi"
+   ]
+  },
+  {
+   "q": "<code>g</code> li <code>test</code> ikki marta?",
+   "options": [
+    "Xato",
+    "Doim false",
+    "Doim true",
+    "true, keyin false bo'lishi mumkin"
+   ]
+  },
+  {
+   "q": "replace funksiyasi 1-parametri?",
+   "options": [
+    "Topilma",
+    "Indeks",
+    "1-guruh",
+    "Satr"
+   ]
+  },
+  {
+   "q": "<code>split(/(-)/)</code>?",
+   "options": [
+    "Bo'sh",
+    "O'chadi",
+    "Ajratuvchi ham qoladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>Object.hasOwn</code> nega?",
+   "options": [
+    "Tezlik",
+    "constructor kabi ichki narsadan himoya",
+    "Odat",
+    "Majburiy"
+   ]
+  }
+ ]
+}

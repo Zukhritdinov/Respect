@@ -1,0 +1,56 @@
+{
+ "id": "23.5",
+ "topic": 23,
+ "title": "id bo'yicha qidirish",
+ "html": "<div class=\"theory\"><p><code>document.getElementById('elem')</code> — id bo'yicha element (<code>#</code> belgisisiz!). <code>querySelector('#elem')</code> ning eski, biroz tezroq muqobili.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. getElementById</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>Matn<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.getElementById(<span class=\"s\">'elem'</span>);   <span class=\"c\">// # yozilmaydi</span>\nelem.textContent = <span class=\"s\">\"id orqali topildi\"</span>;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;Matn&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.getElementById(&#x27;elem&#x27;);   // # yozilmaydi\\nelem.textContent = \\&quot;id orqali topildi\\&quot;;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>getElementById</code> bilan inputni topib, uning qiymatini paragrafga yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"salom\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> inp = document.getElementById(<span class=\"s\">'inp'</span>);\ndocument.getElementById(<span class=\"s\">'out'</span>).textContent = inp.value;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;inp\\&quot; value=\\&quot;salom\\&quot;&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let inp = document.getElementById(&#x27;inp&#x27;);\\ndocument.getElementById(&#x27;out&#x27;).textContent = inp.value;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>document.getElementById('elem')</code> da # yoziladimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Ixtiyoriy",
+    "Faqat ikki marta"
+   ]
+  },
+  {
+   "q": "getElementById qaysi metodning muqobili?",
+   "options": [
+    "<code>closest</code>",
+    "<code>querySelector('#elem')</code>",
+    "<code>querySelectorAll</code>",
+    "<code>children</code>"
+   ]
+  },
+  {
+   "q": "<code>getElementById('#elem')</code> nima qaytaradi (id 'elem')?",
+   "options": [
+    "Element",
+    "<code>null</code>",
+    "Xato",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "getElementById qaysi obyektda chaqiriladi?",
+   "options": [
+    "<code>document</code>",
+    "Istalgan elementda",
+    "<code>Math</code>",
+    "<code>window.console</code>"
+   ]
+  },
+  {
+   "q": "Topilmasa nima qaytaradi?",
+   "options": [
+    "<code>null</code>",
+    "Bo'sh to'plam",
+    "<code>undefined</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 389
+}

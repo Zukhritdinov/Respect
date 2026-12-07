@@ -1,0 +1,74 @@
+{
+ "id": "30.1",
+ "topic": 30,
+ "title": "pytest bilan avtomatik testlar",
+ "html": "<p>Har o'zgarishdan keyin hamma imkoniyatni qo'lda tekshirish zerikarli va unutiladi. <b>Test</b> — kodni tekshiradigan kod: bir buyruq bilan hammasi tekshiriladi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Samolyot har parvozdan oldin ro'yxat bo'yicha tekshiriladi — uchuvchi qanchalik tajribali bo'lmasin.</div>\n<pre class=\"shell\">pip install pytest\npytest -q</pre>\n<p>Qoidalar oddiy: fayl nomi <code>test_</code> bilan, funksiya nomi <code>test_</code> bilan boshlanadi, ichida <code>assert</code>. Quyida haqiqiy pytest ishga tushiriladi:</p>\n<p class=\"ex-title\">📄 dokon.py</p><pre class=\"\"><span class=\"k\">def</span> chegirma(narx, foiz):\n    <span class=\"k\">if</span> <span class=\"k\">not</span> 0 &lt;= foiz &lt;= 100:\n        <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"foiz 0-100 bo'lsin\"</span>)\n    <span class=\"k\">return</span> narx * (100 - foiz) // 100\n\n\n<span class=\"k\">class</span> Savat:\n    <span class=\"k\">def</span> __init__(self):\n        self.qatorlar = {}\n\n    <span class=\"k\">def</span> qosh(self, nom, narx, soni=1):\n        <span class=\"k\">if</span> soni &lt; 1:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"soni musbat bo'lsin\"</span>)\n        eski = self.qatorlar.get(nom, (narx, 0))[1]\n        self.qatorlar[nom] = (narx, eski + soni)\n\n    <span class=\"k\">def</span> jami(self):\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(n * s <span class=\"k\">for</span> n, s <span class=\"k\">in</span> self.qatorlar.values())</pre>\n<p class=\"ex-title\">📄 test_dokon.py</p><pre class=\"\"><span class=\"k\">import</span> pytest\n\n<span class=\"k\">from</span> dokon <span class=\"k\">import</span> Savat, chegirma\n\n\n@pytest.mark.parametrize((<span class=\"s\">\"narx\"</span>, <span class=\"s\">\"foiz\"</span>, <span class=\"s\">\"kutilgan\"</span>), [(1000, 0, 1000), (1000, 10, 900), (1000, 100, 0), (999, 50, 499)])\n<span class=\"k\">def</span> test_chegirma(narx, foiz, kutilgan):\n    <span class=\"k\">assert</span> chegirma(narx, foiz) == kutilgan\n\n\n@pytest.mark.parametrize(<span class=\"s\">\"foiz\"</span>, [-1, 101])\n<span class=\"k\">def</span> test_yaroqsiz_foiz(foiz):\n    <span class=\"k\">with</span> pytest.raises(<span class=\"t\">ValueError</span>, match=<span class=\"s\">\"0-100\"</span>):\n        chegirma(1000, foiz)\n\n\n@pytest.fixture\n<span class=\"k\">def</span> savat():\n    s = Savat()\n    s.qosh(<span class=\"s\">\"non\"</span>, 4000, 2)\n    <span class=\"k\">return</span> s\n\n\n<span class=\"k\">def</span> test_jami(savat):\n    savat.qosh(<span class=\"s\">\"sut\"</span>, 12000)\n    <span class=\"k\">assert</span> savat.jami() == 20000\n\n\n<span class=\"k\">def</span> test_takror_qoshish_sonini_oshiradi(savat):\n    savat.qosh(<span class=\"s\">\"non\"</span>, 4000)\n    <span class=\"k\">assert</span> savat.qatorlar[<span class=\"s\">\"non\"</span>] == (4000, 3)\n\n\n<span class=\"k\">def</span> test_bosh_savat():\n    <span class=\"k\">assert</span> Savat().jami() == 0</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> re\n<span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n\n<span class=\"k\">def</span> pytest():\n    p = subprocess.run([sys.executable, <span class=\"s\">\"-B\"</span>, <span class=\"s\">\"-m\"</span>, <span class=\"s\">\"pytest\"</span>, <span class=\"s\">\"-q\"</span>, <span class=\"s\">\"-p\"</span>, <span class=\"s\">\"no:cacheprovider\"</span>, <span class=\"s\">\"-W\"</span>, <span class=\"s\">\"ignore\"</span>], capture_output=<span class=\"k\">True</span>, text=<span class=\"k\">True</span>, encoding=<span class=\"s\">\"utf8\"</span>)\n    <span class=\"k\">return</span> re.sub(<span class=\"s\">r\" in .*\"</span>, <span class=\"s\">\"\"</span>, p.stdout.strip().splitlines()[-1]), re.findall(<span class=\"s\">r\"^FAILED \\S+::(\\S+)\"</span>, p.stdout, re.M)\n\n\n<span class=\"t\">print</span>(pytest()[0])\nasl = Path(<span class=\"s\">\"dokon.py\"</span>).read_text(encoding=<span class=\"s\">\"utf8\"</span>)\n<span class=\"k\">for</span> nom, eski, yangi <span class=\"k\">in</span> [(<span class=\"s\">\"// o'rniga /\"</span>, <span class=\"s\">\"// 100\"</span>, <span class=\"s\">\"/ 100\"</span>), (<span class=\"s\">\"eski soni unutildi\"</span>, <span class=\"s\">\"eski + soni\"</span>, <span class=\"s\">\"soni\"</span>), (<span class=\"s\">\"chegara\"</span>, <span class=\"s\">\"&lt;= 100\"</span>, <span class=\"s\">\"&lt; 100\"</span>)]:\n    Path(<span class=\"s\">\"dokon.py\"</span>).write_text(asl.replace(eski, yangi), encoding=<span class=\"s\">\"utf8\"</span>)\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"-&gt;\"</span>, pytest()[1])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"t\">print</span>(pytest()[0])</code></td><td>Asl kodda hamma testlar o'tdi — solishtirish asosi.</td></tr><tr><td>14</td><td><code><span class=\"k\">for</span> nom, eski, yangi <span class=\"k\">in</span> [(<span class=\"s\">\"// o'rniga /\"</span>, <span class=\"s\">\"// 100\"</span>, <span class=\"s\">\"/ 100\"</span>), (<span class=\"s\">\"eski soni unutildi\"</span>, <span class=\"s\">\"eski + soni\"</span>, <span class=\"s\">\"soni\"</span>), (<span class=\"s\">\"chegara\"</span>, <span class=\"s\">\"&lt;= 100\"</span>, <span class=\"s\">\"&lt; 100\"</span>)]:</code></td><td>Kodni <b>ataylab buzamiz</b>: yaxshi test buni sezishi kerak. Sezmasa, u hech narsani tekshirmayapti.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(nom, <span class=\"s\">\"-&gt;\"</span>, pytest()[1])</code></td><td>Har buzishda aynan tegishli test yiqildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">9 passed\n// o'rniga / -&gt; ['test_chegirma[999-50-499]']\neski soni unutildi -&gt; ['test_takror_qoshish_sonini_oshiradi']\nchegara -&gt; ['test_chegirma[1000-100-0]']</pre></details>\n<ul><li><code>parametrize</code> — bitta testni ko'p qiymat bilan yurgizish: chekka holatlar (0, 100, toq son).</li><li><code>pytest.raises</code> — \"shu xato chiqishi <b>kerak</b>\".</li><li><code>@pytest.fixture</code> — tayyorgarlik: test uni parametr qilib so'raydi, har testga <b>yangi</b> savat beriladi.</li></ul>\n<h2>Yaxshi test qanday bo'ladi?</h2>\n<table><thead><tr><th>Qoida</th><th>Nega</th></tr></thead><tbody><tr><td>Bitta test — bitta savol</td><td>Yiqilsa, nima buzilgani darrov ma'lum</td></tr><tr><td>Nomi gapirsin: <code>test_bosh_savat</code></td><td>Ro'yxatni o'qib, loyihani tushunasiz</td></tr><tr><td>Chekka holatlar: bo'sh, nol, manfiy, juda katta</td><td>Xatolar o'sha yerda yashirinadi</td></tr><tr><td>Testlar bir-biriga bog'liq emas</td><td>Tartib o'zgarsa ham o'tadi</td></tr><tr><td>Topilgan har xatoga — test</td><td>U qaytib kelmaydi</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>test_*.py</code>, <code>def test_*</code>, <code>assert</code>; <code>pytest -q</code>.</li><li><code>parametrize</code>, <code>raises</code>, <code>fixture</code>.</li><li>Testni sinang: kodni buzing — yiqilsin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "pytest topadigan funksiya nomi qanday boshlanadi?"
+  },
+  {
+   "q": "\"Shu xato chiqishi kerak\" tekshiruvi: <code>with pytest.____(ValueError):</code>"
+  },
+  {
+   "q": "Tayyorgarlik funksiyasi dekoratori?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Test nima?",
+   "options": [
+    "Import",
+    "Xato",
+    "Kodni tekshiradigan kod",
+    "Hujjat"
+   ]
+  },
+  {
+   "q": "<code>parametrize</code> nima beradi?",
+   "options": [
+    "Bir test, ko'p qiymat",
+    "Kesh",
+    "Tezlik",
+    "Parallel"
+   ]
+  },
+  {
+   "q": "Fixture har testga?",
+   "options": [
+    "Yangidan beriladi",
+    "Bitta umumiy",
+    "Qo'lda",
+    "Faqat birinchisiga"
+   ]
+  },
+  {
+   "q": "Kod buzildi, test o'tdi. Demak?",
+   "options": [
+    "Test yetishmaydi",
+    "Normal",
+    "Kod yaxshi",
+    "pytest xato"
+   ]
+  },
+  {
+   "q": "Qaysi holatlarni sinash kerak?",
+   "options": [
+    "Hech birini",
+    "Chekka holatlarni ham",
+    "Faqat oddiyni",
+    "Faqat katta sonni"
+   ]
+  },
+  {
+   "q": "Xato topildi. Birinchi?",
+   "options": [
+    "Log o'chirish",
+    "Darrov tuzatish",
+    "Qayta yozish",
+    "Uni ko'rsatadigan test"
+   ]
+  }
+ ]
+}

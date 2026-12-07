@@ -1,0 +1,74 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "Majburiy, ixtiyoriy va bool parametrlar",
+ "html": "<p>Query parametrining uch xil holati bor va ularni faqat <b>standart qiymat</b> belgilaydi:</p>\n<table><thead><tr><th>Yozilishi</th><th>Holati</th><th>Berilmasa</th></tr></thead><tbody><tr><td><code>soz: str</code></td><td><b>Majburiy</b></td><td>422 — <code>missing</code> xatosi</td></tr><tr><td><code>soni: int = 10</code></td><td>Standart qiymatli</td><td><code>10</code> ishlatiladi</td></tr><tr><td><code>til: str | None = None</code></td><td><b>Ixtiyoriy</b></td><td><code>None</code> — \"berilmadi\" degani</td></tr></tbody></table>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/qidiruv\"</span>)\n<span class=\"k\">def</span> qidiruv(soz: <span class=\"t\">str</span>, til: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, faqat_bepul: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n    natija = {<span class=\"s\">\"soz\"</span>: soz, <span class=\"s\">\"faqat_bepul\"</span>: faqat_bepul}\n    <span class=\"k\">if</span> til <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        natija[<span class=\"s\">\"til\"</span>] = til\n    <span class=\"k\">return</span> natija</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> qidiruv(soz: <span class=\"t\">str</span>, til: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, faqat_bepul: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):</code></td><td><code>soz</code> — standart qiymati yo'q, demak majburiy. <code>til</code> — ixtiyoriy (<code>None</code>). <code>faqat_bepul</code> — <code>bool</code>, standart qiymati <code>False</code>.</td></tr><tr><td>9</td><td><code><span class=\"k\">if</span> til <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:</code></td><td><code>None</code> bilan solishtirish <code>is not None</code> orqali yoziladi — bu \"parametr berilganmi?\" degan savol.</td></tr><tr><td>10</td><td><code>natija[<span class=\"s\">\"til\"</span>] = til</code></td><td>Til faqat berilganda javobga qo'shiladi. Berilmagan bo'lsa, javobda <code>til</code> kaliti umuman bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /qidiruv?soz=python\n← 200\n{\"soz\": \"python\", \"faqat_bepul\": false}\n\n→ GET /qidiruv?soz=python&amp;til=uz&amp;faqat_bepul=yes\n← 200\n{\"soz\": \"python\", \"faqat_bepul\": true, \"til\": \"uz\"}\n\n→ GET /qidiruv?til=uz\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"query\", \"soz\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Uchinchi so'rovda <code>soz</code> berilmadi. Funksiya chaqirilmadi, mijoz <code>missing</code> (\"Field required\" — \"maydon majburiy\") xatosini oldi. <code>input: null</code> — qiymat umuman kelmaganini bildiradi.</p>\n<h2><code>str | None = None</code> nimani anglatadi?</h2>\n<p>Bu yozuvning ikki qismi bor va ular har xil ish qiladi:</p>\n<ul><li><code>str | None</code> — <b>tur izohi</b>: \"qiymat matn yoki <code>None</code> bo'lishi mumkin\". U hujjat va muharrir (editor) uchun.</li><li><code>= None</code> — <b>standart qiymat</b>: aynan shu parametrni ixtiyoriy qiladi. FastAPI majburiy yoki ixtiyoriylikni shundan biladi.</li></ul>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>til: str | None</code> deb yozib, <code>= None</code> ni unutsangiz, parametr <b>majburiy</b> bo'lib qoladi (<code>None</code> ruxsat etilgan bo'lsa ham). Eski kodlarda <code>Optional[str] = None</code> ko'rinishini uchratasiz — bu <code>str | None = None</code> ning o'zi, faqat Python 3.10 dan oldingi yozuv.</div>\n<h2>Bool qiymatlar</h2>\n<p><code>bool</code> turidagi query parametri uchun FastAPI bir nechta yozuvni tushunadi. Quyidagi jadval FastAPI 0.162 da tekshirilgan:</p>\n<table><thead><tr><th>Yuborilgan qiymat</th><th>Natija</th></tr></thead><tbody><tr><td><code>true</code>, <code>True</code>, <code>1</code>, <code>yes</code>, <code>on</code></td><td><code>True</code></td></tr><tr><td><code>false</code>, <code>False</code>, <code>0</code>, <code>no</code>, <code>off</code></td><td><code>False</code></td></tr><tr><td><code>ha</code>, <code>yo'q</code> va boshqa so'zlar</td><td>422 — <code>bool_parsing</code> xatosi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"5.3\"><div class=\"card\"><b>🧪 Simulyator:</b> <small><code>read_item(item_id: str, q: str | None = None)</code></small><input type=\"hidden\" id=\"q3e\" value=\"b\"><br>\n<code>GET </code><input id=\"q3u\" value=\"/items/foo?q=salom\" size=\"34\" oninput=\"qlab('q3')\">\n<div class=\"chips\"><span onclick=\"$('#q3u').value='/items/foo';qlab('q3')\">/items/foo</span><span onclick=\"$('#q3u').value='/items/foo?q=salom';qlab('q3')\">?q=salom</span><span onclick=\"$('#q3u').value='/items/bar?q=';qlab('q3')\">?q= (bo'sh)</span></div>\n<pre id=\"q3o\" style=\"min-height:70px\"></pre></div></div>\n<div data-sim=\"5.4\"><div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"q4e\" value=\"c\"><br>\n<code>GET </code><input id=\"q4u\" value=\"/items/foo?short=on\" size=\"34\" oninput=\"qlab('q4')\">\n<div class=\"chips\"><span onclick=\"$('#q4u').value='/items/foo?short=1';qlab('q4')\">short=1</span><span onclick=\"$('#q4u').value='/items/foo?short=True';qlab('q4')\">short=True</span><span onclick=\"$('#q4u').value='/items/foo?short=yes';qlab('q4')\">short=yes</span><span onclick=\"$('#q4u').value='/items/foo?short=no';qlab('q4')\">short=no</span><span onclick=\"$('#q4u').value='/items/foo';qlab('q4')\">(berilmagan)</span><span onclick=\"$('#q4u').value='/items/foo?short=maybe';qlab('q4')\">short=maybe</span></div>\n<pre id=\"q4o\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"5.6\"><div class=\"card\"><b>🧪 Simulyator:</b> <select id=\"q6e\" onchange=\"qlab('q6')\"><option value=\"d\">read_user_item(item_id: str, needy: str)</option><option value=\"e\">read_user_item(item_id: str, needy: str, skip: int = 0, limit: int | None = None)</option></select><br>\n<code>GET </code><input id=\"q6u\" value=\"/items/foo-item\" size=\"34\" oninput=\"qlab('q6')\">\n<div class=\"chips\"><span onclick=\"$('#q6u').value='/items/foo-item';qlab('q6')\">needy'siz</span><span onclick=\"$('#q6u').value='/items/foo-item?needy=sooooneedy';qlab('q6')\">needy bilan</span><span onclick=\"$('#q6u').value='/items/foo-item?needy=x&skip=5&limit=2';qlab('q6')\">hammasi bilan</span></div>\n<pre id=\"q6o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart qiymat yo'q — majburiy; berilmasa 422 <code>missing</code>.</li><li><code>x: str | None = None</code> — ixtiyoriy; berilmasa <code>None</code>, uni <code>is not None</code> bilan tekshiramiz.</li><li>Parametrni ixtiyoriy qiladigan narsa <code>= None</code>, tur izohi emas.</li><li><code>bool</code> uchun <code>true/1/yes/on</code> va <code>false/0/no/off</code> qabul qilinadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>soz: str</code> (standart qiymatsiz) query parametri berilmasa, xato turi (<code>type</code>) nima bo'ladi?"
+  },
+  {
+   "q": "Parametrni ixtiyoriy qilish uchun tur izohidan keyin nima yoziladi? (<code>til: str | None ...</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(aktiv: <span class=\"t\">bool</span> = <span class=\"k\">False</span>): <span class=\"k\">return</span> aktiv\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?aktiv=on\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(q: str)</code> va so'rov <code>/x</code> — natija?",
+   "options": [
+    "200, q=\"\"",
+    "404",
+    "200, q=None",
+    "422"
+   ]
+  },
+  {
+   "q": "Qaysi yozuv parametrni ixtiyoriy qiladi?",
+   "options": [
+    "<code>q: Optional[str]</code>",
+    "<code>q: str | None</code>",
+    "<code>q: str</code>",
+    "<code>q: str | None = None</code>"
+   ]
+  },
+  {
+   "q": "<code>aktiv: bool</code> va <code>?aktiv=ha</code> — natija?",
+   "options": [
+    "False",
+    "None",
+    "True",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>?aktiv=0</code> — <code>aktiv: bool</code> qiymati?",
+   "options": [
+    "0",
+    "False",
+    "422",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>Optional[str] = None</code> va <code>str | None = None</code> — farqi?",
+   "options": [
+    "Birinchisi majburiy",
+    "Birinchisi tezroq",
+    "Farqi yo'q, faqat yozuv uslubi",
+    "Ikkinchisi faqat Python 2 da"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy parametr berilganini qanday tekshirish to'g'ri?",
+   "options": [
+    "<code>if til == True:</code>",
+    "<code>if til in None:</code>",
+    "<code>if not til is True:</code>",
+    "<code>if til is not None:</code>"
+   ]
+  }
+ ]
+}

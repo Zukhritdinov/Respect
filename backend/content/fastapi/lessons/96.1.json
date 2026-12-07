@@ -1,0 +1,74 @@
+{
+ "id": "96.1",
+ "topic": 96,
+ "title": "Mijoz maydonlarni o'zi tanlaydi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> REST — tayyor kombo: kerak bo'lmasa ham salat keladi. GraphQL — \"menga faqat kartoshka va kola\" deb aniq so'rash.</div>\n<p>REST'da javob shaklini <b>server</b> belgilaydi. Mobil ilovaga faqat kitob nomi kerak bo'lsa ham, 20 ta maydon keladi. GraphQL'da bitta manzil (<code>/graphql</code>) bo'ladi va mijoz so'rovda kerakli <b>maydonlarni</b> yozadi. G'oyaning o'zagini FastAPI'da yigirma qatorda yozish mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\nMUALLIFLAR = {1: {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Abdulla Qahhor\"</span>, <span class=\"s\">\"tugilgan\"</span>: 1907}}\nKITOBLAR = [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"narx\"</span>: 70000, <span class=\"s\">\"muallif_id\"</span>: 1}, {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"O'g'ri\"</span>, <span class=\"s\">\"narx\"</span>: 20000, <span class=\"s\">\"muallif_id\"</span>: 1}]\nbazaga_murojaat = {<span class=\"s\">\"soni\"</span>: 0}\n\n\n<span class=\"k\">class</span> Sorov(BaseModel):\n    maydonlar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">dict</span> | <span class=\"k\">None</span>]\n\n\n<span class=\"k\">def</span> muallif_top(kitob: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">dict</span>:\n    bazaga_murojaat[<span class=\"s\">\"soni\"</span>] += 1\n    <span class=\"k\">return</span> MUALLIFLAR[kitob[<span class=\"s\">\"muallif_id\"</span>]]\n\n\nHISOBLANADIGAN = {<span class=\"s\">\"muallif\"</span>: muallif_top}\n\n\n<span class=\"k\">def</span> tanla(obyekt: <span class=\"t\">dict</span>, maydonlar: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">dict</span>:\n    natija = {}\n    <span class=\"k\">for</span> nom, ichki <span class=\"k\">in</span> maydonlar.items():\n        <span class=\"k\">if</span> nom <span class=\"k\">in</span> HISOBLANADIGAN:\n            natija[nom] = tanla(HISOBLANADIGAN[nom](obyekt), ichki <span class=\"k\">or</span> {})\n        <span class=\"k\">elif</span> nom <span class=\"k\">in</span> obyekt:\n            natija[nom] = obyekt[nom]\n        <span class=\"k\">else</span>:\n            <span class=\"k\">raise</span> HTTPException(status_code=422, detail=<span class=\"s\">f\"'{nom}' maydoni yo'q\"</span>)\n    <span class=\"k\">return</span> natija\n\n\n@app.post(<span class=\"s\">\"/mini-graphql\"</span>)\n<span class=\"k\">def</span> mini(s: Sorov):\n    bazaga_murojaat[<span class=\"s\">\"soni\"</span>] = 0\n    javob = [tanla(k, s.maydonlar) <span class=\"k\">for</span> k <span class=\"k\">in</span> KITOBLAR]\n    <span class=\"k\">return</span> {<span class=\"s\">\"data\"</span>: javob, <span class=\"s\">\"muallif_sorovlari\"</span>: bazaga_murojaat[<span class=\"s\">\"soni\"</span>]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>maydonlar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">dict</span> | <span class=\"k\">None</span>]</code></td><td>So'rov — maydonlar daraxti. Haqiqiy GraphQL'da buning uchun alohida til bor: <code>{ kitoblar { nom muallif { ism } } }</code>.</td></tr><tr><td>26</td><td><code>natija[nom] = tanla(HISOBLANADIGAN[nom](obyekt), ichki <span class=\"k\">or</span> {})</code></td><td>Bog'langan obyekt faqat <b>so'ralganda</b> hisoblanadi.</td></tr><tr><td>37</td><td><code>javob = [tanla(k, s.maydonlar) <span class=\"k\">for</span> k <span class=\"k\">in</span> KITOBLAR]</code></td><td>Faqat nom so'ralganda muallif bazasiga murojaat yo'q — GraphQL foydasi.</td></tr><tr><td>15</td><td><code>bazaga_murojaat[<span class=\"s\">\"soni\"</span>] += 1</code></td><td>Muallif so'ralganda esa <b>har kitob uchun alohida</b> murojaat — mashhur <b>N+1 muammosi</b>: 100 kitob — 100 so'rov.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /mini-graphql\n  body: {\"maydonlar\": {\"nom\": null}}\n← 200\n{\"data\": [{\"nom\": \"Sarob\"}, {\"nom\": \"O'g'ri\"}], \"muallif_sorovlari\": 0}\n\n→ POST /mini-graphql\n  body: {\"maydonlar\": {\"nom\": null, \"muallif\": {\"ism\": null}}}\n← 200\n{\"data\": [{\"nom\": \"Sarob\", \"muallif\": {\"ism\": \"Abdulla Qahhor\"}}, {\"nom\": \"O'g'ri\", \"muallif\": {\"ism\": \"Abdulla Qahhor\"}}], \"muallif_sorovlari\": 2}\n\n→ POST /mini-graphql\n  body: {\"maydonlar\": {\"parol\": null}}\n← 422\n{\"detail\": \"'parol' maydoni yo'q\"}</pre></details>\n<h3>Haqiqiy GraphQL: Strawberry</h3>\n<p>FastAPI hujjati tavsiya qiladigan kutubxona — <b>Strawberry</b> (<code>pip install strawberry-graphql</code>): u ham tur izohlariga tayanadi, shuning uchun uslubi FastAPI'ga o'xshash:</p>\n<pre><span class=\"k\">import</span> strawberry\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> strawberry.fastapi <span class=\"k\">import</span> GraphQLRouter\n\n\n@strawberry.<span class=\"t\">type</span>\n<span class=\"k\">class</span> Kitob:\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\nBAZA = [Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000), Kitob(nom=<span class=\"s\">\"Ufq\"</span>, narx=55000)]\n\n\n@strawberry.<span class=\"t\">type</span>\n<span class=\"k\">class</span> Query:\n    @strawberry.field\n    <span class=\"k\">def</span> kitoblar(self, eng_kop_narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>) -&gt; <span class=\"t\">list</span>[Kitob]:\n        <span class=\"k\">return</span> [k <span class=\"k\">for</span> k <span class=\"k\">in</span> BAZA <span class=\"k\">if</span> eng_kop_narx <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> k.narx &lt;= eng_kop_narx]\n\n\napp = FastAPI()\napp.include_router(GraphQLRouter(strawberry.Schema(query=Query)), prefix=<span class=\"s\">\"/graphql\"</span>)\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> sorov <span class=\"k\">in</span> [<span class=\"s\">\"{ kitoblar { nom } }\"</span>, <span class=\"s\">\"{ kitoblar(engKopNarx: 60000) { nom narx } }\"</span>, <span class=\"s\">\"{ kitoblar { muallif } }\"</span>]:\n    r = mijoz.post(<span class=\"s\">\"/graphql\"</span>, json={<span class=\"s\">\"query\"</span>: sorov})\n    j = r.json()\n    <span class=\"t\">print</span>(r.status_code, j[<span class=\"s\">\"data\"</span>], [e[<span class=\"s\">\"message\"</span>] <span class=\"k\">for</span> e <span class=\"k\">in</span> j.get(<span class=\"s\">\"errors\"</span>, [])])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>@strawberry.<span class=\"t\">type</span></code></td><td><code>@strawberry.type</code> — GraphQL turi, dataclass kabi.</td></tr><tr><td>17</td><td><code><span class=\"k\">class</span> Query:</code></td><td><code>Query</code> — so'rovlar boshlanadigan joy; har <code>@strawberry.field</code> — bitta kirish nuqtasi.</td></tr><tr><td>18</td><td><code>@strawberry.field</code></td><td>Python'dagi <code>eng_kop_narx</code> GraphQL'da <code>engKopNarx</code> bo'ldi — nomlar avtomatik o'giriladi.</td></tr><tr><td>24</td><td><code>app.include_router(GraphQLRouter(strawberry.Schema(query=Query)), prefix=<span class=\"s\">\"/graphql\"</span>)</code></td><td><code>GraphQLRouter</code> — oddiy router (43-mavzu), yonida REST endpoint'lar ham ishlayveradi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(r.status_code, j[<span class=\"s\">\"data\"</span>], [e[<span class=\"s\">\"message\"</span>] <span class=\"k\">for</span> e <span class=\"k\">in</span> j.get(<span class=\"s\">\"errors\"</span>, [])])</code></td><td>Diqqat: xato so'rovda ham HTTP status <b>200</b>! Xato <code>errors</code> ichida. Monitoring va mijozlar buni hisobga olishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 {'kitoblar': [{'nom': 'Sarob'}, {'nom': 'Ufq'}]} []\n200 {'kitoblar': [{'nom': 'Ufq', 'narx': 55000}]} []\n200 None [\"Cannot query field 'muallif' on type 'Kitob'.\"]</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Strawberry misoli alohida muhitda ishga tushirilgan (strawberry-graphql 0.341.3), loyiha muhitida paket yo'q — har yig'ishda qayta tekshirilmaydi. Birinchi misol esa tekshiriladi.</div>\n<table><thead><tr><th></th><th>REST</th><th>GraphQL</th></tr></thead><tbody><tr><td>Javob shakli</td><td>Server belgilaydi</td><td>Mijoz tanlaydi</td></tr><tr><td>Manzillar</td><td>Ko'p</td><td>Bitta (<code>/graphql</code>)</td></tr><tr><td>Xato</td><td>Status kod (404, 422...)</td><td>200 va <code>errors</code></td></tr><tr><td>Keshlash (HTTP)</td><td>Oson (<code>GET</code>)</td><td>Murakkab (<code>POST</code>)</td></tr><tr><td>Bazaga yuklama</td><td>Bashoratli</td><td>N+1 xavfi, chuqur so'rovlar — chegara kerak</td></tr><tr><td>Qachon</td><td>Ko'p loyihalar</td><td>Ko'p xil mijoz, har biriga turli maydonlar</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> GraphQL'da mijoz juda chuqur so'rov yozib, serverni band qilishi mumkin. Chuqurlik va murakkablik chegarasini qo'ying. Avval o'ylab ko'ring: oddiy REST va bir nechta javob modeli (20) yetmaydimi?</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"96.1\"><div class=\"card\"><b>🧪 Simulyator — GraphQL so'rov.</b> Maydonlarni tanlang: <label><input type=\"checkbox\" id=\"gq_n\" checked onchange=\"gqA()\"> name</label> <label><input type=\"checkbox\" id=\"gq_a\" onchange=\"gqA()\"> age</label>\n<pre id=\"gq_o\" style=\"min-height:180px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>GraphQL — bitta manzil, maydonlarni mijoz tanlaydi.</li><li>Strawberry: <code>@strawberry.type</code>, <code>GraphQLRouter</code> → <code>include_router</code>.</li><li>Narxi: N+1, 200 statusli xatolar, murakkab kesh, so'rov chegaralari.</li><li>Keyingi mavzu: o'z <code>Request</code> va <code>APIRoute</code> klassingiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "FastAPI hujjati tavsiya qiladigan GraphQL kutubxonasi?"
+  },
+  {
+   "q": "100 kitob uchun muallifni 100 ta alohida so'rov bilan olish muammosi nomi?"
+  },
+  {
+   "q": "Strawberry'da xato so'rovning HTTP statusi (misoldagi)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "GraphQL'da javob maydonlarini kim tanlaydi?",
+   "options": [
+    "Server",
+    "Brauzer",
+    "Baza",
+    "Mijoz"
+   ]
+  },
+  {
+   "q": "GraphQL xatolari qayerda?",
+   "options": [
+    "Log'da faqat",
+    "404",
+    "200 javob ichidagi errors",
+    "Header'da"
+   ]
+  },
+  {
+   "q": "N+1 muammosi?",
+   "options": [
+    "Port",
+    "Har element uchun alohida baza so'rovi",
+    "Xotira",
+    "JSON xatosi"
+   ]
+  },
+  {
+   "q": "<code>eng_kop_narx</code> GraphQL'da?",
+   "options": [
+    "ENG_KOP_NARX",
+    "EngKopNarx",
+    "eng_kop_narx",
+    "engKopNarx"
+   ]
+  },
+  {
+   "q": "REST bilan birga ishlaydimi?",
+   "options": [
+    "Ha, oddiy router",
+    "Faqat Docker'da",
+    "Yo'q",
+    "Faqat alohida portda"
+   ]
+  },
+  {
+   "q": "GraphQL qachon foydali?",
+   "options": [
+    "Har doim",
+    "Fayl yuklashda",
+    "Statik saytda",
+    "Ko'p xil mijozga turli maydonlar kerak bo'lsa"
+   ]
+  }
+ ]
+}

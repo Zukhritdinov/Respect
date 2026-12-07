@@ -1,0 +1,74 @@
+{
+ "id": "14.1",
+ "topic": 14,
+ "title": "UUID va sana-vaqt turlari",
+ "html": "<p>JSON'da faqat bir necha tur bor: matn, son, <code>true/false</code>, <code>null</code>, ro'yxat va obyekt. Sana, vaqt yoki noyob identifikator uchun alohida tur yo'q — ular <b>matn</b> bo'lib yuboriladi. FastAPI (Pydantic orqali) bu matnlarni haqiqiy Python obyektlariga o'giradi va javobda yana matnga aylantiradi.</p>\n<table><thead><tr><th>Python turi</th><th>JSON'da yuborilishi (ISO 8601)</th><th>Misol</th></tr></thead><tbody><tr><td><code>uuid.UUID</code></td><td>Matn</td><td><code>\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"</code></td></tr><tr><td><code>datetime</code></td><td>Matn: sana<code>T</code>vaqt</td><td><code>\"2026-11-21T09:00:00\"</code></td></tr><tr><td><code>date</code></td><td>Matn: yil-oy-kun</td><td><code>\"2026-11-21\"</code></td></tr><tr><td><code>time</code></td><td>Matn: soat:daqiqa[:soniya]</td><td><code>\"08:45\"</code></td></tr><tr><td><code>timedelta</code></td><td>Matn (<code>PT1H30M</code>) yoki soniyalar soni</td><td><code>\"PT1H30M\"</code> yoki <code>5400</code></td></tr></tbody></table>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date, datetime, time, timedelta\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> uuid <span class=\"k\">import</span> UUID\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n\napp = FastAPI()\n\n\n@app.put(<span class=\"s\">\"/tadbirlar/{tadbir_id}\"</span>)\n<span class=\"k\">def</span> tadbir(\n    tadbir_id: UUID,\n    boshlanish: Annotated[datetime, Body()],\n    davomiylik: Annotated[timedelta, Body()],\n    sana: Annotated[date, Body()],\n    eslatma: Annotated[time, Body()],\n):\n    <span class=\"k\">return</span> {\n        <span class=\"s\">\"id\"</span>: tadbir_id,\n        <span class=\"s\">\"tugash\"</span>: boshlanish + davomiylik,\n        <span class=\"s\">\"daqiqa\"</span>: davomiylik.total_seconds() / 60,\n        <span class=\"s\">\"hafta_kuni\"</span>: sana.isoweekday(),\n        <span class=\"s\">\"eslatma\"</span>: eslatma,\n        <span class=\"s\">\"davomiylik\"</span>: davomiylik,\n    }</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>tadbir_id: UUID,</code></td><td><code>UUID</code> — 32 ta o'n oltilik raqamdan iborat noyob identifikator. Path parametri ham bo'la oladi; noto'g'ri formatdagi qiymat rad etiladi.</td></tr><tr><td>14</td><td><code>davomiylik: Annotated[timedelta, Body()],</code></td><td><code>timedelta</code> — vaqt <b>oralig'i</b>. ISO 8601 ko'rinishida (<code>PT1H30M</code> — 1 soat 30 daqiqa) yoki soniyalar soni bilan yuborish mumkin.</td></tr><tr><td>20</td><td><code><span class=\"s\">\"tugash\"</span>: boshlanish + davomiylik,</code></td><td>Funksiya ichida bular haqiqiy Python obyektlari: <code>datetime + timedelta</code> — yangi <code>datetime</code> (9:00 + 1:30 = 10:30).</td></tr><tr><td>22</td><td><code><span class=\"s\">\"hafta_kuni\"</span>: sana.isoweekday(),</code></td><td><code>isoweekday()</code> — hafta kuni raqami: 1 — dushanba, 7 — yakshanba. 2026-yil 21-noyabr — shanba (6).</td></tr><tr><td>24</td><td><code><span class=\"s\">\"davomiylik\"</span>: davomiylik,</code></td><td><code>time</code> javobda to'liq ko'rinishda qaytadi — soniyalari bilan: <code>08:45:00</code>.</td></tr><tr><td>25</td><td><code>}</code></td><td>Diqqat: <code>timedelta</code> javobda <code>\"PT1H30M\"</code> emas, <b>soniyalar soni</b> — <code>5400.0</code> bo'lib chiqadi. Frontend bu formatni bilishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /tadbirlar/3fa85f64-5717-4562-b3fc-2c963f66afa6\n  body: {\"boshlanish\": \"2026-11-21T09:00:00\", \"davomiylik\": \"PT1H30M\", \"sana\": \"2026-11-21\", \"eslatma\": \"08:45\"}\n← 200\n{\"id\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\", \"tugash\": \"2026-11-21T10:30:00\", \"daqiqa\": 90.0, \"hafta_kuni\": 6, \"eslatma\": \"08:45:00\", \"davomiylik\": 5400.0}\n\n→ PUT /tadbirlar/123\n  body: {\"boshlanish\": \"kecha\", \"davomiylik\": 5400, \"sana\": \"2026-13-01\", \"eslatma\": \"08:45\"}\n← 422\n{\"detail\": [{\"type\": \"uuid_parsing\", \"loc\": [\"path\", \"tadbir_id\"], \"msg\": \"Input should be a valid UUID, invalid length: found 3\", \"input\": \"123\", \"ctx\": {\"error\": \"invalid length: found 3\"}}, {\"type\": \"datetime_from_date_parsing\", \"loc\": [\"body\", \"boshlanish\"], \"msg\": \"Input should be a valid datetime or date, input is too short\", \"input\": \"kecha\", \"ctx\": {\"error\": \"input is too short\"}}, {\"type\": \"date_from_datetime_parsing\", \"loc\": [\"body\", \"sana\"], \"msg\": \"Input should be a valid date or datetime, month value is outside expected range of 1-12\", \"input\": \"2026-13-01\", \"ctx\": {\"error\": \"month value is outside expected range of 1-12\"}}]}</pre></details>\n<p>Ikkinchi so'rovda uchta xato: UUID uzunligi noto'g'ri, <code>kecha</code> sana emas, 13-oy mavjud emas. <code>davomiylik: 5400</code> esa xato emas — son soniyalar sifatida qabul qilindi. Pydantic xato xabarlari ancha batafsil: masalan, \"month value is outside expected range of 1-12\" — oy 1 dan 12 gacha bo'lishi kerak.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> UUID nega kerak, oddiy <code>1, 2, 3</code> id'lar yetmaydimi? Ketma-ket id'lar ma'lumot sizdiradi (<code>/buyurtmalar/1042</code> dan do'konda nechta buyurtma borligini taxmin qilish mumkin) va boshqa id'larni terib ko'rishni osonlashtiradi. UUID'ni taxmin qilib bo'lmaydi va uni turli serverlarda bir-biridan mustaqil yaratish mumkin.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"14.1\"><div class=\"card\"><b>🧪 Turni tanlang.</b> <select id=\"ub_t\" onchange=\"ubA()\"><option>UUID</option><option>datetime</option><option>date</option><option>time</option><option>timedelta</option></select>\n<pre id=\"ub_o\" style=\"min-height:220px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sana, vaqt va UUID JSON'da ISO 8601 matni bo'lib yuboriladi; funksiyaga Python obyekti bo'lib keladi.</li><li><code>datetime + timedelta</code> kabi amallar funksiya ichida ishlaydi.</li><li>Javobda <code>timedelta</code> soniyalar soni (<code>5400.0</code>), <code>time</code> esa soniyalari bilan qaytadi.</li><li>Noto'g'ri sana yoki UUID — 422, batafsil xabar bilan.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Vaqt oralig'ini (masalan 1 soat 30 daqiqa) ifodalaydigan Python turi?"
+  },
+  {
+   "q": "<code>timedelta</code> FastAPI javobida qanday ko'rinishda qaytadi? (bir so'z: ... soni)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date\n<span class=\"t\">print</span>(date(2026, 11, 21).isoweekday())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JSON'da sana qanday yuboriladi?",
+   "options": [
+    "ISO 8601 matni (\"2026-11-21\")",
+    "Faqat son",
+    "Ro'yxat [2026, 11, 21]",
+    "Maxsus sana turi"
+   ]
+  },
+  {
+   "q": "<code>davomiylik: timedelta</code> ga <code>5400</code> yuborilsa?",
+   "options": [
+    "5400 daqiqa",
+    "422",
+    "5400 kun",
+    "1,5 soat sifatida qabul qilinadi"
+   ]
+  },
+  {
+   "q": "<code>time</code> turidagi <code>\"08:45\"</code> javobda?",
+   "options": [
+    "422",
+    "525",
+    "\"08:45:00\"",
+    "\"08:45\""
+   ]
+  },
+  {
+   "q": "UUID'ning ketma-ket id'ga nisbatan afzalligi?",
+   "options": [
+    "Taxmin qilib bo'lmaydi va ma'lumot sizdirmaydi",
+    "Odam uchun o'qishga qulay",
+    "Tezroq",
+    "Qisqaroq"
+   ]
+  },
+  {
+   "q": "<code>\"2026-13-01\"</code> sana sifatida?",
+   "options": [
+    "None",
+    "200",
+    "422 — 13-oy yo'q",
+    "2027-01-01 ga aylanadi"
+   ]
+  },
+  {
+   "q": "Funksiya ichida <code>datetime</code> qiymati qaysi turda?",
+   "options": [
+    "Python <code>datetime</code> obyekti",
+    "Matn",
+    "Lug'at",
+    "Son"
+   ]
+  }
+ ]
+}

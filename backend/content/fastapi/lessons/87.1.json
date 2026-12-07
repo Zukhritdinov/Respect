@@ -1,0 +1,62 @@
+{
+ "id": "87.1",
+ "topic": 87,
+ "title": "Muhitlar, yo'llar va tekshiruv ro'yxati",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Uyda ovqat pishirish — ishlab chiqish: sinaysiz, buzasiz, qaytadan boshlaysiz. Restoran ochish — joylashtirish: har kuni, hamma uchun, uzilishsiz ishlashi kerak.</div>\n<p><b>Joylashtirish</b> (deployment) — ilovani foydalanuvchilar ishlata oladigan qilish: uni doim yonib turadigan kompyuterga (server) qo'yish, HTTPS ulash, yiqilsa qayta ko'tarish, yangilash.</p>\n<table><thead><tr><th>Yo'l</th><th>Siz qilasiz</th><th>Kimga mos</th></tr></thead><tbody><tr><td>Tayyor platforma (PaaS): FastAPI Cloud, Railway, Render...</td><td>Kodni yuborasiz — HTTPS, qayta ishga tushirish, kengaytirish tayyor</td><td>O'quv loyihasi, kichik jamoa, tez boshlash</td></tr><tr><td>Konteyner xizmatlari (Docker imijini ishga tushiradi)</td><td>Docker imij (93)</td><td>Docker'ni bilganlar, o'rta loyihalar</td></tr><tr><td>VPS — o'z serveringiz</td><td>Hammasi: proksi, HTTPS, jarayonlar, yangilanishlar (89–93)</td><td>To'liq nazorat kerak bo'lsa</td></tr></tbody></table>\n<h3>Noto'g'ri sozlama bilan ishga tushmaslik</h3>\n<p>Eng xavfli xato — sinov sozlamalari bilan serverga chiqish: ma'lum maxfiy kalit, ochiq CORS. Yaxshi ilova bunday holatda <b>ishga tushmaydi</b>. 78-mavzudagi sozlamalar bilan:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Literal\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> ValidationError, model_validator\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings\n\n\n<span class=\"k\">class</span> Sozlamalar(BaseSettings):\n    muhit: Literal[<span class=\"s\">\"dev\"</span>, <span class=\"s\">\"prod\"</span>] = <span class=\"s\">\"dev\"</span>\n    maxfiy_kalit: <span class=\"t\">str</span> = <span class=\"s\">\"dev-kalit\"</span>\n    originlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = [<span class=\"s\">\"*\"</span>]\n\n    @model_validator(mode=<span class=\"s\">\"after\"</span>)\n    <span class=\"k\">def</span> prod_tekshiruvi(self):\n        <span class=\"k\">if</span> self.muhit == <span class=\"s\">\"prod\"</span>:\n            xatolar = []\n            <span class=\"k\">if</span> <span class=\"t\">len</span>(self.maxfiy_kalit) &lt; 32:\n                xatolar.append(<span class=\"s\">\"maxfiy_kalit kamida 32 belgi bo'lsin\"</span>)\n            <span class=\"k\">if</span> <span class=\"s\">\"*\"</span> <span class=\"k\">in</span> self.originlar:\n                xatolar.append(<span class=\"s\">\"originlar aniq ko'rsatilsin\"</span>)\n            <span class=\"k\">if</span> xatolar:\n                <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"; \"</span>.join(xatolar))\n        <span class=\"k\">return</span> self\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"dev:\"</span>, Sozlamalar().muhit)\n<span class=\"k\">try</span>:\n    Sozlamalar(muhit=<span class=\"s\">\"prod\"</span>)\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"prod:\"</span>, e.errors()[0][<span class=\"s\">\"msg\"</span>])\n<span class=\"t\">print</span>(<span class=\"s\">\"prod:\"</span>, Sozlamalar(muhit=<span class=\"s\">\"prod\"</span>, maxfiy_kalit=<span class=\"s\">\"x\"</span> * 32, originlar=[<span class=\"s\">\"https://respect.uz\"</span>]).muhit, <span class=\"s\">\"tayyor\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>@model_validator(mode=<span class=\"s\">\"after\"</span>)</code></td><td><code>model_validator(mode=\"after\")</code> — barcha maydonlar o'qilgandan keyin, ular <b>birgalikda</b> tekshiriladi.</td></tr><tr><td>14</td><td><code><span class=\"k\">if</span> self.muhit == <span class=\"s\">\"prod\"</span>:</code></td><td>Ishlab chiqishda qulay standartlar qoladi; qat'iy talablar faqat <code>prod</code> da.</td></tr><tr><td>21</td><td><code><span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"; \"</span>.join(xatolar))</code></td><td>Hamma muammo bitta xabarda — bittadan tuzatib, qayta-qayta ishga tushirish shart emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">dev: dev\nprod: Value error, maxfiy_kalit kamida 32 belgi bo'lsin; originlar aniq ko'rsatilsin\nprod: prod tayyor</pre></details>\n<h3>Salomatlik endpoint'lari</h3>\n<p>Platforma ilovangiz tirikligini qanday biladi? So'raydi. Odatda ikki savol: <b>tirikmi</b> (jarayon javob beryaptimi — yo'q bo'lsa qayta ishga tushiriladi) va <b>tayyormi</b> (baza ulanganmi — yo'q bo'lsa so'rov yuborilmaydi):</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Response\n\napp = FastAPI()\nholat = {<span class=\"s\">\"baza\"</span>: <span class=\"k\">True</span>}\n\n\n@app.get(<span class=\"s\">\"/tirik\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> tirik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ok\"</span>}\n\n\n@app.get(<span class=\"s\">\"/tayyor\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> tayyor(response: Response):\n    <span class=\"k\">if</span> <span class=\"k\">not</span> holat[<span class=\"s\">\"baza\"</span>]:\n        response.status_code = 503\n    <span class=\"k\">return</span> {<span class=\"s\">\"baza\"</span>: holat[<span class=\"s\">\"baza\"</span>]}\n\n\n@app.post(<span class=\"s\">\"/sinov/baza-uzildi\"</span>)\n<span class=\"k\">def</span> uzildi():\n    holat[<span class=\"s\">\"baza\"</span>] = <span class=\"k\">False</span>\n    <span class=\"k\">return</span> {}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>@app.get(<span class=\"s\">\"/tirik\"</span>, include_in_schema=<span class=\"k\">False</span>)</code></td><td><code>/tirik</code> hech narsaga tayanmaydi — baza uzilganda ham <code>ok</code>. Aks holda platforma sog'lom ilovani behuda qayta ishga tushiraverardi.</td></tr><tr><td>13</td><td><code><span class=\"k\">def</span> tayyor(response: Response):</code></td><td><code>/tayyor</code> bog'liqliklarni tekshiradi. Haqiqiy loyihada — bazaga <code>SELECT 1</code>.</td></tr><tr><td>15</td><td><code>response.status_code = 503</code></td><td>503 — \"hozir so'rov yubormang\". Baza tiklangach, o'zi 200 ga qaytadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /tayyor\n← 200\n{\"baza\": true}\n\n→ POST /sinov/baza-uzildi\n← 200\n{}\n\n→ GET /tayyor\n← 503\n{\"baza\": false}\n\n→ GET /tirik\n← 200\n{\"holat\": \"ok\"}</pre></details>\n<h3>Serverga chiqishdan oldin</h3>\n<ul><li>Maxfiy qiymatlar muhit o'zgaruvchisida, git'da emas (78).</li><li>HTTPS yoqilgan (90); cookie'lar <code>secure</code> (59).</li><li>CORS — aniq domenlar (41); hujjat sahifalari kerak bo'lmasa yopilgan (47).</li><li>Versiyalar qotirilgan (88); testlar o'tadi (50).</li><li>Baza migratsiyalari (Alembic) va zaxira nusxa rejasi bor.</li><li>Salomatlik endpoint'lari, log va kuzatuv (51, 73) ishlaydi.</li><li>Debug va avto-qayta yuklash o'chirilgan.</li></ul>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"87.1\"><div class=\"card\"><b>🧪 Simulyator — development vs production.</b> <button class=\"b\" onclick=\"dyA('dev')\">💻 Development</button> <button class=\"b\" onclick=\"dyA('prod')\">🏭 Production</button>\n<pre id=\"dy_o\" style=\"min-height:190px\"></pre></div></div>\n<div data-sim=\"87.2\"><div class=\"card\"><b>🧪 Simulyator — qaysini tanlaymiz?</b> Ustuvorlik: <select id=\"fc_s\" onchange=\"fcA()\"><option value=\"e\">Eng oson (kam sozlash)</option><option value=\"c\">To'liq nazorat</option><option value=\"l\">Konteynerlar bor</option></select>\n<pre id=\"fc_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Uch yo'l: tayyor platforma, konteyner xizmati, o'z serveringiz.</li><li>Noto'g'ri prod sozlamasida ilova ishga tushmasin (<code>model_validator</code>).</li><li><code>/tirik</code> — hech narsaga tayanmaydi; <code>/tayyor</code> — bog'liqliklarni tekshiradi (503).</li><li>Chiqishdan oldin tekshiruv ro'yxatidan o'ting.</li><li>Keyingi mavzu: FastAPI versiyalarini boshqarish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir necha maydonni birgalikda tekshiradigan Pydantic dekoratori?"
+  },
+  {
+   "q": "Ilova vaqtincha so'rov qabul qila olmasligini bildiradigan status kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/tirik</code> endpoint'i bazani tekshirishi kerakmi?",
+   "options": [
+    "Faqat POST",
+    "Yo'q — aks holda behuda qayta ishga tushirish",
+    "Faqat prod'da",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>/tayyor</code> 503 qaytarsa platforma?",
+   "options": [
+    "Hech narsa",
+    "Vaqtincha so'rov yubormaydi",
+    "Bazani tiklaydi",
+    "Ilovani o'chiradi"
+   ]
+  },
+  {
+   "q": "Prod'da zaif kalit topilsa?",
+   "options": [
+    "Davom etsin",
+    "Ogohlantirish yetarli",
+    "Ilova ishga tushmasin",
+    "Kalitni o'zi yaratsin"
+   ]
+  },
+  {
+   "q": "Eng tez boshlash yo'li?",
+   "options": [
+    "O'z data-markazi",
+    "Kubernetes",
+    "Tayyor platforma (PaaS)",
+    "VPS"
+   ]
+  },
+  {
+   "q": "To'liq nazorat?",
+   "options": [
+    "Statik hosting",
+    "VPS",
+    "GitHub Pages",
+    "PaaS"
+   ]
+  }
+ ]
+}

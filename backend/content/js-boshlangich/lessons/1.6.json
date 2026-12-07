@@ -1,0 +1,56 @@
+{
+ "id": "1.6",
+ "topic": 1,
+ "title": "Skriptli fayllar",
+ "html": "<div class=\"theory\">\n<p>JS kodni alohida <code>.js</code> faylga yozib, HTML ga ulash mumkin. Buning uchun <code>&lt;script&gt;</code> tegining <code>src</code> atributiga fayl yo'li yoziladi.</p>\n<div class=\"tip\">Katta loyihalarda kod doim alohida fayllarda saqlanadi: shunday qilganda HTML toza qoladi va bitta skriptni ko'p sahifada ishlatish mumkin bo'ladi.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. script.js faylini ulash</p>\n<p class=\"code-label b-html\">index.html</p><pre class=\"code-html\"><span class=\"k\">&lt;!DOCTYPE</span> html<span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;html</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"t\">charset</span>=<span class=\"s\">\"utf-8\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>  <span class=\"c\">&lt;!-- src — ulanadigan fayl yo'li --&gt;</span>\n  <span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">script.js</p><pre class=\"code-js\">alert(<span class=\"s\">'text'</span>); <span class=\"c\">// script.js fayli ichidagi kod</span></pre>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Skript fayli yarating va uni HTML faylingizga ulang. Ishlashini tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">index.html</p><pre class=\"code-html\"><span class=\"k\">&lt;!DOCTYPE</span> html<span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;html</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"t\">charset</span>=<span class=\"s\">\"utf-8\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;title</span><span class=\"k\">&gt;</span>Skript ulash<span class=\"k\">&lt;/title</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>  <span class=\"c\">&lt;!-- index.html bilan bitta papkada --&gt;</span>\n  <span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">script.js</p><pre class=\"code-js\">alert(<span class=\"s\">'script.js ulandi!'</span>); <span class=\"c\">// sahifa ochilganda shu xabar chiqsa — hammasi to'g'ri</span></pre>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "JS kodni alohida faylga yozib ulash uchun <code>&lt;script&gt;</code> tegining qaysi atributi ishlatiladi?",
+   "options": [
+    "<code>link</code>",
+    "<code>file</code>",
+    "<code>href</code>",
+    "<code>src</code>"
+   ]
+  },
+  {
+   "q": "JavaScript fayli qanday kengaytmaga ega?",
+   "options": [
+    "<code>.js</code>",
+    "<code>.java</code>",
+    "<code>.css</code>",
+    "<code>.html</code>"
+   ]
+  },
+  {
+   "q": "Kodni alohida faylda saqlashning foydasi qaysi?",
+   "options": [
+    "HTML toza qoladi va bitta skriptni ko'p sahifada ishlatish mumkin",
+    "Sahifa rangli bo'ladi",
+    "Brauzer xatolarni ko'rsatmaydi",
+    "Kod tezroq yoziladi"
+   ]
+  },
+  {
+   "q": "script.js faylining ichiga nima yoziladi?",
+   "options": [
+    "Faqat JS kod (script tegisiz)",
+    "HTML sahifa",
+    "<code>&lt;script&gt;</code> tegi bilan birga JS kod",
+    "CSS qoidalari"
+   ]
+  },
+  {
+   "q": "Qaysi yozuv script.js faylini to'g'ri ulaydi?",
+   "options": [
+    "<code>&lt;script src=\"script.js\"&gt;&lt;/script&gt;</code>",
+    "<code>&lt;js file=\"script.js\"&gt;</code>",
+    "<code>&lt;link src=\"script.js\"&gt;</code>",
+    "<code>&lt;script href=\"script.js\"&gt;</code>"
+   ]
+  }
+ ],
+ "source_n": 5
+}

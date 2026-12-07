@@ -1,0 +1,56 @@
+{
+ "id": "32.9",
+ "topic": 32,
+ "title": "Massivdan jadval yaratuvchi funksiya",
+ "html": "<div class=\"theory\"><p>Funksiya ikki o'lchovli massiv qabul qilib, undan jadval yasab qaytaradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. createTableFromArray</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 2px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> createTableFromArray(arr) {\n  <span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> row <span class=\"k\">of</span> arr) {\n    <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> cell <span class=\"k\">of</span> row) {\n      <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n      td.textContent = cell;\n      tr.appendChild(td);\n    }\n    table.appendChild(tr);\n  }\n  <span class=\"k\">return</span> table;\n}\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(createTableFromArray([[<span class=\"n\">1</span>, <span class=\"n\">2</span>], [<span class=\"n\">3</span>, <span class=\"n\">4</span>], [<span class=\"n\">5</span>, <span class=\"n\">6</span>]]));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 2px 8px; }&quot;, &quot;js&quot;: &quot;function createTableFromArray(arr) {\\n  let table = document.createElement(&#x27;table&#x27;);\\n  for (let row of arr) {\\n    let tr = document.createElement(&#x27;tr&#x27;);\\n    for (let cell of row) {\\n      let td = document.createElement(&#x27;td&#x27;);\\n      td.textContent = cell;\\n      tr.appendChild(td);\\n    }\\n    table.appendChild(tr);\\n  }\\n  return table;\\n}\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(createTableFromArray([[1, 2], [3, 4], [5, 6]]));&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Obyektlar massivi va ustun kalitlari massivini qabul qilib jadval yasaydigan funksiya yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 2px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> createTable(objs, keys) {\n  <span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> obj <span class=\"k\">of</span> objs) {\n    <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">of</span> keys) {\n      <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n      td.textContent = obj[key];\n      tr.appendChild(td);\n    }\n    table.appendChild(tr);\n  }\n  <span class=\"k\">return</span> table;\n}\n<span class=\"k\">let</span> users = [{name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">20</span>}, {name: <span class=\"s\">'Vali'</span>, age: <span class=\"n\">25</span>}];\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(createTable(users, [<span class=\"s\">'name'</span>, <span class=\"s\">'age'</span>]));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 2px 8px; }&quot;, &quot;js&quot;: &quot;function createTable(objs, keys) {\\n  let table = document.createElement(&#x27;table&#x27;);\\n  for (let obj of objs) {\\n    let tr = document.createElement(&#x27;tr&#x27;);\\n    for (let key of keys) {\\n      let td = document.createElement(&#x27;td&#x27;);\\n      td.textContent = obj[key];\\n      tr.appendChild(td);\\n    }\\n    table.appendChild(tr);\\n  }\\n  return table;\\n}\\nlet users = [{name: &#x27;Ali&#x27;, age: 20}, {name: &#x27;Vali&#x27;, age: 25}];\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(createTable(users, [&#x27;name&#x27;, &#x27;age&#x27;]));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>createTableFromArray([[1,2],[3,4],[5,6]])</code> qatorlar soni?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "6"
+   ]
+  },
+  {
+   "q": "Shu jadvalda ustunlar?",
+   "options": [
+    "2",
+    "6",
+    "3",
+    "1"
+   ]
+  },
+  {
+   "q": "Katakcha matni qayerdan?",
+   "options": [
+    "Indeksdan",
+    "Qator raqamidan",
+    "Ichki massiv elementidan",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "Bo'sh massiv <code>[]</code> berilsa?",
+   "options": [
+    "Bo'sh table qaytadi",
+    "Xato",
+    "null",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Ichki massivlar uzunligi har xil bo'lsa?",
+   "options": [
+    "Jadval yaratilmaydi",
+    "Hammasi tenglashtiriladi",
+    "Xato",
+    "Qatorlarda katakcha soni har xil bo'ladi"
+   ]
+  }
+ ],
+ "source_n": 495
+}

@@ -1,0 +1,56 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "Matnni belgilash: strong, em, mark, code va boshqalar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Matn ichidagi so'zlarga ma'no beruvchi elementlarni (strong, em, mark, small, sub, sup, code, kbd, abbr, q, blockquote) to'g'ri qo'llash.</p>\n<div class=\"theory\"><p>Paragraf ichidagi ayrim so'zlarga alohida <strong>ma'no</strong> berish mumkin. Bu elementlar <strong>satr ichida</strong> (inline) ishlaydi — yangi qatorga o'tkazmaydi.</p>\n<h2>Muhim va urg'u: strong va em</h2>\n<ul><li><code>&lt;strong&gt;</code> — <strong>muhim</strong> matn (ogohlantirish, asosiy fikr). Odatda qalin chiqadi.</li><li><code>&lt;em&gt;</code> — <strong>urg'u</strong>: gapni o'qiganda ovoz bilan ta'kidlanadigan so'z. Odatda qiya chiqadi.</li></ul></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;&lt;strong&gt;Diqqat!&lt;/strong&gt; Imtihon ertaga soat 9:00 da.&lt;/p&gt;\\n&lt;p&gt;Men &lt;em&gt;ertaga&lt;/em&gt; boraman dedim, bugun emas.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 130, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-info\"><div class=\"callout-title\">b va i haqida</div><p><code>&lt;b&gt;</code> va <code>&lt;i&gt;</code> ham qalin va qiya qiladi, lekin ularda \"muhim\" yoki \"urg'u\" ma'nosi yo'q. Ko'rinish uchun CSS, ma'no uchun <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> ishlating. <code>&lt;i&gt;</code> ba'zan atama yoki chet so'z uchun qo'llanadi.</p></div>\n<h2>Boshqa satr elementlari</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Element</th><th>Ma'nosi</th><th>Misol</th></tr></thead><tbody><tr><td><code>&lt;mark&gt;</code></td><td>ajratib ko'rsatilgan (marker bilan)</td><td>qidiruvdagi topilgan so'z</td></tr><tr><td><code>&lt;small&gt;</code></td><td>kichik izoh, huquqiy yozuv</td><td>© 2026</td></tr><tr><td><code>&lt;sub&gt;</code></td><td>pastki indeks</td><td>H₂O</td></tr><tr><td><code>&lt;sup&gt;</code></td><td>yuqori indeks</td><td>x²</td></tr><tr><td><code>&lt;code&gt;</code></td><td>kod parchasi</td><td><code>let x = 1</code></td></tr><tr><td><code>&lt;kbd&gt;</code></td><td>klaviatura tugmasi</td><td>Ctrl + C</td></tr><tr><td><code>&lt;abbr title=\"...\"&gt;</code></td><td>qisqartma, to'liq nomi <code>title</code> da</td><td>HTML</td></tr><tr><td><code>&lt;q&gt;</code></td><td>qisqa iqtibos (qo'shtirnoq o'zi qo'yiladi)</td><td></td></tr><tr><td><code>&lt;del&gt;</code> / <code>&lt;ins&gt;</code></td><td>o'chirilgan / qo'shilgan matn</td><td>eski narx</td></tr></tbody></table></div></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Suv formulasi: H&lt;sub&gt;2&lt;/sub&gt;O, kvadrat: x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;\\n&lt;p&gt;Nusxa olish: &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt;&lt;/p&gt;\\n&lt;p&gt;O&#x27;zgaruvchi: &lt;code&gt;let ism = \\&quot;Ali\\&quot;&lt;/code&gt;&lt;/p&gt;\\n&lt;p&gt;&lt;abbr title=\\&quot;HyperText Markup Language\\&quot;&gt;HTML&lt;/abbr&gt; ustiga sichqonchani olib keling.&lt;/p&gt;\\n&lt;p&gt;Narxi: &lt;del&gt;100 000&lt;/del&gt; &lt;ins&gt;80 000&lt;/ins&gt; so&#x27;m&lt;/p&gt;\\n&lt;p&gt;Qidiruv: \\&quot;HTML\\&quot; so&#x27;zi &lt;mark&gt;HTML&lt;/mark&gt; kursida topildi.&lt;/p&gt;\\n&lt;p&gt;&lt;small&gt;© 2026 Respect. Barcha huquqlar himoyalangan.&lt;/small&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Iqtiboslar: q va blockquote</h2>\n<ul><li><code>&lt;q&gt;</code> — gap ichidagi qisqa iqtibos, brauzer qo'shtirnoqni o'zi qo'shadi.</li><li><code>&lt;blockquote&gt;</code> — alohida blok bo'lib turadigan uzun iqtibos. Manbani <code>cite</code> atributida ko'rsatish mumkin.</li></ul></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Ustoz aytdi: &lt;q&gt;Har kuni ozgina o&#x27;qish — katta natija.&lt;/q&gt;&lt;/p&gt;\\n&lt;blockquote cite=\\&quot;https://developer.mozilla.org\\&quot;&gt;\\n  &lt;p&gt;HTML — vebning eng asosiy qurilish bloki.&lt;/p&gt;\\n&lt;/blockquote&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Muhim va urg&#x27;u</p><div class=\"task-q\"><p>Birinchi paragrafdagi \"Ogohlantirish:\" so'zini <code>&lt;strong&gt;</code> ga, ikkinchi paragrafdagi \"faqat\" so'zini <code>&lt;em&gt;</code> ga o'rang.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Ogohlantirish: pol ho&#x27;l.&lt;/p&gt;\\n&lt;p&gt;Men faqat choy ichaman.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;strong&quot;, &quot;@matn&quot;, &quot;=Ogohlantirish:&quot;], [&quot;em&quot;, &quot;@matn&quot;, &quot;=faqat&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;&lt;strong&gt;Ogohlantirish:&lt;/strong&gt; pol ho&#x27;l.&lt;/p&gt;\\n&lt;p&gt;Men &lt;em&gt;faqat&lt;/em&gt; choy ichaman.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Formulalar</p><div class=\"task-q\"><p>Formulalardagi raqamlarni to'g'rilang: CO2 da <code>2</code> pastki indeks (<code>&lt;sub&gt;</code>), E = mc2 da <code>2</code> yuqori indeks (<code>&lt;sup&gt;</code>) bo'lsin.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Karbonat angidrid: CO2&lt;/p&gt;\\n&lt;p&gt;Eynshteyn formulasi: E = mc2&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;sub&quot;, &quot;@matn&quot;, &quot;=2&quot;], [&quot;sup&quot;, &quot;@matn&quot;, &quot;=2&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Karbonat angidrid: CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;\\n&lt;p&gt;Eynshteyn formulasi: E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Darslik sahifasi</p><div class=\"task-q\"><p>Dasturlash darsligidan bir parchani belgilab chiqamiz.</p><ol class=\"steps\"><li><p>Birinchi paragrafda <code>Ctrl</code> va <code>S</code> ni alohida-alohida <code>&lt;kbd&gt;</code> ga o'rang.</p></li><li><p>Ikkinchi paragrafdagi <code>p</code> harfini <code>&lt;code&gt;</code> ga o'rang.</p></li><li><p>Uchinchi paragrafdagi \"Esda tuting:\" ni <code>&lt;strong&gt;</code> qiling, <code>HTML</code> so'zini esa <code>&lt;abbr title=\"HyperText Markup Language\"&gt;</code> ga o'rang.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;HTML sahifani saqlash uchun Ctrl + S bosing.&lt;/p&gt;\\n&lt;p&gt;Paragraf teg p bilan yoziladi.&lt;/p&gt;\\n&lt;p&gt;Esda tuting: teglar yopilishi shart.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;kbd&quot;, &quot;@soni&quot;, &quot;2&quot;]], [[&quot;code&quot;, &quot;@matn&quot;, &quot;=p&quot;]], [[&quot;strong&quot;, &quot;@matn&quot;, &quot;=Esda tuting:&quot;], [&quot;abbr&quot;, &quot;@attr:title&quot;, &quot;=HyperText Markup Language&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;&lt;abbr title=\\&quot;HyperText Markup Language\\&quot;&gt;HTML&lt;/abbr&gt; sahifani saqlash uchun &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; bosing.&lt;/p&gt;\\n&lt;p&gt;Paragraf teg &lt;code&gt;p&lt;/code&gt; bilan yoziladi.&lt;/p&gt;\\n&lt;p&gt;&lt;strong&gt;Esda tuting:&lt;/strong&gt; teglar yopilishi shart.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance\" target=\"_blank\" rel=\"noopener\">Emphasis and importance</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/strong\" target=\"_blank\" rel=\"noopener\">strong</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/em\" target=\"_blank\" rel=\"noopener\">em</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/blockquote\" target=\"_blank\" rel=\"noopener\">blockquote</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/abbr\" target=\"_blank\" rel=\"noopener\">abbr</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>&lt;strong&gt;</code> ning ma'nosi nima?</p>",
+   "options": [
+    "Kod parchasi",
+    "Muhim matn",
+    "Iqtibos",
+    "Faqat qalin shrift, ma'nosiz"
+   ]
+  },
+  {
+   "q": "<p>Gapda ovoz bilan urg'u beriladigan so'z uchun qaysi element?</p>",
+   "options": [
+    "<code>&lt;kbd&gt;</code>",
+    "<code>&lt;small&gt;</code>",
+    "<code>&lt;em&gt;</code>",
+    "<code>&lt;mark&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>H₂O dagi 2 uchun qaysi element?</p>",
+   "options": [
+    "<code>&lt;sup&gt;</code>",
+    "<code>&lt;small&gt;</code>",
+    "<code>&lt;code&gt;</code>",
+    "<code>&lt;sub&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Qisqartmaning to'liq nomi qayerda yoziladi?</p>",
+   "options": [
+    "<code>&lt;q&gt;</code> ichida",
+    "<code>&lt;abbr&gt;</code> ning <code>href</code> atributida",
+    "<code>&lt;abbr&gt;</code> ning <code>title</code> atributida",
+    "<code>&lt;head&gt;</code> da"
+   ]
+  },
+  {
+   "q": "<p>Uzun, alohida blok iqtibos uchun qaysi element?</p>",
+   "options": [
+    "<code>&lt;cite&gt;</code> faqat",
+    "<code>&lt;pre&gt;</code>",
+    "<code>&lt;blockquote&gt;</code>",
+    "<code>&lt;q&gt;</code>"
+   ]
+  }
+ ],
+ "source": "04-matn-belgilash"
+}

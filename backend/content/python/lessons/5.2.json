@@ -1,0 +1,86 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "Harf registri va tozalash metodlari",
+ "html": "<p><b>Metod</b> — ma'lum bir turga tegishli funksiya. U qiymatdan keyin nuqta qo'yib chaqiriladi: <code>matn.upper()</code>. Satrlarda o'nlab metod bor. Esda tuting: satr o'zgarmas bo'lgani uchun satr metodlari asl matnni <b>o'zgartirmaydi</b> — ular doim <b>yangi satr qaytaradi</b>.</p>\n<h2>Harflarni katta-kichik qilish</h2>\n<table><thead><tr><th>Metod</th><th>Vazifasi</th><th><code>\"salom DUNYO\"</code> uchun natija</th></tr></thead><tbody><tr><td><code>upper()</code></td><td>Hammasi katta</td><td><code>\"SALOM DUNYO\"</code></td></tr><tr><td><code>lower()</code></td><td>Hammasi kichik</td><td><code>\"salom dunyo\"</code></td></tr><tr><td><code>capitalize()</code></td><td>Faqat birinchi harf katta, qolgani kichik</td><td><code>\"Salom dunyo\"</code></td></tr><tr><td><code>title()</code></td><td>Har so'zning bosh harfi katta</td><td><code>\"Salom Dunyo\"</code></td></tr><tr><td><code>swapcase()</code></td><td>Katta↔kichik almashadi</td><td><code>\"SALOM dunyo\"</code></td></tr></tbody></table>\n<pre>ism = <span class=\"s\">\"ali valiyev\"</span>\n<span class=\"t\">print</span>(ism.title())\n<span class=\"t\">print</span>(ism)\nism = ism.title()\n<span class=\"t\">print</span>(ism)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(ism.title())</code></td><td><code>title()</code> yangi satr qaytaradi va biz uni darhol chiqaramiz.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(ism)</code></td><td>Asl <code>ism</code> o'zgarmagan! Yangi satr hech qayerga saqlanmadi.</td></tr><tr><td>4</td><td><code>ism = ism.title()</code></td><td>O'zgarish kerak bo'lsa — natijani qaytadan o'sha nomga bog'laymiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali Valiyev\nali valiyev\nAli Valiyev</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>ism.upper()</code> deb yozib, natijani hech qayerga saqlamasangiz — hech narsa o'zgarmaydi. Bu yangi boshlovchilarning eng ko'p uchraydigan xatolaridan biri.</div>\n<h2>Katta-kichik harfni hisobga olmay solishtirish</h2>\n<p>Foydalanuvchi \"Ha\", \"HA\" yoki \"ha\" deb yozishi mumkin. Ularni bir xil deb hisoblash uchun ikkala tomonni bir xil registrga keltirib solishtiramiz:</p>\n<pre>javob = <span class=\"s\">\"HA\"</span>\n<span class=\"t\">print</span>(javob == <span class=\"s\">\"ha\"</span>)\n<span class=\"t\">print</span>(javob.lower() == <span class=\"s\">\"ha\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Straße\"</span>.casefold() == <span class=\"s\">\"STRASSE\"</span>.casefold())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(javob == <span class=\"s\">\"ha\"</span>)</code></td><td>To'g'ridan-to'g'ri solishtirish — <code>False</code>, chunki \"H\" va \"h\" har xil belgilar.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(javob.lower() == <span class=\"s\">\"ha\"</span>)</code></td><td>Avval kichik harfga keltiramiz, keyin solishtiramiz — endi <code>True</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Straße\"</span>.casefold() == <span class=\"s\">\"STRASSE\"</span>.casefold())</code></td><td><code>casefold()</code> — <code>lower()</code> ning kuchliroq varianti: ba'zi tillardagi maxsus harflarni ham to'g'ri keltiradi (nemischa ß → ss). Solishtirish uchun eng ishonchli tanlov.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False\nTrue\nTrue</pre></details>\n<h2>Bo'sh joylarni tozalash</h2>\n<p>Foydalanuvchi ko'pincha bexosdan matn boshida yoki oxirida bo'sh joy qoldiradi — natijada <code>\"ali@mail.uz \"</code> va <code>\"ali@mail.uz\"</code> har xil bo'lib qoladi. <code>strip()</code> ularni olib tashlaydi:</p>\n<pre>kirish = <span class=\"s\">\"   ali@mail.uz  \"</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.strip() + <span class=\"s\">\"]\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.lstrip() + <span class=\"s\">\"]\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.rstrip() + <span class=\"s\">\"]\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"***narx***\"</span>.strip(<span class=\"s\">\"*\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.strip() + <span class=\"s\">\"]\"</span>)</code></td><td><code>strip()</code> ikkala tomondan tozalaydi. Kvadrat qavslar bo'sh joylar qayerda qolganini ko'rish uchun qo'yilgan.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.lstrip() + <span class=\"s\">\"]\"</span>)</code></td><td><code>lstrip()</code> — faqat chapdan (inglizcha *left*).</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"[\"</span> + kirish.rstrip() + <span class=\"s\">\"]\"</span>)</code></td><td><code>rstrip()</code> — faqat o'ngdan (*right*).</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"***narx***\"</span>.strip(<span class=\"s\">\"*\"</span>))</code></td><td>Qavs ichida qaysi belgilarni olib tashlashni ko'rsatish mumkin — bu yerda yulduzchalar.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ali@mail.uz]\n[ali@mail.uz  ]\n[   ali@mail.uz]\nnarx</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>strip()</code> faqat <b>chetlardagi</b> bo'sh joylarni oladi, o'rtadagilar qoladi: <code>\"  a  b  \".strip()</code> → <code>\"a  b\"</code>. O'rtadagilarni tozalash usulini 5.4-darsda ko'ramiz.</div>\n<h2>Metodlarni zanjir qilish</h2>\n<pre>email = <span class=\"s\">\"  Ali.Valiyev@Mail.UZ \"</span>\ntoza = email.strip().lower()\n<span class=\"t\">print</span>(toza)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>toza = email.strip().lower()</code></td><td>Chapdan o'ngga bajariladi: avval <code>strip()</code> yangi satr qaytaradi, keyin o'sha yangi satrga <code>lower()</code> qo'llanadi. Natija — bir xil ko'rinishdagi toza email, uni bazada saqlash yoki solishtirish mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ali.valiyev@mail.uz</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Satr metodlari yangi satr qaytaradi; asl satr o'zgarmaydi — natijani saqlang.</li><li><code>upper</code>, <code>lower</code>, <code>capitalize</code>, <code>title</code>, <code>swapcase</code>; solishtirish uchun <code>casefold</code>.</li><li><code>strip</code>, <code>lstrip</code>, <code>rstrip</code> — chetdagi bo'sh joy yoki ko'rsatilgan belgilarni oladi.</li><li>Zanjir: <code>s.strip().lower()</code> — chapdan o'ngga bajariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"python\".upper())</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"samarqand shahri\".title())</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"--ok--\".strip(\"-\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"AbC\".swapcase())</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"salom\".capitalize()</code> natijasi?",
+   "options": [
+    "\"salom\"",
+    "\"SaLoM\"",
+    "\"Salom\"",
+    "\"SALOM\""
+   ]
+  },
+  {
+   "q": "<code>s = \"ok\"; s.upper(); print(s)</code> nima chiqaradi?",
+   "options": [
+    "ok",
+    "OK",
+    "None",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>\"  a b  \".strip()</code> natijasi?",
+   "options": [
+    "\"a b\"",
+    "\"ab\"",
+    "\"a b  \"",
+    "\"  a b\""
+   ]
+  },
+  {
+   "q": "Foydalanuvchi <code>Ha</code>, <code>HA</code> yoki <code>ha</code> yozishi mumkin. Qanday tekshiramiz?",
+   "options": [
+    "<code>javob.lower() == \"ha\"</code>",
+    "<code>javob.title() == \"ha\"</code>",
+    "<code>javob == \"ha\"</code>",
+    "<code>javob.strip() == \"HA\"</code>"
+   ]
+  },
+  {
+   "q": "<code>\"xx5xx\".strip(\"x\")</code> natijasi?",
+   "options": [
+    "\"5\"",
+    "\"xx5xx\"",
+    "\"xx5\"",
+    "\"5xx\""
+   ]
+  },
+  {
+   "q": "<code>email.strip().lower()</code> qanday tartibda bajariladi?",
+   "options": [
+    "Faqat oxirgisi",
+    "Bir vaqtda",
+    "Avval strip, keyin uning natijasiga lower",
+    "Avval lower, keyin strip"
+   ]
+  },
+  {
+   "q": "<code>\"  X \".lstrip()</code> natijasi?",
+   "options": [
+    "\"X \"",
+    "\"  X\"",
+    "\" X \"",
+    "\"X\""
+   ]
+  }
+ ]
+}

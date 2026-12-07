@@ -1,0 +1,65 @@
+{
+ "id": "59.1",
+ "topic": 59,
+ "title": "set_cookie va xavfsizlik bayroqlari",
+ "html": "<p>15-mavzuda cookie'ni <b>o'qidik</b>. Endi server uni <b>qo'yadi</b>: javobdagi <code>Set-Cookie</code> header'i brauzerga \"buni saqlab qo'y va keyingi so'rovlarda qaytarib yubor\" deydi. FastAPI'da buning uchun endpoint 55-mavzudagi <code>Response</code> parametrini oladi va <code>set_cookie</code> ni chaqiradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI, Response\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kirish\"</span>)\n<span class=\"k\">def</span> kirish(response: Response):\n    response.set_cookie(\n        key=<span class=\"s\">\"sessiya\"</span>,\n        value=<span class=\"s\">\"s-7f3a9c\"</span>,\n        httponly=<span class=\"k\">True</span>,\n        secure=<span class=\"k\">True</span>,\n        samesite=<span class=\"s\">\"lax\"</span>,\n        max_age=60 * 60 * 24 * 7,\n    )\n    <span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"Xush kelibsiz\"</span>}\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(sessiya: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Cookie()] = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sessiya\"</span>: sessiya}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kirish(response: Response):</code></td><td><code>response: Response</code> — FastAPI bergan vaqtinchalik javob. Unga qo'yilgan cookie va header'lar haqiqiy javobga ko'chiriladi, qaytarilgan qiymat esa odatdagidek JSON bo'ladi.</td></tr><tr><td>13</td><td><code>httponly=<span class=\"k\">True</span>,</code></td><td><code>httponly=True</code> — JavaScript (<code>document.cookie</code>) bu cookie'ni o'qiy olmaydi. XSS orqali sessiyani o'g'irlashdan himoya.</td></tr><tr><td>14</td><td><code>secure=<span class=\"k\">True</span>,</code></td><td><code>secure=True</code> — cookie faqat HTTPS orqali yuboriladi.</td></tr><tr><td>15</td><td><code>samesite=<span class=\"s\">\"lax\"</span>,</code></td><td><code>samesite=\"lax\"</code> — boshqa saytdan kelgan POST so'rovlarga cookie qo'shilmaydi (CSRF hujumidan qisman himoya). <code>\"strict\"</code> — yanada qattiq, <code>\"none\"</code> — hamma joyga (faqat <code>secure</code> bilan).</td></tr><tr><td>16</td><td><code>max_age=60 * 60 * 24 * 7,</code></td><td><code>max_age</code> — necha soniya yashaydi (bu yerda 7 kun). Berilmasa — brauzer yopilguncha.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kirish\n← 200\n  set-cookie: sessiya=s-7f3a9c; HttpOnly; Max-Age=604800; Path=/; SameSite=lax; Secure\n{\"xabar\": \"Xush kelibsiz\"}\n\n→ GET /men\n← 200\n{\"sessiya\": null}</pre></details>\n<p>Ikkinchi so'rovga e'tibor bering: <code>sessiya</code> — <code>null</code>! <code>TestClient</code> cookie'ni brauzer kabi saqladi, lekin <b>qaytarib yubormadi</b>: test mijozi <code>http://testserver</code> manziliga ishlaydi, <code>secure=True</code> esa \"faqat HTTPS orqali\" degani. Bu xato emas — bayroq aynan shunday himoya qiladi. Haqiqiy brauzer ham HTTP sahifada bunday cookie'ni yubormaydi. Shuning uchun ishlab chiqishda (<code>http://localhost</code>) <code>secure</code> ni sozlamaga bog'lash qulay: serverda <code>True</code>, mahalliy kompyuterda <code>False</code>.</p>\n<table><thead><tr><th>Bayroq</th><th>Nimadan himoya</th><th>Tavsiya</th></tr></thead><tbody><tr><td><code>httponly=True</code></td><td>XSS orqali cookie o'g'irlash</td><td>Sessiya/token cookie'lari uchun doim</td></tr><tr><td><code>secure=True</code></td><td>Tarmoqda ochiq uzatish</td><td>Ishlab chiqarishda doim</td></tr><tr><td><code>samesite=\"lax\"</code></td><td>CSRF (qisman)</td><td>Standart tanlov</td></tr><tr><td><code>max_age</code> / <code>expires</code></td><td>Abadiy sessiya</td><td>Kerakli muddat</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"59.1\"><div class=\"card\"><b>🧪 Simulyator — Set-Cookie header'ini yasang:</b><br>\nkey <input id=\"ck_k\" value=\"fakesession\" size=\"12\" oninput=\"ckA()\"> value <input id=\"ck_v\" value=\"fake-cookie-session-value\" size=\"22\" oninput=\"ckA()\"> max_age <input id=\"ck_a\" value=\"3600\" size=\"6\" oninput=\"ckA()\"><br>\n<label><input type=\"checkbox\" id=\"ck_h\" checked onchange=\"ckA()\"> httponly</label> <label><input type=\"checkbox\" id=\"ck_s\" onchange=\"ckA()\"> secure</label> samesite <select id=\"ck_ss\" onchange=\"ckA()\"><option>lax</option><option>strict</option><option>none</option></select>\n<pre id=\"ck_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>response.set_cookie(key, value, ...)</code> — <code>Set-Cookie</code> header'i.</li><li>Sessiya cookie'si: <code>httponly=True</code>, <code>secure=True</code>, <code>samesite=\"lax\"</code>, aniq <code>max_age</code>.</li><li>Brauzer cookie'ni keyingi so'rovlarda o'zi qaytaradi; o'qish — <code>Cookie()</code> (15-mavzu).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Cookie qo'yadigan <code>Response</code> metodi?"
+  },
+  {
+   "q": "JavaScript cookie'ni o'qiy olmasligi uchun bayroq? (<code>...=True</code>)"
+  },
+  {
+   "q": "Cookie faqat HTTPS orqali yuborilishi uchun bayroq?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Cookie qo'yuvchi javob header'i?",
+   "options": [
+    "Location",
+    "Authorization",
+    "Cookie",
+    "Set-Cookie"
+   ]
+  },
+  {
+   "q": "<code>httponly</code> nimadan himoya qiladi?",
+   "options": [
+    "XSS orqali o'g'irlashdan",
+    "CSRF dan to'liq",
+    "SQL injection dan",
+    "DDoS dan"
+   ]
+  },
+  {
+   "q": "<code>samesite=\"none\"</code> qachon mumkin?",
+   "options": [
+    "Faqat HTTP da",
+    "Har doim",
+    "Faqat secure=True bilan",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>max_age</code> berilmasa?",
+   "options": [
+    "Brauzer yopilguncha yashaydi",
+    "1 soat",
+    "Xato",
+    "Abadiy"
+   ]
+  },
+  {
+   "q": "<code>response: Response</code> dan keyin qaytarilgan lug'at?",
+   "options": [
+    "Odatdagidek JSON bo'ladi",
+    "E'tiborsiz",
+    "Xato",
+    "Cookie'ga yoziladi"
+   ]
+  }
+ ]
+}

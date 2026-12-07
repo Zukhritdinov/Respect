@@ -1,0 +1,62 @@
+{
+ "id": "42.2",
+ "topic": 42,
+ "title": "Kirish, chiqish va jadval modellari",
+ "html": "<p>42.1-darsda bitta <code>Kitob</code> klassi hamma ishni qildi. Bu ikki muammo tug'diradi: mijoz <code>POST</code> da <code>id</code> ni o'zi yuborishi mumkin, va jadvalda maxfiy ustun bo'lsa (masalan, kirish narxi), u javobga ham chiqib ketadi. 20-mavzudagi g'oya — har vazifaga alohida model — SQLModel'da meros bilan qulay yoziladi:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine\n\n\n<span class=\"k\">class</span> KitobAsos(SQLModel):\n    nom: <span class=\"t\">str</span> = Field(min_length=1, max_length=100)\n    narx: <span class=\"t\">int</span> = Field(gt=0)\n\n\n<span class=\"k\">class</span> Kitob(KitobAsos, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    tannarx: <span class=\"t\">int</span> = 0\n\n\n<span class=\"k\">class</span> KitobYarat(KitobAsos):\n    tannarx: <span class=\"t\">int</span> = Field(default=0, ge=0)\n\n\n<span class=\"k\">class</span> KitobOmmaviy(KitobAsos):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">yield</span>\n\n\n<span class=\"k\">def</span> sessiya_olish():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> sessiya:\n        <span class=\"k\">yield</span> sessiya\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>, response_model=KitobOmmaviy, status_code=201)\n<span class=\"k\">def</span> yarat(malumot: KitobYarat, sessiya: Annotated[Session, Depends(sessiya_olish)]):\n    kitob = Kitob.model_validate(malumot)\n    sessiya.add(kitob)\n    sessiya.commit()\n    sessiya.refresh(kitob)\n    <span class=\"t\">print</span>(<span class=\"s\">\"bazada:\"</span>, kitob.<span class=\"t\">id</span>, kitob.nom, kitob.narx, kitob.tannarx)\n    <span class=\"k\">return</span> kitob</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">class</span> KitobAsos(SQLModel):</code></td><td>Asos — barcha modellarda umumiy maydonlar va ularning qoidalari. <code>table=True</code> yo'q — bu oddiy model.</td></tr><tr><td>14</td><td><code><span class=\"k\">class</span> Kitob(KitobAsos, table=<span class=\"k\">True</span>):</code></td><td>Jadval modeli asosdan meros oladi va bazaga xos maydonlarni qo'shadi: <code>id</code>, maxfiy <code>tannarx</code>.</td></tr><tr><td>19</td><td><code><span class=\"k\">class</span> KitobYarat(KitobAsos):</code></td><td>Kirish modeli: mijoz yuborishi mumkin bo'lgan maydonlar. <code>id</code> yo'q — mijoz uni belgilay olmaydi.</td></tr><tr><td>23</td><td><code><span class=\"k\">class</span> KitobOmmaviy(KitobAsos):</code></td><td>Chiqish modeli: mijozga ko'rsatiladigan maydonlar. <code>tannarx</code> yo'q, <code>id</code> esa majburiy.</td></tr><tr><td>44</td><td><code>@app.post(<span class=\"s\">\"/kitoblar\"</span>, response_model=KitobOmmaviy, status_code=201)</code></td><td><code>response_model=KitobOmmaviy</code> — javob shu model orqali filtrlanadi (19-mavzu).</td></tr><tr><td>46</td><td><code>kitob = Kitob.model_validate(malumot)</code></td><td>Kirish modelidan jadval obyektini yasaymiz. Mijoz yuborgan <code>id: 999</code> kirish modelida yo'q edi — u allaqachon tashlab yuborilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bazada: 1 Sarob 70000 42000\n→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"narx\": 70000, \"tannarx\": 42000, \"id\": 999}\n← 201\n{\"nom\": \"Sarob\", \"narx\": 70000, \"id\": 1}\n\n→ POST /kitoblar\n  body: {\"nom\": \"\", \"narx\": 0}\n← 422\n{\"detail\": [{\"type\": \"string_too_short\", \"loc\": [\"body\", \"nom\"], \"msg\": \"String should have at least 1 character\", \"input\": \"\", \"ctx\": {\"min_length\": 1}}, {\"type\": \"greater_than\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Input should be greater than 0\", \"input\": 0, \"ctx\": {\"gt\": 0}}]}</pre></details>\n<p>Natijada uch narsa ko'rinadi: mijoz yuborgan <code>id: 999</code> e'tiborsiz qoldi (baza <code>1</code> berdi), <code>tannarx</code> bazaga yozildi, lekin javobga chiqmadi, <code>Field</code> qoidalari esa (<code>min_length</code>, <code>gt</code>) asos modeldan meros bo'lib, kirishda ishladi.</p>\n<table><thead><tr><th>Model</th><th><code>table=True</code></th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>KitobAsos</code></td><td>Yo'q</td><td>Umumiy maydonlar va qoidalar</td></tr><tr><td><code>Kitob</code></td><td>Ha</td><td>Bazadagi jadval (<code>id</code>, maxfiy maydonlar)</td></tr><tr><td><code>KitobYarat</code></td><td>Yo'q</td><td><code>POST</code> tanasi</td></tr><tr><td><code>KitobOmmaviy</code></td><td>Yo'q</td><td>Javob (<code>id</code> bilan, maxfiysiz)</td></tr><tr><td><code>KitobYangilash</code></td><td>Yo'q</td><td><code>PATCH</code> tanasi — hammasi ixtiyoriy (42.3)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Asos model + jadval modeli + kirish/chiqish modellari — meros bilan.</li><li>Kirish modelida <code>id</code> yo'q — mijoz uni belgilay olmaydi.</li><li>Chiqish modelida maxfiy maydonlar yo'q; <code>response_model</code> bilan ulanadi.</li><li><code>Kitob.model_validate(kirish)</code> — kirish modelidan jadval obyekti.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kirish modelidan jadval obyektini yaratadigan metod? (<code>Kitob....(malumot)</code>)"
+  },
+  {
+   "q": "Mijoz <code>POST</code> da <code>id</code> yubora olmasligi uchun <code>id</code> qaysi modelda bo'lmasligi kerak? (kirish/chiqish)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Asos modelda <code>table=True</code> bormi?",
+   "options": [
+    "Faqat id bilan",
+    "Yo'q",
+    "Ixtiyoriy",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Maxfiy ustun javobga chiqmasligi uchun?",
+   "options": [
+    "Middleware",
+    "exclude_unset",
+    "Jadvaldan o'chirish",
+    "Chiqish modelida bo'lmasin + response_model"
+   ]
+  },
+  {
+   "q": "Mijoz <code>id: 999</code> yuborsa (kirish modelida id yo'q)?",
+   "options": [
+    "999 yoziladi",
+    "500",
+    "E'tiborsiz qoldiriladi",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>Field</code> qoidalarini qayerga yozish qulay?",
+   "options": [
+    "Har modelga alohida",
+    "Endpoint'ga",
+    "Asos modelga — meros bo'ladi",
+    "Faqat jadvalga"
+   ]
+  },
+  {
+   "q": "Chiqish modelida <code>id</code> qanday?",
+   "options": [
+    "<code>int | None</code>",
+    "Yo'q",
+    "Majburiy <code>int</code>",
+    "Matn"
+   ]
+  }
+ ]
+}

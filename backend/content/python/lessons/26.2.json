@@ -1,0 +1,86 @@
+{
+ "id": "26.2",
+ "topic": 26,
+ "title": "Generatorlar va yield",
+ "html": "<p>Ichida <code>yield</code> bor funksiya — <b>generator</b>. U qiymatni qaytaradi va <b>to'xtab turadi</b>: keyingi <code>next</code> da aynan o'sha joydan, o'zgaruvchilari joyida davom etadi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> <code>return</code> — ishni tugatib, idoradan chiqib ketish. <code>yield</code> — eshikdan bitta hujjat uzatib, ichkarida kutib turish.</div>\n<pre><span class=\"k\">def</span> sanoq(n):\n    <span class=\"t\">print</span>(<span class=\"s\">\"[boshlandi]\"</span>)\n    <span class=\"k\">while</span> n &gt; 0:\n        <span class=\"k\">yield</span> n\n        <span class=\"t\">print</span>(<span class=\"s\">\"[davom]\"</span>)\n        n -= 1\n    <span class=\"t\">print</span>(<span class=\"s\">\"[tugadi]\"</span>)\n\n\ng = sanoq(2)\n<span class=\"t\">print</span>(<span class=\"s\">\"chaqirildi\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(g))\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(g))\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(g, <span class=\"s\">\"yo'q\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>g = sanoq(2)</code></td><td>Chaqirdik, lekin hech narsa bajarilmadi — generator obyekti yaraldi.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(g))</code></td><td>Birinchi <code>next</code>: boshidan <code>yield</code> gacha.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(g))</code></td><td>Ikkinchisi: <code>yield</code> dan <b>keyin</b> davom etdi, <code>n</code> ni eslab turgan ekan.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(g, <span class=\"s\">\"yo'q\"</span>))</code></td><td>Funksiya tugadi — <code>StopIteration</code>, bizda standart qiymat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">chaqirildi\n[boshlandi]\n2\n[davom]\n1\n[davom]\n[tugadi]\nyo'q</pre></details>\n<h2>Nega kerak? Xotira va cheksizlik</h2>\n<pre><span class=\"k\">import</span> sys\n<span class=\"k\">from</span> itertools <span class=\"k\">import</span> islice, takewhile\n\n\n<span class=\"k\">def</span> juftlar():\n    n = 0\n    <span class=\"k\">while</span> <span class=\"k\">True</span>:\n        <span class=\"k\">yield</span> n\n        n += 2\n\n\n<span class=\"k\">def</span> fib():\n    a, b = 0, 1\n    <span class=\"k\">while</span> <span class=\"k\">True</span>:\n        <span class=\"k\">yield</span> a\n        a, b = b, a + b\n\n\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(islice(juftlar(), 5)), <span class=\"t\">list</span>(takewhile(<span class=\"k\">lambda</span> x: x &lt; 50, fib())))\n<span class=\"t\">print</span>(sys.getsizeof(juftlar()) &lt; 1000)\n<span class=\"t\">print</span>(<span class=\"t\">next</span>(x <span class=\"k\">for</span> x <span class=\"k\">in</span> fib() <span class=\"k\">if</span> x &gt; 1000))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">while</span> <span class=\"k\">True</span>:</code></td><td>Cheksiz sikl — lekin xavfsiz: har safar faqat so'ralgancha hisoblanadi.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(islice(juftlar(), 5)), <span class=\"t\">list</span>(takewhile(<span class=\"k\">lambda</span> x: x &lt; 50, fib())))</code></td><td><code>islice</code> — birinchi 5 tasi; <code>takewhile</code> — shart rost ekan. <code>list(juftlar())</code> esa abadiy osilib qolardi!</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>(sys.getsizeof(juftlar()) &lt; 1000)</code></td><td>Cheksiz ketma-ketlik, lekin xotirada bir necha yuz bayt.</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(<span class=\"t\">next</span>(x <span class=\"k\">for</span> x <span class=\"k\">in</span> fib() <span class=\"k\">if</span> x &gt; 1000))</code></td><td>Shartga mos birinchi qiymat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 2, 4, 6, 8] [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\nTrue\n1597</pre></details>\n<h2>Konveyer: generatorlar zanjiri</h2>\n<p class=\"ex-title\">📄 log.txt</p><pre class=\"out\">INFO kirdi Ali\nERROR baza uzildi\nINFO chiqdi Ali\nERROR vaqt tugadi</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">def</span> qatorlar(nom):\n    <span class=\"k\">with</span> <span class=\"t\">open</span>(nom, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n        <span class=\"k\">for</span> q <span class=\"k\">in</span> f:\n            <span class=\"k\">yield</span> q.strip()\n\n\n<span class=\"k\">def</span> xatolar(manba):\n    <span class=\"k\">for</span> q <span class=\"k\">in</span> manba:\n        <span class=\"k\">if</span> q.startswith(<span class=\"s\">\"ERROR\"</span>):\n            <span class=\"k\">yield</span> q.removeprefix(<span class=\"s\">\"ERROR \"</span>)\n\n\n<span class=\"k\">def</span> raqamli(manba):\n    <span class=\"k\">yield</span> <span class=\"k\">from</span> <span class=\"t\">enumerate</span>(manba, start=1)\n\n\n<span class=\"k\">for</span> n, matn <span class=\"k\">in</span> raqamli(xatolar(qatorlar(<span class=\"s\">\"log.txt\"</span>))):\n    <span class=\"t\">print</span>(n, matn)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">yield</span> q.strip()</code></td><td>Fayl bir qatordan o'qiladi — 10 GB bo'lsa ham.</td></tr><tr><td>8</td><td><code><span class=\"k\">for</span> q <span class=\"k\">in</span> manba:</code></td><td>Har bosqich bittadan oladi va bittadan uzatadi.</td></tr><tr><td>14</td><td><code><span class=\"k\">yield</span> <span class=\"k\">from</span> <span class=\"t\">enumerate</span>(manba, start=1)</code></td><td><code>yield from</code> — boshqa iteratorning hammasini uzatish.</td></tr><tr><td>17</td><td><code><span class=\"k\">for</span> n, matn <span class=\"k\">in</span> raqamli(xatolar(qatorlar(<span class=\"s\">\"log.txt\"</span>))):</code></td><td>Hech qanday oraliq ro'yxat yo'q: konveyer tasmasi kabi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 baza uzildi\n2 vaqt tugadi</pre></details>\n<h2>Rekursiv generator va send</h2>\n<pre><span class=\"k\">def</span> tekis(r):\n    <span class=\"k\">for</span> x <span class=\"k\">in</span> r:\n        <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">list</span>):\n            <span class=\"k\">yield</span> <span class=\"k\">from</span> tekis(x)\n        <span class=\"k\">else</span>:\n            <span class=\"k\">yield</span> x\n\n\n<span class=\"k\">def</span> ortacha():\n    jami = soni = 0\n    natija = <span class=\"k\">None</span>\n    <span class=\"k\">while</span> <span class=\"k\">True</span>:\n        qiymat = <span class=\"k\">yield</span> natija\n        jami += qiymat\n        soni += 1\n        natija = jami / soni\n\n\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(tekis([1, [2, [3, 4]], 5])))\no = ortacha()\n<span class=\"t\">next</span>(o)\n<span class=\"t\">print</span>(o.send(10), o.send(20), o.send(60))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">yield</span> <span class=\"k\">from</span> tekis(x)</code></td><td>16.2 dagi tekislash — endi dangasa.</td></tr><tr><td>13</td><td><code>qiymat = <span class=\"k\">yield</span> natija</code></td><td><code>yield</code> qiymat <b>qabul</b> ham qila oladi: <code>send(x)</code> dagi <code>x</code> shu yerda <code>qiymat</code> ga tushadi.</td></tr><tr><td>21</td><td><code><span class=\"t\">next</span>(o)</code></td><td>Birinchi <code>next</code> — generatorni birinchi <code>yield</code> gacha olib boradi.</td></tr><tr><td>22</td><td><code><span class=\"t\">print</span>(o.send(10), o.send(20), o.send(60))</code></td><td>Har <code>send</code> yangi o'rtachani qaytardi — holat ichkarida saqlanmoqda.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, 2, 3, 4, 5]\n10.0 15.0 30.0</pre></details>\n<h2>itertools — tayyor asboblar</h2>\n<pre><span class=\"k\">from</span> itertools <span class=\"k\">import</span> accumulate, chain, combinations, count, cycle, groupby, pairwise, product, zip_longest\n\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(chain([1, 2], <span class=\"s\">\"ab\"</span>)), <span class=\"t\">list</span>(accumulate([1, 2, 3, 4])))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(combinations(<span class=\"s\">\"abc\"</span>, 2)), <span class=\"t\">len</span>(<span class=\"t\">list</span>(product(<span class=\"s\">\"ab\"</span>, repeat=3))))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(pairwise([1, 4, 9])), <span class=\"t\">list</span>(zip_longest([1, 2], <span class=\"s\">\"a\"</span>, fillvalue=<span class=\"s\">\"-\"</span>)))\nrang = cycle([<span class=\"s\">\"oq\"</span>, <span class=\"s\">\"qora\"</span>])\n<span class=\"t\">print</span>([<span class=\"t\">next</span>(rang) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3)], <span class=\"t\">next</span>(count(10)))\nsozlar = <span class=\"t\">sorted</span>([<span class=\"s\">\"nok\"</span>, <span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"uzum\"</span>, <span class=\"s\">\"behi\"</span>], key=<span class=\"t\">len</span>)\n<span class=\"t\">print</span>({k: <span class=\"t\">list</span>(g) <span class=\"k\">for</span> k, g <span class=\"k\">in</span> groupby(sozlar, key=<span class=\"t\">len</span>)})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(chain([1, 2], <span class=\"s\">\"ab\"</span>)), <span class=\"t\">list</span>(accumulate([1, 2, 3, 4])))</code></td><td><code>chain</code> — ketma-ket ulash; <code>accumulate</code> — yig'ilib boruvchi yig'indi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(combinations(<span class=\"s\">\"abc\"</span>, 2)), <span class=\"t\">len</span>(<span class=\"t\">list</span>(product(<span class=\"s\">\"ab\"</span>, repeat=3))))</code></td><td>Juftliklar (takrorsiz) va hamma kombinatsiyalar.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(pairwise([1, 4, 9])), <span class=\"t\">list</span>(zip_longest([1, 2], <span class=\"s\">\"a\"</span>, fillvalue=<span class=\"s\">\"-\"</span>)))</code></td><td>Qo'shni juftlar; uzunligi har xil ro'yxatlarni to'ldirib juftlash.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>([<span class=\"t\">next</span>(rang) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3)], <span class=\"t\">next</span>(count(10)))</code></td><td><code>cycle</code> va <code>count</code> — cheksiz.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>({k: <span class=\"t\">list</span>(g) <span class=\"k\">for</span> k, g <span class=\"k\">in</span> groupby(sozlar, key=<span class=\"t\">len</span>)})</code></td><td><code>groupby</code> faqat <b>yonma-yon</b> turganlarni guruhlaydi — shuning uchun avval saraladik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, 2, 'a', 'b'] [1, 3, 6, 10]\n[('a', 'b'), ('a', 'c'), ('b', 'c')] 8\n[(1, 4), (4, 9)] [(1, 'a'), (2, '-')]\n['oq', 'qora', 'oq'] 10\n{3: ['nok'], 4: ['olma', 'anor', 'uzum', 'behi']}</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>yield</code> qiymat beradi va to'xtab turadi; holat saqlanadi.</li><li>Cheksiz va katta ma'lumot — xotirasiz; <code>islice</code>, <code>takewhile</code>.</li><li><code>yield from</code> — uzatish; generatorlar zanjiri — konveyer.</li><li><code>itertools</code> — tayyor asboblar.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> g():\n    <span class=\"k\">yield</span> 1\n    <span class=\"k\">yield</span> 2\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(g()))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> g():\n    <span class=\"k\">yield</span> <span class=\"k\">from</span> <span class=\"s\">\"ab\"</span>\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(g()))</pre>"
+  },
+  {
+   "q": "Cheksiz generatordan birinchi n tasini oluvchi <code>itertools</code> funksiyasi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> itertools <span class=\"k\">import</span> accumulate\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(accumulate([1, 2, 3])))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Generator funksiya chaqirilganda?",
+   "options": [
+    "Kodi hali bajarilmaydi",
+    "Xato",
+    "Ro'yxat qaytaradi",
+    "Oxirigacha bajariladi"
+   ]
+  },
+  {
+   "q": "<code>yield</code> va <code>return</code> farqi?",
+   "options": [
+    "return davom etadi",
+    "Farqi yo'q",
+    "yield to'xtab turadi",
+    "yield tugatadi"
+   ]
+  },
+  {
+   "q": "<code>list(cheksiz_generator())</code>?",
+   "options": [
+    "Osilib qoladi",
+    "Xato",
+    "Bo'sh",
+    "100 ta"
+   ]
+  },
+  {
+   "q": "<code>yield from r</code>?",
+   "options": [
+    "r ning har elementini uzatadi",
+    "Ro'yxat",
+    "Xato",
+    "r ni bitta element qiladi"
+   ]
+  },
+  {
+   "q": "Generator konveyeri foydasi?",
+   "options": [
+    "Parallel",
+    "Qayta o'qiladi",
+    "Oraliq ro'yxat yo'q",
+    "Saralangan"
+   ]
+  },
+  {
+   "q": "<code>groupby</code> dan oldin nega saralaymiz?",
+   "options": [
+    "Tezlik",
+    "Kerak emas",
+    "Faqat yonma-yonlarni guruhlaydi",
+    "Majburiy sintaksis"
+   ]
+  },
+  {
+   "q": "<code>g.send(x)</code> nima qiladi?",
+   "options": [
+    "x ni yield natijasiga beradi",
+    "x ni chiqaradi",
+    "Xato",
+    "Tugatadi"
+   ]
+  }
+ ]
+}

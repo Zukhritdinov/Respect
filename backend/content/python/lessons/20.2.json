@@ -1,0 +1,83 @@
+{
+ "id": "20.2",
+ "topic": 20,
+ "title": "Metodlar, klass va obyekt atributlari",
+ "html": "<p>Klass ichidagi funksiya — <b>metod</b>: obyekt qila oladigan ish.</p>\n<pre><span class=\"k\">class</span> Hisob:\n    <span class=\"k\">def</span> __init__(self, egasi, balans=0):\n        self.egasi = egasi\n        self.balans = balans\n\n    <span class=\"k\">def</span> qosh(self, summa):\n        self.balans += summa\n        <span class=\"k\">return</span> self\n\n    <span class=\"k\">def</span> yech(self, summa):\n        <span class=\"k\">if</span> <span class=\"k\">not</span> self.yetadimi(summa):\n            <span class=\"k\">return</span> <span class=\"k\">False</span>\n        self.balans -= summa\n        <span class=\"k\">return</span> <span class=\"k\">True</span>\n\n    <span class=\"k\">def</span> yetadimi(self, summa):\n        <span class=\"k\">return</span> summa &lt;= self.balans\n\n\nh = Hisob(<span class=\"s\">\"Ali\"</span>, 100)\nh.qosh(50).qosh(25)\n<span class=\"t\">print</span>(h.yech(500), h.yech(75), h.balans)\nHisob.qosh(h, 1000)\n<span class=\"t\">print</span>(h.balans)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>self.balans += summa</code></td><td>Metod <code>self</code> orqali o'z atributlarini o'qiydi va o'zgartiradi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> self</code></td><td>O'zini qaytarsa, chaqiruvlarni <b>zanjir</b> qilsa bo'ladi.</td></tr><tr><td>11</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> self.yetadimi(summa):</code></td><td>Boshqa metodini ham <code>self.</code> bilan chaqiradi. <code>self.</code> siz — <code>NameError</code>.</td></tr><tr><td>23</td><td><code>Hisob.qosh(h, 1000)</code></td><td><code>h.qosh(1000)</code> aslida shu: obyekt birinchi argument bo'lib boradi. <code>self</code> ning siri shu.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False True 100\n1100</pre></details>\n<h2>Klass atributi — hammaga umumiy</h2>\n<pre><span class=\"k\">class</span> Talaba:\n    maktab = <span class=\"s\">\"Respect School\"</span>\n    soni = 0\n\n    <span class=\"k\">def</span> __init__(self, ism):\n        self.ism = ism\n        Talaba.soni += 1\n\n\na, b = Talaba(<span class=\"s\">\"Ali\"</span>), Talaba(<span class=\"s\">\"Lola\"</span>)\n<span class=\"t\">print</span>(a.maktab, Talaba.soni)\nTalaba.maktab = <span class=\"s\">\"RS\"</span>\n<span class=\"t\">print</span>(a.maktab, b.maktab)\na.maktab = <span class=\"s\">\"Boshqa\"</span>\n<span class=\"t\">print</span>(a.maktab, b.maktab, <span class=\"s\">\"maktab\"</span> <span class=\"k\">in</span> a.__dict__, <span class=\"s\">\"maktab\"</span> <span class=\"k\">in</span> b.__dict__)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>maktab = <span class=\"s\">\"Respect School\"</span></code></td><td>Metodlardan tashqarida — <b>klass</b> atributi: bitta, hamma obyektga umumiy.</td></tr><tr><td>7</td><td><code>Talaba.soni += 1</code></td><td>Umumiy hisobni <code>Talaba.soni</code> orqali o'zgartiramiz. <code>self.soni += 1</code> faqat shu obyektda yangi atribut yaratardi.</td></tr><tr><td>12</td><td><code>Talaba.maktab = <span class=\"s\">\"RS\"</span></code></td><td>Klassda o'zgardi — hammada ko'rindi.</td></tr><tr><td>14</td><td><code>a.maktab = <span class=\"s\">\"Boshqa\"</span></code></td><td>Obyekt orqali yozsak, <b>obyektning o'zida</b> yangi atribut paydo bo'ladi va klassnikini yopadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Respect School 2\nRS RS\nBoshqa RS True False</pre></details>\n<p>O'qish tartibi: avval obyekt → keyin klass → keyin ota klass (21-mavzu). Yozish esa har doim ko'rsatilgan joyga.</p>\n<h2>Tuzoq: umumiy ro'yxat</h2>\n<pre><span class=\"k\">class</span> Xato:\n    fanlar = []\n\n    <span class=\"k\">def</span> qosh(self, fan):\n        self.fanlar.append(fan)\n\n\n<span class=\"k\">class</span> Togri:\n    <span class=\"k\">def</span> __init__(self):\n        self.fanlar = []\n\n    <span class=\"k\">def</span> qosh(self, fan):\n        self.fanlar.append(fan)\n\n\n<span class=\"k\">for</span> Klass <span class=\"k\">in</span> [Xato, Togri]:\n    ali, lola = Klass(), Klass()\n    ali.qosh(<span class=\"s\">\"fizika\"</span>)\n    <span class=\"t\">print</span>(Klass.<span class=\"t\">__name__</span>, ali.fanlar, lola.fanlar)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>fanlar = []</code></td><td>Ro'yxat klassda — <b>bitta</b>. <code>append</code> uni joyida o'zgartiradi, hammada ko'rinadi (8.4).</td></tr><tr><td>10</td><td><code>self.fanlar = []</code></td><td><code>__init__</code> da — har obyektga yangi ro'yxat.</td></tr><tr><td>16</td><td><code><span class=\"k\">for</span> Klass <span class=\"k\">in</span> [Xato, Togri]:</code></td><td>Klass ham qiymat: o'zgaruvchiga olish, siklda aylantirish mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Xato ['fizika'] ['fizika']\nTogri ['fizika'] []</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Metod — klass ichidagi funksiya; <code>h.m(x)</code> = <code>Klass.m(h, x)</code>.</li><li>Klass atributi umumiy, obyektniki alohida.</li><li>Umumiyni <code>Klass.nom</code> orqali o'zgartiring.</li><li>Ro'yxat/lug'atni klass atributi qilmang — <code>__init__</code> da yarating.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    n = 1\na = A()\nA.n = 5\n<span class=\"t\">print</span>(a.n)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    n = 1\na = A()\nb = A()\na.n = 5\n<span class=\"t\">print</span>(b.n)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> ikki(self, x):\n        <span class=\"k\">return</span> x * 2\n<span class=\"t\">print</span>(A().ikki(4))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>h.qosh(5)</code> aslida?",
+   "options": [
+    "Hisob.qosh(h, 5)",
+    "h(5)",
+    "qosh(5)",
+    "Hisob(5)"
+   ]
+  },
+  {
+   "q": "Metod ichida boshqa metod?",
+   "options": [
+    "global nom",
+    "nom()",
+    "self.nom()",
+    "Klass()"
+   ]
+  },
+  {
+   "q": "Klass atributi nechta?",
+   "options": [
+    "Bitta, umumiy",
+    "Ikkita",
+    "Har obyektda",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>self.soni += 1</code> (soni — klass atributi)?",
+   "options": [
+    "Hech narsa",
+    "Xato",
+    "Obyektda yangi atribut yaratadi",
+    "Klassnikini oshiradi"
+   ]
+  },
+  {
+   "q": "Klass atributi qilib <code>[]</code>?",
+   "options": [
+    "Tez",
+    "Xato",
+    "Hamma obyektda umumiy bo'lib qoladi",
+    "Har birida alohida"
+   ]
+  },
+  {
+   "q": "<code>return self</code> nima beradi?",
+   "options": [
+    "Yangi obyekt",
+    "Xato",
+    "Zanjir chaqiruv",
+    "None"
+   ]
+  },
+  {
+   "q": "Atribut qidirish tartibi?",
+   "options": [
+    "Tasodifiy",
+    "Klass, obyekt",
+    "Ota, klass",
+    "Obyekt, klass, ota"
+   ]
+  }
+ ]
+}

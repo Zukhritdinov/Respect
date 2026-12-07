@@ -1,0 +1,62 @@
+{
+ "id": "15.3",
+ "topic": 15,
+ "title": "Cookie'ga ishonmang: xavfsizlik va mavzu xulosasi",
+ "html": "<p>Eng muhim qoida: <b>cookie mijozda saqlanadi, demak mijoz uni o'zgartira oladi</b>. Brauzer dasturchi vositalari, <code>curl</code> yoki istalgan dastur bilan har qanday cookie yuborish mumkin. Quyidagi kod — qilmaslik kerak bo'lgan narsaning namunasi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/admin\"</span>)\n<span class=\"k\">def</span> admin(rol: Annotated[<span class=\"t\">str</span>, Cookie()] = <span class=\"s\">\"mehmon\"</span>):\n    <span class=\"k\">if</span> rol == <span class=\"s\">\"admin\"</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"natija\"</span>: <span class=\"s\">\"maxfiy ma'lumotlar\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"natija\"</span>: <span class=\"s\">\"ruxsat yo'q\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> admin(rol: Annotated[<span class=\"t\">str</span>, Cookie()] = <span class=\"s\">\"mehmon\"</span>):</code></td><td>Xato: foydalanuvchi roli cookie'dan to'g'ridan-to'g'ri olinmoqda.</td></tr><tr><td>10</td><td><code><span class=\"k\">if</span> rol == <span class=\"s\">\"admin\"</span>:</code></td><td>Har kim <code>Cookie: rol=admin</code> yuborib, \"admin\" bo'lib oladi — ikkinchi so'rov aynan shuni ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /admin\n← 200\n{\"natija\": \"ruxsat yo'q\"}\n\n→ GET /admin\n  Cookie: rol=admin\n← 200\n{\"natija\": \"maxfiy ma'lumotlar\"}</pre></details>\n<p>To'g'ri yondashuv: cookie'da faqat <b>taxmin qilib bo'lmaydigan identifikator</b> (sessiya id) yoki <b>imzolangan token</b> saqlanadi. Server esa ma'lumotni (kim, qanday rol) o'zining bazasidan oladi yoki token imzosini tekshiradi. Bu usullar 36–39-mavzularda (xavfsizlik, JWT) to'liq o'rganiladi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>/docs</code> (Swagger UI) dagi \"Try it out\" tugmasi bilan cookie parametrlarini sinab bo'lmasligi mumkin: brauzer xavfsizlik sababli JavaScript'ga <code>Cookie</code> sarlavhasini qo'lda o'rnatishga ruxsat bermaydi. Cookie'li endpoint'larni TestClient, <code>curl</code> yoki brauzerda haqiqiy oqim (avval <code>/kirish</code>, keyin boshqa so'rov) bilan sinang.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Cookie o'qish</td><td><code>sessiya: Annotated[str | None, Cookie()] = None</code></td></tr><tr><td>Cookie o'rnatish</td><td><code>response.set_cookie(\"sessiya\", qiymat, httponly=True, max_age=3600)</code></td></tr><tr><td>Cookie o'chirish</td><td><code>response.delete_cookie(\"sessiya\")</code></td></tr><tr><td>Bir nechta cookie'ni modelga yig'ish</td><td><code>Annotated[Model, Cookie()]</code> (17-mavzu)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Cookie qiymati — foydalanuvchi kiritgan ma'lumot; unga ishonib huquq bermang.</li><li>Cookie'da sessiya id yoki imzolangan token saqlanadi, haqiqiy ma'lumot serverda.</li><li>Swagger UI cookie'ni yuborolmasligi mumkin — boshqa vositalar bilan sinang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Foydalanuvchi o'z cookie qiymatini o'zgartira oladimi? (ha/yo'q)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(a: Annotated[<span class=\"t\">int</span>, Cookie()] = 0, b: Annotated[<span class=\"t\">int</span>, Cookie()] = 0): <span class=\"k\">return</span> a + b\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>, headers={<span class=\"s\">\"Cookie\"</span>: <span class=\"s\">\"a=2; b=5\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>rol</code> cookie'si bo'yicha admin huquqi berish to'g'rimi?",
+   "options": [
+    "Ha",
+    "Yo'q — har kim <code>rol=admin</code> yubora oladi",
+    "HttpOnly bo'lsa ha",
+    "Faqat HTTPS da ha"
+   ]
+  },
+  {
+   "q": "Cookie'da nima saqlash to'g'ri?",
+   "options": [
+    "Karta raqami",
+    "Foydalanuvchi roli ochiq holda",
+    "Taxmin qilib bo'lmaydigan sessiya id yoki imzolangan token",
+    "Parol"
+   ]
+  },
+  {
+   "q": "Swagger UI'da cookie'li endpoint'ni sinashdagi muammo?",
+   "options": [
+    "FastAPI ruxsat bermaydi",
+    "422 chiqadi",
+    "Brauzer JS'ga Cookie sarlavhasini o'rnatishga ruxsat bermaydi",
+    "Muammo yo'q"
+   ]
+  },
+  {
+   "q": "Cookie turi <code>int</code> bo'lsa va <code>a=abc</code> yuborilsa?",
+   "options": [
+    "0",
+    "422",
+    "200",
+    "None"
+   ]
+  },
+  {
+   "q": "Rolni qayerdan olish kerak?",
+   "options": [
+    "Query'dan",
+    "User-Agent'dan",
+    "Server bazasidan yoki imzosi tekshirilgan tokendan",
+    "Cookie'dan"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "4.20",
+ "topic": 4,
+ "title": "Murakkab shartlar qisqa shaklda",
+ "html": "<div class=\"theory\"><p>Qisqa tekshiruvlarni <code>&amp;&amp;</code>, <code>||</code> bilan birlashtirish mumkin: <code>if (a &amp;&amp; !b)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Birlashgan shart</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> login = <span class=\"s\">'admin'</span>;\n<span class=\"k\">let</span> blocked = <span class=\"k\">false</span>;\n<span class=\"k\">if</span> (login &amp;&amp; !blocked) {\n  console.log(<span class=\"s\">'Kirish mumkin'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'Kirish mumkin emas'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let login = &#x27;admin&#x27;;\\nlet blocked = false;\\nif (login &amp;&amp; !blocked) {\\n  console.log(&#x27;Kirish mumkin&#x27;);\\n} else {\\n  console.log(&#x27;Kirish mumkin emas&#x27;);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>test1</code> va <code>test2</code> ikkalasi ham truthy bo'lsa <code>'+++'</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test1 = <span class=\"n\">5</span>;\n<span class=\"k\">let</span> test2 = <span class=\"s\">'x'</span>;\n<span class=\"k\">if</span> (test1 &amp;&amp; test2) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test1 = 5;\\nlet test2 = &#x27;x&#x27;;\\nif (test1 &amp;&amp; test2) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let login = 'admin', blocked = false; login &amp;&amp; !blocked</code> natijasi (shart sifatida)?",
+   "options": [
+    "undefined",
+    "Yolg'on",
+    "Rost",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>if (a &amp;&amp; !b)</code> nimani bildiradi?",
+   "options": [
+    "a yolg'on VA b rost",
+    "a yoki b rost",
+    "Ikkalasi yolg'on",
+    "a rost VA b yolg'on"
+   ]
+  },
+  {
+   "q": "<code>let t1 = 5, t2 = 'x'; if (t1 &amp;&amp; t2) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Xato",
+    "Hech biri",
+    "if",
+    "else"
+   ]
+  },
+  {
+   "q": "<code>let t1 = 5, t2 = ''; if (t1 &amp;&amp; t2) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Xato",
+    "if",
+    "Ikkalasi",
+    "else"
+   ]
+  },
+  {
+   "q": "<code>let a = 0, b = 'x'; if (a || b) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Xato",
+    "Hech biri",
+    "if",
+    "else"
+   ]
+  }
+ ],
+ "source_n": 122
+}

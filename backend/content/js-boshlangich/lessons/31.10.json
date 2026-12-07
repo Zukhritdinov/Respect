@@ -1,0 +1,56 @@
+{
+ "id": "31.10",
+ "topic": 31,
+ "title": "O'chirish havolasi",
+ "html": "<div class=\"theory\"><p>Har bir element yoniga \"o'chirish\" havolasi qo'yiladi; bosilganda havola joylashgan element o'chiriladi (<code>parentElement</code>).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Havola bilan o'chirish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Olma <span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"#\"</span><span class=\"k\">&gt;</span>x<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Nok <span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"#\"</span><span class=\"k\">&gt;</span>x<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> a <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'a'</span>)) {\n  a.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n    e.preventDefault();\n    <span class=\"k\">this</span>.parentElement.remove();\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li&gt;Olma &lt;a href=\\&quot;#\\&quot;&gt;x&lt;/a&gt;&lt;/li&gt;\\n  &lt;li&gt;Nok &lt;a href=\\&quot;#\\&quot;&gt;x&lt;/a&gt;&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let a of document.querySelectorAll(&#x27;a&#x27;)) {\\n  a.addEventListener(&#x27;click&#x27;, function(e) {\\n    e.preventDefault();\\n    this.parentElement.remove();\\n  });\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Jadvalning har bir qatoridagi o'chirish havolasi bosilganda butun qator (<code>tr</code>) o'chsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Ali<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"#\"</span><span class=\"k\">&gt;</span>o'chirish<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Vali<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"#\"</span><span class=\"k\">&gt;</span>o'chirish<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> a <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'a'</span>)) {\n  a.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n    e.preventDefault();\n    <span class=\"k\">this</span>.closest(<span class=\"s\">'tr'</span>).remove();\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table&gt;\\n  &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;&lt;a href=\\&quot;#\\&quot;&gt;o&#x27;chirish&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Vali&lt;/td&gt;&lt;td&gt;&lt;a href=\\&quot;#\\&quot;&gt;o&#x27;chirish&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let a of document.querySelectorAll(&#x27;a&#x27;)) {\\n  a.addEventListener(&#x27;click&#x27;, function(e) {\\n    e.preventDefault();\\n    this.closest(&#x27;tr&#x27;).remove();\\n  });\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "O'chirish havolasi bosilganda nima o'chiriladi?",
+   "options": [
+    "Birinchi element",
+    "Havolaning o'zi faqat",
+    "Havola joylashgan element (parentElement)",
+    "Butun sahifa"
+   ]
+  },
+  {
+   "q": "<code>e.preventDefault()</code> nimaga?",
+   "options": [
+    "Hodisani o'chirish",
+    "Elementni o'chirish",
+    "Havolaning standart o'tishini to'xtatish",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "<code>this.parentElement.remove()</code> da this?",
+   "options": [
+    "window",
+    "Ota element",
+    "document",
+    "Bosilgan havola"
+   ]
+  },
+  {
+   "q": "preventDefault bo'lmasa href='#' havola?",
+   "options": [
+    "Hech narsa",
+    "Sahifa yopiladi",
+    "Xato",
+    "Sahifa tepaga sakrashi mumkin"
+   ]
+  },
+  {
+   "q": "Havola o'rniga button ishlatsa preventDefault kerakmi?",
+   "options": [
+    "Doim kerak",
+    "Button ishlamaydi",
+    "Odatda yo'q (formada bo'lmasa)",
+    "Ha, majburiy"
+   ]
+  }
+ ],
+ "source_n": 475
+}

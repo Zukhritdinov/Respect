@@ -1,0 +1,56 @@
+{
+ "id": "3.23",
+ "topic": 3,
+ "title": "Konstantalar orqali dasturlash",
+ "html": "<div class=\"theory\"><p>Zamonaviy uslub: o'zgaruvchilarni <b>default holda <code>const</code></b> bilan e'lon qiling. <code>let</code> ni faqat qiymati qayta yoziladigan o'zgaruvchilar uchun ishlating. Bu kodni ishonchliroq qiladi.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Quyidagi kodni shu yondashuv bilan qayta yozing: <code>let arr = [1, 2, 3, 4, 5]; let res = arr[1] + arr[2]; console.log(res);</code></div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">const</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];   <span class=\"c\">// qayta yozilmaydi -&gt; const</span>\n<span class=\"k\">const</span> res = arr[<span class=\"n\">1</span>] + arr[<span class=\"n\">2</span>];   <span class=\"c\">// qayta yozilmaydi -&gt; const</span>\nconsole.log(res);              <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const arr = [1, 2, 3, 4, 5];   // qayta yozilmaydi -&gt; const\\nconst res = arr[1] + arr[2];   // qayta yozilmaydi -&gt; const\\nconsole.log(res);              // 5&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Zamonaviy uslubda o'zgaruvchilar default holda qanday e'lon qilinadi?",
+   "options": [
+    "const bilan",
+    "let bilan",
+    "E'lonsiz",
+    "var bilan"
+   ]
+  },
+  {
+   "q": "let qachon ishlatiladi?",
+   "options": [
+    "Hech qachon",
+    "Qiymati qayta yoziladigan o'zgaruvchilar uchun",
+    "Faqat massivlar uchun",
+    "Hamma o'zgaruvchilar uchun"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1, 2]; let res = arr[0] + arr[1];</code> — qaysilari const bo'lishi mumkin?",
+   "options": [
+    "Faqat arr",
+    "Ikkalasi ham",
+    "Faqat res",
+    "Hech biri"
+   ]
+  },
+  {
+   "q": "const ning foydasi?",
+   "options": [
+    "Xatolarni yashiradi",
+    "Massivni o'zgarmas qiladi",
+    "Tasodifan qayta yozishning oldini oladi",
+    "Kodni tezlashtiradi xolos"
+   ]
+  },
+  {
+   "q": "Qaysi o'zgaruvchi uchun let mos?",
+   "options": [
+    "Foydalanuvchi obyekti",
+    "Massivga havola <code>arr</code>",
+    "PI soni",
+    "Sikldagi sanoqchi <code>i</code>"
+   ]
+  }
+ ],
+ "source_n": 101
+}

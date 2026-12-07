@@ -1,0 +1,56 @@
+{
+ "id": "11.7",
+ "topic": 11,
+ "title": "Ichki funksiyalarning ko'rinish sohasi",
+ "html": "<div class=\"theory\"><p>Ichki funksiyani tashqi funksiyadan tashqarida chaqirib bo'lmaydi — u lokal o'zgaruvchi kabi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tashqarida ko'rinmaydi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> outer() {\n  <span class=\"k\">function</span> inner() {\n    <span class=\"k\">return</span> <span class=\"s\">'!'</span>;\n  }\n  <span class=\"k\">return</span> inner();\n}\nconsole.log(outer());          <span class=\"c\">// '!'</span>\nconsole.log(<span class=\"k\">typeof</span> inner);     <span class=\"c\">// 'undefined'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function outer() {\\n  function inner() {\\n    return &#x27;!&#x27;;\\n  }\\n  return inner();\\n}\\nconsole.log(outer());          // &#x27;!&#x27;\\nconsole.log(typeof inner);     // &#x27;undefined&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> outer() {\n  <span class=\"k\">function</span> inner() { <span class=\"k\">return</span> <span class=\"n\">1</span>; }\n}\nouter();\nconsole.log(<span class=\"k\">typeof</span> inner);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function outer() {\\n  function inner() { return 1; }\\n}\\nouter();\\nconsole.log(typeof inner);&quot;}\"></div>\n</div>\n<div class=\"note\"><code>'undefined'</code> — inner faqat outer ichida mavjud.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichki funksiyani tashqi funksiyadan tashqarida chaqirsa?",
+   "options": [
+    "Tashqi funksiya chaqiriladi",
+    "<code>undefined</code> qaytaradi",
+    "Xato: aniqlanmagan",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>function outer() { function inner() {} } outer(); typeof inner</code>?",
+   "options": [
+    "<code>'function'</code>",
+    "<code>'undefined'</code>",
+    "Xato",
+    "<code>'object'</code>"
+   ]
+  },
+  {
+   "q": "<code>function outer() { function inner() { return '!'; } return inner(); } outer();</code>?",
+   "options": [
+    "Xato",
+    "<code>'!'</code>",
+    "<code>undefined</code>",
+    "Funksiya"
+   ]
+  },
+  {
+   "q": "Ichki funksiya qaysi o'zgaruvchiga o'xshaydi?",
+   "options": [
+    "Parametrga",
+    "Global o'zgaruvchiga",
+    "Lokal o'zgaruvchiga",
+    "Konstantaga"
+   ]
+  },
+  {
+   "q": "Ichki funksiyani tashqariga chiqarishning bir usuli?",
+   "options": [
+    "Nomini o'zgartirish",
+    "Iloji yo'q",
+    "<code>let</code> olib tashlash",
+    "Uni <code>return</code> qilish"
+   ]
+  }
+ ],
+ "source_n": 247
+}

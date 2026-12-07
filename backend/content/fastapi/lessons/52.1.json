@@ -1,0 +1,62 @@
+{
+ "id": "52.1",
+ "topic": 52,
+ "title": "Asosiy qo'llanma tugadi: endi nima?",
+ "html": "<p>3–51-mavzularda FastAPI'ning asosiy qo'llanmasi (Tutorial — User Guide) to'liq o'tildi. Shu bilimning o'zi bilan haqiqiy API qurish mumkin: parametrlar va tekshiruv, modellar, xatolar, bog'liqliklar, JWT bilan xavfsizlik, SQL baza, katta ilova tuzilishi, oqimlar va testlar.</p>\n<p><b>Ilg'or qo'llanma</b> (Advanced User Guide) yangi asos emas — u alohida vaziyatlar uchun qo'shimcha vositalar to'plami: javobni qo'lda boshqarish, nozik xavfsizlik sxemalari, WebSocket, ilovani proksi ortida ishlatish va boshqalar. Ularni ketma-ket o'qish shart emas — kerak bo'lganda tegishli mavzuga qaytish mumkin. Kursdagi rejasi:</p>\n<table><thead><tr><th>Mavzular</th><th>Bo'lim</th><th>Nimalar</th></tr></thead><tbody><tr><td>53–61</td><td>Javoblar</td><td>oqimli javob, <code>Response</code> ni qo'lda qaytarish, HTML/fayl/yo'naltirish, cookie va header, qo'shimcha status kodlar va hujjatdagi javoblar</td></tr><tr><td>62–66</td><td>Bog'liqliklar va so'rov</td><td>parametrli bog'liqliklar, OAuth2 scope'lari, HTTP Basic, <code>Request</code> obyekti, dataclass'lar</td></tr><tr><td>67–72</td><td>Ilova tuzilishi</td><td>ilg'or middleware, ichki ilovalar (mount), proksi ortida ishlash, Jinja2 shablonlari, WebSocket, lifespan</td></tr><tr><td>73–77</td><td>Kuzatuv va sinov</td><td>OpenTelemetry, WebSocket/hodisalar/bog'liqliklarni testlash, asinxron testlar</td></tr><tr><td>78–86</td><td>Sozlamalar va vositalar</td><td>sozlamalar va muhit o'zgaruvchilari, webhook'lar, WSGI, SDK yaratish, FastAPI CLI</td></tr><tr><td>87–93</td><td>Joylashtirish</td><td>versiyalar, HTTPS, ishchi jarayonlar, Docker</td></tr><tr><td>94–104</td><td>Retseptlar</td><td>OpenAPI'ni kengaytirish, Swagger UI sozlash, bazani testlash va boshqalar</td></tr><tr><td>105–109</td><td>Loyihalar</td><td>eslatmalar API'sidan to'liq onlayn do'kongacha</td></tr></tbody></table>\n<p>Bu bo'limlarning ko'pchiligi asosiy qo'llanmadagi g'oyalarga tayanadi. Masalan, 61-mavzudagi <code>Response</code> parametri 21-mavzudagi status kodlarni dinamik qiladi, 63-mavzudagi scope'lar esa 39-mavzudagi JWT ichiga ruxsatlar ro'yxatini qo'shadi. Shuning uchun biror tushuncha notanish bo'lsa, ko'rsatilgan asosiy mavzuga qaytib o'qing.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> FastAPI tez rivojlanadi. Kurs misollari FastAPI 0.162 va Pydantic 2.14 da tekshirilgan. Eski maqola yoki videoda <code>@app.on_event</code>, <code>regex=</code>, <code>ORJSONResponse</code> kabi yozuvlarni ko'rsangiz — ular eskirgan: o'rniga <code>lifespan</code> (42), <code>pattern=</code> (7) va return turi yoki <code>response_model</code> (19, 57) ishlatiladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"52.1\"><div class=\"card\"><div id=\"adv_c\" class=\"chips\"></div><pre id=\"adv_o\" style=\"min-height:120px;margin-top:8px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Asosiy qo'llanma (3–51) — haqiqiy API qurish uchun yetarli asos.</li><li>Ilg'or qo'llanma — alohida vaziyatlar uchun vositalar; kerak bo'lganda o'qiladi.</li><li>Keyingi mavzu: <code>StreamingResponse</code> bilan katta fayl va ma'lumotni oqim sifatida yuborish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Eskirgan <code>@app.on_event(\"startup\")</code> o'rniga nima ishlatiladi?"
+  },
+  {
+   "q": "Eskirgan <code>Query(regex=...)</code> o'rniga qaysi parametr?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ilg'or qo'llanmani ketma-ket o'qish shartmi?",
+   "options": [
+    "Faqat loyihalardan keyin",
+    "Ha, qat'iy",
+    "Yo'q, kerak bo'lganda",
+    "Faqat oxiridan"
+   ]
+  },
+  {
+   "q": "Haqiqiy API uchun asos qaysi qismda?",
+   "options": [
+    "Faqat joylashtirishda",
+    "Faqat ilg'or qismda",
+    "Asosiy qo'llanma (3–51)",
+    "Faqat loyihalarda"
+   ]
+  },
+  {
+   "q": "<code>ORJSONResponse</code> hozir?",
+   "options": [
+    "Yangi qo'shilgan",
+    "Majburiy",
+    "Eng tez yagona yo'l",
+    "Eskirgan — return turi yoki response_model yetarli"
+   ]
+  },
+  {
+   "q": "WebSocket qaysi bo'limda?",
+   "options": [
+    "Retseptlar",
+    "Javoblar",
+    "Joylashtirish",
+    "Ilova tuzilishi (67–72)"
+   ]
+  },
+  {
+   "q": "Docker qaysi bo'limda?",
+   "options": [
+    "Javoblar",
+    "Joylashtirish (87–93)",
+    "Bog'liqliklar",
+    "Sinov"
+   ]
+  }
+ ]
+}

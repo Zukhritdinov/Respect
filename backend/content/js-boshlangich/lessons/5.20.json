@@ -1,0 +1,56 @@
+{
+ "id": "5.20",
+ "topic": 5,
+ "title": "Massivlarni o'zgartirish",
+ "html": "<div class=\"theory\"><p>Massiv elementlarini o'zgartirish uchun <code>for</code> sikli va <b>indeks</b> kerak: <code>arr[i] = ...</code>. <code>for-of</code> dagi <code>elem</code> faqat nusxa — uni o'zgartirish massivga ta'sir qilmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har bir elementni 2 ga ko'paytirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n  arr[i] = arr[i] * <span class=\"n\">2</span>;\n}\nconsole.log(arr);   <span class=\"c\">// [2, 4, 6]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3];\\nfor (let i = 0; i &lt; arr.length; i++) {\\n  arr[i] = arr[i] * 2;\\n}\\nconsole.log(arr);   // [2, 4, 6]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivning har bir elementini kvadratga ko'taring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n  arr[i] = arr[i] ** <span class=\"n\">2</span>;\n}\nconsole.log(arr);  <span class=\"c\">// [1, 4, 9, 16, 25]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nfor (let i = 0; i &lt; arr.length; i++) {\\n  arr[i] = arr[i] ** 2;\\n}\\nconsole.log(arr);  // [1, 4, 9, 16, 25]&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Massiv elementlarini o'zgartirish uchun qaysi sikl kerak?",
+   "options": [
+    "for (indeks bilan)",
+    "while emas, faqat for-of",
+    "for-of",
+    "for-in faqat"
+   ]
+  },
+  {
+   "q": "for-of dagi elem ni o'zgartirsak massiv o'zgaradimi?",
+   "options": [
+    "Xato chiqadi",
+    "Faqat birinchi element",
+    "Ha",
+    "Yo'q, elem — nusxa"
+   ]
+  },
+  {
+   "q": "<code>let a = [1, 2, 3]; for (let i = 0; i &lt; a.length; i++) a[i] *= 2;</code> dan keyin a?",
+   "options": [
+    "[1, 4, 9]",
+    "[1, 2, 3]",
+    "[2, 2, 2]",
+    "[2, 4, 6]"
+   ]
+  },
+  {
+   "q": "<code>let a = [1, 2]; for (let e of a) e = 0;</code> dan keyin a?",
+   "options": [
+    "[0, 2]",
+    "[0, 0]",
+    "[1, 2]",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let a = [1, 2, 3]; for (let i = 0; i &lt; a.length; i++) a[i] = a[i] ** 2;</code> dan keyin a?",
+   "options": [
+    "[2, 4, 6]",
+    "[1, 8, 27]",
+    "[1, 4, 9]",
+    "[1, 2, 3]"
+   ]
+  }
+ ],
+ "source_n": 161
+}

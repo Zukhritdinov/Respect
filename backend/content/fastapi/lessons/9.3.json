@@ -1,0 +1,62 @@
+{
+ "id": "9.3",
+ "topic": 9,
+ "title": "Modelni qayta ishlatish va mavzu xulosasi",
+ "html": "<p>Query modelining asl kuchi — <b>qayta ishlatish</b>. Sahifalash parametrlarini bitta asosiy modelda yozib, har bir ro'yxat uchun undan meros olgan modelga o'z filtrlarini qo'shamiz (meros — Python kursi, OOP mavzusi):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\nKITOBLAR = [(<span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"Qahhor\"</span>), (<span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Qodiriy\"</span>), (<span class=\"s\">\"Mehrobdan chayon\"</span>, <span class=\"s\">\"Qodiriy\"</span>)]\n\n\n<span class=\"k\">class</span> Sahifa(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n    skip: <span class=\"t\">int</span> = Field(0, ge=0)\n    limit: <span class=\"t\">int</span> = Field(2, ge=1, le=100)\n\n\n<span class=\"k\">class</span> KitobFiltr(Sahifa):\n    muallif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(f: Annotated[KitobFiltr, Query()]):\n    royxat = [nom <span class=\"k\">for</span> nom, m <span class=\"k\">in</span> KITOBLAR <span class=\"k\">if</span> f.muallif <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> m == f.muallif]\n    <span class=\"k\">return</span> royxat[f.skip : f.skip + f.limit]\n\n\n@app.get(<span class=\"s\">\"/mualliflar\"</span>)\n<span class=\"k\">def</span> mualliflar(f: Annotated[Sahifa, Query()]):\n    nomlar = <span class=\"t\">sorted</span>({m <span class=\"k\">for</span> _, m <span class=\"k\">in</span> KITOBLAR})\n    <span class=\"k\">return</span> nomlar[f.skip : f.skip + f.limit]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">class</span> Sahifa(BaseModel):</code></td><td>Asosiy model — faqat sahifalash. Chegaralar va qat'iylik <b>bitta joyda</b> yozilgan.</td></tr><tr><td>17</td><td><code><span class=\"k\">class</span> KitobFiltr(Sahifa):</code></td><td><code>KitobFiltr(Sahifa)</code> — meros: <code>skip</code>, <code>limit</code> va <code>model_config</code> avtomatik o'tadi, ustiga <code>muallif</code> qo'shiladi.</td></tr><tr><td>23</td><td><code>royxat = [nom <span class=\"k\">for</span> nom, m <span class=\"k\">in</span> KITOBLAR <span class=\"k\">if</span> f.muallif <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> m == f.muallif]</code></td><td>Muallif berilmagan bo'lsa — hamma kitoblar; berilgan bo'lsa — faqat uning kitoblari.</td></tr><tr><td>28</td><td><code><span class=\"k\">def</span> mualliflar(f: Annotated[Sahifa, Query()]):</code></td><td>Mualliflar ro'yxatida filtr yo'q — asosiy <code>Sahifa</code> modelining o'zi yetarli.</td></tr><tr><td>29</td><td><code>nomlar = <span class=\"t\">sorted</span>({m <span class=\"k\">for</span> _, m <span class=\"k\">in</span> KITOBLAR})</code></td><td>To'plam (<code>{...}</code>) takrorlarni olib tashlaydi, <code>sorted</code> alifbo tartibiga keltiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar?muallif=Qodiriy\n← 200\n[\"O'tkan kunlar\", \"Mehrobdan chayon\"]\n\n→ GET /kitoblar?skip=1&amp;limit=5\n← 200\n[\"O'tkan kunlar\", \"Mehrobdan chayon\"]\n\n→ GET /mualliflar\n← 200\n[\"Qahhor\", \"Qodiriy\"]\n\n→ GET /mualliflar?muallif=Qodiriy\n← 422\n{\"detail\": [{\"type\": \"extra_forbidden\", \"loc\": [\"query\", \"muallif\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"Qodiriy\"}]}</pre></details>\n<p>Oxirgi so'rov: <code>/mualliflar</code> da <code>muallif</code> filtri yo'q, va <code>forbid</code> meros orqali shu modelga ham o'tgani uchun mijoz buni darhol bilib oladi. Endi <code>limit</code> ning yuqori chegarasini 100 dan 50 ga tushirmoqchi bo'lsangiz — faqat <code>Sahifa</code> ni o'zgartirasiz, ikkala endpoint ham yangilanadi.</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Query modeli</td><td><code>def f(p: Annotated[Model, Query()])</code></td></tr><tr><td>Maydon chegarasi</td><td><code>limit: int = Field(10, ge=1, le=100)</code></td></tr><tr><td>Ruxsat etilgan qiymatlar</td><td><code>tartib: Literal[\"narx\", \"nom\"] = \"nom\"</code></td></tr><tr><td>Ortiqchasini taqiqlash</td><td><code>model_config = {\"extra\": \"forbid\"}</code></td></tr><tr><td>Qayta ishlatish</td><td><code>class KitobFiltr(Sahifa): ...</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"9.3\"><div class=\"card\"><b>🧪 URL'ni modellarga ajratamiz:</b><br><code>/items/?</code><input id=\"cu\" value=\"limit=5&offset=10&tags=red&tags=blue&search=shirt\" size=\"46\" oninput=\"cmb()\">\n<div class=\"row\" style=\"margin-top:8px\"><div class=\"ed\"><b>Pagination</b><span id=\"c1\"></span></div><div class=\"ed\"><b>Filters</b><span id=\"c2\"></span></div><div class=\"ed\"><b>search (oddiy)</b><span id=\"c3\"></span></div></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Umumiy parametrlar asosiy modelda, maxsus filtrlar meros olgan modelda.</li><li><code>model_config</code> ham meros bo'lib o'tadi.</li><li>Xuddi shu usul header va cookie parametrlari uchun ham bor (17–18-mavzular).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>class B(A)</code> yozuvida <code>B</code> modeli <code>A</code> ning maydonlarini oladimi? (ha/yo'q)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> A(BaseModel):\n    x: <span class=\"t\">int</span> = 1\n<span class=\"k\">class</span> B(A):\n    y: <span class=\"t\">int</span> = 2\napp = FastAPI()\n@app.get(<span class=\"s\">\"/b\"</span>)\n<span class=\"k\">def</span> f(p: Annotated[B, Query()]): <span class=\"k\">return</span> p.x + p.y\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/b?x=10\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sahifalash parametrlarini qayerda yozish to'g'ri?",
+   "options": [
+    "Har bir endpoint'da alohida",
+    "Header'da",
+    "Bitta asosiy modelda, boshqalari undan meros oladi",
+    "Global o'zgaruvchida"
+   ]
+  },
+  {
+   "q": "Meros olgan modelga <code>model_config</code> o'tadimi?",
+   "options": [
+    "Yo'q",
+    "Faqat body uchun",
+    "Ha",
+    "Faqat qayta yozilsa"
+   ]
+  },
+  {
+   "q": "<code>Sahifa</code> modelida <code>limit</code> chegarasini o'zgartirsak?",
+   "options": [
+    "Server qayta yozilishi kerak",
+    "Hech biri",
+    "Undan foydalanadigan barcha endpoint'lar yangilanadi",
+    "Faqat birinchisi"
+   ]
+  },
+  {
+   "q": "<code>/mualliflar?muallif=X</code> (<code>Sahifa</code> da <code>muallif</code> yo'q, <code>forbid</code> yoqilgan)?",
+   "options": [
+    "422 extra_forbidden",
+    "404",
+    "200",
+    "Hamma mualliflar"
+   ]
+  },
+  {
+   "q": "Header'lar uchun ham model usuli bormi?",
+   "options": [
+    "Yo'q",
+    "Faqat cookie uchun",
+    "Faqat body uchun",
+    "Ha (18-mavzu)"
+   ]
+  }
+ ]
+}

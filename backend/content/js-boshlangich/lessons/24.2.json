@@ -1,0 +1,56 @@
+{
+ "id": "24.2",
+ "topic": 24,
+ "title": "Tugunlarni siklda aylanish",
+ "html": "<div class=\"theory\"><p><code>childNodes</code> ni <code>for-of</code> bilan aylanish mumkin. Elementlar, matn va izoh tugunlari hammasi chiqadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tugunlarni aylanish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>salom<span class=\"k\">&lt;i</span><span class=\"k\">&gt;</span>kursiv<span class=\"k\">&lt;/i</span><span class=\"k\">&gt;</span>dunyo<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> node <span class=\"k\">of</span> elem.childNodes) {\n  console.log(node);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot;&gt;salom&lt;i&gt;kursiv&lt;/i&gt;dunyo&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nfor (let node of elem.childNodes) {\\n  console.log(node);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Div ichidagi faqat <b>matn tugunlarini</b> sanang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>a<span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>b<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span>c<span class=\"k\">&lt;i</span><span class=\"k\">&gt;</span>d<span class=\"k\">&lt;/i</span><span class=\"k\">&gt;</span>e<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> node <span class=\"k\">of</span> document.querySelector(<span class=\"s\">'#elem'</span>).childNodes) {\n  <span class=\"k\">if</span> (node.nodeType === <span class=\"n\">3</span>) count++;   <span class=\"c\">// 3 — matn tuguni</span>\n}\nconsole.log(count);   <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot;&gt;a&lt;b&gt;b&lt;/b&gt;c&lt;i&gt;d&lt;/i&gt;e&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let count = 0;\\nfor (let node of document.querySelector(&#x27;#elem&#x27;).childNodes) {\\n  if (node.nodeType === 3) count++;   // 3 — matn tuguni\\n}\\nconsole.log(count);   // 3&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "childNodes ni aylanish?",
+   "options": [
+    "Faqat while",
+    "<code>for (let node of elem.childNodes)</code>",
+    "Iloji yo'q",
+    "<code>elem.childNodes.each</code>"
+   ]
+  },
+  {
+   "q": "Siklda qaysi tugunlar chiqadi?",
+   "options": [
+    "Faqat izohlar",
+    "Elementlar, matnlar va izohlar",
+    "Faqat matnlar",
+    "Faqat elementlar"
+   ]
+  },
+  {
+   "q": "Faqat elementlarni aylanish uchun qaysi to'plam qulay?",
+   "options": [
+    "<code>children</code>",
+    "<code>childNodes</code>",
+    "<code>parentElement</code>",
+    "<code>nodeName</code>"
+   ]
+  },
+  {
+   "q": "<code>elem.firstChild</code> matn tuguni bo'lishi mumkinmi?",
+   "options": [
+    "Faqat element",
+    "Ha",
+    "Faqat izoh",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "childNodes to'plamiga textContent yozib bo'ladimi?",
+   "options": [
+    "Ha",
+    "Yo'q, to'plamga emas",
+    "Xato bo'lmaydi va ishlaydi",
+    "Faqat matnli"
+   ]
+  }
+ ],
+ "source_n": 394
+}

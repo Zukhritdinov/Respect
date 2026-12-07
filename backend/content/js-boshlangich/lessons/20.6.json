@@ -1,0 +1,56 @@
+{
+ "id": "20.6",
+ "topic": 20,
+ "title": "Nomli ishlovchilar",
+ "html": "<div class=\"theory\">\n<p>Ishlovchi faqat anonim funksiya bo'lishi shart emas, oddiy <b>nomli funksiya</b> ham bo'ladi. Unda <code>addEventListener</code> ga funksiyaning <b>nomi</b> beriladi, <b>qavslarsiz</b>:</p>\n<p><code>button.addEventListener('click', func);</code> ✅ to'g'ri<br>\n<code>button.addEventListener('click', func());</code> ❌ xato</p>\n<div class=\"warn\">Qavs qo'yilsa, funksiya <b>shu zahoti</b> bir marta chaqiriladi. Ishlovchiga esa funksiyaning o'zi emas, uning <b>natijasi</b> (<code>undefined</code>) beriladi. Natijada tugmani bosganda hech narsa bo'lmaydi.</div>\n<p><code>function func() {}</code> ko'rinishida e'lon qilingan funksiyani u e'lon qilingan joydan <b>yuqorida</b> ham ishlatish mumkin (bu \"hoisting\" deyiladi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Nomli funksiyani ishlovchi qilish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>); <span class=\"c\">// tugmani olamiz</span>\nbutton.addEventListener(<span class=\"s\">'click'</span>, func);         <span class=\"c\">// func ni qavssiz beramiz!</span>\n\n<span class=\"k\">function</span> func() {                               <span class=\"c\">// funksiya pastda e'lon qilingan —</span>\n  console.log(<span class=\"s\">'!!!'</span>);                           <span class=\"c\">// bu mumkin (hoisting)</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;button\\&quot; type=\\&quot;submit\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let button = document.querySelector(&#x27;#button&#x27;); // tugmani olamiz\\nbutton.addEventListener(&#x27;click&#x27;, func);         // func ni qavssiz beramiz!\\n\\nfunction func() {                               // funksiya pastda e&#x27;lon qilingan —\\n  console.log(&#x27;!!!&#x27;);                           // bu mumkin (hoisting)\\n}&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. Ko'p uchraydigan xato: func() qavs bilan</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\nbutton.addEventListener(<span class=\"s\">'click'</span>, func());  <span class=\"c\">// XATO: func darhol chaqirildi</span>\n\n<span class=\"k\">function</span> func() {\n  console.log(<span class=\"s\">'!!!'</span>); <span class=\"c\">// sahifa ochilganda 1 marta chiqadi, bosganda esa chiqmaydi</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;button\\&quot; type=\\&quot;submit\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let button = document.querySelector(&#x27;#button&#x27;);\\nbutton.addEventListener(&#x27;click&#x27;, func());  // XATO: func darhol chaqirildi\\n\\nfunction func() {\\n  console.log(&#x27;!!!&#x27;); // sahifa ochilganda 1 marta chiqadi, bosganda esa chiqmaydi\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">Konsolda <code>!!!</code> darhol chiqdi, lekin tugmani bossangiz yangi qator qo'shilmaydi. Qavslarni olib tashlab, \"▶ Ishga tushirish\" ni bosing va farqni ko'ring.</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki tugma va ikki funksiya berilgan: <code>func1</code> konsolga 1, <code>func2</code> esa 2 chiqaradi. Birinchi tugma bosilganda <code>func1</code>, ikkinchisida <code>func2</code> ishlasin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button1\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"button1\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button2\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"button2\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func1() {        <span class=\"c\">// berilgan 1-funksiya</span>\n  console.log(<span class=\"n\">1</span>);\n}\n<span class=\"k\">function</span> func2() {        <span class=\"c\">// berilgan 2-funksiya</span>\n  console.log(<span class=\"n\">2</span>);\n}\n\n<span class=\"k\">let</span> button1 = document.querySelector(<span class=\"s\">'#button1'</span>); <span class=\"c\">// tugmalarni olamiz</span>\n<span class=\"k\">let</span> button2 = document.querySelector(<span class=\"s\">'#button2'</span>);\n\nbutton1.addEventListener(<span class=\"s\">'click'</span>, func1); <span class=\"c\">// 1-tugmaga func1 (qavssiz)</span>\nbutton2.addEventListener(<span class=\"s\">'click'</span>, func2); <span class=\"c\">// 2-tugmaga func2 (qavssiz)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;button1\\&quot; type=\\&quot;submit\\&quot; value=\\&quot;button1\\&quot;&gt;\\n&lt;input id=\\&quot;button2\\&quot; type=\\&quot;submit\\&quot; value=\\&quot;button2\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func1() {        // berilgan 1-funksiya\\n  console.log(1);\\n}\\nfunction func2() {        // berilgan 2-funksiya\\n  console.log(2);\\n}\\n\\nlet button1 = document.querySelector(&#x27;#button1&#x27;); // tugmalarni olamiz\\nlet button2 = document.querySelector(&#x27;#button2&#x27;);\\n\\nbutton1.addEventListener(&#x27;click&#x27;, func1); // 1-tugmaga func1 (qavssiz)\\nbutton2.addEventListener(&#x27;click&#x27;, func2); // 2-tugmaga func2 (qavssiz)&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Nomli funksiyani ishlovchi qilish?",
+   "options": [
+    "<code>button.addEventListener(func)</code>",
+    "<code>button.click(func)</code>",
+    "<code>button.addEventListener('click', func())</code>",
+    "<code>button.addEventListener('click', func)</code>"
+   ]
+  },
+  {
+   "q": "<code>addEventListener('click', func())</code> nima bo'ladi?",
+   "options": [
+    "func darhol bir marta chaqiriladi, bosganda ishlamaydi",
+    "Ikki marta ishlaydi",
+    "To'g'ri ishlaydi",
+    "Faqat bosganda ishlaydi"
+   ]
+  },
+  {
+   "q": "Funksiya addEventListener dan pastda e'lon qilinsa ishlaydimi?",
+   "options": [
+    "Faqat strelkali",
+    "Faqat let bilan",
+    "Yo'q",
+    "Ha, Declaration ko'tariladi"
+   ]
+  },
+  {
+   "q": "Nomli ishlovchining afzalligi?",
+   "options": [
+    "Tezroq",
+    "Uni bir nechta joyda ishlatish va keyin uzish mumkin",
+    "Qisqaroq",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>func</code> va <code>func()</code> farqi ishlovchida?",
+   "options": [
+    "Ikkalasi xato",
+    "<code>func()</code> to'g'ri",
+    "Farqi yo'q",
+    "<code>func</code> — funksiyaning o'zi, <code>func()</code> — natijasi"
+   ]
+  }
+ ],
+ "source_n": 344
+}

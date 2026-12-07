@@ -1,0 +1,65 @@
+{
+ "id": "14.4",
+ "topic": 14,
+ "title": "Amaliyot: mehmonxona broni va mavzu xulosasi",
+ "html": "<p>O'rganilgan turlarni bitta real vazifada birlashtiramiz: mehmonxona xonasini bron qilish. Bu yerda yangi narsa ham bor — <b>ikki maydonni bir-biri bilan solishtiradigan</b> tekshiruv: chiqish sanasi kirishdan keyin bo'lishi shart. Bitta maydonga qo'yiladigan <code>Field</code> qoidalari bunga yetmaydi, shuning uchun Pydantic'ning <code>model_validator</code> i ishlatiladi.</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date\n<span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, model_validator\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Bron(BaseModel):\n    xona: <span class=\"t\">int</span> = Field(ge=1)\n    kirish: date\n    chiqish: date\n    tun_narxi: Decimal = Field(gt=0, decimal_places=2)\n\n    @model_validator(mode=<span class=\"s\">\"after\"</span>)\n    <span class=\"k\">def</span> sanalarni_tekshir(self):\n        <span class=\"k\">if</span> self.chiqish &lt;= self.kirish:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"Chiqish sanasi kirishdan keyin bo'lishi kerak\"</span>)\n        <span class=\"k\">return</span> self\n\n\n@app.post(<span class=\"s\">\"/bronlar\"</span>)\n<span class=\"k\">def</span> bron(b: Bron):\n    tunlar = (b.chiqish - b.kirish).days\n    <span class=\"k\">return</span> {<span class=\"s\">\"xona\"</span>: b.xona, <span class=\"s\">\"tunlar\"</span>: tunlar, <span class=\"s\">\"jami\"</span>: <span class=\"t\">str</span>(b.tun_narxi * tunlar)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code>tun_narxi: Decimal = Field(gt=0, decimal_places=2)</code></td><td><code>decimal_places=2</code> — kasr qismida ko'pi bilan 2 xona (tiyinlar). <code>450000.555</code> rad etiladi.</td></tr><tr><td>16</td><td><code>@model_validator(mode=<span class=\"s\">\"after\"</span>)</code></td><td><code>model_validator(mode=\"after\")</code> — barcha maydonlar alohida tekshirilib bo'lgandan <b>keyin</b> chaqiriladi. Shuning uchun <code>self.kirish</code> va <code>self.chiqish</code> allaqachon <code>date</code> obyektlari.</td></tr><tr><td>18</td><td><code><span class=\"k\">if</span> self.chiqish &lt;= self.kirish:</code></td><td>Ikki sanani solishtiramiz. Xato bo'lsa <code>ValueError</code> — 422 javobiga aylanadi.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> self</code></td><td>Hammasi to'g'ri bo'lsa, modelning o'zini qaytarish shart.</td></tr><tr><td>25</td><td><code>tunlar = (b.chiqish - b.kirish).days</code></td><td>Ikki <code>date</code> ning ayirmasi — <code>timedelta</code>; <code>.days</code> — kunlar (tunlar) soni. 28-dekabrdan 2-yanvargacha — 5 tun.</td></tr><tr><td>26</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"xona\"</span>: b.xona, <span class=\"s\">\"tunlar\"</span>: tunlar, <span class=\"s\">\"jami\"</span>: <span class=\"t\">str</span>(b.tun_narxi * tunlar)}</code></td><td>Jami summa <code>str()</code> bilan — 14.3-darsdagi qoida: pul aniqligi saqlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /bronlar\n  body: {\"xona\": 12, \"kirish\": \"2026-12-28\", \"chiqish\": \"2027-01-02\", \"tun_narxi\": \"450000.00\"}\n← 200\n{\"xona\": 12, \"tunlar\": 5, \"jami\": \"2250000.00\"}\n\n→ POST /bronlar\n  body: {\"xona\": 12, \"kirish\": \"2027-01-02\", \"chiqish\": \"2026-12-28\", \"tun_narxi\": \"450000.00\"}\n← 422\n{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\"], \"msg\": \"Value error, Chiqish sanasi kirishdan keyin bo'lishi kerak\", \"input\": {\"xona\": 12, \"kirish\": \"2027-01-02\", \"chiqish\": \"2026-12-28\", \"tun_narxi\": \"450000.00\"}, \"ctx\": {\"error\": {}}}]}\n\n→ POST /bronlar\n  body: {\"xona\": 12, \"kirish\": \"2026-12-28\", \"chiqish\": \"2027-01-02\", \"tun_narxi\": \"450000.555\"}\n← 422\n{\"detail\": [{\"type\": \"decimal_max_places\", \"loc\": [\"body\", \"tun_narxi\"], \"msg\": \"Decimal input should have no more than 2 decimal places\", \"input\": \"450000.555\", \"ctx\": {\"decimal_places\": 2}}]}</pre></details>\n<p>Ikkinchi xatoning <code>loc</code> i — faqat <code>[\"body\"]</code>: muammo bitta maydonda emas, <b>maydonlar o'rtasidagi munosabatda</b>. <code>input</code> da esa butun body ko'rsatilgan.</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Tur</th><th>JSON'da</th><th>Javobda</th><th>Eslatma</th></tr></thead><tbody><tr><td><code>UUID</code></td><td><code>\"3fa8...\"</code></td><td>matn</td><td>Taxmin qilib bo'lmaydigan id</td></tr><tr><td><code>datetime</code></td><td><code>\"2026-11-21T09:00:00+05:00\"</code></td><td>ISO matn</td><td>Mintaqani unutmang; UTC'da saqlang</td></tr><tr><td><code>date</code>, <code>time</code></td><td><code>\"2026-11-21\"</code>, <code>\"08:45\"</code></td><td>ISO matn</td><td><code>time</code> soniyalari bilan qaytadi</td></tr><tr><td><code>timedelta</code></td><td><code>\"PT1H30M\"</code> yoki soniyalar</td><td>soniyalar (<code>5400.0</code>)</td><td>Frontend bilan kelishing</td></tr><tr><td><code>Decimal</code></td><td><code>\"0.10\"</code> (matn tavsiya)</td><td>model ichida matn</td><td>Yalang'och holda float bo'ladi</td></tr><tr><td><code>frozenset</code></td><td>ro'yxat</td><td>ro'yxat</td><td>O'zgarmas to'plam</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"14.4\"><div class=\"card\"><b>🧪 Simulyator.</b> kirish <input id=\"ev_d\" type=\"date\" value=\"2026-11-05\" oninput=\"evA()\"> tun <input id=\"ev_n\" type=\"number\" value=\"3\" oninput=\"evA()\" style=\"width:55px\"> narx <input id=\"ev_p\" value=\"49.90\" oninput=\"evA()\" style=\"width:70px\">\n<pre id=\"ev_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bir nechta maydonni birga tekshirish — <code>@model_validator(mode=\"after\")</code>; xatoda <code>loc: [\"body\"]</code>.</li><li><code>Field(decimal_places=2)</code> — pul summasidagi kasr xonalarini cheklash.</li><li><code>date - date</code> → <code>timedelta</code>, <code>.days</code> — kunlar soni.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir nechta maydonni birga tekshirish uchun Pydantic dekoratori? (<code>@...</code>)"
+  },
+  {
+   "q": "Kasr qismidagi xonalar sonini cheklaydigan <code>Field</code> argumenti?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date\n<span class=\"t\">print</span>((date(2027, 1, 2) - date(2026, 12, 28)).days)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>model_validator(mode=\"after\")</code> qachon chaqiriladi?",
+   "options": [
+    "Barcha maydonlar tekshirilgandan keyin",
+    "Har bir maydondan oldin",
+    "Javob qaytgandan keyin",
+    "Server ishga tushganda"
+   ]
+  },
+  {
+   "q": "Maydonlararo xatoning <code>loc</code> i?",
+   "options": [
+    "[\"body\", \"chiqish\"]",
+    "[\"chiqish\"]",
+    "[]",
+    "[\"body\"]"
+   ]
+  },
+  {
+   "q": "<code>decimal_places=2</code> va <code>\"10.555\"</code>?",
+   "options": [
+    "422 decimal_max_places",
+    "10.55",
+    "200",
+    "10.56 ga yaxlitlanadi"
+   ]
+  },
+  {
+   "q": "<code>date - date</code> natijasi qaysi tur?",
+   "options": [
+    "int",
+    "date",
+    "float",
+    "timedelta"
+   ]
+  },
+  {
+   "q": "Model validatori oxirida nima qaytarilishi kerak?",
+   "options": [
+    "Lug'at",
+    "<code>None</code>",
+    "<code>self</code>",
+    "<code>True</code>"
+   ]
+  }
+ ]
+}

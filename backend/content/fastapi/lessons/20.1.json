@@ -1,0 +1,62 @@
+{
+ "id": "20.1",
+ "topic": 20,
+ "title": "Kirish, chiqish va baza modellari",
+ "html": "<p>Bitta \"foydalanuvchi\" tushunchasi ilovada uch xil ko'rinishda yashaydi:</p>\n<table><thead><tr><th>Model</th><th>Qayerda</th><th>Parol bilan nima</th></tr></thead><tbody><tr><td><code>FoydalanuvchiKirish</code></td><td>Mijoz yuboradi</td><td>Ochiq parol bor</td></tr><tr><td><code>FoydalanuvchiJavob</code></td><td>Mijozga qaytadi</td><td>Parol <b>yo'q</b></td></tr><tr><td><code>FoydalanuvchiBaza</code></td><td>Bazada saqlanadi</td><td>Faqat parol <b>xeshi</b></td></tr></tbody></table>\n<p>Uchta model uchta joyda <code>login</code>, <code>email</code> maydonlarini takrorlamasligi uchun umumiy qismni asosiy modelga chiqarib, qolganlari undan meros oladi:</p>\n<pre><span class=\"k\">import</span> hashlib\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> FoydalanuvchiAsos(BaseModel):\n    login: <span class=\"t\">str</span>\n    ism: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n<span class=\"k\">class</span> FoydalanuvchiKirish(FoydalanuvchiAsos):\n    parol: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> FoydalanuvchiJavob(FoydalanuvchiAsos):\n    <span class=\"k\">pass</span>\n\n\n<span class=\"k\">class</span> FoydalanuvchiBaza(FoydalanuvchiAsos):\n    parol_xeshi: <span class=\"t\">str</span>\n\n\n<span class=\"k\">def</span> bazaga_saqla(f: FoydalanuvchiKirish) -&gt; FoydalanuvchiBaza:\n    xesh = hashlib.sha256(f.parol.encode()).hexdigest()[:12]\n    <span class=\"k\">return</span> FoydalanuvchiBaza(**f.model_dump(), parol_xeshi=xesh)\n\n\n@app.post(<span class=\"s\">\"/foydalanuvchilar\"</span>, response_model=FoydalanuvchiJavob)\n<span class=\"k\">def</span> yarat(f: FoydalanuvchiKirish):\n    saqlangan = bazaga_saqla(f)\n    <span class=\"t\">print</span>(<span class=\"s\">\"bazada:\"</span>, saqlangan)\n    <span class=\"k\">return</span> saqlangan</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">class</span> FoydalanuvchiAsos(BaseModel):</code></td><td>Asosiy model — hamma variantlarda bor maydonlar bir joyda.</td></tr><tr><td>14</td><td><code><span class=\"k\">class</span> FoydalanuvchiKirish(FoydalanuvchiAsos):</code></td><td>Kirish modeli asosiy maydonlarga parolni qo'shadi.</td></tr><tr><td>18</td><td><code><span class=\"k\">class</span> FoydalanuvchiJavob(FoydalanuvchiAsos):</code></td><td>Javob modeli asosiy model bilan bir xil — <code>pass</code> (yangi maydon yo'q). Alohida nom esa hujjatni tushunarli qiladi.</td></tr><tr><td>26</td><td><code><span class=\"k\">def</span> bazaga_saqla(f: FoydalanuvchiKirish) -&gt; FoydalanuvchiBaza:</code></td><td>Parolni hech qachon ochiq saqlamang. Bu yerda soddalik uchun sha256 — haqiqiy loyihada maxsus algoritm (bcrypt/argon2) ishlatiladi, 39-mavzu.</td></tr><tr><td>27</td><td><code>xesh = hashlib.sha256(f.parol.encode()).hexdigest()[:12]</code></td><td><code>**f.model_dump()</code> — kirish modelining barcha maydonlari kalit so'zli argument bo'lib yoyiladi, ustiga <code>parol_xeshi</code> qo'shiladi. Ortiqcha <code>parol</code> maydoni baza modelida yo'q, u tashlab yuboriladi.</td></tr><tr><td>34</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bazada:\"</span>, saqlangan)</code></td><td>Baza modelini qaytaramiz, lekin <code>response_model</code> uni javob modeliga filtrlaydi — xesh ham mijozga ketmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bazada: login='aziz' ism='Aziz' parol_xeshi='e4db33cb2196'\n→ POST /foydalanuvchilar\n  body: {\"login\": \"aziz\", \"ism\": \"Aziz\", \"parol\": \"maxfiy123\"}\n← 200\n{\"login\": \"aziz\", \"ism\": \"Aziz\"}</pre></details>\n<p>Terminaldagi birinchi qator — funksiya ichidagi <code>print</code>: bazada xesh saqlangan. Mijoz esa faqat login va ismni oldi. Shu tarzda har bir qatlam (veb, servis, baza) o'z modeliga ega — Lubanovich kitobida tavsiya etilgan tuzilma.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>**f.model_dump()</code> bilan yaratishda baza modelida <code>parol</code> maydoni yo'qligi uchun u jimgina tashlab yuborildi (Pydantic standart rejimi). Bu qulay, lekin <code>extra=\"forbid\"</code> li modelda xato beradi — bunday holatda <code>f.model_dump(exclude={\"parol\"})</code> ishlating.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"20.2\"><div class=\"card\"><b>🧪 Simulyator — parol sayohati.</b> parol: <input id=\"dr_p\" value=\"maxfiy123\" oninput=\"drA()\" style=\"width:120px\">\n<pre id=\"dr_o\" style=\"min-height:250px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitta tushuncha uchun bir nechta model: kirish, javob, baza.</li><li>Umumiy maydonlar asosiy modelda, variantlar undan meros oladi.</li><li>Modeldan modelga: <code>Yangi(**eski.model_dump(), qoshimcha=...)</code>.</li><li>Parol faqat xesh sifatida saqlanadi va hech qachon javobga chiqmaydi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir modelning maydonlarini boshqa modelga kalit so'zli argument sifatida yoyish uchun <code>model_dump()</code> oldidan qaysi belgi yoziladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> A(BaseModel):\n    x: <span class=\"t\">int</span>\n<span class=\"k\">class</span> B(A):\n    y: <span class=\"t\">int</span>\na = A(x=1)\n<span class=\"t\">print</span>(B(**a.model_dump(), y=2))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bazada parol qanday saqlanadi?",
+   "options": [
+    "Shifrlangan va javobda",
+    "Ochiq matn",
+    "Xesh ko'rinishida",
+    "Saqlanmaydi"
+   ]
+  },
+  {
+   "q": "Umumiy maydonlarni takrorlamaslik usuli?",
+   "options": [
+    "Asosiy modeldan meros olish",
+    "Nusxa ko'chirish",
+    "Bitta model hamma joyda",
+    "Global o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "<code>FoydalanuvchiBaza(**kirish.model_dump(), parol_xeshi=x)</code> da <code>parol</code> maydoni?",
+   "options": [
+    "Xeshlanadi",
+    "Tashlab yuboriladi (modelda yo'q)",
+    "Saqlanadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>class Javob(Asos): pass</code> nega kerak?",
+   "options": [
+    "Majburiy",
+    "Tezlik uchun",
+    "Hujjatda aniq nom bo'lishi va kelajakda farqlanishi uchun",
+    "Keraksiz"
+   ]
+  },
+  {
+   "q": "<code>extra=\"forbid\"</code> li modelga ortiqcha maydon bilan yaratsa?",
+   "options": [
+    "Ogohlantirish",
+    "Jim o'tadi",
+    "Avtomatik o'chadi",
+    "Xato — <code>exclude</code> bilan olib tashlash kerak"
+   ]
+  }
+ ]
+}

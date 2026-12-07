@@ -1,0 +1,56 @@
+{
+ "id": "31.9",
+ "topic": 31,
+ "title": "Yangi elementlarni o'chirish",
+ "html": "<div class=\"theory\"><p>Mavjud ham, yangi qo'shilgan ham elementlar bosilganda o'chishi uchun — yangi elementga ham ishlovchi ulash yoki delegatsiyadan foydalanish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Delegatsiya bilan</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#parent'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n  <span class=\"k\">if</span> (e.target.tagName === <span class=\"s\">'LI'</span>) e.target.remove();\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;parent\\&quot;&gt;&lt;li&gt;1&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#parent&#x27;).addEventListener(&#x27;click&#x27;, function(e) {\\n  if (e.target.tagName === &#x27;LI&#x27;) e.target.remove();\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Tugma bosilganda ro'yxatga yangi element qo'shilsin; har qanday <code>li</code> (eski va yangi) bosilganda o'chirilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"Qo'shish\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> parent = document.querySelector(<span class=\"s\">'#parent'</span>);\n<span class=\"k\">function</span> remove() { <span class=\"k\">this</span>.remove(); }\n<span class=\"k\">for</span> (<span class=\"k\">let</span> li <span class=\"k\">of</span> parent.children) li.addEventListener(<span class=\"s\">'click'</span>, remove);\ndocument.querySelector(<span class=\"s\">'#button'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = <span class=\"s\">'yangi'</span>;\n  li.addEventListener(<span class=\"s\">'click'</span>, remove);\n  parent.appendChild(li);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;parent\\&quot;&gt;\\n  &lt;li&gt;1&lt;/li&gt;\\n  &lt;li&gt;2&lt;/li&gt;\\n  &lt;li&gt;3&lt;/li&gt;\\n&lt;/ul&gt;\\n&lt;input type=\\&quot;submit\\&quot; id=\\&quot;button\\&quot; value=\\&quot;Qo&#x27;shish\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let parent = document.querySelector(&#x27;#parent&#x27;);\\nfunction remove() { this.remove(); }\\nfor (let li of parent.children) li.addEventListener(&#x27;click&#x27;, remove);\\ndocument.querySelector(&#x27;#button&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = &#x27;yangi&#x27;;\\n  li.addEventListener(&#x27;click&#x27;, remove);\\n  parent.appendChild(li);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Keyin qo'shilgan li lar ham bosilganda o'chishi uchun eng oson yo'l?",
+   "options": [
+    "cloneNode",
+    "Delegatsiya: otaga bitta ishlovchi",
+    "setInterval",
+    "querySelectorAll bilan oldindan ulash"
+   ]
+  },
+  {
+   "q": "Delegatsiyada bosilgan element?",
+   "options": [
+    "<code>e.parent</code>",
+    "<code>e.current</code>",
+    "<code>this</code> doim",
+    "<code>e.target</code>"
+   ]
+  },
+  {
+   "q": "<code>e.target.tagName</code> li uchun?",
+   "options": [
+    "<code>'&lt;li&gt;'</code>",
+    "<code>'Li'</code>",
+    "<code>'LI'</code>",
+    "<code>'li'</code>"
+   ]
+  },
+  {
+   "q": "Nega tagName tekshiriladi?",
+   "options": [
+    "Faqat li bosilganda o'chirish uchun",
+    "Kerak emas",
+    "Tezlik uchun",
+    "Xatoni yashirish uchun"
+   ]
+  },
+  {
+   "q": "Delegatsiya nimaga asoslanadi?",
+   "options": [
+    "localStorage ga",
+    "Taymerga",
+    "Hodisaning ko'tarilishiga (bubbling)",
+    "Klonlashga"
+   ]
+  }
+ ],
+ "source_n": 474
+}

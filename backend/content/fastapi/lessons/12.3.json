@@ -1,0 +1,65 @@
+{
+ "id": "12.3",
+ "topic": 12,
+ "title": "Modellar ro'yxati va chuqur ichma-ichlik",
+ "html": "<p>Ro'yxat elementlari ham model bo'lishi mumkin: <code>list[Rasm]</code>. Va ichma-ichlik chuqurligi cheklanmagan — model ichida model ro'yxati, uning ichida yana model...</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, HttpUrl\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Rasm(BaseModel):\n    url: HttpUrl\n    izoh: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    rasmlar: <span class=\"t\">list</span>[Rasm] = []\n\n\n<span class=\"k\">class</span> Toplam(BaseModel):\n    nom: <span class=\"t\">str</span>\n    mahsulotlar: <span class=\"t\">list</span>[Mahsulot]\n\n\n@app.post(<span class=\"s\">\"/toplamlar\"</span>)\n<span class=\"k\">def</span> yarat(t: Toplam):\n    rasmlar_soni = <span class=\"t\">sum</span>(<span class=\"t\">len</span>(m.rasmlar) <span class=\"k\">for</span> m <span class=\"k\">in</span> t.mahsulotlar)\n    <span class=\"k\">return</span> {<span class=\"s\">\"toplam\"</span>: t.nom, <span class=\"s\">\"mahsulotlar\"</span>: <span class=\"t\">len</span>(t.mahsulotlar), <span class=\"s\">\"rasmlar\"</span>: rasmlar_soni}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code>rasmlar: <span class=\"t\">list</span>[Rasm] = []</code></td><td>Modellar ro'yxati: har bir element <code>Rasm</code> modeli sifatida tekshiriladi. Standart qiymat — bo'sh ro'yxat.</td></tr><tr><td>19</td><td><code>mahsulotlar: <span class=\"t\">list</span>[Mahsulot]</code></td><td>Uch qavatli tuzilma: <code>Toplam</code> → <code>Mahsulot</code> ro'yxati → <code>Rasm</code> ro'yxati.</td></tr><tr><td>24</td><td><code>rasmlar_soni = <span class=\"t\">sum</span>(<span class=\"t\">len</span>(m.rasmlar) <span class=\"k\">for</span> m <span class=\"k\">in</span> t.mahsulotlar)</code></td><td>Generator ifoda bilan barcha mahsulotlardagi rasmlarni sanaymiz: 2 + 0 = 2.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /toplamlar\n  body: {\"nom\": \"Yozgi\", \"mahsulotlar\": [{\"nom\": \"Shlyapa\", \"rasmlar\": [{\"url\": \"https://r.uz/1.jpg\", \"izoh\": \"old\"}, {\"url\": \"https://r.uz/2.jpg\", \"izoh\": \"yon\"}]}, {\"nom\": \"Ko'zoynak\"}]}\n← 200\n{\"toplam\": \"Yozgi\", \"mahsulotlar\": 2, \"rasmlar\": 2}\n\n→ POST /toplamlar\n  body: {\"nom\": \"Yozgi\", \"mahsulotlar\": [{\"nom\": \"Shlyapa\"}, {\"nom\": \"Ko'zoynak\", \"rasmlar\": [{\"url\": \"rasm.jpg\", \"izoh\": \"old\"}]}]}\n← 422\n{\"detail\": [{\"type\": \"url_parsing\", \"loc\": [\"body\", \"mahsulotlar\", 1, \"rasmlar\", 0, \"url\"], \"msg\": \"Input should be a valid URL, relative URL without a base\", \"input\": \"rasm.jpg\", \"ctx\": {\"error\": \"relative URL without a base\"}}]}</pre></details>\n<p>Xato <code>loc</code> ini chapdan o'ngga o'qing: <code>body</code> → <code>mahsulotlar</code> → <code>1</code> (ikkinchi mahsulot) → <code>rasmlar</code> → <code>0</code> (birinchi rasm) → <code>url</code>. Uch qavat chuqurlikdagi bitta noto'g'ri qiymat ham aniq topildi.</p>\n<table><thead><tr><th><code>loc</code> elementi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>\"body\"</code></td><td>Manba — so'rov tanasi</td></tr><tr><td><code>\"mahsulotlar\"</code></td><td><code>Toplam</code> modelidagi maydon</td></tr><tr><td><code>1</code></td><td>Ro'yxatdagi indeks — ikkinchi mahsulot</td></tr><tr><td><code>\"rasmlar\"</code></td><td><code>Mahsulot</code> modelidagi maydon</td></tr><tr><td><code>0</code></td><td>Birinchi rasm</td></tr><tr><td><code>\"url\"</code></td><td><code>Rasm</code> modelidagi maydon — xato aynan shu yerda</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"12.6\"><div class=\"card\"><b>🧪 Simulyator.</b> <select id=\"cr_s\" onchange=\"crA()\"><option value=\"0\">hammasi to'g'ri</option><option value=\"1\">2-mahsulot narxi 0</option><option value=\"2\">1-mahsulot qty=0</option><option value=\"3\">photo noto'g'ri URL</option><option value=\"4\">items umuman yo'q</option><option value=\"5\">promo takroriy</option></select>\n<pre id=\"cr_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>list[Model]</code> — modellar ro'yxati; har bir element to'liq tekshiriladi.</li><li>Ichma-ichlik chuqurligi cheklanmagan.</li><li><code>loc</code> — xatogacha bo'lgan to'liq yo'l: maydon nomlari va ro'yxat indekslari aralash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>Rasm</code> modellari ro'yxati uchun tur izohi?"
+  },
+  {
+   "q": "<code>loc: [\"body\", \"mahsulotlar\", 0, \"nom\"]</code> — xato qaysi mahsulotda? (odamcha sanash)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> A(BaseModel):\n    n: <span class=\"t\">int</span>\n<span class=\"k\">class</span> B(BaseModel):\n    a: <span class=\"t\">list</span>[A]\nb = B(a=[{<span class=\"s\">\"n\"</span>: 1}, {<span class=\"s\">\"n\"</span>: 2}, {<span class=\"s\">\"n\"</span>: 3}])\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(x.n <span class=\"k\">for</span> x <span class=\"k\">in</span> b.a))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>rasmlar: list[Rasm]</code> — har bir element?",
+   "options": [
+    "<code>Rasm</code> modeli sifatida tekshiriladi",
+    "Tekshirilmaydi",
+    "Faqat birinchisi tekshiriladi",
+    "Matn sifatida qabul qilinadi"
+   ]
+  },
+  {
+   "q": "Ichma-ichlik chuqurligi cheklanganmi?",
+   "options": [
+    "Ha, 3 qavat",
+    "Ha, 5 qavat",
+    "Yo'q",
+    "Ha, 2 qavat"
+   ]
+  },
+  {
+   "q": "<code>[\"body\", \"mahsulotlar\", 1, \"rasmlar\", 0, \"url\"]</code> — muammo?",
+   "options": [
+    "1-mahsulotning 2-rasmi",
+    "Butun body",
+    "2-mahsulotning 1-rasmi URL'i",
+    "Toplam nomi"
+   ]
+  },
+  {
+   "q": "<code>rasmlar: list[Rasm] = []</code> yuborilmasa?",
+   "options": [
+    "422",
+    "Bo'sh ro'yxat",
+    "None",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Ichki ro'yxatdagi barcha elementlarni sanashning qulay usuli?",
+   "options": [
+    "<code>t.rasmlar</code>",
+    "<code>sum(len(m.rasmlar) for m in ...)</code>",
+    "<code>len(t)</code>",
+    "<code>count()</code>"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "41.2",
+ "topic": 41,
+ "title": "Preflight, sozlamalar va \"*\" xavfi",
+ "html": "<p>Oddiy <code>GET</code> dan murakkabroq so'rovlar (<code>PUT</code>/<code>DELETE</code>, JSON body, <code>Authorization</code> header'i) uchun brauzer avval <b>preflight</b> — <code>OPTIONS</code> so'rovi yuboradi: \"shu origin'dan, shu metod va shu header'lar bilan so'rov yuborsam bo'ladimi?\". Ruxsat bo'lmasa, asosiy so'rov umuman yuborilmaydi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.middleware.cors <span class=\"k\">import</span> CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[<span class=\"s\">\"https://respect.uz\"</span>],\n    allow_methods=[<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"POST\"</span>],\n    allow_headers=[<span class=\"s\">\"Authorization\"</span>, <span class=\"s\">\"Content-Type\"</span>],\n    allow_credentials=<span class=\"k\">True</span>,\n)\n\n\n@app.post(<span class=\"s\">\"/izohlar\"</span>)\n<span class=\"k\">def</span> izoh():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ok\"</span>: <span class=\"k\">True</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>allow_methods=[<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"POST\"</span>],</code></td><td>Ruxsat etilgan metodlar. Standart holatda faqat <code>GET</code> — <code>POST</code>, <code>PUT</code>, <code>DELETE</code> ni ochiq yozish kerak.</td></tr><tr><td>10</td><td><code>allow_headers=[<span class=\"s\">\"Authorization\"</span>, <span class=\"s\">\"Content-Type\"</span>],</code></td><td>Ruxsat etilgan header'lar. Token yuboradigan frontend uchun <code>Authorization</code> shart.</td></tr><tr><td>11</td><td><code>allow_credentials=<span class=\"k\">True</span>,</code></td><td><code>allow_credentials=True</code> — brauzer cookie va <code>Authorization</code> ni boshqa origin'ga yuborishiga ruxsat.</td></tr><tr><td>15</td><td><code>@app.post(<span class=\"s\">\"/izohlar\"</span>)</code></td><td>Endpoint'ning o'zida <code>OPTIONS</code> yo'q — preflight'ga middleware o'zi javob beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ OPTIONS /izohlar\n  Origin: https://respect.uz\n  Access-Control-Request-Method: POST\n  Access-Control-Request-Headers: Authorization\n← 200\n  access-control-allow-origin: https://respect.uz\n  access-control-allow-methods: GET, POST\n  access-control-allow-credentials: true\nOK\n\n→ OPTIONS /izohlar\n  Origin: https://respect.uz\n  Access-Control-Request-Method: DELETE\n← 400\nDisallowed CORS method\n\n→ OPTIONS /izohlar\n  Origin: https://yomon-sayt.com\n  Access-Control-Request-Method: POST\n← 400\nDisallowed CORS origin</pre></details>\n<p>Birinchi preflight ruxsat oldi, <code>DELETE</code> va begona origin esa 400 bilan rad etildi — brauzer asosiy so'rovni yubormaydi.</p>\n<h3><code>allow_origins=[\"*\"]</code> va cookie: xavfli juftlik</h3>\n<p>\"Hammasiga ruxsat\" — <code>allow_origins=[\"*\"]</code> — ommaviy, autentifikatsiyasiz API uchun normal. Lekin uni <code>allow_credentials=True</code> bilan birga qo'yish xavfli. Haqiqatan nima bo'lishini tekshiramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.middleware.cors <span class=\"k\">import</span> CORSMiddleware\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\napp.add_middleware(CORSMiddleware, allow_origins=[<span class=\"s\">\"*\"</span>], allow_credentials=<span class=\"k\">True</span>)\n\n\n@app.get(<span class=\"s\">\"/profil\"</span>)\n<span class=\"k\">def</span> profil():\n    <span class=\"k\">return</span> {<span class=\"s\">\"balans\"</span>: 1500000}\n\n\nr = TestClient(app).get(<span class=\"s\">\"/profil\"</span>, headers={<span class=\"s\">\"Origin\"</span>: <span class=\"s\">\"https://yomon-sayt.com\"</span>})\n<span class=\"t\">print</span>(r.headers[<span class=\"s\">\"access-control-allow-origin\"</span>])\n<span class=\"t\">print</span>(r.headers[<span class=\"s\">\"access-control-allow-credentials\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>app.add_middleware(CORSMiddleware, allow_origins=[<span class=\"s\">\"*\"</span>], allow_credentials=<span class=\"k\">True</span>)</code></td><td>\"Hamma origin\" + \"cookie bilan\" — eng ko'p uchraydigan CORS xatosi.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(r.headers[<span class=\"s\">\"access-control-allow-origin\"</span>])</code></td><td>Middleware <code>*</code> emas, so'ragan origin'ning <b>o'zini</b> qaytardi — <code>yomon-sayt.com</code> ham ruxsat oldi.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(r.headers[<span class=\"s\">\"access-control-allow-credentials\"</span>])</code></td><td>Cookie bilan ham. Ya'ni foydalanuvchi <code>yomon-sayt.com</code> ga kirsa, u saytdagi JavaScript foydalanuvchining cookie'si bilan sizning API'dan ma'lumot o'qiy oladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">https://yomon-sayt.com\ntrue</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Cookie yoki <code>Authorization</code> ishlatadigan API'da <code>allow_origins</code> ga aniq domenlar ro'yxatini yozing. Ro'yxatni sozlamalardan (<code>.env</code>) o'qish qulay: ishlab chiqishda <code>localhost</code>, serverda haqiqiy domen.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Parametr</th><th>Standart</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>allow_origins</code></td><td><code>[]</code></td><td>Ruxsat etilgan origin'lar</td></tr><tr><td><code>allow_origin_regex</code></td><td><code>None</code></td><td>Andoza bilan (masalan, barcha subdomenlar)</td></tr><tr><td><code>allow_methods</code></td><td><code>[\"GET\"]</code></td><td>Ruxsat etilgan metodlar</td></tr><tr><td><code>allow_headers</code></td><td><code>[]</code></td><td>Qo'shimcha header'lar (oddiylari doim ruxsat)</td></tr><tr><td><code>allow_credentials</code></td><td><code>False</code></td><td>Cookie/<code>Authorization</code> ga ruxsat</td></tr><tr><td><code>max_age</code></td><td><code>600</code></td><td>Preflight natijasini brauzer necha soniya eslab qoladi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"41.2\"><div class=\"card\"><b>🧪 Simulyator — CORS qaror qabul qilish:</b>\nfrontend origin: <input id=\"c2o\" value=\"http://localhost:8080\" style=\"width:200px\" oninput=\"coB()\"> metod: <select id=\"c2m\" onchange=\"coB()\"><option>GET</option><option>POST</option><option>DELETE</option></select>\n<label><input type=\"checkbox\" id=\"c2c\" onchange=\"coB()\"> credentials (cookie/token)</label><br>\nallow_origins: <input id=\"c2l\" value=\"http://localhost,http://localhost:8080\" style=\"width:260px\" oninput=\"coB()\"> allow_methods: <input id=\"c2x\" value=\"GET,POST\" style=\"width:110px\" oninput=\"coB()\"> <label><input type=\"checkbox\" id=\"c2k\" onchange=\"coB()\"> allow_credentials</label>\n<pre id=\"c2r\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Murakkab so'rovlardan oldin brauzer <code>OPTIONS</code> preflight yuboradi; rad etilsa (400), asosiy so'rov ketmaydi.</li><li><code>allow_methods</code>, <code>allow_headers</code> ni kerakli darajada oching.</li><li><code>[\"*\"]</code> + <code>allow_credentials=True</code> — har qanday sayt foydalanuvchi nomidan so'rov o'qiy oladi. Aniq ro'yxat yozing.</li><li>Keyingi mavzu: SQL ma'lumotlar bazasi (SQLModel).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Preflight so'rovining HTTP metodi?"
+  },
+  {
+   "q": "Cookie bilan so'rovlarga ruxsat beradigan <code>CORSMiddleware</code> parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Preflight nima?",
+   "options": [
+    "Server javobi",
+    "Brauzerning OPTIONS so'rovi — ruxsat so'rash",
+    "Kesh",
+    "Autentifikatsiya"
+   ]
+  },
+  {
+   "q": "Ruxsat etilmagan metod uchun preflight?",
+   "options": [
+    "404",
+    "400",
+    "200",
+    "405"
+   ]
+  },
+  {
+   "q": "<code>allow_origins=[\"*\"]</code> + credentials?",
+   "options": [
+    "Faqat localhost",
+    "So'ragan har qanday origin'ga cookie bilan ruxsat — xavfli",
+    "Xato beradi",
+    "Hech kimga ruxsat yo'q"
+   ]
+  },
+  {
+   "q": "<code>allow_methods</code> standart qiymati?",
+   "options": [
+    "GET va POST",
+    "Hammasi",
+    "Hech biri",
+    "Faqat GET"
+   ]
+  },
+  {
+   "q": "Preflight'ga kim javob beradi?",
+   "options": [
+    "Uvicorn",
+    "CORSMiddleware",
+    "Endpoint",
+    "Brauzer"
+   ]
+  }
+ ]
+}

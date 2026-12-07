@@ -1,0 +1,74 @@
+{
+ "id": "135.1",
+ "topic": 135,
+ "title": "Guruhlar",
+ "html": "<pre><span class=\"k\">const</span> m = <span class=\"s\">\"Sana: 2026-11-26\"</span>.match(<span class=\"s\">/(\\d{4})-(\\d{2})-(\\d{2})/</span>);\n<span class=\"t\">console</span>.log(m[0], m[1], m[2], m[3], m.length);\n\n<span class=\"k\">const</span> { groups } = <span class=\"s\">\"2026-11-26\"</span>.match(<span class=\"s\">/(?&lt;yil&gt;\\d{4})-(?&lt;oy&gt;\\d{2})-(?&lt;kun&gt;\\d{2})/</span>);\n<span class=\"t\">console</span>.log(groups.kun, groups.oy, { ...groups });\n\n<span class=\"t\">console</span>.log(<span class=\"s\">\"http://a.uz\"</span>.match(<span class=\"s\">/(https?):\\/\\/(?:www\\.)?([\\w.]+)/</span>).slice(1));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"12\"</span>.match(<span class=\"s\">/(\\d)(\\.\\d)?/</span>)[2]);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(m[0], m[1], m[2], m[3], m.length);</code></td><td><code>m[0]</code> — butun topilma, keyin har qavs. Guruhlar <b>ochiluvchi qavs</b> tartibida raqamlanadi.</td></tr><tr><td>4</td><td><code><span class=\"k\">const</span> { groups } = <span class=\"s\">\"2026-11-26\"</span>.match(<span class=\"s\">/(?&lt;yil&gt;\\d{4})-(?&lt;oy&gt;\\d{2})-(?&lt;kun&gt;\\d{2})/</span>);</code></td><td><code>(?&lt;nom&gt;...)</code> — nomli guruh: kod o'qilishi oson, tartibga bog'liq emas.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"http://a.uz\"</span>.match(<span class=\"s\">/(https?):\\/\\/(?:www\\.)?([\\w.]+)/</span>).slice(1));</code></td><td><code>(?:...)</code> — faqat guruhlash uchun, natijaga kirmaydi.</td></tr><tr><td>8</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"12\"</span>.match(<span class=\"s\">/(\\d)(\\.\\d)?/</span>)[2]);</code></td><td>Ixtiyoriy guruh topilmasa — <code>undefined</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2026-11-26 2026 11 26 4\n26 11 { yil: '2026', oy: '11', kun: '26' }\n[ 'http', 'a.uz' ]\nundefined</pre></details>\n<h2>matchAll — hammasi, guruhlari bilan</h2>\n<pre><span class=\"k\">const</span> jurnal = <span class=\"s\">\"12:30 kirdi Ali\\n14:05 chiqdi Vali\\n\"</span>;\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> { groups: g, index } <span class=\"k\">of</span> jurnal.matchAll(<span class=\"s\">/(?&lt;vaqt&gt;\\d\\d:\\d\\d) (?&lt;amal&gt;\\w+) (?&lt;ism&gt;\\w+)/g</span>)) {\n  <span class=\"t\">console</span>.log(index, g.ism, g.amal, g.vaqt);\n}\n<span class=\"t\">console</span>.log(jurnal.match(<span class=\"s\">/(\\d\\d):(\\d\\d)/g</span>));\n<span class=\"k\">const</span> sana = <span class=\"s\">\"a=1&amp;b=2\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.fromEntries([...sana.matchAll(<span class=\"s\">/(\\w)=(\\w)/g</span>)].map((m) =&gt; [m[1], m[2]])));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">for</span> (<span class=\"k\">const</span> { groups: g, index } <span class=\"k\">of</span> jurnal.matchAll(<span class=\"s\">/(?&lt;vaqt&gt;\\d\\d:\\d\\d) (?&lt;amal&gt;\\w+) (?&lt;ism&gt;\\w+)/g</span>)) {</code></td><td><code>g</code> bayrog'i shart. Natija — iterator (81), har biri to'liq topilma.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(jurnal.match(<span class=\"s\">/(\\d\\d):(\\d\\d)/g</span>));</code></td><td>Solishtiring: <code>match</code> + <code>g</code> guruhlarni <b>bermaydi</b>, faqat butun topilmalar.</td></tr><tr><td>8</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.fromEntries([...sana.matchAll(<span class=\"s\">/(\\w)=(\\w)/g</span>)].map((m) =&gt; [m[1], m[2]])));</code></td><td>Guruhlardan obyekt yasash.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0 Ali kirdi 12:30\n16 Vali chiqdi 14:05\n[ '12:30', '14:05' ]\n{ a: '1', b: '2' }</pre></details>\n<h2>Yoki va ortga havola</h2>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"rasm.png foto.jpeg hujjat.pdf\"</span>.match(<span class=\"s\">/\\w+\\.(?:png|jpe?g|webp)/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">/^(?:[01]\\d|2[0-3]):[0-5]\\d$/</span>.test(<span class=\"s\">\"23:59\"</span>), <span class=\"s\">/^(?:[01]\\d|2[0-3]):[0-5]\\d$/</span>.test(<span class=\"s\">\"24:00\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">`\"u'zi\" 'bo\"r'`</span>.match(<span class=\"s\">/([\"']).*?\\1/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"bu bu juda juda yaxshi\"</span>.match(<span class=\"s\">/\\b(\\w+) \\1\\b/g</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"rasm.png foto.jpeg hujjat.pdf\"</span>.match(<span class=\"s\">/\\w+\\.(?:png|jpe?g|webp)/g</span>));</code></td><td><code>|</code> — yoki. Qavs bilan chegaralang: busiz <code>a|b.png</code> \"a\" yoki \"b.png\" degani.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">/^(?:[01]\\d|2[0-3]):[0-5]\\d$/</span>.test(<span class=\"s\">\"23:59\"</span>), <span class=\"s\">/^(?:[01]\\d|2[0-3]):[0-5]\\d$/</span>.test(<span class=\"s\">\"24:00\"</span>));</code></td><td>Soat: 00–19 yoki 20–23. Mantiqni qolipda ifodaladik.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">`\"u'zi\" 'bo\"r'`</span>.match(<span class=\"s\">/([\"']).*?\\1/g</span>));</code></td><td><code>\\1</code> — birinchi guruhda <b>nima topilgan bo'lsa</b>, aynan o'sha: qaysi qo'shtirnoq ochilgan bo'lsa, o'shasi yopsin.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"bu bu juda juda yaxshi\"</span>.match(<span class=\"s\">/\\b(\\w+) \\1\\b/g</span>));</code></td><td>Takror yozilgan so'zlarni topish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'rasm.png', 'foto.jpeg' ]\ntrue false\n[ `\"u'zi\"`, `'bo\"r'` ]\n[ 'bu bu', 'juda juda' ]</pre></details>\n<h2>Oldinga va orqaga qarash</h2>\n<pre><span class=\"k\">const</span> s = <span class=\"s\">\"narxi 45000 so'm, 20 dollar, $15\"</span>;\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\d+(?= so'm)/g</span>), s.match(<span class=\"s\">/(?&lt;=\\$)\\d+/g</span>));\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\b\\d+\\b(?! so'm)/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"1234567\"</span>.replace(<span class=\"s\">/\\B(?=(?:\\d{3})+$)/g</span>, <span class=\"s\">\" \"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">/^(?=.*\\d)(?=.*[A-Z]).{8,}$/</span>.test(<span class=\"s\">\"Parol1234\"</span>), <span class=\"s\">/^(?=.*\\d)(?=.*[A-Z]).{8,}$/</span>.test(<span class=\"s\">\"parol1234\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\d+(?= so'm)/g</span>), s.match(<span class=\"s\">/(?&lt;=\\$)\\d+/g</span>));</code></td><td><code>(?=...)</code> — keyin shu bo'lsin (o'zi natijaga kirmaydi). <code>(?&lt;=...)</code> — oldin shu bo'lsin.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\b\\d+\\b(?! so'm)/g</span>));</code></td><td><code>(?!...)</code> — keyin shu <b>bo'lmasin</b>.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"1234567\"</span>.replace(<span class=\"s\">/\\B(?=(?:\\d{3})+$)/g</span>, <span class=\"s\">\" \"</span>));</code></td><td>Minglik ajratgich: uchta-uchta raqam oldidagi har bo'shliq joyi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">/^(?=.*\\d)(?=.*[A-Z]).{8,}$/</span>.test(<span class=\"s\">\"Parol1234\"</span>), <span class=\"s\">/^(?=.*\\d)(?=.*[A-Z]).{8,}$/</span>.test(<span class=\"s\">\"parol1234\"</span>));</code></td><td>Bir nechta shart birga: raqam bor, katta harf bor, 8 belgidan kam emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ '45000' ] [ '15' ]\n[ '20', '15' ]\n1 234 567\ntrue false</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>(...)</code>, <code>(?&lt;nom&gt;...)</code>, <code>(?:...)</code>; yo'q guruh — <code>undefined</code>.</li><li><code>matchAll(/.../g)</code> — guruhlari bilan.</li><li><code>a|b</code> qavsda; <code>\\1</code> — ortga havola.</li><li><code>(?=) (?!) (?&lt;=) (?&lt;!)</code> — qarash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Nomli guruh: <code>(?____yil&gt;\\d{4})</code> — tushib qolgan belgi?"
+  },
+  {
+   "q": "Hamma topilmani guruhlari bilan beruvchi metod?"
+  },
+  {
+   "q": "Birinchi guruhga ortga havola?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>(?:...)</code>?",
+   "options": [
+    "Natijaga kirmaydigan guruh",
+    "Izoh",
+    "Inkor",
+    "Nomli guruh"
+   ]
+  },
+  {
+   "q": "<code>match</code> + <code>g</code> guruhlarni beradimi?",
+   "options": [
+    "Ha",
+    "Nomlisini",
+    "Birinchisini",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>(?=x)</code>?",
+   "options": [
+    "x bo'lmasin",
+    "Keyin x bo'lsin",
+    "Oldin x bo'lsin",
+    "x ixtiyoriy"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy guruh topilmasa?",
+   "options": [
+    "Xato",
+    "\"\"",
+    "undefined",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>a|b.png</code> qavssiz?",
+   "options": [
+    "\"a\" yoki \"b.png\"",
+    "Ikkalasi",
+    "a.png yoki b.png",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>\\1</code> nima?",
+   "options": [
+    "1 raqami",
+    "Qator",
+    "1-guruhda topilgan matn",
+    "Birinchi belgi"
+   ]
+  }
+ ]
+}

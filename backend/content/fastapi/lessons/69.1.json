@@ -1,0 +1,62 @@
+{
+ "id": "69.1",
+ "topic": 69,
+ "title": "Forwarded header'lar: haqiqiy IP va https",
+ "html": "<p>Ishlab chiqarishda ilova odatda to'g'ridan-to'g'ri internetga chiqmaydi: oldida <b>proksi-server</b> (Nginx, Traefik, bulut balanslagichi) turadi. U HTTPS'ni ochadi va so'rovni ilovaga oddiy HTTP bilan uzatadi. Natijada ilova uchun har bir so'rov proksidan keladi: <code>request.client.host</code> — proksining IP'si, sxema esa <code>http</code>. Haqiqiy ma'lumotni proksi header'larda yuboradi:</p>\n<table><thead><tr><th>Header</th><th>Ma'nosi</th><th>Misol</th></tr></thead><tbody><tr><td><code>X-Forwarded-For</code></td><td>Mijozning haqiqiy IP'si</td><td><code>203.0.113.7</code></td></tr><tr><td><code>X-Forwarded-Proto</code></td><td>Mijoz qaysi protokolda kelgan</td><td><code>https</code></td></tr><tr><td><code>X-Forwarded-Host</code></td><td>Mijoz so'ragan domen</td><td><code>api.respect.uz</code></td></tr></tbody></table>\n<p>Bu header'larni Uvicorn o'qiydi va <code>request</code> ni to'g'rilaydi — lekin faqat <b>ishonchli</b> manzildan kelgan so'rovlar uchun. Quyida Uvicorn ichidagi o'sha middleware ilovaga qo'lda ulangan (odatda Uvicorn uni o'zi qo'shadi):</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> uvicorn.middleware.proxy_headers <span class=\"k\">import</span> ProxyHeadersMiddleware\n\n\n<span class=\"k\">def</span> ilova_yarat():\n    app = FastAPI()\n\n    @app.get(<span class=\"s\">\"/kim\"</span>)\n    <span class=\"k\">def</span> kim(request: Request):\n        <span class=\"k\">return</span> {<span class=\"s\">\"ip\"</span>: request.client.host, <span class=\"s\">\"sxema\"</span>: request.url.scheme}\n\n    <span class=\"k\">return</span> app\n\n\nproksi_sarlavhalari = {<span class=\"s\">\"X-Forwarded-For\"</span>: <span class=\"s\">\"203.0.113.7\"</span>, <span class=\"s\">\"X-Forwarded-Proto\"</span>: <span class=\"s\">\"https\"</span>}\n\noddiy = ilova_yarat()\n<span class=\"t\">print</span>(<span class=\"s\">\"middleware'siz:\"</span>, TestClient(oddiy).get(<span class=\"s\">\"/kim\"</span>, headers=proksi_sarlavhalari).json())\n\nishonchli = ilova_yarat()\nishonchli.add_middleware(ProxyHeadersMiddleware, trusted_hosts=[<span class=\"s\">\"testclient\"</span>])\n<span class=\"t\">print</span>(<span class=\"s\">\"ishonchli proksidan:\"</span>, TestClient(ishonchli).get(<span class=\"s\">\"/kim\"</span>, headers=proksi_sarlavhalari).json())\n\nbegona = ilova_yarat()\nbegona.add_middleware(ProxyHeadersMiddleware, trusted_hosts=[<span class=\"s\">\"10.0.0.5\"</span>])\n<span class=\"t\">print</span>(<span class=\"s\">\"begona manzildan:\"</span>, TestClient(begona).get(<span class=\"s\">\"/kim\"</span>, headers=proksi_sarlavhalari).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code>proksi_sarlavhalari = {<span class=\"s\">\"X-Forwarded-For\"</span>: <span class=\"s\">\"203.0.113.7\"</span>, <span class=\"s\">\"X-Forwarded-Proto\"</span>: <span class=\"s\">\"https\"</span>}</code></td><td>Proksi qo'shadigan header'lar: mijozning haqiqiy IP'si va asl protokoli.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"middleware'siz:\"</span>, TestClient(oddiy).get(<span class=\"s\">\"/kim\"</span>, headers=proksi_sarlavhalari).json())</code></td><td>Header'larni o'qiydigan qatlam yo'q — ilova ularni e'tiborsiz qoldiradi.</td></tr><tr><td>22</td><td><code>ishonchli.add_middleware(ProxyHeadersMiddleware, trusted_hosts=[<span class=\"s\">\"testclient\"</span>])</code></td><td><code>trusted_hosts</code> — kimdan kelgan header'larga ishonish. <code>TestClient</code> ning \"IP\"si <code>testclient</code>, shuning uchun bu yerda u proksi rolini o'ynaydi.</td></tr><tr><td>26</td><td><code>begona.add_middleware(ProxyHeadersMiddleware, trusted_hosts=[<span class=\"s\">\"10.0.0.5\"</span>])</code></td><td>So'rov ishonchli proksidan emas — header'lar e'tiborsiz qoldiriladi. Aks holda istalgan mijoz o'zini boshqa IP deb ko'rsata olardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">middleware'siz: {'ip': 'testclient', 'sxema': 'http'}\nishonchli proksidan: {'ip': '203.0.113.7', 'sxema': 'https'}\nbegona manzildan: {'ip': 'testclient', 'sxema': 'http'}</pre></details>\n<p>Serverda bu sozlamalar Uvicorn buyrug'ida beriladi. <code>--proxy-headers</code> standart holatda yoqilgan, ishonchli manzillar esa standart holatda faqat <code>127.0.0.1</code> (proksi shu kompyuterda bo'lsa):</p>\n<pre class=\"shell\"># proksi boshqa konteynerda/serverda (masalan 10.0.0.5) bo'lsa:\nuvicorn app.main:app --host 0.0.0.0 --port 8000 --forwarded-allow-ips=\"10.0.0.5\"\n\n# yoki muhit o'zgaruvchisi orqali:\nFORWARDED_ALLOW_IPS=\"10.0.0.5\" uvicorn app.main:app</pre>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>--forwarded-allow-ips=\"*\"</code> — <b>hamma</b>ga ishonish. Ilova faqat proksi orqali ochiq bo'lsa (tashqaridan to'g'ridan-to'g'ri ulanib bo'lmasa) bu normal. Aks holda hujumchi <code>X-Forwarded-For</code> ni soxtalashtirib, IP bo'yicha cheklovlarni (so'rovlar chegarasi, bloklash) aylanib o'tadi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"69.1\"><div class=\"card\"><b>🧪 Simulyator — redirect qaerga boradi?</b> Mijoz: <code>GET https://mysuperapp.com/items</code> (proksi → <code>http://127.0.0.1:8000/items</code>)<br>\n<label><input type=\"checkbox\" id=\"px_f\" onchange=\"pxA()\"> --forwarded-allow-ips=\"*\"</label>\n<pre id=\"px_o\" style=\"min-height:190px\"></pre></div>\n<div class=\"card\"><div id=\"st691\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Proksi ortida <code>request.client.host</code> — proksi IP'si; haqiqiysi <code>X-Forwarded-For</code> da.</li><li>Uvicorn header'larni faqat <code>--forwarded-allow-ips</code> dagi manzillardan qabul qiladi.</li><li><code>\"*\"</code> faqat ilova tashqaridan to'g'ridan-to'g'ri ochiq bo'lmaganda.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Mijozning haqiqiy IP'sini uzatadigan proksi header'i?"
+  },
+  {
+   "q": "Uvicorn'da ishonchli proksi manzillarini beradigan parametr?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Proksi ortida <code>request.client.host</code> (sozlamasiz)?",
+   "options": [
+    "Proksining IP'si",
+    "Mijozning IP'si",
+    "localhost har doim",
+    "None"
+   ]
+  },
+  {
+   "q": "Begona manzildan kelgan X-Forwarded-For?",
+   "options": [
+    "Xato",
+    "400",
+    "E'tiborsiz qoldiriladi",
+    "Qabul qilinadi"
+   ]
+  },
+  {
+   "q": "<code>--forwarded-allow-ips</code> standart qiymati?",
+   "options": [
+    "Bo'sh",
+    "0.0.0.0",
+    "127.0.0.1 (va ::1)",
+    "*"
+   ]
+  },
+  {
+   "q": "<code>*</code> xavfi?",
+   "options": [
+    "Sekinlik",
+    "HTTPS ishlamaydi",
+    "Xavf yo'q",
+    "Soxta IP bilan cheklovlarni aylanib o'tish"
+   ]
+  },
+  {
+   "q": "X-Forwarded-Proto nima uchun?",
+   "options": [
+    "Mijoz https'da kelganini bilish",
+    "IP uchun",
+    "Port uchun",
+    "Domen uchun"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "4.29",
+ "topic": 4,
+ "title": "Mantiqiy amallar",
+ "html": "<div class=\"theory\"><p>Taqqoslash natijasi — mantiqiy qiymat, uni shartsiz to'g'ridan-to'g'ri o'zgaruvchiga yozish mumkin: <code>let res = a &gt; b;</code>. Bu <code>if</code> bilan yozishdan qisqaroq.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. if siz natija</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>;\n<span class=\"k\">let</span> b = <span class=\"n\">3</span>;\n<span class=\"k\">let</span> res = a &gt; b;        <span class=\"c\">// true — if kerak emas</span>\nconsole.log(res);\nconsole.log(a == b);    <span class=\"c\">// false</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5;\\nlet b = 3;\\nlet res = a &gt; b;        // true — if kerak emas\\nconsole.log(res);\\nconsole.log(a == b);    // false&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Quyidagi kodni <code>if</code>siz, bitta qatorda yozing.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Berilgan kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">5</span>;\n<span class=\"k\">let</span> res;\n<span class=\"k\">if</span> (num &gt; <span class=\"n\">0</span>) {\n  res = <span class=\"k\">true</span>;\n} <span class=\"k\">else</span> {\n  res = <span class=\"k\">false</span>;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 5;\\nlet res;\\nif (num &gt; 0) {\\n  res = true;\\n} else {\\n  res = false;\\n}&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">5</span>;\n<span class=\"k\">let</span> res = num &gt; <span class=\"n\">0</span>;   <span class=\"c\">// taqqoslashning o'zi true/false beradi</span>\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 5;\\nlet res = num &gt; 0;   // taqqoslashning o&#x27;zi true/false beradi\\nconsole.log(res);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let a = 5, b = 3; let res = a &gt; b;</code> res?",
+   "options": [
+    "5",
+    "true",
+    "false",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>if (a &gt; b) {res = true} else {res = false}</code> ni qisqa qanday yozish mumkin?",
+   "options": [
+    "<code>res = if (a &gt; b)</code>",
+    "<code>res = a ? b</code>",
+    "<code>res = (a, b)</code>",
+    "<code>res = a &gt; b</code>"
+   ]
+  },
+  {
+   "q": "<code>let n = 5; let res = n &gt; 0;</code> res?",
+   "options": [
+    "5",
+    "true",
+    "false",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>let r = 3 == 4;</code> r?",
+   "options": [
+    "false",
+    "7",
+    "true",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let r = 'a' === 'a';</code> r?",
+   "options": [
+    "Xato",
+    "'a'",
+    "true",
+    "false"
+   ]
+  }
+ ],
+ "source_n": 131
+}

@@ -1,0 +1,74 @@
+{
+ "id": "90.1",
+ "topic": 90,
+ "title": "Sertifikat, SNI va TLS proksi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> HTTP — ochiq otkritka: yo'lda har kim o'qiydi. HTTPS — muhrlangan konvert va ustida pasport: ichini hech kim ko'rmaydi, pasport esa konvert aynan o'sha saytdan ekanini tasdiqlaydi.</div>\n<p>HTTPS ikki narsani beradi: <b>shifrlash</b> (yo'lda o'qib bo'lmaydi) va <b>haqiqiylik</b> (siz chindan <code>respect.uz</code> bilan gaplashyapsiz). Tushunchalar:</p>\n<ul><li><b>Sertifikat</b> — domen egasini tasdiqlovchi hujjat. Uni o'zingiz emas, ishonchli markaz beradi; muddati bor. <b>Let's Encrypt</b> — bepul va avtomatik (muddati qisqa, taxminan 3 oy).</li><li><b>TLS qo'l siqish</b> — HTTP boshlanishidan <b>oldin</b> shifrlash kelishiladi. Standart port — 443.</li><li><b>SNI</b> — mijoz qo'l siqishda domen nomini aytadi. Shuning uchun bitta IP'da bir nechta sayt, har biri o'z sertifikati bilan turishi mumkin.</li><li><b>TLS proksi</b> (TLS Termination Proxy) — shifrni ochadigan dastur: Caddy, Traefik, Nginx, HAProxy. Ilova (Uvicorn) u bilan oddiy HTTP'da gaplashadi (69-mavzu).</li></ul>\n<h3>So'rovning to'liq yo'li</h3>\n<ol><li>Brauzer DNS'dan <code>respect.uz</code> ning IP manzilini oladi.</li><li>443-portga ulanadi va TLS qo'l siqishda \"menga <code>respect.uz</code> kerak\" deydi (SNI).</li><li>Proksi shu domen sertifikatini ko'rsatadi, brauzer tekshiradi: ishonchli markaz berganmi, muddati o'tmaganmi, domen mosmi.</li><li>Brauzer shifrlangan so'rov yuboradi; proksi ochib, oddiy HTTP bilan <code>127.0.0.1:8000</code> dagi Uvicorn'ga uzatadi (<code>X-Forwarded-*</code> qo'shib).</li><li>Javob teskari yo'l bilan: Uvicorn → proksi (shifrlaydi) → brauzer.</li></ol>\n<p>Mijoz tomonidagi tekshiruv qat'iy ekanini Python'ning standart sozlamalaridan ko'rish mumkin. Ikkinchi misol — eng ko'p uchraydigan xato: HTTP server portiga <code>https://</code> bilan murojaat:</p>\n<pre><span class=\"k\">import</span> ssl\n<span class=\"k\">import</span> threading\n<span class=\"k\">import</span> time\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">import</span> uvicorn\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\nsozlama = ssl.create_default_context()\n<span class=\"t\">print</span>(<span class=\"s\">\"sertifikat majburiy:\"</span>, sozlama.verify_mode == ssl.CERT_REQUIRED, <span class=\"s\">\"| domen tekshiriladi:\"</span>, sozlama.check_hostname)\n<span class=\"t\">print</span>(<span class=\"s\">\"eng past versiya:\"</span>, sozlama.minimum_version.name)\n\napp = FastAPI()\nserver = uvicorn.Server(uvicorn.Config(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=0, log_level=<span class=\"s\">\"critical\"</span>))\noqim = threading.Thread(target=server.run)\noqim.start()\n<span class=\"k\">while</span> <span class=\"k\">not</span> server.started:\n    time.sleep(0.01)\nport = server.servers[0].sockets[0].getsockname()[1]\n\n<span class=\"k\">for</span> sxema <span class=\"k\">in</span> [<span class=\"s\">\"http\"</span>, <span class=\"s\">\"https\"</span>]:\n    <span class=\"k\">try</span>:\n        <span class=\"t\">print</span>(sxema, <span class=\"s\">\"-&gt;\"</span>, httpx.get(<span class=\"s\">f\"{sxema}://127.0.0.1:{port}/docs\"</span>, trust_env=<span class=\"k\">False</span>).status_code)\n    <span class=\"k\">except</span> httpx.ConnectError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(sxema, <span class=\"s\">\"-&gt;\"</span>, <span class=\"s\">\"ConnectError\"</span>, <span class=\"s\">\"SSL\"</span> <span class=\"k\">in</span> <span class=\"t\">str</span>(e))\n\nserver.should_exit = <span class=\"k\">True</span>\noqim.join()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>sozlama = ssl.create_default_context()</code></td><td>Standart mijoz sozlamasi: sertifikatsiz yoki domeni mos kelmagan serverga ulanmaydi. Bu tekshiruvni <code>verify=False</code> bilan o'chirish — HTTPS'ning yarmini yo'q qilish.</td></tr><tr><td>21</td><td><code><span class=\"k\">for</span> sxema <span class=\"k\">in</span> [<span class=\"s\">\"http\"</span>, <span class=\"s\">\"https\"</span>]:</code></td><td>Uvicorn bu yerda TLS'siz ishlaydi: <code>http</code> — 200, <code>https</code> — SSL xatosi (server shifrlash tilini tushunmaydi). Brauzerda bu <code>ERR_SSL_PROTOCOL_ERROR</code> ko'rinishida chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sertifikat majburiy: True | domen tekshiriladi: True\neng past versiya: TLSv1_2\nhttp -&gt; 200\nhttps -&gt; ConnectError True</pre></details>\n<h3>Amalda: Caddy</h3>\n<p>Eng oson yo'l — <b>Caddy</b>: sertifikatni o'zi oladi va o'zi yangilaydi. To'liq sozlama (<code>Caddyfile</code>) uch qator:</p>\n<pre class=\"shell\">respect.uz {\n    reverse_proxy 127.0.0.1:8000\n}</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu sozlama namuna — kurs tayyorlashda haqiqiy domen bilan sinalmagan. Ishlashi uchun domen DNS'da serveringiz IP'siga qaratilgan, 80 va 443-portlar ochiq bo'lishi kerak.</div>\n<p>Sertifikat muddati tugasa, sayt hamma uchun ochilmay qoladi. Shuning uchun yangilash avtomatik bo'lishi va muddat <b>kuzatilishi</b> kerak:</p>\n<pre><span class=\"k\">import</span> ssl\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timezone\n\n\n<span class=\"k\">def</span> qolgan_kunlar(not_after: <span class=\"t\">str</span>, hozir: datetime) -&gt; <span class=\"t\">int</span>:\n    tugash = datetime.fromtimestamp(ssl.cert_time_to_seconds(not_after), timezone.utc)\n    <span class=\"k\">return</span> (tugash - hozir).days\n\n\nhozir = datetime(2026, 11, 25, tzinfo=timezone.utc)\n<span class=\"k\">for</span> domen, muddat <span class=\"k\">in</span> [(<span class=\"s\">\"respect.uz\"</span>, <span class=\"s\">\"Feb 20 12:00:00 2027 GMT\"</span>), (<span class=\"s\">\"api.respect.uz\"</span>, <span class=\"s\">\"Dec  1 12:00:00 2026 GMT\"</span>), (<span class=\"s\">\"eski.respect.uz\"</span>, <span class=\"s\">\"Nov 20 12:00:00 2026 GMT\"</span>)]:\n    kun = qolgan_kunlar(muddat, hozir)\n    <span class=\"t\">print</span>(domen, kun, <span class=\"s\">\"OK\"</span> <span class=\"k\">if</span> kun &gt; 14 <span class=\"k\">else</span> <span class=\"s\">\"YANGILANG\"</span> <span class=\"k\">if</span> kun &gt;= 0 <span class=\"k\">else</span> <span class=\"s\">\"TUGAGAN\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>tugash = datetime.fromtimestamp(ssl.cert_time_to_seconds(not_after), timezone.utc)</code></td><td><code>cert_time_to_seconds</code> — sertifikatdagi <code>notAfter</code> matnini vaqtga aylantiradi. Haqiqiy sertifikatda bu qiymat ulanishning <code>getpeercert()</code> metodidan olinadi.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(domen, kun, <span class=\"s\">\"OK\"</span> <span class=\"k\">if</span> kun &gt; 14 <span class=\"k\">else</span> <span class=\"s\">\"YANGILANG\"</span> <span class=\"k\">if</span> kun &gt;= 0 <span class=\"k\">else</span> <span class=\"s\">\"TUGAGAN\"</span>)</code></td><td>14 kundan kam qolsa — ogohlantirish: avtomatik yangilash ishlamayotgan bo'lishi mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">respect.uz 87 OK\napi.respect.uz 6 YANGILANG\neski.respect.uz -5 TUGAGAN</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Proksi HTTPS'ni ochgani uchun ilova so'rovni <code>http</code> deb ko'radi: <code>--forwarded-allow-ips</code> ni sozlang (69.1), cookie'larga <code>secure=True</code> qo'ying (59). Uvicorn'ni esa tashqariga ochmang — <code>127.0.0.1</code> da qolsin, aks holda HTTPS'ni chetlab o'tish mumkin.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"90.1\"><div class=\"card\"><b>🧪 Animatsiya — HTTPS so'rov yo'li.</b> <div id=\"st901\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator — sertifikat tanlash (SNI).</b> Brauzer so'ragan domen: <select id=\"ht_d\" onchange=\"htA()\"><option>shop.example.com</option><option>api.example.com</option><option>blog.example.org</option><option>noma'lum.uz</option></select>\n<pre id=\"ht_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>HTTPS = shifrlash + haqiqiylik; sertifikatni ishonchli markaz beradi (Let's Encrypt — bepul).</li><li>TLS proksi shifrni ochadi, ilova oddiy HTTP'da qoladi.</li><li>SNI — bitta IP'da bir nechta domen.</li><li>Yangilash avtomatik (Caddy, Traefik), muddat kuzatiladi.</li><li>Keyingi mavzu: joylashtirish tushunchalari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "HTTPS'ning standart porti?"
+  },
+  {
+   "q": "Mijoz TLS qo'l siqishda domen nomini aytadigan kengaytma?"
+  },
+  {
+   "q": "Bepul va avtomatik sertifikat beradigan markaz?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "HTTPS nima beradi?",
+   "options": [
+    "Faqat tezlik",
+    "Autentifikatsiya (login)",
+    "Shifrlash va haqiqiylik",
+    "Keshlash"
+   ]
+  },
+  {
+   "q": "Shifrni odatda kim ochadi?",
+   "options": [
+    "TLS proksi",
+    "FastAPI",
+    "Pydantic",
+    "Baza"
+   ]
+  },
+  {
+   "q": "HTTP server portiga <code>https://</code> bilan kirilsa?",
+   "options": [
+    "Avtomatik HTTP'ga o'tadi",
+    "SSL xatosi",
+    "200",
+    "404"
+   ]
+  },
+  {
+   "q": "Sertifikat muddati tugasa?",
+   "options": [
+    "Sekinlashadi",
+    "Brauzer saytni ochmaydi",
+    "Hech narsa",
+    "Avtomatik HTTP"
+   ]
+  },
+  {
+   "q": "SNI nima uchun?",
+   "options": [
+    "Bitta IP'da bir nechta domen sertifikati",
+    "Parol",
+    "DNS o'rniga",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Proksi ortida Uvicorn qaysi manzilda tursin?",
+   "options": [
+    "0.0.0.0 doim",
+    "127.0.0.1 (yoki ichki tarmoq)",
+    "443-port",
+    "Ommaviy IP"
+   ]
+  }
+ ]
+}

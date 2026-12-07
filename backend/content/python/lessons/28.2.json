@@ -1,0 +1,74 @@
+{
+ "id": "28.2",
+ "topic": 28,
+ "title": "mypy va umumiy (generic) kod",
+ "html": "<p><code>mypy</code> kodni ishga tushirmasdan o'qiydi va turlar mos kelishini tekshiradi:</p>\n<pre class=\"shell\">pip install mypy\nmypy dokon.py\nmypy --strict dokon.py</pre>\n<p class=\"ex-title\">🧪 dokon.py</p>\n<pre><span class=\"k\">def</span> jami(narxlar: <span class=\"t\">list</span>[<span class=\"t\">int</span>]) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> <span class=\"t\">sum</span>(narxlar)\n\n\n<span class=\"k\">def</span> topish(baza: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>], nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">int</span> | <span class=\"k\">None</span>:\n    <span class=\"k\">return</span> baza.get(nom)\n\n\njami([<span class=\"s\">\"4000\"</span>, <span class=\"s\">\"5000\"</span>])\n<span class=\"t\">print</span>(topish({<span class=\"s\">\"non\"</span>: 4000}, <span class=\"s\">\"sut\"</span>) + 1)\nnatija: <span class=\"t\">str</span> = jami([1, 2])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>jami([<span class=\"s\">\"4000\"</span>, <span class=\"s\">\"5000\"</span>])</code></td><td>Matnlar ro'yxati berildi, sonlar kutilgan.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(topish({<span class=\"s\">\"non\"</span>: 4000}, <span class=\"s\">\"sut\"</span>) + 1)</code></td><td>Natija <code>None</code> bo'lishi mumkin, unga 1 qo'shib bo'lmaydi.</td></tr><tr><td>11</td><td><code>natija: <span class=\"t\">str</span> = jami([1, 2])</code></td><td><code>int</code> natija <code>str</code> deb e'lon qilingan nomga yozilmoqda.</td></tr></tbody></table>\n<p class=\"ex-title\">🧪 mypy javobi</p>\n<pre>dokon.py:9: error: List item 0 has incompatible <span class=\"t\">type</span> <span class=\"s\">\"str\"</span>; expected <span class=\"s\">\"int\"</span>  [<span class=\"t\">list</span>-item]\ndokon.py:9: error: List item 1 has incompatible <span class=\"t\">type</span> <span class=\"s\">\"str\"</span>; expected <span class=\"s\">\"int\"</span>  [<span class=\"t\">list</span>-item]\ndokon.py:10: error: Unsupported operand types <span class=\"k\">for</span> + (<span class=\"s\">\"None\"</span> <span class=\"k\">and</span> <span class=\"s\">\"int\"</span>)  [operator]\ndokon.py:10: note: Left operand <span class=\"k\">is</span> of <span class=\"t\">type</span> <span class=\"s\">\"int | None\"</span>\ndokon.py:11: error: Incompatible types <span class=\"k\">in</span> assignment (expression has <span class=\"t\">type</span> <span class=\"s\">\"int\"</span>, variable has <span class=\"t\">type</span> <span class=\"s\">\"str\"</span>)  [assignment]\nFound 4 errors <span class=\"k\">in</span> 1 file (checked 1 source file)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>dokon.py:10: error: Unsupported operand types <span class=\"k\">for</span> + (<span class=\"s\">\"None\"</span> <span class=\"k\">and</span> <span class=\"s\">\"int\"</span>)  [operator]</code></td><td>Eng qimmatli topilma — unutilgan <code>None</code>. Dastur ishga tushmasdan oldin bilindi.</td></tr></tbody></table>\n<h2>Toraytirish: mypy kodingizni tushunadi</h2>\n<pre><span class=\"k\">def</span> uzunlik(x: <span class=\"t\">str</span> | <span class=\"t\">list</span>[<span class=\"t\">int</span>] | <span class=\"k\">None</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">if</span> x <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> 0\n    <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">str</span>):\n        <span class=\"k\">return</span> <span class=\"t\">len</span>(x.strip())\n    <span class=\"k\">return</span> <span class=\"t\">sum</span>(x)\n\n\n<span class=\"t\">print</span>(uzunlik(<span class=\"k\">None</span>), uzunlik(<span class=\"s\">\"  ab \"</span>), uzunlik([1, 2]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">str</span>):</code></td><td>Shu yerdan keyin <code>x</code> — aniq <code>str</code>, <code>strip</code> xavfsiz.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> <span class=\"t\">sum</span>(x)</code></td><td>Qolgani faqat <code>list[int]</code> — mypy buni o'zi chiqarib oladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0 2 3</pre></details>\n<h2>Generic: tur ham parametr</h2>\n<p>\"Ro'yxatning birinchisini qaytaradi\": ro'yxat matnli bo'lsa — matn, sonli bo'lsa — son. <code>Any</code> yozsak, bog'lanish yo'qoladi. Tur parametri uni saqlaydi (3.12+ yozuvi):</p>\n<pre><span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> Callable\n\n\n<span class=\"k\">def</span> birinchi[T](r: <span class=\"t\">list</span>[T], standart: T) -&gt; T:\n    <span class=\"k\">return</span> r[0] <span class=\"k\">if</span> r <span class=\"k\">else</span> standart\n\n\n<span class=\"k\">def</span> guruhla[K, V](r: <span class=\"t\">list</span>[V], kalit: Callable[[V], K]) -&gt; <span class=\"t\">dict</span>[K, <span class=\"t\">list</span>[V]]:\n    natija: <span class=\"t\">dict</span>[K, <span class=\"t\">list</span>[V]] = {}\n    <span class=\"k\">for</span> x <span class=\"k\">in</span> r:\n        natija.setdefault(kalit(x), []).append(x)\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"k\">class</span> Stek[T]:\n    <span class=\"k\">def</span> __init__(self) -&gt; <span class=\"k\">None</span>:\n        self._r: <span class=\"t\">list</span>[T] = []\n\n    <span class=\"k\">def</span> qosh(self, x: T) -&gt; <span class=\"k\">None</span>:\n        self._r.append(x)\n\n    <span class=\"k\">def</span> ol(self) -&gt; T | <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> self._r.pop() <span class=\"k\">if</span> self._r <span class=\"k\">else</span> <span class=\"k\">None</span>\n\n\n<span class=\"t\">print</span>(birinchi([5, 6], 0), birinchi([], <span class=\"s\">\"bo'sh\"</span>))\n<span class=\"t\">print</span>(guruhla([<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"nok\"</span>], <span class=\"t\">len</span>))\ns = Stek[<span class=\"t\">int</span>]()\ns.qosh(7)\n<span class=\"t\">print</span>(s.ol(), s.ol())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">def</span> birinchi[T](r: <span class=\"t\">list</span>[T], standart: T) -&gt; T:</code></td><td><code>[T]</code> — tur parametri: nima kelsa, o'sha qaytadi.</td></tr><tr><td>8</td><td><code><span class=\"k\">def</span> guruhla[K, V](r: <span class=\"t\">list</span>[V], kalit: Callable[[V], K]) -&gt; <span class=\"t\">dict</span>[K, <span class=\"t\">list</span>[V]]:</code></td><td>Ikki parametr: kalit turi va qiymat turi.</td></tr><tr><td>15</td><td><code><span class=\"k\">class</span> Stek[T]:</code></td><td>Klass ham generic bo'ladi: <code>Stek[int]</code>, <code>Stek[str]</code>.</td></tr><tr><td>27</td><td><code><span class=\"t\">print</span>(guruhla([<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"nok\"</span>], <span class=\"t\">len</span>))</code></td><td><code>s.qosh(\"a\")</code> yozilsa, Python indamaydi, mypy esa xato deydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5 bo'sh\n{4: ['olma', 'anor'], 3: ['nok']}\n7 None</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Boshlanishiga hamma joyga izoh yozish shart emas: funksiya imzolaridan boshlang. <code>reveal_type(x)</code> — mypy <code>x</code> ni qaysi tur deb bilishini ko'rsatadi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>mypy fayl.py</code> — turlarni ishga tushirmasdan tekshirish.</li><li><code>is None</code>, <code>isinstance</code> turni toraytiradi.</li><li><code>def f[T](x: T) -&gt; T</code>, <code>class Stek[T]</code> — generic.</li><li>Imzolardan boshlang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Faylni qattiq rejimda tekshirish: <code>mypy ____ fayl.py</code>"
+  },
+  {
+   "q": "Tur parametri bilan funksiya: <code>def f____(x: T) -&gt; T:</code> (Python 3.12+)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f[T](r: <span class=\"t\">list</span>[T]) -&gt; T: <span class=\"k\">return</span> r[-1]\n<span class=\"t\">print</span>(f([1, 2, 3]))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "mypy kodni ishga tushiradimi?",
+   "options": [
+    "Yo'q",
+    "Faqat testlarni",
+    "Qisman",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Generic nima uchun?",
+   "options": [
+    "Tezlik",
+    "Kirish va chiqish turi bog'lanishini saqlash",
+    "Xotira",
+    "Tekshirishni o'chirish"
+   ]
+  },
+  {
+   "q": "<code>Any</code> kamchiligi?",
+   "options": [
+    "Sekin",
+    "Xato",
+    "Taqiqlangan",
+    "Tekshiruv yo'qoladi"
+   ]
+  },
+  {
+   "q": "<code>isinstance</code> dan keyin mypy?",
+   "options": [
+    "E'tibor bermaydi",
+    "Xato beradi",
+    "Turni toraytiradi",
+    "Any qiladi"
+   ]
+  },
+  {
+   "q": "Qayerdan boshlash kerak?",
+   "options": [
+    "Funksiya imzolaridan",
+    "Hamma o'zgaruvchidan",
+    "Testlardan",
+    "Sinf nomlaridan"
+   ]
+  },
+  {
+   "q": "<code>Stek[int]</code> ga matn qo'shilsa Python'da?",
+   "options": [
+    "None",
+    "ValueError",
+    "Ishlaydi",
+    "TypeError"
+   ]
+  }
+ ]
+}

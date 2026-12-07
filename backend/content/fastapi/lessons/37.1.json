@@ -1,0 +1,62 @@
+{
+ "id": "37.1",
+ "topic": 37,
+ "title": "get_current_user: tokendan foydalanuvchiga",
+ "html": "<p>36-mavzuda endpoint'ga token matni keldi. Lekin endpoint'ga token emas, <b>foydalanuvchi</b> kerak: ismi, roli, holati. 32-mavzudagi zanjir g'oyasini qo'llaymiz: <code>oauth2_sxema</code> → <code>joriy_foydalanuvchi</code> → endpoint. Hozircha token sifatida oddiy jadvaldagi kalitlardan foydalanamiz — haqiqiy, imzolangan token (JWT) 39-mavzuda:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, status\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\noauth2_sxema = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>)\n\n\n<span class=\"k\">class</span> Foydalanuvchi(BaseModel):\n    login: <span class=\"t\">str</span>\n    ism: <span class=\"t\">str</span>\n    rol: <span class=\"t\">str</span> = <span class=\"s\">\"talaba\"</span>\n\n\nTOKENLAR = {<span class=\"s\">\"tok-aziz-7f3a\"</span>: <span class=\"s\">\"aziz\"</span>}\nBAZA = {<span class=\"s\">\"aziz\"</span>: Foydalanuvchi(login=<span class=\"s\">\"aziz\"</span>, ism=<span class=\"s\">\"Aziz Karimov\"</span>)}\n\n\n<span class=\"k\">def</span> joriy_foydalanuvchi(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]) -&gt; Foydalanuvchi:\n    login = TOKENLAR.get(token)\n    <span class=\"k\">if</span> login <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> login <span class=\"k\">not</span> <span class=\"k\">in</span> BAZA:\n        <span class=\"k\">raise</span> HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=<span class=\"s\">\"Token yaroqsiz yoki muddati o'tgan\"</span>,\n            headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>},\n        )\n    <span class=\"k\">return</span> BAZA[login]\n\n\nJoriyFoydalanuvchi = Annotated[Foydalanuvchi, Depends(joriy_foydalanuvchi)]\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(f: JoriyFoydalanuvchi):\n    <span class=\"k\">return</span> f\n\n\n@app.get(<span class=\"s\">\"/kurslarim\"</span>)\n<span class=\"k\">def</span> kurslarim(f: JoriyFoydalanuvchi):\n    <span class=\"k\">return</span> {<span class=\"s\">\"egasi\"</span>: f.login, <span class=\"s\">\"kurslar\"</span>: [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>21</td><td><code><span class=\"k\">def</span> joriy_foydalanuvchi(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]) -&gt; Foydalanuvchi:</code></td><td>Zanjirning ikkinchi bo'g'ini: tokenni <code>OAuth2PasswordBearer</code> dan oladi va uni foydalanuvchiga aylantiradi.</td></tr><tr><td>22</td><td><code>login = TOKENLAR.get(token)</code></td><td>Token bo'yicha foydalanuvchini topamiz. JWT bo'lganda bu yerda imzo va muddat tekshiriladi (39-mavzu).</td></tr><tr><td>23</td><td><code><span class=\"k\">if</span> login <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> login <span class=\"k\">not</span> <span class=\"k\">in</span> BAZA:</code></td><td>Token noma'lum <b>yoki</b> foydalanuvchi o'chirilgan bo'lsa — bir xil javob. Tafsilotni oshkor qilmaymiz.</td></tr><tr><td>27</td><td><code>headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>},</code></td><td>Standart talabi: 401 javobida <code>WWW-Authenticate</code> header'i bo'lishi kerak. <code>OAuth2PasswordBearer</code> o'zi buni qo'shadi, biz ham qo'shamiz.</td></tr><tr><td>32</td><td><code>JoriyFoydalanuvchi = Annotated[Foydalanuvchi, Depends(joriy_foydalanuvchi)]</code></td><td>Taxallus: endi har himoyalangan endpoint'da faqat <code>f: JoriyFoydalanuvchi</code> yoziladi.</td></tr><tr><td>36</td><td><code><span class=\"k\">def</span> men(f: JoriyFoydalanuvchi):</code></td><td>Endpoint'ga tayyor <code>Foydalanuvchi</code> obyekti keladi — avtokomplit bilan, tekshiruvsiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /men\n  Authorization: Bearer tok-aziz-7f3a\n← 200\n{\"login\": \"aziz\", \"ism\": \"Aziz Karimov\", \"rol\": \"talaba\"}\n\n→ GET /kurslarim\n  Authorization: Bearer soxta\n← 401\n  www-authenticate: Bearer\n{\"detail\": \"Token yaroqsiz yoki muddati o'tgan\"}\n\n→ GET /kurslarim\n← 401\n{\"detail\": \"Not authenticated\"}</pre></details>\n<p>Uch holat: to'g'ri token — foydalanuvchi ma'lumoti, soxta token — bizning 401 xabarimiz, token umuman yo'q — <code>OAuth2PasswordBearer</code> ning standart 401 xabari. Endpoint'larning ichida birorta ham tekshiruv yo'q — hammasini bog'liqlik bajaradi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>status.HTTP_401_UNAUTHORIZED</code> — <code>401</code> sonining nomlangan ko'rinishi (21-mavzu). Kodni o'qiyotgan odam son nimani anglatishini darhol tushunadi.</div>\n<p>Bu tuzilmaning kuchi — <b>almashtirish osonligi</b>. Ertaga token turini o'zgartirsangiz (oddiy kalitdan JWT ga), faqat <code>joriy_foydalanuvchi</code> funksiyasi o'zgaradi. Yuzta endpoint'ning birortasiga ham tegish shart emas.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"37.1\"><div class=\"card\"><b>🧪 Simulyator:</b> Authorization: Bearer <input id=\"s3t\" value=\"johndoe\" style=\"width:140px\" oninput=\"sc2()\">\n<pre id=\"s3o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>joriy_foydalanuvchi</code> bog'liqligi: token → foydalanuvchi modeli yoki 401.</li><li>401 javobiga <code>headers={\"WWW-Authenticate\": \"Bearer\"}</code> qo'shing.</li><li>Noma'lum token va o'chirilgan foydalanuvchiga bir xil javob — tafsilot oshkor qilinmaydi.</li><li><code>JoriyFoydalanuvchi = Annotated[...]</code> taxallusi — himoyalangan endpoint'lar uchun bitta qisqa yozuv.</li><li>Keyingi mavzu: login va parol bilan haqiqiy <code>/token</code> endpoint'i.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "401 javobiga standart bo'yicha qaysi header qo'shiladi?"
+  },
+  {
+   "q": "<code>status.HTTP_401_UNAUTHORIZED</code> qaysi son?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>joriy_foydalanuvchi</code> nimaga tayanadi?",
+   "options": [
+    "Global o'zgaruvchiga",
+    "Cookie'ga",
+    "Middleware'ga",
+    "<code>oauth2_sxema</code> bog'liqligiga"
+   ]
+  },
+  {
+   "q": "Token yaroqsiz bo'lsa qaysi status?",
+   "options": [
+    "403",
+    "401",
+    "404",
+    "422"
+   ]
+  },
+  {
+   "q": "Nega noma'lum token va o'chirilgan foydalanuvchiga bir xil javob?",
+   "options": [
+    "FastAPI talabi",
+    "Qulaylik",
+    "Tezlik",
+    "Tafsilot oshkor bo'lmasligi uchun"
+   ]
+  },
+  {
+   "q": "Token turini o'zgartirsak nimani o'zgartiramiz?",
+   "options": [
+    "Hech narsani",
+    "Modelni",
+    "Barcha endpoint'larni",
+    "Faqat <code>joriy_foydalanuvchi</code> ni"
+   ]
+  },
+  {
+   "q": "<code>JoriyFoydalanuvchi</code> taxallusi nima beradi?",
+   "options": [
+    "Endpoint'larda qisqa yozuv",
+    "Tezlik",
+    "Xavfsizlik",
+    "Kesh"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "Har qanday qiymat rost yoki yolg'on",
+ "html": "<p>Python'da faqat <code>True</code> va <code>False</code> emas, <b>har qanday qiymat</b> rost yoki yolg'on hisoblanadi. Bu keyingi mavzudagi shartlarda (<code>if</code>) juda qulay: masalan, \"matn bo'sh emasmi?\" deb alohida solishtirish shart bo'lmaydi.</p>\n<h2>Qoida juda sodda</h2>\n<ul><li><b>Sonlar</b>: nol — yolg'on, noldan farqli har qanday son — rost.</li><li><b>Matn va to'plamlar</b> (ro'yxat, lug'at va h.k.): bo'sh — yolg'on, ichida biror narsa bo'lsa — rost.</li><li><b><code>None</code></b> — har doim yolg'on.</li></ul>\n<p>Yolg'on hisoblanadigan qiymatlarni inglizcha *falsy*, rost hisoblanadiganlarni *truthy* deyishadi. Har qanday qiymatni <code>bool()</code> bilan tekshirish mumkin:</p>\n<pre><span class=\"t\">print</span>(<span class=\"t\">bool</span>(0), <span class=\"t\">bool</span>(-3))\n<span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"s\">\"\"</span>), <span class=\"t\">bool</span>(<span class=\"s\">\" \"</span>))\n<span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"s\">\"0\"</span>), <span class=\"t\">bool</span>(<span class=\"s\">\"False\"</span>))\n<span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"k\">None</span>), <span class=\"t\">bool</span>([]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bool</span>(0), <span class=\"t\">bool</span>(-3))</code></td><td>Nol — yolg'on. −3 noldan farqli, shuning uchun rost (ishorasi muhim emas).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"s\">\"\"</span>), <span class=\"t\">bool</span>(<span class=\"s\">\" \"</span>))</code></td><td>Bo'sh matn — yolg'on. Bitta bo'sh joy ham belgi, demak matn bo'sh emas — rost.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"s\">\"0\"</span>), <span class=\"t\">bool</span>(<span class=\"s\">\"False\"</span>))</code></td><td>Diqqat! <code>\"0\"</code> va <code>\"False\"</code> — bo'sh bo'lmagan matnlar, shuning uchun rost. Python matn ichida nima yozilganiga qaramaydi, faqat bo'sh-bo'sh emasligiga qaraydi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bool</span>(<span class=\"k\">None</span>), <span class=\"t\">bool</span>([]))</code></td><td><code>None</code> va bo'sh ro'yxat <code>[]</code> — yolg'on.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False True\nFalse True\nTrue True\nFalse False</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>bool(\"False\")</code> — <code>True</code>! Foydalanuvchi \"yo'q\" yoki \"False\" deb yozsa ham, bu bo'sh bo'lmagan matn. Javobni tekshirishda matnni aniq solishtiring: <code>javob == \"ha\"</code>.</div>\n<h2>and va or aslida nima qaytaradi</h2>\n<p>3-mavzuda <code>and</code> va <code>or</code> ni rost/yolg'on bilan ishlatdik. Aslida ular <code>True</code> yoki <code>False</code> emas, <b>operandlardan birining o'zini</b> qaytaradi:</p>\n<ul><li><code>a or b</code> — <code>a</code> rost bo'lsa <code>a</code> ni qaytaradi; aks holda <code>b</code> ni (qanday bo'lishidan qat'i nazar).</li><li><code>a and b</code> — <code>a</code> yolg'on bo'lsa <code>a</code> ni qaytaradi; aks holda <code>b</code> ni.</li></ul>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"\"</span> <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Ali\"</span> <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span>)\n<span class=\"t\">print</span>(0 <span class=\"k\">and</span> 5)\n<span class=\"t\">print</span>(3 <span class=\"k\">and</span> 5)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"\"</span> <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span>)</code></td><td>Bo'sh matn yolg'on, shuning uchun <code>or</code> ikkinchi qiymatga o'tadi va uni qaytaradi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Ali\"</span> <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span>)</code></td><td><code>\"Ali\"</code> rost — <code>or</code> uni darhol qaytaradi, ikkinchisiga qaramaydi ham.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(0 <span class=\"k\">and</span> 5)</code></td><td>0 yolg'on — <code>and</code> uchun natija shu yerda aniq, shuning uchun 0 ning o'zi qaytadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(3 <span class=\"k\">and</span> 5)</code></td><td>3 rost — <code>and</code> natijani ikkinchi qiymat hal qiladi, demak 5 qaytadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Mehmon\nAli\n0\n5</pre></details>\n<h2>Amaliy foydasi: standart qiymat</h2>\n<pre>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz (bo'sh qoldirsa ham bo'ladi): \"</span>)\nism = ism <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">f\"Xush kelibsiz, {ism}!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz (bo'sh qoldirsa ham bo'ladi): \"</span>)</code></td><td>Foydalanuvchi hech narsa yozmay Enter bosdi — <code>ism</code> bo'sh matn bo'ldi.</td></tr><tr><td>2</td><td><code>ism = ism <span class=\"k\">or</span> <span class=\"s\">\"Mehmon\"</span></code></td><td>Bo'sh matn yolg'on, shuning uchun <code>or</code> <code>\"Mehmon\"</code> ni qaytaradi. Agar ism kiritilganida, o'sha ism qolardi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Ismingiz (bo'sh qoldirsa ham bo'ladi): \nXush kelibsiz, Mehmon!</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code></code></p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu usul qisqa, lekin ehtiyot bo'ling: agar <code>0</code> ham to'g'ri javob bo'lishi mumkin bo'lsa (masalan, test bali), <code>ball or 10</code> nolni ham 10 ga almashtirib yuboradi — chunki 0 yolg'on.</div>\n<h2>True va False — aslida 1 va 0</h2>\n<pre>javoblar = <span class=\"k\">True</span> + <span class=\"k\">False</span> + <span class=\"k\">True</span> + <span class=\"k\">True</span>\n<span class=\"t\">print</span>(javoblar)\n<span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"k\">True</span>), <span class=\"t\">float</span>(<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>javoblar = <span class=\"k\">True</span> + <span class=\"k\">False</span> + <span class=\"k\">True</span> + <span class=\"k\">True</span></code></td><td>2.5-darsdan eslang: <code>True</code> 1 ga, <code>False</code> 0 ga teng ishlaydi. Shuning uchun rost javoblarni shunchaki qo'shib sanash mumkin.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"k\">True</span>), <span class=\"t\">float</span>(<span class=\"k\">False</span>))</code></td><td>Aniq aylantirish: <code>True</code> → 1, <code>False</code> → 0.0.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n1 0.0</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Yolg'on: <code>0</code>, <code>0.0</code>, <code>\"\"</code>, <code>None</code>, <code>False</code>, bo'sh to'plamlar. Qolgan hamma narsa rost.</li><li><code>bool(\"0\")</code> va <code>bool(\"False\")</code> — <code>True</code>: matnning mazmuni emas, bo'shligi muhim.</li><li><code>a or b</code> — birinchi rost qiymatni (yoki oxirgisini), <code>a and b</code> — birinchi yolg'on qiymatni (yoki oxirgisini) qaytaradi.</li><li><code>ism or \"Mehmon\"</code> — standart qiymat berish usuli; 0 ham to'g'ri javob bo'lsa ehtiyot bo'ling.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(bool(\"\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(bool(\"0\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(None or \"yo'q\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(7 and 0)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaysi qiymat yolg'on hisoblanadi?",
+   "options": [
+    "<code>\" \"</code>",
+    "<code>-1</code>",
+    "<code>\"0\"</code>",
+    "<code>0.0</code>"
+   ]
+  },
+  {
+   "q": "<code>bool(\"False\")</code> natijasi?",
+   "options": [
+    "False",
+    "None",
+    "Xato",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>\"\" or \"standart\"</code> natijasi?",
+   "options": [
+    "False",
+    "True",
+    "\"\"",
+    "\"standart\""
+   ]
+  },
+  {
+   "q": "<code>5 and 10</code> natijasi?",
+   "options": [
+    "5",
+    "True",
+    "15",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>bool([])</code> natijasi?",
+   "options": [
+    "Xato",
+    "False",
+    "[]",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>ball = 0</code> bo'lsa, <code>ball or 10</code> natijasi?",
+   "options": [
+    "10",
+    "False",
+    "Xato",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>True + True + True</code> natijasi?",
+   "options": [
+    "1",
+    "TrueTrueTrue",
+    "True",
+    "3"
+   ]
+  }
+ ]
+}

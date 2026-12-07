@@ -1,0 +1,86 @@
+{
+ "id": "13.3",
+ "topic": 13,
+ "title": "*args va **kwargs",
+ "html": "<p><code>print</code> ga 1 ta ham, 10 ta ham qiymat berish mumkin. O'z funksiyamiz ham shunday bo'lishi uchun yulduzchalar bor:</p>\n<pre><span class=\"k\">def</span> yigindi(*sonlar):\n    <span class=\"k\">return</span> <span class=\"s\">f\"{sonlar} -&gt; {sum(sonlar)}\"</span>\n\n\n<span class=\"k\">def</span> profil(ism, **malumot):\n    qatorlar = [<span class=\"s\">f\"{k}={v}\"</span> <span class=\"k\">for</span> k, v <span class=\"k\">in</span> malumot.items()]\n    <span class=\"k\">return</span> ism + <span class=\"s\">\": \"</span> + <span class=\"s\">\", \"</span>.join(qatorlar)\n\n\n<span class=\"t\">print</span>(yigindi(1, 2))\n<span class=\"t\">print</span>(yigindi(5, 10, 15, 20))\n<span class=\"t\">print</span>(yigindi())\n<span class=\"t\">print</span>(profil(<span class=\"s\">\"Aziz\"</span>, yosh=17, shahar=<span class=\"s\">\"Namangan\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> yigindi(*sonlar):</code></td><td><code>*sonlar</code> — ortiqcha <b>oddiy</b> argumentlarning hammasini bitta <b>tuple</b>ga yig'adi. Odatda nomi <code>args</code>.</td></tr><tr><td>5</td><td><code><span class=\"k\">def</span> profil(ism, **malumot):</code></td><td><code><b>malumot</code> — ortiqcha </b>nomli<b> argumentlarni </b>lug'at**ga yig'adi. Odatda nomi <code>kwargs</code>.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(yigindi())</code></td><td>Hech narsa berilmasa — bo'sh tuple, xato emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">(1, 2) -&gt; 3\n(5, 10, 15, 20) -&gt; 50\n() -&gt; 0\nAziz: yosh=17, shahar=Namangan</pre></details>\n<h2>Hammasi birga</h2>\n<pre><span class=\"k\">def</span> f(a, b=2, *args, c=0, **kwargs):\n    <span class=\"t\">print</span>(a, b, args, c, kwargs)\n\n\nf(1)\nf(1, 5, 6, 7, x=8)\nf(1, c=3, y=9)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> f(a, b=2, *args, c=0, **kwargs):</code></td><td>Tartib: oddiy → standartli → <code>*args</code> → faqat nomli → <code>**kwargs</code>.</td></tr><tr><td>6</td><td><code>f(1, 5, 6, 7, x=8)</code></td><td>1 → a, 5 → b, qolgan 6 va 7 → args, notanish nom x → kwargs.</td></tr><tr><td>7</td><td><code>f(1, c=3, y=9)</code></td><td><code>c</code> <code>*args</code> dan keyin turibdi, shuning uchun faqat nom bilan beriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 2 () 0 {}\n1 5 (6, 7) 0 {'x': 8}\n1 2 () 3 {'y': 9}</pre></details>\n<h2>Chaqiruvda yulduzcha — ochib berish</h2>\n<p>E'londa yulduzcha <b>yig'adi</b>, chaqiruvda esa teskarisi — tayyor ro'yxat yoki lug'atni <b>ochib</b> beradi:</p>\n<pre><span class=\"k\">def</span> yuza(eni, boyi):\n    <span class=\"k\">return</span> eni * boyi\n\n\nolchamlar = [4, 6]\nsozlama = {<span class=\"s\">\"boyi\"</span>: 3, <span class=\"s\">\"eni\"</span>: 7}\n<span class=\"t\">print</span>(yuza(*olchamlar), yuza(**sozlama))\n<span class=\"t\">print</span>(*[<span class=\"s\">\"a\"</span>, <span class=\"s\">\"b\"</span>, <span class=\"s\">\"c\"</span>], sep=<span class=\"s\">\"-\"</span>)\n<span class=\"t\">print</span>([*olchamlar, 8], {**sozlama, <span class=\"s\">\"balandligi\"</span>: 2})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"t\">print</span>(yuza(*olchamlar), yuza(**sozlama))</code></td><td><code>*olchamlar</code> → <code>yuza(4, 6)</code>. <code>**sozlama</code> → <code>yuza(boyi=3, eni=7)</code>.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(*[<span class=\"s\">\"a\"</span>, <span class=\"s\">\"b\"</span>, <span class=\"s\">\"c\"</span>], sep=<span class=\"s\">\"-\"</span>)</code></td><td><code>print</code> ga uchta alohida qiymat keldi.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>([*olchamlar, 8], {**sozlama, <span class=\"s\">\"balandligi\"</span>: 2})</code></td><td>Ro'yxat va lug'at yasashda ham shunday ochiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">24 21\na-b-c\n[4, 6, 8] {'boyi': 3, 'eni': 7, 'balandligi': 2}</pre></details>\n<h2>Amaliy: o'tkazib yuborish</h2>\n<pre><span class=\"k\">def</span> jurnal(*args, **kwargs):\n    <span class=\"t\">print</span>(<span class=\"s\">\"[JURNAL]\"</span>, *args, **kwargs)\n\n\njurnal(<span class=\"s\">\"kirdi\"</span>, <span class=\"s\">\"Ali\"</span>, sep=<span class=\"s\">\" | \"</span>)\njurnal(<span class=\"s\">\"tugadi\"</span>, end=<span class=\"s\">\"!\\n\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> jurnal(*args, **kwargs):</code></td><td>Nimaki berilsa, hammasini qabul qilamiz...</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"[JURNAL]\"</span>, *args, **kwargs)</code></td><td>...va boshiga belgi qo'shib, <code>print</code> ga o'zgarishsiz uzatamiz. <code>print</code> ning hamma imkoniyati saqlanib qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[JURNAL] | kirdi | Ali\n[JURNAL] tugadi!</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>*args</code> va <code>**kwargs</code> ni \"har ehtimolga\" yozmang: qanday argument kerakligi ko'rinmay qoladi, xato nom esa jimgina <code>kwargs</code> ga tushib ketadi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>*args</code> — tuple, <code>**kwargs</code> — lug'at.</li><li>Tartib: oddiy, standartli, <code>*args</code>, faqat nomli, <code>**kwargs</code>.</li><li>Chaqiruvda <code>*</code> va <code>**</code> ochib beradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(*a):\n    <span class=\"k\">return</span> <span class=\"t\">len</span>(a)\n<span class=\"t\">print</span>(f(1, 2, 3))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(**k):\n    <span class=\"k\">return</span> k\n<span class=\"t\">print</span>(f(x=1))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, b):\n    <span class=\"k\">return</span> a * b\n<span class=\"t\">print</span>(f(*[3, 4]))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, *b):\n    <span class=\"k\">return</span> b\n<span class=\"t\">print</span>(f(1))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>*args</code> qaysi turda keladi?",
+   "options": [
+    "list",
+    "tuple",
+    "dict",
+    "set"
+   ]
+  },
+  {
+   "q": "<code>**kwargs</code> turi?",
+   "options": [
+    "list",
+    "dict",
+    "tuple",
+    "str"
+   ]
+  },
+  {
+   "q": "<code>f(**{\"a\": 1})</code> nimaga teng?",
+   "options": [
+    "f(\"a\", 1)",
+    "f({\"a\": 1})",
+    "f(a=1)",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>def f(**k, *a)</code>?",
+   "options": [
+    "a bo'sh",
+    "k bo'sh",
+    "Ishlaydi",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "<code>*args</code> dan keyin kelgan oddiy parametr?",
+   "options": [
+    "Standart shart",
+    "Mumkin emas",
+    "O'rin bilan",
+    "Faqat nom bilan beriladi"
+   ]
+  },
+  {
+   "q": "<code>print(*[1, 2], sep=\"+\")</code>?",
+   "options": [
+    "1+2",
+    "[1, 2]+",
+    "Xato",
+    "[1, 2]"
+   ]
+  },
+  {
+   "q": "Har ehtimolga <code>**kwargs</code> nega yomon?",
+   "options": [
+    "Sekin",
+    "Yomon emas",
+    "Xato nom jimgina yutiladi",
+    "Taqiqlangan"
+   ]
+  }
+ ]
+}

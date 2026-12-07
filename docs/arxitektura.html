@@ -1,0 +1,312 @@
+<title>Respect xaritasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Fira+Code:wght@400;500&display=swap">
+<style>
+  /* Layout: bitta ustunli hujjat; tepada holat qatori, keyin qatlamli arxitektura, papkalar, bosqichlar, model, tarix */
+  :root {
+    --bg: #FFFFFF; --soft: #F5F6F2; --raised: #FFFFFF; --line: #E2E4DD;
+    --ink: #22160C; --muted: #6B6257;
+    --brand: #0B6B3A; --brand-text: #0B6B3A; --brand-tint: #E6F2EB;
+    --accent: #FDB43C; --accent-tint: #FFF3DA; --on-accent: #22160C;
+    --coral: #E8674A; --coral-tint: #FDECE7;
+    --code-bg: #1D2420; --code-fg: #E8EDE9;
+    --display: Poppins, "Segoe UI", system-ui, sans-serif;
+    --body: Inter, "Segoe UI", system-ui, sans-serif;
+    --mono: "Fira Code", Consolas, ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111712; --soft: #19211B; --raised: #1E2720; --line: #2D372F; --ink: #F2EFE9; --muted: #A8A296;
+    --brand: #17834A; --brand-text: #5DCB8E; --brand-tint: #173323; --accent-tint: #3A2C12; --coral-tint: #3B1E17;
+    --code-bg: #0B0F0C; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #111712; --soft: #19211B; --raised: #1E2720; --line: #2D372F; --ink: #F2EFE9; --muted: #A8A296;
+    --brand: #17834A; --brand-text: #5DCB8E; --brand-tint: #173323; --accent-tint: #3A2C12; --coral-tint: #3B1E17;
+    --code-bg: #0B0F0C; color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.2; }
+  h2 { font-size: 1.35rem; padding-bottom: 8px; position: relative; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 4px; background: var(--accent); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+  h3 { font-size: 1rem; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  section { display: grid; gap: 16px; min-width: 0; }
+  .eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-text); }
+  header.top { display: grid; gap: 10px; }
+  .now { display: flex; flex-wrap: wrap; gap: 10px; }
+  .now div { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 150px; }
+  .now b { display: block; font: 700 1.3rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+  .now span { font-size: .85rem; color: var(--muted); }
+
+  .chip { display: inline-block; font: 600 .72rem/1 var(--body); padding: 4px 9px; border-radius: 999px; white-space: nowrap; vertical-align: middle; }
+  .chip.done { background: var(--brand-tint); color: var(--brand-text); }
+  .chip.wip { background: var(--accent); color: var(--on-accent); }
+  .chip.plan { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+
+  /* arxitektura qatlamlari */
+  .layers { display: grid; gap: 10px; }
+  .layer { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .layer > .name { font: 600 .8rem/1.3 var(--body); color: var(--muted); padding-top: 12px; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .box { flex: 1 1 170px; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
+  .box h3 { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: .95rem; }
+  .box p { font-size: .84rem; color: var(--muted); line-height: 1.45; }
+  .box.new { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+  .box.planned { border-style: dashed; background: transparent; }
+  .arrow { text-align: center; color: var(--muted); font-size: .8rem; letter-spacing: .04em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--muted); align-items: center; }
+
+  /* papkalar */
+  .tree { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font: 13px/1.6 var(--mono); font-variant-ligatures: none; margin: 0; }
+  .tree .d { color: #FDB43C; } .tree .c { color: #8FA597; } .tree .n { color: #7EE2A8; }
+
+  /* bosqichlar */
+  .phases { display: grid; gap: 8px; }
+  .phase { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: start; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .phase .num { font: 700 1.1rem/1.6 var(--display); color: var(--muted); text-align: center; }
+  .phase.wip { border-color: var(--accent); }
+  .phase.wip .num, .phase.done .num { color: var(--brand-text); }
+  .phase ul { margin: 6px 0 0; padding-left: 18px; font-size: .86rem; color: var(--muted); }
+  .phase li.ok { color: var(--ink); }
+  .phase li.ok::marker { content: "✓  "; color: var(--brand-text); }
+  .bar { height: 6px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { font: 600 .75rem/1.2 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+  td.c { text-align: center; }
+  code { font: .86em var(--mono); background: var(--soft); padding: 1px 5px; border-radius: 5px; font-variant-ligatures: none; }
+  .mermaid { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .log { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .log li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; font-size: .9rem; }
+  .log time { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .layer { grid-template-columns: 1fr; gap: 4px; } .layer > .name { padding-top: 0; }
+    .phase { grid-template-columns: 26px minmax(0, 1fr); } .phase .chip { grid-column: 2; justify-self: start; }
+    .log li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Respect · loyiha xaritasi</p>
+    <h1>Loyiha qanday tuzilgan va qayerda turibmiz</h1>
+    <p class="muted">Har bosqichdan keyin yangilanadi. Oxirgi yangilanish: <b id="yangilangan">2026-11-28</b>.</p>
+    <div class="now">
+      <div><b>4</b><span>tayyor kurs</span></div>
+      <div><b>4 / 8</b><span>CRM bosqichi tugagan</span></div>
+      <div><b id="hozir">4-bosqich</b><span>navbatdagi bosqich</span></div>
+      <div><b>25 / 25</b><span>test o'tdi (SQLite va PostgreSQL)</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Arxitektura</h2>
+    <p class="muted">Bitta backend, bitta frontend, bitta asosiy baza. CRM mavjud sayt ichida quriladi: o'quvchi ikki marta ro'yxatdan o'tmaydi.</p>
+    <div class="legend">
+      <span><span class="chip done">tayyor</span></span><span><span class="chip wip">jarayonda</span></span><span><span class="chip plan">reja</span></span>
+    </div>
+    <div class="layers">
+      <div class="layer"><div class="name">Kim foydalanadi</div>
+        <div class="boxes">
+          <div class="box"><h3>O'quvchi</h3><p>Onlayn kurslar, testlar; kabinetda guruhi, davomati, baholari va to'lovlari (tayyor)</p></div>
+          <div class="box planned"><h3>Ota-ona</h3><p>Farzandining davomati, natijasi va qarzi</p></div>
+          <div class="box"><h3>O'qituvchi</h3><p>O'z guruhlari, bugungi darslar, davomat va baho, o'quvchilarning onlayn natijasi (tayyor); maosh — 5-bosqich</p></div>
+          <div class="box"><h3>Menejer</h3><p>O'quvchi, guruh, kurs, to'lov qabul qilish, qarzdorlar (tayyor); arizalar — 4-bosqich</p></div>
+          <div class="box"><h3>Direktor</h3><p>Hamma narsa, hisobotlar, rollar</p></div>
+        </div>
+      </div>
+      <div class="arrow">↓ brauzer va Telegram orqali</div>
+      <div class="layer"><div class="name">Ilovalar</div>
+        <div class="boxes">
+          <div class="box"><h3>Sayt <span class="chip done">tayyor</span></h3><p>React + Vite. Kurslar, darslar, testlar, kabinet, admin. <code>frontend/</code></p></div>
+          <div class="box new"><h3>CRM paneli <span class="chip wip" data-holat="crm-panel">jarayonda</span></h3><p>Shu saytning <code>/crm</code> bo'limi. Tayyor: rollar, jurnal, kurslar va xonalar, guruhlar, o'quvchilar, davomat jurnali, bugungi darslar, to'lovlar, kassa, qarzdorlar. <code>frontend/src/crm/</code></p></div>
+          <div class="box planned"><h3>Telegram bot <span class="chip plan">6-bosqich</span></h3><p>aiogram; eslatmalar: to'lov, davomat, baho</p></div>
+        </div>
+      </div>
+      <div class="arrow">↓ HTTPS · JSON API · JWT token</div>
+      <div class="layer"><div class="name">Backend (FastAPI)</div>
+        <div class="boxes">
+          <div class="box"><h3>Kirish <span class="chip done">tayyor</span></h3><p>Ro'yxat, kirish, token yangilash, parol tiklash. <code>routers/auth.py</code></p></div>
+          <div class="box"><h3>Kurslar va testlar <span class="chip done">tayyor</span></h3><p>Darslar, server tekshiradigan testlar va mashqlar. <code>courses.py</code>, <code>quiz.py</code></p></div>
+          <div class="box"><h3>O'zlashtirish <span class="chip done">tayyor</span></h3><p>Tugatilgan darslar, mavzu aniqligi. <code>progress.py</code>, <code>mastery.py</code></p></div>
+          <div class="box"><h3>SQL bajaruvchi <span class="chip done">tayyor</span></h3><p>PostgreSQL kursidagi so'rovlar, ROLLBACK bilan. <code>sqlrun.py</code></p></div>
+          <div class="box new"><h3>CRM moduli <span class="chip wip" data-holat="crm-modul">jarayonda</span></h3><p>Tayyor: rollar va huquqlar (<code>perms.py</code>), jurnal, o'quv jarayoni (<code>edu.py</code>), davomat (<code>attendance.py</code>), to'lovlar (<code>finance.py</code>). Keyin: arizalar… <code>app/crm/</code></p></div>
+        </div>
+      </div>
+      <div class="arrow">↓ SQL</div>
+      <div class="layer"><div class="name">Ma'lumotlar</div>
+        <div class="boxes">
+          <div class="box"><h3>Ilova bazasi <span class="chip done" data-holat="baza">tayyor</span></h3><p>PostgreSQL (dev va test). Foydalanuvchilar, natijalar, rollar, jurnal. Alembic migratsiyalari 0001–0005</p></div>
+          <div class="box"><h3>O'quv baza «maktab» <span class="chip done">tayyor</span></h3><p>Alohida PostgreSQL (5433), faqat kurs mashqlari uchun, cheklangan rol</p></div>
+          <div class="box"><h3>Kurs kontenti <span class="chip done">tayyor</span></h3><p>JSON fayllar: darslar alohida, to'g'ri javoblar alohida. <code>backend/content/</code></p></div>
+          <div class="box"><h3>AI baza <span class="chip done">tayyor</span></h3><p>Darslar, savollar, konspektlar. <code>D:\RespectSchool_AI_Baza</code></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Papkalar tuzilishi</h2>
+    <pre class="tree"><span class="d">respect-school/</span>
+├── <span class="d">backend/</span>                 <span class="c"># FastAPI server</span>
+│   ├── <span class="d">app/</span>
+│   │   ├── main.py, config.py, db.py, models.py, security.py, deps.py
+│   │   ├── content.py, quiz.py, mastery.py, sqlrun.py, ratelimit.py, mailer.py
+│   │   ├── <span class="d">routers/</span>          <span class="c"># auth, courses, quiz, progress, admin, sql</span>
+│   │   └── <span class="d n">crm/</span>              <span class="c"># YANGI</span>
+│   │       ├── models.py        <span class="c"># UserRole, AuditLog</span>
+│   │       ├── perms.py         <span class="c"># rollar va huquqlar jadvali, require()</span>
+│   │       ├── audit.py, service.py
+│   │       ├── router.py        <span class="c"># rollar va jurnal: /api/crm/me, /users, /audit</span>
+│   │       ├── edu.py           <span class="c"># kurslar, xonalar, guruhlar, o'quvchilar, yozilish</span>
+│   │       ├── attendance.py    <span class="c"># darslar, davomat, baholar, bugungi darslar, onlayn natijalar</span>
+│   │       └── finance.py       <span class="c"># davomatga qarab hisob, to'lovlar, bekor qilish, kassa, qarzdorlar</span>
+│   ├── <span class="d">alembic/versions/</span>    <span class="c"># baza migratsiyalari</span>
+│   ├── <span class="d">content/</span>             <span class="c"># catalog.json + python/ js-boshlangich/ css/ html/ javascript/ fastapi/ postgresql/</span>
+│   └── <span class="d">tests/</span>               <span class="c"># pytest</span>
+├── <span class="d">frontend/</span>                <span class="c"># React + Vite</span>
+│   ├── <span class="d">public/brand/</span>        <span class="c"># logo vektorlari (sarlavhadagi logo — CSS)</span>
+│   └── <span class="d">src/</span>
+│       ├── <span class="d">pages/</span>           <span class="c"># Home, CoursePage, LessonPage, Dashboard, Admin…</span>
+│       ├── <span class="d">components/</span>      <span class="c"># Layout, Quiz, Exercises, sqlLive, jsLive…</span>
+│       └── <span class="d n">crm/</span>             <span class="c"># CrmLayout, CrmHome, CrmCourses, CrmGroups, CrmStudents, CrmJournal, OnlineProgress…</span>
+├── <span class="d">tools/</span>                   <span class="c"># kurs yig'uvchilari: har misolni haqiqatan bajarib tekshiradi</span>
+│   ├── python_course/  js_course/  fastapi_course/  postgresql_course/
+│   └── export_kb.py         <span class="c"># AI bazaga eksport</span>
+├── <span class="d">docs/</span>                    <span class="c"># CRM_REJA.md, shu xarita</span>
+└── <span class="d">.pgdata/</span>                 <span class="c"># mahalliy PostgreSQL (git'ga kirmaydi)</span></pre>
+  </section>
+
+  <section>
+    <h2>CRM bosqichlari</h2>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section>
+    <h2>Rollar va huquqlar</h2>
+    <p class="muted">Huquq har so'rovda serverda tekshiriladi. Bir odamda bir nechta rol bo'lishi mumkin.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Imkoniyat</th><th>Direktor</th><th>Menejer</th><th>O'qituvchi</th><th>Ota-ona</th><th>O'quvchi</th></tr></thead>
+      <tbody>
+        <tr><td>Arizalar</td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>O'quvchi qo'shish, guruhga yozish</td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>Davomat va baho</td><td class="c">✔</td><td class="c">ko'rish</td><td class="c">o'z guruhi</td><td class="c">farzandi</td><td class="c">o'zi</td></tr>
+        <tr><td>To'lov qabul qilish</td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>To'lovni bekor qilish (storno)</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>Maosh</td><td class="c">hammaniki</td><td class="c">—</td><td class="c">o'ziniki</td><td class="c">—</td><td class="c">—</td></tr>
+        <tr><td>Rollar va jurnal</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Ma'lumotlar modeli (CRM)</h2>
+    <p class="muted">Tayyor: USER_ROLE, AUDIT_LOG, BRANCH, COURSE, ROOM, GROUP, STUDENT_PROFILE, ENROLLMENT, SESSION, ATTENDANCE, PAYMENT. Hisob (CHARGE) saqlanmaydi — davomatdan hisoblanadi. Qolganlari — rejada. Pul hech qachon o'chirilmaydi, faqat storno; qarz har doim hisoblanadi (to'lovlar − hisoblanganlar).</p>
+    <pre class="mermaid">
+erDiagram
+  BRANCH ||--o{ GROUP : ""
+  ROOM ||--o{ GROUP : ""
+  USER ||--o{ USER_ROLE : "rollari"
+  USER ||--o{ AUDIT_LOG : "o'zgartirdi"
+  USER ||--o| STUDENT_PROFILE : ""
+  USER ||--o| TEACHER_PROFILE : ""
+  USER ||--o{ PARENT_LINK : "ota-ona"
+  COURSE ||--o{ GROUP : ""
+  GROUP ||--o{ ENROLLMENT : "a'zolar"
+  GROUP ||--o{ SESSION : "darslar"
+  SESSION ||--o{ ATTENDANCE : ""
+  ENROLLMENT ||--o{ CHARGE : "hisoblangan"
+  USER ||--o{ PAYMENT : "to'lagan"
+  LEAD ||--o{ LEAD_ACTIVITY : ""
+  TEACHER_PROFILE ||--o{ PAYROLL : "maosh"
+    </pre>
+  </section>
+
+  <section>
+    <h2>O'zgarishlar tarixi</h2>
+    <ul class="log" id="log"></ul>
+  </section>
+</div>
+
+<script>
+  // Holatni shu yerda yangilang: "done" | "wip" | "plan"
+  const BOSQICHLAR = [
+    { n: 0, nomi: "Poydevor", holat: "done", ishlar: [
+      ["Ko'p rolli tizim (user_role) va huquqlar jadvali", true],
+      ["O'zgarishlar jurnali (audit log)", true],
+      ["Alembic migratsiyasi 0002; PostgreSQL va SQLite'da oldinga/orqaga sinaldi", true],
+      ["Ilova bazasi dev'da PostgreSQL'ga o'tkazildi, mavjud akkauntlar ko'chirildi", true],
+      ["CRM paneli karkasi: menyu, bosh panel, rollar va jurnal sahifalari", true],
+      ["Testlar: huquqlar matritsasi; butun to'plam PostgreSQL'da ham", true],
+    ]},
+    { n: 1, nomi: "Kurslar, guruhlar, o'quvchilar", holat: "done", ishlar: [
+      ["Filial (hozircha bitta), kurs, xona, guruh va haftalik jadval", true],
+      ["Xona va o'qituvchi bandligini tekshirish, guruh sig'imi", true],
+      ["O'quvchi profili; saytdagi akkauntni bog'lash (o'quvchi o'zi ro'yxatdan o'tadi)", true],
+      ["Guruhga yozish va chiqarish (tarix saqlanadi), chegirma foizi", true],
+      ["O'qituvchi faqat o'z guruhini ko'radi, telefonlar yashirin", true],
+      ["O'quvchi kabinetida «Mening guruhlarim»", true],
+      ["Onlayn kurslar hammaga ochiq qoladi (qaror); CRM kursi onlayn kursga bog'lanadi", true],
+    ]},
+    { n: 2, nomi: "Davomat va o'qituvchi kabineti", holat: "done", ishlar: [
+      ["Dars kunlari guruh jadvalidan avtomatik (hafta kunlari × sana oralig'i)", true],
+      ["Davomat: keldi, kechikdi, kelmadi, sababli; 2–5 baho, izoh, dars mavzusi", true],
+      ["Bekor qilingan dars, qo'shimcha dars; kelajakka belgi yo'q; 14 kundan eski — faqat direktor", true],
+      ["Oylik jurnal: o'quvchi × kun, davomat foizi", true],
+      ["Bugungi darslar (o'qituvchiga — o'z guruhlari)", true],
+      ["O'quvchilarning onlayn kursdagi natijasi o'qituvchiga", true],
+      ["O'quvchi kabinetida davomat va baholar", true],
+    ]},
+    { n: 3, nomi: "To'lovlar va qarzdorlik", holat: "done", ishlar: [
+      ["Oylik summa davomatga qarab: (narx − chegirma) × qatnashgan ÷ oyning darslari", true],
+      ["Belgilangan chegirma (so'm/oy); yozilgan paytdagi narx saqlanadi", true],
+      ["To'lov qabul qilish: naqd, karta, Click, Payme (qo'lda)", true],
+      ["To'lovni bekor qilish — faqat direktor, sababi bilan; o'chirilmaydi", true],
+      ["Kassa hisoboti (davr, usul bo'yicha), qarzdorlar ro'yxati, bosh panelda tushum", true],
+      ["O'quvchi kabinetida «To'lovlarim»", true],
+      ["Chek — hozircha kerak emas (qaror)", true],
+    ]},
+    { n: 4, nomi: "Arizalar", holat: "done", ishlar: [
+      ["Saytdagi «Ariza qoldirish» formasi: ism, telefon, kurs; spamga qarshi chegara va yashirin maydon", true],
+      ["Bir raqamdan 7 kun ichida takror ariza — yangisi ochilmaydi, izoh qo'shiladi", true],
+      ["4 holat: Yangi → Bog'lanildi → O'quvchi bo'ldi / Rad etdi (sabab bilan), izohlar tarixi", true],
+      ["Arizani o'quvchiga aylantirish (profil ochiladi); menyuda yangi arizalar soni", true],
+      ["Sinov darsi — qisqa holatlar tanlangani uchun alohida qilinmadi", false],
+    ]},
+    { n: 5, nomi: "O'qituvchi maoshi", holat: "plan", ishlar: [["Maosh qoidalari va oylik hisob", false]] },
+    { n: 6, nomi: "Ota-ona kabineti va Telegram bot", holat: "plan", ishlar: [["Ota-ona kirishi", false], ["Bot va eslatmalar", false]] },
+    { n: 7, nomi: "Hisobotlar va ishga tushirish", holat: "plan", ishlar: [["Direktor paneli", false], ["Zaxira nusxa, server, import", false]] },
+  ];
+  const TARIX = [
+    ["2026-12-07", "«HTML» kursi qo'shildi (8 mavzu, 21 dars, 46 jonli misol, 42 mashq, 21 amaliyot, 105 test savoli; tools/html_course). Jonli muharrir tekshiruvi yashirin 700px iframe'da (telefonda ham bir xil natija), HTML tekshiruvlari (@soni, @matn, @attr, @bor), o'quvchi kodi localStorage da saqlanadi. Saytda barcha mashqlar sinaldi: HTML 63, CSS 102 (telefon kengligida ham) — xato yo'q."],
+    ["2026-12-07", "«CSS» kursi qo'shildi (D:\css-kurs dan: 11 mavzu, 34 dars, 113 jonli misol, 71 mashq, 34 amaliyot, 170 test savoli); jonli HTML/CSS muharriri va brauzerda tekshiruv (cssLive.ts). «JavaScript: boshlang'ich» ning barcha 506 darsida test savoli bor (2530 ta). 30 test o'tdi."],
+    ["2026-12-07", "CRM 4-bosqich: arizalar. Saytda «Ariza qoldirish» formasi, CRM'da arizalar ro'yxati (4 holat), izohlar, o'quvchiga aylantirish, menyuda yangi arizalar soni. alembic 0006, 30 test o'tdi."],
+    ["2026-12-07", "«JavaScript: boshlang'ich» kursi qo'shildi (DOM darsligidan: 33 mavzu, 506 dars); eski kurs «JavaScript: chuqur» bo'ldi. Test savollari: 1–5-mavzu, 845 ta. Sayt nomi va logo «Respect» ga o'zgardi, bosh sahifa logodagi ramka shaklida. 26 test o'tdi."],
+    ["2026-11-28", "3-bosqich tugadi: davomatga qarab oylik hisob, to'lovlar va bekor qilish, kassa, qarzdorlar, kabinetda «To'lovlarim». Migratsiya 0005. 25 test ikkala bazada o'tdi."],
+    ["2026-11-28", "2-bosqich tugadi: davomat va baholar, oylik jurnal, bugungi darslar, o'quvchilarning onlayn natijasi, kabinetda davomat. Migratsiya 0004. 22 test ikkala bazada o'tdi."],
+    ["2026-11-28", "1-bosqich tugadi: kurslar, xonalar, guruhlar (jadval to'qnashuvi tekshiruvi), o'quvchilar, guruhga yozish, kabinetda «Mening guruhlarim». Migratsiya 0003. 19 test ikkala bazada o'tdi."],
+    ["2026-11-28", "0-bosqich tugadi: rollar va huquqlar, o'zgarishlar jurnali, CRM paneli (/crm), ilova bazasi PostgreSQL'da. 16 test ikkala bazada o'tdi."],
+    ["2026-11-28", "Respect EDU brend uslubi saytga qo'llandi; CRM rejasi tuzildi; shu xarita yaratildi; 0-bosqich boshlandi."],
+    ["2026-11-26", "PostgreSQL kursi (7 mavzu) haqiqiy PostgreSQL 18 bilan; JS testi javoblari brauzerdan yopildi."],
+    ["2026-11-25", "Python (39 mavzu) va JavaScript (145 mavzu) kurslari tugadi."],
+  ];
+  const nom = { done: "tayyor", wip: "jarayonda", plan: "reja" };
+  const box = document.getElementById("phases");
+  for (const b of BOSQICHLAR) {
+    const tayyor = b.ishlar.filter((i) => i[1]).length;
+    const el = document.createElement("div");
+    el.className = "phase " + b.holat;
+    el.innerHTML = `<div class="num">${b.n}</div><div><h3></h3><ul></ul>${b.holat === "wip" ? `<div class="bar" aria-label="${tayyor} / ${b.ishlar.length}"><i style="width:${Math.round(100 * tayyor / b.ishlar.length)}%"></i></div>` : ""}</div><span class="chip ${b.holat}">${nom[b.holat]}</span>`;
+    el.querySelector("h3").textContent = b.nomi;
+    const ul = el.querySelector("ul");
+    for (const [t, ok] of b.ishlar) { const li = document.createElement("li"); li.textContent = t; if (ok) li.className = "ok"; ul.append(li); }
+    box.append(el);
+  }
+  const log = document.getElementById("log");
+  for (const [d, t] of TARIX) { const li = document.createElement("li"); li.innerHTML = `<time></time><span></span>`; li.querySelector("time").textContent = d; li.querySelector("span").textContent = t; log.append(li); }
+</script>

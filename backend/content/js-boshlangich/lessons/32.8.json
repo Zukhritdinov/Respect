@@ -1,0 +1,56 @@
+{
+ "id": "32.8",
+ "topic": 32,
+ "title": "Funksiyadan jadval qaytarish",
+ "html": "<div class=\"theory\"><p>Funksiya jadvalni o'zi qo'shmasdan, <b>qaytarsa</b> yaxshiroq — uni qayerga va qanday qo'yishni chaqiruvchi hal qiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. return table</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">width</span>: 25px; <span class=\"t\">height</span>: 18px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> createTable(rows, cols) {\n  <span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; rows; i++) {\n    <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">0</span>; j &lt; cols; j++) tr.appendChild(document.createElement(<span class=\"s\">'td'</span>));\n    table.appendChild(tr);\n  }\n  <span class=\"k\">return</span> table;\n}\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(createTable(<span class=\"n\">2</span>, <span class=\"n\">3</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; width: 25px; height: 18px; }&quot;, &quot;js&quot;: &quot;function createTable(rows, cols) {\\n  let table = document.createElement(&#x27;table&#x27;);\\n  for (let i = 0; i &lt; rows; i++) {\\n    let tr = document.createElement(&#x27;tr&#x27;);\\n    for (let j = 0; j &lt; cols; j++) tr.appendChild(document.createElement(&#x27;td&#x27;));\\n    table.appendChild(tr);\\n  }\\n  return table;\\n}\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(createTable(2, 3));&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>createTable</code> bilan yangi jadval yaratib, uni div oxiriga (paragraflardan keyin) qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">width</span>: 25px; <span class=\"t\">height</span>: 18px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> createTable(rows, cols) {\n  <span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; rows; i++) {\n    <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">0</span>; j &lt; cols; j++) tr.appendChild(document.createElement(<span class=\"s\">'td'</span>));\n    table.appendChild(tr);\n  }\n  <span class=\"k\">return</span> table;\n}\ndocument.querySelector(<span class=\"s\">'#elem'</span>).append(createTable(<span class=\"n\">3</span>, <span class=\"n\">3</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot;&gt;\\n  &lt;p&gt;1&lt;/p&gt;\\n  &lt;p&gt;2&lt;/p&gt;\\n  &lt;p&gt;3&lt;/p&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; width: 25px; height: 18px; }&quot;, &quot;js&quot;: &quot;function createTable(rows, cols) {\\n  let table = document.createElement(&#x27;table&#x27;);\\n  for (let i = 0; i &lt; rows; i++) {\\n    let tr = document.createElement(&#x27;tr&#x27;);\\n    for (let j = 0; j &lt; cols; j++) tr.appendChild(document.createElement(&#x27;td&#x27;));\\n    table.appendChild(tr);\\n  }\\n  return table;\\n}\\ndocument.querySelector(&#x27;#elem&#x27;).append(createTable(3, 3));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Jadvalni qaytaruvchi funksiya afzalligi?",
+   "options": [
+    "Farqi yo'q",
+    "Kamroq kod faqat",
+    "Tezroq",
+    "Qayerga qo'yishni chaqiruvchi hal qiladi"
+   ]
+  },
+  {
+   "q": "<code>let t = createTable(2, 2);</code> dan keyin jadval sahifadami?",
+   "options": [
+    "Yo'q, qo'shish kerak",
+    "Ha",
+    "Faqat konsolda",
+    "Faqat body da"
+   ]
+  },
+  {
+   "q": "Qaytarilgan jadvalni qo'shish?",
+   "options": [
+    "<code>t.show()</code>",
+    "<code>return t</code>",
+    "<code>document.add(t)</code>",
+    "<code>parent.appendChild(t)</code>"
+   ]
+  },
+  {
+   "q": "Bir funksiya bilan ikki joyga ikki jadval qo'yish mumkinmi?",
+   "options": [
+    "Ha, ikki marta chaqirib",
+    "Yo'q",
+    "Faqat cloneNode bilan",
+    "Faqat bitta jadval"
+   ]
+  },
+  {
+   "q": "Funksiya nima qaytaradi?",
+   "options": [
+    "table elementi",
+    "Satr",
+    "undefined",
+    "tr lar massivi"
+   ]
+  }
+ ],
+ "source_n": 494
+}

@@ -1,0 +1,56 @@
+{
+ "id": "1.55",
+ "topic": 1,
+ "title": "Raqamli satrlar",
+ "html": "<div class=\"theory\">\n<p>Raqamlardan iborat satrning belgilari ham <b>satr</b> bo'ladi: <code>'123'[0]</code> → <code>'1'</code>. Ularni qo'shishdan oldin songa aylantirish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Raqamlar yig'indisi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'123'</span>;\nconsole.log(str[<span class=\"n\">0</span>] + str[<span class=\"n\">1</span>]);          <span class=\"c\">// '12' — satrlar yopishdi</span>\nconsole.log(+str[<span class=\"n\">0</span>] + +str[<span class=\"n\">1</span>] + +str[<span class=\"n\">2</span>]); <span class=\"c\">// 6 — songa aylantirib qo'shdik</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;123&#x27;;\\nconsole.log(str[0] + str[1]);          // &#x27;12&#x27; — satrlar yopishdi\\nconsole.log(+str[0] + +str[1] + +str[2]); // 6 — songa aylantirib qo&#x27;shdik&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>'12345'</code> satri berilgan. Uning raqamlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'12345'</span>;\n<span class=\"k\">let</span> sum = +str[<span class=\"n\">0</span>] + +str[<span class=\"n\">1</span>] + +str[<span class=\"n\">2</span>] + +str[<span class=\"n\">3</span>] + +str[<span class=\"n\">4</span>];  <span class=\"c\">// har birini songa</span>\nconsole.log(sum);  <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;12345&#x27;;\\nlet sum = +str[0] + +str[1] + +str[2] + +str[3] + +str[4];  // har birini songa\\nconsole.log(sum);  // 15&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>'123'[0]</code> natijasi qaysi tipda?",
+   "options": [
+    "Satr: '1'",
+    "Son: 1",
+    "Massiv",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>let s = '123'; s[0] + s[1]</code> natijasi?",
+   "options": [
+    "'12'",
+    "3",
+    "'3'",
+    "12"
+   ]
+  },
+  {
+   "q": "<code>let s = '123'; +s[0] + +s[1] + +s[2]</code> natijasi?",
+   "options": [
+    "6",
+    "123",
+    "'6'",
+    "'123'"
+   ]
+  },
+  {
+   "q": "Raqamli satr belgilarini qo'shishdan oldin nima qilish kerak?",
+   "options": [
+    "Hech narsa",
+    "Teskari qilish",
+    "Songa aylantirish",
+    "Satrga aylantirish"
+   ]
+  },
+  {
+   "q": "<code>let s = '45'; Number(s[0]) * Number(s[1])</code> natijasi?",
+   "options": [
+    "20",
+    "'45'",
+    "9",
+    "'20'"
+   ]
+  }
+ ],
+ "source_n": 54
+}

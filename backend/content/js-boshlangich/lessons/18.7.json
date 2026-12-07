@@ -1,0 +1,56 @@
+{
+ "id": "18.7",
+ "topic": 18,
+ "title": "Standart qiymat sifatida funksiyalar",
+ "html": "<div class=\"theory\"><p>Standart qiymat sifatida funksiya chaqiruvi ham yozilishi mumkin. U faqat element <b>bo'lmagan</b> taqdirdagina chaqiriladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Faqat kerak bo'lganda chaqiriladi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getYear() {\n  console.log(<span class=\"s\">'getYear chaqirildi'</span>);\n  <span class=\"k\">return</span> <span class=\"n\">2025</span>;\n}\n<span class=\"k\">let</span> [year = getYear(), month] = [<span class=\"n\">2000</span>, <span class=\"n\">5</span>];   <span class=\"c\">// chaqirilmaydi</span>\nconsole.log(year, month);\n<span class=\"k\">let</span> [y2 = getYear()] = [];                   <span class=\"c\">// chaqiriladi</span>\nconsole.log(y2);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getYear() {\\n  console.log(&#x27;getYear chaqirildi&#x27;);\\n  return 2025;\\n}\\nlet [year = getYear(), month] = [2000, 5];   // chaqirilmaydi\\nconsole.log(year, month);\\nlet [y2 = getYear()] = [];                   // chaqiriladi\\nconsole.log(y2);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Sana massivida yil bo'lmasa, joriy yilni (<code>new Date().getFullYear()</code>) standart qiymat qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> [year = <span class=\"k\">new</span> Date().getFullYear(), month = <span class=\"n\">1</span>] = [];\nconsole.log(year, month);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let [year = new Date().getFullYear(), month = 1] = [];\\nconsole.log(year, month);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Standart qiymat sifatida funksiya chaqiruvi yozish mumkinmi?",
+   "options": [
+    "Faqat strelkali",
+    "Yo'q",
+    "Ha",
+    "Faqat obyektda"
+   ]
+  },
+  {
+   "q": "U qachon chaqiriladi?",
+   "options": [
+    "Har doim",
+    "Ikki marta",
+    "Faqat element bo'lmaganda",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>let [year = getYear(), month] = [2000, 5];</code> da getYear chaqiriladimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Xato",
+    "Ikki marta"
+   ]
+  },
+  {
+   "q": "<code>let [y2 = getYear()] = [];</code> da getYear (2025 qaytaradi) chaqiriladimi va y2?",
+   "options": [
+    "Xato",
+    "Ha, y2 = undefined",
+    "Ha, y2 = 2025",
+    "Yo'q, y2 = undefined"
+   ]
+  },
+  {
+   "q": "Joriy yilni standart qilish?",
+   "options": [
+    "<code>let [year = new Date().getFullYear()] = arr;</code>",
+    "<code>let [year = getFullYear] = arr;</code>",
+    "<code>let [year: now] = arr;</code>",
+    "<code>let [year = Date.year] = arr;</code>"
+   ]
+  }
+ ],
+ "source_n": 304
+}

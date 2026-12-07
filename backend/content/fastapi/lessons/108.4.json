@@ -1,0 +1,62 @@
+{
+ "id": "108.4",
+ "topic": 108,
+ "title": "Begona buyurtma: raqamni almashtirish hujumi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kiyimxonadagi raqamli jeton: paltoni <b>jeton</b> ko'rsatgan odam oladi. \"17-raqam meniki\" deyishning o'zi yetmaydi.</div>\n<p>Do'konimizda ro'yxatdan o'tish yo'q — mehmon ham buyurtma beradi. Avvalgi darsimiz kodida <code>GET /orders/{id}</code> hech narsani tekshirmasdi: 1, 2, 3 ... deb sanab, <b>hamma mijozning emaili va xaridlarini</b> ko'rish, hatto buyurtmasini bekor qilish mumkin edi. Yechim — har buyurtmaga maxfiy jeton:</p>\n<pre><span class=\"k\">import</span> hashlib\n<span class=\"k\">import</span> secrets\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\nbaza: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, <span class=\"t\">dict</span>] = {}\n\n\n<span class=\"k\">def</span> xesh(token: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> hashlib.sha256(token.encode()).hexdigest()\n\n\n@app.post(<span class=\"s\">\"/orders\"</span>, status_code=201)\n<span class=\"k\">def</span> create_order(email: <span class=\"t\">str</span>):\n    token = secrets.token_urlsafe(24)\n    oid = <span class=\"t\">len</span>(baza) + 1\n    baza[oid] = {<span class=\"s\">\"email\"</span>: email, <span class=\"s\">\"token_hash\"</span>: xesh(token)}\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: oid, <span class=\"s\">\"token\"</span>: token}\n\n\n@app.get(<span class=\"s\">\"/sodda/{order_id}\"</span>)\n<span class=\"k\">def</span> sodda(order_id: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> baza[order_id][<span class=\"s\">\"email\"</span>]\n\n\n<span class=\"k\">def</span> get_own_order(order_id: <span class=\"t\">int</span>, x_order_token: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"\"</span>) -&gt; <span class=\"t\">dict</span>:\n    order = baza.get(order_id)\n    <span class=\"k\">if</span> order <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> <span class=\"k\">not</span> secrets.compare_digest(order[<span class=\"s\">\"token_hash\"</span>], xesh(x_order_token)):\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Buyurtma topilmadi\"</span>)\n    <span class=\"k\">return</span> order\n\n\n@app.get(<span class=\"s\">\"/orders/{order_id}\"</span>)\n<span class=\"k\">def</span> read_order(order: Annotated[<span class=\"t\">dict</span>, Depends(get_own_order)]):\n    <span class=\"k\">return</span> order[<span class=\"s\">\"email\"</span>]\n\n\nmijoz = TestClient(app)\nali = mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"ali@mail.uz\"</span>}).json()\nvali = mijoz.post(<span class=\"s\">\"/orders\"</span>, params={<span class=\"s\">\"email\"</span>: <span class=\"s\">\"vali@mail.uz\"</span>}).json()\n<span class=\"t\">print</span>(<span class=\"s\">\"hujumchi:\"</span>, [mijoz.get(<span class=\"s\">f\"/sodda/{i}\"</span>).json() <span class=\"k\">for</span> i <span class=\"k\">in</span> [1, 2]])\nholatlar = {<span class=\"s\">\"tokensiz\"</span>: {}, <span class=\"s\">\"o'z tokeni\"</span>: {<span class=\"s\">\"X-Order-Token\"</span>: ali[<span class=\"s\">\"token\"</span>]}, <span class=\"s\">\"boshqa buyurtma tokeni\"</span>: {<span class=\"s\">\"X-Order-Token\"</span>: vali[<span class=\"s\">\"token\"</span>]}}\n<span class=\"k\">for</span> nom, h <span class=\"k\">in</span> holatlar.items():\n    r = mijoz.get(<span class=\"s\">\"/orders/1\"</span>, headers=h)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{nom}: {r.status_code} {r.json()}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"token uzunligi:\"</span>, <span class=\"t\">len</span>(ali[<span class=\"s\">\"token\"</span>]), <span class=\"s\">\"| bazada o'zi bormi:\"</span>, ali[<span class=\"s\">\"token\"</span>] <span class=\"k\">in</span> <span class=\"t\">str</span>(baza))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code>token = secrets.token_urlsafe(24)</code></td><td>Taxmin qilib bo'lmaydigan tasodifiy jeton. Mijozga <b>bir marta</b> — yaratishda beriladi, u brauzerda saqlaydi.</td></tr><tr><td>20</td><td><code>baza[oid] = {<span class=\"s\">\"email\"</span>: email, <span class=\"s\">\"token_hash\"</span>: xesh(token)}</code></td><td>Bazada jetonning o'zi emas, xeshi. Baza sizib chiqsa ham jetonlar ishlamaydi. (Jeton uzun va tasodifiy — SHA-256 yetadi; parolga esa Argon2 kerak.)</td></tr><tr><td>31</td><td><code><span class=\"k\">if</span> order <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> <span class=\"k\">not</span> secrets.compare_digest(order[<span class=\"s\">\"token_hash\"</span>], xesh(x_order_token)):</code></td><td>Yo'q buyurtma ham, begona buyurtma ham bir xil 404 — qaysi raqamlar borligi bilinmaydi.</td></tr><tr><td>44</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"hujumchi:\"</span>, [mijoz.get(<span class=\"s\">f\"/sodda/{i}\"</span>).json() <span class=\"k\">for</span> i <span class=\"k\">in</span> [1, 2]])</code></td><td>Himoyasiz endpoint'da oddiy sanash hamma emailni ochib berdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hujumchi: ['ali@mail.uz', 'vali@mail.uz']\ntokensiz: 404 {'detail': 'Buyurtma topilmadi'}\no'z tokeni: 200 ali@mail.uz\nboshqa buyurtma tokeni: 404 {'detail': 'Buyurtma topilmadi'}\ntoken uzunligi: 32 | bazada o'zi bormi: False</pre></details>\n<table><thead><tr><th>Kim</th><th>Nima qila oladi</th></tr></thead><tbody><tr><td>Jeton egasi</td><td>O'z buyurtmasini ko'rish va bekor qilish</td></tr><tr><td>Admin (<code>X-API-Key</code>)</td><td>Hamma buyurtmalar ro'yxati, email bo'yicha qidirish</td></tr><tr><td>Boshqalar</td><td>Hech narsa — 404</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Raqam o'rniga UUID ishlatish — yaxshi, lekin <b>yetarli himoya emas</b>: manzil logda, brauzer tarixida, yuborilgan havolada qolishi mumkin. Egalik baribir tekshirilsin. Foydalanuvchi hisobi bor tizimda esa 107.5 dagi usul ishlatiladi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har <code>/{id}</code> endpoint'ida savol: \"bu kimniki?\"</li><li>Mehmon uchun — tasodifiy jeton, bazada faqat xeshi.</li><li>Begona va yo'q resurs bir xil: 404.</li><li>Ro'yxatlar faqat adminga.</li><li>Keyingi dars: fon vazifasi va bekor qilish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Havolaga mos tasodifiy jeton yasovchi funksiya? (<code>secrets....</code>)"
+  },
+  {
+   "q": "Begona buyurtma so'ralganda qaytadigan kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "IDOR'ning sababi?",
+   "options": [
+    "HTTPS yo'q",
+    "SQL xato",
+    "Parol kuchsiz",
+    "Egalik tekshirilmagan"
+   ]
+  },
+  {
+   "q": "Jeton bazada qanday saqlanadi?",
+   "options": [
+    "Xeshi",
+    "Ochiq",
+    "Saqlanmaydi",
+    "Base64"
+   ]
+  },
+  {
+   "q": "UUID egalik tekshiruvini almashtiradimi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat POST'da",
+    "Faqat HTTPS'da"
+   ]
+  },
+  {
+   "q": "Jeton mijozga necha marta ko'rsatiladi?",
+   "options": [
+    "Faqat adminga",
+    "Har so'rovda",
+    "Bir marta",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "Nega jetonga SHA-256 yetadi, parolga esa yo'q?",
+   "options": [
+    "Parol uzun",
+    "Farqi yo'q",
+    "Jeton qisqa",
+    "Jeton uzun va tasodifiy"
+   ]
+  }
+ ]
+}

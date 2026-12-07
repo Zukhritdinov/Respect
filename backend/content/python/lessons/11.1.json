@@ -1,0 +1,86 @@
+{
+ "id": "11.1",
+ "topic": 11,
+ "title": "Lug'at yaratish va qiymatga murojaat",
+ "html": "<p>Ro'yxatda qiymatga <b>o'rni</b> bo'yicha murojaat qilamiz. Lug'atda (<code>dict</code>) esa har qiymatning o'z <b>nomi</b> — kaliti bor.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Telefon kitobchasida \"17-qator\" deb emas, <b>ism</b> bo'yicha qidirasiz. Ism — kalit, raqam — qiymat.</div>\n<pre>talaba = {\n    <span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>,\n    <span class=\"s\">\"yosh\"</span>: 15,\n    <span class=\"s\">\"sinf\"</span>: <span class=\"s\">\"9-A\"</span>,\n}\n<span class=\"t\">print</span>(talaba[<span class=\"s\">\"ism\"</span>], <span class=\"t\">len</span>(talaba))\n<span class=\"t\">print</span>(talaba.get(<span class=\"s\">\"yosh\"</span>), talaba.get(<span class=\"s\">\"telefon\"</span>), talaba.get(<span class=\"s\">\"telefon\"</span>, <span class=\"s\">\"kiritilmagan\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>,</code></td><td><code>kalit: qiymat</code> juftligi, oralarida vergul.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(talaba[<span class=\"s\">\"ism\"</span>], <span class=\"t\">len</span>(talaba))</code></td><td>Kvadrat qavsda o'rin emas, <b>kalit</b> yoziladi. <code>len</code> — juftliklar soni.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(talaba.get(<span class=\"s\">\"yosh\"</span>), talaba.get(<span class=\"s\">\"telefon\"</span>), talaba.get(<span class=\"s\">\"telefon\"</span>, <span class=\"s\">\"kiritilmagan\"</span>))</code></td><td><code>get</code> — kalit bo'lmasa xato o'rniga <code>None</code> yoki siz bergan qiymatni qaytaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Lola 3\n15 None kiritilmagan</pre></details>\n<p class=\"ex-title\">🧪 Yo'q kalit</p>\n<pre>talaba = {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>}\n<span class=\"t\">print</span>(talaba[<span class=\"s\">\"telefon\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(talaba[<span class=\"s\">\"telefon\"</span>])</code></td><td>Kvadrat qavs kalit <b>albatta bor</b> deb hisoblaydi. Yo'q bo'lsa — <code>KeyError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nKeyError: 'telefon'</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Kalit bo'lishi <b>shart</b> bo'lsa — <code>d[kalit]</code> (yo'qligi xato, darrov bilasiz). Bo'lmasligi ham <b>mumkin</b> bo'lsa — <code>d.get(kalit, standart)</code>.</div>\n<h2>Qo'shish, o'zgartirish, o'chirish</h2>\n<pre>talaba = {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"yosh\"</span>: 15}\ntalaba[<span class=\"s\">\"yosh\"</span>] = 16\ntalaba[<span class=\"s\">\"shahar\"</span>] = <span class=\"s\">\"Toshkent\"</span>\n<span class=\"k\">del</span> talaba[<span class=\"s\">\"ism\"</span>]\n<span class=\"t\">print</span>(talaba)\n<span class=\"t\">print</span>(<span class=\"s\">\"shahar\"</span> <span class=\"k\">in</span> talaba, <span class=\"s\">\"Toshkent\"</span> <span class=\"k\">in</span> talaba)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>talaba[<span class=\"s\">\"yosh\"</span>] = 16</code></td><td>Kalit bor — qiymat almashadi.</td></tr><tr><td>3</td><td><code>talaba[<span class=\"s\">\"shahar\"</span>] = <span class=\"s\">\"Toshkent\"</span></code></td><td>Kalit yo'q — yangi juftlik qo'shiladi. Yozilishi bir xil!</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(talaba)</code></td><td>Juftliklar <b>qo'shilgan tartibda</b> turadi (Python 3.7+).</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"shahar\"</span> <span class=\"k\">in</span> talaba, <span class=\"s\">\"Toshkent\"</span> <span class=\"k\">in</span> talaba)</code></td><td><code>in</code> <b>kalitlarni</b> tekshiradi, qiymatlarni emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'yosh': 16, 'shahar': 'Toshkent'}\nTrue False</pre></details>\n<h2>Kalit nima bo'lishi mumkin?</h2>\n<pre>d = {<span class=\"s\">\"a\"</span>: 1, <span class=\"s\">\"a\"</span>: 2, 1: <span class=\"s\">\"bir\"</span>, <span class=\"k\">True</span>: <span class=\"s\">\"rost\"</span>}\n<span class=\"t\">print</span>(d)\nshaxmat = {(1, <span class=\"s\">\"e\"</span>): <span class=\"s\">\"oq shoh\"</span>, (8, <span class=\"s\">\"e\"</span>): <span class=\"s\">\"qora shoh\"</span>}\n<span class=\"t\">print</span>(shaxmat[(8, <span class=\"s\">\"e\"</span>)])\n<span class=\"t\">print</span>({[1, 2]: <span class=\"s\">\"x\"</span>})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>d = {<span class=\"s\">\"a\"</span>: 1, <span class=\"s\">\"a\"</span>: 2, 1: <span class=\"s\">\"bir\"</span>, <span class=\"k\">True</span>: <span class=\"s\">\"rost\"</span>}</code></td><td>Takror kalit — oxirgi qiymat qoladi. <code>1</code> va <code>True</code> <b>teng</b> (2.4), demak bitta kalit hisoblanadi: kalit <code>1</code> qoldi, qiymati almashdi.</td></tr><tr><td>3</td><td><code>shaxmat = {(1, <span class=\"s\">\"e\"</span>): <span class=\"s\">\"oq shoh\"</span>, (8, <span class=\"s\">\"e\"</span>): <span class=\"s\">\"qora shoh\"</span>}</code></td><td>Tuple kalit — jadval yoki xarita uchun qulay.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>({[1, 2]: <span class=\"s\">\"x\"</span>})</code></td><td>Ro'yxat o'zgaruvchan, kalit bo'la olmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'a': 2, 1: 'rost'}\nqora shoh\nTraceback (most recent call last):\n  ...\nTypeError: cannot use 'list' as a dict key (unhashable type: 'list')</pre></details>\n<h2>Lug'at yasashning boshqa yo'llari</h2>\n<pre>a = <span class=\"t\">dict</span>(ism=<span class=\"s\">\"Ali\"</span>, yosh=20)\nb = <span class=\"t\">dict</span>(<span class=\"t\">zip</span>([<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>], [4000, 12000]))\nc = <span class=\"t\">dict</span>.fromkeys([<span class=\"s\">\"ona tili\"</span>, <span class=\"s\">\"fizika\"</span>], 0)\n<span class=\"t\">print</span>(a, b, c)\nstandart = {<span class=\"s\">\"til\"</span>: <span class=\"s\">\"uz\"</span>, <span class=\"s\">\"tema\"</span>: <span class=\"s\">\"oq\"</span>}\ntanlangan = {<span class=\"s\">\"tema\"</span>: <span class=\"s\">\"qora\"</span>}\n<span class=\"t\">print</span>(standart | tanlangan, {**standart, <span class=\"s\">\"shrift\"</span>: 16})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = <span class=\"t\">dict</span>(ism=<span class=\"s\">\"Ali\"</span>, yosh=20)</code></td><td>Kalitlar oddiy nom bo'lsa, qo'shtirnoqsiz yozsa bo'ladi.</td></tr><tr><td>2</td><td><code>b = <span class=\"t\">dict</span>(<span class=\"t\">zip</span>([<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>], [4000, 12000]))</code></td><td>Ikki ro'yxatdan lug'at (7.4).</td></tr><tr><td>3</td><td><code>c = <span class=\"t\">dict</span>.fromkeys([<span class=\"s\">\"ona tili\"</span>, <span class=\"s\">\"fizika\"</span>], 0)</code></td><td>Hamma kalitga bir xil boshlang'ich qiymat.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(standart | tanlangan, {**standart, <span class=\"s\">\"shrift\"</span>: 16})</code></td><td><code>|</code> ikki lug'atni birlashtiradi, takror kalitda <b>o'ngdagisi</b> yutadi. <code>**</code> esa lug'atni yangi lug'at ichiga ochadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'ism': 'Ali', 'yosh': 20} {'non': 4000, 'sut': 12000} {'ona tili': 0, 'fizika': 0}\n{'til': 'uz', 'tema': 'qora'} {'til': 'uz', 'tema': 'oq', 'shrift': 16}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>dict.fromkeys(kalitlar, [])</code> yozmang: hamma kalit <b>bitta</b> ro'yxatni ko'rsatadi (8.4 dagi tuzoq).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>{kalit: qiymat}</code>; <code>d[k]</code> — yo'q bo'lsa <code>KeyError</code>, <code>d.get(k, x)</code> — xavfsiz.</li><li><code>d[k] = v</code> — bor bo'lsa almashtiradi, bo'lmasa qo'shadi.</li><li><code>in</code> kalitlarni tekshiradi; kalit o'zgarmas bo'lishi shart.</li><li><code>d1 | d2</code>, <code>dict(zip(a, b))</code>, <code>dict.fromkeys</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {<span class=\"s\">\"a\"</span>: 1}\nd[<span class=\"s\">\"b\"</span>] = 2\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(d))</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print({\"x\": 5}.get(\"y\", 0))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print({\"a\": 1} | {\"a\": 9})</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {<span class=\"s\">\"non\"</span>: 4000}\n<span class=\"t\">print</span>(4000 <span class=\"k\">in</span> d)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>d[\"yoq\"]</code>?",
+   "options": [
+    "None",
+    "IndexError",
+    "KeyError",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>d.get(\"yoq\")</code>?",
+   "options": [
+    "\"\"",
+    "0",
+    "KeyError",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>\"Lola\" in {\"ism\": \"Lola\"}</code>?",
+   "options": [
+    "None",
+    "False",
+    "Xato",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>{\"a\": 1, \"a\": 2}</code>?",
+   "options": [
+    "{'a': [1, 2]}",
+    "{'a': 2}",
+    "Xato",
+    "{'a': 1}"
+   ]
+  },
+  {
+   "q": "Kalit bo'la olmaydi?",
+   "options": [
+    "(1, 2)",
+    "\"ab\"",
+    "[1, 2]",
+    "7"
+   ]
+  },
+  {
+   "q": "<code>d1 | d2</code> da takror kalit?",
+   "options": [
+    "d2 niki qoladi",
+    "Ikkalasi",
+    "d1 niki",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Juftliklar tartibi?",
+   "options": [
+    "Teskari",
+    "Qo'shilgan tartib",
+    "Alifbo",
+    "Tasodifiy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "131.1",
+ "topic": 131,
+ "title": "Yopiq xona",
+ "html": "<p>Custom element ichidagi uslub tashqariga, tashqi uslub ichkariga <b>sizib</b> o'tishi mumkin. <b>Shadow DOM</b> — elementning o'z yopiq daraxti: id, klass va CSS aralashmaydi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Mehmonxonadagi xona: ichini xohlagancha bezaysiz, qo'shni xona o'zgarmaydi. Eshikdan (belgilangan joydan) gaplashasiz.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  p { color: rgb(0, 0, 200); text-transform: uppercase; }\n&lt;/style&gt;\n&lt;p&gt;tashqi&lt;/p&gt;\n&lt;xabar-teg&gt;&lt;/xabar-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> XabarTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  constructor() {\n    <span class=\"k\">super</span>();\n    <span class=\"k\">this</span>.attachShadow({ mode: <span class=\"s\">\"open\"</span> }).innerHTML = <span class=\"s\">`\n      &lt;style&gt;\n        p { color: rgb(200, 0, 0); }\n        :host { display: block; border: 1px solid; }\n      &lt;/style&gt;\n      &lt;p&gt;ichki&lt;/p&gt;`</span>;\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"xabar-teg\"</span>, XabarTeg);\n\n<span class=\"k\">const</span> tashqi = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>);\n<span class=\"k\">const</span> ichki = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"xabar-teg\"</span>).shadowRoot.querySelector(<span class=\"s\">\"p\"</span>);\n<span class=\"k\">const</span> rang = (el) =&gt; getComputedStyle(el).color;\n<span class=\"t\">console</span>.log(rang(tashqi), <span class=\"s\">\"|\"</span>, rang(ichki));\n<span class=\"t\">console</span>.log(getComputedStyle(ichki).textTransform, <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"p\"</span>).length);\n<span class=\"t\">console</span>.log(getComputedStyle(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"xabar-teg\"</span>)).display);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">this</span>.attachShadow({ mode: <span class=\"s\">\"open\"</span> }).innerHTML = `</code></td><td>Soya ildizi. <code>open</code> — tashqaridan <code>shadowRoot</code> orqali ko'rinadi, <code>closed</code> — yo'q (lekin bu xavfsizlik vositasi <b>emas</b>).</td></tr><tr><td>7</td><td><code>:host { display: block; border: 1px solid; }</code></td><td><code>:host</code> — elementning o'zi. Standart <code>display: inline</code> — odatda <code>block</code> qilinadi.</td></tr><tr><td>17</td><td><code><span class=\"t\">console</span>.log(rang(tashqi), <span class=\"s\">\"|\"</span>, rang(ichki));</code></td><td>Ichki <code>p</code> qizil, tashqi <code>p</code> ko'k: uslublar aralashmadi.</td></tr><tr><td>18</td><td><code><span class=\"t\">console</span>.log(getComputedStyle(ichki).textTransform, <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"p\"</span>).length);</code></td><td>Sahifadagi <code>p { text-transform: uppercase }</code> ichkariga o'tmadi; hujjat qidiruvi ichki <code>&lt;p&gt;</code> ni topmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">rgb(0, 0, 200) | rgb(200, 0, 0)\nnone 1\nblock</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  p { color: rgb(0, 0, 200); text-transform: uppercase; }\\n&lt;/style&gt;\\n&lt;p&gt;tashqi&lt;/p&gt;\\n&lt;xabar-teg&gt;&lt;/xabar-teg&gt;&quot;, &quot;js&quot;: &quot;class XabarTeg extends HTMLElement {\\n  constructor() {\\n    super();\\n    this.attachShadow({ mode: \\&quot;open\\&quot; }).innerHTML = `\\n      &lt;style&gt;\\n        p { color: rgb(200, 0, 0); }\\n        :host { display: block; border: 1px solid; }\\n      &lt;/style&gt;\\n      &lt;p&gt;ichki&lt;/p&gt;`;\\n  }\\n}\\ncustomElements.define(\\&quot;xabar-teg\\&quot;, XabarTeg);\\n\\nconst tashqi = document.querySelector(\\&quot;p\\&quot;);\\nconst ichki = document.querySelector(\\&quot;xabar-teg\\&quot;).shadowRoot.querySelector(\\&quot;p\\&quot;);\\nconst rang = (el) =&gt; getComputedStyle(el).color;\\nconsole.log(rang(tashqi), \\&quot;|\\&quot;, rang(ichki));\\nconsole.log(getComputedStyle(ichki).textTransform, document.querySelectorAll(\\&quot;p\\&quot;).length);\\nconsole.log(getComputedStyle(document.querySelector(\\&quot;xabar-teg\\&quot;)).display);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Tashqaridan sozlash: CSS o'zgaruvchi va ::part</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  .yashil { --asosiy: rgb(0, 128, 0); }\n  .yashil::part(tugma) { border-radius: 8px; }\n&lt;/style&gt;\n&lt;tugma-teg&gt;&lt;/tugma-teg&gt;\n&lt;tugma-teg class=\"yashil\"&gt;&lt;/tugma-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> TugmaTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  constructor() {\n    <span class=\"k\">super</span>();\n    <span class=\"k\">this</span>.attachShadow({ mode: <span class=\"s\">\"open\"</span> }).innerHTML = <span class=\"s\">`\n      &lt;style&gt;button { background: var(--asosiy, rgb(128, 128, 128)); }&lt;/style&gt;\n      &lt;button part=\"tugma\"&gt;Bos&lt;/button&gt;`</span>;\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"tugma-teg\"</span>, TugmaTeg);\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> t <span class=\"k\">of</span> <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"tugma-teg\"</span>)) {\n  <span class=\"k\">const</span> s = getComputedStyle(t.shadowRoot.querySelector(<span class=\"s\">\"button\"</span>));\n  <span class=\"t\">console</span>.log(s.backgroundColor, s.borderTopLeftRadius);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>&lt;style&gt;button { background: <span class=\"k\">var</span>(--asosiy, rgb(128, 128, 128)); }&lt;/style&gt;</code></td><td>CSS o'zgaruvchilari soya ichiga <b>o'tadi</b> — mavzu ranglari uchun ataylab qoldirilgan eshik. Ikkinchi qiymat — standart.</td></tr><tr><td>6</td><td><code>&lt;button part=<span class=\"s\">\"tugma\"</span>&gt;Bos&lt;/button&gt;`;</code></td><td><code>part</code> — tashqi CSS'ga <code>::part(tugma)</code> bilan bezash ruxsati.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">rgb(128, 128, 128) 0px\nrgb(0, 128, 0) 8px</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  .yashil { --asosiy: rgb(0, 128, 0); }\\n  .yashil::part(tugma) { border-radius: 8px; }\\n&lt;/style&gt;\\n&lt;tugma-teg&gt;&lt;/tugma-teg&gt;\\n&lt;tugma-teg class=\\&quot;yashil\\&quot;&gt;&lt;/tugma-teg&gt;&quot;, &quot;js&quot;: &quot;class TugmaTeg extends HTMLElement {\\n  constructor() {\\n    super();\\n    this.attachShadow({ mode: \\&quot;open\\&quot; }).innerHTML = `\\n      &lt;style&gt;button { background: var(--asosiy, rgb(128, 128, 128)); }&lt;/style&gt;\\n      &lt;button part=\\&quot;tugma\\&quot;&gt;Bos&lt;/button&gt;`;\\n  }\\n}\\ncustomElements.define(\\&quot;tugma-teg\\&quot;, TugmaTeg);\\n\\nfor (const t of document.querySelectorAll(\\&quot;tugma-teg\\&quot;)) {\\n  const s = getComputedStyle(t.shadowRoot.querySelector(\\&quot;button\\&quot;));\\n  console.log(s.backgroundColor, s.borderTopLeftRadius);\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Hodisalar</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;menyu-teg&gt;&lt;/menyu-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> MenyuTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  constructor() {\n    <span class=\"k\">super</span>();\n    <span class=\"k\">const</span> r = <span class=\"k\">this</span>.attachShadow({ mode: <span class=\"s\">\"open\"</span> });\n    r.innerHTML = <span class=\"s\">\"&lt;button&gt;ichki&lt;/button&gt;\"</span>;\n    r.querySelector(<span class=\"s\">\"button\"</span>).onclick = () =&gt; {\n      <span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"tanlandi\"</span>, { bubbles: <span class=\"k\">true</span>, composed: <span class=\"k\">true</span>, detail: 1 }));\n      r.querySelector(<span class=\"s\">\"button\"</span>).dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"ichkarida\"</span>, { bubbles: <span class=\"k\">true</span> }));\n    };\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"menyu-teg\"</span>, MenyuTeg);\n\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"click target:\"</span>, e.target.tagName, <span class=\"s\">\"| yo'l:\"</span>, e.composedPath()[0].tagName));\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"tanlandi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tanlandi:\"</span>, e.detail));\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"ichkarida\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bu chiqmaydi\"</span>));\n<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"menyu-teg\"</span>).shadowRoot.querySelector(<span class=\"s\">\"button\"</span>).click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"tanlandi\"</span>, { bubbles: <span class=\"k\">true</span>, composed: <span class=\"k\">true</span>, detail: 1 }));</code></td><td><code>composed: true</code> — hodisa soya chegarasidan <b>o'tadi</b>.</td></tr><tr><td>8</td><td><code>r.querySelector(<span class=\"s\">\"button\"</span>).dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"ichkarida\"</span>, { bubbles: <span class=\"k\">true</span> }));</code></td><td><code>composed</code> siz ichkarida chiqarilgan hodisa tashqariga chiqmadi.</td></tr><tr><td>14</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"click target:\"</span>, e.target.tagName, <span class=\"s\">\"| yo'l:\"</span>, e.composedPath()[0].tagName));</code></td><td>Tashqarida <code>target</code> — elementning o'zi (ichi yashirin): \"qayta yo'naltirish\". Haqiqiy yo'l — <code>composedPath()</code> da. Brauzerning <code>click</code> kabi hodisalari <code>composed</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tanlandi: 1\nclick target: MENYU-TEG | yo'l: BUTTON</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;menyu-teg&gt;&lt;/menyu-teg&gt;&quot;, &quot;js&quot;: &quot;class MenyuTeg extends HTMLElement {\\n  constructor() {\\n    super();\\n    const r = this.attachShadow({ mode: \\&quot;open\\&quot; });\\n    r.innerHTML = \\&quot;&lt;button&gt;ichki&lt;/button&gt;\\&quot;;\\n    r.querySelector(\\&quot;button\\&quot;).onclick = () =&gt; {\\n      this.dispatchEvent(new CustomEvent(\\&quot;tanlandi\\&quot;, { bubbles: true, composed: true, detail: 1 }));\\n      r.querySelector(\\&quot;button\\&quot;).dispatchEvent(new CustomEvent(\\&quot;ichkarida\\&quot;, { bubbles: true }));\\n    };\\n  }\\n}\\ncustomElements.define(\\&quot;menyu-teg\\&quot;, MenyuTeg);\\n\\ndocument.addEventListener(\\&quot;click\\&quot;, (e) =&gt; console.log(\\&quot;click target:\\&quot;, e.target.tagName, \\&quot;| yo&#x27;l:\\&quot;, e.composedPath()[0].tagName));\\ndocument.addEventListener(\\&quot;tanlandi\\&quot;, (e) =&gt; console.log(\\&quot;tanlandi:\\&quot;, e.detail));\\ndocument.addEventListener(\\&quot;ichkarida\\&quot;, () =&gt; console.log(\\&quot;bu chiqmaydi\\&quot;));\\ndocument.querySelector(\\&quot;menyu-teg\\&quot;).shadowRoot.querySelector(\\&quot;button\\&quot;).click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>attachShadow({mode: \"open\"})</code> — yopiq daraxt, uslub aralashmaydi.</li><li><code>:host</code> — elementning o'zi; standart <code>inline</code>.</li><li>Sozlash: CSS o'zgaruvchi va <code>::part</code>.</li><li><code>composed: true</code>; tashqarida <code>target</code> — element o'zi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Soya yaratuvchi metod?"
+  },
+  {
+   "q": "Elementning o'zini bezovchi selektor?"
+  },
+  {
+   "q": "Hodisa soyadan o'tishi uchun: <code>____: true</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sahifa CSS'i soya ichiga?",
+   "options": [
+    "Kirmaydi",
+    "Kiradi",
+    "Faqat id",
+    "Faqat klass"
+   ]
+  },
+  {
+   "q": "Nima o'tadi?",
+   "options": [
+    "Klasslar",
+    "Selektorlar",
+    "id",
+    "CSS o'zgaruvchilar"
+   ]
+  },
+  {
+   "q": "<code>querySelectorAll</code> ichki elementni?",
+   "options": [
+    "Faqat open",
+    "Topmaydi",
+    "Topadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>closed</code> xavfsizlikmi?",
+   "options": [
+    "HTTPS'da",
+    "Ha",
+    "Yo'q",
+    "Faqat Chrome"
+   ]
+  },
+  {
+   "q": "Tashqarida <code>e.target</code>?",
+   "options": [
+    "Ichki tugma",
+    "Custom element",
+    "null",
+    "document"
+   ]
+  },
+  {
+   "q": "<code>::part(x)</code>?",
+   "options": [
+    "Slot",
+    "Tashqaridan bezash",
+    "Hodisa",
+    "Ichki qidiruv"
+   ]
+  }
+ ]
+}

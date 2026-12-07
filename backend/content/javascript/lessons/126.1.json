@@ -1,0 +1,74 @@
+{
+ "id": "126.1",
+ "topic": 126,
+ "title": "Web Storage",
+ "html": "<p><code>localStorage</code> — brauzerda qoladigan kalit–qiymat ombori: sahifa yopilsa ham saqlanadi. <code>sessionStorage</code> — faqat shu oyna (tab) uchun. Cookie'dan farqi: serverga <b>yuborilmaydi</b> va hajmi kattaroq (~5 MB).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"mavzu\"</span>, <span class=\"s\">\"tungi\"</span>);\n<span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"son\"</span>, 5);\n<span class=\"t\">console</span>.log(<span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"mavzu\"</span>), <span class=\"k\">typeof</span> <span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"son\"</span>), <span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"yoq\"</span>));\n\n<span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"obyekt\"</span>, { a: 1 });\n<span class=\"t\">console</span>.log(<span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"obyekt\"</span>));\n\n<span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"togri\"</span>, <span class=\"t\">JSON</span>.stringify({ a: 1 }));\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.parse(<span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"togri\"</span>)).a);\n\n<span class=\"t\">localStorage</span>.removeItem(<span class=\"s\">\"obyekt\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(<span class=\"t\">localStorage</span>).sort(), <span class=\"t\">localStorage</span>.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"son\"</span>, 5);</code></td><td>Hamma narsa <b>satr</b> bo'ladi: 5 — <code>\"5\"</code>.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"mavzu\"</span>), <span class=\"k\">typeof</span> <span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"son\"</span>), <span class=\"t\">localStorage</span>.getItem(<span class=\"s\">\"yoq\"</span>));</code></td><td>Yo'q kalit — <code>null</code>, xato emas. Son esa satr bo'lib qaytdi.</td></tr><tr><td>5</td><td><code><span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"obyekt\"</span>, { a: 1 });</code></td><td>Obyekt <code>[object Object]</code> ga aylanib, ma'lumot yo'qoldi. Shuning uchun JSON.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tungi string null\n[object Object]\n1\n[\"mavzu\", \"son\", \"togri\"] 3</pre></details>\n<h2>Xavfsiz o'rovchi</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> ombor = {\n  ol(kalit, standart = <span class=\"k\">null</span>) {\n    <span class=\"k\">try</span> {\n      <span class=\"k\">return</span> <span class=\"t\">JSON</span>.parse(<span class=\"t\">localStorage</span>.getItem(kalit)) ?? standart;\n    } <span class=\"k\">catch</span> {\n      <span class=\"k\">return</span> standart;\n    }\n  },\n  qoy(kalit, qiymat) {\n    <span class=\"k\">try</span> {\n      <span class=\"t\">localStorage</span>.setItem(kalit, <span class=\"t\">JSON</span>.stringify(qiymat));\n      <span class=\"k\">return</span> <span class=\"k\">true</span>;\n    } <span class=\"k\">catch</span> (x) {\n      <span class=\"t\">console</span>.log(<span class=\"s\">\"saqlanmadi:\"</span>, x.name);\n      <span class=\"k\">return</span> <span class=\"k\">false</span>;\n    }\n  },\n};\n\n<span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"buzuq\"</span>, <span class=\"s\">\"{a:\"</span>);\n<span class=\"t\">console</span>.log(ombor.ol(<span class=\"s\">\"buzuq\"</span>, []), ombor.ol(<span class=\"s\">\"yoq\"</span>, <span class=\"s\">\"standart\"</span>));\n<span class=\"t\">console</span>.log(ombor.qoy(<span class=\"s\">\"savat\"</span>, [{ id: 1, soni: 2 }]), ombor.ol(<span class=\"s\">\"savat\"</span>)[0].soni);\n<span class=\"t\">console</span>.log(ombor.qoy(<span class=\"s\">\"katta\"</span>, <span class=\"s\">\"x\"</span>.repeat(6_000_000)));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">return</span> <span class=\"t\">JSON</span>.parse(<span class=\"t\">localStorage</span>.getItem(kalit)) ?? standart;</code></td><td>Buzuq JSON, eski formatdagi yozuv sahifani qulatmasin.</td></tr><tr><td>13</td><td><code>} <span class=\"k\">catch</span> (x) {</code></td><td>Joy tugasa yoki saqlash taqiqlangan bo'lsa (maxfiy rejim) — xato. Saqlash — <b>qulaylik</b>, ilovaning asosi emas.</td></tr><tr><td>23</td><td><code><span class=\"t\">console</span>.log(ombor.qoy(<span class=\"s\">\"katta\"</span>, <span class=\"s\">\"x\"</span>.repeat(6_000_000)));</code></td><td>6 million belgi sig'madi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[] standart\ntrue 2\nsaqlanmadi: QuotaExceededError\nfalse</pre></details>\n<h2>Oynalar orasida xabar: storage hodisasi</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre>addEventListener(<span class=\"s\">\"storage\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"boshqa oyna:\"</span>, e.key, e.oldValue, <span class=\"s\">\"-&gt;\"</span>, e.newValue);\n});\n\n<span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"savat\"</span>, <span class=\"s\">\"1\"</span>);\n<span class=\"k\">const</span> oyna = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"iframe\"</span>);\noyna.srcdoc = <span class=\"s\">\"&lt;script&gt;localStorage.setItem('savat', '2')&lt;\\/script&gt;\"</span>;\n<span class=\"t\">document</span>.body.append(oyna);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>addEventListener(<span class=\"s\">\"storage\"</span>, (e) =&gt; {</code></td><td>Hodisa <b>boshqa</b> oyna o'zgartirganda chiqadi — o'zgartirgan oynaning o'zida emas.</td></tr><tr><td>5</td><td><code><span class=\"t\">localStorage</span>.setItem(<span class=\"s\">\"savat\"</span>, <span class=\"s\">\"1\"</span>);</code></td><td>O'zimiz yozdik: hodisa yo'q.</td></tr><tr><td>6</td><td><code><span class=\"k\">const</span> oyna = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"iframe\"</span>);</code></td><td>Bir manbadagi ichki oyna — xuddi ikkinchi tab. Bir tabda chiqib ketilsa, boshqalarida ham chiqarish uchun qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">boshqa oyna: savat 1 -&gt; 2</pre></details>\n<table><thead><tr><th></th><th>cookie</th><th>localStorage</th><th>sessionStorage</th><th>IndexedDB (127)</th></tr></thead><tbody><tr><td>Hajm</td><td>4 KB</td><td>~5 MB</td><td>~5 MB</td><td>yuzlab MB</td></tr><tr><td>Serverga</td><td>ketadi</td><td>yo'q</td><td>yo'q</td><td>yo'q</td></tr><tr><td>Muddat</td><td>sozlanadi</td><td>o'chirilguncha</td><td>tab yopilguncha</td><td>o'chirilguncha</td></tr><tr><td>Tur</td><td>satr</td><td>satr</td><td>satr</td><td>obyekt, fayl</td></tr><tr><td>Ishlashi</td><td>sinxron</td><td>sinxron</td><td>sinxron</td><td>asinxron</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>localStorage</code> ni shu saytdagi <b>har qanday</b> skript o'qiydi. Parol, token, karta raqami saqlanmaydi. Va u sinxron: katta ma'lumot sahifani qotiradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>setItem/getItem/removeItem</code>; faqat satr → JSON.</li><li>try/catch bilan o'rang, standart qiymat bering.</li><li><code>storage</code> — boshqa oynadagi o'zgarish.</li><li>Maxfiy narsa saqlanmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Tab yopilganda o'chadigan ombor?"
+  },
+  {
+   "q": "Saqlash metodi?"
+  },
+  {
+   "q": "Boshqa oynadagi o'zgarish hodisasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>setItem(\"a\", {x:1})</code>?",
+   "options": [
+    "null",
+    "Xato",
+    "JSON",
+    "[object Object]"
+   ]
+  },
+  {
+   "q": "Yo'q kalit?",
+   "options": [
+    "undefined",
+    "Xato",
+    "\"\"",
+    "null"
+   ]
+  },
+  {
+   "q": "localStorage serverga ketadimi?",
+   "options": [
+    "Ha",
+    "POST'da",
+    "Yo'q",
+    "HTTPS'da"
+   ]
+  },
+  {
+   "q": "Taxminiy hajm?",
+   "options": [
+    "5 MB",
+    "100 MB",
+    "1 GB",
+    "4 KB"
+   ]
+  },
+  {
+   "q": "O'z oynasida <code>storage</code> hodisasi?",
+   "options": [
+    "Ikki marta",
+    "Xato",
+    "Chiqmaydi",
+    "Chiqadi"
+   ]
+  },
+  {
+   "q": "Token saqlash?",
+   "options": [
+    "Yo'q, XSS",
+    "sessionStorage'da xavfsiz",
+    "Ha",
+    "Base64 bilan"
+   ]
+  }
+ ]
+}

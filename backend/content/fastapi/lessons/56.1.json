@@ -1,0 +1,65 @@
+{
+ "id": "56.1",
+ "topic": 56,
+ "title": "Response obyekti: FastAPI'ni chetlab o'tish",
+ "html": "<p>Endpoint lug'at yoki model qaytarsa, FastAPI uni tekshiradi (<code>response_model</code>), JSON'ga aylantiradi va <code>JSONResponse</code> ichiga o'raydi. Agar endpoint <b>o'zi</b> <code>Response</code> (yoki uning avlodi) qaytarsa, FastAPI hech narsa qilmaydi — javob o'sha holicha yuboriladi. Bu JSON bo'lmagan formatlar uchun foydali, masalan, eski tizim kutayotgan XML:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Response\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kurs/{kid}.xml\"</span>)\n<span class=\"k\">def</span> kurs_xml(kid: <span class=\"t\">int</span>):\n    xml = <span class=\"s\">f\"\"\"&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;kurs id=\"{kid}\"&gt;\n  &lt;nom&gt;FastAPI&lt;/nom&gt;\n  &lt;darslar&gt;109&lt;/darslar&gt;\n&lt;/kurs&gt;\"\"\"</span>\n    <span class=\"k\">return</span> Response(content=xml, media_type=<span class=\"s\">\"application/xml\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>xml = f\"\"\"&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;</code></td><td>XML'ni oddiy matn sifatida yasaymiz. Haqiqiy loyihada <code>xml.etree.ElementTree</code> kabi kutubxona bilan — qo'lda yasalgan XML'da maxsus belgilar (<code>&lt;</code>, <code>&amp;</code>) xato beradi.</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> Response(content=xml, media_type=<span class=\"s\">\"application/xml\"</span>)</code></td><td><code>Response(content=..., media_type=...)</code> — tanasi va turi to'liq bizning qo'limizda. FastAPI uni tekshirmaydi va o'zgartirmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kurs/7.xml\n← 200\n  content-type: application/xml\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;kurs id=\"7\"&gt;\n  &lt;nom&gt;FastAPI&lt;/nom&gt;\n  &lt;darslar&gt;109&lt;/darslar&gt;\n&lt;/kurs&gt;</pre></details>\n<p>JSON'ni qo'lda qaytarishda ham xuddi shunday: <code>JSONResponse(content=...)</code> ga faqat JSON'ga mos qiymat berish mumkin. Pydantic modeli yoki <code>datetime</code> bo'lsa, avval 28-mavzudagi <code>jsonable_encoder</code> bilan aylantiriladi:</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.encoders <span class=\"k\">import</span> jsonable_encoder\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Hodisa(BaseModel):\n    nom: <span class=\"t\">str</span>\n    vaqt: datetime\n\n\nh = Hodisa(nom=<span class=\"s\">\"Dars\"</span>, vaqt=datetime(2026, 11, 23, 10, 0))\n\n\n@app.get(<span class=\"s\">\"/xom\"</span>)\n<span class=\"k\">def</span> xom():\n    <span class=\"k\">return</span> JSONResponse(content=h)\n\n\n@app.get(<span class=\"s\">\"/tayyor\"</span>)\n<span class=\"k\">def</span> tayyor():\n    <span class=\"k\">return</span> JSONResponse(content=jsonable_encoder(h), headers={<span class=\"s\">\"X-Manba\"</span>: <span class=\"s\">\"qolda\"</span>})\n\n\nmijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"/xom:\"</span>, mijoz.get(<span class=\"s\">\"/xom\"</span>).status_code)\nr = mijoz.get(<span class=\"s\">\"/tayyor\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"/tayyor:\"</span>, r.status_code, r.json(), r.headers[<span class=\"s\">\"x-manba\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>22</td><td><code><span class=\"k\">return</span> JSONResponse(content=h)</code></td><td>Pydantic modelini to'g'ridan-to'g'ri <code>JSONResponse</code> ga berish — u JSON'ga aylantira olmaydi, server xatosi (500).</td></tr><tr><td>27</td><td><code><span class=\"k\">return</span> JSONResponse(content=jsonable_encoder(h), headers={<span class=\"s\">\"X-Manba\"</span>: <span class=\"s\">\"qolda\"</span>})</code></td><td><code>jsonable_encoder</code> modelni (va <code>datetime</code> ni) JSON'ga mos lug'atga aylantiradi. <code>headers</code> bilan o'z header'larimizni ham qo'shamiz.</td></tr><tr><td>30</td><td><code>mijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)</code></td><td><code>raise_server_exceptions=False</code> — testda server xatosi istisno sifatida emas, 500 javob sifatida qaytsin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/xom: 500\n/tayyor: 200 {'nom': 'Dars', 'vaqt': '2026-11-23T10:00:00'} qolda</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th></th><th>Qiymat qaytarish (<code>return dict/model</code>)</th><th><code>Response</code> qaytarish</th></tr></thead><tbody><tr><td><code>response_model</code> tekshiruvi va filtri</td><td>Ha</td><td>Yo'q</td></tr><tr><td>JSON'ga aylantirish</td><td>Avtomatik</td><td>O'zingiz (<code>jsonable_encoder</code>)</td></tr><tr><td>Hujjat (<code>/docs</code>)</td><td>Model sxemasi bilan</td><td>Sxemasiz</td></tr><tr><td>Format</td><td>JSON</td><td>Istalgan (XML, matn, baytlar)</td></tr><tr><td>Header'lar, status</td><td>Dekorator / <code>Response</code> parametri</td><td>To'liq nazorat</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"56.1\"><div class=\"card\"><b>🧪 Simulyator — nimani qaytaryapsiz?</b> <select id=\"rd_m\" onchange=\"rdA()\"><option value=\"dict\">dict qaytarish (default)</option><option value=\"model\">Pydantic model + response_model</option><option value=\"bad\">JSONResponse(content=model) — encoder'siz</option><option value=\"enc\">JSONResponse(jsonable_encoder(model))</option><option value=\"xml\">Response(xml, media_type=\"application/xml\")</option></select>\n<pre id=\"rd_o\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Response</code> (yoki avlodi) qaytarilsa, FastAPI javobga tegmaydi.</li><li>JSON bo'lmagan format: <code>Response(content=..., media_type=...)</code>.</li><li><code>JSONResponse</code> ga model/<code>datetime</code> berishdan oldin <code>jsonable_encoder</code>.</li><li>Narxi: tekshiruv, filtr va hujjat yo'q — faqat kerak bo'lganda ishlating.</li><li>Keyingi mavzu: tayyor javob klasslari (HTML, matn, yo'naltirish, fayl).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "JSON bo'lmagan javobning turini belgilovchi <code>Response</code> parametri?"
+  },
+  {
+   "q": "XML uchun <code>media_type</code> qiymati?"
+  },
+  {
+   "q": "Modelni <code>JSONResponse</code> ga berishdan oldin qaysi funksiya bilan aylantirish kerak?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Endpoint <code>Response</code> qaytarsa FastAPI?",
+   "options": [
+    "Xato beradi",
+    "JSON'ga aylantiradi",
+    "response_model bilan tekshiradi",
+    "Uni o'zgartirmasdan yuboradi"
+   ]
+  },
+  {
+   "q": "<code>JSONResponse(content=model)</code>?",
+   "options": [
+    "Ishlaydi",
+    "Xato (500) — avval jsonable_encoder",
+    "Bo'sh javob",
+    "422"
+   ]
+  },
+  {
+   "q": "Qo'lda Response qaytarishning kamchiligi?",
+   "options": [
+    "Tekshiruv, filtr va hujjat yo'q",
+    "Sekin",
+    "Xavfsiz emas har doim",
+    "Header qo'shib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "XML'ni qo'lda f-string bilan yasash xavfi?",
+   "options": [
+    "Maxsus belgilar (&lt;, &amp;) XML'ni buzadi",
+    "Sekin",
+    "Xavf yo'q",
+    "FastAPI taqiqlaydi"
+   ]
+  },
+  {
+   "q": "<code>raise_server_exceptions=False</code> nima uchun?",
+   "options": [
+    "Xatolarni yashirish",
+    "Majburiy",
+    "Server xatosi 500 javob sifatida qaytishi uchun",
+    "Tezlik"
+   ]
+  }
+ ]
+}

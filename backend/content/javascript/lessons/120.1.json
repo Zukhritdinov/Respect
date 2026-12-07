@@ -1,0 +1,74 @@
+{
+ "id": "120.1",
+ "topic": 120,
+ "title": "GET va javob",
+ "html": "<p><code>fetch</code> — serverga so'rov yuboradi va promis (74) qaytaradi. Javob <b>ikki bosqichda</b> keladi: avval sarlavhalar (holat kodi), keyin tana.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Pochtadan posilka: avval \"posilkangiz keldi\" degan xabar (sarlavha), keyin borib qutini ochasiz (tana). Xabar kelgani posilka butunligini bildirmaydi.</div>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/kitoblar\"</span>);\n<span class=\"t\">console</span>.log(javob.status, javob.ok, javob.headers.<span class=\"k\">get</span>(<span class=\"s\">\"content-type\"</span>));\n\n<span class=\"k\">const</span> kitoblar = <span class=\"k\">await</span> javob.json();\n<span class=\"t\">console</span>.log(kitoblar);\n<span class=\"t\">console</span>.log(javob.bodyUsed);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/kitoblar\"</span>);</code></td><td>Birinchi <code>await</code> — sarlavhalar keldi.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(javob.status, javob.ok, javob.headers.<span class=\"k\">get</span>(<span class=\"s\">\"content-type\"</span>));</code></td><td><code>ok</code> — holat 200–299 orasidami.</td></tr><tr><td>4</td><td><code><span class=\"k\">const</span> kitoblar = <span class=\"k\">await</span> javob.json();</code></td><td>Ikkinchi <code>await</code> — tana o'qildi va JSON'dan obyektga aylandi. Boshqalari: <code>text()</code>, <code>blob()</code>, <code>formData()</code>.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(javob.bodyUsed);</code></td><td>Tana <b>bir marta</b> o'qiladi. Ikkinchi <code>json()</code> xato beradi; kerak bo'lsa avval <code>javob.clone()</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 true application/json; charset=utf-8\n[{id: 1, nom: \"Sarob\", narx: 45000}, {id: 2, nom: \"Kecha va kunduz\", narx: 60000}]\ntrue</pre></details>\n<h2>Eng ko'p xato: 404 — bu xato emas!</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">async</span> <span class=\"k\">function</span> ol(manzil) {\n  <span class=\"k\">let</span> javob;\n  <span class=\"k\">try</span> {\n    javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(manzil);\n  } <span class=\"k\">catch</span> (x) {\n    <span class=\"k\">return</span> <span class=\"s\">\"tarmoq xatosi: \"</span> + x.name;\n  }\n  <span class=\"k\">if</span> (!javob.ok) <span class=\"k\">return</span> <span class=\"s\">\"server xatosi: \"</span> + javob.status;\n  <span class=\"k\">try</span> {\n    <span class=\"k\">return</span> <span class=\"k\">await</span> javob.json();\n  } <span class=\"k\">catch</span> (x) {\n    <span class=\"k\">return</span> <span class=\"s\">\"JSON emas: \"</span> + x.name;\n  }\n}\n\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> ol(<span class=\"s\">\"/api/holat/404\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> ol(<span class=\"s\">\"/api/holat/500\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> ol(<span class=\"s\">\"http://127.0.0.1:9/yoq\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> ol(<span class=\"s\">\"/api/matn\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>} <span class=\"k\">catch</span> (x) {</code></td><td><code>fetch</code> faqat <b>javob kelmaganda</b> rad etiladi: internet yo'q, manzil noto'g'ri, CORS.</td></tr><tr><td>8</td><td><code><span class=\"k\">if</span> (!javob.ok) <span class=\"k\">return</span> <span class=\"s\">\"server xatosi: \"</span> + javob.status;</code></td><td>404 va 500 — javob <b>keldi</b>. Shuning uchun <code>ok</code> ni tekshirish shart; unutilsa, xato sahifasi ma'lumot deb o'qiladi.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> <span class=\"k\">await</span> javob.json();</code></td><td>Server JSON o'rniga matn yuborishi ham mumkin.</td></tr><tr><td>18</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> ol(<span class=\"s\">\"http://127.0.0.1:9/yoq\"</span>));</code></td><td>Bu portda hech kim yo'q — tarmoq xatosi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">server xatosi: 404\nserver xatosi: 500\ntarmoq xatosi: TypeError\nJSON emas: SyntaxError</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>fetch</code> → sarlavhalar; <code>json()</code>/<code>text()</code>/<code>blob()</code> → tana.</li><li>404/500 da promis rad <b>etilmaydi</b> — <code>ok</code> ni tekshiring.</li><li>Uch xil xato: tarmoq, server, JSON.</li><li>Tana bir marta o'qiladi (<code>clone</code>).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Holat 200–299 ekanini bildiruvchi xossa?"
+  },
+  {
+   "q": "Tanani obyekt qilib o'quvchi metod?"
+  },
+  {
+   "q": "Tanani ikki marta o'qish uchun avval: <code>javob.____()</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "404 da <code>fetch</code>?",
+   "options": [
+    "null",
+    "Qayta urinadi",
+    "Rad etiladi",
+    "Promis bajariladi, ok=false"
+   ]
+  },
+  {
+   "q": "<code>fetch</code> qachon rad etiladi?",
+   "options": [
+    "Bo'sh javobda",
+    "404 da",
+    "Tarmoq/CORS xatosida",
+    "500 da"
+   ]
+  },
+  {
+   "q": "Nega ikki <code>await</code>?",
+   "options": [
+    "Xavfsizlik",
+    "Odat",
+    "Ikki so'rov",
+    "Sarlavha va tana alohida"
+   ]
+  },
+  {
+   "q": "<code>json()</code> ikki marta?",
+   "options": [
+    "null",
+    "Xato",
+    "Ishlaydi",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "Rasm olish?",
+   "options": [
+    "text()",
+    "json()",
+    "image()",
+    "blob()"
+   ]
+  },
+  {
+   "q": "<code>headers.get</code>?",
+   "options": [
+    "Tana",
+    "Sarlavha qiymati",
+    "Cookie",
+    "Holat"
+   ]
+  }
+ ]
+}

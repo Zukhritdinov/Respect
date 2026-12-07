@@ -1,0 +1,77 @@
+{
+ "id": "1.4",
+ "topic": 1,
+ "title": "input() — foydalanuvchi bilan muloqot",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bankomat avval PIN-kodingizni so'raydi, keyin javob beradi. Ko'p dasturlar ham shunday ishlaydi: foydalanuvchidan nimadir so'raydi va javobga qarab ish qiladi. Python'da so'rash uchun <code>input()</code> funksiyasi bor.</div>\n<h2>input() qanday ishlaydi</h2>\n<p><code>input(\"savol\")</code> uch ishni bajaradi: savolni ekranga chiqaradi, foydalanuvchi biror narsa yozib <b>Enter</b> bosguncha <b>kutadi</b>, so'ng yozilgan matnni <b>qaytaradi</b>. \"Qaytaradi\" degani — natijani <code>=</code> belgisi yordamida biror nomga saqlab qo'yish mumkin:</p>\n<pre>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz nima? \"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Salom,\"</span>, ism)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz nima? \"</span>)</code></td><td>Savol chiqadi va dastur to'xtab kutadi. Foydalanuvchi <code>Malika</code> deb yozib Enter bosgach, shu matn <code>ism</code> degan nomga saqlanadi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Salom,\"</span>, ism)</code></td><td>Endi <code>ism</code> nomi orqali kiritilgan matnni ishlatamiz. Bunday nomlar <b>o'zgaruvchi</b> deyiladi — ular haqida keyingi mavzuda batafsil gaplashamiz.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Ismingiz nima? Malika\nSalom, Malika</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>Malika</code></p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Savol oxiriga bo'sh joy qo'ying: <code>\"Ismingiz nima? \"</code>. Aks holda foydalanuvchi yozgan matn savolga yopishib qoladi: <code>Ismingiz nima?Malika</code>.</div>\n<h2>Eng muhim qoida: input() har doim MATN qaytaradi</h2>\n<p>Yangi boshlovchilar eng ko'p shu yerda adashadi. Foydalanuvchi <code>5</code> yozsa ham, Python uni son emas, <code>\"5\"</code> degan <b>matn</b> sifatida oladi. Matnlarni <code>+</code> bilan qo'shsangiz, ular qo'shilmaydi — bir-biriga <b>yopishtiriladi</b>:</p>\n<pre>a = <span class=\"t\">input</span>(<span class=\"s\">\"Birinchi son: \"</span>)\nb = <span class=\"t\">input</span>(<span class=\"s\">\"Ikkinchi son: \"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Yig'indi:\"</span>, a + b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = <span class=\"t\">input</span>(<span class=\"s\">\"Birinchi son: \"</span>)</code></td><td>Foydalanuvchi <code>2</code> yozdi, lekin <code>a</code> ga <code>\"2\"</code> matni saqlandi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Yig'indi:\"</span>, a + b)</code></td><td>Ikki matn <code>+</code> bilan yopishtirildi: <code>\"2\" + \"3\"</code> → <code>\"23\"</code>. Biz 5 kutgandik!</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Birinchi son: 2\nIkkinchi son: 3\nYig'indi: 23</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>2</code>, <code>3</code></p>\n<p>Yechim — kiritilgan matnni songa aylantirish. Butun son uchun <code>int()</code> funksiyasi bor (inglizcha *integer* — butun son):</p>\n<pre>a = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Birinchi son: \"</span>))\nb = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Ikkinchi son: \"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"Yig'indi:\"</span>, a + b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Birinchi son: \"</span>))</code></td><td>Ichkaridan tashqariga o'qing: avval <code>input</code> matn qaytaradi, keyin <code>int(...)</code> uni butun songa aylantiradi va natija <code>a</code> ga saqlanadi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Yig'indi:\"</span>, a + b)</code></td><td>Endi <code>a</code> va <code>b</code> — sonlar, shuning uchun <code>+</code> ularni haqiqatan qo'shadi: 2 + 3 = 5.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Birinchi son: 2\nIkkinchi son: 3\nYig'indi: 5</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>2</code>, <code>3</code></p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Foydalanuvchi son o'rniga so'z yozsa, <code>int()</code> uni aylantira olmaydi va dastur xato bilan to'xtaydi. Bunday holatlarni \"ushlash\" usulini 17-mavzuda o'rganamiz.</div>\n<p class=\"ex-title\">🧪 Noto'g'ri kiritilsa nima bo'ladi</p>\n<pre>yosh = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Yoshingiz: \"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>yosh = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Yoshingiz: \"</span>))</code></td><td><code>int()</code> so'z bilan yozilgan sonni tushunmaydi va <code>ValueError</code> (\"noto'g'ri qiymat\") xatosini beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Yoshingiz: o'n besh\nTraceback (most recent call last):\n  ...\nValueError: invalid literal for int() with base 10: \"o'n besh\"</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>o&#x27;n besh</code></p></details>\n<h2>Kichik dastur: yoshni hisoblash</h2>\n<p>O'rganganlarimizni birlashtiramiz: ism (matn) va tug'ilgan yil (son) so'raymiz, keyin hisoblaymiz:</p>\n<pre>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)\ntugilgan = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Tug'ilgan yilingiz: \"</span>))\nyosh = 2026 - tugilgan\n<span class=\"t\">print</span>(ism, <span class=\"s\">\"bu yil\"</span>, yosh, <span class=\"s\">\"yoshga to'ladi.\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)</code></td><td>Ism — matn bo'lib qolaveradi: u bilan hisob-kitob qilmaymiz, shuning uchun <code>int()</code> kerak emas.</td></tr><tr><td>2</td><td><code>tugilgan = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Tug'ilgan yilingiz: \"</span>))</code></td><td>Yildan ayirmoqchimiz, demak u son bo'lishi shart — <code>int()</code> bilan aylantiramiz.</td></tr><tr><td>3</td><td><code>yosh = 2026 - tugilgan</code></td><td>Ayirish natijasi <code>yosh</code> degan yangi nomga saqlanadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(ism, <span class=\"s\">\"bu yil\"</span>, yosh, <span class=\"s\">\"yoshga to'ladi.\"</span>)</code></td><td><code>print</code> matnlar va sonni vergul bilan bitta gapga birlashtiradi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Ismingiz: Jasur\nTug'ilgan yilingiz: 2010\nJasur bu yil 16 yoshga to'ladi.</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>Jasur</code>, <code>2010</code></p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>input(\"savol\")</code> savol beradi, kutadi va yozilgan matnni qaytaradi.</li><li><code>input()</code> doim <b>matn</b> qaytaradi — foydalanuvchi raqam yozsa ham.</li><li>Son kerak bo'lsa: <code>int(input(...))</code>.</li><li><code>\"2\" + \"3\"</code> → <code>\"23\"</code> (yopishtirish), <code>2 + 3</code> → <code>5</code> (qo'shish).</li><li>So'z bilan yozilgan sonni <code>int()</code> ga bersak — <code>ValueError</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Foydalanuvchidan ma'lumot oladigan funksiya nomi: ____"
+  },
+  {
+   "q": "Natija nima? <code>print(\"4\" + \"5\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(int(\"4\") + int(\"5\"))</code>"
+  },
+  {
+   "q": "Matnni butun songa aylantiruvchi funksiya: ____"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>input()</code> qanday turdagi qiymat qaytaradi?",
+   "options": [
+    "Har doim matn",
+    "Har doim son",
+    "Foydalanuvchi nima yozsa, o'sha tur",
+    "Hech narsa qaytarmaydi"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi <code>3</code> va <code>4</code> kiritdi. <code>print(input() + input())</code> nima chiqaradi?",
+   "options": [
+    "7",
+    "3 4",
+    "34",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Kiritilgan yoshni son sifatida olishning to'g'ri usuli?",
+   "options": [
+    "<code>int yosh = input()</code>",
+    "<code>yosh = int(input(\"Yosh: \"))</code>",
+    "<code>yosh = input(int(\"Yosh: \"))</code>",
+    "<code>yosh = input(\"Yosh: \") + 0</code>"
+   ]
+  },
+  {
+   "q": "<code>int(\"abc\")</code> nima beradi?",
+   "options": [
+    "abc",
+    "None",
+    "0",
+    "ValueError xatosi"
+   ]
+  },
+  {
+   "q": "Nega savol oxiriga bo'sh joy qo'yiladi: <code>input(\"Ism: \")</code>?",
+   "options": [
+    "Dastur tezroq ishlashi uchun",
+    "Javob savolga yopishib qolmasligi uchun",
+    "Bu majburiy qoida",
+    "Aks holda xato beradi"
+   ]
+  },
+  {
+   "q": "<code>ism = input(\"Ism: \")</code> qatorida <code>ism</code> nima?",
+   "options": [
+    "Python kalit so'zi",
+    "Funksiya",
+    "Xato",
+    "Kiritilgan matn saqlanadigan nom (o'zgaruvchi)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "5.3",
+ "topic": 5,
+ "title": "Qidirish va almashtirish",
+ "html": "<p>Matn bilan ishlashda eng ko'p beriladigan savollar: \"falon so'z bormi?\", \"qayerda?\", \"necha marta?\" va \"buni bunga almashtir\". Har biri uchun tayyor vosita bor.</p>\n<h2>Bormi? — in</h2>\n<pre>gap = <span class=\"s\">\"Men Python o'rganyapman\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"Python\"</span> <span class=\"k\">in</span> gap)\n<span class=\"t\">print</span>(<span class=\"s\">\"python\"</span> <span class=\"k\">in</span> gap)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Python\"</span> <span class=\"k\">in</span> gap)</code></td><td><code>in</code> operatori (3.4-dars) satr ichida bo'lakni qidiradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"python\"</span> <span class=\"k\">in</span> gap)</code></td><td>Topilmadi, chunki \"p\" va \"P\" har xil. Registrsiz qidirish uchun: <code>\"python\" in gap.lower()</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse</pre></details>\n<h2>Qayerda? — find() va index()</h2>\n<pre>manzil = <span class=\"s\">\"Toshkent, Chilonzor\"</span>\n<span class=\"t\">print</span>(manzil.find(<span class=\"s\">\",\"</span>))\n<span class=\"t\">print</span>(manzil.find(<span class=\"s\">\"Samarqand\"</span>))\n<span class=\"t\">print</span>(manzil.index(<span class=\"s\">\"C\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(manzil.find(<span class=\"s\">\",\"</span>))</code></td><td>Vergul birinchi marta 8-indeksda uchraydi — <code>find</code> shu indeksni qaytaradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(manzil.find(<span class=\"s\">\"Samarqand\"</span>))</code></td><td>Topilmasa <code>find()</code> <b>−1</b> qaytaradi. Xato bermaydi, shuning uchun natijani tekshirish sizning vazifangiz.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(manzil.index(<span class=\"s\">\"C\"</span>))</code></td><td><code>index()</code> ham joyini topadi — farqi topilmaganda bilinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8\n-1\n10</pre></details>\n<pre>manzil = <span class=\"s\">\"Toshkent\"</span>\n<span class=\"t\">print</span>(manzil.index(<span class=\"s\">\"x\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(manzil.index(<span class=\"s\">\"x\"</span>))</code></td><td><code>index()</code> topa olmasa <code>ValueError</code> beradi. Qaysi birini tanlash kerak? Bo'lak bo'lmasligi ham odatiy holat bo'lsa — <code>find</code>; albatta bo'lishi kerak bo'lsa — <code>index</code> (xato muammoni darhol ko'rsatadi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nValueError: substring not found</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>rfind()</code> va <code>rindex()</code> — xuddi shunday, lekin <b>oxiridan</b> qidiradi va oxirgi uchragan joyni qaytaradi. Masalan, fayl kengaytmasini topishda: <code>nom.rfind(\".\")</code>.</div>\n<h2>Necha marta? — count()</h2>\n<pre>soz = <span class=\"s\">\"banana\"</span>\n<span class=\"t\">print</span>(soz.count(<span class=\"s\">\"a\"</span>))\n<span class=\"t\">print</span>(soz.count(<span class=\"s\">\"an\"</span>))\n<span class=\"t\">print</span>(soz.count(<span class=\"s\">\"x\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(soz.count(<span class=\"s\">\"an\"</span>))</code></td><td>Bo'laklar ham sanaladi: \"b-<b>an</b>-<b>an</b>-a\" — 2 marta.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(soz.count(<span class=\"s\">\"x\"</span>))</code></td><td>Umuman yo'q bo'lsa — xato emas, 0.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n2\n0</pre></details>\n<h2>Boshlanadimi / tugaydimi?</h2>\n<pre>fayl = <span class=\"s\">\"rasm.png\"</span>\n<span class=\"t\">print</span>(fayl.endswith(<span class=\"s\">\".png\"</span>))\n<span class=\"t\">print</span>(fayl.startswith(<span class=\"s\">\"rasm\"</span>))\ntel = <span class=\"s\">\"+998901234567\"</span>\n<span class=\"t\">print</span>(tel.startswith(<span class=\"s\">\"+998\"</span>))\n<span class=\"t\">print</span>(fayl.endswith((<span class=\"s\">\".png\"</span>, <span class=\"s\">\".jpg\"</span>)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(fayl.endswith(<span class=\"s\">\".png\"</span>))</code></td><td>Fayl <code>.png</code> bilan tugaydimi? Ha — demak bu rasm fayli.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(tel.startswith(<span class=\"s\">\"+998\"</span>))</code></td><td>Telefon O'zbekiston kodi bilan boshlanadimi?</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(fayl.endswith((<span class=\"s\">\".png\"</span>, <span class=\"s\">\".jpg\"</span>)))</code></td><td>Qavs ichida bir nechta variant berish mumkin: <code>.png</code> <b>yoki</b> <code>.jpg</code> bilan tugaydimi?</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nTrue\nTrue\nTrue</pre></details>\n<h2>Almashtirish — replace()</h2>\n<pre>matn = <span class=\"s\">\"Men olma yeyman. Olma foydali.\"</span>\n<span class=\"t\">print</span>(matn.replace(<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"3,75\"</span>.replace(<span class=\"s\">\",\"</span>, <span class=\"s\">\".\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"a-a-a\"</span>.replace(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"\"</span>, 1))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(matn.replace(<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>))</code></td><td>Barcha <code>\"olma\"</code> lar almashadi. Lekin <code>\"Olma\"</code> (bosh harf bilan) almashmadi — registr farq qiladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"3,75\"</span>.replace(<span class=\"s\">\",\"</span>, <span class=\"s\">\".\"</span>))</code></td><td>Amaliy holat: vergul bilan yozilgan kasr sonni Python tushunadigan ko'rinishga keltirish (4.1-dars).</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"a-a-a\"</span>.replace(<span class=\"s\">\"-\"</span>, <span class=\"s\">\"\"</span>, 1))</code></td><td>Uchinchi argument — nechta almashtirish kerak: faqat birinchisi almashdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Men nok yeyman. Olma foydali.\n3.75\naa-a</pre></details>\n<p class=\"ex-title\">🧪 Amaliy misol: vergul bilan kiritilgan son</p>\n<pre>kirish = <span class=\"t\">input</span>(<span class=\"s\">\"Narx: \"</span>)\nnarx = <span class=\"t\">float</span>(kirish.replace(<span class=\"s\">\",\"</span>, <span class=\"s\">\".\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">f\"QQS bilan: {narx * 1.12:.2f}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>kirish = <span class=\"t\">input</span>(<span class=\"s\">\"Narx: \"</span>)</code></td><td>Foydalanuvchi o'zbekcha uslubda <code>12,5</code> deb yozdi.</td></tr><tr><td>2</td><td><code>narx = <span class=\"t\">float</span>(kirish.replace(<span class=\"s\">\",\"</span>, <span class=\"s\">\".\"</span>))</code></td><td>Avval vergulni nuqtaga almashtiramiz, keyin songa aylantiramiz. Agar nuqta bilan yozilganda ham <code>replace</code> hech narsani buzmaydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"QQS bilan: {narx * 1.12:.2f}\"</span>)</code></td><td>12% QQS qo'shib, 2 xonali ko'rinishda chiqaramiz.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Narx: 12,5\nQQS bilan: 14.00</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>12,5</code></p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>\"x\" in s</code> — bormi? Registrsiz: <code>\"x\" in s.lower()</code>.</li><li><code>find()</code> topilmasa −1, <code>index()</code> topilmasa <code>ValueError</code>; <code>rfind</code>/<code>rindex</code> — oxiridan.</li><li><code>count()</code> — necha marta (yo'q bo'lsa 0).</li><li><code>startswith()</code> / <code>endswith()</code> — boshi/oxiri; bir nechta variant tuple bilan.</li><li><code>replace(eski, yangi, [soni])</code> — yangi satr qaytaradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"kitob\".find(\"t\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"kitob\".find(\"z\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"assalom\".count(\"s\"))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"1.000.000\".replace(\".\", \"\"))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"olma\".find(\"m\")</code> natijasi?",
+   "options": [
+    "-1",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "q": "Topilmasa xato beradigan metod?",
+   "options": [
+    "<code>in</code>",
+    "<code>index()</code>",
+    "<code>find()</code>",
+    "<code>count()</code>"
+   ]
+  },
+  {
+   "q": "<code>\"aaa\".count(\"aa\")</code> natijasi?",
+   "options": [
+    "3",
+    "2",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>\"rasm.JPG\".endswith(\".jpg\")</code> natijasi?",
+   "options": [
+    "False",
+    "True",
+    "Xato",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>\"2,5\".replace(\",\", \".\")</code> natijasi?",
+   "options": [
+    "2.5",
+    "\"25\"",
+    "Xato",
+    "\"2.5\""
+   ]
+  },
+  {
+   "q": "<code>\"ha-ha-ha\".replace(\"ha\", \"yo\", 2)</code> natijasi?",
+   "options": [
+    "\"yo-ha-ha\"",
+    "\"ha-ha-yo\"",
+    "\"yo-yo-yo\"",
+    "\"yo-yo-ha\""
+   ]
+  },
+  {
+   "q": "Fayl <code>.png</code> yoki <code>.jpg</code> ekanini bitta chaqiruvda tekshirish?",
+   "options": [
+    "<code>f.endswith(\".png\", \".jpg\")</code>",
+    "<code>\".png\" in f and \".jpg\" in f</code>",
+    "<code>f.endswith((\".png\", \".jpg\"))</code>",
+    "<code>f.endswith(\".png\" or \".jpg\")</code>"
+   ]
+  }
+ ]
+}

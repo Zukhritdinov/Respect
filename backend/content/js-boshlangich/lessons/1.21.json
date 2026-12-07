@@ -1,0 +1,56 @@
+{
+ "id": "1.21",
+ "topic": 1,
+ "title": "Guruhlovchi qavslar",
+ "html": "<div class=\"theory\">\n<p>Amallar tartibini <b>qavslar</b> bilan o'zgartirish mumkin: qavs ichidagi amal birinchi bajariladi. Qavslar ichma-ich ham bo'lishi mumkin.</p>\n<p>Ba'zan qavslar ortiqcha bo'lsa ham qo'yiladi. Masalan, <code>(2 * 2) + 3</code> natijani o'zgartirmaydi, lekin kodni o'qishni osonlashtiradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qavs ustuvorlikni o'zgartiradi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">alert(<span class=\"n\">2</span> * (<span class=\"n\">2</span> + <span class=\"n\">3</span>));            <span class=\"c\">// 10  (avval 2+3=5)</span>\nalert(<span class=\"n\">2</span> * (<span class=\"n\">2</span> + <span class=\"n\">4</span> * (<span class=\"n\">3</span> + <span class=\"n\">1</span>)));  <span class=\"c\">// 36  (3+1=4, 4*4=16, 2+16=18, 2*18)</span>\nalert((<span class=\"n\">2</span> * <span class=\"n\">2</span>) + <span class=\"n\">3</span>);            <span class=\"c\">// 7   (qavs ortiqcha, lekin xato emas)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;alert(2 * (2 + 3));            // 10  (avval 2+3=5)\\nalert(2 * (2 + 4 * (3 + 1)));  // 36  (3+1=4, 4*4=16, 2+16=18, 2*18)\\nalert((2 * 2) + 3);            // 7   (qavs ortiqcha, lekin xato emas)&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan aniqlang: <code>let a = (2 + 3) * (2 + 3);</code></div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = (<span class=\"n\">2</span> + <span class=\"n\">3</span>) * (<span class=\"n\">2</span> + <span class=\"n\">3</span>);  <span class=\"c\">// 5 * 5</span>\nalert(a);                   <span class=\"c\">// 25</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = (2 + 3) * (2 + 3);  // 5 * 5\\nalert(a);                   // 25&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan aniqlang: <code>let a = (2 + 3) * 2 + 3;</code></div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = (<span class=\"n\">2</span> + <span class=\"n\">3</span>) * <span class=\"n\">2</span> + <span class=\"n\">3</span>;  <span class=\"c\">// 5*2=10, 10+3</span>\nalert(a);                 <span class=\"c\">// 13</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = (2 + 3) * 2 + 3;  // 5*2=10, 10+3\\nalert(a);                 // 13&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan aniqlang: <code>let a = 2 * (2 + 4 * (3 + 1));</code></div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">2</span> * (<span class=\"n\">2</span> + <span class=\"n\">4</span> * (<span class=\"n\">3</span> + <span class=\"n\">1</span>));  <span class=\"c\">// 2 * (2 + 16)</span>\nalert(a);                       <span class=\"c\">// 36</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 2 * (2 + 4 * (3 + 1));  // 2 * (2 + 16)\\nalert(a);                       // 36&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan aniqlang: <code>2 * 8 / 4</code>, <code>(2 * 8) / 4</code> va <code>2 * (8 / 4)</code>.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">alert(<span class=\"n\">2</span> * <span class=\"n\">8</span> / <span class=\"n\">4</span>);    <span class=\"c\">// 4</span>\nalert((<span class=\"n\">2</span> * <span class=\"n\">8</span>) / <span class=\"n\">4</span>);  <span class=\"c\">// 4</span>\nalert(<span class=\"n\">2</span> * (<span class=\"n\">8</span> / <span class=\"n\">4</span>));  <span class=\"c\">// 4 — uchalasida natija bir xil</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;alert(2 * 8 / 4);    // 4\\nalert((2 * 8) / 4);  // 4\\nalert(2 * (8 / 4));  // 4 — uchalasida natija bir xil&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>2 * (2 + 3)</code> natijasi?",
+   "options": [
+    "10",
+    "7",
+    "12",
+    "8"
+   ]
+  },
+  {
+   "q": "Qavslar nima uchun ishlatiladi?",
+   "options": [
+    "Amallar tartibini o'zgartirish uchun",
+    "Izoh yozish uchun",
+    "Kodni tezlatish uchun",
+    "Satr yozish uchun"
+   ]
+  },
+  {
+   "q": "<code>(2 * 2) + 3</code> va <code>2 * 2 + 3</code> natijalari qanday?",
+   "options": [
+    "Har xil: 10 va 7",
+    "Har xil: 7 va 10",
+    "Bir xil: 7",
+    "Birinchisi xato"
+   ]
+  },
+  {
+   "q": "<code>(1 + 2) * (3 + 1)</code> natijasi?",
+   "options": [
+    "12",
+    "8",
+    "10",
+    "7"
+   ]
+  },
+  {
+   "q": "Qavslar ichma-ich bo'lishi mumkinmi?",
+   "options": [
+    "Yo'q",
+    "Faqat ikki daraja",
+    "Faqat satrlarda",
+    "Ha, avval eng ichkisi bajariladi"
+   ]
+  }
+ ],
+ "source_n": 20
+}

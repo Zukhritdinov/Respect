@@ -1,0 +1,56 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "head qismi: title, meta va ulanishlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> head ichidagi elementlar vazifasini bilish: title, meta charset, viewport, description, CSS va favicon ulash.</p>\n<div class=\"theory\"><p><code>&lt;head&gt;</code> — sahifa haqidagi <strong>ma'lumotlar</strong> (metama'lumot) joyi. Bu yerdagi narsalar sahifaning o'zida ko'rinmaydi, lekin brauzer, qidiruv tizimlari va ijtimoiy tarmoqlar ularni o'qiydi.</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;meta</span> <span class=\"t\">charset</span>=<span class=\"s\">\"utf-8\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;meta</span> <span class=\"t\">name</span>=<span class=\"s\">\"viewport\"</span> <span class=\"t\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;title</span><span class=\"k\">&gt;</span>Respect — HTML kursi<span class=\"k\">&lt;/title</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;meta</span> <span class=\"t\">name</span>=<span class=\"s\">\"description\"</span> <span class=\"t\">content</span>=<span class=\"s\">\"HTML ni noldan o'rganing: teglar, formalar, jadvallar.\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;link</span> <span class=\"t\">rel</span>=<span class=\"s\">\"stylesheet\"</span> <span class=\"t\">href</span>=<span class=\"s\">\"style.css\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;link</span> <span class=\"t\">rel</span>=<span class=\"s\">\"icon\"</span> <span class=\"t\">href</span>=<span class=\"s\">\"favicon.png\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span></pre>\n<h2>title — sahifa nomi</h2>\n<p><code>&lt;title&gt;</code> brauzer <strong>varag'ida</strong> (tab) ko'rinadi, xatcho'pga saqlanganda nom bo'ladi va qidiruv natijalarida sarlavha sifatida chiqadi. Har sahifaga qisqa va aniq nom bering: \"Bosh sahifa\" emas, \"Respect — HTML kursi\".</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">h1 bilan adashtirmang</div><p><code>&lt;title&gt;</code> — varaqdagi nom, <code>&lt;h1&gt;</code> — sahifa ichidagi katta sarlavha. Ikkalasi ham kerak, ular ko'pincha o'xshash bo'ladi.</p></div>\n<h2>meta charset — belgilar kodlashi</h2>\n<p><code>&lt;meta charset=\"utf-8\"&gt;</code> brauzerga matn <strong>UTF-8</strong> da yozilganini aytadi. Busiz o'zbekcha <code>o'</code>, <code>g'</code>, rus harflari yoki emoji \"krakozyabra\"ga aylanib qolishi mumkin. Uni <code>&lt;head&gt;</code> ning eng boshiga yozing.</p>\n<h2>meta viewport — telefon uchun</h2>\n<pre class=\"code-html\"><span class=\"k\">&lt;meta</span> <span class=\"t\">name</span>=<span class=\"s\">\"viewport\"</span> <span class=\"t\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1\"</span><span class=\"k\">&gt;</span></pre>\n<p>Bu qator bo'lmasa, telefon sahifani kompyuter ekrani kabi keng chizib, kichraytirib ko'rsatadi. Bu qator bilan sahifa telefon eniga moslashadi. Har bir zamonaviy sahifada bo'lishi shart.</p>\n<h2>meta description — qisqa tavsif</h2>\n<p>Qidiruv tizimi natijalarda sarlavha ostida ko'rsatadigan 1–2 gaplik tavsif. Sahifaning ko'rinishiga ta'sir qilmaydi, lekin odamlar sahifangizni bosish-bosmasligiga ta'sir qiladi.</p>\n<h2>link — tashqi fayllarni ulash</h2>\n<ul><li><code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code> — CSS faylni ulaydi;</li><li><code>&lt;link rel=\"icon\" href=\"favicon.png\"&gt;</code> — varaqdagi kichik belgi (favicon).</li></ul>\n<p><code>rel</code> — bog'lanish turi, <code>href</code> — fayl manzili.</p>\n<h2>script va style</h2>\n<p><code>&lt;style&gt;</code> ichida CSS yozish, <code>&lt;script src=\"app.js\"&gt;&lt;/script&gt;</code> bilan JavaScript ulash ham mumkin. <code>&lt;script&gt;</code> ko'pincha <code>&lt;body&gt;</code> oxiriga yoki <code>defer</code> atributi bilan <code>&lt;head&gt;</code> ga qo'yiladi.</p>\n<h2>lang atributi</h2>\n<p><code>&lt;html lang=\"uz\"&gt;</code> — sahifa tili. Ekran o'quvchi dasturlar (ko'zi ojizlar uchun) to'g'ri talaffuz qiladi, brauzer tarjima taklif qila oladi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Jonli misolda &lt;code&gt;head&lt;/code&gt; ni sayt o&#x27;zi yozadi. Lekin &lt;code&gt;meta charset&lt;/code&gt; tufayli bu belgilar to&#x27;g&#x27;ri ko&#x27;rinadi:&lt;/p&gt;\\n&lt;p&gt;O&#x27;zbekcha: o&#x27;qish, g&#x27;isht · Русский · Emoji: 🎉 · Belgilar: ©, €, →&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 130, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-check\"><div class=\"callout-title\">O'zingizni tekshiring</div><p>Brauzerda istalgan saytni oching, sichqonchaning o'ng tugmasi → \"Sahifa kodini ko'rish\" (Ctrl+U). <code>&lt;head&gt;</code> ichida qanday <code>meta</code> va <code>link</code> lar borligini qarang.</p></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Sahifa sarlavhasi va tavsifi</p><div class=\"task-q\"><p>Quyidagi kodda sahifa haqidagi ma'lumotlar paragraf sifatida yozilgan. Ularni to'g'ri <strong>elementlarga</strong> aylantiring: <code>&lt;title&gt;</code> elementiga <strong>Mening blogim</strong> deb yozing va <code>&lt;meta name=\"description\"&gt;</code> elementini <code>content=\"Kundalik yozuvlarim\"</code> bilan qo'shing. (Jonli misolda ular <code>body</code> ichida turadi — tekshiruv uchun bu yetarli.)</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Sarlavha: Mening blogim&lt;/p&gt;\\n&lt;p&gt;Tavsif: Kundalik yozuvlarim&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;body title&quot;, &quot;@matn&quot;, &quot;=Mening blogim&quot;], [&quot;body meta[name=\\&quot;description\\&quot;]&quot;, &quot;@attr:content&quot;, &quot;=Kundalik yozuvlarim&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;title&gt;Mening blogim&lt;/title&gt;\\n&lt;meta name=\\&quot;description\\&quot; content=\\&quot;Kundalik yozuvlarim\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Telefon uchun viewport</p><div class=\"task-q\"><p>Viewport <code>meta</code> elementini yozing: <code>name=\"viewport\"</code>, <code>content=\"width=device-width, initial-scale=1\"</code>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- viewport meta shu yerga --&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;body meta[name=\\&quot;viewport\\&quot;]&quot;, &quot;@attr:content&quot;, &quot;~width=device-width&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;meta name=\\&quot;viewport\\&quot; content=\\&quot;width=device-width, initial-scale=1\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: To&#x27;liq head</p><div class=\"task-q\"><p>Sayt sahifasi uchun kerakli metama'lumotlarni yig'amiz.</p><ol class=\"steps\"><li><p>Kodlashni belgilang: <code>&lt;meta charset=\"utf-8\"&gt;</code>.</p></li><li><p>Sahifa nomini yozing: <code>&lt;title&gt;</code> ichida <strong>Respect — Kurslar</strong>.</p></li><li><p>CSS faylni ulang: <code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code>.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- head elementlari --&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;body meta[charset]&quot;, &quot;@attr:charset&quot;, &quot;=utf-8&quot;]], [[&quot;body title&quot;, &quot;@matn&quot;, &quot;=Respect — Kurslar&quot;]], [[&quot;body link[rel=\\&quot;stylesheet\\&quot;]&quot;, &quot;@attr:href&quot;, &quot;=style.css&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;meta charset=\\&quot;utf-8\\&quot;&gt;\\n&lt;title&gt;Respect — Kurslar&lt;/title&gt;\\n&lt;link rel=\\&quot;stylesheet\\&quot; href=\\&quot;style.css\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata\" target=\"_blank\" rel=\"noopener\">Webpage metadata</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/head\" target=\"_blank\" rel=\"noopener\">head</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/meta\" target=\"_blank\" rel=\"noopener\">meta</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/title\" target=\"_blank\" rel=\"noopener\">title</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>&lt;title&gt;</code> matni qayerda ko'rinadi?</p>",
+   "options": [
+    "Hech qayerda",
+    "Sahifa pastida",
+    "Brauzer varag'ida va qidiruv natijalarida",
+    "Sahifaning eng tepasida katta harflar bilan"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;meta charset=\"utf-8\"&gt;</code> nima uchun kerak?</p>",
+   "options": [
+    "Sahifa tezroq yuklanishi uchun",
+    "Rasmlarni ulash uchun",
+    "Sahifani telefonga moslash uchun",
+    "Harflar va belgilar to'g'ri ko'rinishi uchun"
+   ]
+  },
+  {
+   "q": "<p>viewport meta nima qiladi?</p>",
+   "options": [
+    "Favicon qo'yadi",
+    "Sahifaga rang beradi",
+    "Sahifani qurilma eniga moslashtiradi",
+    "Qidiruv tizimiga tavsif beradi"
+   ]
+  },
+  {
+   "q": "<p>CSS faylni qaysi element ulaydi?</p>",
+   "options": [
+    "<code>&lt;link rel=\"stylesheet\" href=\"...\"&gt;</code>",
+    "<code>&lt;style src=\"...\"&gt;</code>",
+    "<code>&lt;meta name=\"css\"&gt;</code>",
+    "<code>&lt;css href=\"...\"&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>lang=\"uz\"</code> atributi qaysi elementga yoziladi?</p>",
+   "options": [
+    "<code>&lt;head&gt;</code>",
+    "<code>&lt;title&gt;</code>",
+    "<code>&lt;meta&gt;</code>",
+    "<code>&lt;html&gt;</code>"
+   ]
+  }
+ ],
+ "source": "02-head"
+}

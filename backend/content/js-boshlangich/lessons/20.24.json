@@ -1,0 +1,56 @@
+{
+ "id": "20.24",
+ "topic": 20,
+ "title": "Sikl ichida ishlovchilarni uzish",
+ "html": "<div class=\"theory\">\n<p>Har bir abzats faqat <b>o'zining birinchi</b> bosilishiga javob berishi kerak bo'lsin. Ishlovchi barcha elementlarga bog'langan, lekin uzish faqat <b>bosilgan</b> elementga tegishi kerak.</p>\n<p>Buning uchun ishlovchi ichida <code>this.removeEventListener(...)</code> ishlatiladi. <code>this</code> aynan bosilgan elementni ko'rsatgani uchun boshqa elementlar ta'sirlanmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har bir abzats — faqat bir marta</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">p</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.querySelectorAll(<span class=\"s\">'p'</span>);\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {\n  elem.addEventListener(<span class=\"s\">'click'</span>, func);\n}\n\n<span class=\"k\">function</span> func() {\n  console.log(<span class=\"k\">this</span>.textContent);          <span class=\"c\">// matnni chiqaramiz</span>\n  <span class=\"k\">this</span>.removeEventListener(<span class=\"s\">'click'</span>, func); <span class=\"c\">// faqat SHU abzatsdan uzamiz</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;text1&lt;/p&gt;\\n&lt;p&gt;text2&lt;/p&gt;\\n&lt;p&gt;text3&lt;/p&gt;&quot;, &quot;css&quot;: &quot;p { cursor: pointer; }&quot;, &quot;js&quot;: &quot;let elems = document.querySelectorAll(&#x27;p&#x27;);\\n\\nfor (let elem of elems) {\\n  elem.addEventListener(&#x27;click&#x27;, func);\\n}\\n\\nfunction func() {\\n  console.log(this.textContent);          // matnni chiqaramiz\\n  this.removeEventListener(&#x27;click&#x27;, func); // faqat SHU abzatsdan uzamiz\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Abzatslar berilgan. Istalganiga bosilganda uning oxiriga undov belgisi qo'shilsin. Har bir abzats uchun faqat birinchi bosishda.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Salom<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Xayr<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Rahmat<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">p</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.querySelectorAll(<span class=\"s\">'p'</span>);\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {\n  elem.addEventListener(<span class=\"s\">'click'</span>, func);\n}\n\n<span class=\"k\">function</span> func() {\n  <span class=\"k\">this</span>.textContent += <span class=\"s\">'!'</span>;                 <span class=\"c\">// '!' qo'shamiz</span>\n  <span class=\"k\">this</span>.removeEventListener(<span class=\"s\">'click'</span>, func); <span class=\"c\">// bu abzats endi javob bermaydi</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Salom&lt;/p&gt;\\n&lt;p&gt;Xayr&lt;/p&gt;\\n&lt;p&gt;Rahmat&lt;/p&gt;&quot;, &quot;css&quot;: &quot;p { cursor: pointer; }&quot;, &quot;js&quot;: &quot;let elems = document.querySelectorAll(&#x27;p&#x27;);\\n\\nfor (let elem of elems) {\\n  elem.addEventListener(&#x27;click&#x27;, func);\\n}\\n\\nfunction func() {\\n  this.textContent += &#x27;!&#x27;;                 // &#x27;!&#x27; qo&#x27;shamiz\\n  this.removeEventListener(&#x27;click&#x27;, func); // bu abzats endi javob bermaydi\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Har abzats faqat birinchi bosilishiga javob bersin. Uzish qaysi elementdan?",
+   "options": [
+    "Faqat bosilganidan (<code>this</code>)",
+    "Oxirgisidan",
+    "Birinchisidan",
+    "Hammasidan"
+   ]
+  },
+  {
+   "q": "<code>this.removeEventListener('click', func)</code> qolgan abzatslarga ta'sir qiladimi?",
+   "options": [
+    "Xato",
+    "Yo'q",
+    "Ha",
+    "Faqat qo'shnilariga"
+   ]
+  },
+  {
+   "q": "Bir abzatsni ikki marta bossa?",
+   "options": [
+    "Ikki marta ishlaydi",
+    "Hamma abzats ishlaydi",
+    "Xato",
+    "Ikkinchisida hech narsa bo'lmaydi"
+   ]
+  },
+  {
+   "q": "Nega <code>elem.removeEventListener</code> emas, <code>this</code>?",
+   "options": [
+    "Farqi yo'q",
+    "this tezroq",
+    "elem mavjud emas",
+    "Sikl tugagach <code>elem</code> oxirgi elementni ko'rsatishi mumkin, this aniq"
+   ]
+  },
+  {
+   "q": "Bu usul uchun funksiya qanday bo'lishi kerak?",
+   "options": [
+    "Nomli",
+    "IIFE",
+    "Strelkali",
+    "Anonim"
+   ]
+  }
+ ],
+ "source_n": 362
+}

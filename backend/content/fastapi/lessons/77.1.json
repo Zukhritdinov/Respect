@@ -1,0 +1,62 @@
+{
+ "id": "77.1",
+ "topic": 77,
+ "title": "httpx.AsyncClient va ASGITransport",
+ "html": "<p><code>TestClient</code> oddiy (<code>def</code>) testlar uchun. Ba'zan test funksiyasining <b>o'zi</b> asinxron bo'lishi kerak: test ichida asinxron baza drayveri bilan tekshirish, <code>await</code> qilinadigan yordamchi funksiyalarni chaqirish. Bunda <code>TestClient</code> ishlatib bo'lmaydi (u o'z ichida hodisalar siklini ochadi). O'rniga <code>httpx.AsyncClient</code> ilovaga <b>ASGITransport</b> orqali to'g'ridan-to'g'ri so'rov yuboradi:</p>\n<pre><span class=\"k\">import</span> anyio\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kurslar/{kid}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> kurs(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"FastAPI\"</span>}\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> test_kurs():\n    transport = httpx.ASGITransport(app=app)\n    <span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=transport, base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:\n        javob = <span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/kurslar/7\"</span>)\n    <span class=\"k\">assert</span> javob.status_code == 200\n    <span class=\"k\">assert</span> javob.json() == {<span class=\"s\">\"kid\"</span>: 7, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"FastAPI\"</span>}\n    <span class=\"t\">print</span>(<span class=\"s\">\"OK  test_kurs\"</span>)\n\n\nanyio.run(test_kurs)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> test_kurs():</code></td><td>Test — <code>async def</code>. pytest'da unga <code>@pytest.mark.anyio</code> belgisi qo'yiladi (pastda).</td></tr><tr><td>14</td><td><code>transport = httpx.ASGITransport(app=app)</code></td><td><code>ASGITransport</code> — tarmoqsiz, ilovani to'g'ridan-to'g'ri chaqiradi (<code>TestClient</code> kabi).</td></tr><tr><td>15</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=transport, base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:</code></td><td><code>base_url</code> majburiy — nisbiy yo'llar (<code>/kurslar/7</code>) unga qo'shiladi.</td></tr><tr><td>16</td><td><code>javob = <span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/kurslar/7\"</span>)</code></td><td>Har so'rov <code>await</code> bilan.</td></tr><tr><td>22</td><td><code>anyio.run(test_kurs)</code></td><td>Misolda testni <code>anyio.run</code> bilan o'zimiz ishga tushiramiz; pytest buni plagin orqali qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK  test_kurs</pre></details>\n<p>pytest'da asinxron test uchun AnyIO plagini ishlatiladi (FastAPI bilan birga o'rnatiladi):</p>\n<pre class=\"shell\">import pytest\n\n@pytest.mark.anyio\nasync def test_kurs():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://test\") as mijoz:\n        javob = await mijoz.get(\"/kurslar/7\")\n    assert javob.status_code == 200</pre>\n<h3>Muhim farq: lifespan</h3>\n<p><code>TestClient</code> dan farqli, <code>ASGITransport</code> ilovaning <b>lifespan</b>'ini ishga tushirmaydi. Resurslar lifespan'da tayyorlansa, uni o'zingiz ishga tushirishingiz kerak — masalan, ilovaning <code>router.lifespan_context</code> i bilan:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n\n<span class=\"k\">import</span> anyio\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    <span class=\"k\">yield</span> {<span class=\"s\">\"kesh\"</span>: {<span class=\"s\">\"python\"</span>: 79}}\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(<span class=\"s\">\"/soni/{kurs}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> soni(kurs: <span class=\"t\">str</span>, request: Request):\n    <span class=\"k\">return</span> {<span class=\"s\">\"soni\"</span>: request.state.kesh.get(kurs, 0)}\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    transport = httpx.ASGITransport(app=app, raise_app_exceptions=<span class=\"k\">False</span>)\n    <span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=transport, base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:\n        <span class=\"t\">print</span>(<span class=\"s\">\"lifespan'siz:\"</span>, (<span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/soni/python\"</span>)).status_code)\n        <span class=\"k\">async</span> <span class=\"k\">with</span> app.router.lifespan_context(app) <span class=\"k\">as</span> holat:\n            javob = <span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/soni/python\"</span>)\n            <span class=\"t\">print</span>(<span class=\"s\">\"lifespan bilan:\"</span>, javob.status_code, <span class=\"s\">\"| holat:\"</span>, holat)\n\n\nanyio.run(main)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>22</td><td><code>transport = httpx.ASGITransport(app=app, raise_app_exceptions=<span class=\"k\">False</span>)</code></td><td><code>raise_app_exceptions=False</code> — ilova xatosi istisno emas, 500 javob sifatida qaytsin.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"lifespan'siz:\"</span>, (<span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/soni/python\"</span>)).status_code)</code></td><td>Lifespan ishga tushmagan — <code>request.state.kesh</code> yo'q, 500.</td></tr><tr><td>25</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> app.router.lifespan_context(app) <span class=\"k\">as</span> holat:</code></td><td><code>app.router.lifespan_context(app)</code> — lifespan'ning o'zi; <code>async with</code> bilan uni qo'lda ishga tushiramiz va u bergan holatni ko'ramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">lifespan'siz: 500\nlifespan bilan: 500 | holat: {'kesh': {'python': 79}}</pre></details>\n<p>Natija diqqatga sazovor: lifespan ishga tushirilgan bo'lsa ham ikkinchi so'rov <b>yana</b> 500 qaytardi. Sababi — lifespan bergan holat (<code>yield</code> lug'ati) so'rovlarga <code>ASGITransport</code> emas, ASGI server (yoki <code>TestClient</code>) orqali uzatiladi. Shuning uchun lifespan holatiga tayangan ilovalarni asinxron testlashning amaliy yo'li — tayyor yechim: <code>asgi-lifespan</code> paketidagi <code>LifespanManager</code> yoki shunchaki oddiy <code>def</code> test va <code>with TestClient(app)</code> (75-mavzu).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"77.1\"><div class=\"card\"><b>🧪 Simulyator — qaysi usul ishlaydi?</b> <select id=\"at_m\" onchange=\"atA()\"><option value=\"sync\">def test + TestClient</option><option value=\"bad\">async def test + TestClient ❌</option><option value=\"ok\">async def test + AsyncClient(ASGITransport)</option><option value=\"life\">AsyncClient + lifespan'ga tayanuvchi ilova</option><option value=\"lm\">AsyncClient + LifespanManager</option></select>\n<pre id=\"at_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Async test: <code>@pytest.mark.anyio</code> + <code>httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=...)</code>.</li><li><code>ASGITransport</code> lifespan'ni ishga tushirmaydi va lifespan holatini so'rovlarga uzatmaydi.</li><li>Lifespan holatiga tayangan ilova uchun — <code>asgi-lifespan</code> (<code>LifespanManager</code>) yoki <code>with TestClient(app)</code>.</li><li>Keyingi mavzu: sozlamalar va muhit o'zgaruvchilari (<code>pydantic-settings</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Async testni belgilaydigan pytest belgisi? (<code>@pytest.mark....</code>)"
+  },
+  {
+   "q": "httpx'da ilovaga tarmoqsiz so'rov yuboradigan transport klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Async test funksiyasida TestClient?",
+   "options": [
+    "Majburiy",
+    "Ishlatiladi",
+    "Faqat with bilan",
+    "Ishlatilmaydi — AsyncClient kerak"
+   ]
+  },
+  {
+   "q": "<code>base_url</code> nima uchun?",
+   "options": [
+    "CORS",
+    "Nisbiy yo'llar qo'shiladigan asos",
+    "Server manzili majburiy",
+    "Kesh"
+   ]
+  },
+  {
+   "q": "ASGITransport lifespan'ni?",
+   "options": [
+    "Xato beradi",
+    "Ishga tushirmaydi",
+    "Ikki marta",
+    "Ishga tushiradi"
+   ]
+  },
+  {
+   "q": "Lifespan holati kerak bo'lgan async test uchun?",
+   "options": [
+    "base_url",
+    "Hech narsa",
+    "raise_app_exceptions",
+    "LifespanManager (asgi-lifespan) yoki with TestClient"
+   ]
+  },
+  {
+   "q": "<code>raise_app_exceptions=False</code>?",
+   "options": [
+    "Lifespan yoqiladi",
+    "Xatolar yashiriladi",
+    "Tezlik",
+    "Ilova xatosi 500 javob bo'ladi"
+   ]
+  }
+ ]
+}

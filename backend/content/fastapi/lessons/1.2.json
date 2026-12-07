@@ -1,0 +1,62 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "Xatoni ishga tushirmasdan topish: mypy",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Imlo tekshiruvchi xatoni xatni yuborishingizdan <b>oldin</b> qizil chiziq bilan ko'rsatadi. mypy ham shunday — mijoz topmasidan oldin.</div>\n<p><code>mypy</code> kodni ishga tushirmaydi, faqat o'qiydi va tiplar mos kelishini tekshiradi. Uch xatosi bor faylni beramiz:</p>\n<p class=\"ex-title\">🧪 narx.py</p>\n<pre><span class=\"k\">def</span> chegirma(narx: <span class=\"t\">int</span>, foiz: <span class=\"t\">int</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> narx - narx * foiz // 100\n\n\n<span class=\"k\">def</span> xabar(nom: <span class=\"t\">str</span>, narx: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> nom + <span class=\"s\">\" narxi: \"</span> + narx\n\n\n<span class=\"k\">def</span> topish(nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span> | <span class=\"k\">None</span>:\n    baza = {<span class=\"s\">\"non\"</span>: <span class=\"s\">\"Yumshoq non\"</span>}\n    <span class=\"k\">return</span> baza.get(nom)\n\n\nchegirma(<span class=\"s\">\"5000\"</span>, 10)\n<span class=\"t\">print</span>(topish(<span class=\"s\">\"sut\"</span>).upper())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">return</span> nom + <span class=\"s\">\" narxi: \"</span> + narx</code></td><td>Matnga son qo'shib bo'lmaydi. Bu qator faqat <code>xabar</code> chaqirilganda portlardi — balki mijoz oldida.</td></tr><tr><td>14</td><td><code>chegirma(<span class=\"s\">\"5000\"</span>, 10)</code></td><td>Son o'rniga matn. Formadan kelgan qiymat bilan tez-tez bo'ladi.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(topish(<span class=\"s\">\"sut\"</span>).upper())</code></td><td><code>topish</code> hech narsa topmasa <code>None</code> qaytaradi; <code>None</code> da <code>upper</code> yo'q.</td></tr></tbody></table>\n<pre class=\"shell\">pip install mypy\nmypy narx.py</pre>\n<p class=\"ex-title\">🧪 mypy 2.4.1 javobi</p>\n<pre>narx.py:6: error: Unsupported operand types <span class=\"k\">for</span> + (<span class=\"s\">\"str\"</span> <span class=\"k\">and</span> <span class=\"s\">\"int\"</span>)  [operator]\nnarx.py:14: error: Argument 1 to <span class=\"s\">\"chegirma\"</span> has incompatible <span class=\"t\">type</span> <span class=\"s\">\"str\"</span>; expected <span class=\"s\">\"int\"</span>  [arg-<span class=\"t\">type</span>]\nnarx.py:15: error: Item <span class=\"s\">\"None\"</span> of <span class=\"s\">\"str | None\"</span> has no attribute <span class=\"s\">\"upper\"</span>  [union-attr]\nFound 3 errors <span class=\"k\">in</span> 1 file (checked 1 source file)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>narx.py:6: error: Unsupported operand types <span class=\"k\">for</span> + (<span class=\"s\">\"str\"</span> <span class=\"k\">and</span> <span class=\"s\">\"int\"</span>)  [operator]</code></td><td><code>fayl:qator</code> — aynan qayerda. Qavs ichidagi nom — xato turi, uni internetdan qidirish mumkin.</td></tr><tr><td>3</td><td><code>narx.py:15: error: Item <span class=\"s\">\"None\"</span> of <span class=\"s\">\"str | None\"</span> has no attribute <span class=\"s\">\"upper\"</span>  [union-attr]</code></td><td>Eng qimmatli topilma: \"None bo'lishi ham mumkin, tekshirmadingiz\".</td></tr></tbody></table>\n<p>Tuzatilgan variant. Uni mypy xatosiz qabul qiladi, biz esa ishga tushirib ham ko'ramiz:</p>\n<pre><span class=\"k\">def</span> chegirma(narx: <span class=\"t\">int</span>, foiz: <span class=\"t\">int</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> narx - narx * foiz // 100\n\n\n<span class=\"k\">def</span> xabar(nom: <span class=\"t\">str</span>, narx: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"s\">f\"{nom} narxi: {narx}\"</span>\n\n\n<span class=\"k\">def</span> topish(nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span> | <span class=\"k\">None</span>:\n    baza = {<span class=\"s\">\"non\"</span>: <span class=\"s\">\"Yumshoq non\"</span>}\n    <span class=\"k\">return</span> baza.get(nom)\n\n\n<span class=\"t\">print</span>(chegirma(5000, 10))\n<span class=\"t\">print</span>(xabar(<span class=\"s\">\"Non\"</span>, 5000))\ntopildi = topish(<span class=\"s\">\"sut\"</span>)\n<span class=\"k\">if</span> topildi <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n    <span class=\"t\">print</span>(topildi.upper())\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"topilmadi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">return</span> <span class=\"s\">f\"{nom} narxi: {narx}\"</span></code></td><td>f-string sonni matnga o'zi aylantiradi.</td></tr><tr><td>17</td><td><code><span class=\"k\">if</span> topildi <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:</code></td><td><code>None</code> ni ajratdik. Shundan keyin mypy <code>topildi</code> aniq matn ekanini biladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4500\nNon narxi: 5000\ntopilmadi</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Boshlanishiga muharrirdagi tekshiruv yetadi: PyCharm'da tayyor, VS Code'da Pylance kengaytmasida <code>typeCheckingMode</code> ni <code>basic</code> qiling. mypy'ni jamoaviy loyihada qo'shing.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.2\"><div class=\"card\"><b>🧪 Simulyator — xato qidiruvchi.</b> Kod variantini tanlang:\n<select id=\"ty2_c\" onchange=\"tpB()\"><option value=\"0\">name + \" is this old: \" + age</option><option value=\"1\">name + \" is this old: \" + str(age)</option><option value=\"2\">f\"{name} is this old: {age}\"</option><option value=\"3\">age + 1  (age: int)</option><option value=\"4\">name + 1  (name: str)</option></select>\n<pre id=\"ty2_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>mypy kodni ishga tushirmasdan tip xatolarini topadi.</li><li>Eng ko'p foydasi — unutilgan <code>None</code> tekshiruvi.</li><li>Muharrirlar ham xuddi shu ishni yozayotganda qiladi.</li><li>Keyingi dars: oddiy tiplar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>main.py</code> ni mypy bilan tekshirish buyrug'i?"
+  },
+  {
+   "q": "<code>str | None</code> qiymatni ishlatishdan oldin shart: <code>if x ____ None:</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "mypy kodni ishga tushiradimi?",
+   "options": [
+    "Yo'q, faqat o'qiydi",
+    "Faqat testlarni",
+    "Yarmini",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>nom + narx</code> (str va int)?",
+   "options": [
+    "None",
+    "Birlashadi",
+    "TypeError",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>d.get(\"yoq\")</code> nima qaytaradi?",
+   "options": [
+    "Bo'sh matn",
+    "None",
+    "0",
+    "Xato"
+   ]
+  },
+  {
+   "q": "mypy javobidagi <code>narx.py:15</code>?",
+   "options": [
+    "Fayl va qator",
+    "Port",
+    "Versiya",
+    "Xatolar soni"
+   ]
+  },
+  {
+   "q": "Muharrir tekshiruvi qachon ishlaydi?",
+   "options": [
+    "Ishga tushganda",
+    "Yozayotganda",
+    "Hech qachon",
+    "Serverda"
+   ]
+  }
+ ]
+}

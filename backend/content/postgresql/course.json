@@ -1,0 +1,490 @@
+{
+ "slug": "postgresql",
+ "topics": [
+  {
+   "id": 1,
+   "group": "1-qism: So'rov asoslari",
+   "title": "PostgreSQL, baza va SELECT",
+   "emoji": "🗄️",
+   "description": "PostgreSQL nima; baza, jadval, qator va ustun; psql va pgAdmin; maktab bazasi bilan tanishuv; SELECT, ustun tanlash, AS, hisoblangan ustun, numeric va DISTINCT.",
+   "lessons": [
+    {
+     "id": "1.1",
+     "title": "Baza, jadval va birinchi so'rov",
+     "quiz": 8,
+     "exercises": 2
+    },
+    {
+     "id": "1.2",
+     "title": "Ustun tanlash, AS va hisoblash",
+     "quiz": 8,
+     "exercises": 5
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Har jadvalni <code>SELECT *</code> bilan ko'rib chiqing va daftarga yozing: qaysi ustun nimani bildiradi, qayerda NULL bor.</p><p>2) O'qituvchilar uchun «Familiya I.» ko'rinishidagi ustun hosil qiling (yordam: <code>substr(ism, 1, 1)</code> — ismning birinchi harfi).</p><p>3) Har o'qituvchining maoshidan 12% soliq va qo'lga tegadigan summani hisoblaydigan so'rov yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 2,
+   "group": "1-qism: So'rov asoslari",
+   "title": "WHERE: qatorlarni filtrlash",
+   "emoji": "🔎",
+   "description": "Shart bo'yicha qatorlarni tanlash: taqqoslash operatorlari, matn va sana bilan solishtirish, AND, OR, NOT va qavslar.",
+   "lessons": [
+    {
+     "id": "2.1",
+     "title": "WHERE va taqqoslash operatorlari",
+     "quiz": 7,
+     "exercises": 4
+    },
+    {
+     "id": "2.2",
+     "title": "AND, OR, NOT va qavslar",
+     "quiz": 6,
+     "exercises": 3
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 2010–2012-yillarda tug'ilgan o'quvchilarni toping (sana bilan <code>&gt;=</code> va <code>&lt;</code> ishlating).</p><p>2) Maoshi 5,5 mln dan ko'p, lekin 7 mln dan kam bo'lgan va 2015-yildan keyin ishga kirgan o'qituvchilar.</p><p>3) Qavssiz va qavsli ikki so'rov yozing, natijasi farq qiladigan misol toping va farqini daftarga tushuntiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 3,
+   "group": "1-qism: So'rov asoslari",
+   "title": "ORDER BY va LIMIT: saralash va sahifalash",
+   "emoji": "↕️",
+   "description": "Natijani bir yoki bir nechta ustun bo'yicha saralash, ASC va DESC, LIMIT va OFFSET bilan «eng yaxshi N ta» va sahifalash.",
+   "lessons": [
+    {
+     "id": "3.1",
+     "title": "Saralash va eng yaxshi N ta",
+     "quiz": 8,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) O'quvchilarni sinf bo'yicha, sinf ichida familiya, familiya bir xil bo'lsa ism bo'yicha saralang.</p><p>2) Eng ko'p soat o'tiladigan fanni bitta so'rov bilan toping. Agar soatlar teng bo'lsa nima bo'ladi? Tartibni qanday barqaror qilasiz?</p><p>3) Telefoni bor o'quvchilarni 7 tadan sahifalaydigan uchta so'rov yozing (1-, 2-, 3-sahifa).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 4,
+   "group": "1-qism: So'rov asoslari",
+   "title": "LIKE, IN va BETWEEN",
+   "emoji": "🧩",
+   "description": "Matnni andoza bo'yicha qidirish (% va _), ro'yxatdan qiymat tanlash (IN), oraliq (BETWEEN) va ularning NOT shakllari.",
+   "lessons": [
+    {
+     "id": "4.1",
+     "title": "LIKE — andoza bo'yicha qidirish",
+     "quiz": 6,
+     "exercises": 5
+    },
+    {
+     "id": "4.2",
+     "title": "IN va BETWEEN",
+     "quiz": 6,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Ismida ikkita <code>a</code> harfi bor o'quvchilarni toping (<code>'%a%a%'</code>).</p><p>2) Kuzgi chorak (sentabr–oktabr) baholarini va ulardan faqat 2 va 3 baholarni chiqaring.</p><p>3) 4.2-dagi oxirgi mashq natijasini tekshiring: sinfi yo'q o'quvchi <code>NOT IN</code> natijasida bormi? Nima deb o'ylaysiz, nega?</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 5,
+   "group": "1-qism: So'rov asoslari",
+   "title": "NULL: qiymat yo'q bo'lsa",
+   "emoji": "∅",
+   "description": "NULL nima va nega u 0 ham, bo'sh matn ham emas; IS NULL, NULL bilan arifmetika va taqqoslash, COALESCE, NULLIF, concat, IS DISTINCT FROM va NOT IN tuzog'i.",
+   "lessons": [
+    {
+     "id": "5.1",
+     "title": "IS NULL, COALESCE va NULL tuzoqlari",
+     "quiz": 8,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Har jadvalda qaysi ustunlarda NULL bor? Har biri uchun <code>count(*)</code> va <code>IS NULL</code> bilan sanab chiqing.</p><p>2) O'quvchilar ro'yxatini chiqaring: telefoni bo'lmasa — «yo'q», sinfi bo'lmasa — «biriktirilmagan» yozilsin.</p><p>3) <code>WHERE telefon &lt;&gt; '+998901112233'</code> so'rovi telefoni NULL bo'lgan o'qituvchini qaytaradimi? Avval o'ylang, keyin tekshiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 6,
+   "group": "2-qism: Guruhlash va hisobot",
+   "title": "Agregat funksiyalar: COUNT, SUM, AVG, MIN, MAX",
+   "emoji": "🧮",
+   "description": "Ko'p qatordan bitta natija: sanash, yig'indi, o'rtacha, eng kichik va eng katta; COUNT(*) va COUNT(ustun) farqi, DISTINCT, FILTER, NULL, numeric va yaxlitlash.",
+   "lessons": [
+    {
+     "id": "6.1",
+     "title": "Ko'p qatordan bitta javob",
+     "quiz": 8,
+     "exercises": 5
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Bitta so'rov bilan: baholar soni, beshlar, to'rtlar va ikkilar soni (<code>FILTER</code> bilan).</p><p>2) O'qituvchilarning oylik maosh fondi va o'rtacha maoshini million so'mda, 1 xona aniqlikda chiqaring.</p><p>3) Eng yaxshi va eng yomon matematika bahosi, hamda matematikadan nechta 2 baho qo'yilganini toping.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  },
+  {
+   "id": 7,
+   "group": "2-qism: Guruhlash va hisobot",
+   "title": "GROUP BY va HAVING",
+   "emoji": "🗂️",
+   "description": "Qatorlarni guruhlarga bo'lib, har guruh uchun agregat hisoblash; bir nechta ustun bo'yicha guruhlash; HAVING bilan guruhlarni filtrlash va so'rovning bajarilish tartibi.",
+   "lessons": [
+    {
+     "id": "7.1",
+     "title": "GROUP BY — har guruh uchun hisob",
+     "quiz": 6,
+     "exercises": 4
+    },
+    {
+     "id": "7.2",
+     "title": "HAVING va bajarilish tartibi",
+     "quiz": 7,
+     "exercises": 4
+    }
+   ],
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Har sinf (<code>sinf_id</code>) bo'yicha o'quvchilar soni va eng katta (eng erta tug'ilgan) o'quvchining tug'ilgan sanasi.</p><p>2) Har o'quvchi uchun: baholar soni, o'rtacha baho, ikkilar soni (<code>count(*) FILTER (WHERE baho = 2)</code>). Faqat o'rtachasi 3,8 dan past o'quvchilarni qoldiring.</p><p>3) Oy bo'yicha baholar soni (yordam: <code>to_char(sana, 'YYYY-MM')</code> — <code>'2025-10'</code>). Qaysi oyda eng ko'p baho qo'yilgan?</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
+  }
+ ],
+ "extra_questions": {
+  "1": [
+   {
+    "q": "<code>SELECT DISTINCT shahar, jins</code> qanday takrorlarni olib tashlaydi?",
+    "options": [
+     "Faqat jins takrorini",
+     "Hech qanday",
+     "Ikkala ustuni bir xil qatorlarni",
+     "Faqat shahar takrorini"
+    ]
+   },
+   {
+    "q": "<code>SELECT 7 % 3</code> natijasi?",
+    "options": [
+     "0",
+     "2.33",
+     "1",
+     "2"
+    ]
+   },
+   {
+    "q": "SQL nimaning qisqartmasi?",
+    "options": [
+     "System Quick Language",
+     "Simple Query Logic",
+     "Standard Question List",
+     "Structured Query Language"
+    ]
+   },
+   {
+    "q": "<code>FROM</code> siz <code>SELECT 2 + 3</code> ishlaydimi?",
+    "options": [
+     "Yo'q, jadval shart",
+     "Ha, 5 qaytaradi",
+     "Faqat psql da",
+     "0 qaytaradi"
+    ]
+   },
+   {
+    "q": "<code>SELECT 1 / 3.0</code> PostgreSQL'da qaysi turda?",
+    "options": [
+     "numeric",
+     "text",
+     "boolean",
+     "integer"
+    ]
+   },
+   {
+    "q": "Ustun nomini qo'sh tirnoqda yozish mumkinmi: <code>SELECT \"ism\" FROM oquvchilar</code>?",
+    "options": [
+     "Ha, bu ustun nomi",
+     "Faqat jadval uchun",
+     "Yo'q, xato",
+     "Bu matn 'ism'"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "q": "<code>WHERE baho &gt; 3</code> qaysi baholarni qoldiradi?",
+    "options": [
+     "2 va 3",
+     "3, 4, 5",
+     "4 va 5",
+     "Faqat 5"
+    ]
+   },
+   {
+    "q": "<code>WHERE 1 = 1</code> nima qaytaradi?",
+    "options": [
+     "Barcha qatorlar",
+     "Birinchi qator",
+     "Xato",
+     "Hech narsa"
+    ]
+   },
+   {
+    "q": "<code>WHERE jins = 'A' OR jins = 'E'</code> bizning bazada?",
+    "options": [
+     "Hech kim",
+     "Faqat qizlar",
+     "Barcha o'quvchilar",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Sanani saqlash uchun eng to'g'ri tur?",
+    "options": [
+     "varchar",
+     "text",
+     "integer",
+     "date"
+    ]
+   },
+   {
+    "q": "<code>NOT NOT (baho = 5)</code> nimaga teng?",
+    "options": [
+     "Xato",
+     "baho &lt;&gt; 5",
+     "baho = 5",
+     "Hech narsa"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "q": "<code>ORDER BY 2</code> nimani bildiradi?",
+    "options": [
+     "Xato",
+     "SELECT dagi 2-ustun bo'yicha",
+     "2 marta saralash",
+     "2 qator"
+    ]
+   },
+   {
+    "q": "<code>LIMIT 0</code> nima qaytaradi?",
+    "options": [
+     "Hech qanday qator",
+     "Birinchi qator",
+     "Xato",
+     "Hammasi"
+    ]
+   },
+   {
+    "q": "Teng maoshli o'qituvchilar tartibi <code>ORDER BY maosh</code> da?",
+    "options": [
+     "Xato",
+     "id bo'yicha",
+     "Familiya bo'yicha",
+     "Kafolatlanmagan"
+    ]
+   },
+   {
+    "q": "Kamayish tartibi kalit so'zi?",
+    "options": [
+     "REVERSE",
+     "DOWN",
+     "MINUS",
+     "DESC"
+    ]
+   },
+   {
+    "q": "<code>LIMIT 3</code> ning standart SQL'dagi yozuvi?",
+    "options": [
+     "FETCH FIRST 3 ROWS ONLY",
+     "ROWNUM &lt;= 3",
+     "FIRST 3",
+     "TOP 3"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "q": "<code>LIKE '%'</code> qaysi qatorlarni topadi?",
+    "options": [
+     "NULL bo'lmagan barcha qiymatlarni",
+     "Faqat bo'sh matnni",
+     "Hech narsa",
+     "Faqat % belgisini"
+    ]
+   },
+   {
+    "q": "<code>'S__'</code> andozasi nechta harfli so'zlarga mos?",
+    "options": [
+     "Istalgan",
+     "4",
+     "3",
+     "2"
+    ]
+   },
+   {
+    "q": "<code>IN ()</code> bo'sh ro'yxat?",
+    "options": [
+     "Hammasi",
+     "Xato yoki hech narsa — ishlatmang",
+     "Birinchi qator",
+     "NULL"
+    ]
+   },
+   {
+    "q": "<code>BETWEEN</code> matnlar uchun ishlaydimi?",
+    "options": [
+     "Faqat sonlar",
+     "Ha, alifbo tartibida",
+     "Faqat PostgreSQL'da",
+     "Yo'q"
+    ]
+   },
+   {
+    "q": "Familiyasi 'ov' yoki 'ova' bilan tugaydiganlar?",
+    "options": [
+     "LIKE '%ov' OR LIKE '%ova'",
+     "= '%ov'",
+     "IN ('ov', 'ova')",
+     "LIKE '%ov%' har doim"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "q": "<code>NULL = NULL</code> natijasi?",
+    "options": [
+     "Xato",
+     "Yolg'on",
+     "Rost",
+     "NULL"
+    ]
+   },
+   {
+    "q": "<code>'' IS NULL</code> (bo'sh matn) PostgreSQL'da?",
+    "options": [
+     "Yolg'on",
+     "Xato",
+     "NULL",
+     "Rost"
+    ]
+   },
+   {
+    "q": "<code>NULL IS DISTINCT FROM NULL</code>?",
+    "options": [
+     "false",
+     "Xato",
+     "NULL",
+     "true"
+    ]
+   },
+   {
+    "q": "<code>coalesce(telefon, 'yo''q')</code> jadvaldagi qiymatni o'zgartiradimi?",
+    "options": [
+     "Faqat NULL larni",
+     "Xato",
+     "Ha",
+     "Yo'q, faqat natijada"
+    ]
+   },
+   {
+    "q": "WHERE qaysi qatorlarni o'tkazadi?",
+    "options": [
+     "Hammasini",
+     "Rost va NULL ni",
+     "Yolg'on bo'lmaganlarni",
+     "Faqat shart rost bo'lganlarni"
+    ]
+   },
+   {
+    "q": "<code>'Ali' || NULL</code>?",
+    "options": [
+     "Xato",
+     "NULL",
+     "'AliNULL'",
+     "'Ali'"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "q": "<code>min('Ali', 'Vali')</code> kabi matnlar uchun min ishlaydimi?",
+    "options": [
+     "Yo'q",
+     "Xato",
+     "Ha, alifbo bo'yicha",
+     "Faqat sonlar"
+    ]
+   },
+   {
+    "q": "<code>count(1)</code> nimani sanaydi?",
+    "options": [
+     "Barcha qatorlarni (count(*) kabi)",
+     "Birinchi ustunni",
+     "Xato",
+     "Faqat 1 larni"
+    ]
+   },
+   {
+    "q": "Agregatli SELECT necha qator qaytaradi (GROUP BY siz)?",
+    "options": [
+     "Bitta",
+     "Nol",
+     "Ikki",
+     "Jadvaldagi qatorlar soni"
+    ]
+   },
+   {
+    "q": "<code>sum(baho)</code> va <code>count(baho)</code> dan o'rtacha?",
+    "options": [
+     "avg(count)",
+     "sum(baho) / count(baho) har doim to'g'ri",
+     "sum(baho) * 1.0 / count(baho)",
+     "sum / 2"
+    ]
+   },
+   {
+    "q": "<code>max(sana)</code> <code>date</code> ustunida nima qaytaradi?",
+    "options": [
+     "Eng erta sana",
+     "Sanalar soni",
+     "Eng kech sana",
+     "Xato beradi"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "q": "<code>GROUP BY</code> bilan <code>DISTINCT</code> ning o'xshashligi?",
+    "options": [
+     "DISTINCT sanaydi",
+     "Hech qanday",
+     "GROUP BY saralaydi",
+     "SELECT shahar FROM … GROUP BY shahar = SELECT DISTINCT shahar"
+    ]
+   },
+   {
+    "q": "GROUP BY natijasi avtomatik saralanadimi?",
+    "options": [
+     "Teskari tartibda",
+     "Kafolatlanmagan — ORDER BY yozing",
+     "Ha, doim",
+     "Faqat sonlar"
+    ]
+   },
+   {
+    "q": "<code>HAVING avg(baho) &gt; 4</code> va <code>WHERE baho &gt; 4</code> farqi?",
+    "options": [
+     "Biri guruh o'rtachasi, biri har baho",
+     "Farqi yo'q",
+     "Ikkalasi xato",
+     "WHERE sekinroq"
+    ]
+   },
+   {
+    "q": "Bitta so'rovda WHERE, GROUP BY va HAVING bo'lishi mumkinmi?",
+    "options": [
+     "Yo'q",
+     "Faqat ikkitasi",
+     "Ha",
+     "Faqat PostgreSQL'da"
+    ]
+   },
+   {
+    "q": "Bajarilish tartibida birinchi?",
+    "options": [
+     "ORDER BY",
+     "FROM",
+     "SELECT",
+     "WHERE"
+    ]
+   }
+  ]
+ }
+}

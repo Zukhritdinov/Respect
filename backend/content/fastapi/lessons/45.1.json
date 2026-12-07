@@ -1,0 +1,65 @@
+{
+ "id": "45.1",
+ "topic": 45,
+ "title": "EventSourceResponse: brauzerga jonli xabarlar",
+ "html": "<p>Bildirishnomalar, buyurtma holati, jonli natijalar — server o'zi brauzerga xabar yuborishi kerak. Brauzer har soniyada so'rov yuborib turishi isrof. <b>Server-Sent Events</b> (SSE) — bitta uzoq HTTP ulanish orqali server xabarlarni ketma-ket yuboradi, brauzerda esa ularni tayyor <code>EventSource</code> obyekti qabul qiladi. FastAPI'da endpoint <code>response_class=EventSourceResponse</code> bilan <code>yield</code> qiladi:</p>\n<pre><span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> AsyncIterable\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.sse <span class=\"k\">import</span> EventSourceResponse\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Holat(BaseModel):\n    buyurtma: <span class=\"t\">int</span>\n    bosqich: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/buyurtma/7/holat\"</span>, response_class=EventSourceResponse)\n<span class=\"k\">async</span> <span class=\"k\">def</span> holat() -&gt; AsyncIterable[Holat]:\n    <span class=\"k\">for</span> bosqich <span class=\"k\">in</span> [<span class=\"s\">\"qabul qilindi\"</span>, <span class=\"s\">\"tayyorlanmoqda\"</span>, <span class=\"s\">\"yo'lda\"</span>]:\n        <span class=\"k\">yield</span> Holat(buyurtma=7, bosqich=bosqich)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">from</span> fastapi.sse <span class=\"k\">import</span> EventSourceResponse</code></td><td><code>EventSourceResponse</code> — <code>fastapi.sse</code> modulidan. U javob turini <code>text/event-stream</code> qilib belgilaydi.</td></tr><tr><td>15</td><td><code>@app.get(<span class=\"s\">\"/buyurtma/7/holat\"</span>, response_class=EventSourceResponse)</code></td><td><code>response_class=EventSourceResponse</code> — JSON Lines (44-mavzu) o'rniga SSE formatida oqim.</td></tr><tr><td>16</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> holat() -&gt; AsyncIterable[Holat]:</code></td><td>Tur izohi <code>AsyncIterable[Holat]</code> — har xabar <code>Holat</code> sifatida tekshiriladi.</td></tr><tr><td>18</td><td><code><span class=\"k\">yield</span> Holat(buyurtma=7, bosqich=bosqich)</code></td><td>Har <code>yield</code> — bitta hodisa. Haqiqiy loyihada bu yerda navbatdan (Redis, baza) yangi holat kutiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /buyurtma/7/holat\n← 200\n  content-type: text/event-stream; charset=utf-8\n  cache-control: no-cache\ndata: {\"buyurtma\":7,\"bosqich\":\"qabul qilindi\"}\n\ndata: {\"buyurtma\":7,\"bosqich\":\"tayyorlanmoqda\"}\n\ndata: {\"buyurtma\":7,\"bosqich\":\"yo'lda\"}</pre></details>\n<p>SSE formati — oddiy matn: har hodisa <code>data: ...</code> qatori va undan keyin <b>bo'sh qator</b> bilan tugaydi. Model JSON'ga aylantirilib <code>data:</code> ga yozildi. FastAPI yana <code>Cache-Control: no-cache</code> header'ini qo'ydi — oraliq serverlar oqimni keshlab qo'ymasligi uchun.</p>\n<p>Brauzerda bu oqim bir necha qator JavaScript bilan o'qiladi (ulanish uzilsa, <code>EventSource</code> o'zi qayta ulanadi):</p>\n<pre class=\"shell\">const manba = new EventSource(\"/buyurtma/7/holat\");\nmanba.onmessage = (hodisa) =&gt; {\n  const holat = JSON.parse(hodisa.data);\n  console.log(holat.bosqich);\n};</pre>\n<table><thead><tr><th></th><th>JSON Lines (44)</th><th>SSE (45)</th></tr></thead><tbody><tr><td>Kim o'qiydi</td><td>Dastur, skript, boshqa server</td><td>Brauzer (<code>EventSource</code>)</td></tr><tr><td>Content-Type</td><td><code>application/jsonl</code></td><td><code>text/event-stream</code></td></tr><tr><td>Format</td><td>Har qatorda JSON</td><td><code>data: ...</code> + bo'sh qator</td></tr><tr><td>Qayta ulanish</td><td>Qo'lda</td><td>Brauzer avtomatik</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"45.1\"><div class=\"card\"><b>🧪 Simulyator — SSE \"sim\"ida nima ketadi?</b> (SSE standartidagi format; haqiqiy chiqish shu ko'rinishga mos)\n<input id=\"e1e\" value=\"item_update\" style=\"width:100px\" placeholder=\"event\" oninput=\"seA()\"> <input id=\"e1i\" value=\"1\" style=\"width:40px\" placeholder=\"id\" oninput=\"seA()\"> <input id=\"e1r\" value=\"5000\" style=\"width:60px\" placeholder=\"retry\" oninput=\"seA()\"> <input id=\"e1c\" value=\"\" style=\"width:130px\" placeholder=\"comment\" oninput=\"seA()\">\n<input id=\"e1d\" value='{\"name\": \"Plumbus\", \"price\": 32.99}' style=\"width:100%;margin:6px 0\" oninput=\"seA()\">\n<label><input type=\"radio\" name=\"e1m\" value=\"data\" checked onchange=\"seA()\"> data (JSON)</label> <label><input type=\"radio\" name=\"e1m\" value=\"raw\" onchange=\"seA()\"> raw_data (matn)</label>\n<pre id=\"e1o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>SSE — serverdan brauzerga bir tomonlama jonli oqim.</li><li><code>@app.get(..., response_class=EventSourceResponse)</code> + <code>yield</code>.</li><li>Format: <code>data: &lt;JSON&gt;</code> va bo'sh qator; <code>Cache-Control: no-cache</code> avtomatik.</li><li>Brauzerda: <code>new EventSource(url)</code> va <code>onmessage</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "SSE javobining Content-Type qiymati?"
+  },
+  {
+   "q": "SSE uchun endpoint'ga beriladigan javob klassi?"
+  },
+  {
+   "q": "Brauzerda SSE oqimini o'qiydigan JavaScript obyekti?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SSE qaysi yo'nalishda?",
+   "options": [
+    "Serverlar orasida",
+    "Serverdan brauzerga",
+    "Brauzerdan serverga",
+    "Ikki tomonlama"
+   ]
+  },
+  {
+   "q": "Har SSE hodisasi nima bilan tugaydi?",
+   "options": [
+    "EOF",
+    "Nuqta-vergul",
+    "<code>}</code>",
+    "Bo'sh qator"
+   ]
+  },
+  {
+   "q": "Model yield qilinsa <code>data:</code> da?",
+   "options": [
+    "repr()",
+    "JSON",
+    "Pickle",
+    "XML"
+   ]
+  },
+  {
+   "q": "Ulanish uzilsa brauzer?",
+   "options": [
+    "Hech narsa",
+    "Avtomatik qayta ulanadi",
+    "Sahifani yangilaydi",
+    "Xato beradi va to'xtaydi"
+   ]
+  },
+  {
+   "q": "Nega <code>Cache-Control: no-cache</code>?",
+   "options": [
+    "CORS uchun",
+    "Oraliq serverlar oqimni keshlamasligi uchun",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  }
+ ]
+}

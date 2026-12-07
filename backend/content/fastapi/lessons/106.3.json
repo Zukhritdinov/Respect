@@ -1,0 +1,62 @@
+{
+ "id": "106.3",
+ "topic": 106,
+ "title": "Qarzga olish: oxirgi nusxani ikki kishi olmasin",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Do'konda oxirgi non. Ikki kishi bir vaqtda javonga qarab \"bor ekan\" deydi va ikkalasi ham pul to'laydi. Muammo qarash bilan olish <b>orasidagi</b> vaqtda.</div>\n<p>Qarz berish — ikki amal: <code>copies_available</code> ni kamaytirish va <code>loan</code> qatorini qo'shish. Ikkalasi bitta <b>tranzaksiya</b>da bo'lishi kerak: yo ikkalasi, yo hech biri. Lekin bu yetarli emas. Odatiy kodni ikki oqimda bir vaqtda ishga tushiramiz (to'siq ularni aynan xavfli joyda uchrashtiradi):</p>\n<pre><span class=\"k\">import</span> threading\n\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, func, select, update\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    copies_available: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> Loan(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    borrower: <span class=\"t\">str</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite:///kutubxona.db\"</span>)\ntosiq = threading.Barrier(2)\n\n\n<span class=\"k\">def</span> sodda(kim: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        book = s.get(Book, 1)\n        <span class=\"k\">if</span> book.copies_available &lt; 1:\n            <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n        tosiq.wait()\n        book.copies_available -= 1\n        s.add(Loan(borrower=kim))\n        s.commit()\n        <span class=\"k\">return</span> <span class=\"s\">\"201\"</span>\n\n\n<span class=\"k\">def</span> atomik(kim: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        tosiq.wait()\n        r = s.<span class=\"t\">exec</span>(update(Book).where(Book.<span class=\"t\">id</span> == 1, Book.copies_available &gt; 0).values(copies_available=Book.copies_available - 1))\n        <span class=\"k\">if</span> r.rowcount == 0:\n            <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n        s.add(Loan(borrower=kim))\n        s.commit()\n        <span class=\"k\">return</span> <span class=\"s\">\"201\"</span>\n\n\n<span class=\"k\">for</span> usul <span class=\"k\">in</span> [sodda, atomik]:\n    SQLModel.metadata.drop_all(engine)\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.add(Book(<span class=\"t\">id</span>=1, copies_available=1))\n        s.commit()\n    natija = []\n    oqimlar = [threading.Thread(target=<span class=\"k\">lambda</span> k=k: natija.append(usul(k))) <span class=\"k\">for</span> k <span class=\"k\">in</span> [<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Vali\"</span>]]\n    [o.start() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    [o.join() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{usul.__name__}: javoblar={sorted(natija)} qoldi={s.get(Book, 1).copies_available} qarzlar={s.exec(select(func.count()).select_from(Loan)).one()}\"</span>)\nengine.dispose()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>23</td><td><code><span class=\"k\">if</span> book.copies_available &lt; 1:</code></td><td>Tekshiruv: \"bormi?\" — ikkala oqim ham 1 ta nusxani ko'rdi.</td></tr><tr><td>25</td><td><code>tosiq.wait()</code></td><td>Xavfli oraliq. Haqiqiy hayotda uni tasodif yaratadi, biz esa to'siq bilan.</td></tr><tr><td>26</td><td><code>book.copies_available -= 1</code></td><td>Ikkalasi ham 1 − 1 = 0 deb yozdi. Bitta kitob <b>ikki kishiga</b> berildi, hisob esa joyida ko'rinadi!</td></tr><tr><td>35</td><td><code>r = s.<span class=\"t\">exec</span>(update(Book).where(Book.<span class=\"t\">id</span> == 1, Book.copies_available &gt; 0).values(copies_available=Book.copies_available - 1))</code></td><td>Tekshiruv va kamaytirish <b>bitta buyruqda</b>. Baza qatorni qulflaydi: ikkinchisi yangi qiymatni (0) ko'radi.</td></tr><tr><td>36</td><td><code><span class=\"k\">if</span> r.rowcount == 0:</code></td><td><code>rowcount</code> — nechta qator o'zgardi. 0 bo'lsa — nusxa qolmagan, 409.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sodda: javoblar=['201', '201'] qoldi=0 qarzlar=2\natomik: javoblar=['201', '409'] qoldi=0 qarzlar=1</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Qoida: <b>\"o'qi → tekshir → yoz\"</b> ko'rinsa, o'rtaga boshqa so'rov tushishi mumkin. Shartni <code>UPDATE ... WHERE</code> ichiga olib kiring. Pul, joy, chipta, ombor — hammasida shu.</div>\n<p>Qaytarishda ham xuddi shu: tugma ikki marta bosilsa, nusxalar soni ikki marta oshmasligi kerak. Shart — <code>returned_at IS NULL</code>. O'chirishda esa: \"hamma nusxa joyida\" bo'lsagina o'chirish. Yakuniy kodda (106.5) uchala joy ham shunday yozilgan:</p>\n<table><thead><tr><th>Amal</th><th>Shart <code>WHERE</code> ichida</th><th>0 qator o'zgarsa</th></tr></thead><tbody><tr><td>Olish</td><td><code>copies_available &gt; 0</code></td><td>409 barcha nusxalar band</td></tr><tr><td>Qaytarish</td><td><code>returned_at IS NULL</code></td><td>409 allaqachon qaytarilgan</td></tr><tr><td>O'chirish</td><td><code>copies_available = copies_total</code></td><td>409 kitob qarzda</td></tr></tbody></table>\n<h3>Ikkinchi qator yozilmasa-chi?</h3>\n<pre><span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select, update\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    copies_available: <span class=\"t\">int</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    s.add(Book(<span class=\"t\">id</span>=1, copies_available=5))\n    s.commit()\n\n<span class=\"k\">try</span>:\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.<span class=\"t\">exec</span>(update(Book).values(copies_available=Book.copies_available - 1))\n        <span class=\"t\">print</span>(<span class=\"s\">\"tranzaksiya ichida:\"</span>, s.<span class=\"t\">exec</span>(select(Book.copies_available)).one())\n        <span class=\"k\">raise</span> <span class=\"t\">RuntimeError</span>(<span class=\"s\">\"loan yozilayotganda server xatosi\"</span>)\n<span class=\"k\">except</span> <span class=\"t\">RuntimeError</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"xato:\"</span>, e)\n\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    <span class=\"t\">print</span>(<span class=\"s\">\"bazada:\"</span>, s.<span class=\"t\">exec</span>(select(Book.copies_available)).one())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>17</td><td><code>s.<span class=\"t\">exec</span>(update(Book).values(copies_available=Book.copies_available - 1))</code></td><td>Kamaytirildi, lekin hali <code>commit</code> yo'q — faqat shu sessiya ko'radi.</td></tr><tr><td>20</td><td><code><span class=\"k\">except</span> <span class=\"t\">RuntimeError</span> <span class=\"k\">as</span> e:</code></td><td><code>with</code> blokidan xato bilan chiqilsa, sessiya yopiladi va saqlanmagan o'zgarishlar <b>qaytariladi</b>.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bazada:\"</span>, s.<span class=\"t\">exec</span>(select(Book.copies_available)).one())</code></td><td>Nusxa yo'qolmadi. Shuning uchun ikki amal o'rtasida <code>commit()</code> qilmang — oxirida bitta.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tranzaksiya ichida: 4\nxato: loan yozilayotganda server xatosi\nbazada: 5</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"106.8\"><div id=\"lc8\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bog'liq amallar — bitta tranzaksiya, oxirida bitta <code>commit</code>.</li><li>\"O'qi → tekshir → yoz\" xavfli; shartni <code>UPDATE ... WHERE</code> ga kiriting.</li><li><code>rowcount == 0</code> — shart bajarilmadi → 409.</li><li>Keyingi dars: ro'yxatlar, N+1 va vaqt.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Nechta qator o'zgarganini aytuvchi natija atributi?"
+  },
+  {
+   "q": "Nusxa qolmaganda mos status kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Poyga (race) qayerda paydo bo'ladi?",
+   "options": [
+    "Faqat GET'da",
+    "Faqat SQLite'da",
+    "commit'dan keyin",
+    "Tekshirish va yozish orasida"
+   ]
+  },
+  {
+   "q": "Tranzaksiyaning o'zi poygani to'xtatadimi (bu misolda)?",
+   "options": [
+    "Yo'q",
+    "Faqat rollback bilan",
+    "Faqat commit bilan",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Atomik yechim?",
+   "options": [
+    "try/except",
+    "UPDATE ... WHERE shart",
+    "time.sleep",
+    "Ikki marta o'qish"
+   ]
+  },
+  {
+   "q": "Ikki amal orasida <code>commit</code> xavfi?",
+   "options": [
+    "Qulf",
+    "Birinchisi yozilib, ikkinchisi yo'qolishi",
+    "Sekinlik",
+    "Xavf yo'q"
+   ]
+  },
+  {
+   "q": "Qaytarish tugmasi ikki marta bosildi. To'g'ri javob?",
+   "options": [
+    "500",
+    "404, 404",
+    "200, 200",
+    "200, keyin 409"
+   ]
+  }
+ ]
+}

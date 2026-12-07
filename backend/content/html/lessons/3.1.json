@@ -1,0 +1,56 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Havolalar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> a elementi bilan boshqa sahifa, sahifa ichidagi joy, email va telefonga havola qilish; mutlaq va nisbiy yo'llar, target va rel atributlarini bilish.</p>\n<div class=\"theory\"><p>Havola (link) — vebni \"veb\" qiladigan narsa: sahifalarni bir-biriga bog'laydi. Havola <code>&lt;a&gt;</code> (anchor — \"langar\") elementi bilan yoziladi, manzil <code>href</code> atributida.</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"https://developer.mozilla.org\"</span><span class=\"k\">&gt;</span>MDN sayti<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span></pre>\n<p><code>&lt;a&gt;</code> ichidagi matn — foydalanuvchi bosadigan qism. U <strong>aniq</strong> bo'lsin: \"bu yerni bosing\" emas, \"HTML kursi dasturi\".</p>\n<h2>Mutlaq va nisbiy manzil</h2>\n<ul><li><strong>Mutlaq</strong> (absolute) — to'liq manzil, protokol bilan: <code>https://respect.uz/kurslar</code>. Boshqa saytlarga havola uchun.</li><li><strong>Nisbiy</strong> (relative) — joriy faylga nisbatan yo'l. O'z saytingiz ichida:</li></ul>\n<div class=\"table-wrap\"><table><thead><tr><th>Yozuv</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>about.html</code></td><td>shu papkadagi fayl</td></tr><tr><td><code>kurslar/html.html</code></td><td>ichki papkadagi fayl</td></tr><tr><td><code>../index.html</code></td><td>bir papka yuqoridagi fayl</td></tr><tr><td><code>/kontakt.html</code></td><td>sayt ildizidan boshlab</td></tr></tbody></table></div>\n<h2>Sahifa ichidagi havola</h2>\n<p>Elementga <code>id</code> bering va havolada <code>#id</code> yozing — bosilganda sahifa shu joyga aylanadi. Uzun sahifalarda mundarija uchun qulay.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;&lt;a href=\\&quot;#xulosa\\&quot;&gt;Xulosaga o&#x27;tish ↓&lt;/a&gt;&lt;/p&gt;\\n&lt;p style=\\&quot;height:300px\\&quot;&gt;Uzun matn... (pastga aylantiring yoki havolani bosing)&lt;/p&gt;\\n&lt;h2 id=\\&quot;xulosa\\&quot;&gt;Xulosa&lt;/h2&gt;\\n&lt;p&gt;Siz shu yerga keldingiz!&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 220, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Email va telefon</h2>\n<pre class=\"code-html\"><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"mailto:info@respect.uz\"</span><span class=\"k\">&gt;</span>Bizga yozing<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"tel:+998901234567\"</span><span class=\"k\">&gt;</span>+998 90 123 45 67<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span></pre>\n<p><code>mailto:</code> pochta dasturini, <code>tel:</code> telefonda qo'ng'iroqni ochadi.</p>\n<h2>target va rel</h2>\n<p><code>target=\"_blank\"</code> — havolani <strong>yangi varaqda</strong> ochadi. Tashqi saytlar uchun ko'pincha <code>rel=\"noopener\"</code> ham qo'shiladi: yangi sahifa sizning sahifangizni boshqara olmasin.</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;a</span> <span class=\"t\">href</span>=<span class=\"s\">\"https://developer.mozilla.org\"</span> <span class=\"t\">target</span>=<span class=\"s\">\"_blank\"</span> <span class=\"t\">rel</span>=<span class=\"s\">\"noopener\"</span><span class=\"k\">&gt;</span>MDN (yangi varaqda)<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span></pre>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Ehtiyot bo'ling</div><p>Har havolani yangi varaqda ochavermang — foydalanuvchi \"Orqaga\" tugmasidan foydalana olmay qoladi. Odatda faqat tashqi saytlar yoki ish paytida yo'qotmaslik kerak bo'lgan sahifalar uchun.</p></div>\n<h2>download</h2>\n<p><code>download</code> atributi bilan havola faylni ochish o'rniga <strong>yuklab oladi</strong>: <code>&lt;a href=\"dastur.pdf\" download&gt;Dasturni yuklab olish&lt;/a&gt;</code>.</p>\n<h2>Havola ichida boshqa elementlar</h2>\n<p><code>&lt;a&gt;</code> ichida rasm yoki butun kartochka bo'lishi mumkin — u holda hamma qism bosiladigan bo'ladi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;a href=\\&quot;https://developer.mozilla.org/ru/docs/Web/HTML\\&quot; title=\\&quot;MDN dagi HTML bo&#x27;limi\\&quot;&gt;HTML qo&#x27;llanmasi&lt;/a&gt; ·\\n&lt;a href=\\&quot;mailto:info@example.com\\&quot;&gt;Email&lt;/a&gt; ·\\n&lt;a href=\\&quot;tel:+998901234567\\&quot;&gt;Qo&#x27;ng&#x27;iroq&lt;/a&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 150, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Tashqi havola</p><div class=\"task-q\"><p>Havola <code>https://developer.mozilla.org</code> ga olib borsin va yangi varaqda ochilsin (<code>target=\"_blank\"</code>, <code>rel=\"noopener\"</code>).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;a&gt;MDN Web Docs&lt;/a&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;a&quot;, &quot;@attr:href&quot;, &quot;=https://developer.mozilla.org&quot;], [&quot;a&quot;, &quot;@attr:target&quot;, &quot;=_blank&quot;], [&quot;a&quot;, &quot;@attr:rel&quot;, &quot;~noopener&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;a href=\\&quot;https://developer.mozilla.org\\&quot; target=\\&quot;_blank\\&quot; rel=\\&quot;noopener\\&quot;&gt;MDN Web Docs&lt;/a&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Mundarija</p><div class=\"task-q\"><p>Birinchi havola \"Narxlar\" sarlavhasiga olib borsin: sarlavhaga <code>id=\"narxlar\"</code> bering va havolaning <code>href</code> ini <code>#narxlar</code> qiling.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;a href=\\&quot;\\&quot;&gt;Narxlarga o&#x27;tish&lt;/a&gt;\\n&lt;h2&gt;Narxlar&lt;/h2&gt;\\n&lt;p&gt;Oyiga 300 000 so&#x27;m.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;a&quot;, &quot;@attr:href&quot;, &quot;=#narxlar&quot;], [&quot;h2&quot;, &quot;@attr:id&quot;, &quot;=narxlar&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;a href=\\&quot;#narxlar\\&quot;&gt;Narxlarga o&#x27;tish&lt;/a&gt;\\n&lt;h2 id=\\&quot;narxlar\\&quot;&gt;Narxlar&lt;/h2&gt;\\n&lt;p&gt;Oyiga 300 000 so&#x27;m.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Aloqa bloki</p><div class=\"task-q\"><p>Sayt pastidagi \"Aloqa\" blokini yasaymiz.</p><ol class=\"steps\"><li><p>Email havolasi: <code>href=\"mailto:info@respect.uz\"</code>, matni <strong>info@respect.uz</strong>.</p></li><li><p>Telefon havolasi: <code>href=\"tel:+998901234567\"</code>.</p></li><li><p>Telegram kanaliga tashqi havola qo'shing (<code>https://t.me/...</code>), u yangi varaqda ochilsin.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h2&gt;Aloqa&lt;/h2&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;a[href^=\\&quot;mailto:\\&quot;]&quot;, &quot;@attr:href&quot;, &quot;=mailto:info@respect.uz&quot;]], [[&quot;a[href^=\\&quot;tel:\\&quot;]&quot;, &quot;@attr:href&quot;, &quot;=tel:+998901234567&quot;]], [[&quot;a[href^=\\&quot;https://t.me/\\&quot;]&quot;, &quot;@attr:target&quot;, &quot;=_blank&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h2&gt;Aloqa&lt;/h2&gt;\\n&lt;p&gt;&lt;a href=\\&quot;mailto:info@respect.uz\\&quot;&gt;info@respect.uz&lt;/a&gt;&lt;/p&gt;\\n&lt;p&gt;&lt;a href=\\&quot;tel:+998901234567\\&quot;&gt;+998 90 123 45 67&lt;/a&gt;&lt;/p&gt;\\n&lt;p&gt;&lt;a href=\\&quot;https://t.me/respect_uz\\&quot; target=\\&quot;_blank\\&quot; rel=\\&quot;noopener\\&quot;&gt;Telegram kanalimiz&lt;/a&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Creating_links\" target=\"_blank\" rel=\"noopener\">Creating links</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/a\" target=\"_blank\" rel=\"noopener\">a</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Attributes/rel\" target=\"_blank\" rel=\"noopener\">rel</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Havola manzili qaysi atributda yoziladi?</p>",
+   "options": [
+    "<code>href</code>",
+    "<code>src</code>",
+    "<code>link</code>",
+    "<code>url</code>"
+   ]
+  },
+  {
+   "q": "<p>Sahifa ichidagi <code>id=\"top\"</code> elementiga havola qanday yoziladi?</p>",
+   "options": [
+    "<code>href=\"#top\"</code>",
+    "<code>href=\".top\"</code>",
+    "<code>href=\"id:top\"</code>",
+    "<code>href=\"top\"</code>"
+   ]
+  },
+  {
+   "q": "<p><code>target=\"_blank\"</code> nima qiladi?</p>",
+   "options": [
+    "Faylni yuklab oladi",
+    "Havolani o'chiradi",
+    "Havolani yangi varaqda ochadi",
+    "Havolani yashiradi"
+   ]
+  },
+  {
+   "q": "<p><code>../index.html</code> qanday yo'l?</p>",
+   "options": [
+    "Ichki papkadagi fayl",
+    "Shu papkadagi fayl",
+    "Boshqa sayt",
+    "Bir papka yuqoridagi fayl"
+   ]
+  },
+  {
+   "q": "<p>Email havolasi qanday boshlanadi?</p>",
+   "options": [
+    "<code>mailto:</code>",
+    "<code>https://mail</code>",
+    "<code>email:</code>",
+    "<code>tel:</code>"
+   ]
+  }
+ ],
+ "source": "06-havolalar"
+}

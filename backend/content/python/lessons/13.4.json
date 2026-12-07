@@ -1,0 +1,83 @@
+{
+ "id": "13.4",
+ "topic": 13,
+ "title": "Docstring, tur izohlari va yaxshi funksiya",
+ "html": "<h2>Docstring — funksiya hujjati</h2>\n<pre><span class=\"k\">def</span> bmi(vazn, boy):\n    <span class=\"s\">\"\"\"Tana massasi indeksini qaytaradi.\n\n    vazn — kilogrammda, boy — metrda.\n    \"\"\"</span>\n    <span class=\"k\">return</span> <span class=\"t\">round</span>(vazn / boy ** 2, 1)\n\n\n<span class=\"t\">print</span>(bmi(60, 1.7))\n<span class=\"t\">print</span>(bmi.<span class=\"t\">__doc__</span>.splitlines()[0])\n<span class=\"t\">print</span>(bmi.<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>\"\"\"Tana massasi indeksini qaytaradi.</code></td><td>Tananing birinchi qatoridagi uch qo'shtirnoqli matn — <b>docstring</b>. <b>Nima</b> qilishini yozing, <b>qanday</b> qilishini emas.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(bmi.<span class=\"t\">__doc__</span>.splitlines()[0])</code></td><td>Matn funksiyada saqlanadi: <code>help(bmi)</code> va muharrirdagi maslahat oynasi shuni ko'rsatadi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(bmi.<span class=\"t\">__name__</span>)</code></td><td>Funksiya o'z nomini ham biladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">20.8\nTana massasi indeksini qaytaradi.\nbmi</pre></details>\n<h2>Tur izohlari</h2>\n<pre><span class=\"k\">def</span> chegirma(narx: <span class=\"t\">int</span>, foiz: <span class=\"t\">int</span> = 10) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> narx * (100 - foiz) // 100\n\n\n<span class=\"k\">def</span> salom(ism: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"s\">f\"Salom, {ism or 'mehmon'}!\"</span>\n\n\n<span class=\"t\">print</span>(chegirma(20000), salom(), salom(<span class=\"s\">\"Lola\"</span>))\n<span class=\"t\">print</span>(chegirma.__annotations__)\n<span class=\"t\">print</span>(chegirma(<span class=\"s\">\"ab\"</span>, 98))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> chegirma(narx: <span class=\"t\">int</span>, foiz: <span class=\"t\">int</span> = 10) -&gt; <span class=\"t\">int</span>:</code></td><td><code>narx: int</code> — butun son kutiladi, <code>-&gt; int</code> — butun son qaytaradi.</td></tr><tr><td>5</td><td><code><span class=\"k\">def</span> salom(ism: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:</code></td><td><code>str | None</code> — matn yoki <code>None</code>.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(chegirma.__annotations__)</code></td><td>Izohlar saqlanadi, lekin Python ularni <b>tekshirmaydi</b> (2.5).</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(chegirma(<span class=\"s\">\"ab\"</span>, 98))</code></td><td>Matn bemalol ichkariga kirdi va xato <b>keyinroq</b>, hisoblashda chiqdi. Muharrir yoki <code>mypy</code> buni oldindan aytardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">18000 Salom, mehmon! Salom, Lola!\n{'narx': &lt;class 'int'&gt;, 'foiz': &lt;class 'int'&gt;, 'return': &lt;class 'int'&gt;}\nTraceback (most recent call last):\n  ...\nTypeError: unsupported operand type(s) for //: 'str' and 'int'</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> FastAPI tur izohlarini <b>haqiqatan</b> tekshiradi. Shuning uchun FastAPI kursining 1-mavzusi ham shu haqda.</div>\n<h2>Bir nechta natija</h2>\n<pre><span class=\"k\">def</span> statistika(sonlar: <span class=\"t\">list</span>[<span class=\"t\">int</span>]) -&gt; <span class=\"t\">tuple</span>[<span class=\"t\">int</span>, <span class=\"t\">int</span>, <span class=\"t\">float</span>]:\n    <span class=\"k\">return</span> <span class=\"t\">min</span>(sonlar), <span class=\"t\">max</span>(sonlar), <span class=\"t\">sum</span>(sonlar) / <span class=\"t\">len</span>(sonlar)\n\n\nkichik, katta, ortacha = statistika([4, 8, 15, 16, 23, 42])\n<span class=\"t\">print</span>(kichik, katta, ortacha)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">return</span> <span class=\"t\">min</span>(sonlar), <span class=\"t\">max</span>(sonlar), <span class=\"t\">sum</span>(sonlar) / <span class=\"t\">len</span>(sonlar)</code></td><td>Vergul — demak bitta tuple qaytdi (9.1).</td></tr><tr><td>5</td><td><code>kichik, katta, ortacha = statistika([4, 8, 15, 16, 23, 42])</code></td><td>Uni darrov uch nomga ochamiz (9.2).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 42 18.0</pre></details>\n<h2>Yaxshi funksiya qoidalari</h2>\n<table><thead><tr><th>Qoida</th><th>Nega</th></tr></thead><tbody><tr><td>Bitta ish qilsin</td><td>Nomlash, sinash va qayta ishlatish oson</td></tr><tr><td>Nomi fe'l bo'lsin: <code>hisobla_soliq</code></td><td>Nima qilishi ko'rinib turadi</td></tr><tr><td>Ma'lumotni parametrdan olsin, natijani <code>return</code> qilsin</td><td>Tashqi o'zgaruvchilarga bog'liq emas</td></tr><tr><td>Argumentni bexosdan o'zgartirmasin</td><td>Chaqirgan odam kutmaydi (13.2)</td></tr><tr><td>Ekranga chiqarish va hisoblashni aralashtirmasin</td><td>Hisobni boshqa joyda ham ishlatish mumkin</td></tr></tbody></table>\n<pre><span class=\"k\">def</span> tozala(matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"s\">\" \"</span>.join(matn.split()).lower()\n\n\n<span class=\"k\">def</span> sozlar_soni(matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> <span class=\"t\">len</span>(tozala(matn).split())\n\n\n<span class=\"k\">def</span> eng_uzun_soz(matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"t\">max</span>(tozala(matn).split(), key=<span class=\"t\">len</span>, default=<span class=\"s\">\"\"</span>)\n\n\ngap = <span class=\"s\">\"  Men   PYTHON dasturlashni o'rganyapman \"</span>\n<span class=\"t\">print</span>(tozala(gap))\n<span class=\"t\">print</span>(sozlar_soni(gap), eng_uzun_soz(gap), <span class=\"t\">repr</span>(eng_uzun_soz(<span class=\"s\">\"  \"</span>)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">return</span> <span class=\"t\">len</span>(tozala(matn).split())</code></td><td>Kichik funksiyalar bir-birini chaqiradi. Tozalash qoidasi o'zgarsa, bitta joyda tuzatamiz.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> <span class=\"t\">max</span>(tozala(matn).split(), key=<span class=\"t\">len</span>, default=<span class=\"s\">\"\"</span>)</code></td><td><code>default=\"\"</code> — bo'sh matnda ham yiqilmaydi. Chekka holatlarni o'ylash — yaxshi funksiya belgisi.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(sozlar_soni(gap), eng_uzun_soz(gap), <span class=\"t\">repr</span>(eng_uzun_soz(<span class=\"s\">\"  \"</span>)))</code></td><td>Hech biri <code>print</code> qilmaydi: natijani xohlagancha ishlatish mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">men python dasturlashni o'rganyapman\n4 dasturlashni ''</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Docstring — tananing birinchi matni: nima qiladi.</li><li>Tur izohlari — odam va muharrir uchun; Python tekshirmaydi.</li><li>Bitta ish, aniq nom, parametr bilan kirish, <code>return</code> bilan chiqish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f():\n    <span class=\"s\">\"\"\"Salom\"\"\"</span>\n<span class=\"t\">print</span>(f.<span class=\"t\">__doc__</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, b):\n    <span class=\"k\">return</span> a, b\n<span class=\"t\">print</span>(f(1, 2))</pre>"
+  },
+  {
+   "q": "Funksiya matn qaytarishini ko'rsating: <code>def f() ____ :</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Docstring qayerda turadi?",
+   "options": [
+    "def dan oldin",
+    "Fayl oxirida",
+    "Qavs ichida",
+    "Tananing birinchi qatorida"
+   ]
+  },
+  {
+   "q": "<code>def f(x: int)</code> ga matn berilsa?",
+   "options": [
+    "O'giradi",
+    "Ogohlantiradi",
+    "TypeError",
+    "Python tekshirmaydi"
+   ]
+  },
+  {
+   "q": "<code>return a, b</code> nima qaytaradi?",
+   "options": [
+    "Xato",
+    "Bitta tuple",
+    "Ikki qiymat alohida",
+    "Ro'yxat"
+   ]
+  },
+  {
+   "q": "Yaxshi funksiya nomi?",
+   "options": [
+    "hisobla_soliq",
+    "funksiya1",
+    "narsa",
+    "x"
+   ]
+  },
+  {
+   "q": "Hisoblovchi funksiya ichida <code>print</code>?",
+   "options": [
+    "Shart",
+    "Tezlashtiradi",
+    "Odatda yomon",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>help(f)</code> nimani ko'rsatadi?",
+   "options": [
+    "Docstring va imzoni",
+    "Natijani",
+    "Xatolarni",
+    "Kodni"
+   ]
+  },
+  {
+   "q": "<code>max(..., default=\"\")</code> nega kerak edi?",
+   "options": [
+    "Saralash",
+    "Tezlik",
+    "Tur uchun",
+    "Bo'sh matnda yiqilmasin"
+   ]
+  }
+ ]
+}

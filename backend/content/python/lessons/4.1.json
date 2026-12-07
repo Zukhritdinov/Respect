@@ -1,0 +1,86 @@
+{
+ "id": "4.1",
+ "topic": 4,
+ "title": "Son va matn o'rtasida aylantirish",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Do'kondagi narx yorlig'ida \"12000\" deb yozilgan — bu shunchaki yozuv. Kassir uni kalkulyatorga kiritganda u <b>songa</b> aylanadi va u bilan hisoblash mumkin bo'ladi. Dasturda ham shunday: <code>input()</code> dan kelgan matnni hisoblash uchun songa, sonni esa gapga qo'shish uchun matnga aylantirish kerak bo'ladi.</div>\n<p>Bir turdagi qiymatdan boshqa turdagi qiymat yasash <b>tur o'zgartirish</b> deyiladi. Buning uchun tur nomlari bilan bir xil nomli funksiyalar ishlatiladi:</p>\n<table><thead><tr><th>Funksiya</th><th>Nimaga aylantiradi</th><th>Misol</th><th>Natija</th></tr></thead><tbody><tr><td><code>int()</code></td><td>Butun son</td><td><code>int(\"42\")</code></td><td><code>42</code></td></tr><tr><td><code>float()</code></td><td>Kasr son</td><td><code>float(\"3.5\")</code></td><td><code>3.5</code></td></tr><tr><td><code>str()</code></td><td>Matn</td><td><code>str(42)</code></td><td><code>\"42\"</code></td></tr><tr><td><code>bool()</code></td><td>Rost/yolg'on</td><td><code>bool(0)</code></td><td><code>False</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu funksiyalar asl qiymatni o'zgartirmaydi — ular <b>yangi</b> qiymat yasab qaytaradi. <code>int(matn)</code> dan keyin ham <code>matn</code> matnligicha qoladi.</div>\n<h2>Matndan songa</h2>\n<pre>a = <span class=\"t\">int</span>(<span class=\"s\">\"25\"</span>)\nb = <span class=\"t\">float</span>(<span class=\"s\">\"2.5\"</span>)\nc = <span class=\"t\">int</span>(<span class=\"s\">\"  7  \"</span>)\n<span class=\"t\">print</span>(a + 1, b * 2, c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = <span class=\"t\">int</span>(<span class=\"s\">\"25\"</span>)</code></td><td><code>\"25\"</code> matnidan 25 butun soni yasaldi — endi u bilan hisoblash mumkin: 25 + 1 = 26.</td></tr><tr><td>3</td><td><code>c = <span class=\"t\">int</span>(<span class=\"s\">\"  7  \"</span>)</code></td><td>Matn boshidagi va oxiridagi bo'sh joylar xalaqit bermaydi — <code>int()</code> ularni o'zi e'tiborsiz qoldiradi. Foydalanuvchi bexosdan bo'sh joy qo'ysa ham dastur ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">26 5.0 7</pre></details>\n<h2>Qachon xato beradi?</h2>\n<p><code>int()</code> faqat <b>butun son</b> yozilgan matnni tushunadi. Nuqta, vergul yoki harf bo'lsa — <code>ValueError</code> (\"noto'g'ri qiymat\"):</p>\n<pre><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"12.5\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"12.5\"</span>))</code></td><td>Matnda kasr son yozilgan. <code>int()</code> \"kasr qismini o'zim tashlab yuboraymi?\" deb taxmin qilmaydi — aniq bo'lmagan holatda xato beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nValueError: invalid literal for int() with base 10: '12.5'</pre></details>\n<p>Kasr son yozilgan matndan butun son kerak bo'lsa, ikki qadam qilinadi — avval <code>float</code>, keyin <code>int</code>:</p>\n<pre>narx = <span class=\"s\">\"12.7\"</span>\nbutun = <span class=\"t\">int</span>(<span class=\"t\">float</span>(narx))\n<span class=\"t\">print</span>(butun)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>butun = <span class=\"t\">int</span>(<span class=\"t\">float</span>(narx))</code></td><td>Ichkaridan tashqariga o'qiymiz: <code>float(\"12.7\")</code> → 12.7, keyin <code>int(12.7)</code> → 12. <code>int()</code> kasr qismni yaxlitlamaydi, shunchaki kesadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> O'zbekistonda kasr qism ko'pincha <b>vergul</b> bilan yoziladi: <code>3,5</code>. Python esa faqat nuqtani tushunadi, shuning uchun <code>float(\"3,5\")</code> xato beradi. Foydalanuvchidan kasr son so'rasangiz, avval vergulni nuqtaga almashtiring: <code>kirish.replace(\",\", \".\")</code> (bu metod 5.3-darsda).</div>\n<h2>Sondan matnga: str()</h2>\n<p>2.4-darsda ko'rganimizdek, matnga son qo'shib bo'lmaydi. Sonni avval matnga aylantirish yoki f-string ishlatish kerak:</p>\n<pre>yosh = 15\nxabar = <span class=\"s\">\"Men \"</span> + <span class=\"t\">str</span>(yosh) + <span class=\"s\">\" yoshdaman\"</span>\n<span class=\"t\">print</span>(xabar)\n<span class=\"t\">print</span>(<span class=\"s\">f\"Men {yosh} yoshdaman\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>xabar = <span class=\"s\">\"Men \"</span> + <span class=\"t\">str</span>(yosh) + <span class=\"s\">\" yoshdaman\"</span></code></td><td><code>str(15)</code> → <code>\"15\"</code>. Endi uchala qism ham matn, ularni <code>+</code> bilan yopishtirish mumkin.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"Men {yosh} yoshdaman\"</span>)</code></td><td>Xuddi shu natija f-string bilan — <code>str()</code> siz va qisqaroq. Odatda shu usul afzal.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Men 15 yoshdaman\nMen 15 yoshdaman</pre></details>\n<h2>Boshqa sanoq tizimlari</h2>\n<p><code>int()</code> ga ikkinchi argument sifatida sanoq asosini berish mumkin. Bu ikkilik (kompyuter ichki tili) yoki o'n oltilik (masalan, ranglar kodi <code>#ff0000</code>) sonlar bilan ishlashda kerak bo'ladi:</p>\n<pre><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"1010\"</span>, 2))\n<span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"ff\"</span>, 16))\n<span class=\"t\">print</span>(<span class=\"t\">bin</span>(10), <span class=\"t\">hex</span>(255))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"1010\"</span>, 2))</code></td><td><code>\"1010\"</code> ikkilik tizimda yozilgan deb o'qiladi: 1·8 + 0·4 + 1·2 + 0·1 = 10.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"s\">\"ff\"</span>, 16))</code></td><td>O'n oltilik tizimda <code>f</code> = 15, demak <code>ff</code> = 15·16 + 15 = 255.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">bin</span>(10), <span class=\"t\">hex</span>(255))</code></td><td>Teskari yo'nalish: sondan ikkilik va o'n oltilik yozuvga. <code>0b</code> va <code>0x</code> — \"bu ikkilik / o'n oltilik son\" degan belgi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10\n255\n0b1010 0xff</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code> — yangi turdagi qiymat yasaydi, asl qiymat o'zgarmaydi.</li><li><code>int(\"12.5\")</code> — xato; <code>int(float(\"12.5\"))</code> — 12 (kasr qism kesiladi).</li><li><code>int()</code> chetdagi bo'sh joylarni e'tiborsiz qoldiradi, lekin vergulni tushunmaydi.</li><li>Son + matn uchun <code>str()</code> yoki (afzalroq) f-string.</li><li><code>int(\"1010\", 2)</code> — boshqa sanoq tizimidan o'girish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(int(\"8\") * 2)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(str(8) * 2)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(int(float(\"9.99\")))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(int(\"111\", 2))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>int(\"30\") + 5</code> natijasi?",
+   "options": [
+    "35",
+    "Xato",
+    "\"35\"",
+    "305"
+   ]
+  },
+  {
+   "q": "<code>int(\"4.0\")</code> nima beradi?",
+   "options": [
+    "None",
+    "4",
+    "ValueError",
+    "4.0"
+   ]
+  },
+  {
+   "q": "<code>float(\"2,5\")</code> nima beradi?",
+   "options": [
+    "2",
+    "ValueError",
+    "25.0",
+    "2.5"
+   ]
+  },
+  {
+   "q": "<code>str(3.0)</code> natijasi?",
+   "options": [
+    "<code>\"3.0\"</code>",
+    "<code>\"3\"</code>",
+    "<code>3</code>",
+    "<code>3.0</code>"
+   ]
+  },
+  {
+   "q": "<code>int(\"  15 \")</code> natijasi?",
+   "options": [
+    "ValueError",
+    "0",
+    "\"15\"",
+    "15"
+   ]
+  },
+  {
+   "q": "Matndagi <code>\"7.9\"</code> ni butun 7 ga qanday aylantiramiz?",
+   "options": [
+    "<code>float(int(\"7.9\"))</code>",
+    "<code>int(float(\"7.9\"))</code>",
+    "<code>int(\"7.9\")</code>",
+    "<code>round(\"7.9\")</code>"
+   ]
+  },
+  {
+   "q": "<code>int(\"ff\", 16)</code> natijasi?",
+   "options": [
+    "ff",
+    "255",
+    "ValueError",
+    "15"
+   ]
+  }
+ ]
+}

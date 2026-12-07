@@ -1,0 +1,65 @@
+{
+ "id": "48.1",
+ "topic": 48,
+ "title": "API + build papkasi bitta serverda (SPA fallback)",
+ "html": "<p>React, Vue yoki Svelte ilovasi <code>npm run build</code> dan keyin oddiy fayllarga aylanadi: <code>dist/index.html</code> va <code>dist/assets/</code> dagi JS/CSS. Ularni FastAPI'ning o'zi bera oladi — shunda frontend va API <b>bir xil origin</b>'da bo'ladi va CORS (41-mavzu) umuman kerak bo'lmaydi. Uchta qoida bor: API <code>/api</code> ostida, statik fayllar <code>StaticFiles</code> bilan, qolgan barcha yo'llar esa <code>index.html</code> ga:</p>\n<p class=\"ex-title\">📄 dist/index.html</p><pre class=\"out\">&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;Respect School&lt;/title&gt;&lt;script src=\"/assets/app.js\"&gt;&lt;/script&gt;&lt;/head&gt;\n&lt;body&gt;&lt;div id=\"root\"&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre>\n<p class=\"ex-title\">📄 dist/assets/app.js</p><pre class=\"out\">console.log('salom');</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> FileResponse\n<span class=\"k\">from</span> fastapi.staticfiles <span class=\"k\">import</span> StaticFiles\n\nDIST = Path(<span class=\"s\">\"dist\"</span>)\n\napi = APIRouter(prefix=<span class=\"s\">\"/api\"</span>)\n\n\n@api.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]\n\n\napp = FastAPI()\napp.include_router(api)\napp.mount(<span class=\"s\">\"/assets\"</span>, StaticFiles(directory=DIST / <span class=\"s\">\"assets\"</span>), name=<span class=\"s\">\"assets\"</span>)\n\n\n@app.get(<span class=\"s\">\"/{yol:path}\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> spa(yol: <span class=\"t\">str</span>):\n    <span class=\"k\">if</span> yol.startswith(<span class=\"s\">\"api/\"</span>):\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"API manzili topilmadi\"</span>)\n    <span class=\"k\">return</span> FileResponse(DIST / <span class=\"s\">\"index.html\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>api = APIRouter(prefix=<span class=\"s\">\"/api\"</span>)</code></td><td>Barcha API endpoint'lari <code>/api</code> prefiksi ostida (43-mavzu) — ular frontend yo'llari bilan aralashmaydi.</td></tr><tr><td>19</td><td><code>app.mount(<span class=\"s\">\"/assets\"</span>, StaticFiles(directory=DIST / <span class=\"s\">\"assets\"</span>), name=<span class=\"s\">\"assets\"</span>)</code></td><td><code>mount</code> — butun papkani bitta manzilga ulaydi: <code>/assets/app.js</code> → <code>dist/assets/app.js</code>. Fayl turi (<code>Content-Type</code>) kengaytmadan aniqlanadi.</td></tr><tr><td>22</td><td><code>@app.get(<span class=\"s\">\"/{yol:path}\"</span>, include_in_schema=<span class=\"k\">False</span>)</code></td><td><code>{yol:path}</code> — <code>/</code> belgilarini ham o'z ichiga oluvchi \"hammasini ushla\" yo'li. U eng oxirida e'lon qilinadi — avvalgi yo'llar birinchi tekshiriladi.</td></tr><tr><td>24</td><td><code><span class=\"k\">if</span> yol.startswith(<span class=\"s\">\"api/\"</span>):</code></td><td>Yo'q API manziliga <code>index.html</code> emas, haqiqiy 404 qaytarish kerak — aks holda API xatolari HTML sahifa bo'lib qaytadi va frontend'da tushunarsiz xato chiqadi.</td></tr><tr><td>26</td><td><code><span class=\"k\">return</span> FileResponse(DIST / <span class=\"s\">\"index.html\"</span>)</code></td><td>Qolgan har qanday yo'l (<code>/kurs/fastapi/dars/48.1</code>) — <code>index.html</code>. Sahifani React Router yoki Vue Router brauzerda o'zi chizadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /api/kurslar\n← 200\n[\"Python\", \"FastAPI\"]\n\n→ GET /assets/app.js\n← 200\n  content-type: text/javascript; charset=utf-8\nconsole.log('salom');\n\n\n→ GET /kurs/fastapi/dars/48.1\n← 200\n  content-type: text/html; charset=utf-8\n&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;Respect School&lt;/title&gt;&lt;script src=\"/assets/app.js\"&gt;&lt;/script&gt;&lt;/head&gt;\n&lt;body&gt;&lt;div id=\"root\"&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;\n\n\n→ GET /api/yoq\n← 404\n{\"detail\": \"API manzili topilmadi\"}</pre></details>\n<p>Nega oxirgi qoida kerak? Frontend marshrutlari (<code>/kurs/fastapi/dars/48.1</code>) server uchun mavjud emas — ular brauzerdagi JavaScript ichida. Foydalanuvchi sahifani yangilasa yoki havolani to'g'ridan-to'g'ri ochsa, so'rov serverga keladi; <code>index.html</code> qaytmasa, u 404 ko'radi. Bu usul <b>SPA fallback</b> deyiladi.</p>\n<table><thead><tr><th>So'rov</th><th>Kim javob beradi</th><th>Natija</th></tr></thead><tbody><tr><td><code>/api/kurslar</code></td><td>API routeri</td><td>JSON</td></tr><tr><td><code>/assets/app.js</code></td><td><code>StaticFiles</code></td><td>Fayl (<code>text/javascript</code>)</td></tr><tr><td><code>/kurs/...</code>, <code>/</code></td><td><code>spa</code> endpoint'i</td><td><code>index.html</code></td></tr><tr><td><code>/api/yoq</code></td><td><code>spa</code> endpoint'idagi tekshiruv</td><td>404 JSON</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ishlab chiqishda frontend odatda o'z serverida (Vite, <code>localhost:5173</code>) ishlaydi va so'rovlarni API'ga proksi qiladi yoki CORS orqali yuboradi. Yuqoridagi usul — tayyor build'ni serverga joylash uchun. <code>StaticFiles</code> ning batafsil sozlamalari — keyingi mavzuda.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"48.1\"><div class=\"card\"><b>🧪 Simulyator — so'rov qayerga tushadi?</b> API'da <code>GET /api/items</code> route bor; dist ichida: <code>/index.html</code>, <code>/assets/app.js</code>.<br>\nMetod <select id=\"fe_m\" onchange=\"fe1()\"><option>GET</option><option>POST</option><option>HEAD</option></select>\nYo'l <input id=\"fe_p\" value=\"/dashboard/settings\" oninput=\"fe1()\">\nAccept <select id=\"fe_a\" onchange=\"fe1()\"><option value=\"html\">text/html (brauzer)</option><option value=\"json\">application/json</option></select><br>\nfallback <select id=\"fe_f\" onchange=\"fe1()\"><option value=\"auto\">auto</option><option value=\"index.html\">index.html</option><option value=\"404.html\">404.html</option><option value=\"none\">None</option></select>\n<label><input type=\"checkbox\" id=\"fe_4\" onchange=\"fe1()\"> dist ichida 404.html bor</label>\n<pre id=\"fe_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Build fayllari va API bitta serverdan — bir xil origin, CORS kerak emas.</li><li>API — <code>/api</code> ostida; <code>assets</code> — <code>app.mount(\"/assets\", StaticFiles(directory=...))</code>.</li><li>Oxirida <code>/{yol:path}</code> → <code>index.html</code> (SPA fallback); <code>api/</code> bilan boshlanganlariga 404.</li><li>Keyingi dars: FastAPI'ning tayyor <code>app.frontend()</code> metodi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Papkani bitta manzilga ulaydigan ilova metodi? (<code>app....(\"/assets\", ...)</code>)"
+  },
+  {
+   "q": "<code>/</code> belgilarini ham ushlaydigan path parametr turi? (<code>{yol:...}</code>)"
+  },
+  {
+   "q": "Frontend marshrutlari uchun <code>index.html</code> qaytarish usuli qanday ataladi? (inglizcha, ikki so'z)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Frontend va API bitta serverdan berilsa CORS?",
+   "options": [
+    "Faqat cookie uchun",
+    "Majburiy",
+    "Faqat POST uchun",
+    "Kerak emas — bir xil origin"
+   ]
+  },
+  {
+   "q": "<code>/{yol:path}</code> endpoint'i qayerda e'lon qilinadi?",
+   "options": [
+    "Eng oxirida",
+    "Eng boshida",
+    "Router ichida",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Sahifa yangilanganda 404 chiqsa sabab?",
+   "options": [
+    "JWT",
+    "Middleware",
+    "CORS",
+    "SPA fallback yo'q"
+   ]
+  },
+  {
+   "q": "Yo'q API manziliga nima qaytishi kerak?",
+   "options": [
+    "302",
+    "200",
+    "404 JSON",
+    "index.html"
+   ]
+  },
+  {
+   "q": "<code>StaticFiles</code> fayl turini qanday aniqlaydi?",
+   "options": [
+    "Tarkibidan",
+    "So'rovdan",
+    "Kengaytmadan",
+    "Aniqlamaydi"
+   ]
+  }
+ ]
+}

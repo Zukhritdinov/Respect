@@ -1,0 +1,62 @@
+{
+ "id": "66.1",
+ "topic": 66,
+ "title": "@dataclass so'rov tanasi va javob sifatida",
+ "html": "<p>Loyihada allaqachon Python'ning standart <code>@dataclass</code> klasslari bo'lsa (masalan, boshqa kutubxonadan), ularni Pydantic modellariga qayta yozish shart emas. FastAPI dataclass'ni ham tushunadi: Pydantic uni ichkarida tekshiruv uchun o'raydi, shuning uchun turlar tekshiriladi, JSON'ga aylantiriladi va hujjatga yoziladi:</p>\n<pre><span class=\"k\">from</span> dataclasses <span class=\"k\">import</span> dataclass, field\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@dataclass\n<span class=\"k\">class</span> Muallif:\n    ism: <span class=\"t\">str</span>\n    tugilgan: <span class=\"t\">int</span>\n\n\n@dataclass\n<span class=\"k\">class</span> Kitob:\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n    muallif: Muallif\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)\n    izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> yarat(kitob: Kitob) -&gt; Kitob:\n    <span class=\"t\">print</span>(<span class=\"t\">type</span>(kitob).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(kitob.muallif).<span class=\"t\">__name__</span>)\n    kitob.teglar.append(<span class=\"s\">\"yangi\"</span>)\n    <span class=\"k\">return</span> kitob</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>@dataclass</code></td><td>Oddiy standart <code>@dataclass</code> — Pydantic import qilinmagan.</td></tr><tr><td>18</td><td><code>muallif: Muallif</code></td><td>Ichma-ich dataclass ham ishlaydi (12-mavzudagi ichma-ich modellar kabi).</td></tr><tr><td>19</td><td><code>teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)</code></td><td>O'zgaruvchan standart qiymat (<code>list</code>) uchun <code>field(default_factory=list)</code> — dataclass qoidasi.</td></tr><tr><td>25</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(kitob).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(kitob.muallif).<span class=\"t\">__name__</span>)</code></td><td>Endpoint'ga haqiqiy <code>Kitob</code> dataclass obyekti keladi; matn <code>\"70000\"</code> songa aylantirilgan.</td></tr><tr><td>27</td><td><code><span class=\"k\">return</span> kitob</code></td><td>Return turi <code>Kitob</code> — javob ham dataclass bo'yicha JSON'ga aylantiriladi va hujjatlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Kitob Muallif\n→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"narx\": \"70000\", \"muallif\": {\"ism\": \"Abdulla Qahhor\", \"tugilgan\": 1907}}\n← 200\n{\"nom\": \"Sarob\", \"narx\": 70000, \"muallif\": {\"ism\": \"Abdulla Qahhor\", \"tugilgan\": 1907}, \"teglar\": [\"yangi\"], \"izoh\": null}\n\n→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"narx\": \"qimmat\", \"muallif\": {\"ism\": \"A. Qahhor\"}}\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"qimmat\"}, {\"type\": \"missing\", \"loc\": [\"body\", \"muallif\", \"tugilgan\"], \"msg\": \"Field required\", \"input\": {\"ism\": \"A. Qahhor\"}}]}</pre></details>\n<p>Ikkinchi so'rov odatdagi 422 xatolarini berdi: <code>narx</code> son emas, <code>muallif.tugilgan</code> yo'q. Ya'ni tekshiruv Pydantic modellaridagidek ishlaydi.</p>\n<h3>Cheklovlar kerak bo'lsa: pydantic.dataclasses</h3>\n<p>Standart dataclass'da <code>Field(gt=0)</code> kabi qoidalarni yozib bo'lmaydi. Buning uchun Pydantic'ning o'z dataclass dekoratori bor — yozilishi bir xil, lekin <code>Field</code> qo'llab-quvvatlanadi:</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> Field, ValidationError\n<span class=\"k\">from</span> pydantic.dataclasses <span class=\"k\">import</span> dataclass\n\n\n@dataclass\n<span class=\"k\">class</span> Narx:\n    summa: <span class=\"t\">int</span> = Field(gt=0)\n    valyuta: <span class=\"t\">str</span> = Field(default=<span class=\"s\">\"UZS\"</span>, pattern=<span class=\"s\">r\"^[A-Z]{3}$\"</span>)\n\n\n<span class=\"t\">print</span>(Narx(summa=15000))\n<span class=\"k\">try</span>:\n    Narx(summa=-5, valyuta=<span class=\"s\">\"sum\"</span>)\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>([x[<span class=\"s\">\"type\"</span>] <span class=\"k\">for</span> x <span class=\"k\">in</span> e.errors()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">from</span> pydantic.dataclasses <span class=\"k\">import</span> dataclass</code></td><td><code>pydantic.dataclasses.dataclass</code> — standart dataclass o'rniga.</td></tr><tr><td>7</td><td><code>summa: <span class=\"t\">int</span> = Field(gt=0)</code></td><td><code>Field</code> qoidalari ishlaydi; obyekt yaratilganda tekshiriladi.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>([x[<span class=\"s\">\"type\"</span>] <span class=\"k\">for</span> x <span class=\"k\">in</span> e.errors()])</code></td><td>Ikkala maydon xatosi birga qaytdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Narx(summa=15000, valyuta='UZS')\n['greater_than', 'string_pattern_mismatch']</pre></details>\n<table><thead><tr><th></th><th><code>@dataclass</code> (standart)</th><th><code>pydantic.dataclasses.dataclass</code></th><th><code>BaseModel</code></th></tr></thead><tbody><tr><td>FastAPI'da tana/javob</td><td>Ha</td><td>Ha</td><td>Ha</td></tr><tr><td><code>Field</code> cheklovlari</td><td>Yo'q</td><td>Ha</td><td>Ha</td></tr><tr><td><code>model_dump</code>, <code>model_validate</code> metodlari</td><td>Yo'q</td><td>Yo'q</td><td>Ha</td></tr><tr><td>Qachon</td><td>Tayyor dataclass'lar bor</td><td>Dataclass uslubi + tekshiruv</td><td>Yangi kod uchun standart tanlov</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"66.1\"><div class=\"card\"><b>🧪 Simulyator — dataclass body.</b> name <input id=\"dc2_n\" value=\"Plumbus\" size=\"10\" oninput=\"dcA()\"> price <input id=\"dc2_p\" value=\"32.5\" size=\"6\" oninput=\"dcA()\"> tax <input id=\"dc2_t\" value=\"\" size=\"5\" oninput=\"dcA()\">\n<pre id=\"dc2_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart <code>@dataclass</code> so'rov tanasi va javob turi sifatida ishlaydi — tekshiruv va hujjat bilan.</li><li>Ichma-ich dataclass'lar ham qo'llab-quvvatlanadi.</li><li>Cheklovlar kerak bo'lsa — <code>pydantic.dataclasses.dataclass</code> + <code>Field</code>.</li><li>Yangi kodda <code>BaseModel</code> qulayroq: <code>model_dump</code>, <code>model_validate</code>, <code>model_config</code>.</li><li>Keyingi mavzu: ilg'or middleware'lar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Dataclass'da ro'yxat turidagi standart qiymat uchun nima ishlatiladi? (<code>field(...=list)</code>)"
+  },
+  {
+   "q": "<code>Field</code> cheklovlari bilan dataclass uchun modul? (<code>from ... import dataclass</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Standart <code>@dataclass</code> FastAPI tanasida tekshiriladimi?",
+   "options": [
+    "Faqat javobda",
+    "Faqat str",
+    "Yo'q",
+    "Ha, Pydantic o'raydi"
+   ]
+  },
+  {
+   "q": "Standart dataclass'da <code>Field(gt=0)</code>?",
+   "options": [
+    "Faqat int",
+    "Xato",
+    "Ishlamaydi — pydantic.dataclasses kerak",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>model_dump</code> dataclass'da bormi?",
+   "options": [
+    "Ha",
+    "Faqat pydantic.dataclasses'da",
+    "Yo'q",
+    "Faqat FastAPI'da"
+   ]
+  },
+  {
+   "q": "Yangi kod uchun standart tanlov?",
+   "options": [
+    "dataclass",
+    "NamedTuple",
+    "BaseModel",
+    "dict"
+   ]
+  },
+  {
+   "q": "Ichma-ich dataclass?",
+   "options": [
+    "Ishlamaydi",
+    "Xato",
+    "Faqat bir daraja",
+    "Ishlaydi"
+   ]
+  }
+ ]
+}

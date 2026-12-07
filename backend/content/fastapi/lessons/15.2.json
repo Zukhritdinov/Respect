@@ -1,0 +1,65 @@
+{
+ "id": "15.2",
+ "topic": 15,
+ "title": "Set-Cookie: server cookie'ni qanday beradi",
+ "html": "<p>Cookie'ni dastlab <b>server</b> o'rnatadi — javobdagi <code>Set-Cookie</code> sarlavhasi orqali. Brauzer uni saqlaydi va shu saytga keyingi so'rovlarda o'zi qaytaradi. To'liq oqimni ko'ramiz. TestClient ham brauzer kabi cookie'larni eslab qoladi, shuning uchun natija haqiqiy hayotdagidek:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI, Response\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kirish\"</span>)\n<span class=\"k\">def</span> kirish(response: Response):\n    response.set_cookie(<span class=\"s\">\"sessiya\"</span>, <span class=\"s\">\"s-7f3a\"</span>, httponly=<span class=\"k\">True</span>, max_age=3600)\n    <span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"kirdingiz\"</span>}\n\n\n@app.get(<span class=\"s\">\"/profil\"</span>)\n<span class=\"k\">def</span> profil(sessiya: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Cookie()] = <span class=\"k\">None</span>):\n    <span class=\"k\">if</span> sessiya <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"mehmon\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"kirgan\"</span>, <span class=\"s\">\"sessiya\"</span>: sessiya}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kirish(response: Response):</code></td><td><code>response: Response</code> — FastAPI javob obyektini funksiyaga beradi; unga sarlavha va cookie qo'shish mumkin (59–60-mavzularda batafsil).</td></tr><tr><td>10</td><td><code>response.set_cookie(<span class=\"s\">\"sessiya\"</span>, <span class=\"s\">\"s-7f3a\"</span>, httponly=<span class=\"k\">True</span>, max_age=3600)</code></td><td><code>set_cookie</code> javobga <code>Set-Cookie</code> sarlavhasini qo'shadi. <code>httponly=True</code> va <code>max_age=3600</code> — cookie atributlari (quyidagi jadval).</td></tr><tr><td>11</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"kirdingiz\"</span>}</code></td><td>Javob tanasi odatdagidek qaytariladi — cookie sarlavhada alohida ketadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /profil\n← 200\n{\"holat\": \"mehmon\"}\n\n→ POST /kirish\n← 200\n  set-cookie: sessiya=s-7f3a; HttpOnly; Max-Age=3600; Path=/; SameSite=lax\n{\"xabar\": \"kirdingiz\"}\n\n→ GET /profil\n← 200\n{\"holat\": \"kirgan\", \"sessiya\": \"s-7f3a\"}</pre></details>\n<p>Uchinchi so'rovda biz hech qanday cookie yubormadik — mijoz (brauzer o'rnida TestClient) uni <b>o'zi</b> qo'shdi. Server endi bizni \"taniydi\".</p>\n<table><thead><tr><th>Atribut</th><th>Ma'nosi</th><th>Nega muhim</th></tr></thead><tbody><tr><td><code>HttpOnly</code></td><td>JavaScript <code>document.cookie</code> orqali o'qiy olmaydi</td><td>XSS hujumida sessiya o'g'irlanmaydi</td></tr><tr><td><code>Max-Age=3600</code></td><td>1 soatdan keyin o'chadi</td><td>Yo'qolgan qurilmada sessiya abadiy qolmaydi</td></tr><tr><td><code>Path=/</code></td><td>Saytning barcha manzillariga yuboriladi</td><td>Qaysi yo'llarga tegishli ekanini belgilaydi</td></tr><tr><td><code>SameSite=lax</code></td><td>Boshqa saytdan kelgan so'rovlarda (ko'p hollarda) yuborilmaydi</td><td>CSRF hujumidan himoya</td></tr><tr><td><code>Secure</code></td><td>Faqat HTTPS orqali yuboriladi</td><td>Ochiq tarmoqda ushlab qolinmaydi (90-mavzu)</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Sessiya cookie'si uchun amaliy minimum: <code>httponly=True</code>, <code>secure=True</code> (ishlab chiqarishda, HTTPS bilan), <code>samesite=\"lax\"</code> va mantiqiy <code>max_age</code>. Cookie'ni o'chirish — <code>response.delete_cookie(\"sessiya\")</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"15.3\"><div class=\"card\"><b>🧪 Simulyator — brauzer va server.</b> <button class=\"b\" onclick=\"jkA('visit')\">Saytga kirish</button> <button class=\"b\" onclick=\"jkA('set')\">Server cookie beradi</button> <button class=\"b\" onclick=\"jkA('clear')\">Cookie'ni o'chirish</button>\n<pre id=\"jk_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Server cookie'ni javobdagi <code>Set-Cookie</code> bilan o'rnatadi: <code>response.set_cookie(nom, qiymat, ...)</code>.</li><li>Brauzer uni keyingi so'rovlarda <code>Cookie</code> sarlavhasida o'zi qaytaradi.</li><li><code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>Max-Age</code> — xavfsizlik atributlari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Server cookie'ni qaysi javob sarlavhasi orqali o'rnatadi?"
+  },
+  {
+   "q": "JavaScript cookie'ni o'qiy olmasligi uchun qaysi atribut qo'yiladi?"
+  },
+  {
+   "q": "Cookie'ni o'chiradigan <code>Response</code> metodi nomi? (qavslarsiz)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Cookie'ni dastlab kim o'rnatadi?",
+   "options": [
+    "DNS",
+    "Server, <code>Set-Cookie</code> bilan",
+    "Brauzer o'zi",
+    "Foydalanuvchi qo'lda"
+   ]
+  },
+  {
+   "q": "<code>HttpOnly</code> nimadan himoya qiladi?",
+   "options": [
+    "422 dan",
+    "XSS orqali sessiyani o'g'irlashdan",
+    "Sekinlikdan",
+    "Spamdan"
+   ]
+  },
+  {
+   "q": "<code>Max-Age=3600</code>?",
+   "options": [
+    "Cookie 3600 bayt",
+    "Cookie 1 soatdan keyin o'chadi",
+    "3600-portda ishlaydi",
+    "3600 marta yuboriladi"
+   ]
+  },
+  {
+   "q": "<code>Secure</code> atributi?",
+   "options": [
+    "Imzolaydi",
+    "Shifrlaydi",
+    "JS dan yashiradi",
+    "Faqat HTTPS orqali yuboriladi"
+   ]
+  },
+  {
+   "q": "Uchinchi so'rovda cookie'ni kim qo'shdi?",
+   "options": [
+    "Server",
+    "Hech kim",
+    "Mijoz (brauzer/TestClient) o'zi",
+    "Biz qo'lda"
+   ]
+  }
+ ]
+}

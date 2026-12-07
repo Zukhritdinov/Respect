@@ -1,0 +1,56 @@
+{
+ "id": "26.2",
+ "topic": 26,
+ "title": "Ro'yxatlarda value atributi",
+ "html": "<div class=\"theory\"><p><code>option</code> da <code>value</code> atributi bo'lsa, <code>select.value</code> shu qiymatni beradi; bo'lmasa — option <b>matnini</b>. Ko'rinadigan matn va dasturdagi qiymat har xil bo'lishi mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. value va matn</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"tas\"</span><span class=\"k\">&gt;</span>Toshkent<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Samarqand<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Qiymat<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#select'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  console.log(select.value);   <span class=\"c\">// 'tas' yoki 'Samarqand'</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;\\n  &lt;option value=\\&quot;tas\\&quot;&gt;Toshkent&lt;/option&gt;\\n  &lt;option&gt;Samarqand&lt;/option&gt;\\n&lt;/select&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Qiymat&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#select&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  console.log(select.value);   // &#x27;tas&#x27; yoki &#x27;Samarqand&#x27;\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Valyuta tanlovi: ko'rinishda nom, value da kurs. Tanlangan kursni inputdagi summaga ko'paytirib chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"sum\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"number\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"100\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"cur\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"12800\"</span><span class=\"k\">&gt;</span>Dollar<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"14000\"</span><span class=\"k\">&gt;</span>Yevro<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = document.querySelector(<span class=\"s\">'#sum'</span>);\n<span class=\"k\">let</span> cur = document.querySelector(<span class=\"s\">'#cur'</span>);\n<span class=\"k\">function</span> calc() {\n  document.querySelector(<span class=\"s\">'#out'</span>).textContent = sum.value * cur.value + <span class=\"s\">\" so'm\"</span>;\n}\ncur.addEventListener(<span class=\"s\">'change'</span>, calc);\nsum.addEventListener(<span class=\"s\">'input'</span>, calc);\ncalc();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;sum\\&quot; type=\\&quot;number\\&quot; value=\\&quot;100\\&quot;&gt;\\n&lt;select id=\\&quot;cur\\&quot;&gt;\\n  &lt;option value=\\&quot;12800\\&quot;&gt;Dollar&lt;/option&gt;\\n  &lt;option value=\\&quot;14000\\&quot;&gt;Yevro&lt;/option&gt;\\n&lt;/select&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = document.querySelector(&#x27;#sum&#x27;);\\nlet cur = document.querySelector(&#x27;#cur&#x27;);\\nfunction calc() {\\n  document.querySelector(&#x27;#out&#x27;).textContent = sum.value * cur.value + \\&quot; so&#x27;m\\&quot;;\\n}\\ncur.addEventListener(&#x27;change&#x27;, calc);\\nsum.addEventListener(&#x27;input&#x27;, calc);\\ncalc();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "option da value atributi bo'lsa select.value?",
+   "options": [
+    "value atributini",
+    "Indeksni",
+    "option matnini",
+    "<code>null</code>"
+   ]
+  },
+  {
+   "q": "option da value bo'lmasa?",
+   "options": [
+    "Indeksni",
+    "option matnini",
+    "<code>null</code>",
+    "<code>''</code>"
+   ]
+  },
+  {
+   "q": "<code>&lt;option value=\"tas\"&gt;Toshkent&lt;/option&gt;</code> tanlansa select.value?",
+   "options": [
+    "<code>null</code>",
+    "0",
+    "<code>'Toshkent'</code>",
+    "<code>'tas'</code>"
+   ]
+  },
+  {
+   "q": "Ko'rinadigan matn va value har xil bo'lishi mumkinmi?",
+   "options": [
+    "Ha",
+    "Faqat raqamda",
+    "Xato",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>&lt;option&gt;Samarqand&lt;/option&gt;</code> tanlansa?",
+   "options": [
+    "<code>'Samarqand'</code>",
+    "1",
+    "<code>''</code>",
+    "<code>null</code>"
+   ]
+  }
+ ],
+ "source_n": 408
+}

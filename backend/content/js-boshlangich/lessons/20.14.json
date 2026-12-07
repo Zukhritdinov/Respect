@@ -1,0 +1,56 @@
+{
+ "id": "20.14",
+ "topic": 20,
+ "title": "Matn maydonlarining fokusi (focus va blur)",
+ "html": "<div class=\"theory\">\n<p>Foydalanuvchi input ichiga bosganda unda miltillovchi kursor paydo bo'ladi. Shunda input <b>fokusda</b> deyiladi: klaviaturadan yozilgan harflar shu inputga tushadi. Boshqa joy bosilsa, fokus yo'qoladi.</p>\n<table class=\"tbl\">\n  <tr><th>Hodisa</th><th>Qachon</th></tr>\n  <tr><td><code>focus</code></td><td>input fokusni <b>oldi</b> (ichiga bosildi)</td></tr>\n  <tr><td><code>blur</code></td><td>input fokusni <b>yo'qotdi</b> (boshqa joy bosildi)</td></tr>\n</table>\n<div class=\"tip\"><code>blur</code> \"kiritib bo'ldim\" degan ma'noni bildiradi. Shuning uchun kiritilgan qiymatni tekshirish va qayta ishlash uchun juda qulay.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Fokus olinganda qiymatni chiqarish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"text\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nelem.addEventListener(<span class=\"s\">'focus'</span>, <span class=\"k\">function</span>() { <span class=\"c\">// input ichiga bosilganda</span>\n  console.log(elem.value);                  <span class=\"c\">// joriy matnini chiqaramiz</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;text\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nelem.addEventListener(&#x27;focus&#x27;, function() { // input ichiga bosilganda\\n  console.log(elem.value);                  // joriy matnini chiqaramiz\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Input berilgan. Fokus olinganda unga <code>1</code>, fokus yo'qolganda <code>2</code> yozilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nelem.addEventListener(<span class=\"s\">'focus'</span>, <span class=\"k\">function</span>() { <span class=\"c\">// fokus olindi</span>\n  elem.value = <span class=\"n\">1</span>;\n});\nelem.addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {  <span class=\"c\">// fokus yo'qoldi</span>\n  elem.value = <span class=\"n\">2</span>;\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nelem.addEventListener(&#x27;focus&#x27;, function() { // fokus olindi\\n  elem.value = 1;\\n});\\nelem.addEventListener(&#x27;blur&#x27;, function() {  // fokus yo&#x27;qoldi\\n  elem.value = 2;\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Input ga son kiritiladi. Fokus yo'qolganda shu sonning kvadratini ekranga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">placeholder</span>=<span class=\"s\">\"son yozing va tashqariga bosing\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"result\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> result = document.querySelector(<span class=\"s\">'#result'</span>);\n\nelem.addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> num = Number(elem.value);   <span class=\"c\">// satr -&gt; son</span>\n  result.textContent = num * num; <span class=\"c\">// kvadratini abzatsga</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; placeholder=\\&quot;son yozing va tashqariga bosing\\&quot;&gt;\\n&lt;p id=\\&quot;result\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet result = document.querySelector(&#x27;#result&#x27;);\\n\\nelem.addEventListener(&#x27;blur&#x27;, function() {\\n  let num = Number(elem.value);   // satr -&gt; son\\n  result.textContent = num * num; // kvadratini abzatsga\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Input da boshlang'ich matn bor. Fokus olinganda input ichini tozalang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"Bu matn o'chadi\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nelem.addEventListener(<span class=\"s\">'focus'</span>, <span class=\"k\">function</span>() {\n  elem.value = <span class=\"s\">''</span>; <span class=\"c\">// bo'sh satr yozamiz — maydon tozalanadi</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;Bu matn o&#x27;chadi\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nelem.addEventListener(&#x27;focus&#x27;, function() {\\n  elem.value = &#x27;&#x27;; // bo&#x27;sh satr yozamiz — maydon tozalanadi\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Input fokusda bo'lishi nimani bildiradi?",
+   "options": [
+    "Klaviaturadan yozilganlar shu inputga tushadi",
+    "Input qizil",
+    "Input o'chirilgan",
+    "Input yashirin"
+   ]
+  },
+  {
+   "q": "Input ichiga bosilganda qaysi hodisa?",
+   "options": [
+    "<code>change</code>",
+    "<code>out</code>",
+    "<code>focus</code>",
+    "<code>blur</code>"
+   ]
+  },
+  {
+   "q": "Fokus yo'qolganda qaysi hodisa?",
+   "options": [
+    "<code>unfocus</code>",
+    "<code>focus</code>",
+    "<code>blur</code>",
+    "<code>leave</code>"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi yozib bo'lgach qiymatni tekshirish uchun qulay hodisa?",
+   "options": [
+    "<code>mouseover</code>",
+    "<code>blur</code>",
+    "<code>focus</code>",
+    "<code>dblclick</code>"
+   ]
+  },
+  {
+   "q": "Tab tugmasi bilan keyingi inputga o'tilsa, eski input uchun qaysi hodisa?",
+   "options": [
+    "<code>focus</code>",
+    "<code>blur</code>",
+    "<code>click</code>",
+    "Hech qaysi"
+   ]
+  }
+ ],
+ "source_n": 352
+}

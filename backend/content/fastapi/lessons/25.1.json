@@ -1,0 +1,62 @@
+{
+ "id": "25.1",
+ "topic": 25,
+ "title": "Amaliyot: e'lon joylash (maydonlar + rasmlar)",
+ "html": "<p>Haqiqiy formalarda fayl yolg'iz kelmaydi: e'lon joylashda sarlavha, narx, tavsif <b>va</b> rasmlar birga yuboriladi. <code>multipart/form-data</code> buni bitta so'rovda qiladi, FastAPI'da esa <code>Form()</code> va <code>UploadFile</code> parametrlari bir funksiyada erkin aralashadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form, UploadFile\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/elonlar\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> elon(\n    sarlavha: Annotated[<span class=\"t\">str</span>, Form(min_length=5, max_length=80)],\n    narx: Annotated[<span class=\"t\">int</span>, Form(gt=0)],\n    rasmlar: <span class=\"t\">list</span>[UploadFile],\n    tavsif: Annotated[<span class=\"t\">str</span>, Form()] = <span class=\"s\">\"\"</span>,\n    kelishiladi: Annotated[<span class=\"t\">bool</span>, Form()] = <span class=\"k\">False</span>,\n):\n    jami_hajm = <span class=\"t\">sum</span>(r.size <span class=\"k\">for</span> r <span class=\"k\">in</span> rasmlar)\n    <span class=\"k\">return</span> {\n        <span class=\"s\">\"sarlavha\"</span>: sarlavha,\n        <span class=\"s\">\"narx\"</span>: narx,\n        <span class=\"s\">\"kelishiladi\"</span>: kelishiladi,\n        <span class=\"s\">\"rasmlar\"</span>: [r.filename <span class=\"k\">for</span> r <span class=\"k\">in</span> rasmlar],\n        <span class=\"s\">\"jami_hajm\"</span>: jami_hajm,\n        <span class=\"s\">\"tavsif_bor\"</span>: <span class=\"t\">bool</span>(tavsif),\n    }</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>sarlavha: Annotated[<span class=\"t\">str</span>, Form(min_length=5, max_length=80)],</code></td><td>Matnli maydonlar — <code>Form()</code> bilan, qoidalari bilan.</td></tr><tr><td>12</td><td><code>rasmlar: <span class=\"t\">list</span>[UploadFile],</code></td><td>Rasmlar — majburiy, kamida bitta. Fayllar va forma maydonlari bitta <code>multipart</code> so'rov tanasida keladi.</td></tr><tr><td>13</td><td><code>tavsif: Annotated[<span class=\"t\">str</span>, Form()] = <span class=\"s\">\"\"</span>,</code></td><td>Ixtiyoriy matn maydoni va checkbox — standart qiymatlar bilan.</td></tr><tr><td>16</td><td><code>jami_hajm = <span class=\"t\">sum</span>(r.size <span class=\"k\">for</span> r <span class=\"k\">in</span> rasmlar)</code></td><td>Har bir <code>UploadFile</code> ning <code>size</code> atributi bor — jami hajmni hisoblaymiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /elonlar\n  forma: sarlavha=Velosiped sotiladi, narx=1200000, kelishiladi=on\n  fayl: rasmlar = old.jpg (10 bayt, image/jpeg)\n  fayl: rasmlar = yon.jpg (20 bayt, image/jpeg)\n← 200\n{\"sarlavha\": \"Velosiped sotiladi\", \"narx\": 1200000, \"kelishiladi\": true, \"rasmlar\": [\"old.jpg\", \"yon.jpg\"], \"jami_hajm\": 30, \"tavsif_bor\": false}\n\n→ POST /elonlar\n  forma: sarlavha=Velo, narx=0\n← 422\n{\"detail\": [{\"type\": \"string_too_short\", \"loc\": [\"body\", \"sarlavha\"], \"msg\": \"String should have at least 5 characters\", \"input\": \"Velo\", \"ctx\": {\"min_length\": 5}}, {\"type\": \"greater_than\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Input should be greater than 0\", \"input\": \"0\", \"ctx\": {\"gt\": 0}}, {\"type\": \"missing\", \"loc\": [\"body\", \"rasmlar\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Ikkinchi so'rovda uchta muammo birdan ko'rsatildi: sarlavha qisqa, narx 0, rasm yo'q. Forma maydonlari va fayllar bir xil <code>body</code> manbasida tekshiriladi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Forma va fayllar bilan birga JSON body yuborib bo'lmaydi (22.1-dars). Murakkab tuzilmali ma'lumot (masalan, xususiyatlar ro'yxati) kerak bo'lsa, uni bitta forma maydonida JSON matn sifatida yuborib, serverda <code>Model.model_validate_json(maydon)</code> bilan tekshirish mumkin.</div>\n<table><thead><tr><th>Parametr</th><th>Manba</th></tr></thead><tbody><tr><td><code>x: Annotated[str, Form()]</code></td><td>multipart/urlencoded forma maydoni</td></tr><tr><td><code>f: UploadFile</code></td><td>multipart fayl bo'lagi</td></tr><tr><td><code>f: list[UploadFile]</code></td><td>bir xil nomli bir nechta fayl</td></tr><tr><td><code>m: Annotated[Model, Form()]</code></td><td>forma maydonlari modeli (23-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"25.1\"><div class=\"card\"><b>🧪 Simulyator:</b> \"ariza\" yuborish — multipart tanasi qanday ko'rinishda?\nism: <input id=\"p1n\" value=\"Ali\" oninput=\"fl4()\" style=\"width:90px\"> telefon: <input id=\"p1p\" value=\"+998901234567\" oninput=\"fl4()\" style=\"width:150px\"> CV: <input id=\"p1f\" value=\"cv.pdf\" oninput=\"fl4()\" style=\"width:100px\">\n<pre id=\"p1o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Form()</code> maydonlari va <code>UploadFile</code> bitta endpoint'da erkin aralashadi.</li><li>Hammasi bitta <code>multipart/form-data</code> so'rov tanasida keladi va <code>body</code> manbasida tekshiriladi.</li><li>JSON body bilan aralashtirib bo'lmaydi; murakkab ma'lumotni JSON matnli forma maydonida yuborish mumkin.</li><li>Keyingi mavzu: xatolarni to'g'ri status kodlari bilan qaytarish (<code>HTTPException</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Forma maydonlari va fayllar birga qaysi Content-Type bilan yuboriladi?"
+  },
+  {
+   "q": "JSON matnni Pydantic modeliga tekshirib o'giradigan metod? (<code>Model....(matn)</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Form()</code> va <code>UploadFile</code> bitta endpoint'da bo'ladimi?",
+   "options": [
+    "Faqat async",
+    "Yo'q",
+    "Faqat bitta fayl bilan",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Forma + fayl + JSON body birga?",
+   "options": [
+    "Mumkin",
+    "Faqat kichik JSON",
+    "Faqat PUT",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Fayl yo'q, <code>rasmlar: list[UploadFile]</code> majburiy — xato?",
+   "options": [
+    "200 bo'sh ro'yxat",
+    "None",
+    "422 missing",
+    "500"
+   ]
+  },
+  {
+   "q": "Fayl va forma xatolari qaysi manbada?",
+   "options": [
+    "query",
+    "body",
+    "form",
+    "files"
+   ]
+  },
+  {
+   "q": "Forma ichida murakkab tuzilma yuborish usuli?",
+   "options": [
+    "Query",
+    "JSON matnli maydon + model_validate_json",
+    "Mumkin emas",
+    "Header"
+   ]
+  }
+ ]
+}

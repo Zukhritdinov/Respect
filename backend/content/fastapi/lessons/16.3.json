@@ -1,0 +1,65 @@
+{
+ "id": "16.3",
+ "topic": 16,
+ "title": "Amaliyot: til va API versiyasi, mavzu xulosasi",
+ "html": "<p>Sarlavhalar \"so'rov haqidagi ma'lumot\" uchun qulay joy: ular resursning o'zini emas, uni <b>qanday</b> qaytarishni belgilaydi. Masalan, javob tili va API versiyasi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n\napp = FastAPI()\n\nSALOM = {<span class=\"s\">\"uz\"</span>: <span class=\"s\">\"Salom\"</span>, <span class=\"s\">\"ru\"</span>: <span class=\"s\">\"Привет\"</span>, <span class=\"s\">\"en\"</span>: <span class=\"s\">\"Hello\"</span>}\n\n\n@app.get(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> salom(\n    accept_language: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>,\n    x_api_versiya: Annotated[Literal[<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>], Header()] = <span class=\"s\">\"1\"</span>,\n):\n    til = accept_language.split(<span class=\"s\">\",\"</span>)[0].split(<span class=\"s\">\"-\"</span>)[0].lower()\n    matn = SALOM.get(til, SALOM[<span class=\"s\">\"uz\"</span>])\n    <span class=\"k\">if</span> x_api_versiya == <span class=\"s\">\"2\"</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: matn, <span class=\"s\">\"til\"</span>: til, <span class=\"s\">\"versiya\"</span>: 2}\n    <span class=\"k\">return</span> matn</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>accept_language: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>,</code></td><td><code>Accept-Language</code> — standart sarlavha: brauzer foydalanuvchi tillarini afzallik tartibida yuboradi.</td></tr><tr><td>13</td><td><code>x_api_versiya: Annotated[Literal[<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>], Header()] = <span class=\"s\">\"1\"</span>,</code></td><td>O'z sarlavhamiz, faqat ikki qiymat ruxsat etilgan (<code>Literal</code>, 9.1-dars). Sarlavha qiymati doim matn, shuning uchun <code>\"1\"</code>, <code>\"2\"</code>.</td></tr><tr><td>15</td><td><code>til = accept_language.split(<span class=\"s\">\",\"</span>)[0].split(<span class=\"s\">\"-\"</span>)[0].lower()</code></td><td><code>\"ru-RU,ru;q=0.9,...\"</code> dan birinchi tilni ajratamiz: vergulgacha → <code>ru-RU</code>, chiziqchagacha → <code>ru</code>.</td></tr><tr><td>16</td><td><code>matn = SALOM.get(til, SALOM[<span class=\"s\">\"uz\"</span>])</code></td><td>Noma'lum til bo'lsa — o'zbekcha.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /salom\n← 200\n\"Salom\"\n\n→ GET /salom\n  Accept-Language: ru-RU,ru;q=0.9,en;q=0.8\n← 200\n\"Привет\"\n\n→ GET /salom\n  Accept-Language: en-US\n  X-Api-Versiya: 2\n← 200\n{\"xabar\": \"Hello\", \"til\": \"en\", \"versiya\": 2}\n\n→ GET /salom\n  X-Api-Versiya: 3\n← 422\n{\"detail\": [{\"type\": \"literal_error\", \"loc\": [\"header\", \"x-api-versiya\"], \"msg\": \"Input should be '1' or '2'\", \"input\": \"3\", \"ctx\": {\"expected\": \"'1' or '2'\"}}]}</pre></details>\n<p><code>Accept-Language</code> sarlavhasidagi <code>q=0.9</code> — \"afzallik darajasi\" (1 dan 0 gacha). To'liq tahlil uchun ularni tartiblash kerak bo'ladi; bizning soddalashtirilgan kodimiz faqat birinchi tilni oladi.</p>\n<table><thead><tr><th>Sarlavha</th><th>Kim yuboradi</th><th>Nima uchun</th></tr></thead><tbody><tr><td><code>User-Agent</code></td><td>Mijoz</td><td>Brauzer/dastur turi</td></tr><tr><td><code>Accept-Language</code></td><td>Brauzer</td><td>Afzal ko'rilgan tillar</td></tr><tr><td><code>Authorization</code></td><td>Mijoz</td><td>Token yoki login ma'lumoti (36–39-mavzular)</td></tr><tr><td><code>Content-Type</code></td><td>Mijoz va server</td><td>Body formati, masalan <code>application/json</code></td></tr><tr><td><code>Cookie</code> / <code>Set-Cookie</code></td><td>Brauzer / server</td><td>15-mavzu</td></tr><tr><td><code>X-Request-ID</code></td><td>Mijoz yoki proksi</td><td>So'rovni loglarda kuzatish</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Sarlavhalar ham cookie kabi mijoz qo'lida: <code>User-Agent</code> yoki <code>X-Forwarded-For</code> ni istalgancha soxtalashtirish mumkin. Ular asosida xavfsizlik qarorlari qabul qilmang (masalan, \"faqat shu IP'dan ruxsat\" — proksi orqasida bu alohida sozlashni talab qiladi, 69-mavzu).</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Ixtiyoriy sarlavha</td><td><code>user_agent: Annotated[str | None, Header()] = None</code></td></tr><tr><td>Majburiy sarlavha</td><td><code>x_api_kalit: Annotated[str, Header()]</code></td></tr><tr><td>Takroriy sarlavha</td><td><code>x_teg: Annotated[list[str] | None, Header()] = None</code></td></tr><tr><td>Pastki chiziqli nom</td><td><code>Header(convert_underscores=False)</code></td></tr><tr><td>Bir nechta sarlavhani modelga yig'ish</td><td><code>Annotated[Model, Header()]</code> (18-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"16.5\"><div class=\"card\"><b>🧪 Simulyator.</b> Accept-Language: <select id=\"hv_l\" onchange=\"hvB()\"><option value=\"\">(yo'q)</option><option>uz-UZ</option><option>ru</option><option>en-US</option><option>de</option></select> X-App-Version: <input id=\"hv_v\" value=\"5\" oninput=\"hvB()\" style=\"width:50px\">\n<pre id=\"hv_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sarlavhalar — so'rov haqidagi qo'shimcha ma'lumot: til, versiya, token, format.</li><li>Sarlavha qiymatlari ham tur bo'yicha tekshiriladi (<code>Literal</code>, <code>int</code> va hokazo).</li><li>Sarlavhalarni mijoz soxtalashtira oladi — ularga ishonib huquq bermang.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Brauzer afzal ko'rgan tillarni yuboradigan standart sarlavha nomi?"
+  },
+  {
+   "q": "Token yuboriladigan standart sarlavha nomi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"t\">print</span>(<span class=\"s\">\"ru-RU,ru;q=0.9\"</span>.split(<span class=\"s\">\",\"</span>)[0].split(<span class=\"s\">\"-\"</span>)[0])</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>X-Api-Versiya: 3</code>, tur <code>Literal[\"1\", \"2\"]</code>?",
+   "options": [
+    "500",
+    "422 literal_error",
+    "200, versiya 1",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>Accept-Language</code> dagi <code>q=0.9</code>?",
+   "options": [
+    "Sifat foizi",
+    "Til kodi",
+    "Versiya",
+    "Afzallik darajasi"
+   ]
+  },
+  {
+   "q": "Body formati qaysi sarlavhada?",
+   "options": [
+    "Content-Type",
+    "Accept",
+    "Host",
+    "User-Agent"
+   ]
+  },
+  {
+   "q": "<code>User-Agent</code> bo'yicha xavfsizlik qarori qabul qilish to'g'rimi?",
+   "options": [
+    "Yo'q, uni soxtalashtirish oson",
+    "Ha",
+    "Faqat HTTPS da",
+    "Faqat mobil uchun"
+   ]
+  },
+  {
+   "q": "Sarlavhalar odatda nima uchun ishlatiladi?",
+   "options": [
+    "Fayl yuklash uchun",
+    "Asosiy ma'lumotni yuborish uchun",
+    "Hech nima",
+    "Resursni qanday qaytarishni belgilash va metadata uchun"
+   ]
+  }
+ ]
+}

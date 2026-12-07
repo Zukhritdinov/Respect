@@ -1,0 +1,74 @@
+{
+ "id": "21.2",
+ "topic": 21,
+ "title": "Metodni qayta yozish va isinstance",
+ "html": "<p>Bola ota metodini o'zicha <b>qayta yozishi</b> (overriding) mumkin: to'liq almashtirish yoki otaniki ustiga qo'shish.</p>\n<pre><span class=\"k\">class</span> Xodim:\n    <span class=\"k\">def</span> __init__(self, ism, oylik):\n        self.ism, self.oylik = ism, oylik\n\n    <span class=\"k\">def</span> hisobla(self):\n        <span class=\"k\">return</span> self.oylik\n\n    <span class=\"k\">def</span> hisobot(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{type(self).__name__} {self.ism}: {self.hisobla():,}\"</span>\n\n\n<span class=\"k\">class</span> Sotuvchi(Xodim):\n    <span class=\"k\">def</span> __init__(self, ism, oylik, savdo):\n        <span class=\"t\">super</span>().__init__(ism, oylik)\n        self.savdo = savdo\n\n    <span class=\"k\">def</span> hisobla(self):\n        <span class=\"k\">return</span> <span class=\"t\">super</span>().hisobla() + self.savdo * 5 // 100\n\n\n<span class=\"k\">class</span> Amaliyotchi(Xodim):\n    <span class=\"k\">def</span> hisobla(self):\n        <span class=\"k\">return</span> 1_000_000\n\n\n<span class=\"k\">for</span> x <span class=\"k\">in</span> [Xodim(<span class=\"s\">\"Ali\"</span>, 5_000_000), Sotuvchi(<span class=\"s\">\"Lola\"</span>, 3_000_000, 20_000_000), Amaliyotchi(<span class=\"s\">\"Bek\"</span>, 0)]:\n    <span class=\"t\">print</span>(x.hisobot())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">return</span> <span class=\"s\">f\"{type(self).__name__} {self.ism}: {self.hisobla():,}\"</span></code></td><td>Ota <code>self.hisobla()</code> ni chaqiradi. Qaysi klassning obyekti bo'lsa, <b>o'shaniki</b> ishlaydi — bolani bilmasa ham.</td></tr><tr><td>18</td><td><code><span class=\"k\">return</span> <span class=\"t\">super</span>().hisobla() + self.savdo * 5 // 100</code></td><td>Kengaytirish: otaniki + o'zimizniki.</td></tr><tr><td>23</td><td><code><span class=\"k\">return</span> 1_000_000</code></td><td>To'liq almashtirish: otaniki chaqirilmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Xodim Ali: 5,000,000\nSotuvchi Lola: 4,000,000\nAmaliyotchi Bek: 1,000,000</pre></details>\n<h2>isinstance va issubclass</h2>\n<pre><span class=\"k\">class</span> A: ...\n<span class=\"k\">class</span> B(A): ...\n\n\nb = B()\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(b, B), <span class=\"t\">isinstance</span>(b, A), <span class=\"t\">isinstance</span>(b, (<span class=\"t\">int</span>, A)))\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(b) <span class=\"k\">is</span> A, <span class=\"t\">issubclass</span>(B, A), <span class=\"t\">issubclass</span>(A, B))\n<span class=\"t\">print</span>(B.__mro__[-1].<span class=\"t\">__name__</span>, <span class=\"t\">isinstance</span>(5, <span class=\"t\">object</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">class</span> A: ...</code></td><td><code>...</code> — bo'sh tana (<code>pass</code> kabi).</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(b, B), <span class=\"t\">isinstance</span>(b, A), <span class=\"t\">isinstance</span>(b, (<span class=\"t\">int</span>, A)))</code></td><td><code>isinstance</code> merosni hisobga oladi: bola — otaning ham obyekti.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(b) <span class=\"k\">is</span> A, <span class=\"t\">issubclass</span>(B, A), <span class=\"t\">issubclass</span>(A, B))</code></td><td><code>type(b) is A</code> — aynan shu klassmi? Odatda <code>isinstance</code> to'g'riroq.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(B.__mro__[-1].<span class=\"t\">__name__</span>, <span class=\"t\">isinstance</span>(5, <span class=\"t\">object</span>))</code></td><td>Hamma klasslarning eng ustki otasi — <code>object</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True True True\nFalse True False\nobject True</pre></details>\n<h2>Tayyor klassni kengaytirish</h2>\n<pre><span class=\"k\">class</span> Sanovchi(<span class=\"t\">dict</span>):\n    <span class=\"k\">def</span> __missing__(self, kalit):\n        <span class=\"k\">return</span> 0\n\n\ns = Sanovchi()\n<span class=\"k\">for</span> harf <span class=\"k\">in</span> <span class=\"s\">\"banan\"</span>:\n    s[harf] += 1\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(s), s[<span class=\"s\">\"z\"</span>], <span class=\"t\">len</span>(s))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">class</span> Sanovchi(<span class=\"t\">dict</span>):</code></td><td>Tayyor <code>dict</code> dan meros: hamma imkoniyatlari bor.</td></tr><tr><td>2</td><td><code><span class=\"k\">def</span> __missing__(self, kalit):</code></td><td><code>__missing__</code> — kalit topilmaganda chaqiriladi. Endi <code>KeyError</code> yo'q, 0 qaytadi.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(<span class=\"t\">dict</span>(s), s[<span class=\"s\">\"z\"</span>], <span class=\"t\">len</span>(s))</code></td><td>O'qish yangi kalit qo'shmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'b': 1, 'a': 2, 'n': 2} 0 3</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Qayta yozish: bola metodi otanikini almashtiradi; <code>super().m()</code> bilan kengaytiradi.</li><li>Ota <code>self.m()</code> desa, bola versiyasi ishlaydi.</li><li><code>isinstance</code> merosni hisobga oladi.</li><li>Tayyor <code>dict</code>, <code>list</code>, <code>Exception</code> dan ham meros olsa bo'ladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> f(self): <span class=\"k\">return</span> <span class=\"s\">\"A\"</span>\n<span class=\"k\">class</span> B(A):\n    <span class=\"k\">def</span> f(self): <span class=\"k\">return</span> <span class=\"t\">super</span>().f() + <span class=\"s\">\"B\"</span>\n<span class=\"t\">print</span>(B().f())</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A: <span class=\"k\">pass</span>\n<span class=\"k\">class</span> B(A): <span class=\"k\">pass</span>\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(B(), A))</pre>"
+  },
+  {
+   "q": "Hamma klasslarning eng ustki otasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Overriding nima?",
+   "options": [
+    "Ikki metod bir nomda",
+    "Meros olish",
+    "Ota metodini bolada qayta yozish",
+    "O'chirish"
+   ]
+  },
+  {
+   "q": "<code>super().m()</code> nima uchun?",
+   "options": [
+    "Yangi obyekt",
+    "O'chirish",
+    "Otanikini ham ishlatish",
+    "Global"
+   ]
+  },
+  {
+   "q": "Ota ichidagi <code>self.m()</code> bola obyektida?",
+   "options": [
+    "Xato",
+    "Bola metodi",
+    "Ota metodi",
+    "Ikkalasi"
+   ]
+  },
+  {
+   "q": "<code>isinstance(bola, Ota)</code>?",
+   "options": [
+    "False",
+    "True",
+    "Xato",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>type(b) is A</code> (B(A))?",
+   "options": [
+    "Xato",
+    "True",
+    "False",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>issubclass(A, B)</code> (B(A))?",
+   "options": [
+    "True",
+    "None",
+    "False",
+    "Xato"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "27.6",
+ "topic": 27,
+ "title": "Modifikator klavishlarni kuzatish",
+ "html": "<div class=\"theory\"><p><code>event.ctrlKey</code>, <code>event.shiftKey</code>, <code>event.altKey</code>, <code>event.metaKey</code> — hodisa paytida shu klavish bosilgan bo'lsa <code>true</code>. Sichqoncha hodisalarida ham ishlaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ctrl + klik</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Ctrl yoki Shift bilan bosing<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  <span class=\"k\">if</span> (event.ctrlKey) console.log(<span class=\"s\">'Ctrl bosilgan'</span>);\n  <span class=\"k\">if</span> (event.shiftKey) console.log(<span class=\"s\">'Shift bosilgan'</span>);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button id=\\&quot;btn\\&quot;&gt;Ctrl yoki Shift bilan bosing&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  if (event.ctrlKey) console.log(&#x27;Ctrl bosilgan&#x27;);\\n  if (event.shiftKey) console.log(&#x27;Shift bosilgan&#x27;);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Element faqat Alt bosilgan holda klik qilinsa qizil bo'lsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding:10px;border:1px solid\"</span><span class=\"k\">&gt;</span>Alt + klik<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#elem'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  <span class=\"k\">if</span> (event.altKey) {\n    <span class=\"k\">this</span>.style.background = <span class=\"s\">'red'</span>;\n  }\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; style=\\&quot;padding:10px;border:1px solid\\&quot;&gt;Alt + klik&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#elem&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  if (event.altKey) {\\n    this.style.background = &#x27;red&#x27;;\\n  }\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>li</code> bosilganda: Ctrl bilan — oxiriga 1, Shift bilan — 2 qo'shilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> li <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'#elem li'</span>)) {\n  li.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n    <span class=\"k\">if</span> (event.ctrlKey) <span class=\"k\">this</span>.textContent += <span class=\"s\">'1'</span>;\n    <span class=\"k\">if</span> (event.shiftKey) <span class=\"k\">this</span>.textContent += <span class=\"s\">'2'</span>;\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;elem\\&quot;&gt;\\n  &lt;li&gt;text&lt;/li&gt;&lt;li&gt;text&lt;/li&gt;&lt;li&gt;text&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let li of document.querySelectorAll(&#x27;#elem li&#x27;)) {\\n  li.addEventListener(&#x27;click&#x27;, function(event) {\\n    if (event.ctrlKey) this.textContent += &#x27;1&#x27;;\\n    if (event.shiftKey) this.textContent += &#x27;2&#x27;;\\n  });\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ctrl bosilganini tekshirish?",
+   "options": [
+    "<code>event.control</code>",
+    "<code>event.ctrl()</code>",
+    "<code>event.ctrlKey</code>",
+    "<code>event.key === 'ctrl'</code> doim"
+   ]
+  },
+  {
+   "q": "Shift bilan bosish?",
+   "options": [
+    "<code>event.keyShift</code>",
+    "<code>event.shiftKey</code>",
+    "<code>event.upper</code>",
+    "<code>event.shift</code>"
+   ]
+  },
+  {
+   "q": "Modifikator xossalar sichqoncha hodisalarida ham ishlaydimi?",
+   "options": [
+    "Faqat klaviatura",
+    "Ha",
+    "Faqat dblclick",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Mac dagi Cmd tugmasi?",
+   "options": [
+    "<code>event.appleKey</code>",
+    "<code>event.cmdKey</code>",
+    "<code>event.metaKey</code>",
+    "<code>event.altKey</code>"
+   ]
+  },
+  {
+   "q": "Oddiy click (modifikatorsiz) da <code>event.ctrlKey</code>?",
+   "options": [
+    "Xato",
+    "<code>true</code>",
+    "<code>undefined</code>",
+    "<code>false</code>"
+   ]
+  }
+ ],
+ "source_n": 421
+}

@@ -1,0 +1,56 @@
+{
+ "id": "33.1",
+ "topic": 33,
+ "title": "O'zgaruvchilar to'qnashuvi",
+ "html": "<div class=\"theory\"><p>Sahifaga bir nechta skript ulanganda, ular global sohada bir xil nomli o'zgaruvchi yoki funksiya e'lon qilishi mumkin — bittasi ikkinchisini <b>buzadi</b>. Bunga to'qnashuv deyiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki skript — bitta nom</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// 1-skript</span>\n<span class=\"k\">var</span> counter = <span class=\"n\">0</span>;\n<span class=\"k\">function</span> inc() { counter++; }\n\n<span class=\"c\">// 2-skript (boshqa dasturchi yozgan)</span>\n<span class=\"k\">var</span> counter = <span class=\"s\">'matn'</span>;     <span class=\"c\">// 1-skriptning o'zgaruvchisini buzdi!</span>\n\ninc();\nconsole.log(counter);     <span class=\"c\">// NaN — kutilmagan natija ('matn'++ son emas)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// 1-skript\\nvar counter = 0;\\nfunction inc() { counter++; }\\n\\n// 2-skript (boshqa dasturchi yozgan)\\nvar counter = &#x27;matn&#x27;;     // 1-skriptning o&#x27;zgaruvchisini buzdi!\\n\\ninc();\\nconsole.log(counter);     // NaN — kutilmagan natija (&#x27;matn&#x27;++ son emas)&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">To'qnashuvning oldini olishning qanday yo'llarini bilasiz? Kod bilan ko'rsating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// Yechim: har bir skript kodini IIFE ichiga olish</span>\n;(<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> counter = <span class=\"n\">0</span>;\n  console.log(<span class=\"s\">'1-skript:'</span>, ++counter);\n})();\n;(<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> counter = <span class=\"s\">'matn'</span>;\n  console.log(<span class=\"s\">'2-skript:'</span>, counter);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// Yechim: har bir skript kodini IIFE ichiga olish\\n;(function() {\\n  let counter = 0;\\n  console.log(&#x27;1-skript:&#x27;, ++counter);\\n})();\\n;(function() {\\n  let counter = &#x27;matn&#x27;;\\n  console.log(&#x27;2-skript:&#x27;, counter);\\n})();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "O'zgaruvchilar to'qnashuvi nima?",
+   "options": [
+    "Bir necha skript bir xil global nom ishlatib, bir-birini buzishi",
+    "CSS ziddiyati",
+    "Sintaksis xatosi",
+    "Taymerlar to'qnashuvi"
+   ]
+  },
+  {
+   "q": "Ikki skript <code>var counter</code> e'lon qilsa?",
+   "options": [
+    "Birinchisi qoladi",
+    "Ikkalasi alohida",
+    "Ikkinchisi birinchisini ustidan yozadi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "Ikki skript global <code>let counter</code> e'lon qilsa?",
+   "options": [
+    "Ikkinchisi xato beradi (allaqachon e'lon qilingan)",
+    "Alohida qoladi",
+    "Hech narsa",
+    "Ustidan yozadi"
+   ]
+  },
+  {
+   "q": "<code>counter = 'matn'; counter++</code>?",
+   "options": [
+    "NaN",
+    "1",
+    "<code>'matn1'</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "To'qnashuvdan qochish yo'li?",
+   "options": [
+    "Iloji yo'q",
+    "var ishlatish",
+    "Kodni modulga (lokal sohaga) yashirish",
+    "Ko'proq global o'zgaruvchi"
+   ]
+  }
+ ],
+ "source_n": 496
+}

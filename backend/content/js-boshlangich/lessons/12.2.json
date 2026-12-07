@@ -1,0 +1,56 @@
+{
+ "id": "12.2",
+ "topic": 12,
+ "title": "Funksiyalarning leksik muhiti",
+ "html": "<div class=\"theory\"><p>Har bir funksiya yaratilganda o'zi turgan joydagi o'zgaruvchilarga havolani — <b>leksik muhit</b>ni eslab qoladi. Funksiya qayerda chaqirilishidan qat'i nazar, o'zgaruvchilarni o'sha muhitdan oladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Yaratilgan joy muhim</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> outer() {\n  <span class=\"k\">let</span> num = <span class=\"n\">10</span>;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    console.log(num);   <span class=\"c\">// outer muhitidagi num</span>\n  };\n}\n<span class=\"k\">let</span> num = <span class=\"n\">99</span>;\n<span class=\"k\">let</span> f = outer();\nf();                    <span class=\"c\">// 10, 99 emas</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function outer() {\\n  let num = 10;\\n  return function() {\\n    console.log(num);   // outer muhitidagi num\\n  };\\n}\\nlet num = 99;\\nlet f = outer();\\nf();                    // 10, 99 emas&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> x = <span class=\"s\">'global'</span>;\n<span class=\"k\">function</span> outer() {\n  <span class=\"k\">let</span> x = <span class=\"s\">'outer'</span>;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() { <span class=\"k\">return</span> x; };\n}\nconsole.log(outer()());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let x = &#x27;global&#x27;;\\nfunction outer() {\\n  let x = &#x27;outer&#x27;;\\n  return function() { return x; };\\n}\\nconsole.log(outer()());&quot;}\"></div>\n</div>\n<div class=\"note\"><code>'outer'</code> — funksiya yaratilgan muhit.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Leksik muhit nima?",
+   "options": [
+    "Funksiya chaqirilgan joy",
+    "Funksiya yaratilgan joydagi o'zgaruvchilarga havola",
+    "Parametrlar ro'yxati",
+    "Global obyekt"
+   ]
+  },
+  {
+   "q": "Funksiya o'zgaruvchilarni qayerdan oladi?",
+   "options": [
+    "Yaratilgan joyidagi muhitdan",
+    "Faqat globaldan",
+    "Tasodifiy",
+    "Chaqirilgan joyidan"
+   ]
+  },
+  {
+   "q": "<code>function outer() { let num = 10; return function() { console.log(num); }; } let num = 99; outer()();</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "99",
+    "Xato",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>let x = 'global'; function outer() { let x = 'outer'; return () =&gt; x; } outer()();</code>?",
+   "options": [
+    "Xato",
+    "<code>undefined</code>",
+    "<code>'outer'</code>",
+    "<code>'global'</code>"
+   ]
+  },
+  {
+   "q": "Muhitda o'zgaruvchi topilmasa?",
+   "options": [
+    "Yangi yaratiladi",
+    "Tashqi muhitdan qidiriladi",
+    "<code>undefined</code>",
+    "Darhol xato"
+   ]
+  }
+ ],
+ "source_n": 259
+}

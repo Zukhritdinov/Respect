@@ -1,0 +1,74 @@
+{
+ "id": "133.1",
+ "topic": 133,
+ "title": "Birinchi ifodalar",
+ "html": "<p><b>Muntazam ifoda</b> (regex) — matndan <b>qolip</b> bo'yicha qidirish tili. \"Uchta raqam, keyin chiziqcha\" degan qoidani bir qatorda yozish mumkin.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kutubxonachidan \"muqovasi qizil, nomi A bilan boshlanadigan kitob\" so'raysiz. Aniq nomni emas, <b>belgisini</b> aytasiz.</div>\n<pre><span class=\"k\">const</span> matn = <span class=\"s\">\"Buyurtma 125, summa 45000 so'm. Buyurtma 98.\"</span>;\n\n<span class=\"t\">console</span>.log(<span class=\"s\">/buyurtma/</span>.test(matn), <span class=\"s\">/buyurtma/i</span>.test(matn));\n<span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/Buyurtma/g</span>));\n<span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/\\d+/</span>)[0], matn.match(<span class=\"s\">/\\d+/</span>).index);\n<span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/\\d+/g</span>));\n<span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/yo'q/</span>), matn.search(<span class=\"s\">/summa/</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">/buyurtma/</span>.test(matn), <span class=\"s\">/buyurtma/i</span>.test(matn));</code></td><td><code>test</code> — bormi (true/false). <code>i</code> bayrog'i — katta-kichik harf farqsiz.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/Buyurtma/g</span>));</code></td><td><code>g</code> — hammasini top. Busiz faqat birinchisi va u haqida batafsil ma'lumot keladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/\\d+/</span>)[0], matn.match(<span class=\"s\">/\\d+/</span>).index);</code></td><td><code>\\d</code> — raqam, <code>+</code> — bir yoki ko'p. <code>index</code> — qayerda boshlangani.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(matn.match(<span class=\"s\">/yo'q/</span>), matn.search(<span class=\"s\">/summa/</span>));</code></td><td>Topilmasa <code>match</code> — <code>null</code> (bo'sh massiv emas!), <code>search</code> — <code>-1</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false true\n[ 'Buyurtma', 'Buyurtma' ]\n125 9\n[ '125', '45000', '98' ]\nnull 14</pre></details>\n<table><thead><tr><th>Bayroq</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>i</code></td><td>Harf kattaligi farqsiz</td></tr><tr><td><code>g</code></td><td>Hammasini</td></tr><tr><td><code>m</code></td><td><code>^</code> va <code>$</code> har qator uchun</td></tr><tr><td><code>s</code></td><td>Nuqta yangi qatorni ham oladi</td></tr><tr><td><code>u</code> / <code>v</code></td><td>To'liq Unicode</td></tr><tr><td><code>y</code></td><td>Aynan shu o'rindan</td></tr></tbody></table>\n<h2>Belgi sinflari</h2>\n<pre><span class=\"k\">const</span> s = <span class=\"s\">\"Ali_1 bor-yo'g'i 25 yosh,\\n+998 90\"</span>;\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\d/g</span>).join(<span class=\"s\">\"\"</span>));\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\w+/g</span>));\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\s/g</span>).length, s.replace(<span class=\"s\">/\\D/g</span>, <span class=\"s\">\"\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2.5 va 2x5\"</span>.match(<span class=\"s\">/2.5/g</span>), <span class=\"s\">\"2.5 va 2x5\"</span>.match(<span class=\"s\">/2\\.5/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"O'zbek ёлка\"</span>.match(<span class=\"s\">/\\p{L}+/gu</span>), <span class=\"s\">\"😀\"</span>.match(<span class=\"s\">/./g</span>).length, <span class=\"s\">\"😀\"</span>.match(<span class=\"s\">/./gu</span>).length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\d/g</span>).join(<span class=\"s\">\"\"</span>));</code></td><td><code>\\d</code> — raqam. Katta harfli <code>\\D</code> — raqam <b>bo'lmagan</b>.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/\\w+/g</span>));</code></td><td><code>\\w</code> — lotin harfi, raqam yoki <code>_</code>. O'zbekcha <code>o'</code> dagi tutuq belgisi va kirill <b>kirmaydi</b>.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"2.5 va 2x5\"</span>.match(<span class=\"s\">/2.5/g</span>), <span class=\"s\">\"2.5 va 2x5\"</span>.match(<span class=\"s\">/2\\.5/g</span>));</code></td><td>Nuqta — <b>istalgan</b> belgi. Aynan nuqta kerak bo'lsa, <code>\\.</code> yoziladi.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"O'zbek ёлка\"</span>.match(<span class=\"s\">/\\p{L}+/gu</span>), <span class=\"s\">\"😀\"</span>.match(<span class=\"s\">/./g</span>).length, <span class=\"s\">\"😀\"</span>.match(<span class=\"s\">/./gu</span>).length);</code></td><td><code>\\p{L}</code> — har qanday tildagi harf (<code>u</code> bayrog'i shart). Emoji <code>u</code> siz ikki bo'lak bo'lib ko'rinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12599890\n[\n  'Ali_1', 'bor',\n  'yo',    'g',\n  'i',     '25',\n  'yosh',  '998',\n  '90'\n]\n5 12599890\n[ '2.5', '2x5' ] [ '2.5' ]\n[ 'O', 'zbek', 'ёлка' ] 2 1</pre></details>\n<h2>Boshlanish, oxir, so'z chegarasi</h2>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">/^\\d{4}$/</span>.test(<span class=\"s\">\"2026\"</span>), <span class=\"s\">/^\\d{4}$/</span>.test(<span class=\"s\">\"a2026\"</span>), <span class=\"s\">/\\d{4}/</span>.test(<span class=\"s\">\"a2026\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"bir\\nikki\"</span>.match(<span class=\"s\">/^\\w+/g</span>), <span class=\"s\">\"bir\\nikki\"</span>.match(<span class=\"s\">/^\\w+/gm</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"non, nonvoy, anon\"</span>.match(<span class=\"s\">/\\bnon\\b/g</span>), <span class=\"s\">\"non, nonvoy, anon\"</span>.match(<span class=\"s\">/non/g</span>).length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">/^\\d{4}$/</span>.test(<span class=\"s\">\"2026\"</span>), <span class=\"s\">/^\\d{4}$/</span>.test(<span class=\"s\">\"a2026\"</span>), <span class=\"s\">/\\d{4}/</span>.test(<span class=\"s\">\"a2026\"</span>));</code></td><td><code>^</code> — boshi, <code>$</code> — oxiri. Tekshiruvda <b>ikkalasini</b> yozing: busiz \"a2026\" ham o'tib ketadi.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"bir\\nikki\"</span>.match(<span class=\"s\">/^\\w+/g</span>), <span class=\"s\">\"bir\\nikki\"</span>.match(<span class=\"s\">/^\\w+/gm</span>));</code></td><td><code>m</code> bilan har qatorning boshi.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"non, nonvoy, anon\"</span>.match(<span class=\"s\">/\\bnon\\b/g</span>), <span class=\"s\">\"non, nonvoy, anon\"</span>.match(<span class=\"s\">/non/g</span>).length);</code></td><td><code>\\b</code> — so'z chegarasi: <code>nonvoy</code> ichidagi <code>non</code> hisobga olinmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true false true\n[ 'bir' ] [ 'bir', 'ikki' ]\n[ 'non' ] 3</pre></details>\n<h2>Satrdan yaratish</h2>\n<pre><span class=\"k\">function</span> hammasi(matn, qidiruv) {\n  <span class=\"k\">const</span> xavfsiz = qidiruv.replace(<span class=\"s\">/[.*+?^${}()|[\\]\\\\]/g</span>, <span class=\"s\">\"\\\\$&amp;\"</span>);\n  <span class=\"k\">return</span> matn.match(<span class=\"k\">new</span> <span class=\"t\">RegExp</span>(xavfsiz, <span class=\"s\">\"gi\"</span>))?.length ?? 0;\n}\n<span class=\"t\">console</span>.log(hammasi(<span class=\"s\">\"C++ va c++ va C\"</span>, <span class=\"s\">\"c++\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">RegExp</span>(<span class=\"s\">\"\\\\d+\"</span>).source, <span class=\"s\">\"a.b\"</span>.split(<span class=\"s\">/\\./</span>));\n<span class=\"k\">try</span> {\n  <span class=\"k\">new</span> <span class=\"t\">RegExp</span>(<span class=\"s\">\"c++(\"</span>);\n} <span class=\"k\">catch</span> (x) {\n  <span class=\"t\">console</span>.log(x.name);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> xavfsiz = qidiruv.replace(<span class=\"s\">/[.*+?^${}()|[\\]\\\\]/g</span>, <span class=\"s\">\"\\\\$&amp;\"</span>);</code></td><td>Foydalanuvchi yozgan maxsus belgilarni (<code>+</code>, <code>.</code>, <code>(</code>) <b>himoyalaymiz</b>: har biriga <code>\\</code> qo'shiladi. <code>$&amp;</code> — topilganning o'zi.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">RegExp</span>(<span class=\"s\">\"\\\\d+\"</span>).source, <span class=\"s\">\"a.b\"</span>.split(<span class=\"s\">/\\./</span>));</code></td><td>Satr ichida <code>\\</code> ikkita yoziladi: <code>\"\\\\d\"</code>.</td></tr><tr><td>8</td><td><code><span class=\"k\">new</span> <span class=\"t\">RegExp</span>(<span class=\"s\">\"c++(\"</span>);</code></td><td>Himoyasiz bo'lsa — xato (yoki noto'g'ri qidiruv).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n\\d+ [ 'a', 'b' ]\nSyntaxError</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>/qolip/bayroq</code>; <code>test</code>, <code>match</code>, <code>search</code>.</li><li><code>\\d \\w \\s</code> va teskarisi <code>\\D \\W \\S</code>; nuqta — istalgan belgi.</li><li><code>^ $ \\b</code> — chegaralar; tekshiruvda <code>^...$</code>.</li><li><code>new RegExp(satr)</code> — foydalanuvchi matnini himoyalang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hammasini topish bayrog'i?"
+  },
+  {
+   "q": "Raqamni bildiruvchi belgi sinfi?"
+  },
+  {
+   "q": "Bor-yo'qligini tekshiruvchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Topilmasa <code>match</code>?",
+   "options": [
+    "null",
+    "undefined",
+    "[]",
+    "-1"
+   ]
+  },
+  {
+   "q": "<code>/\\d{4}/.test(\"a2026\")</code>?",
+   "options": [
+    "false",
+    "null",
+    "Xato",
+    "true"
+   ]
+  },
+  {
+   "q": "Nuqta nima?",
+   "options": [
+    "Bo'sh joy",
+    "Istalgan belgi",
+    "Raqam",
+    "Nuqta"
+   ]
+  },
+  {
+   "q": "<code>\\w</code> kirillni oladimi?",
+   "options": [
+    "i bilan",
+    "Ha",
+    "g bilan",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>\\b</code>?",
+   "options": [
+    "Bo'sh joy",
+    "So'z chegarasi",
+    "Orqaga",
+    "Qalin"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi matnidan RegExp?",
+   "options": [
+    "Mumkin emas",
+    "Himoyalash shart",
+    "eval",
+    "Shundoq"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "10.2",
+ "topic": 10,
+ "title": "Funksiya o'zgaruvchi sifatida",
+ "html": "<div class=\"theory\"><p>JavaScript'da funksiya ham <b>qiymat</b>: uning nomi aslida o'zgaruvchi bo'lib, unda funksiya saqlanadi. Shuning uchun uni boshqa qiymat bilan qayta yozish ham mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Funksiyani qayta yozish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  console.log(<span class=\"s\">'!'</span>);\n}\nfunc();          <span class=\"c\">// '!'</span>\nfunc = <span class=\"n\">123</span>;      <span class=\"c\">// endi func — son</span>\nconsole.log(func);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  console.log(&#x27;!&#x27;);\\n}\\nfunc();          // &#x27;!&#x27;\\nfunc = 123;      // endi func — son\\nconsole.log(func);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">return</span> <span class=\"n\">1</span>;\n}\nfunc = <span class=\"k\">function</span>() {\n  <span class=\"k\">return</span> <span class=\"n\">2</span>;\n};\nconsole.log(func());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  return 1;\\n}\\nfunc = function() {\\n  return 2;\\n};\\nconsole.log(func());&quot;}\"></div>\n</div>\n<div class=\"note\"><code>2</code> — func ga yangi funksiya yozildi.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "JS da funksiya nima hisoblanadi?",
+   "options": [
+    "Massiv",
+    "Faqat buyruq",
+    "Satr",
+    "Qiymat (o'zgaruvchida saqlanadi)"
+   ]
+  },
+  {
+   "q": "<code>function f() {} f = 123; typeof f</code>?",
+   "options": [
+    "<code>'function'</code>",
+    "<code>'undefined'</code>",
+    "Xato",
+    "<code>'number'</code>"
+   ]
+  },
+  {
+   "q": "<code>function f() { return 1; } f = function() { return 2; }; f();</code>?",
+   "options": [
+    "2",
+    "<code>undefined</code>",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Funksiya nomini qayta yozib bo'ladimi?",
+   "options": [
+    "Ha, u oddiy o'zgaruvchi kabi",
+    "Faqat const bilan",
+    "Yo'q, hech qachon",
+    "Faqat satrga"
+   ]
+  },
+  {
+   "q": "<code>function f() {} f = 5; f();</code> nima bo'ladi?",
+   "options": [
+    "<code>undefined</code>",
+    "Xato: f funksiya emas",
+    "Hech narsa",
+    "5"
+   ]
+  }
+ ],
+ "source_n": 225
+}

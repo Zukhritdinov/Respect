@@ -1,0 +1,56 @@
+{
+ "id": "17.4",
+ "topic": 17,
+ "title": "Massivlarni bittaga birlashtirish",
+ "html": "<div class=\"theory\"><p>Rest bilan qabul qilingan massivlarni spread yordamida bitta tekis massivga birlashtiramiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tekis birlashtirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> merge(...arrs) {\n  <span class=\"k\">let</span> res = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> a <span class=\"k\">of</span> arrs) {\n    res.push(...a);      <span class=\"c\">// spread bilan qo'shamiz</span>\n  }\n  <span class=\"k\">return</span> res;\n}\nconsole.log(merge([<span class=\"n\">1</span>, <span class=\"n\">2</span>], [<span class=\"n\">3</span>], [<span class=\"n\">4</span>, <span class=\"n\">5</span>]));   <span class=\"c\">// [1, 2, 3, 4, 5]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function merge(...arrs) {\\n  let res = [];\\n  for (let a of arrs) {\\n    res.push(...a);      // spread bilan qo&#x27;shamiz\\n  }\\n  return res;\\n}\\nconsole.log(merge([1, 2], [3], [4, 5]));   // [1, 2, 3, 4, 5]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Istalgan sondagi massivlarni birlashtirib, natijani tartiblab qaytaradigan funksiya yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> mergeSorted(...arrs) {\n  <span class=\"k\">let</span> res = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> a <span class=\"k\">of</span> arrs) res.push(...a);\n  <span class=\"k\">return</span> res.sort((x, y) =&gt; x - y);\n}\nconsole.log(mergeSorted([<span class=\"n\">5</span>, <span class=\"n\">1</span>], [<span class=\"n\">4</span>], [<span class=\"n\">3</span>, <span class=\"n\">2</span>]));  <span class=\"c\">// [1, 2, 3, 4, 5]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function mergeSorted(...arrs) {\\n  let res = [];\\n  for (let a of arrs) res.push(...a);\\n  return res.sort((x, y) =&gt; x - y);\\n}\\nconsole.log(mergeSorted([5, 1], [4], [3, 2]));  // [1, 2, 3, 4, 5]&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>res.push(...a)</code> nima qiladi?",
+   "options": [
+    "Xato",
+    "a ni bitta element sifatida qo'shadi",
+    "a elementlarini res ga alohida qo'shadi",
+    "res ni tozalaydi"
+   ]
+  },
+  {
+   "q": "<code>merge([1, 2], [3], [4, 5])</code> (push(...a) bilan)?",
+   "options": [
+    "15",
+    "<code>[1, 2, [3], 4, 5]</code>",
+    "<code>[[1, 2], [3], [4, 5]]</code>",
+    "<code>[1, 2, 3, 4, 5]</code>"
+   ]
+  },
+  {
+   "q": "<code>res.push(a)</code> (spreadsiz) bo'lsa natija?",
+   "options": [
+    "<code>[[1, 2], [3], [4, 5]]</code>",
+    "Xato",
+    "<code>[]</code>",
+    "<code>[1, 2, 3, 4, 5]</code>"
+   ]
+  },
+  {
+   "q": "Sonlarni o'sish tartibida saralash?",
+   "options": [
+    "<code>res.sort((x, y) =&gt; x - y)</code>",
+    "<code>res.sort()</code> doim to'g'ri",
+    "<code>res.order()</code>",
+    "<code>res.reverse()</code>"
+   ]
+  },
+  {
+   "q": "<code>[10, 9, 1].sort()</code>?",
+   "options": [
+    "<code>[1, 10, 9]</code>",
+    "<code>[1, 9, 10]</code>",
+    "<code>[10, 9, 1]</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 297
+}

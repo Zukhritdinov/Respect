@@ -1,0 +1,74 @@
+{
+ "id": "38.2",
+ "topic": 38,
+ "title": "Parolni xeshlash va tekshirish",
+ "html": "<p>Parolni bazada ochiq holda saqlash — eng og'ir xatolardan biri: baza sizib chiqsa, barcha parollar oshkor bo'ladi (odamlar bir parolni ko'p joyda ishlatadi). To'g'ri yo'l — parolning <b>xeshini</b> saqlash. Xesh bir tomonlama: paroldan xesh olish oson, xeshdan parolni tiklash amalda imkonsiz. 20-mavzudagi oddiy SHA-256 parollar uchun <b>yaramaydi</b> — u juda tez, hujumchi soniyasiga milliardlab parolni sinab ko'ra oladi. Parollar uchun ataylab sekin algoritmlar bor, eng tavsiya etilgani — <b>Argon2</b>:</p>\n<pre><span class=\"k\">from</span> pwdlib <span class=\"k\">import</span> PasswordHash\n\nxesher = PasswordHash.recommended()\n\nxesh1 = xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"maxfiy123\"</span>)\nxesh2 = xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"maxfiy123\"</span>)\n\n<span class=\"t\">print</span>(xesh1.split(<span class=\"s\">\"$\"</span>)[1:4])\n<span class=\"t\">print</span>(xesh1 == xesh2)\n<span class=\"t\">print</span>(xesher.verify(<span class=\"s\">\"maxfiy123\"</span>, xesh1))\n<span class=\"t\">print</span>(xesher.verify(<span class=\"s\">\"maxfiy124\"</span>, xesh1))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>xesher = PasswordHash.recommended()</code></td><td><code>PasswordHash.recommended()</code> — <code>pwdlib</code> kutubxonasining tavsiya etilgan sozlamasi: Argon2 algoritmi. Paket: <code>pip install \"pwdlib[argon2]\"</code>.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(xesh1.split(<span class=\"s\">\"$\"</span>)[1:4])</code></td><td>Xesh boshida algoritm nomi va sozlamalari yozilgan: <code>argon2id</code>, versiya, xotira/vaqt sarfi. Shuning uchun keyin sozlamani o'zgartirish mumkin.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(xesh1 == xesh2)</code></td><td>Bir xil parolning ikki xeshi <b>har xil</b>: har safar tasodifiy \"tuz\" (salt) qo'shiladi. Ikki foydalanuvchining paroli bir xil bo'lsa ham, bazada buni bilib bo'lmaydi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(xesher.verify(<span class=\"s\">\"maxfiy123\"</span>, xesh1))</code></td><td>Tekshirish: xesh qayta hisoblanmaydi va solishtirilmaydi — <code>verify</code> xeshdagi tuz va sozlamalar bilan o'zi tekshiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['argon2id', 'v=19', 'm=65536,t=3,p=4']\nFalse\nTrue\nFalse</pre></details>\n<p>Endi <code>/token</code> ni to'liq yozamiz. Ikki muhim qoida bor. Birinchisi: noto'g'ri login va noto'g'ri parolga <b>bir xil</b> javob — aks holda hujumchi qaysi loginlar mavjudligini aniqlab oladi. Ikkinchisi: foydalanuvchi topilmasa ham parol tekshiruvini bajarish — aks holda javob vaqtidan (mavjud loginda Argon2 sekin ishlaydi) yana loginlar ma'lum bo'lib qoladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, status\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordRequestForm\n<span class=\"k\">from</span> pwdlib <span class=\"k\">import</span> PasswordHash\n\napp = FastAPI()\nxesher = PasswordHash.recommended()\nSOXTA_XESH = xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"vaqtni-tenglash-uchun\"</span>)\n\nBAZA = {\n    <span class=\"s\">\"aziz\"</span>: {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol_xesh\"</span>: xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"maxfiy123\"</span>), <span class=\"s\">\"faol\"</span>: <span class=\"k\">True</span>},\n    <span class=\"s\">\"olim\"</span>: {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"olim\"</span>, <span class=\"s\">\"parol_xesh\"</span>: xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"olim2026!\"</span>), <span class=\"s\">\"faol\"</span>: <span class=\"k\">False</span>},\n}\n\n\n<span class=\"k\">def</span> tasdiqlash(login: <span class=\"t\">str</span>, parol: <span class=\"t\">str</span>) -&gt; <span class=\"t\">dict</span> | <span class=\"k\">None</span>:\n    f = BAZA.get(login)\n    <span class=\"k\">if</span> f <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        xesher.verify(parol, SOXTA_XESH)\n        <span class=\"k\">return</span> <span class=\"k\">None</span>\n    <span class=\"k\">if</span> <span class=\"k\">not</span> xesher.verify(parol, f[<span class=\"s\">\"parol_xesh\"</span>]):\n        <span class=\"k\">return</span> <span class=\"k\">None</span>\n    <span class=\"k\">return</span> f\n\n\n@app.post(<span class=\"s\">\"/token\"</span>)\n<span class=\"k\">def</span> token(forma: Annotated[OAuth2PasswordRequestForm, Depends()]):\n    f = tasdiqlash(forma.username, forma.password)\n    <span class=\"k\">if</span> f <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=<span class=\"s\">\"Login yoki parol noto'g'ri\"</span>,\n            headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>},\n        )\n    <span class=\"k\">if</span> <span class=\"k\">not</span> f[<span class=\"s\">\"faol\"</span>]:\n        <span class=\"k\">raise</span> HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=<span class=\"s\">\"Hisob faol emas\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: <span class=\"s\">\"hali-soxta-\"</span> + f[<span class=\"s\">\"login\"</span>], <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>SOXTA_XESH = xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"vaqtni-tenglash-uchun\"</span>)</code></td><td>Soxta xesh — mavjud bo'lmagan login uchun ham bir xil sekin tekshiruv bajarish uchun.</td></tr><tr><td>12</td><td><code><span class=\"s\">\"aziz\"</span>: {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol_xesh\"</span>: xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"maxfiy123\"</span>), <span class=\"s\">\"faol\"</span>: <span class=\"k\">True</span>},</code></td><td>Bazada parol emas, faqat uning xeshi saqlanadi. Misolda xesh ishga tushganda hisoblanadi; haqiqiy loyihada u ro'yxatdan o'tishda bir marta yoziladi.</td></tr><tr><td>20</td><td><code>xesher.verify(parol, SOXTA_XESH)</code></td><td>Foydalanuvchi yo'q — baribir <code>verify</code> ni chaqiramiz: javob vaqti mavjud login bilan bir xil bo'ladi.</td></tr><tr><td>29</td><td><code>f = tasdiqlash(forma.username, forma.password)</code></td><td>Login xato ham, parol xato ham — bitta <code>None</code>, bitta xabar. Hujumchi qaysi biri xato ekanini bilmaydi.</td></tr><tr><td>36</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> f[<span class=\"s\">\"faol\"</span>]:</code></td><td>Faol bo'lmagan (bloklangan) hisob — parol to'g'ri bo'lsa ham token berilmaydi.</td></tr><tr><td>38</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: <span class=\"s\">\"hali-soxta-\"</span> + f[<span class=\"s\">\"login\"</span>], <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}</code></td><td>Token hozircha <b>soxta</b> — uni har kim yasay oladi. 39-mavzuda uni imzolangan JWT bilan almashtiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /token\n  forma: username=aziz, password=maxfiy123\n← 200\n{\"access_token\": \"hali-soxta-aziz\", \"token_type\": \"bearer\"}\n\n→ POST /token\n  forma: username=aziz, password=noto'g'ri\n← 401\n{\"detail\": \"Login yoki parol noto'g'ri\"}\n\n→ POST /token\n  forma: username=yoq_odam, password=maxfiy123\n← 401\n{\"detail\": \"Login yoki parol noto'g'ri\"}\n\n→ POST /token\n  forma: username=olim, password=olim2026!\n← 400\n{\"detail\": \"Hisob faol emas\"}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu darsdagi <code>\"hali-soxta-\" + login</code> tokeni xavfsiz <b>emas</b>: <code>hali-soxta-aziz</code> ni bilgan har kim Aziz nomidan kira oladi. U faqat oqimni tushuntirish uchun. Haqiqiy loyihada token tasodifiy (<code>secrets.token_urlsafe</code>) yoki imzolangan (JWT, 39-mavzu) bo'lishi shart.</div>\n<h2>Mavzu xulosasi (36–38-mavzular)</h2>\n<table><thead><tr><th>Bosqich</th><th>Vosita</th></tr></thead><tbody><tr><td>Login/parolni qabul qilish</td><td><code>Annotated[OAuth2PasswordRequestForm, Depends()]</code></td></tr><tr><td>Parolni saqlash</td><td><code>PasswordHash.recommended().hash(parol)</code> (Argon2)</td></tr><tr><td>Parolni tekshirish</td><td><code>xesher.verify(parol, xesh)</code></td></tr><tr><td>Tokenni header'dan olish</td><td><code>OAuth2PasswordBearer(tokenUrl=\"token\")</code></td></tr><tr><td>Token → foydalanuvchi</td><td><code>joriy_foydalanuvchi</code> bog'liqligi + taxallus</td></tr><tr><td>Xato javoblar</td><td>401 + <code>WWW-Authenticate: Bearer</code>; faol emas — 400</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"38.2\"><div class=\"card\"><b>🧪 Simulyator — butun oqim:</b> <code>johndoe/secret</code> (faol), <code>alice/secret2</code> (o'chirilgan)\n<input id=\"s5u\" value=\"johndoe\" style=\"width:100px\"> <input id=\"s5p\" value=\"secret\" type=\"text\" style=\"width:100px\"> <button class=\"b\" onclick=\"sc3()\">1️⃣ POST /token</button> <button class=\"b\" onclick=\"sc3(1)\">2️⃣ GET /users/me</button> <button class=\"b\" onclick=\"sc3(2)\">🚫 tokensiz /users/me</button>\n<pre id=\"s5o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Parolning faqat xeshi saqlanadi; parollar uchun sekin algoritm — Argon2 (<code>pwdlib</code>).</li><li>Bir xil parolning xeshlari har xil (tuz); tekshirish — <code>verify</code>.</li><li>Xato login va xato parolga bir xil javob va bir xil vaqt.</li><li>Keyingi mavzu: imzolangan token — JWT.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Parollarni xeshlash uchun tavsiya etilgan algoritm?"
+  },
+  {
+   "q": "Parolni xesh bilan solishtiradigan <code>PasswordHash</code> metodi?"
+  },
+  {
+   "q": "Bir xil parolning xeshlari har xil chiqishiga sabab bo'lgan tasodifiy qo'shimcha nima deyiladi? (inglizcha)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Parol bazada qanday saqlanadi?",
+   "options": [
+    "Base64",
+    "Xesh ko'rinishida",
+    "Ochiq matn",
+    "Shifrlangan, kalit yonida"
+   ]
+  },
+  {
+   "q": "Nega SHA-256 parollar uchun yaramaydi?",
+   "options": [
+    "Juda tez — tez sinab ko'rish mumkin",
+    "Xavfli emas",
+    "Sekin",
+    "Uzun"
+   ]
+  },
+  {
+   "q": "Xato login va xato parolga javob?",
+   "options": [
+    "Login xato — 404",
+    "Parol xato — 403",
+    "Turli xabar",
+    "Bir xil xabar"
+   ]
+  },
+  {
+   "q": "Mavjud bo'lmagan loginda ham <code>verify</code> chaqirilishi nega kerak?",
+   "options": [
+    "Xato",
+    "Javob vaqtidan login mavjudligi bilinmasligi uchun",
+    "Tezlik",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Faol bo'lmagan hisobga token?",
+   "options": [
+    "Parolsiz beriladi",
+    "Berilmaydi",
+    "Beriladi",
+    "Cheklangan token"
+   ]
+  },
+  {
+   "q": "<code>xesher.hash(\"a\") == xesher.hash(\"a\")</code>?",
+   "options": [
+    "Xato",
+    "True",
+    "None",
+    "False"
+   ]
+  }
+ ]
+}

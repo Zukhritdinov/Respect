@@ -1,0 +1,65 @@
+{
+ "id": "14.3",
+ "topic": 14,
+ "title": "Pul uchun Decimal, frozenset va bytes",
+ "html": "<p>Kompyuter <code>float</code> sonlarini ikkilik sanoq tizimida saqlaydi va <code>0.1</code> kabi oddiy kasrlarni aniq ifodalay olmaydi. Kundalik hisoblarda bu sezilmaydi, lekin pul bilan ishlaganda — sezilarli:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"t\">print</span>(0.1 + 0.2)\n<span class=\"t\">print</span>(Decimal(<span class=\"s\">\"0.1\"</span>) + Decimal(<span class=\"s\">\"0.2\"</span>))\njami = 0.0\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(10):\n    jami += 0.1\n<span class=\"t\">print</span>(jami, jami == 1.0)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(0.1 + 0.2)</code></td><td><code>float</code>: kutilgan 0.3 o'rniga juda kichik xatolik bilan son. Million tranzaksiyada bunday xatoliklar yig'ilib boradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(Decimal(<span class=\"s\">\"0.1\"</span>) + Decimal(<span class=\"s\">\"0.2\"</span>))</code></td><td><code>Decimal</code> o'nlik kasrlarni aniq saqlaydi. Uni <b>matndan</b> yaratish muhim: <code>Decimal(0.1)</code> float xatoligini ham o'zi bilan olib keladi.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(jami, jami == 1.0)</code></td><td>0.1 ni o'n marta qo'shsak, <code>float</code> da 1.0 chiqmaydi! (Eslatma: Python 3.12+ da <code>sum()</code> aniqroq qo'shadi, shuning uchun bu yerda oddiy sikl ishlatildi.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0.30000000000000004\n0.3\n0.9999999999999999 False</pre></details>\n<p>FastAPI'da <code>Decimal</code> ishlatish oson, lekin javobga qanday chiqishini bilish kerak — bu yerda haqiqatan tekshirilgan nozik joy bor:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Tolov(BaseModel):\n    summa: Decimal\n    teglar: <span class=\"t\">frozenset</span>[<span class=\"t\">str</span>] = <span class=\"t\">frozenset</span>()\n\n\n@app.post(<span class=\"s\">\"/tolovlar\"</span>)\n<span class=\"k\">def</span> tolov(t: Tolov):\n    <span class=\"k\">return</span> {<span class=\"s\">\"model\"</span>: t, <span class=\"s\">\"alohida\"</span>: t.summa * 3, <span class=\"s\">\"matn\"</span>: <span class=\"t\">str</span>(t.summa * 3), <span class=\"s\">\"turi\"</span>: <span class=\"t\">type</span>(t.summa).<span class=\"t\">__name__</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>summa: Decimal</code></td><td><code>Decimal</code> — pul summalari uchun. JSON'da matn (<code>\"0.10\"</code>) bo'lib yuborish eng xavfsiz: son bo'lib yuborilsa, frontend'da allaqachon float xatoligi bo'lishi mumkin.</td></tr><tr><td>11</td><td><code>teglar: <span class=\"t\">frozenset</span>[<span class=\"t\">str</span>] = <span class=\"t\">frozenset</span>()</code></td><td><code>frozenset</code> — o'zgarmas to'plam (<code>set</code> ning o'zgarmas varianti). JSON'da ro'yxat bo'lib keladi va ketadi.</td></tr><tr><td>16</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"model\"</span>: t, <span class=\"s\">\"alohida\"</span>: t.summa * 3, <span class=\"s\">\"matn\"</span>: <span class=\"t\">str</span>(t.summa * 3), <span class=\"s\">\"turi\"</span>: <span class=\"t\">type</span>(t.summa).<span class=\"t\">__name__</span>}</code></td><td>Uch xil chiqish usuli bir qatorda — natijada ular qanday farq qilishini ko'ramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /tolovlar\n  body: {\"summa\": \"0.10\"}\n← 200\n{\"model\": {\"summa\": \"0.10\", \"teglar\": []}, \"alohida\": 0.3, \"matn\": \"0.30\", \"turi\": \"Decimal\"}</pre></details>\n<table><thead><tr><th>Qanday qaytarildi</th><th>JSON'da</th><th>Izoh</th></tr></thead><tbody><tr><td>Model ichida (<code>\"model\"</code>)</td><td><code>\"0.10\"</code> — matn</td><td>Pydantic aniqlikni saqlaydi, hatto oxiridagi <code>0</code> ni ham</td></tr><tr><td>Alohida <code>Decimal</code> (<code>\"alohida\"</code>)</td><td><code>0.3</code> — son</td><td>FastAPI uni <code>float</code> ga aylantirdi — aniqlik yo'qolishi mumkin</td></tr><tr><td><code>str(...)</code> (<code>\"matn\"</code>)</td><td><code>\"0.30\"</code> — matn</td><td>Aniq, chunki o'zimiz matnga aylantirdik</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Pul summasini javobda doim <b>model ichida</b> yoki <code>str()</code> bilan qaytaring. Lug'atga yalang'och <code>Decimal</code> qo'ysangiz, FastAPI uni <code>float</code> ga aylantiradi va siz qochmoqchi bo'lgan muammo qaytib keladi. 19-mavzudagi <code>response_model</code> buni avtomatik hal qiladi.</div>\n<p><code>bytes</code> turi ham bor: JSON'da u oddiy matn bo'lib keladi va UTF-8 baytlariga aylantiriladi. Haqiqiy fayllar (rasm, PDF) uchun esa JSON emas, maxsus usul ishlatiladi — 24-mavzu (Request Files).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"14.2\"><div class=\"card\"><b>🧪 Simulyator — float va Decimal.</b> a <input id=\"uc_a\" value=\"0.1\" oninput=\"ucA()\" style=\"width:70px\"> + b <input id=\"uc_b\" value=\"0.2\" oninput=\"ucA()\" style=\"width:70px\">\n<pre id=\"uc_o\" style=\"min-height:100px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Pul uchun <code>float</code> emas, <code>Decimal</code>; uni matndan yarating va JSON'da matn bo'lib yuboring.</li><li>Model ichidagi <code>Decimal</code> matn bo'lib, alohida qaytarilgan <code>Decimal</code> esa float bo'lib seriyalanadi.</li><li><code>frozenset</code> — o'zgarmas to'plam; <code>bytes</code> — matn ko'rinishidagi baytlar; fayllar uchun boshqa usul.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pul summalari uchun qaysi Python turi ishlatiladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n<span class=\"t\">print</span>(Decimal(<span class=\"s\">\"1.10\"</span>) * 2)</pre>"
+  },
+  {
+   "q": "O'zgarmas to'plam turi nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>0.1 + 0.2 == 0.3</code> (float) — natija?",
+   "options": [
+    "True",
+    "False",
+    "Xato",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>Decimal</code> qanday yaratilishi kerak?",
+   "options": [
+    "Farqi yo'q",
+    "Faqat butun sondan",
+    "Float'dan: <code>Decimal(0.1)</code>",
+    "Matndan: <code>Decimal(\"0.1\")</code>"
+   ]
+  },
+  {
+   "q": "Model ichidagi <code>Decimal(\"0.10\")</code> JSON javobda?",
+   "options": [
+    "\"0.10\" (matn)",
+    "0.1 (son)",
+    "0.10 (son)",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Lug'atda yalang'och <code>Decimal</code> qaytarilsa?",
+   "options": [
+    "O'chiriladi",
+    "Xato beradi",
+    "Matn bo'ladi",
+    "float ga aylanadi"
+   ]
+  },
+  {
+   "q": "Rasm faylini yuklash uchun?",
+   "options": [
+    "Maxsus fayl yuklash usuli (24-mavzu)",
+    "Query parametr",
+    "Header",
+    "<code>bytes</code> maydonli JSON"
+   ]
+  }
+ ]
+}

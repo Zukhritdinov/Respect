@@ -1,0 +1,56 @@
+{
+ "id": "10.12",
+ "topic": 10,
+ "title": "Funksiya turini qanday tekshirish",
+ "html": "<div class=\"theory\"><p>Oddiy usul: funksiyani e'londan <b>oldin</b> chaqirib ko'ring. Ishlasa — Declaration, xato bersa — Expression. Yoki: nomi bilan funksiyadan tashqarida murojaat qilib ko'ring.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tekshirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"k\">typeof</span> func1);  <span class=\"c\">// 'function' — Declaration oldindan bor</span>\n<span class=\"k\">function</span> func1() {}\n\n(<span class=\"k\">function</span> func2() {});      <span class=\"c\">// Expression</span>\nconsole.log(<span class=\"k\">typeof</span> func2);  <span class=\"c\">// 'undefined' — nomi tashqarida yo'q</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(typeof func1);  // &#x27;function&#x27; — Declaration oldindan bor\\nfunction func1() {}\\n\\n(function func2() {});      // Expression\\nconsole.log(typeof func2);  // &#x27;undefined&#x27; — nomi tashqarida yo&#x27;q&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"k\">typeof</span> a);\nconsole.log(<span class=\"k\">typeof</span> b);\n<span class=\"k\">function</span> a() {}\n!<span class=\"k\">function</span> b() {};</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(typeof a);\\nconsole.log(typeof b);\\nfunction a() {}\\n!function b() {};&quot;}\"></div>\n</div>\n<div class=\"note\"><code>'function'</code> va <code>'undefined'</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Funksiya turini tekshirishning oddiy usuli?",
+   "options": [
+    "E'londan oldin chaqirib ko'rish",
+    "Uzunligini o'lchash",
+    "Iloji yo'q",
+    "typeof natijasini 5 ga solishtirish"
+   ]
+  },
+  {
+   "q": "<code>console.log(typeof a); function a() {}</code>?",
+   "options": [
+    "Xato",
+    "<code>'undefined'</code>",
+    "<code>'function'</code>",
+    "<code>'object'</code>"
+   ]
+  },
+  {
+   "q": "<code>console.log(typeof b); !function b() {};</code>?",
+   "options": [
+    "Xato",
+    "<code>'undefined'</code>",
+    "<code>'function'</code>",
+    "<code>'boolean'</code>"
+   ]
+  },
+  {
+   "q": "<code>(function f2() {}); typeof f2</code>?",
+   "options": [
+    "Xato",
+    "<code>'object'</code>",
+    "<code>'undefined'</code>",
+    "<code>'function'</code>"
+   ]
+  },
+  {
+   "q": "Declaration nomi funksiyadan tashqarida ko'rinadimi?",
+   "options": [
+    "Faqat chaqirilgandan keyin",
+    "Ha",
+    "Yo'q",
+    "Faqat ichkarida"
+   ]
+  }
+ ],
+ "source_n": 235
+}

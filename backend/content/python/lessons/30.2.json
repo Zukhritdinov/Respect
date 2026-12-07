@@ -1,0 +1,74 @@
+{
+ "id": "30.2",
+ "topic": 30,
+ "title": "Xato qidirish, logging va PEP 8",
+ "html": "<h2>Xato qidirish tartibi</h2>\n<ol><li>Xatoni <b>takrorlang</b>: qaysi kirishda chiqadi? Eng kichik misolni toping.</li><li>Traceback'ni pastdan o'qing (17.1): turi, xabari, sizning faylingizdagi qator.</li><li>Taxmin qiling va <b>tekshiring</b>: <code>print(repr(x))</code> yoki <code>breakpoint()</code>.</li><li>Bitta narsani o'zgartiring, qayta sinang.</li><li>Test yozing — qaytmasin.</li></ol>\n<p><code>breakpoint()</code> qatorida dastur to'xtaydi va o'zgaruvchilarni ko'rish mumkin. Asosiy buyruqlar: <code>n</code> — keyingi qator, <code>s</code> — ichiga kirish, <code>p x</code> — ko'rsatish, <code>c</code> — davom, <code>q</code> — chiqish. PyCharm va VS Code'da buni qizil nuqta bilan qilasiz.</p>\n<pre><span class=\"k\">def</span> ortacha(sonlar):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{sonlar=}, {len(sonlar)=}\"</span>)\n    <span class=\"k\">return</span> <span class=\"t\">sum</span>(sonlar) / <span class=\"t\">len</span>(sonlar)\n\n\n<span class=\"t\">print</span>(ortacha([4, 6]))\nmatn = <span class=\"s\">\"salom \"</span>\n<span class=\"t\">print</span>(<span class=\"s\">f\"{matn=}\"</span>, <span class=\"t\">repr</span>(<span class=\"s\">\"1l\"</span>), [<span class=\"t\">type</span>(x).<span class=\"t\">__name__</span> <span class=\"k\">for</span> x <span class=\"k\">in</span> (5, <span class=\"s\">\"5\"</span>)])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{sonlar=}, {len(sonlar)=}\"</span>)</code></td><td><code>f\"{x=}\"</code> — nomi va qiymatini birga chiqaradi: tez tekshirish uchun eng qulay.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{matn=}\"</span>, <span class=\"t\">repr</span>(<span class=\"s\">\"1l\"</span>), [<span class=\"t\">type</span>(x).<span class=\"t\">__name__</span> <span class=\"k\">for</span> x <span class=\"k\">in</span> (5, <span class=\"s\">\"5\"</span>)])</code></td><td><code>repr</code> ko'rinmas bo'sh joyni ham, <code>1</code> va <code>l</code> farqini ham, 5 va <code>\"5\"</code> farqini ham ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sonlar=[4, 6], len(sonlar)=2\n5.0\nmatn='salom ' '1l' ['int', 'str']</pre></details>\n<h2>logging — print o'rniga</h2>\n<pre><span class=\"k\">import</span> logging\n<span class=\"k\">import</span> sys\n\nlogging.basicConfig(level=logging.INFO, <span class=\"t\">format</span>=<span class=\"s\">\"%(levelname)s %(name)s: %(message)s\"</span>, stream=sys.stdout, force=<span class=\"k\">True</span>)\nlog = logging.getLogger(<span class=\"s\">\"dokon\"</span>)\nlog.debug(<span class=\"s\">\"tafsilot\"</span>)\nlog.info(<span class=\"s\">\"buyurtma %s qabul qilindi\"</span>, 15)\nlog.warning(<span class=\"s\">\"ombor tugayapti\"</span>)\n<span class=\"k\">try</span>:\n    1 / 0\n<span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n    log.error(<span class=\"s\">\"hisob xatosi\"</span>, exc_info=<span class=\"k\">False</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>logging.basicConfig(level=logging.INFO, <span class=\"t\">format</span>=<span class=\"s\">\"%(levelname)s %(name)s: %(message)s\"</span>, stream=sys.stdout, force=<span class=\"k\">True</span>)</code></td><td>Daraja: <code>INFO</code> dan pastlari (DEBUG) chiqmaydi. Sozlamani o'zgartirib, hammasini yoqish mumkin — kodga tegmasdan.</td></tr><tr><td>7</td><td><code>log.info(<span class=\"s\">\"buyurtma %s qabul qilindi\"</span>, 15)</code></td><td>Qiymatlar <code>%s</code> bilan alohida beriladi.</td></tr><tr><td>12</td><td><code>log.error(<span class=\"s\">\"hisob xatosi\"</span>, exc_info=<span class=\"k\">False</span>)</code></td><td><code>exc_info=True</code> qo'yilsa (yoki <code>log.exception</code>), traceback ham yoziladi. <code>print</code> buni bermaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">INFO dokon: buyurtma 15 qabul qilindi\nWARNING dokon: ombor tugayapti\nERROR dokon: hisob xatosi</pre></details>\n<h2>PEP 8 — bir xil uslub</h2>\n<table><thead><tr><th>Narsa</th><th>Uslub</th></tr></thead><tbody><tr><td>O'zgaruvchi, funksiya</td><td><code>kichik_harf_chiziq</code></td></tr><tr><td>Klass</td><td><code>KattaHarf</code></td></tr><tr><td>Doimiy</td><td><code>KATTA_HARF</code></td></tr><tr><td>Surilish</td><td>4 bo'sh joy</td></tr><tr><td>Amallar atrofida</td><td><code>x = a + b</code>, lekin <code>f(a, b=1)</code></td></tr><tr><td>Funksiyalar orasida</td><td>2 bo'sh qator</td></tr><tr><td>Importlar</td><td>Boshida: standart → o'rnatilgan → o'ziniki</td></tr></tbody></table>\n<pre>MAX_URINISH = 3\n\n\n<span class=\"k\">class</span> FoydalanuvchiXizmati:\n    <span class=\"k\">def</span> __init__(self, baza):\n        self._baza = baza\n\n    <span class=\"k\">def</span> topish(self, nom):\n        <span class=\"k\">return</span> self._baza.get(nom.strip().lower())\n\n\n<span class=\"k\">def</span> tekshir(xizmat, nom):\n    <span class=\"k\">if</span> xizmat.topish(nom) <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> <span class=\"s\">\"topilmadi\"</span>\n    <span class=\"k\">return</span> <span class=\"s\">\"bor\"</span>\n\n\n<span class=\"t\">print</span>(tekshir(FoydalanuvchiXizmati({<span class=\"s\">\"ali\"</span>: 1}), <span class=\"s\">\" ALI \"</span>), MAX_URINISH)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>MAX_URINISH = 3</code></td><td>Doimiy — KATTA harflarda.</td></tr><tr><td>13</td><td><code><span class=\"k\">if</span> xizmat.topish(nom) <span class=\"k\">is</span> <span class=\"k\">None</span>:</code></td><td>Erta <code>return</code>: ichma-ich <code>else</code> kerak bo'lmadi. <code>== None</code> emas, <code>is None</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bor 3</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Uslubni qo'lda tekshirmang: <code>pip install ruff</code>, keyin <code>ruff check .</code> (xatolar) va <code>ruff format .</code> (formatlash).</div>\n<pre class=\"shell\">python -i fayl.py\npython -m pdb fayl.py\nruff check .\nruff format .</pre>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Takrorlash → traceback → taxmin → tekshirish → test.</li><li><code>f\"{x=}\"</code>, <code>repr</code>, <code>breakpoint()</code>.</li><li><code>logging</code> darajalari bilan; <code>print</code> vaqtincha.</li><li>PEP 8: nomlar, 4 bo'sh joy; <code>ruff</code> yordam beradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Dasturni to'xtatib, tekshirish buyrug'i?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 5\n<span class=\"t\">print</span>(<span class=\"s\">f\"{x=}\"</span>)</pre>"
+  },
+  {
+   "q": "PEP 8 bo'yicha klass nomi: <code>foydalanuvchi_xizmati</code> → ?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Xato qidirishda birinchi qadam?",
+   "options": [
+    "Takrorlash",
+    "Internet",
+    "O'chirish",
+    "Qayta yozish"
+   ]
+  },
+  {
+   "q": "<code>logging</code> ning <code>print</code> dan afzalligi?",
+   "options": [
+    "Daraja va sozlama",
+    "Rangli",
+    "Qisqa",
+    "Tez"
+   ]
+  },
+  {
+   "q": "INFO darajada DEBUG xabar?",
+   "options": [
+    "Chiqmaydi",
+    "Faylga",
+    "Xato",
+    "Chiqadi"
+   ]
+  },
+  {
+   "q": "Doimiy qanday yoziladi?",
+   "options": [
+    "kichik",
+    "KATTA_HARF",
+    "KattaHarf",
+    "_chiziq"
+   ]
+  },
+  {
+   "q": "<code>x == None</code> o'rniga?",
+   "options": [
+    "x = None",
+    "None(x)",
+    "x is None",
+    "not x"
+   ]
+  },
+  {
+   "q": "Formatlashni kim qilsin?",
+   "options": [
+    "ruff format",
+    "pip",
+    "pytest",
+    "Qo'lda"
+   ]
+  }
+ ]
+}

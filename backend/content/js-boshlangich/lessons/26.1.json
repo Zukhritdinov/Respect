@@ -1,0 +1,56 @@
+{
+ "id": "26.1",
+ "topic": 26,
+ "title": "Ochiluvchi ro'yxatlar bilan ishlash",
+ "html": "<div class=\"theory\"><p><code>select</code> ning <code>value</code> xossasi tanlangan <code>option</code> ning qiymatini beradi. O'zgarishni <code>change</code> hodisasi bilan kuzatamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tanlangan qiymat</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>Bir<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"2\"</span> selected<span class=\"k\">&gt;</span>Ikki<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>Uch<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#select'</span>);\n<span class=\"k\">let</span> out = document.querySelector(<span class=\"s\">'#out'</span>);\nout.textContent = select.value;               <span class=\"c\">// '2'</span>\nselect.addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  out.textContent = <span class=\"k\">this</span>.value;               <span class=\"c\">// yangi tanlov</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;\\n  &lt;option value=\\&quot;1\\&quot;&gt;Bir&lt;/option&gt;\\n  &lt;option value=\\&quot;2\\&quot; selected&gt;Ikki&lt;/option&gt;\\n  &lt;option value=\\&quot;3\\&quot;&gt;Uch&lt;/option&gt;\\n&lt;/select&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#select&#x27;);\\nlet out = document.querySelector(&#x27;#out&#x27;);\\nout.textContent = select.value;               // &#x27;2&#x27;\\nselect.addEventListener(&#x27;change&#x27;, function() {\\n  out.textContent = this.value;               // yangi tanlov\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Shaharlar ro'yxati berilgan. Tanlov o'zgarganda shahar nomini paragrafga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"city\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Toshkent<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Samarqand<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Buxoro<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#city'</span>).addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  document.querySelector(<span class=\"s\">'#out'</span>).textContent = <span class=\"k\">this</span>.value;\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;city\\&quot;&gt;\\n  &lt;option&gt;Toshkent&lt;/option&gt;\\n  &lt;option&gt;Samarqand&lt;/option&gt;\\n  &lt;option&gt;Buxoro&lt;/option&gt;\\n&lt;/select&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#city&#x27;).addEventListener(&#x27;change&#x27;, function() {\\n  document.querySelector(&#x27;#out&#x27;).textContent = this.value;\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>select.value</code> nimani beradi?",
+   "options": [
+    "Birinchi option matnini doim",
+    "Option sonini",
+    "Barcha optionlarni",
+    "Tanlangan option qiymatini"
+   ]
+  },
+  {
+   "q": "select tanlovi o'zgarganini kuzatish?",
+   "options": [
+    "<code>select</code> hodisasi",
+    "<code>click</code> doim",
+    "<code>change</code> hodisasi",
+    "<code>blur</code>"
+   ]
+  },
+  {
+   "q": "change ishlovchisida yangi tanlov?",
+   "options": [
+    "<code>event.old</code>",
+    "<code>this.option</code>",
+    "<code>this.text</code>",
+    "<code>this.value</code>"
+   ]
+  },
+  {
+   "q": "Ochiluvchi ro'yxat qaysi teg?",
+   "options": [
+    "<code>&lt;dropdown&gt;</code>",
+    "<code>&lt;select&gt;</code> va <code>&lt;option&gt;</code>",
+    "<code>&lt;ul&gt;</code>",
+    "<code>&lt;list&gt;</code>"
+   ]
+  },
+  {
+   "q": "Sahifa ochilganda <code>select.value</code> (ikkinchi option <code>selected</code>)?",
+   "options": [
+    "Bo'sh",
+    "Birinchisi",
+    "Ikkinchi option qiymati",
+    "<code>null</code>"
+   ]
+  }
+ ],
+ "source_n": 407
+}

@@ -1,0 +1,74 @@
+{
+ "id": "79.1",
+ "topic": 79,
+ "title": "app.webhooks: hujjatlash va yuborish",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oddiy API — siz oshxonaga har besh daqiqada qo'ng'iroq qilib \"buyurtmam tayyormi?\" deb so'raysiz. Webhook — oshxona tayyor bo'lganda <b>o'zi</b> sizga qo'ng'iroq qiladi.</div>\n<p>Webhook'da yo'nalish teskari: so'rovni mijoz emas, <b>sizning ilovangiz</b> yuboradi — mijoz oldindan bergan manzilga, biror voqea sodir bo'lganda (to'lov o'tdi, yangi obuna). 65-mavzuda biz webhook'ni <b>qabul qilgan</b> edik, endi boshqa tomondamiz. Mijoz dasturchi \"menga qanday so'rov keladi?\" deb so'raydi — buni OpenAPI hujjatiga <code>app.webhooks</code> bilan yozamiz:</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Obuna(BaseModel):\n    login: <span class=\"t\">str</span>\n    oylik_narx: <span class=\"t\">int</span>\n    boshlandi: datetime\n\n\n@app.webhooks.post(<span class=\"s\">\"yangi-obuna\"</span>)\n<span class=\"k\">def</span> yangi_obuna(body: Obuna):\n    <span class=\"s\">\"\"\"Yangi obuna rasmiylashganda siz bergan manzilga shu so'rov yuboriladi.\"\"\"</span>\n\n\n@app.get(<span class=\"s\">\"/obunalar\"</span>)\n<span class=\"k\">def</span> obunalar():\n    <span class=\"k\">return</span> []\n\n\nmijoz = TestClient(app)\nsxema = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"t\">print</span>(<span class=\"s\">\"oddiy yo'llar:\"</span>, <span class=\"t\">list</span>(sxema[<span class=\"s\">\"paths\"</span>]))\n<span class=\"t\">print</span>(<span class=\"s\">\"webhook'lar:\"</span>, <span class=\"t\">list</span>(sxema[<span class=\"s\">\"webhooks\"</span>]))\n<span class=\"t\">print</span>(<span class=\"s\">\"webhook manziliga so'rov:\"</span>, mijoz.post(<span class=\"s\">\"/yangi-obuna\"</span>, json={}).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code>@app.webhooks.post(<span class=\"s\">\"yangi-obuna\"</span>)</code></td><td><code>app.webhooks.post(...)</code> — <code>@app.post</code> ga o'xshaydi, lekin yo'l emas, webhook <b>nomi</b> beriladi (boshida <code>/</code> yo'q): manzilni mijoz tanlaydi.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> yangi_obuna(body: Obuna):</code></td><td><code>body: Obuna</code> — biz yuboradigan so'rov tanasining shakli. Mijoz shu sxema bo'yicha qabul qiluvchi yozadi.</td></tr><tr><td>18</td><td><code><span class=\"s\">\"\"\"Yangi obuna rasmiylashganda siz bergan manzilga shu so'rov yuboriladi.\"\"\"</span></code></td><td>Funksiya tanasi bo'sh — u hech qachon chaqirilmaydi. Docstring <code>/docs</code> da tavsif bo'lib ko'rinadi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"webhook manziliga so'rov:\"</span>, mijoz.post(<span class=\"s\">\"/yangi-obuna\"</span>, json={}).status_code)</code></td><td>Muhim: bu nom bilan endpoint <b>yaratilmadi</b> — so'rov 404 oldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">oddiy yo'llar: ['/obunalar']\nwebhook'lar: ['yangi-obuna']\nwebhook manziliga so'rov: 404</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>app.webhooks</code> faqat <b>hujjat</b> yozadi, hech narsa yubormaydi. Manzillarni saqlash, voqea bo'lganda so'rov yuborish, imzolash va qayta urinish — o'zingizning kodingiz.</div>\n<h3>Webhook'ni haqiqatan yuborish</h3>\n<p>Yuborish — oddiy HTTP so'rov (<code>httpx</code>). Uni fon vazifasiga (46) qo'yamiz: mijozning serveri sekin bo'lsa, bizning foydalanuvchi kutib qolmasin. Tana HMAC bilan imzolanadi — qabul qiluvchi 65-mavzudagidek tekshiradi. Misolda tarmoq o'rniga <code>httpx.MockTransport</code> — soxta mijoz serveri ishlatilgan:</p>\n<pre><span class=\"k\">import</span> hashlib\n<span class=\"k\">import</span> hmac\n<span class=\"k\">import</span> json\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> BackgroundTasks, FastAPI\n\nKALIT = <span class=\"s\">b\"mijozga-berilgan-maxfiy-kalit\"</span>\nMANZILLAR = [<span class=\"s\">\"https://mijoz-a.uz/webhook\"</span>, <span class=\"s\">\"https://mijoz-b.uz/webhook\"</span>]\n\n\n<span class=\"k\">def</span> soxta_server(sorov: httpx.Request) -&gt; httpx.Response:\n    togri = hmac.new(KALIT, sorov.content, hashlib.sha256).hexdigest()\n    imzo_mos = hmac.compare_digest(togri, sorov.headers[<span class=\"s\">\"X-Imzo\"</span>])\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{sorov.url.host} qabul qildi, imzo mos: {imzo_mos}\"</span>)\n    <span class=\"k\">return</span> httpx.Response(204 <span class=\"k\">if</span> sorov.url.host == <span class=\"s\">\"mijoz-a.uz\"</span> <span class=\"k\">else</span> 503)\n\n\n<span class=\"k\">def</span> webhook_yubor(hodisa: <span class=\"t\">str</span>, malumot: <span class=\"t\">dict</span>):\n    tana = json.dumps({<span class=\"s\">\"hodisa\"</span>: hodisa, <span class=\"s\">\"malumot\"</span>: malumot}).encode()\n    imzo = hmac.new(KALIT, tana, hashlib.sha256).hexdigest()\n    <span class=\"k\">with</span> httpx.Client(transport=httpx.MockTransport(soxta_server), timeout=5) <span class=\"k\">as</span> http:\n        <span class=\"k\">for</span> manzil <span class=\"k\">in</span> MANZILLAR:\n            r = http.post(manzil, content=tana, headers={<span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span>, <span class=\"s\">\"X-Imzo\"</span>: imzo})\n            <span class=\"t\">print</span>(<span class=\"s\">\"  natija:\"</span>, r.status_code, <span class=\"s\">\"yetkazildi\"</span> <span class=\"k\">if</span> r.is_success <span class=\"k\">else</span> <span class=\"s\">\"qayta urinish kerak\"</span>)\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/obuna/{login}\"</span>, status_code=201)\n<span class=\"k\">def</span> obuna(login: <span class=\"t\">str</span>, fon: BackgroundTasks):\n    fon.add_task(webhook_yubor, <span class=\"s\">\"yangi-obuna\"</span>, {<span class=\"s\">\"login\"</span>: login})\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: login}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">def</span> soxta_server(sorov: httpx.Request) -&gt; httpx.Response:</code></td><td>Mijozning serverini taqlid qiladi: imzoni tekshiradi. <code>mijoz-b</code> ataylab 503 qaytaradi — \"hozir ishlamayapman\".</td></tr><tr><td>20</td><td><code>tana = json.dumps({<span class=\"s\">\"hodisa\"</span>: hodisa, <span class=\"s\">\"malumot\"</span>: malumot}).encode()</code></td><td>Imzo aynan shu baytlar bo'yicha hisoblanadi va aynan shu baytlar yuboriladi — orada qayta seriyalash bo'lmasin.</td></tr><tr><td>22</td><td><code><span class=\"k\">with</span> httpx.Client(transport=httpx.MockTransport(soxta_server), timeout=5) <span class=\"k\">as</span> http:</code></td><td><code>timeout</code> — sekin mijoz bizning vazifani abadiy ushlab turmasin. Haqiqiy kodda <code>transport</code> yozilmaydi.</td></tr><tr><td>25</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"  natija:\"</span>, r.status_code, <span class=\"s\">\"yetkazildi\"</span> <span class=\"k\">if</span> r.is_success <span class=\"k\">else</span> <span class=\"s\">\"qayta urinish kerak\"</span>)</code></td><td>2xx bo'lmasa, yetkazilmagan hisoblanadi. Haqiqiy loyihada qayta urinish (1, 5, 30 daqiqadan keyin) navbat tizimida bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mijoz-a.uz qabul qildi, imzo mos: True\n  natija: 204 yetkazildi\nmijoz-b.uz qabul qildi, imzo mos: True\n  natija: 503 qayta urinish kerak\n→ POST /obuna/aziz\n← 201\n{\"login\": \"aziz\"}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Manzilni <b>mijoz</b> beradi, so'rovni <b>sizning serveringiz</b> yuboradi. Hujumchi <code>http://localhost:8000/admin</code> yoki ichki tarmoq manzilini bersa, serveringiz o'z ichki tizimiga so'rov yuborib qo'yadi (SSRF hujumi). Faqat <code>https</code> ga ruxsat bering va ichki (private) IP'larga yo'naltirilgan manzillarni rad eting.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"79.1\"><div class=\"card\"><b>🧪 Simulyator — webhook oqimi.</b> <button class=\"b\" onclick=\"whA(1)\">1. Mijoz URL kiritadi</button> <button class=\"b\" onclick=\"whA(2)\">2. Voqea: yangi obuna</button> <button class=\"b\" onclick=\"whA(3)\">3. Mijoz javob beradi</button> <button class=\"b\" onclick=\"whA(0)\">↺</button>\n<pre id=\"wh_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Webhook — voqea bo'lganda sizning ilovangiz mijoz manziliga so'rov yuboradi.</li><li><code>@app.webhooks.post(\"nom\")</code> — faqat hujjat (OpenAPI <code>webhooks</code>), endpoint emas.</li><li>Yuborish: <code>httpx</code> + fon vazifasi + HMAC imzo + timeout + qayta urinish.</li><li>Mijoz bergan manzilni tekshiring (SSRF).</li><li>Keyingi mavzu: Flask/Django (WSGI) ilovasini FastAPI ichiga ulash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Webhook'larni hujjatlash uchun ilova atributi? (<code>@app....post(\"nom\")</code>)"
+  },
+  {
+   "q": "<code>@app.webhooks.post(\"x\")</code> dan keyin <code>POST /x</code> so'rovi qaysi status kodni oladi?"
+  },
+  {
+   "q": "Serverni ichki manzillarga so'rov yuborishga majburlaydigan hujum qisqartmasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Webhook'da so'rovni kim yuboradi?",
+   "options": [
+    "Sizning ilovangiz",
+    "Uvicorn",
+    "Brauzer",
+    "Mijoz"
+   ]
+  },
+  {
+   "q": "<code>app.webhooks</code> nima qiladi?",
+   "options": [
+    "So'rov yuboradi",
+    "Faqat hujjatga yozadi",
+    "Endpoint yaratadi",
+    "Navbat ochadi"
+   ]
+  },
+  {
+   "q": "Webhook nomi <code>/</code> bilan boshlanadimi?",
+   "options": [
+    "Ha",
+    "Yo'q — bu yo'l emas, nom",
+    "Faqat POST da",
+    "Faqat GET da"
+   ]
+  },
+  {
+   "q": "Nega fon vazifasida yuboriladi?",
+   "options": [
+    "Majburiy",
+    "Xavfsizlik",
+    "Sekin mijoz serveri foydalanuvchini kutdirmasin",
+    "Imzo uchun"
+   ]
+  },
+  {
+   "q": "Mijoz bergan manzilni nega tekshirish kerak?",
+   "options": [
+    "Tezlik",
+    "SSRF — ichki tizimga so'rov ketishi mumkin",
+    "CORS",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "Mijoz 503 qaytarsa?",
+   "options": [
+    "Mijozni o'chirish",
+    "500 qaytarish",
+    "Keyinroq qayta urinish",
+    "E'tiborsiz qoldirish"
+   ]
+  }
+ ]
+}

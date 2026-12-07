@@ -1,0 +1,74 @@
+{
+ "id": "127.1",
+ "topic": 127,
+ "title": "IndexedDB",
+ "html": "<p><b>IndexedDB</b> — brauzerdagi baza: obyektlar, indekslar, tranzaksiyalar, yuzlab megabayt. Internetsiz ishlaydigan ilovalar shunga tayanadi. API eski (hodisalar bilan), shuning uchun promisga o'rab olamiz.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> promis = (s) =&gt; <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n  s.onsuccess = () =&gt; hal(s.result);\n  s.onerror = () =&gt; rad(s.error);\n});\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> och() {\n  <span class=\"k\">const</span> s = <span class=\"t\">indexedDB</span>.open(<span class=\"s\">\"kutubxona\"</span>, 1);\n  s.onupgradeneeded = () =&gt; {\n    <span class=\"k\">const</span> ombor = s.result.createObjectStore(<span class=\"s\">\"kitob\"</span>, { keyPath: <span class=\"s\">\"id\"</span>, autoIncrement: <span class=\"k\">true</span> });\n    ombor.createIndex(<span class=\"s\">\"muallif\"</span>, <span class=\"s\">\"muallif\"</span>);\n    ombor.createIndex(<span class=\"s\">\"narx\"</span>, <span class=\"s\">\"narx\"</span>);\n  };\n  <span class=\"k\">return</span> promis(s);\n}\n\n<span class=\"k\">const</span> baza = <span class=\"k\">await</span> och();\n<span class=\"k\">const</span> tr = baza.transaction(<span class=\"s\">\"kitob\"</span>, <span class=\"s\">\"readwrite\"</span>);\n<span class=\"k\">const</span> kitob = tr.objectStore(<span class=\"s\">\"kitob\"</span>);\n<span class=\"k\">for</span> (<span class=\"k\">const</span> k <span class=\"k\">of</span> [\n  { nom: <span class=\"s\">\"O'tkan kunlar\"</span>, muallif: <span class=\"s\">\"Qodiriy\"</span>, narx: 50 },\n  { nom: <span class=\"s\">\"Mehrobdan chayon\"</span>, muallif: <span class=\"s\">\"Qodiriy\"</span>, narx: 45 },\n  { nom: <span class=\"s\">\"Sarob\"</span>, muallif: <span class=\"s\">\"Qahhor\"</span>, narx: 40 },\n]) kitob.add(k);\n<span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n  tr.oncomplete = hal;\n  tr.onabort = () =&gt; rad(tr.error);\n});\n\n<span class=\"k\">const</span> oqi = () =&gt; baza.transaction(<span class=\"s\">\"kitob\"</span>).objectStore(<span class=\"s\">\"kitob\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> promis(oqi().count()), (<span class=\"k\">await</span> promis(oqi().<span class=\"k\">get</span>(1))).nom);\n<span class=\"t\">console</span>.log((<span class=\"k\">await</span> promis(oqi().index(<span class=\"s\">\"muallif\"</span>).getAll(<span class=\"s\">\"Qodiriy\"</span>))).map((k) =&gt; k.nom));\n<span class=\"t\">console</span>.log((<span class=\"k\">await</span> promis(oqi().index(<span class=\"s\">\"narx\"</span>).getAll(IDBKeyRange.bound(40, 45)))).map((k) =&gt; k.narx));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> promis = (s) =&gt; <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {</code></td><td>Eski uslubdagi so'rovni promisga aylantiruvchi yordamchi (78-mavzu: promisifikatsiya).</td></tr><tr><td>8</td><td><code>s.onupgradeneeded = () =&gt; {</code></td><td>Faqat baza yangi yoki versiya <b>oshganda</b> chaqiriladi: tuzilma shu yerda yaratiladi (FastAPI'dagi migratsiya kabi).</td></tr><tr><td>10</td><td><code>ombor.createIndex(<span class=\"s\">\"muallif\"</span>, <span class=\"s\">\"muallif\"</span>);</code></td><td>Indeks — shu maydon bo'yicha tez qidirish.</td></tr><tr><td>17</td><td><code><span class=\"k\">const</span> tr = baza.transaction(<span class=\"s\">\"kitob\"</span>, <span class=\"s\">\"readwrite\"</span>);</code></td><td>Har amal tranzaksiya ichida: yozish uchun <code>readwrite</code>.</td></tr><tr><td>24</td><td><code><span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {</code></td><td>So'rov bajarilishi emas, <b>tranzaksiya tugashi</b> — saqlandi degani.</td></tr><tr><td>32</td><td><code><span class=\"t\">console</span>.log((<span class=\"k\">await</span> promis(oqi().index(<span class=\"s\">\"narx\"</span>).getAll(IDBKeyRange.bound(40, 45)))).map((k) =&gt; k.narx));</code></td><td>Indeks bo'yicha oraliq: 40 dan 45 gacha.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3 O'tkan kunlar\n[\"O'tkan kunlar\", \"Mehrobdan chayon\"]\n[40, 45]</pre></details>\n<h2>Tranzaksiya: hammasi yoki hech biri</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> promis = (s) =&gt; <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n  s.onsuccess = () =&gt; hal(s.result);\n  s.onerror = () =&gt; rad(s.error);\n});\n<span class=\"k\">const</span> s = <span class=\"t\">indexedDB</span>.open(<span class=\"s\">\"bank\"</span>, 1);\ns.onupgradeneeded = () =&gt; s.result.createObjectStore(<span class=\"s\">\"hisob\"</span>, { keyPath: <span class=\"s\">\"nom\"</span> });\n<span class=\"k\">const</span> baza = <span class=\"k\">await</span> promis(s);\n<span class=\"k\">const</span> tr0 = baza.transaction(<span class=\"s\">\"hisob\"</span>, <span class=\"s\">\"readwrite\"</span>).objectStore(<span class=\"s\">\"hisob\"</span>);\n<span class=\"k\">await</span> promis(tr0.put({ nom: <span class=\"s\">\"ali\"</span>, pul: 100 }));\n<span class=\"k\">await</span> promis(tr0.put({ nom: <span class=\"s\">\"vali\"</span>, pul: 0 }));\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> otkaz(kim, kimga, summa) {\n  <span class=\"k\">const</span> tr = baza.transaction(<span class=\"s\">\"hisob\"</span>, <span class=\"s\">\"readwrite\"</span>);\n  <span class=\"k\">const</span> o = tr.objectStore(<span class=\"s\">\"hisob\"</span>);\n  <span class=\"k\">const</span> tugash = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n    tr.oncomplete = hal;\n    tr.onabort = () =&gt; rad(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"bekor qilindi\"</span>));\n  });\n  <span class=\"k\">const</span> [a, b] = <span class=\"k\">await</span> <span class=\"t\">Promise</span>.all([promis(o.<span class=\"k\">get</span>(kim)), promis(o.<span class=\"k\">get</span>(kimga))]);\n  o.put({ ...b, pul: b.pul + summa });\n  <span class=\"k\">if</span> (a.pul &lt; summa) tr.abort();\n  <span class=\"k\">else</span> o.put({ ...a, pul: a.pul - summa });\n  <span class=\"k\">return</span> tugash;\n}\n\n<span class=\"k\">const</span> pullar = <span class=\"k\">async</span> () =&gt; (<span class=\"k\">await</span> promis(baza.transaction(<span class=\"s\">\"hisob\"</span>).objectStore(<span class=\"s\">\"hisob\"</span>).getAll())).map((h) =&gt; h.pul);\n<span class=\"k\">await</span> otkaz(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"vali\"</span>, 70);\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> pullar());\n<span class=\"k\">await</span> otkaz(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"vali\"</span>, 500).<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.message));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> pullar());</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>20</td><td><code>o.put({ ...b, pul: b.pul + summa });</code></td><td>Vali hisobiga qo'shib bo'ldik...</td></tr><tr><td>21</td><td><code><span class=\"k\">if</span> (a.pul &lt; summa) tr.abort();</code></td><td>...lekin Alida pul yetmaydi: <code>abort()</code> — <b>hammasi</b> ortga qaytdi, Valiga qo'shilgani ham.</td></tr><tr><td>30</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> pullar());</code></td><td>Pullar o'zgarmagan — yarim bajarilgan holat yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[30, 70]\nbekor qilindi\n[30, 70]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Tranzaksiya ichida <code>await fetch(...)</code> qilmang: navbatda IndexedDB so'rovi qolmasa, tranzaksiya <b>o'zi yopiladi</b> va keyingi <code>put</code> xato beradi. Avval tarmoqdan oling, keyin tranzaksiya oching.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Loyihada odatda <code>idb</code> yoki <code>Dexie</code> kutubxonalari ishlatiladi — xuddi shu, lekin promisli.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>indexedDB.open(nom, versiya)</code>; tuzilma — <code>onupgradeneeded</code> da.</li><li>Har amal tranzaksiyada; saqlandi = <code>oncomplete</code>.</li><li>Indeks + <code>IDBKeyRange</code> — tez qidirish.</li><li><code>abort()</code> hammasini qaytaradi; ichida <code>fetch</code> kutmang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Bazani ochuvchi: <code>indexedDB.____</code>"
+  },
+  {
+   "q": "Tuzilma yaratiladigan hodisa?"
+  },
+  {
+   "q": "Yozish tranzaksiyasi rejimi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Tuzilma qachon o'zgaradi?",
+   "options": [
+    "Har ochilganda",
+    "add da",
+    "Hech qachon",
+    "Versiya oshganda"
+   ]
+  },
+  {
+   "q": "Saqlandi degan belgi?",
+   "options": [
+    "console",
+    "tr.oncomplete",
+    "onsuccess",
+    "add qaytishi"
+   ]
+  },
+  {
+   "q": "<code>tr.abort()</code>?",
+   "options": [
+    "Oxirgisi",
+    "Hammasi ortga qaytadi",
+    "Bazani yopadi",
+    "O'chiradi"
+   ]
+  },
+  {
+   "q": "Tranzaksiya ichida fetch?",
+   "options": [
+    "Yaxshi",
+    "Yopilib qoladi",
+    "Majburiy",
+    "Tezlashadi"
+   ]
+  },
+  {
+   "q": "Qaysi biri katta hajm uchun?",
+   "options": [
+    "IndexedDB",
+    "URL",
+    "cookie",
+    "localStorage"
+   ]
+  },
+  {
+   "q": "<code>put</code> va <code>add</code>?",
+   "options": [
+    "put almashtiradi, add — xato agar bor bo'lsa",
+    "put o'chiradi",
+    "Bir xil",
+    "add almashtiradi"
+   ]
+  }
+ ]
+}

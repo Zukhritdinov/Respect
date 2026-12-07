@@ -1,0 +1,74 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "Query parametri nima?",
+ "html": "<p>Internet do'konda \"telefonlar, narxi 3 milliongacha, arzonidan boshlab\" deb qidirsangiz, manzil satrida shunga o'xshash narsa paydo bo'ladi: <code>/telefonlar?max_narx=3000000&amp;saralash=narx</code>. <code>?</code> belgisidan keyingi qism — <b>query satri</b> (so'rov satri), undagi har bir <code>nom=qiymat</code> juftligi esa <b>query parametri</b>.</p>\n<table><thead><tr><th>Qism</th><th>Misol</th><th>Vazifasi</th></tr></thead><tbody><tr><td>Path</td><td><code>/telefonlar</code></td><td><b>Qaysi</b> resurs kerakligini aytadi</td></tr><tr><td><code>?</code></td><td><code>?</code></td><td>Query satri shu yerdan boshlanadi</td></tr><tr><td>Juftlik</td><td><code>max_narx=3000000</code></td><td>Resursni <b>qanday</b> ko'rsatishni sozlaydi (filtr, tartib, sahifa)</td></tr><tr><td><code>&amp;</code></td><td><code>&amp;</code></td><td>Juftliklarni bir-biridan ajratadi</td></tr></tbody></table>\n<p>FastAPI'da query parametri uchun hech qanday maxsus belgi kerak emas: funksiyaning <b>path'da yo'q</b> oddiy parametri avtomatik ravishda query parametri bo'ladi.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\nKITOBLAR = [<span class=\"s\">\"Alpomish\"</span>, <span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Mehrobdan chayon\"</span>, <span class=\"s\">\"Kecha va kunduz\"</span>, <span class=\"s\">\"Sarob\"</span>]\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(boshi: <span class=\"t\">int</span> = 0, soni: <span class=\"t\">int</span> = 2):\n    <span class=\"k\">return</span> KITOBLAR[boshi : boshi + soni]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>KITOBLAR = [<span class=\"s\">\"Alpomish\"</span>, <span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Mehrobdan chayon\"</span>, <span class=\"s\">\"Kecha va kunduz\"</span>, <span class=\"s\">\"Sarob\"</span>]</code></td><td>Hozircha ma'lumotlar bazasi o'rnida oddiy ro'yxat — 42-mavzuda haqiqiy bazaga o'tamiz.</td></tr><tr><td>8</td><td><code>@app.get(<span class=\"s\">\"/kitoblar\"</span>)</code></td><td>Path'da hech qanday <code>{...}</code> yo'q. Demak <code>boshi</code> va <code>soni</code> path parametri bo'la olmaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> kitoblar(boshi: <span class=\"t\">int</span> = 0, soni: <span class=\"t\">int</span> = 2):</code></td><td><code>boshi</code> va <code>soni</code> path'da yo'q, shuning uchun FastAPI ularni query satridan qidiradi. <code>= 0</code> va <code>= 2</code> — berilmasa ishlatiladigan standart qiymatlar.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> KITOBLAR[boshi : boshi + soni]</code></td><td>Ro'yxat kesimi (Python kursi, 7-mavzu): <code>boshi</code> dan boshlab <code>soni</code> ta element.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n[\"Alpomish\", \"O'tkan kunlar\"]\n\n→ GET /kitoblar?boshi=2\n← 200\n[\"Mehrobdan chayon\", \"Kecha va kunduz\"]\n\n→ GET /kitoblar?boshi=1&amp;soni=3\n← 200\n[\"O'tkan kunlar\", \"Mehrobdan chayon\", \"Kecha va kunduz\"]\n\n→ GET /kitoblar?soni=bir\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"query\", \"soni\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"bir\"}]}</pre></details>\n<p>Natijalarni birma-bir ko'ramiz:</p>\n<ul><li><code>/kitoblar</code> — hech narsa berilmadi, standart qiymatlar ishladi: <code>boshi=0</code>, <code>soni=2</code>.</li><li><code>?boshi=2</code> — faqat bittasi berildi, ikkinchisi (<code>soni</code>) standart qiymatda qoldi.</li><li><code>?boshi=1&amp;soni=3</code> — ikkalasi berildi. Tartibi muhim emas: <code>?soni=3&amp;boshi=1</code> ham aynan shu natijani beradi.</li><li><code>?soni=bir</code> — path parametrlaridagi kabi tur tekshiriladi. Faqat <code>loc</code> endi <code>\"query\"</code> deb ko'rsatadi: xato query satrida.</li></ul>\n<div class=\"tip\"><b>📌 Eslatma:</b> URL'dagi query qiymatlari ham path kabi aslida matn. <code>: int</code> tur izohi ularni songa o'giradi — 4.1-darsdagi qoidaning aynan o'zi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"5.1\"><div class=\"card\"><b>🧪 Sahifalash (pagination) demosi:</b> <small>(hujjatda 3 ta element; tushunarli bo'lishi uchun 6 ta qildim)</small><br>\nskip: <input type=\"range\" id=\"sk\" min=\"0\" max=\"6\" value=\"0\" oninput=\"pag()\"> <b id=\"skv\">0</b> &nbsp; limit: <input type=\"range\" id=\"lm\" min=\"1\" max=\"6\" value=\"3\" oninput=\"pag()\"> <b id=\"lmv\">3</b>\n<div class=\"boxes\" id=\"pg\"></div><pre id=\"pgc\" style=\"margin:4px 0\"></pre></div></div>\n<div data-sim=\"5.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <small>endpoint: <code>read_item(skip: int = 0, limit: int = 10)</code></small><input type=\"hidden\" id=\"q2e\" value=\"a\"><br>\n<code>GET </code><input id=\"q2u\" value=\"/items/?skip=2&limit=2\" size=\"34\" oninput=\"qlab('q2')\">\n<div class=\"chips\"><span onclick=\"$('#q2u').value='/items/';qlab('q2')\">/items/</span><span onclick=\"$('#q2u').value='/items/?skip=4';qlab('q2')\">?skip=4</span><span onclick=\"$('#q2u').value='/items/?limit=1';qlab('q2')\">?limit=1</span><span onclick=\"$('#q2u').value='/items/?skip=abc';qlab('q2')\">?skip=abc</span></div>\n<pre id=\"q2o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Query satri <code>?</code> dan keyin keladi, juftliklar <code>&amp;</code> bilan ajratiladi.</li><li>Path'da yo'q oddiy funksiya parametri — query parametri.</li><li>Standart qiymat (<code>= 0</code>) berilsa, parametrni yubormaslik mumkin.</li><li>Tur izohi query qiymatini ham o'giradi va tekshiradi; xatoda <code>loc</code> — <code>[\"query\", nom]</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "URL'da query satri qaysi belgidan keyin boshlanadi?"
+  },
+  {
+   "q": "Query parametrlarini bir-biridan qaysi belgi ajratadi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(a: <span class=\"t\">int</span> = 1, b: <span class=\"t\">int</span> = 10): <span class=\"k\">return</span> a * b\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?a=3\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/telefonlar?rang=qora&amp;xotira=128</code> da nechta query parametri bor?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "q": "FastAPI qaysi parametrni query parametri deb hisoblaydi?",
+   "options": [
+    "Faqat <code>Query()</code> bilan belgilanganini",
+    "Path'da yo'q oddiy turdagi parametrni",
+    "Birinchi parametrni",
+    "Nomi <code>q</code> bilan boshlanganini"
+   ]
+  },
+  {
+   "q": "<code>def f(soni: int = 2)</code> va so'rov <code>/x</code> (parametrsiz). <code>soni</code> nima?",
+   "options": [
+    "2",
+    "422 xato",
+    "None",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>?b=1&amp;a=2</code> va <code>?a=2&amp;b=1</code> — farqi bormi?",
+   "options": [
+    "Faqat POST da farq qiladi",
+    "Ha, birinchisi xato",
+    "Yo'q, tartib muhim emas",
+    "Ha, qiymatlar almashadi"
+   ]
+  },
+  {
+   "q": "<code>soni: int</code> va <code>?soni=bir</code> — <code>loc</code> qanday bo'ladi?",
+   "options": [
+    "[\"path\", \"soni\"]",
+    "[\"query\", \"soni\"]",
+    "[\"soni\"]",
+    "[\"body\", \"soni\"]"
+   ]
+  },
+  {
+   "q": "Query parametri odatda nima uchun ishlatiladi?",
+   "options": [
+    "Resursni yaratish",
+    "Parol yuborish",
+    "Filtrlash, saralash, sahifalash",
+    "Fayl yuklash"
+   ]
+  }
+ ]
+}

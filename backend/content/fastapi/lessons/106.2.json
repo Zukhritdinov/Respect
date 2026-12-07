@@ -1,0 +1,62 @@
+{
+ "id": "106.2",
+ "topic": 106,
+ "title": "Kitoblar: yaratish, tahrir va qidiruv",
+ "html": "<p>CRUD 42-mavzudagidek yoziladi. Bu darsda o'sha kodning <b>uch tuzog'iga</b> to'xtalamiz. Birinchisi — 1-loyihadagi tanish <code>null</code>. Baza bilan u boshqacha ko'rinadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> field_validator\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    title: <span class=\"t\">str</span>\n    year: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n<span class=\"k\">class</span> Sodda(SQLModel):\n    title: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, min_length=1, max_length=200)\n    year: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, ge=0, le=2100)\n\n\n<span class=\"k\">class</span> BookUpdate(Sodda):\n    @field_validator(<span class=\"s\">\"title\"</span>, mode=<span class=\"s\">\"before\"</span>)\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> null_mumkin_emas(cls, v):\n        <span class=\"k\">if</span> v <span class=\"k\">is</span> <span class=\"k\">None</span>:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"null yuborib bo'lmaydi\"</span>)\n        <span class=\"k\">return</span> v\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    s.add(Book(title=<span class=\"s\">\"Sarob\"</span>, year=1943))\n    s.commit()\n\n\n<span class=\"k\">def</span> get_session():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        <span class=\"k\">yield</span> s\n\n\napp = FastAPI()\nSessionDep = Annotated[Session, Depends(get_session)]\n\n\n<span class=\"k\">def</span> yangila(book_id: <span class=\"t\">int</span>, data: Sodda, s: Session) -&gt; Book:\n    book = s.get(Book, book_id)\n    <span class=\"k\">if</span> book <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    book.sqlmodel_update(data.model_dump(exclude_unset=<span class=\"k\">True</span>))\n    s.add(book)\n    s.commit()\n    s.refresh(book)\n    <span class=\"k\">return</span> book\n\n\n@app.patch(<span class=\"s\">\"/sodda/{book_id}\"</span>)\n<span class=\"k\">def</span> sodda(book_id: <span class=\"t\">int</span>, data: Sodda, s: SessionDep) -&gt; Book:\n    <span class=\"k\">return</span> yangila(book_id, data, s)\n\n\n@app.patch(<span class=\"s\">\"/books/{book_id}\"</span>)\n<span class=\"k\">def</span> update_book(book_id: <span class=\"t\">int</span>, data: BookUpdate, s: SessionDep) -&gt; Book:\n    <span class=\"k\">return</span> yangila(book_id, data, s)\n\n\nmijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n<span class=\"k\">for</span> yol, tana <span class=\"k\">in</span> [(<span class=\"s\">\"/sodda/1\"</span>, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"year\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"year\"</span>: 1944})]:\n    r = mijoz.patch(yol, json=tana)\n    <span class=\"t\">print</span>(yol, tana, <span class=\"s\">\"-&gt;\"</span>, r.status_code, (r.json()[<span class=\"s\">\"title\"</span>], r.json()[<span class=\"s\">\"year\"</span>]) <span class=\"k\">if</span> r.status_code == 200 <span class=\"k\">else</span> <span class=\"s\">\"\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>21</td><td><code><span class=\"k\">class</span> BookUpdate(Sodda):</code></td><td>Validator faqat <code>title</code> uchun: <code>year</code> da <code>null</code> <b>ma'noli</b> — \"yili noma'lum\".</td></tr><tr><td>50</td><td><code>book.sqlmodel_update(data.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>sqlmodel_update</code> ham qiymatlarni tekshirmaydi. <code>title=None</code> bazagacha yetib boradi, u yerda NOT NULL cheklovi ishlaydi → 500.</td></tr><tr><td>68</td><td><code><span class=\"k\">for</span> yol, tana <span class=\"k\">in</span> [(<span class=\"s\">\"/sodda/1\"</span>, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"year\"</span>: <span class=\"k\">None</span>}), (<span class=\"s\">\"/books/1\"</span>, {<span class=\"s\">\"year\"</span>: 1944})]:</code></td><td>Xotirada bu jim buzilish edi, bazada esa — 500. Ikkalasi ham noto'g'ri: mijoz xatosi 422 bo'lishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/sodda/1 {'title': None} -&gt; 500 \n/books/1 {'title': None} -&gt; 422 \n/books/1 {'year': None} -&gt; 200 ('Sarob', None)\n/books/1 {'year': 1944} -&gt; 200 ('Sarob', 1944)</pre></details>\n<h3>Qidiruvdagi maxsus belgilar</h3>\n<p>SQL'ning <code>LIKE</code> buyrug'ida <code>%</code> — \"istalgan matn\", <code>_</code> — \"istalgan bitta belgi\". Foydalanuvchi ularni oddiy belgi deb yozsa, qidiruv noto'g'ri ishlaydi. Uchinchi tuzoq — kirill harflari:</p>\n<pre><span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    title: <span class=\"t\">str</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    s.add_all([Book(title=t) <span class=\"k\">for</span> t <span class=\"k\">in</span> [<span class=\"s\">\"100% matematika\"</span>, <span class=\"s\">\"1000 va bir kecha\"</span>, <span class=\"s\">\"a_b usuli\"</span>, <span class=\"s\">\"Kimyo\"</span>, <span class=\"s\">\"КИТОБ дунёси\"</span>]])\n    s.commit()\n    <span class=\"k\">for</span> q <span class=\"k\">in</span> [<span class=\"s\">\"0%\"</span>, <span class=\"s\">\"a_\"</span>, <span class=\"s\">\"KIM\"</span>, <span class=\"s\">\"китоб\"</span>]:\n        sodda = s.<span class=\"t\">exec</span>(select(Book.title).where(Book.title.ilike(<span class=\"s\">f\"%{q}%\"</span>))).<span class=\"t\">all</span>()\n        togri = s.<span class=\"t\">exec</span>(select(Book.title).where(Book.title.icontains(q, autoescape=<span class=\"k\">True</span>))).<span class=\"t\">all</span>()\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{q!r}: ilike={sodda}  icontains={togri}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>sodda = s.<span class=\"t\">exec</span>(select(Book.title).where(Book.title.ilike(<span class=\"s\">f\"%{q}%\"</span>))).<span class=\"t\">all</span>()</code></td><td><code>%0%%</code> — \"0 dan keyin istalgan narsa\": foiz belgisi yo'q kitob ham chiqdi.</td></tr><tr><td>16</td><td><code>togri = s.<span class=\"t\">exec</span>(select(Book.title).where(Book.title.icontains(q, autoescape=<span class=\"k\">True</span>))).<span class=\"t\">all</span>()</code></td><td><code>autoescape=True</code> — foydalanuvchi matnidagi <code>%</code> va <code>_</code> oddiy belgiga aylantiriladi. SQL in'eksiyasidan esa ikkala usul ham himoyalangan: qiymat alohida yuboriladi.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{q!r}: ilike={sodda}  icontains={togri}\"</span>)</code></td><td>Oxirgi qator: SQLite'ning katta-kichik harf almashtirishi faqat lotin (ASCII) uchun — kirill harfida topmadi. PostgreSQL bunda ko'pincha to'g'ri ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">'0%': ilike=['100% matematika', '1000 va bir kecha']  icontains=['100% matematika']\n'a_': ilike=['100% matematika', '1000 va bir kecha', 'a_b usuli']  icontains=['a_b usuli']\n'KIM': ilike=['Kimyo']  icontains=['Kimyo']\n'китоб': ilike=[]  icontains=[]</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Katta bazada \"o'rtasidan\" qidirish (<code>%so'z%</code>) indeksdan foydalana olmaydi va sekinlashadi. Katta loyihada to'liq matnli qidiruv ishlatiladi (PostgreSQL full-text, Meilisearch, Elasticsearch).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"106.6\"><div id=\"lc6\"></div></div>\n<div data-sim=\"106.7\"><div id=\"lc7\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>sqlmodel_update</code> tekshirmaydi: majburiy maydonda <code>null</code> ni modelda rad eting.</li><li><code>null</code> ma'noli maydon (<code>year</code>) ga validator kerak emas.</li><li>Qidiruvda <code>icontains(q, autoescape=True)</code>.</li><li>SQLite'da kirill harflari registri farqlanadi.</li><li>Keyingi dars: qarzga olish — tranzaksiya va poyga.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>icontains</code> da <code>%</code> va <code>_</code> ni oddiy belgiga aylantiruvchi parametr? (<code>...=True</code>)"
+  },
+  {
+   "q": "<code>LIKE</code> da istalgan bitta belgini bildiruvchi belgi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "NOT NULL ustunga <code>None</code> yozilsa?",
+   "options": [
+    "IntegrityError → 500",
+    "422",
+    "Bo'sh matn",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>year: null</code> bu loyihada?",
+   "options": [
+    "422",
+    "404",
+    "500",
+    "Ruxsat: yili noma'lum"
+   ]
+  },
+  {
+   "q": "<code>ilike(f\"%{q}%\")</code> da <code>q=\"%\"</code>?",
+   "options": [
+    "Hammasini topadi",
+    "Faqat % borini",
+    "Xato",
+    "Hech narsani"
+   ]
+  },
+  {
+   "q": "<code>ilike</code> ga foydalanuvchi matni — SQL in'eksiyami?",
+   "options": [
+    "Faqat SQLite'da",
+    "Ha",
+    "Faqat %da",
+    "Yo'q, qiymat alohida yuboriladi"
+   ]
+  },
+  {
+   "q": "SQLite'da <code>КИТОБ</code> va <code>китоб</code>?",
+   "options": [
+    "Registr farqlanadi",
+    "Ikkalasi topiladi",
+    "Xato",
+    "Bir xil"
+   ]
+  }
+ ]
+}

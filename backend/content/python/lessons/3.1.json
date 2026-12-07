@@ -1,0 +1,95 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Arifmetik operatorlar",
+ "html": "<p><b>Operator</b> — qiymatlar ustida amal bajaradigan belgi. Amal bajariladigan qiymatlar <b>operandlar</b> deyiladi: <code>3 + 4</code> ifodasida <code>+</code> — operator, 3 va 4 — operandlar. Arifmetik operatorlarning ko'pi maktabdan tanish, faqat ikkitasi yangi bo'lishi mumkin: <code>//</code> va <code>%</code>.</p>\n<table><thead><tr><th>Operator</th><th>Nomi</th><th>Misol</th><th>Natija</th></tr></thead><tbody><tr><td><code>+</code></td><td>Qo'shish</td><td><code>7 + 2</code></td><td><code>9</code></td></tr><tr><td><code>-</code></td><td>Ayirish</td><td><code>7 - 2</code></td><td><code>5</code></td></tr><tr><td><code>*</code></td><td>Ko'paytirish</td><td><code>7 * 2</code></td><td><code>14</code></td></tr><tr><td><code>/</code></td><td>Bo'lish</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr><tr><td><code>//</code></td><td>Pastga yaxlitlab bo'lish</td><td><code>7 // 2</code></td><td><code>3</code></td></tr><tr><td><code>%</code></td><td>Qoldiq</td><td><code>7 % 2</code></td><td><code>1</code></td></tr><tr><td><code>**</code></td><td>Darajaga ko'tarish</td><td><code>7 ** 2</code></td><td><code>49</code></td></tr></tbody></table>\n<h2>Ikki xil bo'lish: / va //</h2>\n<p><code>/</code> — <b>haqiqiy bo'lish</b>: natija doim kasr son (<code>float</code>), qoldiq yo'qolmaydi. <code>//</code> esa natijani <b>pastga — eng yaqin kichik butun songa</b> yaxlitlaydi. Ingliz tilida u *floor division* deyiladi (*floor* — \"pol\", ya'ni pastga).</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> 17 ta konfetni 5 bolaga teng bo'lamiz. Har biriga <b>3 tadan</b> tegadi — bu <code>17 // 5</code>. <b>2 ta</b> ortib qoladi — bu <code>17 % 5</code>.</div>\n<pre>konfet = 17\nbola = 5\n<span class=\"t\">print</span>(konfet / bola)\n<span class=\"t\">print</span>(konfet // bola)\n<span class=\"t\">print</span>(konfet % bola)\n<span class=\"t\">print</span>(<span class=\"t\">divmod</span>(konfet, bola))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(konfet / bola)</code></td><td>Haqiqiy bo'lish: 3.4. Konfetni bo'laklab bo'lmaydi, shuning uchun bu javob bizga to'g'ri kelmaydi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(konfet // bola)</code></td><td>Har biriga nechtadan butun konfet tegadi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(konfet % bola)</code></td><td>Bo'linmay ortib qolganlari — qoldiq.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">divmod</span>(konfet, bola))</code></td><td><code>divmod</code> ikkala javobni birdan, juftlik ko'rinishida qaytaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3.4\n3\n2\n(3, 2)</pre></details>\n<p>Bitta nozik joy bor: <code>//</code> natijasining turi operandlarga bog'liq. Ikkala operand butun bo'lsa — butun son, biri kasr bo'lsa — kasr ko'rinishidagi butun son:</p>\n<pre><span class=\"t\">print</span>(7 // 2)\n<span class=\"t\">print</span>(7.0 // 2)\n<span class=\"t\">print</span>(7.5 // 2)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(7.0 // 2)</code></td><td>Qiymati yana 3, lekin operandlardan biri <code>float</code> bo'lgani uchun natija ham <code>float</code> — <code>3.0</code>.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(7.5 // 2)</code></td><td>7.5 / 2 = 3.75, pastga yaxlitlansa — 3.0.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n3.0\n3.0</pre></details>\n<h2>% ning eng mashhur ishlatilishi</h2>\n<p>Qoldiq juda ko'p masalada kerak bo'ladi. Ikki misol: son juftmi yoki toq, va sonning oxirgi raqami qaysi:</p>\n<pre>son = 14\n<span class=\"t\">print</span>(son % 2)\n<span class=\"t\">print</span>(son % 2 == 0)\n<span class=\"t\">print</span>(2026 % 10)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(son % 2)</code></td><td>2 ga bo'lganda qoldiq 0 — demak son juft. Toq sonlarda qoldiq 1 bo'ladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(son % 2 == 0)</code></td><td>Juftlikni <code>True</code>/<code>False</code> ko'rinishida olish — keyinchalik shartlarda shunday yozamiz.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(2026 % 10)</code></td><td>10 ga bo'lgandagi qoldiq — sonning oxirgi raqami.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\nTrue\n6</pre></details>\n<h2>Manfiy sonlar bilan ehtiyot bo'ling</h2>\n<pre><span class=\"t\">print</span>(-7 // 2)\n<span class=\"t\">print</span>(-7 % 3)\n<span class=\"t\">print</span>(<span class=\"t\">int</span>(-7 / 2))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(-7 // 2)</code></td><td>-7 / 2 = -3.5. \"Pastga\" degani sonlar o'qida chapga, ya'ni kichik tomonga: -3.5 dan kichik eng yaqin butun son — <b>-4</b> (−3 emas!).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(-7 % 3)</code></td><td>Qoldiq shunga moslashadi: (−7) = 3 × (−3) + 2, shuning uchun qoldiq 2.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(-7 / 2))</code></td><td><code>int()</code> esa kasr qismni shunchaki kesadi, ya'ni nol tomonga yaqinlashtiradi: −3.5 → −3. Musbat sonlarda <code>//</code> va <code>int()</code> bir xil natija beradi, manfiylarda — yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-4\n2\n-3</pre></details>\n<h2>Darajaga ko'tarish</h2>\n<pre><span class=\"t\">print</span>(2 ** 10)\n<span class=\"t\">print</span>(9 ** 0.5)\n<span class=\"t\">print</span>(-2 ** 2)\n<span class=\"t\">print</span>((-2) ** 2)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(9 ** 0.5)</code></td><td>0.5-daraja — kvadrat ildiz: √9 = 3.0.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(-2 ** 2)</code></td><td>Kutilmagan natija! <code><b></code> minus belgisidan </b>kuchliroq<b> bog'lanadi, shuning uchun Python buni <code>-(2 </b> 2)</code> deb o'qiydi = −4.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>((-2) ** 2)</code></td><td>Manfiy sonni darajaga ko'tarish uchun uni qavsga oling.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1024\n3.0\n-4\n4</pre></details>\n<h2>Matnlar bilan + va *</h2>\n<p>Ba'zi operatorlar matnlarda ham ishlaydi, lekin boshqacha ma'noda: <code>+</code> yopishtiradi, <code>*</code> takrorlaydi. <code>-</code> va <code>/</code> esa matnlar uchun ma'noga ega emas:</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"Res\"</span> + <span class=\"s\">\"pect\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"ha\"</span> * 3)\n<span class=\"t\">print</span>(<span class=\"s\">\"abc\"</span> - <span class=\"s\">\"c\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"abc\"</span> - <span class=\"s\">\"c\"</span>)</code></td><td>Matndan matnni ayirish amali yo'q. Xabar aynan shuni aytadi: \"<code>-</code> operatori ikki <code>str</code> uchun qo'llab-quvvatlanmaydi\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Respect\nhahaha\nTraceback (most recent call last):\n  ...\nTypeError: unsupported operand type(s) for -: 'str' and 'str'</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Nolga bo'lish mumkin emas: <code>5 / 0</code>, <code>5 // 0</code> va <code>5 % 0</code> — barchasi <code>ZeroDivisionError</code> beradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>/</code> — haqiqiy bo'lish (doim <code>float</code>), <code>//</code> — pastga yaxlitlab bo'lish, <code>%</code> — qoldiq.</li><li><code>//</code> natijasining turi operandlarga bog'liq: <code>7 // 2</code> → 3, <code>7.0 // 2</code> → 3.0.</li><li><code>son % 2 == 0</code> — juft son tekshiruvi; <code>son % 10</code> — oxirgi raqam.</li><li>Manfiy sonlarda <code>//</code> kichik tomonga yaxlitlaydi: <code>-7 // 2</code> → −4.</li><li><code>-2 <b> 2</code> → −4, <code>(-2) </b> 2</code> → 4; nolga bo'lish — <code>ZeroDivisionError</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(23 // 4)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(23 % 4)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(9.0 // 2)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(-9 // 2)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>20 // 6</code> natijasi?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "3.33"
+   ]
+  },
+  {
+   "q": "<code>20 % 6</code> natijasi?",
+   "options": [
+    "3",
+    "2",
+    "6",
+    "0"
+   ]
+  },
+  {
+   "q": "Son juft ekanini qanday tekshiramiz?",
+   "options": [
+    "<code>son % 2 == 0</code>",
+    "<code>son / 2 == 0</code>",
+    "<code>son ** 2 == 0</code>",
+    "<code>son // 2 == 1</code>"
+   ]
+  },
+  {
+   "q": "<code>-7 // 2</code> natijasi?",
+   "options": [
+    "-4",
+    "-3",
+    "3",
+    "-3.5"
+   ]
+  },
+  {
+   "q": "<code>7.0 // 2</code> natijasi?",
+   "options": [
+    "3.0",
+    "4.0",
+    "3",
+    "3.5"
+   ]
+  },
+  {
+   "q": "<code>2 <b> 3 </b> 2</code> natijasi?",
+   "options": [
+    "36",
+    "512",
+    "12",
+    "64"
+   ]
+  },
+  {
+   "q": "<code>10 / 0</code> nima beradi?",
+   "options": [
+    "None",
+    "Cheksizlik (inf)",
+    "0",
+    "ZeroDivisionError"
+   ]
+  },
+  {
+   "q": "<code>\"=\" * 5</code> natijasi?",
+   "options": [
+    "5",
+    "=5",
+    "=====",
+    "Xato"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "18.2",
+ "topic": 18,
+ "title": "extra=\"forbid\" sarlavhalarda va mavzu xulosasi",
+ "html": "<p>FastAPI hujjatida header modellari uchun ham <code>extra=\"forbid\"</code> ko'rsatilgan. Lekin uni amalda sinab ko'rsak, kutilmagan natija chiqadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Qattiq(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n    x_til: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.get(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> salom(h: Annotated[Qattiq, Header()]):\n    <span class=\"k\">return</span> h</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}</code></td><td>Modelda faqat <code>x_til</code> bor, qolgan barcha sarlavhalar taqiqlangan.</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> salom(h: Annotated[Qattiq, Header()]):</code></td><td>Biz faqat <code>X-Til</code> yubordik, lekin funksiya chaqirilmadi — so'rov 422 bilan qaytdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /salom\n  X-Til: en\n← 422\n{\"detail\": [{\"type\": \"extra_forbidden\", \"loc\": [\"header\", \"host\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"testserver\"}, {\"type\": \"extra_forbidden\", \"loc\": [\"header\", \"accept\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"*/*\"}, {\"type\": \"extra_forbidden\", \"loc\": [\"header\", \"accept-encoding\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"gzip, deflate\"}, {\"type\": \"extra_forbidden\", \"loc\": [\"header\", \"connection\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"keep-alive\"}, {\"type\": \"extra_forbidden\", \"loc\": [\"header\", \"user-agent\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"testclient\"}]}</pre></details>\n<p>Nima bo'ldi? Har bir HTTP mijoz so'rovga o'zi bir nechta sarlavha qo'shadi: <code>Host</code> (qaysi serverga), <code>Accept</code> (qanday javob kutadi), <code>Accept-Encoding</code> (siqish), <code>Connection</code>, <code>User-Agent</code>. Brauzer bundan ham ko'proq qo'shadi (<code>Accept-Language</code>, <code>Cookie</code>, <code>Referer</code>...). Ularning hammasi \"ortiqcha\" deb topildi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Header modelida <code>extra=\"forbid\"</code> ni faqat <b>barcha</b> kutiladigan sarlavhalarni (shu jumladan <code>host</code>, <code>accept</code>, <code>user-agent</code> va proksi qo'shadiganlarini) modelga yozsangiz ishlatish mumkin. Amalda bu juda mo'rt: yangi brauzer, proksi yoki CDN yangi sarlavha qo'shsa — API buziladi. Header modellarini standart (<code>ignore</code>) rejimda qoldirish tavsiya etiladi.</div>\n<h2>Mavzu xulosasi (15–18-mavzular)</h2>\n<table><thead><tr><th>Manba</th><th>Yakka parametr</th><th>Model</th><th><code>forbid</code> amalda</th></tr></thead><tbody><tr><td>Query</td><td><code>Query()</code></td><td><code>Annotated[M, Query()]</code></td><td>Foydali (nomdagi xatolarni ushlaydi)</td></tr><tr><td>Cookie</td><td><code>Cookie()</code></td><td><code>Annotated[M, Cookie()]</code></td><td>Xavfli (analitika cookie'lari)</td></tr><tr><td>Header</td><td><code>Header()</code></td><td><code>Annotated[M, Header()]</code></td><td>Deyarli ishlatib bo'lmaydi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"18.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g2f\" checked onchange=\"hm('g2')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"g2m\" value=\"common\">\n<textarea id=\"g2h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g2')\">Host: 127.0.0.1:8000\nSave-Data: true\nTool: plumbus</textarea>\n<div class=\"chips\"><span onclick=\"$('#g2h').value='Host: 127.0.0.1:8000\\nSave-Data: true';hm('g2')\">ortiqchasiz</span><span onclick=\"$('#g2h').value='Host: 127.0.0.1:8000\\nSave-Data: true\\nUser-Agent: Mozilla/5.0\\nAccept: */*';hm('g2')\">brauzer headerlari</span></div>\n<pre id=\"g2o\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"18.4\"><div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g4a\" onchange=\"hm('g4')\"> extra=\"allow\"</label><input type=\"hidden\" id=\"g4m\" value=\"client\">\n<textarea id=\"g4h\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g4')\">Host: 127.0.0.1:8000\nX-Client-Name: mobile-app\nX-Client-Version: 1.2.0</textarea>\n<div class=\"chips\"><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000';hm('g4')\">faqat Host</span><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000\\nX-Client-Name: mobile-app';hm('g4')\">faqat name</span><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000\\nX-Client-Name: mobile-app\\nX-Client-Version: 1.2.0';hm('g4')\">ikkalasi</span></div>\n<pre id=\"g4o\" style=\"min-height:120px\"></pre>\n<small><code>extra=\"allow\"</code> bilan faqat <code>Host</code> yuborilsa ham model \"mavjud\" bo'ladi va ikkala maydon talab qilinadi (hujjatdagi qoida bo'yicha).</small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Header modelida <code>forbid</code> mijoz o'zi qo'shadigan standart sarlavhalarni ham rad etadi.</li><li>Header modellarini standart rejimda qoldiring; kerakli sarlavhalarni maydon sifatida yozing.</li><li>Keyingi mavzuda so'rovdan javobga o'tamiz: <code>response_model</code> bilan javob shaklini boshqarish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "HTTP mijoz qaysi serverga murojaat qilayotganini bildiruvchi, har doim yuboriladigan sarlavha nomi?"
+  },
+  {
+   "q": "Header modellari uchun tavsiya etilgan <code>extra</code> rejimi? (standart)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Header modelida <code>forbid</code> bilan faqat <code>X-Til</code> yuborilsa?",
+   "options": [
+    "422 — host, accept va boshqalar ortiqcha deb topiladi",
+    "401",
+    "200",
+    "Faqat ogohlantirish"
+   ]
+  },
+  {
+   "q": "Nega header modelida <code>forbid</code> mo'rt?",
+   "options": [
+    "Yangi brauzer/proksi yangi sarlavha qo'shsa API buziladi",
+    "Sekin ishlaydi",
+    "Hujjat buziladi",
+    "FastAPI ruxsat bermaydi"
+   ]
+  },
+  {
+   "q": "Query modelida <code>forbid</code>?",
+   "options": [
+    "Ishlamaydi",
+    "Foydali — nomdagi xatolarni ushlaydi",
+    "Xavfli",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Qaysi sarlavhani TestClient o'zi qo'shadi?",
+   "options": [
+    "host",
+    "cookie",
+    "authorization",
+    "x-til"
+   ]
+  },
+  {
+   "q": "Header modeli <code>forbid</code> siz noma'lum sarlavhalarni?",
+   "options": [
+    "Modelga qo'shadi",
+    "E'tiborsiz qoldiradi",
+    "Logga yozadi",
+    "Rad etadi"
+   ]
+  }
+ ]
+}

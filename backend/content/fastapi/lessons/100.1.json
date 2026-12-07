@@ -1,0 +1,62 @@
+{
+ "id": "100.1",
+ "topic": 100,
+ "title": "Qachon sxema ikkiga ajraladi?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Anketani to'ldirishda \"izoh\" qatorini bo'sh qoldirsa bo'ladi. Lekin tayyor hujjatda bu qator har doim bor. Kirish va chiqish qoidalari bir xil emas.</div>\n<p>Bitta model kirishda ham (<code>POST</code> tanasi), chiqishda ham ishlatilsa, OpenAPI'da unga bitta yoki ikkita sxema yozilishi mumkin: <code>Kitob-Input</code> va <code>Kitob-Output</code>. FastAPI ikki tomonning <b>JSON ko'rinishi farq qilsagina</b> ajratadi. To'rt modelni solishtiramiz:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, computed_field\n\n\n<span class=\"k\">class</span> Standart(BaseModel):\n    nom: <span class=\"t\">str</span>\n    izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n<span class=\"k\">class</span> Pul(BaseModel):\n    narx: Decimal\n\n\n<span class=\"k\">class</span> Hisob(BaseModel):\n    narx: <span class=\"t\">int</span>\n    soni: <span class=\"t\">int</span>\n\n    @computed_field\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> jami(self) -&gt; <span class=\"t\">int</span>:\n        <span class=\"k\">return</span> self.narx * self.soni\n\n\n<span class=\"k\">class</span> DoimBor(BaseModel):\n    model_config = {<span class=\"s\">\"json_schema_serialization_defaults_required\"</span>: <span class=\"k\">True</span>}\n    nom: <span class=\"t\">str</span>\n    izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n<span class=\"k\">def</span> sxemalar(model, **sozlama) -&gt; <span class=\"t\">dict</span>:\n    app = FastAPI(**sozlama)\n\n    @app.post(<span class=\"s\">\"/x\"</span>)\n    <span class=\"k\">def</span> x(m: model) -&gt; model:\n        <span class=\"k\">return</span> m\n\n    s = app.openapi()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>]\n    <span class=\"k\">return</span> {nom: d[<span class=\"s\">\"required\"</span>] <span class=\"k\">for</span> nom, d <span class=\"k\">in</span> s.items() <span class=\"k\">if</span> nom.startswith(model.<span class=\"t\">__name__</span>)}\n\n\n<span class=\"k\">for</span> m <span class=\"k\">in</span> [Standart, Pul, Hisob, DoimBor]:\n    <span class=\"t\">print</span>(m.<span class=\"t\">__name__</span>, <span class=\"s\">\"-&gt;\"</span>, sxemalar(m))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">class</span> Standart(BaseModel):</code></td><td>Standart qiymatli maydon: kirishda ham, chiqishda ham bir xil yozildi — <b>bitta</b> sxema, <code>izoh</code> majburiy emas.</td></tr><tr><td>13</td><td><code>narx: Decimal</code></td><td><code>Decimal</code>: kirishda son yoki matn, chiqishda faqat matn (14.3) — ko'rinish farq qiladi, sxema <b>ikkita</b>.</td></tr><tr><td>20</td><td><code>@computed_field</code></td><td><code>computed_field</code> — faqat chiqishda bor hisoblangan maydon. Mijoz uni yubormaydi, lekin har doim oladi.</td></tr><tr><td>27</td><td><code>model_config = {<span class=\"s\">\"json_schema_serialization_defaults_required\"</span>: <span class=\"k\">True</span>}</code></td><td>Pydantic sozlamasi: chiqishda standart qiymatli maydon ham <b>majburiy</b> deb yozilsin — server uni har doim yuboradi-ku.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Standart -&gt; {'Standart': ['nom']}\nPul -&gt; {'Pul-Input': ['narx'], 'Pul-Output': ['narx']}\nHisob -&gt; {'Hisob-Input': ['narx', 'soni'], 'Hisob-Output': ['narx', 'soni', 'jami']}\nDoimBor -&gt; {'DoimBor-Input': ['nom'], 'DoimBor-Output': ['nom', 'izoh']}</pre></details>\n<p><code>DoimBor</code> natijasiga qarang: kirishda faqat <code>nom</code> majburiy, chiqishda <code>izoh</code> ham. Bu TypeScript mijoziga (81-mavzu) aniq xabar: yuborishda <code>izoh?: string | null</code>, o'qishda esa <code>izoh: string | null</code> — maydon albatta bor, \"undefined\" tekshiruvi ortiqcha.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> FastAPI hujjatida va ko'p maqolalarda \"standart qiymatli maydon chiqishda majburiy bo'ladi va sxema ikkiga ajraladi\" deyilgan. Biz tekshirgan versiyalarda (FastAPI 0.162, Pydantic 2.14) bu <b>o'z-o'zidan bo'lmadi</b> — <code>DoimBor</code> dagi sozlama kerak. O'z loyihangizda doim <code>/openapi.json</code> ning o'ziga qarang.</div>\n<h3>Ajratishni o'chirish</h3>\n<p>Eski mijoz generatorlari <code>Pul-Input</code> kabi nomlarga tayyor bo'lmasa, ajratishni butun ilova uchun o'chirish mumkin. Lekin u hamma narsani birlashtira olmaydi:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, computed_field\n\n\n<span class=\"k\">class</span> Pul(BaseModel):\n    narx: Decimal\n\n\n<span class=\"k\">class</span> Hisob(BaseModel):\n    narx: <span class=\"t\">int</span>\n\n    @computed_field\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> ikki_baravar(self) -&gt; <span class=\"t\">int</span>:\n        <span class=\"k\">return</span> self.narx * 2\n\n\n<span class=\"k\">def</span> nomlar(model, **sozlama) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    app = FastAPI(**sozlama)\n\n    @app.post(<span class=\"s\">\"/x\"</span>)\n    <span class=\"k\">def</span> x(m: model) -&gt; model:\n        <span class=\"k\">return</span> m\n\n    <span class=\"k\">return</span> [n <span class=\"k\">for</span> n <span class=\"k\">in</span> app.openapi()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>] <span class=\"k\">if</span> n.startswith(model.<span class=\"t\">__name__</span>)]\n\n\n<span class=\"k\">for</span> model <span class=\"k\">in</span> [Pul, Hisob]:\n    <span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, <span class=\"s\">\"| standart:\"</span>, nomlar(model), <span class=\"s\">\"| False:\"</span>, nomlar(model, separate_input_output_schemas=<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>31</td><td><code><span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, <span class=\"s\">\"| standart:\"</span>, nomlar(model), <span class=\"s\">\"| False:\"</span>, nomlar(model, separate_input_output_schemas=<span class=\"k\">False</span>))</code></td><td><code>separate_input_output_schemas=False</code> — \"iloji bo'lsa bitta sxema yoz\".</td></tr><tr><td>30</td><td><code><span class=\"k\">for</span> model <span class=\"k\">in</span> [Pul, Hisob]:</code></td><td><code>Pul</code> birlashdi. <code>Hisob</code> esa <b>baribir ikkita</b>: hisoblangan maydonni kirish sxemasiga qo'shib bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pul | standart: ['Pul-Input', 'Pul-Output'] | False: ['Pul']\nHisob | standart: ['Hisob-Input', 'Hisob-Output'] | False: ['Hisob-Input', 'Hisob-Output']</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Standart holatni qoldiring: aniqroq hujjat — yaxshiroq mijoz kodi. Agar ikki xil sxema chalkashtirsa, yaxshiroq yechim — 20-mavzudagidek kirish va chiqish uchun <b>o'zingiz</b> alohida model yozish (<code>KitobYarat</code>, <code>KitobJavob</code>).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sxema ikki tomonning JSON ko'rinishi farq qilsa ajraladi: <code>Decimal</code>, <code>computed_field</code>, taxalluslar.</li><li>Oddiy standart qiymatli maydon — bitta sxema (tekshirilgan versiyalarda).</li><li><code>json_schema_serialization_defaults_required</code> — chiqishda maydon majburiy deb yoziladi.</li><li><code>separate_input_output_schemas=False</code> — iloji boricha birlashtirish.</li><li>Keyingi mavzu: hujjat sahifasini internetsiz ishlatish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Faqat chiqishda bo'ladigan hisoblangan maydon dekoratori?"
+  },
+  {
+   "q": "Sxemalarni ajratishni o'chiradigan <code>FastAPI(...)</code> parametri? (<code>...=False</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sxema qachon ikkiga ajraladi?",
+   "options": [
+    "Har doim",
+    "Faqat GET'da",
+    "Hech qachon",
+    "Kirish va chiqish JSON ko'rinishi farq qilsa"
+   ]
+  },
+  {
+   "q": "<code>Decimal</code> maydonli model (kirish va chiqishda)?",
+   "options": [
+    "Sxemasiz",
+    "Xato",
+    "Ikkita sxema",
+    "Bitta"
+   ]
+  },
+  {
+   "q": "<code>computed_field</code> kirish sxemasida?",
+   "options": [
+    "Yo'q",
+    "Ixtiyoriy",
+    "Xato",
+    "Ha, majburiy"
+   ]
+  },
+  {
+   "q": "Chiqishda standart qiymatli maydonni majburiy yozish?",
+   "options": [
+    "json_schema_serialization_defaults_required",
+    "Optional",
+    "Field(required)",
+    "exclude_none"
+   ]
+  },
+  {
+   "q": "<code>separate_...=False</code> va computed_field?",
+   "options": [
+    "Bitta",
+    "Maydon yo'qoladi",
+    "Xato",
+    "Baribir ikkita"
+   ]
+  }
+ ]
+}

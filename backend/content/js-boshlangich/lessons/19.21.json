@@ -1,0 +1,56 @@
+{
+ "id": "19.21",
+ "topic": 19,
+ "title": "Momentlarni siklda tekshirish",
+ "html": "<div class=\"theory\"><p>Bir nechta yil/oy bo'yicha sikl yurgizib, har birida sanani tekshirish mumkin. Masalan, qaysi yillarda 1-yanvar yakshanbaga to'g'ri kelgan.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 1-yanvar yakshanba bo'lgan yillar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> y = <span class=\"n\">2000</span>; y &lt;= <span class=\"n\">2030</span>; y++) {\n  <span class=\"k\">if</span> (<span class=\"k\">new</span> Date(y, <span class=\"n\">0</span>, <span class=\"n\">1</span>).getDay() === <span class=\"n\">0</span>) {\n    console.log(y);\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let y = 2000; y &lt;= 2030; y++) {\\n  if (new Date(y, 0, 1).getDay() === 0) {\\n    console.log(y);\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Joriy yilning qaysi oylarida 13-sana jumaga to'g'ri kelishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> year = <span class=\"k\">new</span> Date().getFullYear();\n<span class=\"k\">for</span> (<span class=\"k\">let</span> m = <span class=\"n\">0</span>; m &lt; <span class=\"n\">12</span>; m++) {\n  <span class=\"k\">if</span> (<span class=\"k\">new</span> Date(year, m, <span class=\"n\">13</span>).getDay() === <span class=\"n\">5</span>) {\n    console.log(m + <span class=\"n\">1</span>);    <span class=\"c\">// oy raqami</span>\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let year = new Date().getFullYear();\\nfor (let m = 0; m &lt; 12; m++) {\\n  if (new Date(year, m, 13).getDay() === 5) {\\n    console.log(m + 1);    // oy raqami\\n  }\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "1-yanvar yakshanba bo'lgan yillarni topish sharti?",
+   "options": [
+    "<code>new Date(y, 0, 1).getDay() === 0</code>",
+    "<code>getMonth() === 0</code>",
+    "<code>getDate() === 0</code>",
+    "<code>getDay() === 7</code>"
+   ]
+  },
+  {
+   "q": "13-sana juma: shart?",
+   "options": [
+    "<code>getDay() === 13</code>",
+    "<code>new Date(y, m, 13).getDay() === 5</code>",
+    "<code>getDate() === 5</code>",
+    "<code>getDay() === 6</code>"
+   ]
+  },
+  {
+   "q": "Shu siklda oy raqamini odatdagidek chiqarish?",
+   "options": [
+    "<code>m * 2</code>",
+    "<code>m - 1</code>",
+    "<code>m</code>",
+    "<code>m + 1</code>"
+   ]
+  },
+  {
+   "q": "Oylar bo'yicha sikl chegarasi?",
+   "options": [
+    "<code>m &lt;= 13</code>",
+    "<code>m &lt; 12</code>",
+    "<code>m &lt;= 12</code>",
+    "<code>m &lt; 11</code>"
+   ]
+  },
+  {
+   "q": "Yillar bo'yicha sikl bilan nima qilish mumkin?",
+   "options": [
+    "Hech narsa",
+    "Faqat kabisani",
+    "Har yilda bir xil sanani tekshirish",
+    "Faqat joriy yilni"
+   ]
+  }
+ ],
+ "source_n": 333
+}

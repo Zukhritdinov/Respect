@@ -1,0 +1,74 @@
+{
+ "id": "2.5",
+ "topic": 2,
+ "title": "Dinamik tiplash, type() va isinstance()",
+ "html": "<p>Ba'zi tillarda o'zgaruvchi yaratishda uning turini oldindan e'lon qilish shart: masalan, Java'da <code>int x = 5;</code>. Python'da bunday e'lon yo'q. Sababi 2.1-darsdagi modelda: <b>tur nomga emas, obyektga tegishli</b>. Nom shunchaki u yoki bu obyektni ko'rsatib turadi. Buni <b>dinamik tiplash</b> deyiladi.</p>\n<pre>x = 5\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(x))\nx = <span class=\"s\">\"besh\"</span>\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(x))\nx = 5.0\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(x))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>x = 5</code></td><td><code>x</code> nomi <code>int</code> turidagi 5 obyektiga bog'landi.</td></tr><tr><td>3</td><td><code>x = <span class=\"s\">\"besh\"</span></code></td><td>Nomning turi o'zgarmadi — nomning umuman turi yo'q. U shunchaki boshqa obyektga — matnga bog'landi.</td></tr><tr><td>5</td><td><code>x = 5.0</code></td><td>Endi <code>x</code> kasr son obyektini ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;class 'int'&gt;\n&lt;class 'str'&gt;\n&lt;class 'float'&gt;</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu erkinlik qulay, lekin xavfli ham bo'lishi mumkin: nom qaysi turdagi qiymatni ko'rsatayotganini unutsangiz, kutilmagan xato chiqadi. Yaxshi odat — bitta nomni bitta ma'noda (va odatda bitta turdagi qiymat uchun) ishlatish.</div>\n<h2>Asosiy turlar jadvali</h2>\n<table><thead><tr><th>Tur</th><th>Misol</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>42</code>, <code>-7</code></td><td>Butun son</td></tr><tr><td><code>float</code></td><td><code>3.14</code>, <code>2.0</code></td><td>Kasr son</td></tr><tr><td><code>complex</code></td><td><code>3 + 4j</code></td><td>Kompleks son</td></tr><tr><td><code>str</code></td><td><code>\"salom\"</code></td><td>Matn</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Mantiqiy qiymat</td></tr><tr><td><code>NoneType</code></td><td><code>None</code></td><td>Qiymat yo'q</td></tr><tr><td><code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code></td><td><code>[1, 2]</code>, <code>(1, 2)</code>, <code>{\"a\": 1}</code>, <code>{1, 2}</code></td><td>To'plamlar — 8–11-mavzularda</td></tr></tbody></table>\n<h2>isinstance() — \"shu turdami?\" savoli</h2>\n<p><code>type(x) == int</code> deb tekshirish mumkin, lekin odatda <code>isinstance(x, int)</code> ishlatiladi: u o'qishga oson, bir nechta turni birdan tekshira oladi va keyinchalik (OOP mavzusida) \"tur va uning turlari\" bilan to'g'ri ishlaydi:</p>\n<pre>yosh = 15\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(yosh, <span class=\"t\">int</span>))\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(yosh, <span class=\"t\">str</span>))\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(3.5, (<span class=\"t\">int</span>, <span class=\"t\">float</span>)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(yosh, <span class=\"t\">int</span>))</code></td><td><code>yosh</code> ko'rsatayotgan qiymat <code>int</code> turidami? Ha.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(3.5, (<span class=\"t\">int</span>, <span class=\"t\">float</span>)))</code></td><td>Qavs ichida bir nechta tur: qiymat <code>int</code> <b>yoki</b> <code>float</code> bo'lsa <code>True</code>. \"Bu sonmi?\" deb tekshirishda qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse\nTrue</pre></details>\n<h2>Qiziq fakt: bool — aslida son</h2>\n<pre><span class=\"t\">print</span>(<span class=\"k\">True</span> + <span class=\"k\">True</span>)\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>))\n<span class=\"t\">print</span>(<span class=\"t\">int</span>(<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"k\">True</span> + <span class=\"k\">True</span>)</code></td><td><code>True</code> 1 ga, <code>False</code> 0 ga teng ishlaydi, shuning uchun 1 + 1 = 2.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>))</code></td><td>Python'da <code>bool</code> — <code>int</code> ning maxsus turi. <code>True</code> va <code>False</code> — aslida 1 va 0 ning \"chiroyli nomli\" ko'rinishi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\nTrue\n0</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu xususiyat amalda foydali: rost javoblarni sanash uchun ularni shunchaki qo'shish kifoya. Buni keyingi mavzularda qo'llaymiz.</div>\n<h2>Tur izohlari (type hints) — oldindan tanishuv</h2>\n<p>Kodni o'qiydigan odamga yordam berish uchun nomdan keyin turni izoh sifatida yozish mumkin. Python ishga tushirishda bu izohlarni <b>tekshirmaydi</b> — lekin VS Code va <code>mypy</code> kabi vositalar ular yordamida xatoni oldindan ko'rsatadi:</p>\n<pre>ism: <span class=\"t\">str</span> = <span class=\"s\">\"Lola\"</span>\nyosh: <span class=\"t\">int</span> = 13\nyosh = <span class=\"s\">\"o'n uch\"</span>\n<span class=\"t\">print</span>(yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism: <span class=\"t\">str</span> = <span class=\"s\">\"Lola\"</span></code></td><td><code>: str</code> — \"bu nom matn uchun mo'ljallangan\" degan izoh.</td></tr><tr><td>3</td><td><code>yosh = <span class=\"s\">\"o'n uch\"</span></code></td><td>Izohga zid qiymat. Python xato bermaydi — izoh faqat odamlar va tekshiruvchi vositalar uchun. Muharrir esa bu qatorni ogohlantirish bilan belgilaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">o'n uch</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Tur izohlari FastAPI kursida juda ko'p ishlatiladi — u yerda ular kiruvchi ma'lumotni avtomatik tekshirish uchun xizmat qiladi. Batafsil 28-mavzuda.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Python'da tur obyektga tegishli; nomning turi yo'q, u istalgan obyektni ko'rsata oladi.</li><li><code>type(x)</code> — qiymat turini ko'rsatadi.</li><li><code>isinstance(x, int)</code> — shu turdami? Bir nechta tur: <code>isinstance(x, (int, float))</code>.</li><li><code>bool</code> — <code>int</code> ning maxsus turi: <code>True</code> = 1, <code>False</code> = 0.</li><li><code>yosh: int = 13</code> — tur izohi; Python uni tekshirmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(isinstance(\"5\", int))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(True + 5)</code>"
+  },
+  {
+   "q": "<code>x = 7</code> keyin <code>x = \"yetti\"</code>. <code>type(x)</code> qaysi tur? Faqat nomini yozing."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"Dinamik tiplash\" nimani bildiradi?",
+   "options": [
+    "Tur obyektga tegishli, nom istalgan turdagi obyektni ko'rsata oladi",
+    "Tur har doim e'lon qilinishi shart",
+    "Kod tezroq ishlaydi",
+    "Faqat sonlar bilan ishlash"
+   ]
+  },
+  {
+   "q": "<code>isinstance(2.5, (int, float))</code> natijasi?",
+   "options": [
+    "False",
+    "Xato",
+    "True",
+    "2.5"
+   ]
+  },
+  {
+   "q": "<code>True + True + False</code> natijasi?",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "TrueTrueFalse"
+   ]
+  },
+  {
+   "q": "<code>yosh: int = 13</code> dan keyin <code>yosh = \"o'n uch\"</code> nima bo'ladi?",
+   "options": [
+    "Python xato bermaydi",
+    "yosh 13 bo'lib qoladi",
+    "TypeError",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "<code>type(\"3.14\")</code> natijasi?",
+   "options": [
+    "<code>3.14</code>",
+    "<code>&lt;class 'float'&gt;</code>",
+    "<code>&lt;class 'str'&gt;</code>",
+    "<code>&lt;class 'int'&gt;</code>"
+   ]
+  },
+  {
+   "q": "<code>isinstance(True, int)</code> nima uchun <code>True</code>?",
+   "options": [
+    "<code>bool</code> — <code>int</code> ning maxsus turi",
+    "<code>True</code> — matn",
+    "Hamma narsa <code>int</code>",
+    "Bu xato natija"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "11.1",
+ "topic": 11,
+ "title": "Field: model maydonlariga qoidalar",
+ "html": "<p>7–8-mavzularda query va path parametrlariga <code>Query()</code> va <code>Path()</code> bilan qoidalar qo'ydik. Body modelining maydonlari uchun ularning o'rnini Pydantic'ning <b><code>Field()</code></b> i bosadi. Argumentlar deyarli bir xil: <code>min_length</code>, <code>max_length</code>, <code>pattern</code>, <code>gt</code>, <code>ge</code>, <code>lt</code>, <code>le</code>.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span> = Field(min_length=2, max_length=50)\n    narx: <span class=\"t\">float</span> = Field(gt=0)\n    chegirma: Annotated[<span class=\"t\">int</span>, Field(ge=0, le=90)] = 0\n    tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, max_length=300)\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(mahsulot: Mahsulot):\n    <span class=\"k\">return</span> mahsulot</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field</code></td><td><code>Field</code> FastAPI'dan emas, <b>Pydantic</b>'dan import qilinadi — u model maydonlari uchun.</td></tr><tr><td>10</td><td><code>nom: <span class=\"t\">str</span> = Field(min_length=2, max_length=50)</code></td><td>Standart qiymatsiz <code>Field(...)</code> — maydon majburiy bo'lib qoladi, faqat qoidalar qo'shiladi.</td></tr><tr><td>12</td><td><code>chegirma: Annotated[<span class=\"t\">int</span>, Field(ge=0, le=90)] = 0</code></td><td>Ikkinchi yozuv usuli: qoidalar <code>Annotated</code> ichida, standart qiymat odatdagidek <code>=</code> dan keyin (7.1-darsdagi <code>Query</code> kabi). Ikkalasi bir xil ishlaydi.</td></tr><tr><td>13</td><td><code>tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, max_length=300)</code></td><td><code>default=None</code> — maydonni ixtiyoriy qiladi; qiymat berilsa, 300 belgidan oshmasligi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /mahsulotlar\n  body: {\"nom\": \"Olma\", \"narx\": 12000}\n← 200\n{\"nom\": \"Olma\", \"narx\": 12000.0, \"chegirma\": 0, \"tavsif\": null}\n\n→ POST /mahsulotlar\n  body: {\"nom\": \"O\", \"narx\": -5, \"chegirma\": 95}\n← 422\n{\"detail\": [{\"type\": \"string_too_short\", \"loc\": [\"body\", \"nom\"], \"msg\": \"String should have at least 2 characters\", \"input\": \"O\", \"ctx\": {\"min_length\": 2}}, {\"type\": \"greater_than\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Input should be greater than 0\", \"input\": -5, \"ctx\": {\"gt\": 0.0}}, {\"type\": \"less_than_equal\", \"loc\": [\"body\", \"chegirma\"], \"msg\": \"Input should be less than or equal to 90\", \"input\": 95, \"ctx\": {\"le\": 90}}]}</pre></details>\n<p>Ikkinchi so'rovda uchta maydon xato — va javobda uchala xato <b>birdaniga</b> keldi, har biri o'z <code>loc</code> i bilan. Frontend formadagi uchala maydon ostiga darhol qizil yozuv chiqarishi mumkin: \"kamida 2 harf\", \"0 dan katta\", \"90 dan oshmasin\".</p>\n<table><thead><tr><th>Qayerda</th><th>Vosita</th><th>Qayerdan import</th></tr></thead><tbody><tr><td>Path parametri</td><td><code>Path()</code></td><td><code>fastapi</code></td></tr><tr><td>Query parametri</td><td><code>Query()</code></td><td><code>fastapi</code></td></tr><tr><td>Body'dagi yakka qiymat</td><td><code>Body()</code></td><td><code>fastapi</code></td></tr><tr><td>Model maydoni</td><td><code>Field()</code></td><td><code>pydantic</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Aslida <code>Query</code>, <code>Path</code> va <code>Body</code> Pydantic'ning <code>FieldInfo</code> klassidan kelib chiqqan — shuning uchun argumentlari bir xil. Bitta qoidani o'rgansangiz, to'rttasida ham ishlatasiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"11.1\"><div class=\"card\"><b>🧪 Simulyator — qoidani sinang.</b> Maydon: <select id=\"fl_f\" onchange=\"flA()\"><option value=\"0\">price: float = Field(gt=0)</option><option value=\"1\">age: int = Field(ge=0, le=120)</option><option value=\"2\">login: str = Field(min_length=3, max_length=10)</option><option value=\"3\">code: str = Field(pattern=\"^[A-Z]{2}[0-9]{3}$\")</option></select> Qiymat: <input id=\"fl_v\" value=\"5\" oninput=\"flA()\" style=\"width:120px\">\n<pre id=\"fl_o\" style=\"min-height:90px\"></pre></div></div>\n<div data-sim=\"11.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT /items/</code><input id=\"fbi\" value=\"5\" size=\"4\" oninput=\"fbs()\"> <small>(<code>Body(embed=True)</code> bilan)</small>\n<textarea id=\"fbb\" rows=\"9\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fbs()\"></textarea>\n<div class=\"chips\"><span onclick=\"fset(0)\">to'g'ri</span><span onclick=\"fset(1)\">price=0</span><span onclick=\"fset(2)\">uzun description</span><span onclick=\"fset(3)\">price yo'q</span></div>\n<pre id=\"fbo\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Model maydonlariga qoidalar — <code>Field()</code> (Pydantic'dan).</li><li>Ikki yozuv: <code>nom: str = Field(min_length=2)</code> yoki <code>nom: Annotated[str, Field(min_length=2)]</code>.</li><li><code>Field(default=None, ...)</code> — ixtiyoriy maydon; standart qiymatsiz <code>Field()</code> — majburiy.</li><li>Barcha maydon xatolari bitta 422 javobida qaytadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Model maydonlariga qoidalar qo'yadigan vosita qaysi kutubxonadan import qilinadi?"
+  },
+  {
+   "q": "<code>Field</code> bilan maydonni ixtiyoriy qilish uchun qaysi argument beriladi? (<code>...=None</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, ValidationError\n<span class=\"k\">class</span> M(BaseModel):\n    a: <span class=\"t\">int</span> = Field(gt=0)\n    b: <span class=\"t\">str</span> = Field(min_length=3)\n<span class=\"k\">try</span>:\n    M(a=0, b=<span class=\"s\">\"x\"</span>)\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e.error_count())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Body modeli maydoni uchun chegara qo'yish vositasi?",
+   "options": [
+    "<code>Query()</code>",
+    "<code>Field()</code>",
+    "<code>Body()</code>",
+    "<code>Path()</code>"
+   ]
+  },
+  {
+   "q": "<code>Field</code> qayerdan import qilinadi?",
+   "options": [
+    "pydantic",
+    "fastapi",
+    "starlette",
+    "typing"
+   ]
+  },
+  {
+   "q": "<code>narx: float = Field(gt=0)</code> — maydon majburiymi?",
+   "options": [
+    "Faqat 0 bo'lsa",
+    "Faqat POST da",
+    "Ha, standart qiymat yo'q",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Uch maydon xato bo'lsa, 422 javobida nechta xato?",
+   "options": [
+    "Faqat birinchisi",
+    "0",
+    "1",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>Query</code> va <code>Field</code> argumentlari nega o'xshash?",
+   "options": [
+    "Faqat nomi o'xshash",
+    "Ikkalasi ham Pydantic <code>FieldInfo</code> asosida",
+    "Tasodif",
+    "Biri ikkinchisining nusxasi emas"
+   ]
+  },
+  {
+   "q": "JSON body'dagi <code>-5</code> 422 <code>input</code> da qanday ko'rinadi?",
+   "options": [
+    "-5 (son)",
+    "\"-5\"",
+    "5",
+    "null"
+   ]
+  }
+ ]
+}

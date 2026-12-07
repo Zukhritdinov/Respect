@@ -1,0 +1,74 @@
+{
+ "id": "138.3",
+ "topic": 138,
+ "title": "Funksiya va obyekt masalalari",
+ "html": "<p>Bu darsdagi masalalar g'oyasi \"Funksiya bo'yicha mashqlar\" va \"Object — mashqlar\" to'plamlaridan. Har funksiyada o'zingizdan so'rang: <b>bo'sh</b> yoki <b>noto'g'ri</b> kirish bo'lsa, nima bo'lishi kerak?</p>\n<h2>1. Sonlar: faktorial, tub, Fibonacci</h2>\n<pre><span class=\"k\">function</span> faktorial(n) {\n  <span class=\"k\">if</span> (!<span class=\"t\">Number</span>.isInteger(n) || n &lt; 0) <span class=\"k\">throw</span> <span class=\"k\">new</span> RangeError(<span class=\"s\">\"n — manfiy bo'lmagan butun son\"</span>);\n  <span class=\"k\">let</span> k = 1n;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 2n; i &lt;= n; i++) k *= i;\n  <span class=\"k\">return</span> k;\n}\n<span class=\"k\">function</span> tub(n) {\n  <span class=\"k\">if</span> (!<span class=\"t\">Number</span>.isInteger(n) || n &lt; 2) <span class=\"k\">return</span> <span class=\"k\">false</span>;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 2; i * i &lt;= n; i++) <span class=\"k\">if</span> (n % i === 0) <span class=\"k\">return</span> <span class=\"k\">false</span>;\n  <span class=\"k\">return</span> <span class=\"k\">true</span>;\n}\n<span class=\"k\">function</span> fibonacci(n) {\n  <span class=\"k\">let</span> [a, b] = [0, 1];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; n; i++) [a, b] = [b, a + b];\n  <span class=\"k\">return</span> a;\n}\n<span class=\"t\">console</span>.log(faktorial(5), faktorial(25), faktorial(0));\n<span class=\"t\">console</span>.log([1, 2, 17, 18, 25].filter(tub));\n<span class=\"t\">console</span>.log([0, 1, 7, 50].map(fibonacci));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">let</span> k = 1n;</code></td><td><code>BigInt</code> (91): oddiy sonda 25! <b>noaniq</b> chiqardi. 0! = 1 — sikl bir marta ham aylanmaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">for</span> (<span class=\"k\">let</span> i = 2; i * i &lt;= n; i++) <span class=\"k\">if</span> (n % i === 0) <span class=\"k\">return</span> <span class=\"k\">false</span>;</code></td><td>Ildizgacha tekshirish yetadi: 36 = 4 × 9 da kichigi ildizdan oshmaydi.</td></tr><tr><td>14</td><td><code><span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; n; i++) [a, b] = [b, a + b];</code></td><td>Ikki o'zgaruvchini birdan siljitish. Rekursiya bilan yozilsa, 50 da juda sekinlashardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">120n 15511210043330985984000000n 1n\n[ 2, 17 ]\n[ 0, 1, 13, 12586269025 ]</pre></details>\n<h2>2. Harflar va statistika</h2>\n<pre><span class=\"k\">const</span> sanoq = (m) =&gt; {\n  <span class=\"k\">const</span> s = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> x <span class=\"k\">of</span> m) s.<span class=\"k\">set</span>(x, (s.<span class=\"k\">get</span>(x) ?? 0) + 1);\n  <span class=\"k\">return</span> s;\n};\n<span class=\"k\">const</span> takror = (soz) =&gt; [...sanoq(soz)].filter(([, n]) =&gt; n &gt; 1).map(([h]) =&gt; h);\n<span class=\"k\">const</span> unlilar = (soz) =&gt; soz.match(<span class=\"s\">/[aeiou]|o['ʻʼ‘’]/gi</span>)?.length ?? 0;\n<span class=\"t\">console</span>.log(takror(<span class=\"s\">\"banana\"</span>), unlilar(<span class=\"s\">\"salom\"</span>), unlilar(<span class=\"s\">\"o'qituvchi\"</span>), unlilar(<span class=\"s\">\"shh\"</span>));\n\n<span class=\"k\">const</span> ikkinchi = (m) =&gt; [...<span class=\"k\">new</span> <span class=\"t\">Set</span>(m)].sort((a, b) =&gt; b - a)[1];\n<span class=\"t\">console</span>.log(ikkinchi([10, 5, 25, 17, 30]), ikkinchi([30, 30, 25]), ikkinchi([7]));\n\n<span class=\"k\">function</span> statistika(m) {\n  <span class=\"k\">if</span> (!m.length) <span class=\"k\">return</span> <span class=\"k\">null</span>;\n  <span class=\"k\">const</span> yigindi = m.reduce((a, b) =&gt; a + b, 0);\n  <span class=\"k\">const</span> juft = m.filter((x) =&gt; x % 2 === 0).length;\n  <span class=\"k\">return</span> { eng: <span class=\"t\">Math</span>.max(...m), kam: <span class=\"t\">Math</span>.min(...m), yigindi, ortacha: yigindi / m.length, juft, toq: m.length - juft };\n}\n<span class=\"t\">console</span>.log(statistika([10, 5, 8, 3, 12]), statistika([]));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> sanoq = (m) =&gt; {</code></td><td>Bitta yordamchi — uchta masala: takror harflar, eng ko'p harf, anagramma.</td></tr><tr><td>7</td><td><code><span class=\"k\">const</span> unlilar = (soz) =&gt; soz.match(<span class=\"s\">/[aeiou]|o['ʻʼ‘’]/gi</span>)?.length ?? 0;</code></td><td>O'zbekcha <code>o'</code> — <b>bitta</b> unli. Regex avval <code>o</code> ni oladi, tutuq belgisi qoladi — natija to'g'ri: o, i, u, i = 4.</td></tr><tr><td>10</td><td><code><span class=\"k\">const</span> ikkinchi = (m) =&gt; [...<span class=\"k\">new</span> <span class=\"t\">Set</span>(m)].sort((a, b) =&gt; b - a)[1];</code></td><td><code>Set</code> takrorlarni olib tashlaydi: 30, 30, 25 da ikkinchi eng katta — 25. Yo'q bo'lsa — <code>undefined</code>.</td></tr><tr><td>14</td><td><code><span class=\"k\">if</span> (!m.length) <span class=\"k\">return</span> <span class=\"k\">null</span>;</code></td><td>Bo'sh massiv: <code>Math.max()</code> <code>-Infinity</code>, o'rtacha <code>NaN</code> bo'lardi. Oldindan ushladik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'a', 'n' ] 2 4 0\n25 25 undefined\n{ eng: 12, kam: 3, yigindi: 38, ortacha: 7.6, juft: 3, toq: 2 } null</pre></details>\n<h2>3. Obyektlar: nusxa, hisob raqami, universitet</h2>\n<pre><span class=\"k\">const</span> student = { ism: <span class=\"s\">\"Ali\"</span>, manzil: { shahar: <span class=\"s\">\"Toshkent\"</span> } };\n<span class=\"k\">const</span> sayoz = { ...student };\n<span class=\"k\">const</span> chuqur = <span class=\"t\">structuredClone</span>(student);\nstudent.manzil.shahar = <span class=\"s\">\"Buxoro\"</span>;\n<span class=\"t\">console</span>.log(sayoz.manzil.shahar, chuqur.manzil.shahar, <span class=\"s\">\"narx\"</span> <span class=\"k\">in</span> student, student.manzil?.pochta ?? <span class=\"s\">\"indeks yo'q\"</span>);\n\n<span class=\"k\">class</span> Hisob {\n  #balans = 0;\n  qoy(summa) {\n    <span class=\"k\">if</span> (!(summa &gt; 0)) <span class=\"k\">throw</span> <span class=\"k\">new</span> RangeError(<span class=\"s\">\"summa musbat bo'lsin\"</span>);\n    <span class=\"k\">this</span>.#balans += summa;\n    <span class=\"k\">return</span> <span class=\"k\">this</span>;\n  }\n  yech(summa) {\n    <span class=\"k\">if</span> (summa &gt; <span class=\"k\">this</span>.#balans) <span class=\"k\">throw</span> <span class=\"k\">new</span> RangeError(<span class=\"s\">\"mablag' yetarli emas\"</span>);\n    <span class=\"k\">this</span>.#balans -= summa;\n    <span class=\"k\">return</span> <span class=\"k\">this</span>;\n  }\n  <span class=\"k\">get</span> balans() {\n    <span class=\"k\">return</span> <span class=\"k\">this</span>.#balans;\n  }\n}\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Hisob().qoy(100).yech(30).balans);\n\n<span class=\"k\">const</span> universitet = [\n  { nomi: <span class=\"s\">\"IT\"</span>, studentlar: [{ ism: <span class=\"s\">\"Ali\"</span>, baholar: [5, 4] }, { ism: <span class=\"s\">\"Vali\"</span>, baholar: [3] }] },\n  { nomi: <span class=\"s\">\"Tarix\"</span>, studentlar: [{ ism: <span class=\"s\">\"Sora\"</span>, baholar: [5, 5] }, { ism: <span class=\"s\">\"Yangi\"</span>, baholar: [] }] },\n];\n<span class=\"k\">const</span> ortacha = (m) =&gt; (m.length ? m.reduce((a, b) =&gt; a + b, 0) / m.length : <span class=\"k\">null</span>);\n<span class=\"k\">const</span> hammasi = universitet.flatMap((f) =&gt; f.studentlar.map((s) =&gt; ({ ism: s.ism, fakultet: f.nomi, ort: ortacha(s.baholar) })));\n<span class=\"k\">const</span> baholi = hammasi.filter((s) =&gt; s.ort !== <span class=\"k\">null</span>);\n<span class=\"t\">console</span>.log(hammasi.length, baholi.toSorted((a, b) =&gt; b.ort - a.ort)[0]);\n<span class=\"k\">const</span> fak = <span class=\"t\">Object</span>.entries(<span class=\"t\">Object</span>.groupBy(baholi, (s) =&gt; s.fakultet)).map(([nom, m]) =&gt; [nom, ortacha(m.map((s) =&gt; s.ort))]);\n<span class=\"t\">console</span>.log(fak);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> sayoz = { ...student };</code></td><td><code>...</code> — <b>sayoz</b> nusxa: ichki <code>manzil</code> umumiy qoldi va o'zgardi.</td></tr><tr><td>3</td><td><code><span class=\"k\">const</span> chuqur = <span class=\"t\">structuredClone</span>(student);</code></td><td><code>structuredClone</code> — chuqur nusxa, o'zgarmadi.</td></tr><tr><td>8</td><td><code>#balans = 0;</code></td><td><code>#balans</code> — tashqaridan <code>hisob.balans = 1e9</code> qilib bo'lmaydi.</td></tr><tr><td>29</td><td><code><span class=\"k\">const</span> ortacha = (m) =&gt; (m.length ? m.reduce((a, b) =&gt; a + b, 0) / m.length : <span class=\"k\">null</span>);</code></td><td>Bahosi yo'q student: 0 emas, <code>null</code>. Aks holda u o'rtachani pastga tortardi.</td></tr><tr><td>30</td><td><code><span class=\"k\">const</span> hammasi = universitet.flatMap((f) =&gt; f.studentlar.map((s) =&gt; ({ ism: s.ism, fakultet: f.nomi, ort: ortacha(s.baholar) })));</code></td><td>Ichma-ich tuzilmani avval <b>yassilaymiz</b> (<code>flatMap</code>), keyin saralash va guruhlash oson.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Buxoro Toshkent false indeks yo'q\n70\n4 { ism: 'Sora', fakultet: 'Tarix', ort: 5 }\n[ [ 'IT', 3.75 ], [ 'Tarix', 5 ] ]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har funksiyada: bo'sh, manfiy, bitta element holati.</li><li>Bitta <code>sanoq</code> yordamchisi — ko'p masala.</li><li>Sayoz va chuqur nusxa; <code>#</code> — himoya.</li><li>Ichma-ich ma'lumot: yassila → filtrla → guruhla.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Chuqur nusxa olish funksiyasi?"
+  },
+  {
+   "q": "<code>[10, 1, 21, 2].sort()</code> natijasining ikkinchisi?"
+  },
+  {
+   "q": "Takrorlarni olib tashlovchi tuzilma?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Tub sonni qayergacha tekshirish yetadi?",
+   "options": [
+    "n/2 shart",
+    "10 gacha",
+    "Ildizgacha",
+    "n gacha"
+   ]
+  },
+  {
+   "q": "25! oddiy Number'da?",
+   "options": [
+    "Xato",
+    "Aniq",
+    "Noaniq",
+    "Infinity"
+   ]
+  },
+  {
+   "q": "<code>{...obj}</code> ichki obyektni?",
+   "options": [
+    "Muzlatadi",
+    "Umumiy qoldiradi",
+    "O'chiradi",
+    "Nusxalaydi"
+   ]
+  },
+  {
+   "q": "<code>Math.max()</code> argumentsiz?",
+   "options": [
+    "0",
+    "-Infinity",
+    "undefined",
+    "NaN"
+   ]
+  },
+  {
+   "q": "Bahosi yo'q student o'rtachasi?",
+   "options": [
+    "5",
+    "null",
+    "NaN qoldirish",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>Array(7).length</code>?",
+   "options": [
+    "Xato",
+    "1",
+    "0",
+    "7"
+   ]
+  }
+ ]
+}

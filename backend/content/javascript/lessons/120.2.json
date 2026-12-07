@@ -1,0 +1,74 @@
+{
+ "id": "120.2",
+ "topic": 120,
+ "title": "POST va amaliy yordamchilar",
+ "html": "<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/kitoblar\"</span>, {\n  method: <span class=\"s\">\"POST\"</span>,\n  headers: { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> },\n  body: <span class=\"t\">JSON</span>.stringify({ nom: <span class=\"s\">\"Alpomish\"</span>, narx: 30000 }),\n});\n<span class=\"t\">console</span>.log(javob.status, <span class=\"k\">await</span> javob.json());\n\n<span class=\"k\">const</span> a = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/aks\"</span>, { method: <span class=\"s\">\"PUT\"</span>, headers: { <span class=\"s\">\"X-Kalit\"</span>: <span class=\"s\">\"42\"</span> }, body: <span class=\"s\">\"oddiy matn\"</span> });\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> a.json());</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>headers: { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> },</code></td><td><code>Content-Type</code> ni yozing: aks holda server tanani matn deb o'ylaydi (FastAPI 422 beradi).</td></tr><tr><td>4</td><td><code>body: <span class=\"t\">JSON</span>.stringify({ nom: <span class=\"s\">\"Alpomish\"</span>, narx: 30000 }),</code></td><td>Obyektni o'zi yuborib bo'lmaydi — satrga aylantiramiz.</td></tr><tr><td>8</td><td><code><span class=\"k\">const</span> a = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/aks\"</span>, { method: <span class=\"s\">\"PUT\"</span>, headers: { <span class=\"s\">\"X-Kalit\"</span>: <span class=\"s\">\"42\"</span> }, body: <span class=\"s\">\"oddiy matn\"</span> });</code></td><td>Satr yuborilsa, tur avtomatik <code>text/plain</code> bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">201 {id: 3, nom: \"Alpomish\", narx: 30000}\n{metod: \"PUT\", tur: \"text/plain\", tana: \"oddiy matn\", kalit: \"42\", cookie: null}</pre></details>\n<h2>Bitta joyda: api() yordamchisi</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> ApiXato <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(holat, tana) {\n    <span class=\"k\">super</span>(<span class=\"s\">`Server ${holat}: ${tana?.xato ?? \"noma'lum\"}`</span>);\n    <span class=\"k\">this</span>.name = <span class=\"s\">\"ApiXato\"</span>;\n    <span class=\"k\">this</span>.holat = holat;\n  }\n}\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> api(yol, { tana, ...sozlama } = {}) {\n  <span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api\"</span> + yol, {\n    method: tana ? <span class=\"s\">\"POST\"</span> : <span class=\"s\">\"GET\"</span>,\n    headers: tana &amp;&amp; { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> },\n    body: tana &amp;&amp; <span class=\"t\">JSON</span>.stringify(tana),\n    ...sozlama,\n  });\n  <span class=\"k\">const</span> natija = <span class=\"k\">await</span> javob.json().<span class=\"k\">catch</span>(() =&gt; <span class=\"k\">null</span>);\n  <span class=\"k\">if</span> (!javob.ok) <span class=\"k\">throw</span> <span class=\"k\">new</span> ApiXato(javob.status, natija);\n  <span class=\"k\">return</span> natija;\n}\n\n<span class=\"k\">const</span> [kitoblar, yangi] = <span class=\"k\">await</span> <span class=\"t\">Promise</span>.all([api(<span class=\"s\">\"/kitoblar\"</span>), api(<span class=\"s\">\"/kitoblar\"</span>, { tana: { nom: <span class=\"s\">\"Mehrobdan chayon\"</span> } })]);\n<span class=\"t\">console</span>.log(kitoblar.length, yangi.nom);\n<span class=\"k\">try</span> {\n  <span class=\"k\">await</span> api(<span class=\"s\">\"/holat/403\"</span>);\n} <span class=\"k\">catch</span> (x) {\n  <span class=\"t\">console</span>.log(x.name, x.holat, <span class=\"s\">\"|\"</span>, x.message);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">async</span> <span class=\"k\">function</span> api(yol, { tana, ...sozlama } = {}) {</code></td><td>Loyihada <code>fetch</code> ni har joyda qayta yozmang — bitta yordamchi: sarlavha, xato, JSON bir joyda.</td></tr><tr><td>17</td><td><code><span class=\"k\">if</span> (!javob.ok) <span class=\"k\">throw</span> <span class=\"k\">new</span> ApiXato(javob.status, natija);</code></td><td>Server xatosini <b>haqiqiy xatoga</b> aylantirdik — endi <code>catch</code> ushlaydi.</td></tr><tr><td>21</td><td><code><span class=\"k\">const</span> [kitoblar, yangi] = <span class=\"k\">await</span> <span class=\"t\">Promise</span>.all([api(<span class=\"s\">\"/kitoblar\"</span>), api(<span class=\"s\">\"/kitoblar\"</span>, { tana: { nom: <span class=\"s\">\"Mehrobdan chayon\"</span> } })]);</code></td><td><code>Promise.all</code> — ikki so'rov <b>bir vaqtda</b>. Ketma-ket <code>await</code> bo'lsa, vaqt qo'shilib ketadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 Mehrobdan chayon\nApiXato 403 | Server 403: atayin</pre></details>\n<h2>Qayta urinish</h2>\n<pre><span class=\"k\">async</span> <span class=\"k\">function</span> qaytaUrin(f, marta = 3, kutish = 20) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 1; ; i++) {\n    <span class=\"k\">try</span> {\n      <span class=\"k\">return</span> <span class=\"k\">await</span> f();\n    } <span class=\"k\">catch</span> (x) {\n      <span class=\"k\">if</span> (i === marta || (x.holat &gt;= 400 &amp;&amp; x.holat &lt; 500)) <span class=\"k\">throw</span> x;\n      <span class=\"t\">console</span>.log(<span class=\"s\">`${i}-urinish bo'lmadi, ${kutish} ms kutamiz`</span>);\n      <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r, kutish));\n      kutish *= 2;\n    }\n  }\n}\n\n<span class=\"k\">let</span> n = 0;\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> qaytaUrin(<span class=\"k\">async</span> () =&gt; {\n  <span class=\"k\">if</span> (++n &lt; 3) <span class=\"k\">throw</span> <span class=\"t\">Object</span>.assign(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"band\"</span>), { holat: 503 });\n  <span class=\"k\">return</span> <span class=\"s\">\"tayyor\"</span>;\n}));\n<span class=\"k\">await</span> qaytaUrin(<span class=\"k\">async</span> () =&gt; {\n  <span class=\"k\">throw</span> <span class=\"t\">Object</span>.assign(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"topilmadi\"</span>), { holat: 404 });\n}).<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.message, <span class=\"s\">\"— qayta urinilmadi\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">if</span> (i === marta || (x.holat &gt;= 400 &amp;&amp; x.holat &lt; 500)) <span class=\"k\">throw</span> x;</code></td><td>4xx — so'rovning o'zi noto'g'ri: qayta yuborish befoyda. 5xx va tarmoq xatosi — vaqtincha.</td></tr><tr><td>9</td><td><code>kutish *= 2;</code></td><td>Har safar ikki baravar ko'p kutamiz: server tiklanishiga imkon beramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-urinish bo'lmadi, 20 ms kutamiz\n2-urinish bo'lmadi, 40 ms kutamiz\ntayyor\ntopilmadi — qayta urinilmadi</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>POST</code> ni ko'r-ko'rona takrorlamang: birinchisi serverga <b>yetib borgan</b>, faqat javob yo'qolgan bo'lishi mumkin — pul ikki marta yechiladi. Takrorlash kaliti (FastAPI 108) kerak.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>JSON yuborish: <code>Content-Type</code> + <code>JSON.stringify</code>.</li><li><code>api()</code> yordamchisi: xatoni bir joyda tashlang.</li><li><code>Promise.all</code> — parallel.</li><li>Qayta urinish: faqat 5xx/tarmoq; POST uchun kalit.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Obyektni satrga aylantiruvchi: <code>JSON.____</code>"
+  },
+  {
+   "q": "Bir vaqtda kutish: <code>Promise.____</code>"
+  },
+  {
+   "q": "JSON uchun Content-Type qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Content-Type</code> yozilmasa (satr)?",
+   "options": [
+    "application/json",
+    "Xato",
+    "text/plain",
+    "html"
+   ]
+  },
+  {
+   "q": "Ikki mustaqil so'rov?",
+   "options": [
+    "Promise.all",
+    "Ketma-ket await",
+    "Worker shart",
+    "setTimeout"
+   ]
+  },
+  {
+   "q": "404 ni qayta urinish?",
+   "options": [
+    "Foydali",
+    "Befoyda",
+    "3 marta",
+    "Shart"
+   ]
+  },
+  {
+   "q": "POST takrori xavfi?",
+   "options": [
+    "Sekin",
+    "Ikki marta bajarilish",
+    "Yo'q",
+    "CORS"
+   ]
+  },
+  {
+   "q": "<code>api()</code> nega?",
+   "options": [
+    "Xavfsizlik",
+    "Xato va JSON bir joyda",
+    "Majburiy",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Kutishni ikki baravar oshirish?",
+   "options": [
+    "Xato",
+    "Serverga imkon",
+    "Tasodif",
+    "Animatsiya"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "4.32",
+ "topic": 4,
+ "title": "Ko'rinish sohasining nozik tomonlari",
+ "html": "<div class=\"theory\">\n<p>Ichki blok tashqi o'zgaruvchilarni <b>ko'radi</b> va o'zgartira oladi. Lekin ichkarida xuddi shu nomli yangi <code>let</code> e'lon qilinsa, u tashqisini <b>yashiradi</b> (soyalaydi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Soyalash</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> x = <span class=\"n\">1</span>;\n<span class=\"k\">if</span> (<span class=\"k\">true</span>) {\n  <span class=\"k\">let</span> x = <span class=\"n\">2</span>;          <span class=\"c\">// yangi, ichki x</span>\n  console.log(x);     <span class=\"c\">// 2</span>\n}\nconsole.log(x);       <span class=\"c\">// 1 — tashqi x o'zgarmadi</span>\n\n<span class=\"k\">let</span> y = <span class=\"n\">1</span>;\n<span class=\"k\">if</span> (<span class=\"k\">true</span>) {\n  y = <span class=\"n\">2</span>;              <span class=\"c\">// tashqi y o'zgaradi</span>\n}\nconsole.log(y);       <span class=\"c\">// 2</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let x = 1;\\nif (true) {\\n  let x = 2;          // yangi, ichki x\\n  console.log(x);     // 2\\n}\\nconsole.log(x);       // 1 — tashqi x o&#x27;zgarmadi\\n\\nlet y = 1;\\nif (true) {\\n  y = 2;              // tashqi y o&#x27;zgaradi\\n}\\nconsole.log(y);       // 2&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>;\n<span class=\"k\">if</span> (a &gt; <span class=\"n\">0</span>) {\n  <span class=\"k\">let</span> a = <span class=\"n\">10</span>;\n  a++;\n}\nconsole.log(a);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5;\\nif (a &gt; 0) {\\n  let a = 10;\\n  a++;\\n}\\nconsole.log(a);&quot;}\"></div>\n</div>\n<div class=\"note\">Ichki <code>a</code> alohida o'zgaruvchi: natija <code>5</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichki blok tashqi o'zgaruvchilarni ko'radimi?",
+   "options": [
+    "Faqat o'qiy oladi",
+    "Faqat const larni",
+    "Ha, va o'zgartira oladi",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>let x = 1; if (true) { let x = 2; } console.log(x);</code> nima chiqaradi?",
+   "options": [
+    "1",
+    "undefined",
+    "Xato",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>let y = 1; if (true) { y = 2; } console.log(y);</code> nima chiqaradi?",
+   "options": [
+    "Xato",
+    "2",
+    "1",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>let a = 5; if (a &gt; 0) { let a = 10; a++; } console.log(a);</code> nima chiqaradi?",
+   "options": [
+    "5",
+    "Xato",
+    "10",
+    "11"
+   ]
+  },
+  {
+   "q": "Ichkarida shu nomli yangi let e'lon qilinishi qanday ataladi?",
+   "options": [
+    "Konkatenatsiya",
+    "Inkapsulyatsiya",
+    "Rekursiya",
+    "Soyalash (yashirish)"
+   ]
+  }
+ ],
+ "source_n": 134
+}

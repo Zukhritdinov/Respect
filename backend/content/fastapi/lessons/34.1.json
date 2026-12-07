@@ -1,0 +1,62 @@
+{
+ "id": "34.1",
+ "topic": 34,
+ "title": "FastAPI(dependencies=[...]): hamma endpoint uchun",
+ "html": "<p>33-mavzuda tekshiruvni bitta endpoint dekoratoriga qo'shdik. Agar tekshiruv <b>barcha</b> endpoint'larga kerak bo'lsa (masalan, ichki API'ga faqat kalit bilan kirish), uni har biriga yozish o'rniga ilovaning o'ziga berish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n\ntartib = []\n\n\n<span class=\"k\">def</span> kalit_tekshir(x_kalit: Annotated[<span class=\"t\">str</span>, Header()]):\n    tartib.append(<span class=\"s\">\"global: kalit\"</span>)\n    <span class=\"k\">if</span> x_kalit != <span class=\"s\">\"maxfiy-kalit\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Kalit noto'g'ri\"</span>)\n\n\n<span class=\"k\">def</span> jurnal():\n    tartib.append(<span class=\"s\">\"dekorator: jurnal\"</span>)\n\n\napp = FastAPI(dependencies=[Depends(kalit_tekshir)])\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]\n\n\n@app.get(<span class=\"s\">\"/statistika\"</span>, dependencies=[Depends(jurnal)])\n<span class=\"k\">def</span> statistika():\n    tartib.append(<span class=\"s\">\"endpoint\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"tartib\"</span>: tartib}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code>app = FastAPI(dependencies=[Depends(kalit_tekshir)])</code></td><td>Ilova darajasidagi bog'liqlik: shu ilovadagi <b>har bir</b> endpoint'dan oldin bajariladi.</td></tr><tr><td>22</td><td><code><span class=\"k\">def</span> kurslar():</code></td><td><code>/kurslar</code> da hech qanday bog'liqlik yozilmagan, lekin kalitsiz so'rov baribir 422 oldi — global tekshiruv ishladi.</td></tr><tr><td>26</td><td><code>@app.get(<span class=\"s\">\"/statistika\"</span>, dependencies=[Depends(jurnal)])</code></td><td>Global va dekorator bog'liqliklari birlashadi: avval global, keyin dekoratordagi, oxirida endpoint.</td></tr><tr><td>29</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"tartib\"</span>: tartib}</code></td><td><code>tartib</code> ro'yxati bajarilish ketma-ketligini ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /statistika\n  X-Kalit: maxfiy-kalit\n← 200\n{\"tartib\": [\"global: kalit\", \"dekorator: jurnal\", \"endpoint\"]}\n\n→ GET /kurslar\n  X-Kalit: maxfiy-kalit\n← 200\n[\"Python\", \"FastAPI\"]\n\n→ GET /kurslar\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"header\", \"x-kalit\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Global tekshiruv hamma joyda ishlaydimi? Hujjat sahifalarini kalitsiz ochib ko'ramiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">def</span> kalit_tekshir(x_kalit: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">if</span> x_kalit != <span class=\"s\">\"maxfiy-kalit\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Kalit noto'g'ri\"</span>)\n\n\napp = FastAPI(dependencies=[Depends(kalit_tekshir)])\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/kurslar\"</span>, <span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/openapi.json\"</span>]:\n    <span class=\"t\">print</span>(yol, mijoz.get(yol).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>21</td><td><code><span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/kurslar\"</span>, <span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/openapi.json\"</span>]:</code></td><td>Barcha so'rovlar kalitsiz yuboriladi.</td></tr><tr><td>22</td><td><code><span class=\"t\">print</span>(yol, mijoz.get(yol).status_code)</code></td><td>Faqat <code>/kurslar</code> rad etildi; hujjat sahifalari ochiq qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/kurslar 422\n/docs 200\n/redoc 200\n/openapi.json 200</pre></details>\n<p>Global bog'liqliklar faqat <b>sizning</b> endpoint'laringizga qo'llanadi; FastAPI'ning o'z sahifalari — <code>/docs</code>, <code>/redoc</code>, <code>/openapi.json</code> — ularga bo'ysunmaydi. Ya'ni API yopiq bo'lsa ham, uning tuzilishi hujjatda ko'rinib turadi. Hujjatni ham yopmoqchi bo'lsangiz, buni alohida sozlash kerak (47-mavzu).</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'pincha tekshiruv butun ilovaga emas, endpoint'lar <b>guruhiga</b> kerak bo'ladi: masalan, faqat <code>/admin/...</code> yo'llari uchun. Buning uchun <code>APIRouter(dependencies=[...])</code> ishlatiladi — katta ilovalar mavzusida (43) ko'ramiz.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Global bog'liqlikka ommaviy endpoint'lar (masalan, <code>/login</code>, salomatlik tekshiruvi) ham bo'ysunadi. Ochiq qolishi kerak bo'lgan yo'llar bo'lsa, tekshiruvni global emas, router darajasida qo'ying.</div>\n<h2>Bog'liqliklar qayerga yoziladi — umumiy jadval</h2>\n<table><thead><tr><th>Daraja</th><th>Yozilishi</th><th>Ta'sir doirasi</th><th>Qiymat endpoint'ga</th></tr></thead><tbody><tr><td>Parametr</td><td><code>x: Annotated[T, Depends(f)]</code></td><td>Bitta endpoint</td><td>Keladi</td></tr><tr><td>Dekorator</td><td><code>@app.get(..., dependencies=[Depends(f)])</code></td><td>Bitta endpoint</td><td>Kelmaydi</td></tr><tr><td>Router</td><td><code>APIRouter(dependencies=[Depends(f)])</code></td><td>Router'dagi barcha endpoint'lar</td><td>Kelmaydi</td></tr><tr><td>Ilova</td><td><code>FastAPI(dependencies=[Depends(f)])</code></td><td>Ilovadagi barcha endpoint'lar</td><td>Kelmaydi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"34.1\"><div class=\"card\"><b>🔭 Qamrov:</b> <button class=\"b\" onclick=\"dp7(0)\">Bitta endpoint</button> <button class=\"b\" onclick=\"dp7(1)\">Router (guruh)</button> <button class=\"b\" onclick=\"dp7(2)\">Butun ilova</button>\n<pre id=\"d7o\" style=\"min-height:150px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator — Rick va Morty API:</b> endpoint: <select id=\"d8e\" onchange=\"dp8()\"><option>/items/</option><option>/users/</option></select> X-Token: <input id=\"d8t\" value=\"fake-super-secret-token\" style=\"width:170px\" oninput=\"dp8()\"> X-Key: <input id=\"d8k\" value=\"fake-super-secret-key\" style=\"width:150px\" oninput=\"dp8()\">\n<pre id=\"d8o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>FastAPI(dependencies=[...])</code> — ilovadagi har bir endpoint'dan oldin bajariladi.</li><li>Tartib: global → dekorator → parametr bog'liqliklari → endpoint.</li><li><code>/docs</code> va <code>/openapi.json</code> global bog'liqliklarga bo'ysunmaydi.</li><li>Keyingi mavzu: <code>yield</code> bilan bog'liqlik — resursni ochish va albatta yopish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Butun ilovaga bog'liqlik qo'shish uchun <code>FastAPI(...)</code> ga qaysi parametr beriladi?"
+  },
+  {
+   "q": "Global bog'liqlik <code>/docs</code> sahifasiga ham qo'llanadimi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Global bog'liqlik qaysi endpoint'larga ta'sir qiladi?",
+   "options": [
+    "Faqat dekoratorda belgilanganlarga",
+    "Faqat GET larga",
+    "Ilovadagi barcha endpoint'larga",
+    "Hech biriga"
+   ]
+  },
+  {
+   "q": "Global va dekorator bog'liqliklari tartibi?",
+   "options": [
+    "Avval dekorator",
+    "Tasodifiy",
+    "Faqat bittasi ishlaydi",
+    "Avval global, keyin dekorator"
+   ]
+  },
+  {
+   "q": "Endpoint guruhiga bog'liqlik qo'shish uchun?",
+   "options": [
+    "Mumkin emas",
+    "APIRouter(dependencies=[...])",
+    "FastAPI(dependencies=[...])",
+    "@app.group"
+   ]
+  },
+  {
+   "q": "Global kalit tekshiruvi bo'lsa, <code>/login</code> endpoint'i?",
+   "options": [
+    "U ham tekshiruvdan o'tadi",
+    "Avtomatik ochiq",
+    "404",
+    "Faqat POST ochiq"
+   ]
+  },
+  {
+   "q": "Global bog'liqlik qaytargan qiymat?",
+   "options": [
+    "Tashlab yuboriladi",
+    "Har endpoint'ga beriladi",
+    "Xato",
+    "Javobga qo'shiladi"
+   ]
+  }
+ ]
+}

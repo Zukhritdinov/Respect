@@ -1,0 +1,83 @@
+{
+ "id": "11.3",
+ "topic": 11,
+ "title": "Sanash, guruhlash va ichma-ich lug'atlar",
+ "html": "<h2>Sanash — lug'atning mashhur vazifasi</h2>\n<pre>matn = <span class=\"s\">\"olma nok olma uzum olma nok\"</span>\nsoni = {}\n<span class=\"k\">for</span> soz <span class=\"k\">in</span> matn.split():\n    soni[soz] = soni.get(soz, 0) + 1\n<span class=\"t\">print</span>(soni)\n<span class=\"t\">print</span>(<span class=\"t\">max</span>(soni, key=soni.get))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>soni = {}</code></td><td>Bo'sh lug'at: so'z → necha marta.</td></tr><tr><td>4</td><td><code>soni[soz] = soni.get(soz, 0) + 1</code></td><td><code>get(soz, 0)</code> — ilgari uchragan bo'lsa soni, bo'lmasa 0. Ustiga 1 qo'shib yozamiz. <code>soni[soz] += 1</code> birinchi uchrashda <code>KeyError</code> berardi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">max</span>(soni, key=soni.get))</code></td><td>Eng ko'p uchragan so'z: kalitlar qiymati bo'yicha solishtiriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'olma': 3, 'nok': 2, 'uzum': 1}\nolma</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Tayyor vosita: <code>from collections import Counter</code>, keyin <code>Counter(matn.split())</code>. Lekin yuqoridagi usulni tushunish muhim — u istalgan hisobga yaraydi.</div>\n<h2>Guruhlash</h2>\n<pre>sozlar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"nok\"</span>, <span class=\"s\">\"ananas\"</span>, <span class=\"s\">\"olcha\"</span>]\nguruh = {}\n<span class=\"k\">for</span> soz <span class=\"k\">in</span> sozlar:\n    guruh.setdefault(soz[0], []).append(soz)\n<span class=\"t\">print</span>(guruh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>guruh.setdefault(soz[0], []).append(soz)</code></td><td><code>setdefault(kalit, [])</code> — kalit bor bo'lsa qiymatini beradi, bo'lmasa avval <code>[]</code> ni <b>qo'yib</b>, keyin beradi. Natija — ro'yxat, unga <code>append</code> qilamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'o': ['olma', 'olcha'], 'a': ['anor', 'ananas'], 'n': ['nok']}</pre></details>\n<h2>Ichma-ich lug'atlar</h2>\n<p>Saytlar va ilovalar bir-biriga ma'lumotni shu ko'rinishda (JSON) yuboradi: lug'at ichida lug'at va ro'yxat.</p>\n<pre>odam = {\n    <span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Aziz\"</span>,\n    <span class=\"s\">\"manzil\"</span>: {<span class=\"s\">\"shahar\"</span>: <span class=\"s\">\"Samarqand\"</span>, <span class=\"s\">\"tuman\"</span>: <span class=\"s\">\"Urgut\"</span>},\n    <span class=\"s\">\"tillar\"</span>: [<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"ru\"</span>],\n}\n<span class=\"t\">print</span>(odam[<span class=\"s\">\"manzil\"</span>][<span class=\"s\">\"shahar\"</span>], odam[<span class=\"s\">\"tillar\"</span>][-1])\nodam[<span class=\"s\">\"tillar\"</span>].append(<span class=\"s\">\"en\"</span>)\nodam[<span class=\"s\">\"manzil\"</span>][<span class=\"s\">\"uy\"</span>] = 12\n<span class=\"t\">print</span>(odam[<span class=\"s\">\"manzil\"</span>], <span class=\"t\">len</span>(odam[<span class=\"s\">\"tillar\"</span>]))\n<span class=\"t\">print</span>(odam.get(<span class=\"s\">\"ish\"</span>, {}).get(<span class=\"s\">\"lavozim\"</span>, <span class=\"s\">\"noma'lum\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"t\">print</span>(odam[<span class=\"s\">\"manzil\"</span>][<span class=\"s\">\"shahar\"</span>], odam[<span class=\"s\">\"tillar\"</span>][-1])</code></td><td>Qadam-baqadam o'qing: avval <code>odam[\"manzil\"]</code> — lug'at, undan <code>[\"shahar\"]</code>.</td></tr><tr><td>7</td><td><code>odam[<span class=\"s\">\"tillar\"</span>].append(<span class=\"s\">\"en\"</span>)</code></td><td>Ichki ro'yxatni ham, ichki lug'atni ham joyida o'zgartirsa bo'ladi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(odam.get(<span class=\"s\">\"ish\"</span>, {}).get(<span class=\"s\">\"lavozim\"</span>, <span class=\"s\">\"noma'lum\"</span>))</code></td><td>Xavfsiz chuqur o'qish: <code>ish</code> yo'q bo'lsa bo'sh lug'at qaytadi, undan ikkinchi <code>get</code> xatosiz ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Samarqand ru\n{'shahar': 'Samarqand', 'tuman': 'Urgut', 'uy': 12} 3\nnoma'lum</pre></details>\n<h2>Lug'atlar ro'yxati — jadval</h2>\n<pre>talabalar = [\n    {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"ball\"</span>: 85, <span class=\"s\">\"guruh\"</span>: <span class=\"s\">\"A\"</span>},\n    {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"ball\"</span>: 92, <span class=\"s\">\"guruh\"</span>: <span class=\"s\">\"B\"</span>},\n    {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Jasur\"</span>, <span class=\"s\">\"ball\"</span>: 78, <span class=\"s\">\"guruh\"</span>: <span class=\"s\">\"A\"</span>},\n]\nguruhlar = {}\n<span class=\"k\">for</span> t <span class=\"k\">in</span> talabalar:\n    guruhlar.setdefault(t[<span class=\"s\">\"guruh\"</span>], []).append(t[<span class=\"s\">\"ball\"</span>])\n<span class=\"k\">for</span> nom, ballar <span class=\"k\">in</span> guruhlar.items():\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"o'rtacha:\"</span>, <span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar))\neng = <span class=\"t\">max</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[<span class=\"s\">\"ball\"</span>])\n<span class=\"t\">print</span>(<span class=\"s\">\"Eng yaxshi:\"</span>, eng[<span class=\"s\">\"ism\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>talabalar = [</code></td><td>Har element — bitta qator (talaba), kalitlar — ustun nomlari.</td></tr><tr><td>8</td><td><code>guruhlar.setdefault(t[<span class=\"s\">\"guruh\"</span>], []).append(t[<span class=\"s\">\"ball\"</span>])</code></td><td>Guruh nomi → shu guruhdagi ballar ro'yxati (guruhlash namunasi).</td></tr><tr><td>11</td><td><code>eng = <span class=\"t\">max</span>(talabalar, key=<span class=\"k\">lambda</span> t: t[<span class=\"s\">\"ball\"</span>])</code></td><td><code>lambda t: t[\"ball\"]</code> — har talabadan solishtiriladigan qiymatni oladi (15-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">A o'rtacha: 81.5\nB o'rtacha: 92.0\nEng yaxshi: Lola</pre></details>\n<h2>Tuzilmani match bilan o'qish</h2>\n<pre>xabarlar = [\n    {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"matn\"</span>, <span class=\"s\">\"matn\"</span>: <span class=\"s\">\"Salom\"</span>},\n    {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"rasm\"</span>, <span class=\"s\">\"eni\"</span>: 640, <span class=\"s\">\"boyi\"</span>: 480},\n    {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"video\"</span>},\n]\n<span class=\"k\">for</span> x <span class=\"k\">in</span> xabarlar:\n    match x:\n        case {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"matn\"</span>, <span class=\"s\">\"matn\"</span>: m}:\n            <span class=\"t\">print</span>(<span class=\"s\">\"Matn:\"</span>, m)\n        case {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"rasm\"</span>, <span class=\"s\">\"eni\"</span>: e, <span class=\"s\">\"boyi\"</span>: b}:\n            <span class=\"t\">print</span>(<span class=\"s\">\"Rasm:\"</span>, e, <span class=\"s\">\"x\"</span>, b)\n        case _:\n            <span class=\"t\">print</span>(<span class=\"s\">\"Noma'lum xabar\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>case {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"matn\"</span>, <span class=\"s\">\"matn\"</span>: m}:</code></td><td>6.3 dagi <code>match</code> lug'at <b>shaklini</b> ham taniydi: <code>tur</code> aynan <code>matn</code>, <code>matn</code> kaliti esa bor bo'lsin — qiymati <code>m</code> ga olinadi.</td></tr><tr><td>10</td><td><code>case {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"rasm\"</span>, <span class=\"s\">\"eni\"</span>: e, <span class=\"s\">\"boyi\"</span>: b}:</code></td><td>Ortiqcha kalitlar xalaqit bermaydi, kerakli kalit yo'q bo'lsa — mos kelmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Matn: Salom\nRasm: 640 x 480\nNoma'lum xabar</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sanash: <code>d[k] = d.get(k, 0) + 1</code>.</li><li>Guruhlash: <code>d.setdefault(k, []).append(x)</code>.</li><li>Ichma-ich: <code>d[\"a\"][\"b\"]</code>; xavfsiz — <code>d.get(\"a\", {}).get(\"b\")</code>.</li><li>Lug'atlar ro'yxati — jadval; <code>match</code> lug'at shaklini taniydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {}\n<span class=\"k\">for</span> c <span class=\"k\">in</span> <span class=\"s\">\"aab\"</span>:\n    d[c] = d.get(c, 0) + 1\n<span class=\"t\">print</span>(d)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {<span class=\"s\">\"a\"</span>: {<span class=\"s\">\"b\"</span>: [1, 2]}}\n<span class=\"t\">print</span>(d[<span class=\"s\">\"a\"</span>][<span class=\"s\">\"b\"</span>][1])</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print({}.get(\"x\", {}).get(\"y\", 7))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>d[k] = d.get(k, 0) + 1</code> nima qiladi?",
+   "options": [
+    "O'chiradi",
+    "Saralaydi",
+    "Sanaydi",
+    "Guruhlaydi"
+   ]
+  },
+  {
+   "q": "<code>setdefault(k, [])</code> kalit yo'q bo'lsa?",
+   "options": [
+    "[] ni qo'yib, qaytaradi",
+    "KeyError",
+    "None",
+    "Faqat qaytaradi"
+   ]
+  },
+  {
+   "q": "<code>get</code> va <code>setdefault</code> farqi?",
+   "options": [
+    "setdefault tez",
+    "setdefault lug'atni o'zgartiradi",
+    "get o'zgartiradi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>odam[\"a\"][\"b\"]</code> da <code>a</code> yo'q bo'lsa?",
+   "options": [
+    "None",
+    "Jim",
+    "KeyError",
+    "{}"
+   ]
+  },
+  {
+   "q": "JSON ma'lumot Python'da odatda?",
+   "options": [
+    "Set",
+    "Faqat matn",
+    "Tuple",
+    "Lug'at va ro'yxatlar"
+   ]
+  },
+  {
+   "q": "<code>case {\"tur\": \"rasm\"}</code> ortiqcha kalitli lug'atga?",
+   "options": [
+    "Faqat bittasiga",
+    "Xato",
+    "Mos keladi",
+    "Mos kelmaydi"
+   ]
+  },
+  {
+   "q": "Lug'atlar ro'yxatida eng kattasini topish?",
+   "options": [
+    "max(r, key=lambda t: t[\"ball\"])",
+    "max(r)",
+    "sorted(r)[0]",
+    "r.max()"
+   ]
+  }
+ ]
+}

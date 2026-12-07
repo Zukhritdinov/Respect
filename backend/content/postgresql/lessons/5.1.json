@@ -1,0 +1,98 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "IS NULL, COALESCE va NULL tuzoqlari",
+ "html": "<p><b>NULL</b> — «qiymat noma'lum yoki yo'q» degan belgi. U 0 ham, bo'sh matn <code>''</code> ham emas. Telefon raqami NULL — «telefoni yo'q yoki bizga noma'lum».</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> So'rovnomada «Telefoningiz?» degan katakni bo'sh qoldirgan odam: uning raqami «0» emas, shunchaki bilmaymiz.</div>\n<h2>NULL ni <code>=</code> bilan qidirib bo'lmaydi</h2>\n<p>Telefoni yo'q o'quvchilarni topaylik. Birinchi urinish:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, telefon <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> telefon = <span class=\"k\">NULL</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> ism, telefon <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> telefon = <span class=\"k\">NULL</span>;</code></td><td>Ko'rinishidan to'g'ri, lekin natija <b>bo'sh</b>: NULL bilan har qanday taqqoslash NULL beradi, rost emas.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>telefon</th></tr></thead><tbody></tbody></table><p class=\"muted small\">0 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, telefon FROM oquvchilar WHERE telefon = NULL;\"></div>\n<p>Qoida: <code>NULL = NULL</code> ham rost emas — «noma'lum» narsa boshqa «noma'lum» ga tengmi, bilmaymiz. NULL ni tekshirish uchun maxsus operator bor: <code>IS NULL</code> va <code>IS NOT NULL</code>.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya, telefon\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> telefon <span class=\"k\">IS</span> <span class=\"k\">NULL</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> telefon <span class=\"k\">IS</span> <span class=\"k\">NULL</span>;</code></td><td><code>IS NULL</code> — NULL ni topishning yagona to'g'ri usuli: telefoni yo'q o'quvchilar.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th><th>telefon</th></tr></thead><tbody><tr><td>Jahongir</td><td>Saidov</td><td><i class=\"null\">NULL</i></td></tr><tr><td>Bekzod</td><td>Sobirov</td><td><i class=\"null\">NULL</i></td></tr><tr><td>Yulduz</td><td>Karimova</td><td><i class=\"null\">NULL</i></td></tr><tr><td>Madina</td><td>Hamidova</td><td><i class=\"null\">NULL</i></td></tr><tr><td>Nigora</td><td>Toshmatova</td><td><i class=\"null\">NULL</i></td></tr><tr><td>Jasur</td><td>Xolmatov</td><td><i class=\"null\">NULL</i></td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya, telefon\nFROM oquvchilar\nWHERE telefon IS NULL;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"k\">NULL</span> = <span class=\"k\">NULL</span> <span class=\"k\">AS</span> teng, <span class=\"k\">NULL</span> <span class=\"k\">IS</span> <span class=\"k\">NULL</span> <span class=\"k\">AS</span> ism_null, 5 + <span class=\"k\">NULL</span> <span class=\"k\">AS</span> yigindi, <span class=\"s\">'Ali'</span> || <span class=\"k\">NULL</span> <span class=\"k\">AS</span> ulash;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"k\">NULL</span> = <span class=\"k\">NULL</span> <span class=\"k\">AS</span> teng, <span class=\"k\">NULL</span> <span class=\"k\">IS</span> <span class=\"k\">NULL</span> <span class=\"k\">AS</span> ism_null, 5 + <span class=\"k\">NULL</span> <span class=\"k\">AS</span> yigindi, <span class=\"s\">'Ali'</span> || <span class=\"k\">NULL</span> <span class=\"k\">AS</span> ulash;</code></td><td>To'rt holat bir qatorda: taqqoslash, IS NULL, arifmetika va matn ulash. NULL «yuqumli» — ifodani NULL qiladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>teng</th><th>ism_null</th><th>yigindi</th><th>ulash</th></tr></thead><tbody><tr><td><i class=\"null\">NULL</i></td><td>t</td><td><i class=\"null\">NULL</i></td><td><i class=\"null\">NULL</i></td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT NULL = NULL AS teng, NULL IS NULL AS ism_null, 5 + NULL AS yigindi, &#x27;Ali&#x27; || NULL AS ulash;\"></div>\n<p><code>t</code> — <code>true</code> (rost) ning qisqa ko'rinishi, <code>f</code> — <code>false</code>. PostgreSQL'da mantiqiy qiymatlar uchun alohida <b><code>boolean</code></b> turi bor va natijada shunday ko'rinadi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> SQL'da shart uch xil natija beradi: rost (1), yolg'on (0) va <b>noma'lum</b> (NULL). <code>WHERE</code> faqat rostlarni o'tkazadi — noma'lum ham tushib qoladi.</div>\n<h2>COALESCE — NULL o'rniga boshqa qiymat</h2>\n<p><code>coalesce(a, b, c, …)</code> — chapdan birinchi NULL <b>bo'lmagan</b> qiymatni qaytaradi. Hisobot chiroyli chiqishi uchun juda qulay:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya,\n       <span class=\"t\">coalesce</span>(telefon, <span class=\"s\">'kiritilmagan'</span>) <span class=\"k\">AS</span> telefon\n<span class=\"k\">FROM</span> oqituvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">coalesce</span>(telefon, <span class=\"s\">'kiritilmagan'</span>) <span class=\"k\">AS</span> telefon</code></td><td>Telefon bor bo'lsa — o'zi, NULL bo'lsa — «kiritilmagan» matni. Jadvalning o'zi o'zgarmaydi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>telefon</th></tr></thead><tbody><tr><td>Karimov</td><td>+998901112233</td></tr><tr><td>Saidova</td><td>+998935554411</td></tr><tr><td>Nazarova</td><td>kiritilmagan</td></tr><tr><td>Yusupov</td><td>+998977001020</td></tr><tr><td>Ergasheva</td><td>+998909998877</td></tr><tr><td>Qodirov</td><td>kiritilmagan</td></tr><tr><td>Mirzayev</td><td>+998946667788</td></tr><tr><td>Toshmatova</td><td>+998912223344</td></tr><tr><td>Aliyev</td><td>kiritilmagan</td></tr></tbody></table><p class=\"muted small\">9 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya,\n       coalesce(telefon, &#x27;kiritilmagan&#x27;) AS telefon\nFROM oqituvchilar;\"></div>\n<p>MySQL va SQLite'da <code>ifnull(a, b)</code> degan funksiya bor. PostgreSQL'da u <b>yo'q</b> — o'rniga standart <code>coalesce</code> ishlatiladi:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, <span class=\"t\">ifnull</span>(telefon, <span class=\"s\">'-'</span>) <span class=\"k\">FROM</span> oqituvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> familiya, <span class=\"t\">ifnull</span>(telefon, <span class=\"s\">'-'</span>) <span class=\"k\">FROM</span> oqituvchilar;</code></td><td>Boshqa bazadan ko'chirilgan kod: PostgreSQL <code>ifnull</code> ni tanimaydi va xato beradi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: Bunday funksiya yo'q (yoki argument turlari mos emas): ifnull(character varying, unknown)  (ERROR: function ifnull(character varying, unknown) does not exist)\nMaslahat: Bunday nom va argument turlariga mos funksiya topilmadi; kerak bo'lsa ::tur bilan aylantiring.</pre>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, ifnull(telefon, &#x27;-&#x27;) FROM oqituvchilar;\"></div>\n<h2>concat — NULL ni o'tkazib yuboradigan ulash</h2>\n<p><code>||</code> NULL ga duch kelsa, butun natija NULL bo'ladi. <code>concat()</code> funksiyasi esa NULL larni shunchaki tashlab ketadi:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya,\n       familiya || <span class=\"s\">' '</span> || telefon <span class=\"k\">AS</span> ulash,\n       <span class=\"t\">concat</span>(familiya, <span class=\"s\">' '</span>, telefon) <span class=\"k\">AS</span> concat_bilan\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">WHERE</span> id <span class=\"k\">IN</span> (2, 3);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>familiya || <span class=\"s\">' '</span> || telefon <span class=\"k\">AS</span> ulash,</code></td><td>Nazarovaning telefoni NULL — <code>||</code> bilan butun qator NULL bo'lib qoladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">concat</span>(familiya, <span class=\"s\">' '</span>, telefon) <span class=\"k\">AS</span> concat_bilan</code></td><td><code>concat</code> NULL ni bo'sh matn deb oladi: familiya baribir chiqadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>ulash</th><th>concat_bilan</th></tr></thead><tbody><tr><td>Saidova</td><td>Saidova +998935554411</td><td>Saidova +998935554411</td></tr><tr><td>Nazarova</td><td><i class=\"null\">NULL</i></td><td>Nazarova </td></tr></tbody></table><p class=\"muted small\">2 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya,\n       familiya || &#x27; &#x27; || telefon AS ulash,\n       concat(familiya, &#x27; &#x27;, telefon) AS concat_bilan\nFROM oqituvchilar\nWHERE id IN (2, 3);\"></div>\n<p><code>nullif(a, b)</code> — teskari ish qiladi: a va b teng bo'lsa NULL, aks holda a. Nolga bo'lishdan saqlaydi: <code>x / nullif(y, 0)</code> — y nol bo'lsa natija NULL bo'ladi, xato emas.</p>\n<h2>NOT IN tuzog'i</h2>\n<p>4.2-darsdagi savol: sinfi yo'q o'quvchi <code>sinf_id NOT IN (1, 2, 3)</code> natijasiga tushadimi? Uning <code>sinf_id</code> si NULL, <code>NULL NOT IN (1, 2, 3)</code> esa <b>noma'lum</b> — demak, tushmaydi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> not_in <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> sinf_id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3);\n<span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> null_bilan <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> sinf_id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3) <span class=\"k\">OR</span> sinf_id <span class=\"k\">IS</span> <span class=\"k\">NULL</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> not_in <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> sinf_id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3);</code></td><td>NULL li qator sanalmaydi — natija bittaga kam chiqadi.</td></tr><tr><td>2</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> null_bilan <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> sinf_id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3) <span class=\"k\">OR</span> sinf_id <span class=\"k\">IS</span> <span class=\"k\">NULL</span>;</code></td><td>Sinfsizlarni ham kiritmoqchi bo'lsak, <code>OR sinf_id IS NULL</code> ni aniq yozamiz.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>not_in</th></tr></thead><tbody><tr><td>21</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div><div class=\"sqlres\"><table><thead><tr><th>null_bilan</th></tr></thead><tbody><tr><td>22</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS not_in FROM oquvchilar WHERE sinf_id NOT IN (1, 2, 3);\nSELECT count(*) AS null_bilan FROM oquvchilar WHERE sinf_id NOT IN (1, 2, 3) OR sinf_id IS NULL;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ikki qiymatni NULL bo'lishi mumkin bo'lsa ham solishtirish kerak bo'lsa: <code>a IS DISTINCT FROM b</code> — «farqlimi?» (NULL va NULL — farqsiz, NULL va 5 — farqli). Teskarisi — <code>IS NOT DISTINCT FROM</code>. Bu doim rost yoki yolg'on qaytaradi, hech qachon NULL emas.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Yanada xavfli holat: ro'yxatning <b>ichida</b> NULL bo'lsa, <code>x NOT IN (1, NULL)</code> <b>hech qachon</b> rost bo'lmaydi va so'rov umuman hech narsa qaytarmaydi. Ichki so'rov bilan <code>NOT IN (SELECT …)</code> yozganda shunga ehtiyot bo'ling — 12-mavzuda <code>NOT EXISTS</code> bilan yechimini ko'ramiz.</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> fanlar <span class=\"k\">WHERE</span> id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, <span class=\"k\">NULL</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> fanlar <span class=\"k\">WHERE</span> id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, <span class=\"k\">NULL</span>);</code></td><td>Ro'yxatda NULL bor: har qator uchun shart «noma'lum» chiqadi, natija 0 — garchi 7 ta fanning id si 1 emas.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>soni</th></tr></thead><tbody><tr><td>0</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS soni FROM fanlar WHERE id NOT IN (1, NULL);\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>NULL — «noma'lum»; u 0 ham, <code>''</code> ham emas.</li><li>Tekshirish faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan.</li><li>NULL bilan arifmetika, ulash va taqqoslash → NULL.</li><li><code>coalesce(x, zaxira)</code>; <code>nullif(y, 0)</code> — nolga bo'lishdan himoya.</li><li><code>NOT IN</code> va NULL — tuzoq.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>SELECT 10 + NULL;</code> (bitta so'z bilan)"
+  },
+  {
+   "q": "Telefoni <b>bor</b> o'qituvchilarning familiyasi va telefonini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Hali sinfga biriktirilmagan o'quvchining ismi va familiyasini toping.",
+   "kind": "sql"
+  },
+  {
+   "q": "Har sinf nomi va rahbar raqamini chiqaring; rahbari yo'q bo'lsa raqam o'rniga <code>0</code> chiqsin (<code>coalesce</code>).",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "NULL nimani bildiradi?",
+   "options": [
+    "Nol",
+    "Xato",
+    "Bo'sh matn",
+    "Qiymat noma'lum yoki yo'q"
+   ]
+  },
+  {
+   "q": "Telefoni yo'qlarni to'g'ri topish?",
+   "options": [
+    "WHERE telefon = ''",
+    "WHERE telefon = 0",
+    "WHERE telefon IS NULL",
+    "WHERE telefon = NULL"
+   ]
+  },
+  {
+   "q": "<code>5 + NULL</code> natijasi?",
+   "options": [
+    "0",
+    "NULL",
+    "Xato",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>coalesce(NULL, NULL, 'a', 'b')</code>?",
+   "options": [
+    "NULL",
+    "'a'",
+    "'b'",
+    "Xato"
+   ]
+  },
+  {
+   "q": "PostgreSQL'da <code>ifnull</code> bormi?",
+   "options": [
+    "nvl deb ataladi",
+    "Faqat yangi versiyada",
+    "Ha",
+    "Yo'q — coalesce ishlating"
+   ]
+  },
+  {
+   "q": "<code>concat('Ali', NULL, '!')</code>?",
+   "options": [
+    "Xato",
+    "'Ali!'",
+    "NULL",
+    "'AliNULL!'"
+   ]
+  },
+  {
+   "q": "<code>x / nullif(y, 0)</code> da y = 0 bo'lsa?",
+   "options": [
+    "0",
+    "NULL",
+    "x",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>3 NOT IN (1, NULL)</code> qiymati?",
+   "options": [
+    "Yolg'on",
+    "Rost",
+    "Xato",
+    "NULL (noma'lum)"
+   ]
+  }
+ ]
+}

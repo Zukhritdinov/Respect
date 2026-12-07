@@ -1,0 +1,62 @@
+{
+ "id": "13.3",
+ "topic": 13,
+ "title": "openapi_examples: Swagger UI uchun nomli misollar",
+ "html": "<p><code>examples=[...]</code> da bir nechta misol bersangiz ham, Swagger UI (<code>/docs</code>) hozircha faqat birinchisini ko'rsatadi. Bir nechta misoldan <b>tanlash</b> imkoniyati kerak bo'lsa — <code>openapi_examples</code> ishlatiladi. Har bir misolning nomi, qisqa sarlavhasi (<code>summary</code>) va tavsifi (<code>description</code>) bo'ladi, <code>/docs</code> da esa ochiladigan ro'yxat paydo bo'ladi.</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\nMISOLLAR = {\n    <span class=\"s\">\"oddiy\"</span>: {<span class=\"s\">\"summary\"</span>: <span class=\"s\">\"Oddiy mahsulot\"</span>, <span class=\"s\">\"value\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"narx\"</span>: 4000}},\n    <span class=\"s\">\"xato\"</span>: {\n        <span class=\"s\">\"summary\"</span>: <span class=\"s\">\"Noto'g'ri narx\"</span>,\n        <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Narx son emas — server 422 qaytaradi\"</span>,\n        <span class=\"s\">\"value\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"narx\"</span>: <span class=\"s\">\"arzon\"</span>},\n    },\n}\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(m: Annotated[Mahsulot, Body(openapi_examples=MISOLLAR)]):\n    <span class=\"k\">return</span> m\n\n\nkontent = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/mahsulotlar\"</span>][<span class=\"s\">\"post\"</span>][<span class=\"s\">\"requestBody\"</span>][<span class=\"s\">\"content\"</span>]\n<span class=\"k\">for</span> nom, misol <span class=\"k\">in</span> kontent[<span class=\"s\">\"application/json\"</span>][<span class=\"s\">\"examples\"</span>].items():\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"→\"</span>, misol[<span class=\"s\">\"summary\"</span>], <span class=\"s\">\"→\"</span>, json.dumps(misol[<span class=\"s\">\"value\"</span>], ensure_ascii=<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code>MISOLLAR = {</code></td><td>Lug'at: kalit — misolning ichki nomi, qiymat — misol tavsifi.</td></tr><tr><td>17</td><td><code><span class=\"s\">\"oddiy\"</span>: {<span class=\"s\">\"summary\"</span>: <span class=\"s\">\"Oddiy mahsulot\"</span>, <span class=\"s\">\"value\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"narx\"</span>: 4000}},</code></td><td><code>summary</code> — ro'yxatda ko'rinadigan qisqa nom; <code>value</code> — misolning o'zi.</td></tr><tr><td>21</td><td><code><span class=\"s\">\"value\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"narx\"</span>: <span class=\"s\">\"arzon\"</span>},</code></td><td>\"Noto'g'ri\" misol ham berish mumkin: misollar <b>tekshirilmaydi</b>. Bu frontend dasturchiga xato javob qanday ko'rinishini sinab ko'rish uchun qulay.</td></tr><tr><td>27</td><td><code><span class=\"k\">def</span> yarat(m: Annotated[Mahsulot, Body(openapi_examples=MISOLLAR)]):</code></td><td><code>openapi_examples</code> — misollar Swagger UI tushunadigan OpenAPI formatida beriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">oddiy → Oddiy mahsulot → {\"nom\": \"Non\", \"narx\": 4000}\nxato → Noto'g'ri narx → {\"nom\": \"Non\", \"narx\": \"arzon\"}</pre></details>\n<table><thead><tr><th>Usul</th><th>Qayerda</th><th>/docs da</th></tr></thead><tbody><tr><td><code>Field(examples=[...])</code></td><td>Model maydoni</td><td>Maydon misoli sxemada</td></tr><tr><td><code>model_config</code> → <code>json_schema_extra</code></td><td>Butun model</td><td>Namunaviy JSON (birinchi misol)</td></tr><tr><td><code>Body(examples=[...])</code></td><td>Endpoint parametri</td><td>Namunaviy JSON (birinchi misol)</td></tr><tr><td><code>Body(openapi_examples={...})</code></td><td>Endpoint parametri</td><td><b>Ochiladigan ro'yxat</b>, sarlavha va tavsif bilan</td></tr></tbody></table>\n<p>Nega ikki xil <code>examples</code>? Tarixiy sabab: avval JSON Schema'da (<code>examples</code> — ro'yxat) va OpenAPI'da (<code>examples</code> — nomli lug'at) misollar har xil tuzilgan edi. FastAPI ikkalasini ham qo'llab-quvvatlaydi: birinchisi standartga yaqin, ikkinchisi Swagger UI'da qulayroq ko'rinadi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"13.3\"><div class=\"card\"><b>🧪 Swagger UI simulyatori:</b> misolni tanlang va <b>Execute</b> bosing<br>\n<select id=\"oe\" onchange=\"oset()\"><option value=\"normal\">A normal example</option><option value=\"converted\">An example with converted data</option><option value=\"invalid\">Invalid data is rejected with an error</option></select>\n<div class=\"tip\" id=\"od\" style=\"margin:8px 0\"></div>\n<code>PUT /items/5</code>\n<textarea id=\"ob\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\"></textarea>\n<button class=\"b\" onclick=\"oex()\">▶ Execute</button>\n<pre id=\"oo\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"13.4\"><div class=\"card\"><b>🧪 FastAPI versiyangizni yozing:</b> <input id=\"vv\" value=\"0.115.0\" size=\"10\" oninput=\"ver()\"> <div class=\"tip\" id=\"vo\" style=\"margin-top:8px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>openapi_examples={nom: {summary, description, value}}</code> — /docs da tanlanadigan misollar ro'yxati.</li><li>Misollar tekshirilmaydi — ataylab noto'g'ri misol berish mumkin.</li><li>Oddiy holatlarda <code>Field(examples=...)</code> yoki <code>json_schema_extra</code> yetarli.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Swagger UI'da tanlanadigan misollar ro'yxati uchun <code>Body</code> ning qaysi argumenti ishlatiladi?"
+  },
+  {
+   "q": "<code>openapi_examples</code> dagi har bir misolning qiymati qaysi kalitda turadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/docs</code> da misollardan birini tanlash imkoniyati uchun?",
+   "options": [
+    "<code>json_schema_extra</code>",
+    "<code>Field(examples=...)</code>",
+    "<code>openapi_examples</code>",
+    "<code>examples</code> ro'yxatida bir nechta misol"
+   ]
+  },
+  {
+   "q": "Misol ichida noto'g'ri qiymat bo'lsa, FastAPI xato beradimi?",
+   "options": [
+    "Ogohlantirish chiqaradi",
+    "Ha, ishga tushmaydi",
+    "422 qaytaradi",
+    "Yo'q, misollar tekshirilmaydi"
+   ]
+  },
+  {
+   "q": "<code>summary</code> nima?",
+   "options": [
+    "Misolning ro'yxatda ko'rinadigan qisqa nomi",
+    "Model nomi",
+    "Misol qiymati",
+    "Status kodi"
+   ]
+  },
+  {
+   "q": "Nega ikki xil <code>examples</code> bor?",
+   "options": [
+    "Biri eskirgan, ishlamaydi",
+    "Xato tufayli",
+    "Tezlik uchun",
+    "JSON Schema va OpenAPI misollarni har xil tuzgani uchun"
+   ]
+  },
+  {
+   "q": "Swagger UI <code>examples=[a, b, c]</code> dan nechtasini ko'rsatadi?",
+   "options": [
+    "Hech birini",
+    "Hozircha faqat birinchisini",
+    "Oxirgisini",
+    "Hammasini"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "19.26",
+ "topic": 19,
+ "title": "Date obyektlarini taqqoslash",
+ "html": "<div class=\"theory\"><p>Date obyektlarini <code>&lt;</code>, <code>&gt;</code> bilan taqqoslash mumkin. Lekin <code>==</code>/<code>===</code> <b>obyektlarni</b> (havolalarni) taqqoslaydi — teng sanalar uchun <code>getTime()</code> ni solishtirish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tenglik</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> d1 = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">0</span>, <span class=\"n\">1</span>);\n<span class=\"k\">let</span> d2 = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">0</span>, <span class=\"n\">1</span>);\nconsole.log(d1 == d2);                    <span class=\"c\">// false — har xil obyekt</span>\nconsole.log(d1.getTime() === d2.getTime()); <span class=\"c\">// true</span>\nconsole.log(d1 &lt; <span class=\"k\">new</span> Date());             <span class=\"c\">// true</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let d1 = new Date(2025, 0, 1);\\nlet d2 = new Date(2025, 0, 1);\\nconsole.log(d1 == d2);                    // false — har xil obyekt\\nconsole.log(d1.getTime() === d2.getTime()); // true\\nconsole.log(d1 &lt; new Date());             // true&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki sana bir xil kunmi (vaqtidan qat'i nazar) — tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> d1 = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">4</span>, <span class=\"n\">10</span>, <span class=\"n\">9</span>, <span class=\"n\">30</span>);\n<span class=\"k\">let</span> d2 = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">4</span>, <span class=\"n\">10</span>, <span class=\"n\">18</span>, <span class=\"n\">0</span>);\n<span class=\"k\">let</span> same = d1.getFullYear() === d2.getFullYear() &amp;&amp;\n           d1.getMonth() === d2.getMonth() &amp;&amp;\n           d1.getDate() === d2.getDate();\nconsole.log(same);   <span class=\"c\">// true</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let d1 = new Date(2025, 4, 10, 9, 30);\\nlet d2 = new Date(2025, 4, 10, 18, 0);\\nlet same = d1.getFullYear() === d2.getFullYear() &amp;&amp;\\n           d1.getMonth() === d2.getMonth() &amp;&amp;\\n           d1.getDate() === d2.getDate();\\nconsole.log(same);   // true&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>new Date(2025, 0, 1) == new Date(2025, 0, 1)</code>?",
+   "options": [
+    "Xato",
+    "<code>false</code>",
+    "<code>true</code>",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "Teng sanalarni qanday taqqoslash kerak?",
+   "options": [
+    "<code>d1.equals(d2)</code>",
+    "<code>d1 == d2</code>",
+    "<code>d1.getTime() === d2.getTime()</code>",
+    "<code>d1 === d2</code>"
+   ]
+  },
+  {
+   "q": "<code>&lt;</code> va <code>&gt;</code> Date bilan ishlaydimi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Xato beradi",
+    "Faqat getTime bilan"
+   ]
+  },
+  {
+   "q": "Bir xil kunmi (vaqtidan qat'i nazar) — nimalarni solishtirish kerak?",
+   "options": [
+    "Faqat getTime",
+    "Soat va daqiqa",
+    "Faqat getDay",
+    "Yil, oy va kun"
+   ]
+  },
+  {
+   "q": "<code>new Date(2025, 4, 10, 9) &lt; new Date(2025, 4, 10, 18)</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>true</code>",
+    "<code>false</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 338
+}

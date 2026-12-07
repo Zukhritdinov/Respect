@@ -1,0 +1,56 @@
+{
+ "id": "26.4",
+ "topic": 26,
+ "title": "Tanlangan band raqami",
+ "html": "<div class=\"theory\"><p><code>select.selectedIndex</code> — tanlangan bandning <b>indeksi</b> (0 dan). Unga qiymat yozib ham tanlash mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. selectedIndex</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>Bir<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"2\"</span> selected<span class=\"k\">&gt;</span>Ikki<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>Uch<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#select'</span>);\nconsole.log(select.selectedIndex);   <span class=\"c\">// 1</span>\nselect.addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'indeks:'</span>, <span class=\"k\">this</span>.selectedIndex);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;\\n  &lt;option value=\\&quot;1\\&quot;&gt;Bir&lt;/option&gt;\\n  &lt;option value=\\&quot;2\\&quot; selected&gt;Ikki&lt;/option&gt;\\n  &lt;option value=\\&quot;3\\&quot;&gt;Uch&lt;/option&gt;\\n&lt;/select&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#select&#x27;);\\nconsole.log(select.selectedIndex);   // 1\\nselect.addEventListener(&#x27;change&#x27;, function() {\\n  console.log(&#x27;indeks:&#x27;, this.selectedIndex);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Hafta kunlari ro'yxati: sahifa ochilganda bugungi kun avtomatik tanlansin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"day\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Yakshanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Dushanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Seshanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Chorshanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Payshanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Juma<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Shanba<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#day'</span>).selectedIndex = <span class=\"k\">new</span> Date().getDay();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;day\\&quot;&gt;\\n  &lt;option&gt;Yakshanba&lt;/option&gt;&lt;option&gt;Dushanba&lt;/option&gt;&lt;option&gt;Seshanba&lt;/option&gt;\\n  &lt;option&gt;Chorshanba&lt;/option&gt;&lt;option&gt;Payshanba&lt;/option&gt;&lt;option&gt;Juma&lt;/option&gt;&lt;option&gt;Shanba&lt;/option&gt;\\n&lt;/select&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#day&#x27;).selectedIndex = new Date().getDay();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>selectedIndex</code> nima?",
+   "options": [
+    "Tanlangan matn",
+    "Tanlangan band indeksi (0 dan)",
+    "Tanlangan value",
+    "Bandlar soni"
+   ]
+  },
+  {
+   "q": "Ikkinchi band tanlangan bo'lsa selectedIndex?",
+   "options": [
+    "-1",
+    "1",
+    "2",
+    "0"
+   ]
+  },
+  {
+   "q": "selectedIndex ga qiymat yozish mumkinmi?",
+   "options": [
+    "Faqat 0",
+    "Ha, shu indeksli band tanlanadi",
+    "Xato",
+    "Yo'q, faqat o'qish"
+   ]
+  },
+  {
+   "q": "Hech narsa tanlanmagan bo'lsa?",
+   "options": [
+    "0",
+    "<code>undefined</code>",
+    "-1",
+    "<code>null</code>"
+   ]
+  },
+  {
+   "q": "<code>select.selectedIndex = 0</code> nima qiladi?",
+   "options": [
+    "Birinchi bandni tanlaydi",
+    "Ro'yxatni tozalaydi",
+    "Xato",
+    "Oxirgisini tanlaydi"
+   ]
+  }
+ ],
+ "source_n": 410
+}

@@ -1,0 +1,65 @@
+{
+ "id": "71.1",
+ "topic": 71,
+ "title": "@app.websocket: accept, receive, send",
+ "html": "<p>SSE (45) — serverdan brauzerga bir tomonlama oqim. Chat, onlayn o'yin yoki birgalikda tahrirlashda esa <b>ikkala</b> tomon istalgan paytda xabar yuboradi. Buning uchun <b>WebSocket</b> bor: bitta HTTP so'rov \"yangilanib\", doimiy ikki tomonlama kanalga aylanadi. FastAPI'da WebSocket endpoint'i <code>@app.websocket</code> bilan yoziladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, WebSocket, WebSocketDisconnect\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.websocket(<span class=\"s\">\"/ws/{xona}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> chat(websocket: WebSocket, xona: <span class=\"t\">str</span>, ism: <span class=\"t\">str</span> = <span class=\"s\">\"mehmon\"</span>):\n    <span class=\"k\">await</span> websocket.accept()\n    <span class=\"k\">await</span> websocket.send_json({<span class=\"s\">\"tizim\"</span>: <span class=\"s\">f\"{ism}, '{xona}' xonasiga xush kelibsiz\"</span>})\n    <span class=\"k\">try</span>:\n        <span class=\"k\">while</span> <span class=\"k\">True</span>:\n            matn = <span class=\"k\">await</span> websocket.receive_text()\n            <span class=\"k\">await</span> websocket.send_text(<span class=\"s\">f\"{ism}: {matn}\"</span>)\n    <span class=\"k\">except</span> WebSocketDisconnect <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{ism} chiqdi, kod {e.code}\"</span>)\n\n\nmijoz = TestClient(app)\n<span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/ws/python?ism=Aziz\"</span>) <span class=\"k\">as</span> ws:\n    <span class=\"t\">print</span>(ws.receive_json())\n    ws.send_text(<span class=\"s\">\"salom hammaga\"</span>)\n    <span class=\"t\">print</span>(ws.receive_text())\n    ws.send_text(<span class=\"s\">\"yield qanday ishlaydi?\"</span>)\n    <span class=\"t\">print</span>(ws.receive_text())\n<span class=\"t\">print</span>(<span class=\"s\">\"ulanish yopildi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>@app.websocket(<span class=\"s\">\"/ws/{xona}\"</span>)</code></td><td><code>@app.websocket</code> — HTTP metodi yo'q, alohida turdagi endpoint. Path (<code>xona</code>) va query (<code>ism</code>) parametrlari odatdagidek tekshiriladi.</td></tr><tr><td>9</td><td><code><span class=\"k\">await</span> websocket.accept()</code></td><td><code>accept()</code> — ulanishni qabul qilish. Usiz hech qanday xabar yuborib bo'lmaydi.</td></tr><tr><td>12</td><td><code><span class=\"k\">while</span> <span class=\"k\">True</span>:</code></td><td>Ulanish ochiq ekan, xabarlarni kutib turamiz — har bir mijoz uchun shu sikl alohida ishlaydi.</td></tr><tr><td>13</td><td><code>matn = <span class=\"k\">await</span> websocket.receive_text()</code></td><td><code>receive_text()</code> keyingi xabar kelguncha kutadi; <code>send_text</code> / <code>send_json</code> — javob yuborish.</td></tr><tr><td>15</td><td><code><span class=\"k\">except</span> WebSocketDisconnect <span class=\"k\">as</span> e:</code></td><td>Mijoz uzilganda <code>receive_*</code> <code>WebSocketDisconnect</code> ko'taradi — shu yerda tozalash qilinadi (masalan, chatdan o'chirish). <code>1000</code> — oddiy yopilish kodi.</td></tr><tr><td>20</td><td><code><span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/ws/python?ism=Aziz\"</span>) <span class=\"k\">as</span> ws:</code></td><td><code>TestClient.websocket_connect</code> — test mijozi; <code>with</code> tugaganda ulanish yopiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'tizim': \"Aziz, 'python' xonasiga xush kelibsiz\"}\nAziz: salom hammaga\nAziz: yield qanday ishlaydi?\nAziz chiqdi, kod 1000\nulanish yopildi</pre></details>\n<p>Brauzerda WebSocket bir necha qator JavaScript bilan ochiladi (<code>https</code> saytda <code>wss://</code> ishlatiladi):</p>\n<pre class=\"shell\">const ws = new WebSocket(\"wss://respect.uz/ws/python?ism=Aziz\");\nws.onmessage = (e) =&gt; console.log(e.data);\nws.onopen = () =&gt; ws.send(\"salom hammaga\");</pre>\n<table><thead><tr><th>Metod</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>await websocket.accept()</code></td><td>Ulanishni qabul qilish</td></tr><tr><td><code>receive_text()</code> / <code>receive_json()</code> / <code>receive_bytes()</code></td><td>Xabar kutish</td></tr><tr><td><code>send_text()</code> / <code>send_json()</code> / <code>send_bytes()</code></td><td>Xabar yuborish</td></tr><tr><td><code>await websocket.close(code=...)</code></td><td>Server tomonidan yopish</td></tr><tr><td><code>except WebSocketDisconnect</code></td><td>Mijoz uzilganini ushlash</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"71.1\"><div class=\"card\"><b>🧪 Simulyator 1 — echo-chat.</b>\n<button class=\"b\" onclick=\"wsA('connect')\">🔌 Ulanish</button> <input id=\"ws_t\" value=\"Salom!\" size=\"14\"> <button class=\"b\" onclick=\"wsA('send')\">➤ Yuborish</button> <button class=\"b\" onclick=\"wsA('close')\">✖ Uzish</button>\n<pre id=\"ws_o\" style=\"min-height:170px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — dependency bilan ulanish.</b> Item ID <input id=\"wc_i\" value=\"foo\" size=\"6\" oninput=\"wsC()\"> token (query) <input id=\"wc_t\" value=\"some-key-token\" size=\"14\" oninput=\"wsC()\"> session cookie <input id=\"wc_c\" size=\"10\" oninput=\"wsC()\"> q <input id=\"wc_q\" size=\"3\" oninput=\"wsC()\"> xabar <input id=\"wc_m\" value=\"Salom\" size=\"8\" oninput=\"wsC()\">\n<pre id=\"wc_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@app.websocket(\"/yol\")</code> + <code>websocket: WebSocket</code> parametri; birinchi qadam — <code>accept()</code>.</li><li><code>while True</code> + <code>receive_*</code> / <code>send_*</code> — ikki tomonlama almashinuv.</li><li>Uzilish — <code>WebSocketDisconnect</code>; tozalashni shu yerda qiling.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "WebSocket endpoint dekoratori? (<code>@app....(\"/ws\")</code>)"
+  },
+  {
+   "q": "Ulanishni qabul qiladigan birinchi chaqiruv? (<code>await websocket....()</code>)"
+  },
+  {
+   "q": "Mijoz uzilganda ko'tariladigan istisno?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "WebSocket va SSE farqi?",
+   "options": [
+    "SSE ikki tomonlama",
+    "WebSocket ikki tomonlama, SSE bir tomonlama",
+    "Farqi yo'q",
+    "WebSocket faqat matn"
+   ]
+  },
+  {
+   "q": "<code>accept()</code> siz xabar yuborish?",
+   "options": [
+    "Faqat matn",
+    "Faqat JSON",
+    "Mumkin emas",
+    "Mumkin"
+   ]
+  },
+  {
+   "q": "<code>receive_text()</code> nima qiladi?",
+   "options": [
+    "Xabar yuboradi",
+    "Darhol None",
+    "Yopadi",
+    "Keyingi xabar kelguncha kutadi"
+   ]
+  },
+  {
+   "q": "HTTPS saytda WebSocket manzili?",
+   "options": [
+    "socket://",
+    "https://",
+    "wss://",
+    "ws://"
+   ]
+  },
+  {
+   "q": "Oddiy yopilish kodi?",
+   "options": [
+    "1011",
+    "200",
+    "404",
+    "1000"
+   ]
+  }
+ ]
+}

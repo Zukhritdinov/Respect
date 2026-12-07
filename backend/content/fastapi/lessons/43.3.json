@@ -1,0 +1,62 @@
+{
+ "id": "43.3",
+ "topic": 43,
+ "title": "Router darajasidagi sozlamalar va mavzu xulosasi",
+ "html": "<p>43.2-darsdagi <code>admin</code> routerida <code>dependencies=[Depends(admin_kaliti)]</code> bor edi: kalit tekshiruvi routerdagi <b>har bir</b> endpoint'ga qo'llandi — 34-mavzudagi global bog'liqlikning guruh darajasi. Router sozlamalarini <code>include_router</code> paytida ham berish mumkin. Bu, masalan, boshqa jamoa yozgan yoki ko'p joyda ishlatiladigan routerni o'zgartirmasdan ulash uchun qulay:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, Depends, FastAPI, Header, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> admin_kaliti(x_admin_kalit: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">if</span> x_admin_kalit != <span class=\"s\">\"maxfiy\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Faqat admin uchun\"</span>)\n\n\nhisobotlar = APIRouter()\n\n\n@hisobotlar.get(<span class=\"s\">\"/kunlik\"</span>)\n<span class=\"k\">def</span> kunlik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"sotuv\"</span>: 42}\n\n\napp = FastAPI()\napp.include_router(hisobotlar, prefix=<span class=\"s\">\"/v1/hisobot\"</span>, tags=[<span class=\"s\">\"hisobot\"</span>])\napp.include_router(hisobotlar, prefix=<span class=\"s\">\"/admin/hisobot\"</span>, tags=[<span class=\"s\">\"admin\"</span>], dependencies=[Depends(admin_kaliti)])\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/v1/hisobot/kunlik\"</span>).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/admin/hisobot/kunlik\"</span>).status_code)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/admin/hisobot/kunlik\"</span>, headers={<span class=\"s\">\"X-Admin-Kalit\"</span>: <span class=\"s\">\"maxfiy\"</span>}).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>hisobotlar = APIRouter()</code></td><td>Routerning o'zida hech qanday prefiks yoki tekshiruv yo'q — u qayta ishlatiladigan bo'lak.</td></tr><tr><td>21</td><td><code>app.include_router(hisobotlar, prefix=<span class=\"s\">\"/v1/hisobot\"</span>, tags=[<span class=\"s\">\"hisobot\"</span>])</code></td><td>Bir router — ochiq manzil ostida ulanadi.</td></tr><tr><td>22</td><td><code>app.include_router(hisobotlar, prefix=<span class=\"s\">\"/admin/hisobot\"</span>, tags=[<span class=\"s\">\"admin\"</span>], dependencies=[Depends(admin_kaliti)])</code></td><td>Xuddi shu router ikkinchi marta — boshqa prefiks va admin tekshiruvi bilan.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/admin/hisobot/kunlik\"</span>).status_code)</code></td><td>Admin manzili kalitsiz — 422 (majburiy header yo'q); kalit bilan — ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'sotuv': 42}\n422\n{'sotuv': 42}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Sozlama</th><th>Router'da</th><th><code>include_router</code> da</th></tr></thead><tbody><tr><td>Yo'l boshi</td><td><code>APIRouter(prefix=\"/x\")</code></td><td><code>include_router(r, prefix=\"/x\")</code></td></tr><tr><td>Teglar</td><td><code>tags=[...]</code></td><td><code>tags=[...]</code></td></tr><tr><td>Bog'liqliklar</td><td><code>dependencies=[Depends(f)]</code></td><td><code>dependencies=[Depends(f)]</code></td></tr><tr><td>Qo'shimcha javoblar hujjati</td><td><code>responses={404: {...}}</code></td><td><code>responses={...}</code></td></tr></tbody></table>\n<p>Ikkala joyda berilgan sozlamalar <b>birlashadi</b>: prefikslar ketma-ket qo'shiladi, teglar va bog'liqliklar ro'yxati jamlanadi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"43.3\"><div class=\"card\"><b>🧪 Simulyator — yo'l yig'uvchi:</b> router prefiksi + include prefiksi + endpoint yo'li\nrouter prefix: <input id=\"b3a\" value=\"/items\" style=\"width:90px\" oninput=\"brA()\"> include prefix: <input id=\"b3b\" value=\"/api/v1\" style=\"width:90px\" oninput=\"brA()\"> endpoint: <input id=\"b3c\" value=\"/{item_id}\" style=\"width:100px\" oninput=\"brA()\">\n<pre id=\"b3o\" style=\"min-height:100px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Router darajasidagi <code>dependencies</code> — guruhdagi har bir endpoint uchun (masalan, admin tekshiruvi).</li><li><code>include_router(r, prefix=..., tags=..., dependencies=...)</code> — routerni o'zgartirmasdan sozlab ulash.</li><li>Bitta routerni turli prefikslar bilan bir necha marta ulash mumkin.</li><li>Keyingi mavzu: javobni oqim sifatida yuborish (JSON Lines).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Routerdagi barcha endpoint'larga tekshiruv qo'shadigan <code>APIRouter</code> parametri?"
+  },
+  {
+   "q": "Bitta routerni ikki xil prefiks bilan ulash mumkinmi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Router'da va <code>include_router</code> da prefiks berilsa?",
+   "options": [
+    "Xato",
+    "Faqat ikkinchisi",
+    "Faqat birinchisi",
+    "Ketma-ket qo'shiladi"
+   ]
+  },
+  {
+   "q": "Admin routeriga kalit tekshiruvi qo'shishning qulay yo'li?",
+   "options": [
+    "APIRouter(dependencies=[...])",
+    "Middleware",
+    "Global bog'liqlik",
+    "Har endpoint'ga yozish"
+   ]
+  },
+  {
+   "q": "<code>include_router(..., dependencies=[...])</code> qachon qulay?",
+   "options": [
+    "Hech qachon",
+    "Faqat GET uchun",
+    "Routerni o'zgartirmasdan sozlash kerak bo'lganda",
+    "Faqat testda"
+   ]
+  },
+  {
+   "q": "Kalitsiz admin so'rovi (majburiy header)?",
+   "options": [
+    "404",
+    "403",
+    "200",
+    "422"
+   ]
+  },
+  {
+   "q": "Global bog'liqlik va router bog'liqligi farqi?",
+   "options": [
+    "Farqi yo'q",
+    "Global — faqat guruh",
+    "Router — faqat guruh, global — butun ilova",
+    "Router ishlamaydi"
+   ]
+  }
+ ]
+}

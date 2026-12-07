@@ -1,0 +1,56 @@
+{
+ "id": "6.8",
+ "topic": 6,
+ "title": "Tartib bilan to'ldirish",
+ "html": "<div class=\"theory\"><p>Massivni ketma-ket sonlar bilan to'ldirish uchun sikllardan tashqarida alohida <b>hisoblagich</b> ishlatiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. [[1,2,3],[4,5,6],[7,8,9]]</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];\n<span class=\"k\">let</span> k = <span class=\"n\">1</span>;                     <span class=\"c\">// umumiy hisoblagich</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; <span class=\"n\">3</span>; i++) {\n  <span class=\"k\">let</span> row = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">0</span>; j &lt; <span class=\"n\">3</span>; j++) {\n    row.push(k++);\n  }\n  arr.push(row);\n}\nconsole.log(arr);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];\\nlet k = 1;                     // umumiy hisoblagich\\nfor (let i = 0; i &lt; 3; i++) {\\n  let row = [];\\n  for (let j = 0; j &lt; 3; j++) {\\n    row.push(k++);\\n  }\\n  arr.push(row);\\n}\\nconsole.log(arr);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>[[2,4],[6,8],[10,12]]</code> massivini sikl bilan yasang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];\n<span class=\"k\">let</span> k = <span class=\"n\">2</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; <span class=\"n\">3</span>; i++) {\n  <span class=\"k\">let</span> row = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">0</span>; j &lt; <span class=\"n\">2</span>; j++) {\n    row.push(k);\n    k += <span class=\"n\">2</span>;\n  }\n  arr.push(row);\n}\nconsole.log(arr);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];\\nlet k = 2;\\nfor (let i = 0; i &lt; 3; i++) {\\n  let row = [];\\n  for (let j = 0; j &lt; 2; j++) {\\n    row.push(k);\\n    k += 2;\\n  }\\n  arr.push(row);\\n}\\nconsole.log(arr);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ketma-ket sonlar bilan to'ldirish uchun hisoblagich qayerda e'lon qilinadi?",
+   "options": [
+    "Ichki sikl ichida",
+    "Tashqi sikl ichida",
+    "Kerak emas",
+    "Ikkala sikldan tashqarida"
+   ]
+  },
+  {
+   "q": "<code>row.push(k++)</code> da qaysi qiymat qo'shiladi?",
+   "options": [
+    "<code>k</code> ning eski qiymati",
+    "<code>undefined</code>",
+    "<code>k + 1</code>",
+    "Har doim 1"
+   ]
+  },
+  {
+   "q": "<code>k = 1</code> dan 3 × 3 to'ldirilsa, oxirgi element?",
+   "options": [
+    "9",
+    "10",
+    "8",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>[[2,4],[6,8],[10,12]]</code> uchun hisoblagich qanday o'zgaradi?",
+   "options": [
+    "<code>k += 2</code>, boshlang'ich 0",
+    "<code>k *= 2</code>, boshlang'ich 1",
+    "<code>k++</code>, boshlang'ich 1",
+    "<code>k += 2</code>, boshlang'ich 2"
+   ]
+  },
+  {
+   "q": "Hisoblagich tashqi sikl ichida <code>let k = 1</code> bo'lsa, 2 × 3 natija?",
+   "options": [
+    "<code>[[1,2,3],[4,5,6]]</code>",
+    "<code>[[1,1,1],[2,2,2]]</code>",
+    "<code>[[1,2,3],[1,2,3]]</code>",
+    "<code>[1,2,3,4,5,6]</code>"
+   ]
+  }
+ ],
+ "source_n": 176
+}

@@ -1,0 +1,56 @@
+{
+ "id": "2.7",
+ "topic": 2,
+ "title": "Kalit bo'yicha element qo'shish",
+ "html": "<div class=\"theory\"><p>Mavjud bo'lmagan indeksga qiymat yozilsa, massivga <b>yangi element qo'shiladi</b>. Bo'sh massivni shu yo'l bilan to'ldirish mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bo'sh massivni to'ldirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];       <span class=\"c\">// bo'sh</span>\narr[<span class=\"n\">0</span>] = <span class=\"s\">'a'</span>;       <span class=\"c\">// 0-indeksga qo'shildi</span>\narr[<span class=\"n\">1</span>] = <span class=\"s\">'b'</span>;\narr[<span class=\"n\">2</span>] = <span class=\"s\">'c'</span>;\nconsole.log(arr);   <span class=\"c\">// ['a', 'b', 'c']</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];       // bo&#x27;sh\\narr[0] = &#x27;a&#x27;;       // 0-indeksga qo&#x27;shildi\\narr[1] = &#x27;b&#x27;;\\narr[2] = &#x27;c&#x27;;\\nconsole.log(arr);   // [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Bo'sh massiv yarating va unga indekslar orqali uchta element qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];\narr[<span class=\"n\">0</span>] = <span class=\"n\">1</span>;\narr[<span class=\"n\">1</span>] = <span class=\"n\">2</span>;\narr[<span class=\"n\">2</span>] = <span class=\"n\">3</span>;\nconsole.log(arr, arr.length);  <span class=\"c\">// [1, 2, 3] 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];\\narr[0] = 1;\\narr[1] = 2;\\narr[2] = 3;\\nconsole.log(arr, arr.length);  // [1, 2, 3] 3&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Mavjud bo'lmagan indeksga qiymat yozilsa nima bo'ladi?",
+   "options": [
+    "Xato chiqadi",
+    "Hech narsa bo'lmaydi",
+    "Massiv tozalanadi",
+    "Massivga yangi element qo'shiladi"
+   ]
+  },
+  {
+   "q": "<code>let arr = []; arr[0] = 'a'; arr[1] = 'b';</code> dan keyin arr?",
+   "options": [
+    "[]",
+    "['a', 'b']",
+    "['b', 'a']",
+    "['ab']"
+   ]
+  },
+  {
+   "q": "Yuqoridagi koddan keyin <code>arr.length</code>?",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1]; arr[1] = 2;</code> dan keyin arr?",
+   "options": [
+    "[2, 1]",
+    "[2]",
+    "[1, 2]",
+    "[1]"
+   ]
+  },
+  {
+   "q": "Bo'sh massivni indekslar orqali to'ldirish mumkinmi?",
+   "options": [
+    "Faqat const massivni",
+    "Ha",
+    "Faqat satrlar bilan",
+    "Yo'q, faqat push bilan"
+   ]
+  }
+ ],
+ "source_n": 73
+}

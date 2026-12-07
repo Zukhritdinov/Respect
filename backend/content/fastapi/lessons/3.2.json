@@ -1,0 +1,74 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Avtomatik hujjatlar va OpenAPI",
+ "html": "<p>FastAPI'ning eng yoqimli imkoniyatlaridan biri: siz faqat kod yozasiz, API <b>hujjati</b> esa avtomatik paydo bo'ladi va kod o'zgarishi bilan yangilanib turadi. Frontend dasturchi yoki mobil ilova muallifi qaysi manzillar borligini, nima yuborish va nima olish mumkinligini shu yerdan ko'radi.</p>\n<h2>Uchta manzil</h2>\n<table><thead><tr><th>Manzil</th><th>Nima</th></tr></thead><tbody><tr><td><code>/docs</code></td><td><b>Swagger UI</b> — interaktiv hujjat: har bir so'rovni brauzerning o'zida sinab ko'rish mumkin (\"Try it out\" tugmasi)</td></tr><tr><td><code>/redoc</code></td><td><b>ReDoc</b> — o'qish uchun chiroyli, bir sahifali hujjat</td></tr><tr><td><code>/openapi.json</code></td><td>Mashina o'qiydigan <b>OpenAPI sxemasi</b> — ikkala hujjat ham shu fayldan yasaladi</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Serverni ishga tushiring va http://127.0.0.1:8000/docs ni oching. <code>GET /</code> qatorini bosing → <b>Try it out</b> → <b>Execute</b>. Pastda serverning haqiqiy javobi chiqadi — bu API'ni tekshirishning eng tez usuli.</div>\n<h2>OpenAPI sxemasi nima?</h2>\n<p><b>OpenAPI</b> — API'ni tasvirlash uchun xalqaro standart. <b>Sxema</b> — shu standartga ko'ra yozilgan tavsif: qaysi manzillar bor, ular qaysi metodlarni qabul qiladi, qanday ma'lumot kutadi va nima qaytaradi. FastAPI uni kodingizdan avtomatik yasaydi. Kichik ilovaning sxemasi qanday ko'rinishini ko'raylik:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI(title=<span class=\"s\">\"Kutubxona API\"</span>, version=<span class=\"s\">\"1.0\"</span>)\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Kecha va kunduz\"</span>]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>app = FastAPI(title=<span class=\"s\">\"Kutubxona API\"</span>, version=<span class=\"s\">\"1.0\"</span>)</code></td><td><code>title</code> va <code>version</code> — hujjat sarlavhasida ko'rinadigan nom va versiya. Ular sxemaning <code>info</code> qismiga tushadi.</td></tr><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/kitoblar\"</span>)</code></td><td>Bitta manzil — u sxemaning <code>paths</code> qismida paydo bo'ladi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> [<span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Kecha va kunduz\"</span>]</code></td><td>Funksiya ro'yxat qaytaradi — JSON massivga aylanadi. <code>summary</code> maydoni funksiya nomidan avtomatik yasaldi: <code>kitoblar</code> → \"Kitoblar\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n[\"O'tkan kunlar\", \"Kecha va kunduz\"]\n\n→ GET /openapi.json\n← 200\n{\"openapi\": \"3.1.0\", \"info\": {\"title\": \"Kutubxona API\", \"version\": \"1.0\"}, \"paths\": {\"/kitoblar\": {\"get\": {\"summary\": \"Kitoblar\", \"operationId\": \"kitoblar_kitoblar_get\", \"responses\": {\"200\": {\"description\": \"Successful Response\", \"content\": {\"application/json\": {\"schema\": {}}}}}}}}}</pre></details>\n<p>Sxema uzun ko'rinadi, lekin uni qo'lda o'qish shart emas — uni dasturlar o'qiydi. Masalan, shu sxema asosida frontend uchun tayyor kod (SDK) generatsiya qilish mumkin (81-mavzu).</p>\n<h2>Hujjatni boyitish</h2>\n<p>Funksiyaning docstring'i (Python kursi, 13.4) avtomatik ravishda hujjatdagi tavsifga aylanadi. Dekoratorga <code>summary</code> va <code>tags</code> berib, bo'limlarga ajratish mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"Kitoblar\"</span>], summary=<span class=\"s\">\"Barcha kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar():\n    <span class=\"s\">\"\"\"Kutubxonadagi barcha kitoblar ro'yxatini qaytaradi.\"\"\"</span>\n    <span class=\"k\">return</span> []</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"Kitoblar\"</span>], summary=<span class=\"s\">\"Barcha kitoblar\"</span>)</code></td><td><code>tags</code> — Swagger'da shu nomdagi bo'lim ostida guruhlanadi, <code>summary</code> — qisqa sarlavha.</td></tr><tr><td>8</td><td><code><span class=\"s\">\"\"\"Kutubxonadagi barcha kitoblar ro'yxatini qaytaradi.\"\"\"</span></code></td><td>Docstring hujjatda batafsil tavsif sifatida ko'rinadi — kod va hujjat bir joyda saqlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n[]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ishlab chiqarishda (production) hujjat sahifalari hammaga ochiq bo'lishi xavfsizlik nuqtai nazaridan har doim ham yaxshi emas. Ularni o'chirish yoki yashirish usuli 98-mavzuda.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"3.2\"><div class=\"card\"><b>🧪 Simulyator — manzilni oching.</b> <select id=\"dx_u\" onchange=\"dxA()\"><option>/</option><option selected>/docs</option><option>/redoc</option><option>/openapi.json</option><option>/docs/</option><option>/unknown</option></select>\n<pre id=\"dx_o\" style=\"min-height:210px\"></pre></div></div>\n<div data-sim=\"3.3\"><div class=\"card\"><b>🧪 \"Schema\" so'zining ikki ma'nosi:</b>\n<div class=\"chips\"><span onclick=\"ssel(0)\">Umumiy ma'no</span><span onclick=\"ssel(1)\">API \"schema\"</span><span onclick=\"ssel(2)\">Data \"schema\"</span></div>\n<div class=\"tip\" id=\"ssr\" style=\"min-height:80px;margin-top:8px\">👆 Birini tanlang</div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>/docs</code> — Swagger UI (interaktiv), <code>/redoc</code> — ReDoc, <code>/openapi.json</code> — sxemaning o'zi.</li><li>OpenAPI — API'ni tasvirlash standarti; FastAPI sxemani kodingizdan avtomatik yasaydi.</li><li><code>FastAPI(title=..., version=...)</code> — hujjat sarlavhasi; docstring — tavsif; <code>tags</code>, <code>summary</code> — bo'lim va sarlavha.</li><li>Swagger'dagi \"Try it out\" — API'ni brauzerda tekshirishning eng tez usuli.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Interaktiv Swagger hujjati qaysi manzilda? (<code>/</code> bilan)"
+  },
+  {
+   "q": "Mashina o'qiydigan sxema fayli manzili:"
+  },
+  {
+   "q": "Endpoint'larni hujjatda bo'limlarga ajratuvchi dekorator parametri:"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/docs</code> va <code>/redoc</code> ikkalasi qaysi fayldan yasaladi?",
+   "options": [
+    "<code>/openapi.json</code>",
+    "<code>README.md</code>",
+    "<code>main.py</code> dan to'g'ridan-to'g'ri",
+    "Ular qo'lda yoziladi"
+   ]
+  },
+  {
+   "q": "Swagger UI ning asosiy afzalligi?",
+   "options": [
+    "Tezroq ishlaydi",
+    "Bazani yaratadi",
+    "Kod yozadi",
+    "So'rovlarni brauzerda sinab ko'rish mumkin"
+   ]
+  },
+  {
+   "q": "OpenAPI nima?",
+   "options": [
+    "API'ni tasvirlash uchun standart",
+    "Python kutubxonasi",
+    "Brauzer",
+    "Ma'lumotlar bazasi"
+   ]
+  },
+  {
+   "q": "Funksiya docstring'i hujjatda qayerda ko'rinadi?",
+   "options": [
+    "Hech qayerda",
+    "Faqat terminalda",
+    "URL ichida",
+    "Endpoint tavsifida"
+   ]
+  },
+  {
+   "q": "<code>FastAPI(title=\"Do'kon\")</code> nima qiladi?",
+   "options": [
+    "Server nomini o'zgartiradi",
+    "Domen yaratadi",
+    "Hujjat sarlavhasini o'rnatadi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "Hujjat kod o'zgarganda yangilanadimi?",
+   "options": [
+    "Yo'q, qo'lda yangilash kerak",
+    "Ha, avtomatik",
+    "Faqat production'da",
+    "Faqat qayta o'rnatganda"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "27.8",
+ "topic": 27,
+ "title": "Hodisalarning ko'tarilishi",
+ "html": "<div class=\"theory\"><p><b>Ko'tarilish</b> (bubbling): ichki elementda yuz bergan hodisa ketma-ket barcha <b>ota</b> elementlarda ham ishga tushadi. Masalan, <code>p</code> ichidagi <code>b</code> bosilsa, avval <code>b</code>, keyin <code>p</code>, keyin <code>div</code> ishlovchilari ishlaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ichkaridan tashqariga</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"d\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding:15px;background:#fdd\"</span><span class=\"k\">&gt;</span>div\n  <span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"p\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding:10px;background:#dfd\"</span><span class=\"k\">&gt;</span>p\n    <span class=\"k\">&lt;b</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"background:#ddf\"</span><span class=\"k\">&gt;</span>b ni bosing<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> id <span class=\"k\">of</span> [<span class=\"s\">'d'</span>, <span class=\"s\">'p'</span>, <span class=\"s\">'b'</span>]) {\n  document.getElementById(id).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    console.log(<span class=\"k\">this</span>.id);      <span class=\"c\">// b, p, d</span>\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;d\\&quot; style=\\&quot;padding:15px;background:#fdd\\&quot;&gt;div\\n  &lt;p id=\\&quot;p\\&quot; style=\\&quot;padding:10px;background:#dfd\\&quot;&gt;p\\n    &lt;b id=\\&quot;b\\&quot; style=\\&quot;background:#ddf\\&quot;&gt;b ni bosing&lt;/b&gt;\\n  &lt;/p&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let id of [&#x27;d&#x27;, &#x27;p&#x27;, &#x27;b&#x27;]) {\\n  document.getElementById(id).addEventListener(&#x27;click&#x27;, function() {\\n    console.log(this.id);      // b, p, d\\n  });\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ko'tarilmaydigan hodisaga misol keltiring (masalan, <code>focus</code>) va buni kod bilan ko'rsating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span> <span class=\"t\">placeholder</span>=<span class=\"s\">\"fokus bering\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#parent'</span>).addEventListener(<span class=\"s\">'focus'</span>, <span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'div: focus'</span>);      <span class=\"c\">// chiqmaydi — focus ko'tarilmaydi</span>\n});\ndocument.querySelector(<span class=\"s\">'#parent'</span>).addEventListener(<span class=\"s\">'focusin'</span>, <span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'div: focusin'</span>);    <span class=\"c\">// focusin esa ko'tariladi</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;input id=\\&quot;inp\\&quot; placeholder=\\&quot;fokus bering\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#parent&#x27;).addEventListener(&#x27;focus&#x27;, function() {\\n  console.log(&#x27;div: focus&#x27;);      // chiqmaydi — focus ko&#x27;tarilmaydi\\n});\\ndocument.querySelector(&#x27;#parent&#x27;).addEventListener(&#x27;focusin&#x27;, function() {\\n  console.log(&#x27;div: focusin&#x27;);    // focusin esa ko&#x27;tariladi\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ko'tarilish (bubbling) nima?",
+   "options": [
+    "Xato turi",
+    "Hodisaning pastga tushishi",
+    "Ichki elementdagi hodisa ota elementlarda ham ishga tushishi",
+    "Animatsiya"
+   ]
+  },
+  {
+   "q": "div &gt; p &gt; b; b bosildi, uchalasida ishlovchi bor. Tartib?",
+   "options": [
+    "p, b, div",
+    "b, p, div",
+    "div, p, b",
+    "Faqat b"
+   ]
+  },
+  {
+   "q": "Ko'tarilish qayergacha boradi?",
+   "options": [
+    "To'xtamaydi va xato",
+    "body gacha emas",
+    "document gacha (window)",
+    "Faqat ota elementgacha"
+   ]
+  },
+  {
+   "q": "p ishlovchisida <code>this</code> (b bosilganda)?",
+   "options": [
+    "b",
+    "p",
+    "document",
+    "div"
+   ]
+  },
+  {
+   "q": "Ko'tarilish qaysi texnikaning asosi?",
+   "options": [
+    "Rekursiya",
+    "Hoisting",
+    "Yopilma",
+    "Delegatsiya"
+   ]
+  }
+ ],
+ "source_n": 423
+}

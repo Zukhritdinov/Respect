@@ -1,0 +1,56 @@
+{
+ "id": "7.1",
+ "topic": 7,
+ "title": "Interaktiv elementlar: details, dialog, progress, meter",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> JavaScript siz ochilib-yopiladigan bloklar (details/summary), dialog oynasi, jarayon (progress) va o'lchov (meter) ko'rsatkichlaridan foydalanish.</p>\n<div class=\"theory\"><p>Ba'zi interaktiv narsalarni HTML ning o'zi qila oladi — bitta qator JavaScript siz.</p>\n<h2>details va summary — ochiluvchi blok</h2>\n<p><code>&lt;summary&gt;</code> — doim ko'rinadigan sarlavha, uni bosganda <code>&lt;details&gt;</code> ichidagi qolgan mazmun ochiladi. Ko'p beriladigan savollar (FAQ), \"batafsil\" bloklari uchun ideal.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;details&gt;\\n  &lt;summary&gt;Kurs qancha davom etadi?&lt;/summary&gt;\\n  &lt;p&gt;HTML kursi taxminan 1 oy, haftasiga 3 marta.&lt;/p&gt;\\n&lt;/details&gt;\\n&lt;details open&gt;\\n  &lt;summary&gt;Sertifikat beriladimi?&lt;/summary&gt;\\n  &lt;p&gt;Ha, yakuniy loyihani topshirganlarga.&lt;/p&gt;\\n&lt;/details&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><ul><li><code>open</code> atributi — blok boshidan ochiq turadi;</li><li>bir nechta <code>&lt;details&gt;</code> ga bir xil <code>name</code> bersangiz, bir vaqtda faqat bittasi ochiq bo'ladi (akkordeon). Yangi imkoniyat — eski brauzerlarda shunchaki alohida ochiladi.</li></ul>\n<h2>dialog — modal oyna</h2>\n<p><code>&lt;dialog&gt;</code> — tasdiqlash, ogohlantirish, kichik forma uchun oyna. <code>open</code> atributi bilan ko'rinadi. Odatda u JavaScript bilan ochiladi (<code>dialog.showModal()</code>), lekin yopishni HTML qila oladi: dialog ichidagi <code>&lt;form method=\"dialog\"&gt;</code> yuborilganda oyna yopiladi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;dialog open&gt;\\n  &lt;p&gt;Darsni tugatdingizmi?&lt;/p&gt;\\n  &lt;form method=\\&quot;dialog\\&quot;&gt;\\n    &lt;button value=\\&quot;ha\\&quot;&gt;Ha&lt;/button&gt;\\n    &lt;button value=\\&quot;yoq\\&quot;&gt;Hali yo&#x27;q&lt;/button&gt;\\n  &lt;/form&gt;\\n&lt;/dialog&gt;\\n&lt;p&gt;Tugmalardan birini bosing — oyna yopiladi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 210, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>progress — jarayon</h2>\n<p>Yuklanish, kursni o'tish kabi jarayon qanchalik bajarilganini ko'rsatadi:</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;progress</span> <span class=\"t\">value</span>=<span class=\"s\">\"70\"</span> <span class=\"t\">max</span>=<span class=\"s\">\"100\"</span><span class=\"k\">&gt;</span>70%<span class=\"k\">&lt;/progress</span><span class=\"k\">&gt;</span></pre>\n<p><code>value</code> siz — \"noaniq\" jarayon (harakatlanuvchi chiziq): qancha qolgani noma'lum.</p>\n<h2>meter — o'lchov</h2>\n<p>Ma'lum oraliqdagi <strong>qiymat</strong>: disk to'lganligi, parol kuchi, baho. <code>low</code>, <code>high</code>, <code>optimum</code> bilan brauzer rangni o'zi tanlaydi (yashil/sariq/qizil).</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Kurs: &lt;progress value=\\&quot;7\\&quot; max=\\&quot;21\\&quot;&gt;&lt;/progress&gt; 7 / 21 dars&lt;/p&gt;\\n&lt;p&gt;Yuklanmoqda: &lt;progress&gt;&lt;/progress&gt;&lt;/p&gt;\\n&lt;p&gt;Disk: &lt;meter value=\\&quot;0.9\\&quot; low=\\&quot;0.5\\&quot; high=\\&quot;0.8\\&quot; optimum=\\&quot;0.2\\&quot;&gt;90%&lt;/meter&gt; 90% to&#x27;lgan&lt;/p&gt;\\n&lt;p&gt;Baho: &lt;meter value=\\&quot;4\\&quot; min=\\&quot;1\\&quot; max=\\&quot;5\\&quot; low=\\&quot;2\\&quot; high=\\&quot;4\\&quot; optimum=\\&quot;5\\&quot;&gt;4&lt;/meter&gt; 4 / 5&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-info\"><div class=\"callout-title\">progress yoki meter?</div><p><code>progress</code> — vaqt o'tishi bilan to'ladigan <strong>jarayon</strong>. <code>meter</code> — hozirgi <strong>holat</strong> o'lchovi. Disk hajmi jarayon emas — u meter.</p></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. FAQ bloki</p><div class=\"task-q\"><p>Savolni <code>&lt;details&gt;</code> ga, savol matnini esa <code>&lt;summary&gt;</code> ga o'rang.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;To&#x27;lovni qanday qilaman?&lt;/p&gt;\\n&lt;p&gt;Click, Payme yoki naqd pul orqali.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;details &gt; summary&quot;, &quot;@matn&quot;, &quot;=To&#x27;lovni qanday qilaman?&quot;], [&quot;details p&quot;, &quot;@matn&quot;, &quot;~Click&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;details&gt;\\n  &lt;summary&gt;To&#x27;lovni qanday qilaman?&lt;/summary&gt;\\n  &lt;p&gt;Click, Payme yoki naqd pul orqali.&lt;/p&gt;\\n&lt;/details&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Kurs jarayoni</p><div class=\"task-q\"><p><code>&lt;progress&gt;</code> qo'shing: 21 darsdan 14 tasi o'tilgan (<code>value=\"14\"</code>, <code>max=\"21\"</code>).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Sizning natijangiz:&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;progress&quot;, &quot;@attr:value&quot;, &quot;=14&quot;], [&quot;progress&quot;, &quot;@attr:max&quot;, &quot;=21&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Sizning natijangiz: &lt;progress value=\\&quot;14\\&quot; max=\\&quot;21\\&quot;&gt;14 / 21&lt;/progress&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Yordam markazi</p><div class=\"task-q\"><p>Sayt uchun \"Yordam\" sahifasini yasaymiz.</p><ol class=\"steps\"><li><p>Kamida uchta <code>&lt;details&gt;</code> savol-javob qo'shing, har birida <code>&lt;summary&gt;</code> bo'lsin.</p></li><li><p>Birinchi savol boshidan ochiq tursin (<code>open</code>).</p></li><li><p>Sahifa oxiriga parol kuchini ko'rsatuvchi <code>&lt;meter&gt;</code> qo'shing: <code>min=\"0\"</code>, <code>max=\"4\"</code>, <code>value=\"3\"</code>.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h2&gt;Yordam&lt;/h2&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;details &gt; summary&quot;, &quot;@soni&quot;, &quot;&gt;=3&quot;]], [[&quot;details:first-of-type&quot;, &quot;@attr:open&quot;, &quot;!yo&#x27;q&quot;]], [[&quot;meter&quot;, &quot;@attr:value&quot;, &quot;=3&quot;], [&quot;meter&quot;, &quot;@attr:max&quot;, &quot;=4&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h2&gt;Yordam&lt;/h2&gt;\\n&lt;details open&gt;\\n  &lt;summary&gt;Parolni unutdim&lt;/summary&gt;\\n  &lt;p&gt;Kirish sahifasida \\&quot;Parolni tiklash\\&quot; ni bosing.&lt;/p&gt;\\n&lt;/details&gt;\\n&lt;details&gt;\\n  &lt;summary&gt;Darslar qachon?&lt;/summary&gt;\\n  &lt;p&gt;Dars jadvali kabinetingizda.&lt;/p&gt;\\n&lt;/details&gt;\\n&lt;details&gt;\\n  &lt;summary&gt;Guruhni almashtirsam bo&#x27;ladimi?&lt;/summary&gt;\\n  &lt;p&gt;Ha, menejerga murojaat qiling.&lt;/p&gt;\\n&lt;/details&gt;\\n&lt;p&gt;Parol kuchi: &lt;meter min=\\&quot;0\\&quot; max=\\&quot;4\\&quot; value=\\&quot;3\\&quot;&gt;3 / 4&lt;/meter&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/details\" target=\"_blank\" rel=\"noopener\">details</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/summary\" target=\"_blank\" rel=\"noopener\">summary</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/dialog\" target=\"_blank\" rel=\"noopener\">dialog</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/progress\" target=\"_blank\" rel=\"noopener\">progress</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/meter\" target=\"_blank\" rel=\"noopener\">meter</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>&lt;details&gt;</code> ning doim ko'rinadigan sarlavhasi qaysi element?</p>",
+   "options": [
+    "<code>&lt;caption&gt;</code>",
+    "<code>&lt;title&gt;</code>",
+    "<code>&lt;summary&gt;</code>",
+    "<code>&lt;legend&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;details&gt;</code> boshidan ochiq turishi uchun?</p>",
+   "options": [
+    "<code>show</code> atributi",
+    "Iloji yo'q",
+    "<code>expanded</code> atributi",
+    "<code>open</code> atributi"
+   ]
+  },
+  {
+   "q": "<p>Dialog ichidagi qaysi forma yuborilganda oyna yopiladi?</p>",
+   "options": [
+    "<code>&lt;form action=\"close\"&gt;</code>",
+    "<code>&lt;form method=\"dialog\"&gt;</code>",
+    "<code>&lt;form close&gt;</code>",
+    "<code>&lt;form method=\"post\"&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Disk to'lganligini ko'rsatish uchun qaysi element mos?</p>",
+   "options": [
+    "<code>&lt;meter&gt;</code>",
+    "<code>&lt;output&gt;</code>",
+    "<code>&lt;range&gt;</code>",
+    "<code>&lt;progress&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>value</code> siz <code>&lt;progress&gt;</code> nimani ko'rsatadi?</p>",
+   "options": [
+    "Xato",
+    "0% jarayon",
+    "100% jarayon",
+    "Noaniq jarayon (qancha qolgani noma'lum)"
+   ]
+  }
+ ],
+ "source": "18-interaktiv-elementlar"
+}

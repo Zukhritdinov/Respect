@@ -1,0 +1,56 @@
+{
+ "id": "6.13",
+ "topic": 6,
+ "title": "Obyektlar massivi",
+ "html": "<div class=\"theory\"><p>Eng ko'p ishlatiladigan tuzilma — <b>obyektlar massivi</b>: masalan, foydalanuvchilar ro'yxati, mahsulotlar ro'yxati. Massiv <code>for-of</code> bilan aylaniladi, har bir obyekt xususiyatlari nuqta orqali olinadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Foydalanuvchilar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> users = [\n  {name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">20</span>},\n  {name: <span class=\"s\">'Vali'</span>, age: <span class=\"n\">25</span>},\n];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> user <span class=\"k\">of</span> users) {\n  console.log(user.name + <span class=\"s\">' — '</span> + user.age);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let users = [\\n  {name: &#x27;Ali&#x27;, age: 20},\\n  {name: &#x27;Vali&#x27;, age: 25},\\n];\\nfor (let user of users) {\\n  console.log(user.name + &#x27; — &#x27; + user.age);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har bir xodim ma'lumotini <code>ism - maosh</code> ko'rinishida chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'name1'</span>, salary: <span class=\"n\">300</span>},\n  {name: <span class=\"s\">'name2'</span>, salary: <span class=\"n\">400</span>},\n  {name: <span class=\"s\">'name3'</span>, salary: <span class=\"n\">500</span>},\n];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  console.log(emp.name + <span class=\"s\">' - '</span> + emp.salary);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;name1&#x27;, salary: 300},\\n  {name: &#x27;name2&#x27;, salary: 400},\\n  {name: &#x27;name3&#x27;, salary: 500},\\n];\\nfor (let emp of employees) {\\n  console.log(emp.name + &#x27; - &#x27; + emp.salary);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Barcha xodimlar maoshlari yig'indisini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'name1'</span>, salary: <span class=\"n\">300</span>},\n  {name: <span class=\"s\">'name2'</span>, salary: <span class=\"n\">400</span>},\n  {name: <span class=\"s\">'name3'</span>, salary: <span class=\"n\">500</span>},\n];\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  sum += emp.salary;\n}\nconsole.log(sum);  <span class=\"c\">// 1200</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;name1&#x27;, salary: 300},\\n  {name: &#x27;name2&#x27;, salary: 400},\\n  {name: &#x27;name3&#x27;, salary: 500},\\n];\\nlet sum = 0;\\nfor (let emp of employees) {\\n  sum += emp.salary;\\n}\\nconsole.log(sum);  // 1200&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Yoshi 30 va undan katta xodimlar maoshlari yig'indisini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'name1'</span>, salary: <span class=\"n\">300</span>, age: <span class=\"n\">28</span>},\n  {name: <span class=\"s\">'name2'</span>, salary: <span class=\"n\">400</span>, age: <span class=\"n\">29</span>},\n  {name: <span class=\"s\">'name3'</span>, salary: <span class=\"n\">500</span>, age: <span class=\"n\">30</span>},\n  {name: <span class=\"s\">'name4'</span>, salary: <span class=\"n\">600</span>, age: <span class=\"n\">31</span>},\n  {name: <span class=\"s\">'name5'</span>, salary: <span class=\"n\">700</span>, age: <span class=\"n\">32</span>},\n];\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  <span class=\"k\">if</span> (emp.age &gt;= <span class=\"n\">30</span>) {\n    sum += emp.salary;\n  }\n}\nconsole.log(sum);  <span class=\"c\">// 1800</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;name1&#x27;, salary: 300, age: 28},\\n  {name: &#x27;name2&#x27;, salary: 400, age: 29},\\n  {name: &#x27;name3&#x27;, salary: 500, age: 30},\\n  {name: &#x27;name4&#x27;, salary: 600, age: 31},\\n  {name: &#x27;name5&#x27;, salary: 700, age: 32},\\n];\\nlet sum = 0;\\nfor (let emp of employees) {\\n  if (emp.age &gt;= 30) {\\n    sum += emp.salary;\\n  }\\n}\\nconsole.log(sum);  // 1800&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Eng ko'p ishlatiladigan tuzilmalardan biri?",
+   "options": [
+    "Bo'sh obyekt",
+    "Uch o'lchovli massiv",
+    "Satrlar obyekti",
+    "Obyektlar massivi"
+   ]
+  },
+  {
+   "q": "<code>for (let u of users) console.log(u.name);</code> — <code>u</code> nima?",
+   "options": [
+    "Ism satri",
+    "Kalit nomi",
+    "Indeks",
+    "Navbatdagi obyekt"
+   ]
+  },
+  {
+   "q": "Maoshlar 300, 400, 500 bo'lsa yig'indi?",
+   "options": [
+    "1000",
+    "1200",
+    "900",
+    "500"
+   ]
+  },
+  {
+   "q": "Yoshi 30 dan katta xodimlarni ajratish uchun nima kerak?",
+   "options": [
+    "Ikkinchi massiv",
+    "Sikl ichida <code>if (emp.age &gt;= 30)</code>",
+    "<code>users.age</code>",
+    "<code>for-in</code>"
+   ]
+  },
+  {
+   "q": "<code>users[1].name</code> nimani beradi?",
+   "options": [
+    "Xato",
+    "Birinchi foydalanuvchi ismini",
+    "Ikkinchi foydalanuvchi ismini",
+    "Hamma ismlarni"
+   ]
+  }
+ ],
+ "source_n": 181
+}

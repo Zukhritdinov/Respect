@@ -1,0 +1,74 @@
+{
+ "id": "27.1",
+ "topic": 27,
+ "title": "Dekorator nima?",
+ "html": "<p>Siz <code>@property</code>, <code>@dataclass</code>, <code>@lru_cache</code> larni ishlatdingiz. <code>@</code> nima qiladi? <b>Dekorator</b> — funksiyani olib, uning <b>o'zini o'zgartirmasdan</b> atrofiga qo'shimcha ish qo'shadigan funksiya.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sovg'a qutisi: ichidagi narsa o'sha-o'sha, ustiga chiroyli qog'oz o'raladi. Qog'oz — dekorator.</div>\n<p>Buning uchun uch narsani bilamiz: funksiya — qiymat (13.1), funksiya funksiyani qaytara oladi va eslab qoladi (14.2), <code>*args, **kwargs</code> (13.3). Ularni birlashtiramiz:</p>\n<pre><span class=\"k\">def</span> jurnal(f):\n    <span class=\"k\">def</span> orovchi(*args, **kwargs):\n        <span class=\"t\">print</span>(<span class=\"s\">f\"-&gt; {f.__name__}{args}\"</span>)\n        natija = f(*args, **kwargs)\n        <span class=\"t\">print</span>(<span class=\"s\">f\"&lt;- {natija}\"</span>)\n        <span class=\"k\">return</span> natija\n\n    <span class=\"k\">return</span> orovchi\n\n\n<span class=\"k\">def</span> qosh(a, b):\n    <span class=\"k\">return</span> a + b\n\n\nqosh = jurnal(qosh)\nqosh(2, 3)\n\n\n@jurnal\n<span class=\"k\">def</span> kopaytir(a, b):\n    <span class=\"k\">return</span> a * b\n\n\n<span class=\"t\">print</span>(kopaytir(4, 5))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> jurnal(f):</code></td><td>Dekorator funksiyani argument qilib oladi.</td></tr><tr><td>2</td><td><code><span class=\"k\">def</span> orovchi(*args, **kwargs):</code></td><td>Har qanday argumentni qabul qiladigan o'rovchi funksiya.</td></tr><tr><td>4</td><td><code>natija = f(*args, **kwargs)</code></td><td>Asl funksiya <b>shu yerda</b> chaqiriladi. Oldidan va keyin istagan ishni qilamiz.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> natija</code></td><td>Natijani qaytarishni unutmang — aks holda o'ralgan funksiya <code>None</code> qaytaradi!</td></tr><tr><td>15</td><td><code>qosh = jurnal(qosh)</code></td><td>Eski nomga o'ralgan variantni bog'ladik.</td></tr><tr><td>19</td><td><code>@jurnal</code></td><td><code>@jurnal</code> — aynan <code>kopaytir = jurnal(kopaytir)</code> ning qisqa yozilishi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-&gt; qosh(2, 3)\n&lt;- 5\n-&gt; kopaytir(4, 5)\n&lt;- 20\n20</pre></details>\n<h2>functools.wraps</h2>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> wraps\n\n\n<span class=\"k\">def</span> oddiy(f):\n    <span class=\"k\">def</span> orovchi(*a, **k):\n        <span class=\"k\">return</span> f(*a, **k)\n\n    <span class=\"k\">return</span> orovchi\n\n\n<span class=\"k\">def</span> togri(f):\n    @wraps(f)\n    <span class=\"k\">def</span> orovchi(*a, **k):\n        <span class=\"k\">return</span> f(*a, **k)\n\n    <span class=\"k\">return</span> orovchi\n\n\n@oddiy\n<span class=\"k\">def</span> salom():\n    <span class=\"s\">\"\"\"Salom beradi.\"\"\"</span>\n\n\n@togri\n<span class=\"k\">def</span> xayr():\n    <span class=\"s\">\"\"\"Xayrlashadi.\"\"\"</span>\n\n\n<span class=\"t\">print</span>(salom.<span class=\"t\">__name__</span>, salom.<span class=\"t\">__doc__</span>)\n<span class=\"t\">print</span>(xayr.<span class=\"t\">__name__</span>, xayr.<span class=\"t\">__doc__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>@wraps(f)</code></td><td><code>wraps</code> asl funksiyaning nomi, hujjati va izohlarini ko'chiradi. <b>Har doim</b> yozing.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(salom.<span class=\"t\">__name__</span>, salom.<span class=\"t\">__doc__</span>)</code></td><td>Busiz nom yo'qoldi: xato matnlari va <code>help</code> chalkashadi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(xayr.<span class=\"t\">__name__</span>, xayr.<span class=\"t\">__doc__</span>)</code></td><td><code>wraps</code> bilan nom ham, hujjat ham joyida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">orovchi None\nxayr Xayrlashadi.</pre></details>\n<h2>Amaliy: vaqt o'lchash</h2>\n<pre><span class=\"k\">import</span> time\n<span class=\"k\">from</span> functools <span class=\"k\">import</span> wraps\n\n\n<span class=\"k\">def</span> vaqt(f):\n    @wraps(f)\n    <span class=\"k\">def</span> orovchi(*args, **kwargs):\n        boshi = time.perf_counter()\n        <span class=\"k\">try</span>:\n            <span class=\"k\">return</span> f(*args, **kwargs)\n        <span class=\"k\">finally</span>:\n            orovchi.sekund = time.perf_counter() - boshi\n\n    <span class=\"k\">return</span> orovchi\n\n\n@vaqt\n<span class=\"k\">def</span> sekin(n):\n    time.sleep(n)\n    <span class=\"k\">return</span> <span class=\"s\">\"tayyor\"</span>\n\n\n<span class=\"t\">print</span>(sekin(0.05), 0.04 &lt; sekin.sekund &lt; 0.5)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">finally</span>:</code></td><td><code>finally</code> — xato bo'lsa ham vaqt yozilsin (17.2).</td></tr><tr><td>12</td><td><code>orovchi.sekund = time.perf_counter() - boshi</code></td><td>Funksiya ham obyekt: unga atribut qo'shsa bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tayyor True</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Dekorator — funksiyani o'rab, yangi funksiya qaytaradigan funksiya.</li><li><code>@d</code> = <code>f = d(f)</code>.</li><li><code>@wraps(f)</code> doim; natijani <code>return</code> qiling.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>@jurnal</code> yozuvi nimaga teng: <code>f = ____</code>"
+  },
+  {
+   "q": "Asl nom va hujjatni saqlovchi dekorator (<code>functools</code>)?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> ikki(f):\n    <span class=\"k\">def</span> o(x): <span class=\"k\">return</span> f(x) * 2\n    <span class=\"k\">return</span> o\n@ikki\n<span class=\"k\">def</span> g(x): <span class=\"k\">return</span> x + 1\n<span class=\"t\">print</span>(g(4))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Dekorator nima oladi va qaytaradi?",
+   "options": [
+    "Son olib, son",
+    "Funksiya olib, funksiya qaytaradi",
+    "Klass olib, None",
+    "Matn"
+   ]
+  },
+  {
+   "q": "<code>@d</code> qachon bajariladi?",
+   "options": [
+    "Dastur oxirida",
+    "Hech qachon",
+    "Har chaqiruvda",
+    "Funksiya e'lon qilinganda"
+   ]
+  },
+  {
+   "q": "O'rovchi <code>return</code> qilmasa?",
+   "options": [
+    "Xato",
+    "Natija None bo'ladi",
+    "Ikki marta",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>wraps</code> bo'lmasa?",
+   "options": [
+    "Xato",
+    "Ishlamaydi",
+    "Nom va hujjat yo'qoladi",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "<code>*args, **kwargs</code> nega kerak?",
+   "options": [
+    "Tezlik",
+    "Har qanday funksiyani o'rash uchun",
+    "Xato uchun",
+    "Majburiy sintaksis"
+   ]
+  },
+  {
+   "q": "Dekorator asl kodni o'zgartiradimi?",
+   "options": [
+    "Ha",
+    "O'chiradi",
+    "Nusxalaydi",
+    "Yo'q, atrofiga qo'shadi"
+   ]
+  }
+ ]
+}

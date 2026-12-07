@@ -1,0 +1,56 @@
+{
+ "id": "9.3",
+ "topic": 9,
+ "title": "O'zgaruvchi nomlarining mos kelishi",
+ "html": "<div class=\"theory\"><p>Funksiya ichida global bilan bir xil nomli lokal o'zgaruvchi e'lon qilinsa, ichkarida <b>lokal</b> ishlatiladi; global o'zgarmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bir xil nom</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1</span>;\n<span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> num = <span class=\"n\">2</span>;          <span class=\"c\">// lokal — globalni yashiradi</span>\n  console.log(num);     <span class=\"c\">// 2</span>\n}\nfunc();\nconsole.log(num);       <span class=\"c\">// 1</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1;\\nfunction func() {\\n  let num = 2;          // lokal — globalni yashiradi\\n  console.log(num);     // 2\\n}\\nfunc();\\nconsole.log(num);       // 1&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1</span>;\n<span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> num = <span class=\"n\">2</span>;\n}\nfunc();\nconsole.log(num);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1;\\nfunction func() {\\n  let num = 2;\\n}\\nfunc();\\nconsole.log(num);&quot;}\"></div>\n</div>\n<div class=\"note\"><code>1</code> — ichkaridagi num alohida o'zgaruvchi.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichkarida global nomli lokal <code>let</code> e'lon qilinsa, ichkarida qaysi ishlatiladi?",
+   "options": [
+    "Ikkalasi",
+    "Xato",
+    "Lokal",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>let num = 1; function f() { let num = 2; console.log(num); } f();</code>?",
+   "options": [
+    "2",
+    "<code>undefined</code>",
+    "Xato",
+    "1"
+   ]
+  },
+  {
+   "q": "Shundan keyin <code>console.log(num)</code> tashqarida?",
+   "options": [
+    "<code>undefined</code>",
+    "1",
+    "Xato",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>let num = 1; function f() { let num = 2; } f(); console.log(num);</code>?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Bunday yashirish nega chalkashtirishi mumkin?",
+   "options": [
+    "Kod ishlamay qoladi",
+    "JS uni taqiqlaydi",
+    "Bir nom ikki xil o'zgaruvchini bildiradi",
+    "Global o'chib ketadi"
+   ]
+  }
+ ],
+ "source_n": 219
+}

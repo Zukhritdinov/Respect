@@ -1,0 +1,86 @@
+{
+ "id": "13.1",
+ "topic": 13,
+ "title": "Funksiya yaratish va chaqirish",
+ "html": "<p>Bir xil kodni uch joyga nusxalasangiz, xatoni ham uch joyda tuzatasiz. <b>Funksiya</b> — nom berilgan kod bo'lagi: bir marta yoziladi, ko'p marta chaqiriladi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Choynak tugmasini bosasiz — u o'zi qaynatadi. Har safar \"suvni isit, haroratni o'lcha, o'chir\" demaysiz. Tugma — funksiya nomi.</div>\n<pre><span class=\"k\">def</span> salomlash(ism):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"Salom, {ism}!\"</span>)\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"Dastur boshlandi\"</span>)\nsalomlash(<span class=\"s\">\"Lola\"</span>)\nsalomlash(<span class=\"s\">\"Jasur\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> salomlash(ism):</code></td><td><code>def</code> — \"aniqla\". <code>ism</code> — <b>parametr</b>: keyin keladigan qiymatning nomi. Bu qator funksiyani <b>yaratadi</b>, lekin tanasini bajarmaydi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"Salom, {ism}!\"</span>)</code></td><td>Tana surib yoziladi. U faqat chaqirilganda bajariladi.</td></tr><tr><td>6</td><td><code>salomlash(<span class=\"s\">\"Lola\"</span>)</code></td><td>Chaqiruv. <code>\"Lola\"</code> — <b>argument</b>: parametrga beriladigan haqiqiy qiymat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Dastur boshlandi\nSalom, Lola!\nSalom, Jasur!</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Qavssiz <code>salomlash</code> — funksiyaning o'zi, chaqiruv emas: hech narsa bajarilmaydi va xato ham chiqmaydi. Chaqirish uchun <b>qavs</b> shart.</div>\n<h2>return — natijani qaytarish</h2>\n<p><code>print</code> faqat ekranga chiqaradi. Natijani hisob-kitobda ishlatish uchun funksiya uni <b>qaytarishi</b> kerak. Farqini ko'ring:</p>\n<pre><span class=\"k\">def</span> chiqaradi(x):\n    <span class=\"t\">print</span>(x * 2)\n\n\n<span class=\"k\">def</span> qaytaradi(x):\n    <span class=\"k\">return</span> x * 2\n\n\na = chiqaradi(5)\nb = qaytaradi(5)\n<span class=\"t\">print</span>(a, b)\n<span class=\"t\">print</span>(qaytaradi(3) + qaytaradi(4))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(x * 2)</code></td><td>Ekranga chiqdi, lekin hech narsa qaytmadi.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> x * 2</code></td><td><code>return</code> qiymatni chaqirgan joyga beradi: <code>qaytaradi(5)</code> o'rnida 10 paydo bo'ladi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(a, b)</code></td><td><code>return</code> siz funksiya <code>None</code> qaytaradi — <code>a</code> da <code>None</code>.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(qaytaradi(3) + qaytaradi(4))</code></td><td>Qaytgan qiymatlar bilan hisoblash mumkin. <code>chiqaradi(3) + ...</code> esa xato berardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10\nNone 10\n14</pre></details>\n<h2>return funksiyani darhol tugatadi</h2>\n<pre><span class=\"k\">def</span> baho(ball):\n    <span class=\"k\">if</span> ball &gt;= 86:\n        <span class=\"k\">return</span> 5\n    <span class=\"k\">if</span> ball &gt;= 71:\n        <span class=\"k\">return</span> 4\n    <span class=\"k\">return</span> 3\n\n\n<span class=\"k\">def</span> topish(sonlar, kerak):\n    <span class=\"k\">for</span> i, s <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(sonlar):\n        <span class=\"k\">if</span> s == kerak:\n            <span class=\"k\">return</span> i\n    <span class=\"k\">return</span> <span class=\"k\">None</span>\n\n\n<span class=\"t\">print</span>(baho(90), baho(75), baho(40))\n<span class=\"t\">print</span>(topish([4, 8, 15], 8), topish([4, 8], 99))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">return</span> 5</code></td><td>Shart bajarilsa, funksiya shu yerda tugaydi. Shuning uchun <code>elif</code> va <code>else</code> ham shart emas.</td></tr><tr><td>12</td><td><code><span class=\"k\">return</span> i</code></td><td><code>return</code> siklni ham to'xtatadi — 7.4 dagi bayroq usulidan ancha oson.</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> <span class=\"k\">None</span></code></td><td>Sikl hech narsa topmasa, shu yerga yetadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5 4 3\n1 None</pre></details>\n<h2>Funksiya ham qiymat</h2>\n<pre><span class=\"k\">def</span> ikki(x):\n    <span class=\"k\">return</span> x * 2\n\n\nboshqa_nom = ikki\namallar = {<span class=\"s\">\"ikkilash\"</span>: ikki, <span class=\"s\">\"uzunlik\"</span>: <span class=\"t\">len</span>}\n<span class=\"t\">print</span>(boshqa_nom(4), amallar[<span class=\"s\">\"ikkilash\"</span>](10), amallar[<span class=\"s\">\"uzunlik\"</span>](<span class=\"s\">\"salom\"</span>))\n<span class=\"t\">print</span>(ikki(<span class=\"s\">\"ha\"</span>), ikki([1, 2]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>boshqa_nom = ikki</code></td><td>Qavssiz — funksiyaning o'zi. Unga ikkinchi nom berdik (2.1 dagidek).</td></tr><tr><td>6</td><td><code>amallar = {<span class=\"s\">\"ikkilash\"</span>: ikki, <span class=\"s\">\"uzunlik\"</span>: <span class=\"t\">len</span>}</code></td><td>Lug'atga ham solsa bo'ladi: nom → funksiya. <code>key=len</code> (8.3) ham shu sabab ishlaydi.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(ikki(<span class=\"s\">\"ha\"</span>), ikki([1, 2]))</code></td><td><code>*</code> matn va ro'yxat uchun ham bor, demak funksiyamiz ham ular bilan ishlaydi. Turini tekshirmadik — bu Python uslubi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8 20 5\nhaha [1, 2, 1, 2]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>def nom(parametr):</code> yaratadi, <code>nom(argument)</code> chaqiradi.</li><li><code>return</code> natija qaytaradi va funksiyani tugatadi; yo'q bo'lsa — <code>None</code>.</li><li>Funksiya — qiymat: nomlash, ro'yxatga solish, argument qilish mumkin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(x):\n    <span class=\"k\">return</span> x + 1\n<span class=\"t\">print</span>(f(4))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(x):\n    x + 1\n<span class=\"t\">print</span>(f(4))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f():\n    <span class=\"k\">return</span> 1\n    <span class=\"k\">return</span> 2\n<span class=\"t\">print</span>(f())</pre>"
+  },
+  {
+   "q": "Funksiya natijasini qaytaruvchi kalit so'z?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def</code> qatori nima qiladi?",
+   "options": [
+    "Import qiladi",
+    "Tanani bajaradi",
+    "Funksiyani yaratadi",
+    "Chaqiradi"
+   ]
+  },
+  {
+   "q": "<code>return</code> siz funksiya nima qaytaradi?",
+   "options": [
+    "\"\"",
+    "None",
+    "0",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>f</code> (qavssiz) yozilsa?",
+   "options": [
+    "Bajarilmaydi",
+    "Chaqiriladi",
+    "None",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Parametr va argument farqi?",
+   "options": [
+    "Argument — tur",
+    "Farqi yo'q",
+    "Teskarisi",
+    "Parametr — nom, argument — qiymat"
+   ]
+  },
+  {
+   "q": "<code>return</code> dan keyingi qator?",
+   "options": [
+    "Bajarilmaydi",
+    "Ikki marta",
+    "Xato",
+    "Bajariladi"
+   ]
+  },
+  {
+   "q": "Sikl ichidagi <code>return</code>?",
+   "options": [
+    "Keyingi aylanishga o'tadi",
+    "Faqat siklni",
+    "Sikl va funksiyani tugatadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>g = f</code> dan keyin <code>g(3)</code>?",
+   "options": [
+    "f ni o'chiradi",
+    "Xato",
+    "f(3) bilan bir xil",
+    "None"
+   ]
+  }
+ ]
+}

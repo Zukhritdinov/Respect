@@ -1,0 +1,56 @@
+{
+ "id": "18.11",
+ "topic": 18,
+ "title": "Obyektlar uchun standart qiymatlar",
+ "html": "<div class=\"theory\"><p>Xususiyat bo'lmasa standart qiymat: <code>let {color = 'black'} = obj;</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Standart qiymat</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {width: <span class=\"n\">400</span>};\n<span class=\"k\">let</span> {width, color = <span class=\"s\">'black'</span>} = options;\nconsole.log(width, color);    <span class=\"c\">// 400 'black'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {width: 400};\\nlet {width, color = &#x27;black&#x27;} = options;\\nconsole.log(width, color);    // 400 &#x27;black&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>{width: 400, height: 500}</code> obyektidan <code>color</code> ni ham oling; bo'lmasa <code>'red'</code> bo'lsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {width: <span class=\"n\">400</span>, height: <span class=\"n\">500</span>};\n<span class=\"k\">let</span> {width, height, color = <span class=\"s\">'red'</span>} = options;\nconsole.log(width, height, color);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {width: 400, height: 500};\\nlet {width, height, color = &#x27;red&#x27;} = options;\\nconsole.log(width, height, color);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Obyektda standart qiymat?",
+   "options": [
+    "<code>let {color = 'black'} = obj;</code>",
+    "<code>let {color || 'black'} = obj;</code>",
+    "<code>let {'black' = color} = obj;</code>",
+    "<code>let {color: 'black'} = obj;</code>"
+   ]
+  },
+  {
+   "q": "<code>let {width, color = 'black'} = {width: 400};</code> — color?",
+   "options": [
+    "Xato",
+    "<code>'black'</code>",
+    "400",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "<code>let {color = 'red'} = {color: 'blue'};</code> — color?",
+   "options": [
+    "<code>'red'</code>",
+    "Xato",
+    "<code>undefined</code>",
+    "<code>'blue'</code>"
+   ]
+  },
+  {
+   "q": "<code>let {a = 1} = {a: null};</code> — a?",
+   "options": [
+    "1",
+    "Xato",
+    "<code>null</code>",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "<code>{width: 400, height: 500}</code> dan <code>color = 'red'</code> bilan — <code>[width, height, color]</code>?",
+   "options": [
+    "400, 500, 'red'",
+    "400, 500, undefined",
+    "Xato",
+    "'red', 400, 500"
+   ]
+  }
+ ],
+ "source_n": 308
+}

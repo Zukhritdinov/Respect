@@ -1,0 +1,56 @@
+{
+ "id": "33.7",
+ "topic": 33,
+ "title": "Standart parametrlar",
+ "html": "<div class=\"theory\"><p>Sozlamalarga standart qiymat berish uchun obyekt destrukturizatsiyasi va standart qiymatlardan foydalanamiz: <code>function m({step = 1, start = 0} = {})</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Standart sozlamalar</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"a\"</span><span class=\"k\">&gt;</span>a<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span> <span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span><span class=\"k\">&gt;</span>b<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> counter({selector, start = <span class=\"n\">0</span>, step = <span class=\"n\">1</span>}) {\n  <span class=\"k\">let</span> count = start;\n  <span class=\"k\">let</span> btn = document.querySelector(selector);\n  btn.textContent = count;\n  btn.addEventListener(<span class=\"s\">'click'</span>, () =&gt; btn.textContent = count += step);\n}\ncounter({selector: <span class=\"s\">'#a'</span>});                    <span class=\"c\">// 0, 1, 2...</span>\ncounter({selector: <span class=\"s\">'#b'</span>, start: <span class=\"n\">10</span>, step: <span class=\"n\">10</span>}); <span class=\"c\">// 10, 20, 30...</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button id=\\&quot;a\\&quot;&gt;a&lt;/button&gt; &lt;button id=\\&quot;b\\&quot;&gt;b&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function counter({selector, start = 0, step = 1}) {\\n  let count = start;\\n  let btn = document.querySelector(selector);\\n  btn.textContent = count;\\n  btn.addEventListener(&#x27;click&#x27;, () =&gt; btn.textContent = count += step);\\n}\\ncounter({selector: &#x27;#a&#x27;});                    // 0, 1, 2...\\ncounter({selector: &#x27;#b&#x27;, start: 10, step: 10}); // 10, 20, 30...&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Oldingi colorizer moduliga standart ranglar (<code>['red', 'green']</code>) qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"width:100px;height:50px;border:1px solid\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> colorizer({selector, colors = [<span class=\"s\">'red'</span>, <span class=\"s\">'green'</span>]}) {\n  <span class=\"k\">let</span> elem = document.querySelector(selector);\n  <span class=\"k\">let</span> i = <span class=\"n\">0</span>;\n  elem.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">this</span>.style.background = colors[i];\n    i = (i + <span class=\"n\">1</span>) % colors.length;\n  });\n}\ncolorizer({selector: <span class=\"s\">'#box'</span>});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot; style=\\&quot;width:100px;height:50px;border:1px solid\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function colorizer({selector, colors = [&#x27;red&#x27;, &#x27;green&#x27;]}) {\\n  let elem = document.querySelector(selector);\\n  let i = 0;\\n  elem.addEventListener(&#x27;click&#x27;, function() {\\n    this.style.background = colors[i];\\n    i = (i + 1) % colors.length;\\n  });\\n}\\ncolorizer({selector: &#x27;#box&#x27;});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>function m({step = 1} = {})</code> da <code>m({})</code> — step?",
+   "options": [
+    "0",
+    "1",
+    "Xato",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>m()</code> (argumentsiz) — <code>= {}</code> bo'lmasa?",
+   "options": [
+    "step = 1",
+    "Xato (undefined ni destrukturizatsiya qilib bo'lmaydi)",
+    "Hech narsa",
+    "step = undefined"
+   ]
+  },
+  {
+   "q": "<code>m({step: 5})</code> — step?",
+   "options": [
+    "undefined",
+    "5",
+    "1",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>m({step: undefined})</code> — step?",
+   "options": [
+    "1",
+    "Xato",
+    "undefined",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>m({step: null})</code> — step?",
+   "options": [
+    "0",
+    "Xato",
+    "null",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 502
+}

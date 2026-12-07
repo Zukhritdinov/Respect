@@ -1,0 +1,77 @@
+{
+ "id": "39.1",
+ "topic": 39,
+ "title": "JWT nima: o'qiladigan, lekin soxtalashtirib bo'lmaydigan token",
+ "html": "<p>38-mavzudagi <code>hali-soxta-aziz</code> tokenini har kim yasay olardi. Ikki yechim bor: tasodifiy token yaratib, uni bazada saqlash yoki tokenni <b>imzolash</b>. JWT (JSON Web Token) — ikkinchi yo'l: token ichida ma'lumot (kim, qachongacha) yoziladi va server faqat o'zi biladigan <b>maxfiy kalit</b> bilan imzolanadi. Kalitni bilmagan odam tokendagi bitta harfni ham o'zgartira olmaydi — imzo mos kelmay qoladi. Python'da JWT bilan <code>PyJWT</code> kutubxonasi ishlaydi (<code>pip install pyjwt</code>):</p>\n<pre><span class=\"k\">import</span> base64\n<span class=\"k\">import</span> json\n\n<span class=\"k\">import</span> jwt\n\nKALIT = <span class=\"s\">\"bu-faqat-misol-uchun-kalit-32-baytdan-uzun\"</span>\n\ntoken = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"rol\"</span>: <span class=\"s\">\"talaba\"</span>}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)\n<span class=\"t\">print</span>(token.count(<span class=\"s\">\".\"</span>), <span class=\"s\">\"ta nuqta, 3 qism\"</span>)\n\nsarlavha, yuk, imzo = token.split(<span class=\"s\">\".\"</span>)\n<span class=\"t\">print</span>(base64.urlsafe_b64decode(yuk + <span class=\"s\">\"==\"</span>).decode())\n\n<span class=\"t\">print</span>(jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>token = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"rol\"</span>: <span class=\"s\">\"talaba\"</span>}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)</code></td><td><code>jwt.encode</code> — lug'atni (\"yuk\", payload) tokenga aylantiradi va <code>HS256</code> algoritmi bilan imzolaydi. <code>sub</code> (subject) — standart kalit: token kimga tegishli.</td></tr><tr><td>11</td><td><code>sarlavha, yuk, imzo = token.split(<span class=\"s\">\".\"</span>)</code></td><td>Token uch qismdan iborat: sarlavha (algoritm), yuk (ma'lumot) va imzo — nuqta bilan ajratilgan.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(base64.urlsafe_b64decode(yuk + <span class=\"s\">\"==\"</span>).decode())</code></td><td>Diqqat: yuk <b>shifrlanmagan</b>, faqat base64 bilan kodlangan. Uni kalitsiz har kim o'qiy oladi — tokenga parol yoki maxfiy ma'lumot yozmang!</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>]))</code></td><td><code>jwt.decode</code> — imzoni tekshiradi va yukni qaytaradi. <code>algorithms</code> ro'yxati majburiy: server faqat o'zi kutgan algoritmni qabul qilishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 ta nuqta, 3 qism\n{\"sub\":\"aziz\",\"rol\":\"talaba\"}\n{'sub': 'aziz', 'rol': 'talaba'}</pre></details>\n<p>JWT'ning kuchi — tekshiruvda. Kimdir tokendagi yukni o'zgartirsa (<code>talaba</code> → <code>admin</code>), yoki tokenning muddati o'tgan bo'lsa, <code>decode</code> xato ko'taradi:</p>\n<pre><span class=\"k\">import</span> base64\n<span class=\"k\">import</span> json\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timedelta, timezone\n\n<span class=\"k\">import</span> jwt\n\nKALIT = <span class=\"s\">\"bu-faqat-misol-uchun-kalit-32-baytdan-uzun\"</span>\ntoken = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"rol\"</span>: <span class=\"s\">\"talaba\"</span>}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)\n\nsarlavha, yuk, imzo = token.split(<span class=\"s\">\".\"</span>)\nsoxta_yuk = base64.urlsafe_b64encode(json.dumps({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"rol\"</span>: <span class=\"s\">\"admin\"</span>}).encode()).decode().rstrip(<span class=\"s\">\"=\"</span>)\n<span class=\"k\">try</span>:\n    jwt.decode(<span class=\"s\">f\"{sarlavha}.{soxta_yuk}.{imzo}\"</span>, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>])\n<span class=\"k\">except</span> jwt.InvalidTokenError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"1)\"</span>, <span class=\"t\">type</span>(e).<span class=\"t\">__name__</span>)\n\n<span class=\"k\">try</span>:\n    jwt.decode(token, <span class=\"s\">\"boshqa-kalit-ham-32-baytdan-uzun-bolsin!\"</span>, algorithms=[<span class=\"s\">\"HS256\"</span>])\n<span class=\"k\">except</span> jwt.InvalidTokenError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"2)\"</span>, <span class=\"t\">type</span>(e).<span class=\"t\">__name__</span>)\n\neski = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) - timedelta(minutes=1)}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)\n<span class=\"k\">try</span>:\n    jwt.decode(eski, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>])\n<span class=\"k\">except</span> jwt.InvalidTokenError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"3)\"</span>, <span class=\"t\">type</span>(e).<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>soxta_yuk = base64.urlsafe_b64encode(json.dumps({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"rol\"</span>: <span class=\"s\">\"admin\"</span>}).encode()).decode().rstrip(<span class=\"s\">\"=\"</span>)</code></td><td>Hujumchi yukni o'zgartiradi: <code>rol</code> endi <code>admin</code>. Sarlavha va eski imzo o'sha-o'sha.</td></tr><tr><td>14</td><td><code><span class=\"k\">except</span> jwt.InvalidTokenError <span class=\"k\">as</span> e:</code></td><td>Imzo yangi yukka mos emas — token rad etildi. Barcha JWT xatolari <code>jwt.InvalidTokenError</code> dan meros oladi, shuning uchun bitta <code>except</code> yetarli.</td></tr><tr><td>18</td><td><code>jwt.decode(token, <span class=\"s\">\"boshqa-kalit-ham-32-baytdan-uzun-bolsin!\"</span>, algorithms=[<span class=\"s\">\"HS256\"</span>])</code></td><td>Boshqa kalit bilan tekshirish — ham imzo xatosi. Kalit qancha maxfiy bo'lsa, tizim shuncha xavfsiz.</td></tr><tr><td>22</td><td><code>eski = jwt.encode({<span class=\"s\">\"sub\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) - timedelta(minutes=1)}, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)</code></td><td><code>exp</code> (expiration) — standart kalit: token amal qilish muddati. <code>decode</code> uni o'zi tekshiradi.</td></tr><tr><td>25</td><td><code><span class=\"k\">except</span> jwt.InvalidTokenError <span class=\"k\">as</span> e:</code></td><td>Muddati o'tgan token — <code>ExpiredSignatureError</code>. Shuning uchun tokenlar qisqa muddatli bo'ladi (masalan, 30 daqiqa).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1) InvalidSignatureError\n2) InvalidSignatureError\n3) ExpiredSignatureError</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Maxfiy kalitni kodga yozmang va GitHub'ga yuklamang. U muhit o'zgaruvchisida (<code>.env</code>, <code>pydantic-settings</code>) saqlanadi va kamida 32 bayt tasodifiy bo'lishi kerak: <code>python -c \"import secrets; print(secrets.token_hex(32))\"</code>. Qisqa kalit bilan PyJWT ogohlantirish beradi — bunday kalitni kuch bilan topish oson.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"39.1\"><div class=\"card\"><b>🧪 JWT yasash va tekshirish (brauzerda, HS256):</b>\nsub: <input id=\"s6s\" value=\"johndoe\" style=\"width:100px\" oninput=\"sc4()\"> muddat (daqiqa): <input id=\"s6e\" type=\"number\" value=\"30\" style=\"width:60px\" oninput=\"sc4()\"> SECRET_KEY: <input id=\"s6k\" value=\"my-secret\" style=\"width:130px\" oninput=\"sc4()\">\n<label><input type=\"checkbox\" id=\"s6t\" onchange=\"sc4()\"> payload'ni o'zgartirish (hujum!)</label> tekshiruv kaliti: <input id=\"s6v\" value=\"my-secret\" style=\"width:110px\" oninput=\"sc4()\">\n<pre id=\"s6o\" style=\"min-height:190px;white-space:pre-wrap;word-break:break-all\"></pre></div>\n<div class=\"card\"><b>🧪 Xesh tajribasi</b> (SHA-256; <i>faqat g'oyani ko'rsatish uchun</i> — real parollar uchun Argon2 kerak): parol: <input id=\"s7p\" value=\"secret\" style=\"width:130px\" oninput=\"sc5()\">\n<pre id=\"s7o\" style=\"min-height:80px;white-space:pre-wrap;word-break:break-all\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>JWT = sarlavha.yuk.imzo; yuk o'qiladi (base64), lekin imzosiz o'zgartirib bo'lmaydi.</li><li><code>jwt.encode(yuk, KALIT, algorithm=\"HS256\")</code> va <code>jwt.decode(token, KALIT, algorithms=[\"HS256\"])</code>.</li><li><code>sub</code> — kimga tegishli, <code>exp</code> — muddat; <code>decode</code> muddatni o'zi tekshiradi.</li><li>Barcha xatolar — <code>jwt.InvalidTokenError</code> (<code>ExpiredSignatureError</code>, <code>InvalidSignatureError</code>...).</li><li>Tokenga maxfiy ma'lumot yozmang; kalitni muhit o'zgaruvchisida saqlang.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "JWT necha qismdan iborat?"
+  },
+  {
+   "q": "Token egasini bildiruvchi standart JWT kaliti?"
+  },
+  {
+   "q": "Token muddatini bildiruvchi standart JWT kaliti?"
+  },
+  {
+   "q": "Barcha PyJWT tekshiruv xatolarining umumiy klassi? (<code>jwt....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JWT yuki shifrlanganmi?",
+   "options": [
+    "Ha, kalit bilan",
+    "Faqat parol shifrlanadi",
+    "Yo'q, base64 — har kim o'qiy oladi",
+    "Ha, AES bilan"
+   ]
+  },
+  {
+   "q": "Yuk o'zgartirilsa <code>decode</code>?",
+   "options": [
+    "Yangi yukni qaytaradi",
+    "Eski yukni qaytaradi",
+    "Imzo xatosi beradi",
+    "None"
+   ]
+  },
+  {
+   "q": "Muddati o'tgan token?",
+   "options": [
+    "None",
+    "ExpiredSignatureError",
+    "Qabul qilinadi",
+    "ValueError"
+   ]
+  },
+  {
+   "q": "Nega <code>algorithms=[...]</code> majburiy?",
+   "options": [
+    "Kalit uzunligi uchun",
+    "Tezlik uchun",
+    "Ixtiyoriy",
+    "Server faqat kutgan algoritmni qabul qilishi uchun"
+   ]
+  },
+  {
+   "q": "Maxfiy kalit qayerda saqlanadi?",
+   "options": [
+    "Frontendda",
+    "Tokenda",
+    "Muhit o'zgaruvchisida",
+    "Kodda"
+   ]
+  },
+  {
+   "q": "Tokenga parol yozish mumkinmi?",
+   "options": [
+    "Faqat xesh",
+    "Ha, imzolangan",
+    "Faqat HS256 da",
+    "Yo'q — yukni har kim o'qiydi"
+   ]
+  }
+ ]
+}

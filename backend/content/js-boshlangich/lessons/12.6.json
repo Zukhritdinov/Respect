@@ -1,0 +1,56 @@
+{
+ "id": "12.6",
+ "topic": 12,
+ "title": "Nozik joy: lokal o'zgaruvchi",
+ "html": "<div class=\"theory\"><p>Hisoblagich o'zgaruvchisi <b>ichki</b> funksiya ichida e'lon qilinsa, u har chaqiruvda qaytadan yaratiladi va hisoblagich ishlamaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Xato joylashuv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    <span class=\"k\">let</span> count = <span class=\"n\">0</span>;      <span class=\"c\">// har chaqiruvda yangidan 0</span>\n    count++;\n    <span class=\"k\">return</span> count;\n  };\n}\n<span class=\"k\">let</span> c = makeCounter();\nconsole.log(c(), c(), c());   <span class=\"c\">// 1 1 1</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeCounter() {\\n  return function() {\\n    let count = 0;      // har chaqiruvda yangidan 0\\n    count++;\\n    return count;\\n  };\\n}\\nlet c = makeCounter();\\nconsole.log(c(), c(), c());   // 1 1 1&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Hisoblagich har doim 1 qaytaradi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    <span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n    <span class=\"k\">return</span> ++count;\n  };\n}\n<span class=\"k\">let</span> c = makeCounter();\nconsole.log(c(), c());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeCounter() {\\n  return function() {\\n    let count = 0;\\n    return ++count;\\n  };\\n}\\nlet c = makeCounter();\\nconsole.log(c(), c());&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">let</span> count = <span class=\"n\">0</span>;              <span class=\"c\">// tashqi funksiyaga ko'chirdik</span>\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    <span class=\"k\">return</span> ++count;\n  };\n}\n<span class=\"k\">let</span> c = makeCounter();\nconsole.log(c(), c());        <span class=\"c\">// 1 2</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeCounter() {\\n  let count = 0;              // tashqi funksiyaga ko&#x27;chirdik\\n  return function() {\\n    return ++count;\\n  };\\n}\\nlet c = makeCounter();\\nconsole.log(c(), c());        // 1 2&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Hisoblagich o'zgaruvchisi ichki funksiya ichida e'lon qilinsa?",
+   "options": [
+    "Xato",
+    "Har chaqiruvda qaytadan yaratiladi, doim 1 qaytadi",
+    "To'g'ri ishlaydi",
+    "Teskari sanaydi"
+   ]
+  },
+  {
+   "q": "Ichkarida <code>let count = 0; count++; return count;</code> — <code>c(); c(); c();</code>?",
+   "options": [
+    "0, 0, 0",
+    "3, 3, 3",
+    "1, 1, 1",
+    "1, 2, 3"
+   ]
+  },
+  {
+   "q": "Tuzatish?",
+   "options": [
+    "<code>const</code> yozish",
+    "Global qilish shart",
+    "<code>let count = 0</code> ni tashqi funksiyaga ko'chirish",
+    "<code>count--</code>"
+   ]
+  },
+  {
+   "q": "<code>return ++count;</code> va <code>count++; return count;</code> farqi?",
+   "options": [
+    "Birinchisi ikki marta oshiradi",
+    "Birinchisi eski qiymatni qaytaradi",
+    "Ikkinchisi xato",
+    "Natija bir xil"
+   ]
+  },
+  {
+   "q": "<code>return count++;</code> (count 0 dan) birinchi chaqiruvda?",
+   "options": [
+    "1",
+    "Xato",
+    "0",
+    "<code>undefined</code>"
+   ]
+  }
+ ],
+ "source_n": 263
+}

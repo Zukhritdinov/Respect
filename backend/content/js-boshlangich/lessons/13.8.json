@@ -1,0 +1,56 @@
+{
+ "id": "13.8",
+ "topic": 13,
+ "title": "Himoya uchun nuqtali vergul",
+ "html": "<div class=\"theory\"><p>Ehtiyot chorasi sifatida IIFE oldiga <code>;</code> qo'yiladi: <code>;(function() {...})();</code>. Shunda oldingi kodda nuqtali vergul unutilgan bo'lsa ham xato chiqmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. ;( ... )</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>\n;(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'xavfsiz'</span>);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5\\n;(function() {\\n  console.log(&#x27;xavfsiz&#x27;);\\n})();&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">IIFE ni himoya nuqtali vergul bilan yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">;(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'ishladi'</span>);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;;(function() {\\n  console.log(&#x27;ishladi&#x27;);\\n})();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Himoya nuqtali vergul qayerga qo'yiladi?",
+   "options": [
+    "IIFE oldiga: <code>;(function(){})();</code>",
+    "Funksiya nomidan keyin",
+    "Faylning oxiriga",
+    "IIFE ichiga"
+   ]
+  },
+  {
+   "q": "<code>let a = 5 ;(function() { console.log('x'); })();</code> ishlaydimi?",
+   "options": [
+    "Faqat a ishlatilmasa",
+    "SyntaxError",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Himoya <code>;</code> qachon foydali?",
+   "options": [
+    "Faqat strelkali funksiyada",
+    "Oldingi kodda <code>;</code> unutilgan bo'lishi mumkin bo'lganda",
+    "Hech qachon",
+    "Faqat birinchi qatorda"
+   ]
+  },
+  {
+   "q": "Ortiqcha <code>;</code> zarar qiladimi?",
+   "options": [
+    "Funksiyani bekor qiladi",
+    "Kodni sekinlashtiradi",
+    "Ha, xato",
+    "Yo'q, bo'sh buyruq"
+   ]
+  },
+  {
+   "q": "<code>;(function() { return 1; })()</code> qanday turdagi funksiya?",
+   "options": [
+    "Metod",
+    "Konstruktor",
+    "Declaration",
+    "IIFE (Function Expression)"
+   ]
+  }
+ ],
+ "source_n": 272
+}

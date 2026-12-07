@@ -1,0 +1,62 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "Asinxron kod nima? Kutish vaqtidan foydalanish",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Choynakni qo'ydingiz. Bir odam choynak oldida qaynaguncha <b>qarab turadi</b>. Boshqasi shu paytda dasturxon yozadi, non kesadi; choynak ovoz berganda qaytadi. Ikkalasi ham bitta odam — farqi kutish vaqtida.</div>\n<p>Veb server vaqtining ko'p qismini <b>kutishga</b> sarflaydi: bazadan javob, boshqa API, fayl, mijozning sekin interneti. Bunday ishlar <b>I/O</b> (kirish-chiqish) ishlari deyiladi. Besh \"choynak\"ni ikki usulda qaynatib, vaqtni o'lchaymiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\nKUTISH = 0.2\n\n\n<span class=\"k\">def</span> sinxron() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5):\n        time.sleep(KUTISH)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> choynak() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">await</span> asyncio.sleep(KUTISH)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> asinxron() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">await</span> asyncio.gather(*(choynak() <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5)))\n\n\nboshi = time.perf_counter()\nsinxron()\nt1 = time.perf_counter() - boshi\n\nboshi = time.perf_counter()\nasyncio.run(asinxron())\nt2 = time.perf_counter() - boshi\n\n<span class=\"t\">print</span>(<span class=\"s\">\"sinxron kamida 1 soniya:\"</span>, t1 &gt;= 0.99)\n<span class=\"t\">print</span>(<span class=\"s\">\"asinxron yarim soniyadan kam:\"</span>, t2 &lt; 0.5)\n<span class=\"t\">print</span>(<span class=\"s\">\"asinxron kamida 2 baravar tez:\"</span>, t1 &gt; 2 * t2)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>time.sleep(KUTISH)</code></td><td>Navbat bilan: har kutishda dastur <b>to'xtab</b> turadi. 5 × 0.2 = 1 soniya.</td></tr><tr><td>13</td><td><code><span class=\"k\">await</span> asyncio.sleep(KUTISH)</code></td><td><code>await</code> — \"kutyapman, shu orada boshqa ishni bajar\".</td></tr><tr><td>17</td><td><code><span class=\"k\">await</span> asyncio.gather(*(choynak() <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5)))</code></td><td><code>gather</code> beshtasini birga boshlaydi. Hammasi bir vaqtda qaynaydi: ~0.2 soniya.</td></tr><tr><td>25</td><td><code>asyncio.run(asinxron())</code></td><td><code>asyncio.run</code> asinxron dunyoni ishga tushiradi. FastAPI'da buni server o'zi qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sinxron kamida 1 soniya: True\nasinxron yarim soniyadan kam: True\nasinxron kamida 2 baravar tez: True</pre></details>\n<p>E'tibor bering: hech narsa tezroq <b>qaynamadi</b>. Biz faqat kutish vaqtini behuda o'tkazmadik. Shuning uchun bitta server bitta oqimda minglab kutayotgan mijozga xizmat qila oladi.</p>\n<table><thead><tr><th>So'z</th><th>Ma'nosi</th></tr></thead><tbody><tr><td>Sinxron</td><td>Ish tugamaguncha keyingisiga o'tmaydi</td></tr><tr><td>Asinxron</td><td>Kutish paytida boshqa ishga o'tadi</td></tr><tr><td>I/O ishi</td><td>Vaqtning ko'pi kutish: tarmoq, baza, disk</td></tr><tr><td>CPU ishi</td><td>Vaqtning ko'pi hisoblash: rasm, video, matritsa</td></tr><tr><td>Event loop</td><td>\"Kim tayyor bo'ldi?\" deb navbatni boshqaradigan sikl</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.2\"><div class=\"card\"><b>🎬 Poyga: sinxron va asinxron</b><br>So'rovlar soni: <input type=\"range\" id=\"rn\" min=\"2\" max=\"6\" value=\"4\" oninput=\"$('#rv').textContent=this.value\"> <b id=\"rv\">4</b> <button class=\"b\" onclick=\"race()\">▶ Boshlash</button>\n<p style=\"margin:10px 0 2px\"><b>Sinxron</b> (ketma-ket) <span id=\"ta\" class=\"fb\"></span></p><div id=\"ra\"></div>\n<p style=\"margin:10px 0 2px\"><b>Asinxron</b> (kutish vaqtida boshqa ish) <span id=\"tb\" class=\"fb\"></span></p><div id=\"rb\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Asinxronlik — kutish vaqtida boshqa ish qilish.</li><li>Ishning o'zi tezlashmaydi, bekor kutish yo'qoladi.</li><li>Veb server ko'p kutadi, shuning uchun unga juda mos.</li><li>Keyingi dars: konkurentlik va parallellik.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir nechta asinxron ishni birga boshlovchi <code>asyncio</code> funksiyasi?"
+  },
+  {
+   "q": "10 ta ish, har biri 1 soniya kutadi, hammasi birga boshlandi. Taxminan necha soniya?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "I/O ishiga misol?",
+   "options": [
+    "Parolni xeshlash",
+    "Baza javobini kutish",
+    "Matritsa ko'paytirish",
+    "Rasmni siqish"
+   ]
+  },
+  {
+   "q": "Asinxronlik nimani kamaytiradi?",
+   "options": [
+    "Bekor kutishni",
+    "Xotirani",
+    "Kod hajmini",
+    "Hisoblash vaqtini"
+   ]
+  },
+  {
+   "q": "Event loop vazifasi?",
+   "options": [
+    "Faylni saqlash",
+    "Kodni tarjima qilish",
+    "Xatoni yashirish",
+    "Kim tayyor bo'lsa, shuni davom ettirish"
+   ]
+  },
+  {
+   "q": "<code>time.sleep(1)</code> 5 marta ketma-ket?",
+   "options": [
+    "0",
+    "25 soniya",
+    "~1 soniya",
+    "~5 soniya"
+   ]
+  },
+  {
+   "q": "Asinxron uchun nechta oqim (thread) shart?",
+   "options": [
+    "Har mijozga bitta",
+    "8 ta",
+    "Bitta yetadi",
+    "100 ta"
+   ]
+  }
+ ]
+}

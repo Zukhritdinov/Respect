@@ -1,0 +1,65 @@
+{
+ "id": "98.1",
+ "topic": 98,
+ "title": "Muhitga qarab va parol orqasida",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Do'kon vitrinasini yopib qo'yish: o'tkinchi ichkarini ko'rmaydi, lekin eshik <b>ochiq</b>. Hujjatni yashirish ham shunday — himoya emas, pardadan boshqa narsa emas.</div>\n<p>47-mavzuda <code>openapi_url=None</code> hujjatni butunlay o'chirishini ko'rdik. Buni kodga emas, <b>muhit o'zgaruvchisiga</b> bog'lasak, bitta kod ishlab chiqishda hujjat bilan, serverda hujjatsiz ishlaydi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings\n\n\n<span class=\"k\">class</span> Sozlamalar(BaseSettings):\n    openapi_url: <span class=\"t\">str</span> = <span class=\"s\">\"/openapi.json\"</span>\n\n\n<span class=\"k\">def</span> ilova(**muhit) -&gt; TestClient:\n    app = FastAPI(openapi_url=Sozlamalar(**muhit).openapi_url)\n\n    @app.get(<span class=\"s\">\"/kurslar\"</span>)\n    <span class=\"k\">def</span> kurslar():\n        <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>]\n\n    <span class=\"k\">return</span> TestClient(app)\n\n\n<span class=\"k\">for</span> nom, muhit <span class=\"k\">in</span> [(<span class=\"s\">\"standart\"</span>, {}), (<span class=\"s\">\"OPENAPI_URL=\"</span>, {<span class=\"s\">\"openapi_url\"</span>: <span class=\"s\">\"\"</span>}), (<span class=\"s\">\"OPENAPI_URL=/api.json\"</span>, {<span class=\"s\">\"openapi_url\"</span>: <span class=\"s\">\"/api.json\"</span>})]:\n    c = ilova(**muhit)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{nom:&lt;22}\"</span>, {yol: c.get(yol).status_code <span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/openapi.json\"</span>, <span class=\"s\">\"/api.json\"</span>, <span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/kurslar\"</span>]})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>openapi_url: <span class=\"t\">str</span> = <span class=\"s\">\"/openapi.json\"</span></code></td><td>Muhit o'zgaruvchisi <code>OPENAPI_URL</code> (78-mavzu). Misolda qiymat konstruktorga beriladi — muhitdagidek ta'sir qiladi.</td></tr><tr><td>11</td><td><code>app = FastAPI(openapi_url=Sozlamalar(**muhit).openapi_url)</code></td><td>Bo'sh matn ham <code>None</code> kabi ishlaydi — hujjat o'chadi.</td></tr><tr><td>22</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{nom:&lt;22}\"</span>, {yol: c.get(yol).status_code <span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/openapi.json\"</span>, <span class=\"s\">\"/api.json\"</span>, <span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/kurslar\"</span>]})</code></td><td>Hujjat o'chganda ham <code>/kurslar</code> 200: endpoint'lar ishlayveradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">standart               {'/openapi.json': 200, '/api.json': 404, '/docs': 200, '/redoc': 200, '/kurslar': 200}\nOPENAPI_URL=           {'/openapi.json': 404, '/api.json': 404, '/docs': 404, '/redoc': 404, '/kurslar': 200}\nOPENAPI_URL=/api.json  {'/openapi.json': 404, '/api.json': 200, '/docs': 200, '/redoc': 200, '/kurslar': 200}</pre></details>\n<pre class=\"shell\"># serverda hujjatsiz ishga tushirish\nOPENAPI_URL= uvicorn app.main:app</pre>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Hujjatni o'chirish API'ni <b>himoya qilmaydi</b>: yo'llarni frontend kodidan yoki taxmin qilib topish mumkin. Haqiqiy himoya: aniq modellar (19–20), ruxsat bog'liqliklari (37, 63), xeshlangan parollar (38), HTTPS (90).</div>\n<h3>Yaxshiroq yo'l: hujjat parol orqasida</h3>\n<p>Jamoangizga serverdagi hujjat ham kerak — nosozlikni topishda. Uni o'chirish o'rniga faqat jamoaga ko'rsatamiz: tayyor sahifalarni o'chirib, o'z endpoint'larimizni <code>HTTPBasic</code> (64) bilan yozamiz:</p>\n<pre><span class=\"k\">import</span> secrets\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.openapi.docs <span class=\"k\">import</span> get_swagger_ui_html\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> HTTPBasic, HTTPBasicCredentials\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>, openapi_url=<span class=\"k\">None</span>)\nbasic = HTTPBasic()\n\n\n<span class=\"k\">def</span> jamoa(k: Annotated[HTTPBasicCredentials, Depends(basic)]):\n    login = secrets.compare_digest(k.username.encode(), <span class=\"s\">b\"jamoa\"</span>)\n    parol = secrets.compare_digest(k.password.encode(), <span class=\"s\">b\"uzun-va-maxfiy-parol\"</span>)\n    <span class=\"k\">if</span> <span class=\"k\">not</span> (login <span class=\"k\">and</span> parol):\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Ruxsat yo'q\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Basic\"</span>})\n\n\n@app.get(<span class=\"s\">\"/ichki/openapi.json\"</span>, include_in_schema=<span class=\"k\">False</span>, dependencies=[Depends(jamoa)])\n<span class=\"k\">def</span> sxema():\n    <span class=\"k\">return</span> app.openapi()\n\n\n@app.get(<span class=\"s\">\"/ichki/docs\"</span>, include_in_schema=<span class=\"k\">False</span>, dependencies=[Depends(jamoa)])\n<span class=\"k\">def</span> hujjat():\n    <span class=\"k\">return</span> get_swagger_ui_html(openapi_url=<span class=\"s\">\"/ichki/openapi.json\"</span>, title=app.title)\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>]\n\n\nmijoz = TestClient(app)\nbegona, biz = (<span class=\"s\">\"x\"</span>, <span class=\"s\">\"y\"</span>), (<span class=\"s\">\"jamoa\"</span>, <span class=\"s\">\"uzun-va-maxfiy-parol\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"tayyor /docs:\"</span>, mijoz.get(<span class=\"s\">\"/docs\"</span>).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"parolsiz:\"</span>, mijoz.get(<span class=\"s\">\"/ichki/docs\"</span>).status_code, <span class=\"s\">\"| xato parol:\"</span>, mijoz.get(<span class=\"s\">\"/ichki/openapi.json\"</span>, auth=begona).status_code)\nr = mijoz.get(<span class=\"s\">\"/ichki/docs\"</span>, auth=biz)\n<span class=\"t\">print</span>(<span class=\"s\">\"jamoa:\"</span>, r.status_code, r.headers[<span class=\"s\">\"content-type\"</span>], <span class=\"s\">\"/ichki/openapi.json\"</span> <span class=\"k\">in</span> r.text)\n<span class=\"t\">print</span>(<span class=\"s\">\"sxemadagi yo'llar:\"</span>, <span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/ichki/openapi.json\"</span>, auth=biz).json()[<span class=\"s\">\"paths\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>app = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>, openapi_url=<span class=\"k\">None</span>)</code></td><td><code>openapi_url=None</code> — tayyor <code>/docs</code>, <code>/redoc</code>, <code>/openapi.json</code> o'chadi.</td></tr><tr><td>20</td><td><code>@app.get(<span class=\"s\">\"/ichki/openapi.json\"</span>, include_in_schema=<span class=\"k\">False</span>, dependencies=[Depends(jamoa)])</code></td><td>Sxemani ham himoyalash <b>shart</b>: faqat sahifani yopib, sxemani ochiq qoldirish foydasiz.</td></tr><tr><td>27</td><td><code><span class=\"k\">return</span> get_swagger_ui_html(openapi_url=<span class=\"s\">\"/ichki/openapi.json\"</span>, title=app.title)</code></td><td><code>get_swagger_ui_html</code> — Swagger UI sahifasini yasaydigan tayyor funksiya (101-mavzuda batafsil).</td></tr><tr><td>41</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"sxemadagi yo'llar:\"</span>, <span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/ichki/openapi.json\"</span>, auth=biz).json()[<span class=\"s\">\"paths\"</span>]))</code></td><td>Ichki endpoint'lar <code>include_in_schema=False</code> tufayli hujjatda ko'rinmaydi (27.2).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tayyor /docs: 404\nparolsiz: 401 | xato parol: 401\njamoa: 200 text/html; charset=utf-8 True\nsxemadagi yo'llar: ['/kurslar']</pre></details>\n<table><thead><tr><th>Yo'l</th><th>Kim ko'radi</th><th>Qachon</th></tr></thead><tbody><tr><td>Standart</td><td>Hamma</td><td>Ommaviy API, ishlab chiqish</td></tr><tr><td><code>OPENAPI_URL=</code></td><td>Hech kim</td><td>Hujjat umuman kerak bo'lmasa</td></tr><tr><td>Parol/token orqasida</td><td>Faqat jamoa</td><td>Ichki API'lar — ko'pincha eng yaxshi tanlov</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"98.1\"><div class=\"card\"><b>🧪 Simulyator — muhit o'zgaruvchisi.</b> OPENAPI_URL = <input id=\"cd_u\" value=\"\" placeholder=\"(bo'sh)\" size=\"16\" oninput=\"cdA()\">\n<pre id=\"cd_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>openapi_url</code> ni sozlamadan oling; bo'sh matn — hujjat o'chadi.</li><li>O'chirish — himoya emas, endpoint'lar ishlayveradi.</li><li>Yaxshiroq: <code>openapi_url=None</code> + o'z endpoint'laringiz + <code>HTTPBasic</code>.</li><li>Sxema ham, sahifa ham himoyalansin.</li><li>Keyingi mavzu: OpenAPI sxemasini kengaytirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Hujjat manzilini boshqaradigan muhit o'zgaruvchisi (misoldagi)?"
+  },
+  {
+   "q": "Swagger UI sahifasini yasaydigan tayyor funksiya?"
+  },
+  {
+   "q": "Hujjat o'chirilganda <code>/kurslar</code> endpoint'i qaysi status qaytaradi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>openapi_url=\"\"</code>?",
+   "options": [
+    "Xato",
+    "Standart manzil",
+    "Hujjat o'chadi",
+    "Faqat /redoc qoladi"
+   ]
+  },
+  {
+   "q": "Hujjatni o'chirish himoyami?",
+   "options": [
+    "Ha",
+    "Faqat HTTPS'da",
+    "Faqat prod'da",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Faqat <code>/docs</code> yopilib, <code>openapi.json</code> ochiq qolsa?",
+   "options": [
+    "Sxema baribir ko'rinadi",
+    "Docs ishlaydi",
+    "Xato",
+    "Xavfsiz"
+   ]
+  },
+  {
+   "q": "Jamoaga hujjat kerak bo'lsa?",
+   "options": [
+    "O'chirish",
+    "Ochiq qoldirish",
+    "Parol orqasiga qo'yish",
+    "Email qilish"
+   ]
+  },
+  {
+   "q": "Nega sozlamadan?",
+   "options": [
+    "Bitta kod turli muhitda",
+    "Tezlik",
+    "Xavfsizlik",
+    "Majburiy"
+   ]
+  }
+ ]
+}

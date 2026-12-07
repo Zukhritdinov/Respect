@@ -1,0 +1,56 @@
+{
+ "id": "31.1",
+ "topic": 31,
+ "title": "Massivdan elementlar yaratish",
+ "html": "<div class=\"theory\"><p>Ma'lumotlar massivini aylanib, har bir element uchun DOM element yaratish — dinamik sahifalarning asosi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Massivdan paragraflar</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'olma'</span>, <span class=\"s\">'nok'</span>, <span class=\"s\">'uzum'</span>];\n<span class=\"k\">let</span> parent = document.querySelector(<span class=\"s\">'#parent'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> item <span class=\"k\">of</span> arr) {\n  <span class=\"k\">let</span> p = document.createElement(<span class=\"s\">'p'</span>);\n  p.textContent = item;\n  parent.appendChild(p);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;olma&#x27;, &#x27;nok&#x27;, &#x27;uzum&#x27;];\\nlet parent = document.querySelector(&#x27;#parent&#x27;);\\nfor (let item of arr) {\\n  let p = document.createElement(&#x27;p&#x27;);\\n  p.textContent = item;\\n  parent.appendChild(p);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivdagi har bir son uchun shuncha piksel kenglikdagi rangli div (diagramma ustuni) yarating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"chart\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> data = [<span class=\"n\">120</span>, <span class=\"n\">60</span>, <span class=\"n\">200</span>, <span class=\"n\">90</span>];\n<span class=\"k\">let</span> chart = document.querySelector(<span class=\"s\">'#chart'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> v <span class=\"k\">of</span> data) {\n  <span class=\"k\">let</span> bar = document.createElement(<span class=\"s\">'div'</span>);\n  bar.style.cssText = <span class=\"s\">'height:16px;margin:3px 0;background:steelblue;width:'</span> + v + <span class=\"s\">'px'</span>;\n  chart.appendChild(bar);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;chart\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let data = [120, 60, 200, 90];\\nlet chart = document.querySelector(&#x27;#chart&#x27;);\\nfor (let v of data) {\\n  let bar = document.createElement(&#x27;div&#x27;);\\n  bar.style.cssText = &#x27;height:16px;margin:3px 0;background:steelblue;width:&#x27; + v + &#x27;px&#x27;;\\n  chart.appendChild(bar);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>['olma','nok','uzum']</code> dan p lar yaratilsa, nechta p?",
+   "options": [
+    "4",
+    "1",
+    "0",
+    "3"
+   ]
+  },
+  {
+   "q": "Massivni aylanish uchun qulay sikl?",
+   "options": [
+    "<code>while(true)</code>",
+    "<code>for...of</code>",
+    "<code>do</code> faqat",
+    "<code>for...in</code> faqat"
+   ]
+  },
+  {
+   "q": "<code>p.textContent = item</code> da item?",
+   "options": [
+    "Massivning joriy elementi",
+    "Indeks",
+    "Massivning o'zi",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Nega bu dinamik sahifalar asosi?",
+   "options": [
+    "Sabab yo'q",
+    "Ma'lumot o'zgarsa sahifa o'zi moslashadi",
+    "Tezroq ishlagani uchun",
+    "HTML kerak bo'lmagani uchun"
+   ]
+  },
+  {
+   "q": "Massivga yangi element qo'shib kodni qayta ishlatsak?",
+   "options": [
+    "Eski p lar o'chadi",
+    "Xato",
+    "Yangi p ham paydo bo'ladi",
+    "Hech narsa o'zgarmaydi"
+   ]
+  }
+ ],
+ "source_n": 466
+}

@@ -1,0 +1,65 @@
+{
+ "id": "117.2",
+ "topic": 117,
+ "title": "Selection va Range",
+ "html": "<p><b>Range</b> — hujjatning bir bo'lagi: qayerdan qayergacha. <b>Selection</b> — foydalanuvchi hozir belgilab turgan bo'lak. Matn muharriri, \"iqtibos keltirish\" tugmasi shunga tayanadi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Salom &lt;b&gt;dunyo&lt;/b&gt;!&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> p = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>);\n<span class=\"k\">const</span> r = <span class=\"k\">new</span> Range();\nr.setStart(p.firstChild, 0);\nr.setEnd(p.firstChild, 5);\n<span class=\"t\">console</span>.log(r.toString(), r.collapsed);\n\n<span class=\"k\">const</span> s = getSelection();\ns.removeAllRanges();\ns.addRange(r);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"belgilandi:\"</span>, s.toString(), s.rangeCount);\n\nr.surroundContents(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"mark\"</span>));\n<span class=\"t\">console</span>.log(p.innerHTML);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>r.setStart(p.firstChild, 0);</code></td><td>Boshi: qaysi <b>tugun</b> va undagi o'rin. Matn tugunida o'rin — belgi raqami.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(r.toString(), r.collapsed);</code></td><td><code>collapsed</code> — boshi va oxiri bir joydami (bo'sh bo'lakmi).</td></tr><tr><td>9</td><td><code>s.addRange(r);</code></td><td>Bo'lakni foydalanuvchi belgilagandek qilib ko'rsatamiz.</td></tr><tr><td>12</td><td><code>r.surroundContents(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"mark\"</span>));</code></td><td>Bo'lakni yangi element bilan o'raymiz. Bo'lak element chegarasini kesib o'tsa, xato bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom false\nbelgilandi: Salom 1\n&lt;mark&gt;Salom&lt;/mark&gt; &lt;b&gt;dunyo&lt;/b&gt;!</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Salom &lt;b&gt;dunyo&lt;/b&gt;!&lt;/p&gt;&quot;, &quot;js&quot;: &quot;const p = document.querySelector(\\&quot;p\\&quot;);\\nconst r = new Range();\\nr.setStart(p.firstChild, 0);\\nr.setEnd(p.firstChild, 5);\\nconsole.log(r.toString(), r.collapsed);\\n\\nconst s = getSelection();\\ns.removeAllRanges();\\ns.addRange(r);\\nconsole.log(\\&quot;belgilandi:\\&quot;, s.toString(), s.rangeCount);\\n\\nr.surroundContents(document.createElement(\\&quot;mark\\&quot;));\\nconsole.log(p.innerHTML);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Maydon ichidagi belgilash</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;textarea&gt;salom dunyo&lt;/textarea&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> t = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"textarea\"</span>);\n\n<span class=\"k\">function</span> ora(t, boshi, oxiri) {\n  <span class=\"k\">const</span> { selectionStart: a, selectionEnd: b } = t;\n  <span class=\"k\">const</span> tanlangan = t.value.slice(a, b);\n  t.setRangeText(boshi + tanlangan + oxiri, a, b, <span class=\"s\">\"select\"</span>);\n  t.focus();\n}\n\nt.setSelectionRange(6, 11);\nora(t, <span class=\"s\">\"**\"</span>, <span class=\"s\">\"**\"</span>);\n<span class=\"t\">console</span>.log(t.value, <span class=\"s\">\"|\"</span>, t.value.slice(t.selectionStart, t.selectionEnd));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> { selectionStart: a, selectionEnd: b } = t;</code></td><td><code>input</code> va <code>textarea</code> uchun <code>getSelection</code> emas, <code>selectionStart</code>/<code>selectionEnd</code>.</td></tr><tr><td>6</td><td><code>t.setRangeText(boshi + tanlangan + oxiri, a, b, <span class=\"s\">\"select\"</span>);</code></td><td>Belgilangan qismni almashtiradi; <code>\"select\"</code> — yangi matn belgilangan holda qoladi.</td></tr><tr><td>10</td><td><code>t.setSelectionRange(6, 11);</code></td><td>6-belgidan 11-gacha belgilaymiz: \"dunyo\". Markdown muharririning \"qalin\" tugmasi shunday ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">salom **dunyo** | **dunyo**</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;textarea&gt;salom dunyo&lt;/textarea&gt;&quot;, &quot;js&quot;: &quot;const t = document.querySelector(\\&quot;textarea\\&quot;);\\n\\nfunction ora(t, boshi, oxiri) {\\n  const { selectionStart: a, selectionEnd: b } = t;\\n  const tanlangan = t.value.slice(a, b);\\n  t.setRangeText(boshi + tanlangan + oxiri, a, b, \\&quot;select\\&quot;);\\n  t.focus();\\n}\\n\\nt.setSelectionRange(6, 11);\\nora(t, \\&quot;**\\&quot;, \\&quot;**\\&quot;);\\nconsole.log(t.value, \\&quot;|\\&quot;, t.value.slice(t.selectionStart, t.selectionEnd));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Nusxa olish: clipboard</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">async</span> <span class=\"k\">function</span> nusxa(matn) {\n  <span class=\"k\">try</span> {\n    <span class=\"k\">await</span> <span class=\"t\">navigator</span>.clipboard.writeText(matn);\n    <span class=\"k\">return</span> <span class=\"s\">\"nusxa olindi\"</span>;\n  } <span class=\"k\">catch</span> (x) {\n    <span class=\"k\">return</span> <span class=\"s\">\"ruxsat yo'q: \"</span> + x.name;\n  }\n}\nnusxa(<span class=\"s\">\"salom\"</span>).then(<span class=\"t\">console</span>.log);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">await</span> <span class=\"t\">navigator</span>.clipboard.writeText(matn);</code></td><td>Faqat xavfsiz sahifada (HTTPS yoki localhost) va odatda foydalanuvchi bosgandan keyin ishlaydi.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> <span class=\"s\">\"ruxsat yo'q: \"</span> + x.name;</code></td><td>Bizning oynasiz sinov brauzerida sahifa fokusda emas — ruxsat berilmadi. Shuning uchun <code>catch</code> <b>shart</b>; saytda tugma bosilganda ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ruxsat yo'q: NotAllowedError</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;async function nusxa(matn) {\\n  try {\\n    await navigator.clipboard.writeText(matn);\\n    return \\&quot;nusxa olindi\\&quot;;\\n  } catch (x) {\\n    return \\&quot;ruxsat yo&#x27;q: \\&quot; + x.name;\\n  }\\n}\\nnusxa(\\&quot;salom\\&quot;).then(console.log);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Range</code> — bo'lak, <code>getSelection()</code> — foydalanuvchi belgilagani.</li><li><code>surroundContents</code> — o'rash.</li><li>Maydonda <code>selectionStart/End</code>, <code>setRangeText</code>.</li><li><code>navigator.clipboard.writeText</code> — ruxsat bo'lmasligi mumkin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Foydalanuvchi belgilagan matnni beruvchi funksiya?"
+  },
+  {
+   "q": "Maydondagi belgilash boshi xossasi?"
+  },
+  {
+   "q": "Buferga yozuvchi metod: <code>navigator.clipboard.____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Range nima?",
+   "options": [
+    "Son oralig'i",
+    "Slayder",
+    "Hujjat bo'lagi",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "Matn tugunida o'rin?",
+   "options": [
+    "Bola raqami",
+    "Piksel",
+    "Foiz",
+    "Belgi raqami"
+   ]
+  },
+  {
+   "q": "<code>textarea</code> belgilanganini olish?",
+   "options": [
+    "selectionStart/End",
+    "Range",
+    "getSelection",
+    "innerText"
+   ]
+  },
+  {
+   "q": "clipboard qayerda ishlaydi?",
+   "options": [
+    "Hamma joyda",
+    "Faqat fayl",
+    "HTTPS/localhost",
+    "Faqat HTTP"
+   ]
+  },
+  {
+   "q": "<code>collapsed: true</code>?",
+   "options": [
+    "Xato",
+    "Butun hujjat",
+    "Yashirin",
+    "Bo'sh bo'lak"
+   ]
+  }
+ ]
+}

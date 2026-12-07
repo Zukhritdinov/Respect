@@ -1,0 +1,62 @@
+{
+ "id": "81.1",
+ "topic": 81,
+ "title": "Generator qanday ishlaydi: o'zimiz yozamiz",
+ "html": "<p>Frontend dasturchi har bir endpoint uchun <code>fetch(\"/kitoblar/\" + id, ...)</code> yozadi: manzilda xato, maydon nomida xato, API o'zgarganda esa bilmay qoladi. FastAPI'da butun API'ning aniq tavsifi bor — <code>/openapi.json</code>. Undan mijoz kodini <b>avtomatik</b> yaratish mumkin: tayyor funksiyalar to'plami — <b>SDK</b>. Sehr yo'qligini ko'rish uchun kichik Python generatorini o'zimiz yozamiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.routing <span class=\"k\">import</span> APIRoute\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI(generate_unique_id_function=<span class=\"k\">lambda</span> r: r.name)\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\nBAZA: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, Kitob] = {}\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>, status_code=201)\n<span class=\"k\">def</span> kitob_yarat(kitob: Kitob) -&gt; Kitob:\n    BAZA[<span class=\"t\">len</span>(BAZA) + 1] = kitob\n    <span class=\"k\">return</span> kitob\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> kitob_ol(kid: <span class=\"t\">int</span>) -&gt; Kitob:\n    <span class=\"k\">return</span> BAZA[kid]\n\n\n<span class=\"k\">def</span> generatsiya(sxema: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">str</span>:\n    qatorlar = [<span class=\"s\">\"class Mijoz:\"</span>, <span class=\"s\">\"    def __init__(self, http):\"</span>, <span class=\"s\">\"        self.http = http\"</span>]\n    <span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>].items():\n        <span class=\"k\">for</span> metod, op <span class=\"k\">in</span> metodlar.items():\n            args = [p[<span class=\"s\">\"name\"</span>] <span class=\"k\">for</span> p <span class=\"k\">in</span> op.get(<span class=\"s\">\"parameters\"</span>, []) <span class=\"k\">if</span> p[<span class=\"s\">\"in\"</span>] == <span class=\"s\">\"path\"</span>]\n            tana = <span class=\"s\">\", json=body\"</span> <span class=\"k\">if</span> <span class=\"s\">\"requestBody\"</span> <span class=\"k\">in</span> op <span class=\"k\">else</span> <span class=\"s\">\"\"</span>\n            imzo = <span class=\"s\">\", \"</span>.join([<span class=\"s\">\"self\"</span>, *args, *([<span class=\"s\">\"body\"</span>] <span class=\"k\">if</span> tana <span class=\"k\">else</span> [])])\n            qatorlar += [<span class=\"s\">\"\"</span>, <span class=\"s\">f\"    def {op['operationId']}({imzo}):\"</span>,\n                         <span class=\"s\">f\"        return self.http.{metod}(f\\\"{yol}\\\"{tana}).json()\"</span>]\n    <span class=\"k\">return</span> <span class=\"s\">\"\\n\"</span>.join(qatorlar)\n\n\nhttp = TestClient(app)\nkod = generatsiya(http.get(<span class=\"s\">\"/openapi.json\"</span>).json())\n<span class=\"t\">print</span>(kod)\n<span class=\"t\">print</span>(<span class=\"s\">\"-\"</span> * 30)\n\nnomlar = {}\n<span class=\"t\">exec</span>(kod, nomlar)\nsdk = nomlar[<span class=\"s\">\"Mijoz\"</span>](http)\n<span class=\"t\">print</span>(sdk.kitob_yarat({<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"narx\"</span>: 70000}))\n<span class=\"t\">print</span>(sdk.kitob_ol(1))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>app = FastAPI(generate_unique_id_function=<span class=\"k\">lambda</span> r: r.name)</code></td><td>54-mavzudagi <code>generate_unique_id_function</code>: <code>operationId</code> — funksiyaning o'z nomi. Generator metod nomini aynan shundan oladi.</td></tr><tr><td>28</td><td><code><span class=\"k\">def</span> generatsiya(sxema: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Generator faqat <code>openapi.json</code> lug'atini o'qiydi — Python kodimizni ko'rmaydi. Shuning uchun generator istalgan tilda bo'lishi mumkin.</td></tr><tr><td>32</td><td><code>args = [p[<span class=\"s\">\"name\"</span>] <span class=\"k\">for</span> p <span class=\"k\">in</span> op.get(<span class=\"s\">\"parameters\"</span>, []) <span class=\"k\">if</span> p[<span class=\"s\">\"in\"</span>] == <span class=\"s\">\"path\"</span>]</code></td><td>Path parametrlari — metod argumentlari bo'ladi.</td></tr><tr><td>33</td><td><code>tana = <span class=\"s\">\", json=body\"</span> <span class=\"k\">if</span> <span class=\"s\">\"requestBody\"</span> <span class=\"k\">in</span> op <span class=\"k\">else</span> <span class=\"s\">\"\"</span></code></td><td><code>requestBody</code> bo'lsa, <code>body</code> argumenti qo'shiladi.</td></tr><tr><td>36</td><td><code><span class=\"s\">f\"        return self.http.{metod}(f\\\"{yol}\\\"{tana}).json()\"</span>]</code></td><td>Yo'l andozasi (<code>/kitoblar/{kid}</code>) tayyor f-string sifatida yoziladi.</td></tr><tr><td>46</td><td><code><span class=\"t\">exec</span>(kod, nomlar)</code></td><td>Yaratilgan kodni ishga tushirib, haqiqiy so'rov yuboramiz. (<code>exec</code> — faqat o'zimiz yaratgan kod uchun.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">class Mijoz:\n    def __init__(self, http):\n        self.http = http\n\n    def kitob_yarat(self, body):\n        return self.http.post(f\"/kitoblar\", json=body).json()\n\n    def kitob_ol(self, kid):\n        return self.http.get(f\"/kitoblar/{kid}\").json()\n------------------------------\n{'nom': 'Sarob', 'narx': 70000}\n{'nom': 'Sarob', 'narx': 70000}</pre></details>\n<p>Generatorimiz yaratgan klass haqiqatan ishladi. Tayyor vositalar ham xuddi shu ishni qiladi, faqat turlar, xatolar va query parametrlari bilan. Generator <code>operationId</code> ga tayangani uchun, u chiroyli bo'lishi kerak: standart <code>kitob_ol_kitoblar__kid__get</code> o'rniga <code>kitob_ol</code>.</p>\n<h3>Tayyor generatorlar</h3>\n<table><thead><tr><th>Vosita</th><th>Til</th></tr></thead><tbody><tr><td>Hey API (<code>@hey-api/openapi-ts</code>)</td><td>TypeScript</td></tr><tr><td>OpenAPI Generator</td><td>Ko'p til (Java, Kotlin, Swift, Python...)</td></tr><tr><td><code>openapi-python-client</code></td><td>Python</td></tr></tbody></table>\n<p>Frontend loyihasida Hey API bilan TypeScript SDK yaratish (backend ishlab turganda):</p>\n<pre class=\"shell\">npx @hey-api/openapi-ts -i http://localhost:8000/openapi.json -o src/client</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu buyruq hujjatdan olingan namuna, kurs tayyorlashda ishga tushirilmagan. Vosita versiyalari tez o'zgaradi — o'zining hujjatini ham ko'ring.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Yaratilgan kodni qo'lda tahrirlamang — keyingi yaratishda o'zgarishlar yo'qoladi. To'g'ri tartib: backend'da API'ni o'zgartirish → SDK'ni qayta yaratish → TypeScript xatolari frontend'da nima buzilganini ko'rsatadi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"81.1\"><div class=\"card\"><b>🧪 Simulyator — operationId va metod nomi.</b> <select id=\"gc_m\" onchange=\"gcA()\"><option value=\"d\">Standart (funksiya+yo'l+metod)</option><option value=\"c\">generate_unique_id_function (teg-funksiya)</option><option value=\"p\">+ prefiksni olib tashlash skripti</option></select>\n<pre id=\"gc_o\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>SDK — <code>openapi.json</code> dan avtomatik yaratilgan mijoz kodi.</li><li>Generator Python kodini emas, faqat sxemani o'qiydi — har qanday tilga.</li><li>Metod nomlari <code>operationId</code> dan: <code>generate_unique_id_function</code> bilan qisqartiring.</li><li>Yaratilgan kodni qo'lda tahrirlamang, qayta yarating.</li><li>Keyingi mavzu: ilg'or Python tiplari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Generator metod nomini OpenAPI'ning qaysi maydonidan oladi?"
+  },
+  {
+   "q": "Generator qaysi faylni (manzilni) o'qiydi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SDK generatori nimani o'qiydi?",
+   "options": [
+    "Bazani",
+    "OpenAPI sxemasini",
+    "Python kodini",
+    "Log'larni"
+   ]
+  },
+  {
+   "q": "Metod nomini chiroyli qilish?",
+   "options": [
+    "tags",
+    "generate_unique_id_function",
+    "summary",
+    "deprecated"
+   ]
+  },
+  {
+   "q": "Yaratilgan kodni qo'lda o'zgartirsak?",
+   "options": [
+    "Keyingi yaratishda yo'qoladi",
+    "Saqlanadi",
+    "Xato",
+    "Backend o'zgaradi"
+   ]
+  },
+  {
+   "q": "Path parametri SDK'da?",
+   "options": [
+    "Header",
+    "Global o'zgaruvchi",
+    "Yo'qoladi",
+    "Metod argumenti"
+   ]
+  },
+  {
+   "q": "API o'zgarganda TypeScript SDK foydasi?",
+   "options": [
+    "Kompilyator buzilgan joylarni ko'rsatadi",
+    "Avtomatik tuzatadi",
+    "Foydasi yo'q",
+    "Tezlik"
+   ]
+  }
+ ]
+}

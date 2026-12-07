@@ -1,0 +1,56 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "Yaxlitlash funksiyalari",
+ "html": "<div class=\"theory\">\n<ul><li><code>Math.round(x)</code> — eng yaqin butun songa;</li>\n<li><code>Math.ceil(x)</code> — yuqoriga;</li>\n<li><code>Math.floor(x)</code> — pastga;</li>\n<li><code>x.toFixed(n)</code> — <code>n</code> ta kasr raqamigacha (satr qaytaradi).</li></ul></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Yaxlitlash</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">6.578</span>;\nconsole.log(Math.round(num));  <span class=\"c\">// 7</span>\nconsole.log(Math.ceil(num));   <span class=\"c\">// 7</span>\nconsole.log(Math.floor(num));  <span class=\"c\">// 6</span>\nconsole.log(num.toFixed(<span class=\"n\">2</span>));   <span class=\"c\">// '6.58'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 6.578;\\nconsole.log(Math.round(num));  // 7\\nconsole.log(Math.ceil(num));   // 7\\nconsole.log(Math.floor(num));  // 6\\nconsole.log(num.toFixed(2));   // &#x27;6.58&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">379 ning kvadrat ildizini toping va uni butun songacha, keyin 1 va 2 kasr raqamigacha yaxlitlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> res = Math.sqrt(<span class=\"n\">379</span>);\nconsole.log(Math.round(res));     <span class=\"c\">// 19</span>\nconsole.log(res.toFixed(<span class=\"n\">1</span>));      <span class=\"c\">// '19.5'</span>\nconsole.log(res.toFixed(<span class=\"n\">2</span>));      <span class=\"c\">// '19.47'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let res = Math.sqrt(379);\\nconsole.log(Math.round(res));     // 19\\nconsole.log(res.toFixed(1));      // &#x27;19.5&#x27;\\nconsole.log(res.toFixed(2));      // &#x27;19.47&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>Math.round(6.578)</code>?",
+   "options": [
+    "6",
+    "6.58",
+    "6.5",
+    "7"
+   ]
+  },
+  {
+   "q": "<code>Math.floor(6.9)</code>?",
+   "options": [
+    "6",
+    "6.9",
+    "7",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>Math.ceil(6.1)</code>?",
+   "options": [
+    "7",
+    "6",
+    "6.1",
+    "8"
+   ]
+  },
+  {
+   "q": "<code>(6.578).toFixed(2)</code> qanday tur qaytaradi?",
+   "options": [
+    "Satr <code>'6.57'</code>",
+    "Satr <code>'6.58'</code>",
+    "Son 6.58",
+    "Son 6.57"
+   ]
+  },
+  {
+   "q": "<code>Math.floor(-2.5)</code>?",
+   "options": [
+    "-3",
+    "-2",
+    "-2.5",
+    "2"
+   ]
+  }
+ ],
+ "source_n": 186
+}

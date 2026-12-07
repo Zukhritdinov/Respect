@@ -1,0 +1,86 @@
+{
+ "id": "8.1",
+ "topic": 8,
+ "title": "Ro'yxat yaratish va elementlarga murojaat",
+ "html": "<p>30 ta o'quvchining bali uchun 30 ta o'zgaruvchi ochish noqulay. <b>Ro'yxat</b> (<code>list</code>) ko'p qiymatni <b>bitta nom</b> ostida, tartib bilan saqlaydi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bozorga borishdan oldin ro'yxat yozasiz: non, sut, tuxum. Unga qo'shasiz, o'chirasiz, o'rnini almashtirasiz.</div>\n<pre>xarid = [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>, <span class=\"s\">\"tuxum\"</span>, <span class=\"s\">\"choy\"</span>]\naralash = [<span class=\"s\">\"Ali\"</span>, 15, <span class=\"k\">True</span>, [1, 2]]\nbosh = []\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(xarid), <span class=\"t\">len</span>(aralash), <span class=\"t\">len</span>(bosh))\n<span class=\"t\">print</span>(xarid[0], xarid[-1])\n<span class=\"t\">print</span>(xarid[1:3], xarid[:2], xarid[::-1])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>xarid = [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>, <span class=\"s\">\"tuxum\"</span>, <span class=\"s\">\"choy\"</span>]</code></td><td>Kvadrat qavs, elementlar vergul bilan.</td></tr><tr><td>2</td><td><code>aralash = [<span class=\"s\">\"Ali\"</span>, 15, <span class=\"k\">True</span>, [1, 2]]</code></td><td>Turli xil qiymatlar, hatto boshqa ro'yxat ham element bo'la oladi. <code>[1, 2]</code> — <b>bitta</b> element.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(xarid[0], xarid[-1])</code></td><td>Indeks satrdagidek 0 dan boshlanadi, <code>-1</code> — oxirgisi (5.1).</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(xarid[1:3], xarid[:2], xarid[::-1])</code></td><td>Kesma ham satrdagidek: <code>[1:3]</code> — 1 va 2-elementlar, <code>[::-1]</code> — teskarisi. Kesma <b>yangi ro'yxat</b> beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 4 0\nnon choy\n['sut', 'tuxum'] ['non', 'sut'] ['choy', 'tuxum', 'sut', 'non']</pre></details>\n<p class=\"ex-title\">🧪 Yo'q o'ringa murojaat</p>\n<pre>xarid = [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>]\n<span class=\"t\">print</span>(xarid[1:100])\n<span class=\"t\">print</span>(xarid[5])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(xarid[1:100])</code></td><td>Kesma chegaradan oshsa ham xato bermaydi — borini beradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(xarid[5])</code></td><td>Indeks esa aniq element so'raydi. 5-o'rin yo'q — <code>IndexError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['sut']\nTraceback (most recent call last):\n  ...\nIndexError: list index out of range</pre></details>\n<h2>Asosiy farq: ro'yxat o'zgaradi</h2>\n<p>Satr o'zgarmas edi. Ro'yxat <b>o'zgaruvchan</b> (mutable): elementini joyida almashtirsa bo'ladi. Kesmaga qiymat berish esa uch ishni qiladi — almashtirish, qo'shish va o'chirish:</p>\n<pre>a = [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>, <span class=\"s\">\"choy\"</span>]\na[1] = <span class=\"s\">\"qatiq\"</span>\n<span class=\"t\">print</span>(a)\na[0:2] = [<span class=\"s\">\"guruch\"</span>]\n<span class=\"t\">print</span>(a)\na[1:1] = [<span class=\"s\">\"yog'\"</span>, <span class=\"s\">\"tuz\"</span>]\n<span class=\"t\">print</span>(a)\n<span class=\"k\">del</span> a[0:2]\n<span class=\"t\">print</span>(a)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>a[1] = <span class=\"s\">\"qatiq\"</span></code></td><td>Bitta elementni almashtirish. Satrda bu <code>TypeError</code> berardi.</td></tr><tr><td>4</td><td><code>a[0:2] = [<span class=\"s\">\"guruch\"</span>]</code></td><td>Ikki element o'rniga bittasi keldi — uzunlik o'zgardi.</td></tr><tr><td>6</td><td><code>a[1:1] = [<span class=\"s\">\"yog'\"</span>, <span class=\"s\">\"tuz\"</span>]</code></td><td><code>[1:1]</code> — bo'sh kesma. Hech narsa o'chirmasdan, 1-o'rinning <b>oldiga</b> qo'shadi.</td></tr><tr><td>8</td><td><code><span class=\"k\">del</span> a[0:2]</code></td><td><code>del</code> — ro'yxatdan element yoki bo'lakni olib tashlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['non', 'qatiq', 'choy']\n['guruch', 'choy']\n['guruch', \"yog'\", 'tuz', 'choy']\n['tuz', 'choy']</pre></details>\n<h2>in, qo'shish, takrorlash, solishtirish</h2>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"sut\"</span> <span class=\"k\">in</span> [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>], [1, 2] + [3], [0] * 4)\n<span class=\"t\">print</span>([1, 2, 3] == [1, 2, 3], [1, 2] &lt; [1, 5], [2] &gt; [1, 99])\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"salom\"</span>), <span class=\"t\">list</span>(<span class=\"t\">range</span>(1, 4)), <span class=\"s\">\"a b c\"</span>.split())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"sut\"</span> <span class=\"k\">in</span> [<span class=\"s\">\"non\"</span>, <span class=\"s\">\"sut\"</span>], [1, 2] + [3], [0] * 4)</code></td><td><code>in</code> — bormi? <code>+</code> — birlashtirib yangi ro'yxat beradi, <code>*</code> — takrorlaydi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>([1, 2, 3] == [1, 2, 3], [1, 2] &lt; [1, 5], [2] &gt; [1, 99])</code></td><td>Solishtirish chapdan o'ngga, birinchi <b>farq qilgan</b> element bo'yicha: 2 &gt; 1 bo'lgani uchun uzunlik ahamiyatsiz.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"s\">\"salom\"</span>), <span class=\"t\">list</span>(<span class=\"t\">range</span>(1, 4)), <span class=\"s\">\"a b c\"</span>.split())</code></td><td><code>list()</code> istalgan ketma-ketlikni ro'yxatga aylantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True [1, 2, 3] [0, 0, 0, 0]\nTrue True True\n['s', 'a', 'l', 'o', 'm'] [1, 2, 3] ['a', 'b', 'c']</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ro'yxat — tartibli, o'zgaruvchan; indeks 0 dan, <code>-1</code> oxirgisi.</li><li>Yo'q indeks — <code>IndexError</code>, kesma esa xato bermaydi.</li><li><code>a[i] = x</code> almashtiradi; <code>a[1:1] = [...]</code> qo'shadi; <code>del a[i]</code> o'chiradi.</li><li>Solishtirish birinchi farqli element bo'yicha.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [10, 20, 30, 40]\n<span class=\"t\">print</span>(a[-2])</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [1, 2, 3]\na[1] = 9\n<span class=\"t\">print</span>(a)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [1, 4]\na[1:1] = [2, 3]\n<span class=\"t\">print</span>(a)</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print(len([1, [2, 3], \"ab\"]))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>a = [5, 6, 7]</code>, <code>a[3]</code>?",
+   "options": [
+    "7",
+    "5",
+    "IndexError",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>a[1:100]</code> uzunligi 3 bo'lgan ro'yxatda?",
+   "options": [
+    "100 element",
+    "IndexError",
+    "Bo'sh",
+    "Xatosiz, borini beradi"
+   ]
+  },
+  {
+   "q": "Ro'yxatning satrdan asosiy farqi?",
+   "options": [
+    "O'zgaruvchan",
+    "Faqat sonlar",
+    "Tartibsiz",
+    "Indekssiz"
+   ]
+  },
+  {
+   "q": "<code>[0] * 3</code>?",
+   "options": [
+    "0",
+    "[0, 0, 0]",
+    "Xato",
+    "[0]"
+   ]
+  },
+  {
+   "q": "<code>[1, 2] + [3]</code>?",
+   "options": [
+    "6",
+    "Xato",
+    "Yangi [1, 2, 3] ro'yxati",
+    "[1, 2, [3]]"
+   ]
+  },
+  {
+   "q": "<code>a[2:2] = [9]</code> nima qiladi?",
+   "options": [
+    "2-elementni almashtiradi",
+    "2-o'rin oldiga 9 qo'shadi",
+    "O'chiradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>[1, 5] &lt; [1, 7]</code>?",
+   "options": [
+    "Xato",
+    "None",
+    "True",
+    "False"
+   ]
+  }
+ ]
+}

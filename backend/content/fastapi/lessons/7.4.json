@@ -1,0 +1,74 @@
+{
+ "id": "7.4",
+ "topic": 7,
+ "title": "Metadata, alias, deprecated va o'z tekshiruvingiz",
+ "html": "<p><code>Query()</code> faqat tekshirish uchun emas, <b>hujjat</b> uchun ham ishlatiladi. Siz yozgan tavsiflar <code>/docs</code> da va OpenAPI sxemasida paydo bo'ladi — frontend dasturchi parametr nimaga kerakligini sizdan so'rab o'tirmaydi.</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(\n    soz: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(title=<span class=\"s\">\"Qidiruv\"</span>, description=<span class=\"s\">\"Kitob nomidan qidiriladi\"</span>)] = <span class=\"k\">None</span>,\n    q: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(deprecated=<span class=\"k\">True</span>)] = <span class=\"k\">None</span>,\n    ichki: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(include_in_schema=<span class=\"k\">False</span>)] = <span class=\"k\">None</span>,\n):\n    <span class=\"k\">return</span> [soz, q, ichki]\n\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"k\">for</span> p <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"parameters\"</span>]:\n    <span class=\"t\">print</span>(p[<span class=\"s\">\"name\"</span>], <span class=\"s\">\"|\"</span>, p.get(<span class=\"s\">\"description\"</span>), <span class=\"s\">\"| eskirgan:\"</span>, p.get(<span class=\"s\">\"deprecated\"</span>, <span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>soz: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(title=<span class=\"s\">\"Qidiruv\"</span>, description=<span class=\"s\">\"Kitob nomidan qidiriladi\"</span>)] = <span class=\"k\">None</span>,</code></td><td><code>title</code> va <code>description</code> — hujjat uchun nom va tavsif. Tekshiruvga ta'sir qilmaydi.</td></tr><tr><td>13</td><td><code>q: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(deprecated=<span class=\"k\">True</span>)] = <span class=\"k\">None</span>,</code></td><td><code>deprecated=True</code> — \"bu parametr eskirgan, yangisiga o'ting\". U ishlashda davom etadi, lekin <code>/docs</code> da ustidan chizilgan holda ko'rinadi.</td></tr><tr><td>14</td><td><code>ichki: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(include_in_schema=<span class=\"k\">False</span>)] = <span class=\"k\">None</span>,</code></td><td><code>include_in_schema=False</code> — parametr ishlaydi, lekin hujjatda umuman ko'rinmaydi (ichki yoki sinov parametrlari uchun).</td></tr><tr><td>19</td><td><code>sxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()</code></td><td>OpenAPI sxemasini o'zimiz o'qiymiz (3.2-darsdagi kabi) va har bir parametrning hujjatdagi ko'rinishini chiqaramiz.</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(p[<span class=\"s\">\"name\"</span>], <span class=\"s\">\"|\"</span>, p.get(<span class=\"s\">\"description\"</span>), <span class=\"s\">\"| eskirgan:\"</span>, p.get(<span class=\"s\">\"deprecated\"</span>, <span class=\"k\">False</span>))</code></td><td>Natijada faqat ikkita parametr: <code>ichki</code> sxemada yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">soz | Kitob nomidan qidiriladi | eskirgan: False\nq | None | eskirgan: True</pre></details>\n<h2>alias: Python'da bo'lmaydigan nom</h2>\n<p>Ba'zan URL'dagi parametr nomi Python o'zgaruvchisi bo'la olmaydi, masalan <code>qidiruv-sozi</code> (chiziqcha minus amali hisoblanadi). Bunda <code>alias</code> yordam beradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/qidiruv\"</span>)\n<span class=\"k\">def</span> qidiruv(qidiruv_sozi: Annotated[<span class=\"t\">str</span>, Query(alias=<span class=\"s\">\"qidiruv-sozi\"</span>)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"soz\"</span>: qidiruv_sozi}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> qidiruv(qidiruv_sozi: Annotated[<span class=\"t\">str</span>, Query(alias=<span class=\"s\">\"qidiruv-sozi\"</span>)]):</code></td><td>Python ichida nom <code>qidiruv_sozi</code>, URL'da esa <code>qidiruv-sozi</code>. Alias berilgandan keyin URL'da <b>faqat</b> alias ishlaydi — ikkinchi so'rov shuni ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /qidiruv?qidiruv-sozi=fastapi\n← 200\n{\"soz\": \"fastapi\"}\n\n→ GET /qidiruv?qidiruv_sozi=fastapi\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"query\", \"qidiruv-sozi\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<h2>O'z tekshiruvingiz: AfterValidator</h2>\n<p>Tayyor argumentlar yetmasa, oddiy funksiya yozib, uni Pydantic'ning <code>AfterValidator</code> i bilan ulash mumkin. Funksiya qiymatni qaytaradi yoki <code>ValueError</code> ko'taradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> AfterValidator\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> kod_tekshir(qiymat: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> <span class=\"k\">not</span> qiymat.startswith((<span class=\"s\">\"isbn-\"</span>, <span class=\"s\">\"imdb-\"</span>)):\n        <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"Kod isbn- yoki imdb- bilan boshlanishi kerak\"</span>)\n    <span class=\"k\">return</span> qiymat\n\n\n@app.get(<span class=\"s\">\"/manba\"</span>)\n<span class=\"k\">def</span> manba(kod: Annotated[<span class=\"t\">str</span>, AfterValidator(kod_tekshir)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kod\"</span>: kod}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kod_tekshir(qiymat: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Tekshiruvchi — oddiy funksiya: qiymatni oladi, to'g'ri bo'lsa qaytaradi (xohlasa o'zgartirib).</td></tr><tr><td>10</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> qiymat.startswith((<span class=\"s\">\"isbn-\"</span>, <span class=\"s\">\"imdb-\"</span>)):</code></td><td><code>startswith</code> ga kortej berilsa, \"shulardan birortasi bilan boshlanadimi\" deb tekshiriladi.</td></tr><tr><td>11</td><td><code><span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"Kod isbn- yoki imdb- bilan boshlanishi kerak\"</span>)</code></td><td><code>ValueError</code> xabari 422 javobining <code>msg</code> maydoniga tushadi (\"Value error, \" so'zlari bilan).</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> manba(kod: Annotated[<span class=\"t\">str</span>, AfterValidator(kod_tekshir)]):</code></td><td><code>AfterValidator</code> — Pydantic tur tekshiruvidan <b>keyin</b> chaqiriladi: funksiyaga allaqachon <code>str</code> keladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /manba?kod=isbn-978\n← 200\n{\"kod\": \"isbn-978\"}\n\n→ GET /manba?kod=abc\n← 422\n{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"query\", \"kod\"], \"msg\": \"Value error, Kod isbn- yoki imdb- bilan boshlanishi kerak\", \"input\": \"abc\", \"ctx\": {\"error\": {}}}]}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"7.6\"><div class=\"card\"><b>🧪 Alias sinovi:</b> <code>GET </code><input id=\"au\" value=\"/items/?item-query=foobaritems\" size=\"30\" oninput=\"al()\"><br>\n<label><input type=\"radio\" name=\"am\" value=\"1\" checked onchange=\"al()\"> alias=\"item-query\" bilan</label> &nbsp; <label><input type=\"radio\" name=\"am\" value=\"0\" onchange=\"al()\"> aliassiz (parametr nomi q)</label>\n<div class=\"chips\"><span onclick=\"$('#au').value='/items/?item-query=foobaritems';al()\">?item-query=…</span><span onclick=\"$('#au').value='/items/?item_query=foobaritems';al()\">?item_query=…</span><span onclick=\"$('#au').value='/items/?q=foobaritems';al()\">?q=…</span></div>\n<pre id=\"ao\" style=\"min-height:70px\"></pre></div>\n<div class=\"card\"><b>🧪 Hujjatda qanday ko'rinadi?</b><br>\n<label><input type=\"checkbox\" id=\"d1\" checked onchange=\"dp()\"> title + description</label> <label><input type=\"checkbox\" id=\"d2\" onchange=\"dp()\"> deprecated=True</label> <label><input type=\"checkbox\" id=\"d3\" onchange=\"dp()\"> include_in_schema=False</label>\n<div class=\"ed\" id=\"dpo\" style=\"margin-top:8px;min-height:90px\"></div></div></div>\n<div data-sim=\"7.7\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/?id=</code><input id=\"ci\" value=\"isbn-9781529046137\" size=\"22\" oninput=\"cv()\">\n<div class=\"chips\"><span onclick=\"$('#ci').value='isbn-9781529046137';cv()\">isbn-…</span><span onclick=\"$('#ci').value='imdb-tt0371724';cv()\">imdb-…</span><span onclick=\"$('#ci').value='abc-123';cv()\">abc-123</span><span onclick=\"$('#ci').value='';cv()\">(bo'sh — tasodifiy)</span></div>\n<pre id=\"co\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"7.8\"><div class=\"card\"><b>🧪 Simulyator.</b> q <input id=\"vq_q\" value=\"palov\" oninput=\"vqA()\" style=\"width:90px\"> teglar (vergul bilan) <input id=\"vq_t\" value=\"issiq,tez\" oninput=\"vqA()\" style=\"width:100px\"> sort <select id=\"vq_s\" onchange=\"vqA()\"><option>name</option><option>price</option><option>date</option></select>\n<pre id=\"vq_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>title</code>, <code>description</code> — hujjat uchun; <code>deprecated=True</code> — eskirgan deb belgilash; <code>include_in_schema=False</code> — hujjatdan yashirish.</li><li><code>alias=\"nom-chiziqcha\"</code> — URL'dagi nom Python'dagidan farq qilganda; URL'da faqat alias ishlaydi.</li><li><code>AfterValidator(funksiya)</code> — o'z qoidangiz; <code>ValueError</code> → 422 <code>value_error</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "URL'dagi <code>sort-by</code> nomini Python'dagi <code>sort_by</code> ga bog'lash uchun <code>Query</code> ning qaysi argumenti ishlatiladi?"
+  },
+  {
+   "q": "Parametrni hujjatda eskirgan deb belgilash uchun <code>Query(...=True)</code>?"
+  },
+  {
+   "q": "O'z tekshiruv funksiyasida noto'g'ri qiymat uchun qaysi xato ko'tariladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>description</code> argumenti tekshiruvga ta'sir qiladimi?",
+   "options": [
+    "Parametrni majburiy qiladi",
+    "Ha, matnni tekshiradi",
+    "Yo'q, faqat hujjat uchun",
+    "Uzunlikni cheklaydi"
+   ]
+  },
+  {
+   "q": "<code>deprecated=True</code> parametr bilan so'rov yuborilsa?",
+   "options": [
+    "Ishlaydi, faqat hujjatda eskirgan deb ko'rinadi",
+    "410 Gone",
+    "Server xato beradi",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>alias=\"qidiruv-sozi\"</code> dan keyin <code>?qidiruv_sozi=x</code>?",
+   "options": [
+    "200",
+    "Ikkalasi ishlaydi",
+    "422 missing",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>include_in_schema=False</code> nima qiladi?",
+   "options": [
+    "Parametrni hujjatdan yashiradi, lekin u ishlaydi",
+    "Eskirgan qiladi",
+    "Parametrni o'chiradi",
+    "Majburiy qiladi"
+   ]
+  },
+  {
+   "q": "<code>AfterValidator</code> qachon chaqiriladi?",
+   "options": [
+    "Javob qaytgandan keyin",
+    "Undan oldin",
+    "Pydantic tur tekshiruvidan keyin",
+    "Server ishga tushganda"
+   ]
+  },
+  {
+   "q": "<code>ValueError(\"X\")</code> 422 javobida qanday ko'rinadi?",
+   "options": [
+    "msg: \"Value error, X\"",
+    "type: missing",
+    "500",
+    "msg: \"X\""
+   ]
+  }
+ ]
+}

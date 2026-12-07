@@ -1,0 +1,74 @@
+{
+ "id": "19.2",
+ "topic": 19,
+ "title": "pathlib — fayl yo'llari bilan ishlash",
+ "html": "<p>Yo'lni matn qilib yopishtirish (<code>papka + \"/\" + nom</code>) xatoga to'la: Windows'da <code>\\</code>, Linux'da <code>/</code>. <code>pathlib.Path</code> yo'lni <b>obyekt</b> qiladi:</p>\n<pre><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\np = Path(<span class=\"s\">\"hujjat\"</span>) / <span class=\"s\">\"2026\"</span> / <span class=\"s\">\"hisobot.final.txt\"</span>\np.parent.mkdir(parents=<span class=\"k\">True</span>, exist_ok=<span class=\"k\">True</span>)\np.write_text(<span class=\"s\">\"Salom, o'zbek\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)\n<span class=\"t\">print</span>(p.name, p.stem, p.suffix, p.parent.name)\n<span class=\"t\">print</span>(p.exists(), p.is_file(), p.stat().st_size, p.read_text(encoding=<span class=\"s\">\"utf-8\"</span>))\n<span class=\"t\">print</span>(p.with_suffix(<span class=\"s\">\".md\"</span>).name, p.as_posix())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>p = Path(<span class=\"s\">\"hujjat\"</span>) / <span class=\"s\">\"2026\"</span> / <span class=\"s\">\"hisobot.final.txt\"</span></code></td><td><code>/</code> amali yo'l bo'laklarini ulaydi — qaysi tizimdaligini o'zi biladi.</td></tr><tr><td>4</td><td><code>p.parent.mkdir(parents=<span class=\"k\">True</span>, exist_ok=<span class=\"k\">True</span>)</code></td><td>Papkani yaratadi. <code>parents</code> — oraliqlarini ham, <code>exist_ok</code> — bor bo'lsa xato bermasin.</td></tr><tr><td>5</td><td><code>p.write_text(<span class=\"s\">\"Salom, o'zbek\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)</code></td><td>Bir qatorda yozish va yopish. <code>read_text</code> — o'qish.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(p.name, p.stem, p.suffix, p.parent.name)</code></td><td>To'liq nom, kengaytmasiz nom, kengaytma, ustki papka.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(p.with_suffix(<span class=\"s\">\".md\"</span>).name, p.as_posix())</code></td><td>Kengaytmasi boshqa yo'l. Fayl o'zgarmaydi — bu faqat yo'l.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hisobot.final.txt hisobot.final .txt 2026\nTrue True 13 Salom, o'zbek\nhisobot.final.md hujjat/2026/hisobot.final.txt</pre></details>\n<h2>Papkani ko'rib chiqish</h2>\n<pre><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n<span class=\"k\">for</span> nom, matn <span class=\"k\">in</span> {<span class=\"s\">\"a.txt\"</span>: <span class=\"s\">\"12345\"</span>, <span class=\"s\">\"b.py\"</span>: <span class=\"s\">\"x = 1\"</span>, <span class=\"s\">\"ichki/c.txt\"</span>: <span class=\"s\">\"ab\"</span>}.items():\n    f = Path(nom)\n    f.parent.mkdir(exist_ok=<span class=\"k\">True</span>)\n    f.write_text(matn, encoding=<span class=\"s\">\"utf-8\"</span>)\nhozirgi = Path(<span class=\"s\">\".\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(x.name <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.iterdir()))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(x.as_posix() <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.glob(<span class=\"s\">\"*.txt\"</span>)), <span class=\"t\">sorted</span>(x.as_posix() <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.rglob(<span class=\"s\">\"*.txt\"</span>)))\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(x.stat().st_size <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.rglob(<span class=\"s\">\"*\"</span>) <span class=\"k\">if</span> x.is_file()), <span class=\"s\">\"bayt\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(x.name <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.iterdir()))</code></td><td><code>iterdir</code> — papka ichidagilar (faqat shu qavat).</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(x.as_posix() <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.glob(<span class=\"s\">\"*.txt\"</span>)), <span class=\"t\">sorted</span>(x.as_posix() <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.rglob(<span class=\"s\">\"*.txt\"</span>)))</code></td><td><code>glob</code> — qolip bo'yicha; <code>rglob</code> — ichki papkalarda ham (16.2 dagi daraxtni o'zi aylanadi).</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sum</span>(x.stat().st_size <span class=\"k\">for</span> x <span class=\"k\">in</span> hozirgi.rglob(<span class=\"s\">\"*\"</span>) <span class=\"k\">if</span> x.is_file()), <span class=\"s\">\"bayt\"</span>)</code></td><td>Papkadagi hamma fayllarning umumiy hajmi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['a.txt', 'b.py', 'ichki']\n['a.txt'] ['a.txt', 'ichki/c.txt']\n12 bayt</pre></details>\n<h2>Nusxalash, ko'chirish, o'chirish</h2>\n<pre><span class=\"k\">import</span> shutil\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\nPath(<span class=\"s\">\"asl.txt\"</span>).write_text(<span class=\"s\">\"muhim\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)\nshutil.copy(<span class=\"s\">\"asl.txt\"</span>, <span class=\"s\">\"nusxa.txt\"</span>)\nPath(<span class=\"s\">\"nusxa.txt\"</span>).rename(<span class=\"s\">\"zaxira.txt\"</span>)\nPath(<span class=\"s\">\"asl.txt\"</span>).unlink()\nPath(<span class=\"s\">\"yoq.txt\"</span>).unlink(missing_ok=<span class=\"k\">True</span>)\n<span class=\"t\">print</span>([x.name <span class=\"k\">for</span> x <span class=\"k\">in</span> Path().iterdir()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>shutil.copy(<span class=\"s\">\"asl.txt\"</span>, <span class=\"s\">\"nusxa.txt\"</span>)</code></td><td><code>shutil</code> — nusxalash, papkalar bilan ishlash.</td></tr><tr><td>6</td><td><code>Path(<span class=\"s\">\"nusxa.txt\"</span>).rename(<span class=\"s\">\"zaxira.txt\"</span>)</code></td><td>Nomini o'zgartirish yoki ko'chirish.</td></tr><tr><td>7</td><td><code>Path(<span class=\"s\">\"asl.txt\"</span>).unlink()</code></td><td><code>unlink</code> faylni <b>butunlay</b> o'chiradi — korzinaga tushmaydi!</td></tr><tr><td>8</td><td><code>Path(<span class=\"s\">\"yoq.txt\"</span>).unlink(missing_ok=<span class=\"k\">True</span>)</code></td><td><code>missing_ok</code> — yo'q bo'lsa ham xato bermasin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['zaxira.txt']</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Dastur <b>yonidagi</b> faylni topish: <code>Path(__file__).parent / \"sozlama.json\"</code>. Aks holda nisbiy yo'l dastur <b>qayerdan ishga tushirilganiga</b> qarab o'zgaradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Path(\"a\") / \"b.txt\"</code> — yo'llarni ulash.</li><li><code>mkdir(parents=True, exist_ok=True)</code>, <code>read_text</code>, <code>write_text</code>.</li><li><code>iterdir</code>, <code>glob</code>, <code>rglob</code>; <code>name</code>, <code>stem</code>, <code>suffix</code>, <code>parent</code>.</li><li><code>unlink</code> qaytarib bo'lmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n<span class=\"t\">print</span>(Path(<span class=\"s\">\"a/b.txt\"</span>).suffix)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n<span class=\"t\">print</span>(Path(<span class=\"s\">\"a/b.txt\"</span>).stem)</pre>"
+  },
+  {
+   "q": "Ichki papkalarda ham qidiruvchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Yo'llarni ulash belgisi?",
+   "options": [
+    "/",
+    "\\\\",
+    "&amp;",
+    "+"
+   ]
+  },
+  {
+   "q": "<code>mkdir(exist_ok=True)</code>?",
+   "options": [
+    "Fayl yaratadi",
+    "Bor bo'lsa xato bermaydi",
+    "Faqat tekshiradi",
+    "O'chirib yaratadi"
+   ]
+  },
+  {
+   "q": "<code>unlink()</code> dan keyin fayl?",
+   "options": [
+    "Butunlay o'chadi",
+    "Bo'shaydi",
+    "Nomi o'zgaradi",
+    "Korzinada"
+   ]
+  },
+  {
+   "q": "<code>glob</code> va <code>rglob</code> farqi?",
+   "options": [
+    "Farqi yo'q",
+    "glob tezroq va chuqur",
+    "rglob ichki papkalarni ham",
+    "rglob faqat .py"
+   ]
+  },
+  {
+   "q": "<code>with_suffix(\".md\")</code> faylni o'zgartiradimi?",
+   "options": [
+    "Ha",
+    "Nusxalaydi",
+    "Yo'q, yangi yo'l beradi",
+    "O'chiradi"
+   ]
+  },
+  {
+   "q": "Dastur yonidagi fayl?",
+   "options": [
+    "Path(__file__).parent",
+    "Path()",
+    "os.name",
+    "Path(\".\") doim"
+   ]
+  }
+ ]
+}

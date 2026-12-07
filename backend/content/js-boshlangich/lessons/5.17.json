@@ -1,0 +1,56 @@
+{
+ "id": "5.17",
+ "topic": 5,
+ "title": "Sikllardagi ko'rinish sohasi",
+ "html": "<div class=\"theory\"><p>Sikl tanasida <code>let</code> bilan e'lon qilingan o'zgaruvchi faqat sikl ichida ko'rinadi. <code>for (let i ...)</code> dagi <code>i</code> ham sikldan tashqarida mavjud emas. Natija kerak bo'lsa, o'zgaruvchi sikldan oldin e'lon qilinadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Natijani tashqarida e'lon qilish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"n\">0</span>;               <span class=\"c\">// tashqarida</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  sum += i;\n}\nconsole.log(sum);          <span class=\"c\">// 15</span>\n<span class=\"c\">// console.log(i);         // xato: i bu yerda mavjud emas</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = 0;               // tashqarida\\nfor (let i = 1; i &lt;= 5; i++) {\\n  sum += i;\\n}\\nconsole.log(sum);          // 15\\n// console.log(i);         // xato: i bu yerda mavjud emas&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod xatolik beradi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  <span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n  sum += i;\n}\nconsole.log(sum);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let i = 1; i &lt;= 5; i++) {\\n  let sum = 0;\\n  sum += i;\\n}\\nconsole.log(sum);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"n\">0</span>;               <span class=\"c\">// sikldan tashqariga chiqardik</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  sum += i;\n}\nconsole.log(sum);          <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = 0;               // sikldan tashqariga chiqardik\\nfor (let i = 1; i &lt;= 5; i++) {\\n  sum += i;\\n}\\nconsole.log(sum);          // 15&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Sikl tanasida let bilan e'lon qilingan o'zgaruvchi qayerda ko'rinadi?",
+   "options": [
+    "Faqat birinchi iteratsiyada",
+    "Hamma joyda",
+    "Sikldan keyin",
+    "Faqat sikl ichida"
+   ]
+  },
+  {
+   "q": "<code>for (let i = 1; i &lt;= 3; i++) {} console.log(i);</code> nima bo'ladi?",
+   "options": [
+    "Xato: i mavjud emas",
+    "undefined",
+    "4",
+    "3"
+   ]
+  },
+  {
+   "q": "Sikl natijasi kerak bo'lsa o'zgaruvchi qayerda e'lon qilinadi?",
+   "options": [
+    "Farqi yo'q",
+    "Sikldan keyin",
+    "Sikl ichida",
+    "Sikldan oldin"
+   ]
+  },
+  {
+   "q": "<code>for (...) { let sum = 0; sum += i; } console.log(sum)</code> nega ishlamaydi?",
+   "options": [
+    "+= noto'g'ri",
+    "sum sikl ichida e'lon qilingan",
+    "console.log ortiqcha",
+    "i yo'q"
+   ]
+  },
+  {
+   "q": "<code>let s = 0; for (let i = 1; i &lt;= 5; i++) s += i; console.log(s);</code> nima chiqaradi?",
+   "options": [
+    "15",
+    "5",
+    "0",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 158
+}

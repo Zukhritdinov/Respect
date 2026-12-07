@@ -1,0 +1,65 @@
+{
+ "id": "117.1",
+ "topic": 117,
+ "title": "MutationObserver va ResizeObserver",
+ "html": "<p>Ba'zan DOM'ni <b>boshqa</b> kod o'zgartiradi (kutubxona, kengaytma) va biz buni bilishimiz kerak. Har soniyada tekshirish o'rniga <code>MutationObserver</code> ishlatiladi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Omborda qorovul har kuni hamma narsani qayta sanamaydi — eshikdagi kamera nima kirib-chiqqanini yozib boradi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;ul id=\"royxat\" data-holat=\"eski\"&gt;&lt;li&gt;Non&lt;/li&gt;&lt;/ul&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#royxat\"</span>);\n<span class=\"k\">const</span> kuzat = <span class=\"k\">new</span> <span class=\"t\">MutationObserver</span>((yozuvlar) =&gt; {\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> y <span class=\"k\">of</span> yozuvlar) {\n    <span class=\"k\">if</span> (y.type === <span class=\"s\">\"childList\"</span>) <span class=\"t\">console</span>.log(<span class=\"s\">\"qo'shildi:\"</span>, y.addedNodes.length, <span class=\"s\">\"olindi:\"</span>, y.removedNodes.length);\n    <span class=\"k\">if</span> (y.type === <span class=\"s\">\"attributes\"</span>) <span class=\"t\">console</span>.log(<span class=\"s\">\"atribut:\"</span>, y.attributeName, y.oldValue, <span class=\"s\">\"-&gt;\"</span>, y.target.getAttribute(y.attributeName));\n    <span class=\"k\">if</span> (y.type === <span class=\"s\">\"characterData\"</span>) <span class=\"t\">console</span>.log(<span class=\"s\">\"matn:\"</span>, y.target.data);\n  }\n});\nkuzat.observe(el, { childList: <span class=\"k\">true</span>, subtree: <span class=\"k\">true</span>, attributes: <span class=\"k\">true</span>, attributeOldValue: <span class=\"k\">true</span>, characterData: <span class=\"k\">true</span> });\n\nel.append(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"li\"</span>));\nel.dataset.holat = <span class=\"s\">\"yangi\"</span>;\nel.firstElementChild.firstChild.data = <span class=\"s\">\"Choy\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"s\">\"sinxron qism tugadi\"</span>);\n<span class=\"t\">setTimeout</span>(() =&gt; {\n  kuzat.disconnect();\n  el.append(<span class=\"s\">\"kuzatilmaydi\"</span>);\n}, 50);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>kuzat.observe(el, { childList: <span class=\"k\">true</span>, subtree: <span class=\"k\">true</span>, attributes: <span class=\"k\">true</span>, attributeOldValue: <span class=\"k\">true</span>, characterData: <span class=\"k\">true</span> });</code></td><td>Nimani kuzatish: <code>childList</code> — bolalar, <code>subtree</code> — ichma-ich hammasi, <code>attributes</code>, <code>characterData</code> — matn.</td></tr><tr><td>14</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"sinxron qism tugadi\"</span>);</code></td><td>Xabar <b>keyinroq</b> — mikrovazifa sifatida keladi (79-mavzu). Uchala o'zgarish bitta chaqiruvda yetib keldi.</td></tr><tr><td>16</td><td><code>kuzat.disconnect();</code></td><td><code>disconnect</code> — kuzatishni tugatish. Kerak bo'lmaganda unutmang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sinxron qism tugadi\nqo'shildi: 1 olindi: 0\natribut: data-holat eski -&gt; yangi\nmatn: Choy</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;royxat\\&quot; data-holat=\\&quot;eski\\&quot;&gt;&lt;li&gt;Non&lt;/li&gt;&lt;/ul&gt;&quot;, &quot;js&quot;: &quot;const el = document.querySelector(\\&quot;#royxat\\&quot;);\\nconst kuzat = new MutationObserver((yozuvlar) =&gt; {\\n  for (const y of yozuvlar) {\\n    if (y.type === \\&quot;childList\\&quot;) console.log(\\&quot;qo&#x27;shildi:\\&quot;, y.addedNodes.length, \\&quot;olindi:\\&quot;, y.removedNodes.length);\\n    if (y.type === \\&quot;attributes\\&quot;) console.log(\\&quot;atribut:\\&quot;, y.attributeName, y.oldValue, \\&quot;-&gt;\\&quot;, y.target.getAttribute(y.attributeName));\\n    if (y.type === \\&quot;characterData\\&quot;) console.log(\\&quot;matn:\\&quot;, y.target.data);\\n  }\\n});\\nkuzat.observe(el, { childList: true, subtree: true, attributes: true, attributeOldValue: true, characterData: true });\\n\\nel.append(document.createElement(\\&quot;li\\&quot;));\\nel.dataset.holat = \\&quot;yangi\\&quot;;\\nel.firstElementChild.firstChild.data = \\&quot;Choy\\&quot;;\\nconsole.log(\\&quot;sinxron qism tugadi\\&quot;);\\nsetTimeout(() =&gt; {\\n  kuzat.disconnect();\\n  el.append(\\&quot;kuzatilmaydi\\&quot;);\\n}, 50);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>O'lcham o'zgarishi: ResizeObserver</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div style=\"width: 300px\"&gt;quti&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"div\"</span>);\n<span class=\"k\">const</span> kuzat = <span class=\"k\">new</span> ResizeObserver(([y]) =&gt; {\n  <span class=\"k\">const</span> en = <span class=\"t\">Math</span>.round(y.contentRect.width);\n  quti.className = en &lt; 200 ? <span class=\"s\">\"tor\"</span> : <span class=\"s\">\"keng\"</span>;\n  <span class=\"t\">console</span>.log(en, quti.className);\n});\nkuzat.observe(quti);\n\n<span class=\"t\">setTimeout</span>(() =&gt; (quti.style.width = <span class=\"s\">\"120px\"</span>), 100);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> kuzat = <span class=\"k\">new</span> ResizeObserver(([y]) =&gt; {</code></td><td>Element o'lchami <b>har qanday sababdan</b> o'zgarsa, chaqiriladi: oyna, matn, CSS. <code>window</code> ning <code>resize</code> hodisasi faqat oyna uchun.</td></tr><tr><td>4</td><td><code>quti.className = en &lt; 200 ? <span class=\"s\">\"tor\"</span> : <span class=\"s\">\"keng\"</span>;</code></td><td>Ekranga emas, qutining o'z eniga qarab ko'rinish. CSS'dagi <code>@container</code> ham shu ishni qiladi.</td></tr><tr><td>7</td><td><code>kuzat.observe(quti);</code></td><td>Kuzatish boshlanishi bilan bir marta chaqiriladi — boshlang'ich o'lcham.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">300 keng\n120 tor</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div style=\\&quot;width: 300px\\&quot;&gt;quti&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const quti = document.querySelector(\\&quot;div\\&quot;);\\nconst kuzat = new ResizeObserver(([y]) =&gt; {\\n  const en = Math.round(y.contentRect.width);\\n  quti.className = en &lt; 200 ? \\&quot;tor\\&quot; : \\&quot;keng\\&quot;;\\n  console.log(en, quti.className);\\n});\\nkuzat.observe(quti);\\n\\nsetTimeout(() =&gt; (quti.style.width = \\&quot;120px\\&quot;), 100);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>MutationObserver</code> — DOM o'zgarishi; mikrovazifada, to'plab keladi.</li><li><code>observe</code> sozlamalari: childList, subtree, attributes, characterData.</li><li><code>ResizeObserver</code> — element o'lchami.</li><li>Keraksiz bo'lsa <code>disconnect()</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "DOM o'zgarishini kuzatuvchi klass?"
+  },
+  {
+   "q": "Element o'lchamini kuzatuvchi klass?"
+  },
+  {
+   "q": "Kuzatishni to'xtatish metodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "MutationObserver qachon chaqiriladi?",
+   "options": [
+    "1 soniyada",
+    "Darrov sinxron",
+    "Mikrovazifada, to'plab",
+    "Yuklanganda"
+   ]
+  },
+  {
+   "q": "Ichma-ich bolalarni ham kuzatish?",
+   "options": [
+    "childList",
+    "all",
+    "deep",
+    "subtree: true"
+   ]
+  },
+  {
+   "q": "Eski qiymatni olish?",
+   "options": [
+    "history",
+    "attributeOldValue: true",
+    "oldValue: true",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "<code>resize</code> hodisasi nimaga?",
+   "options": [
+    "Har elementga",
+    "Rasmga",
+    "Shriftga",
+    "Faqat oynaga"
+   ]
+  },
+  {
+   "q": "Kuzatuvchi boshlanganda ResizeObserver?",
+   "options": [
+    "Chaqirilmaydi",
+    "Bir marta chaqiriladi",
+    "Xato",
+    "Ikki marta"
+   ]
+  }
+ ]
+}

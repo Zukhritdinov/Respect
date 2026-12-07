@@ -1,0 +1,56 @@
+{
+ "id": "8.8",
+ "topic": 8,
+ "title": "return ning nozik joyi",
+ "html": "<div class=\"theory\"><p><code>return</code> bajarilgach funksiya <b>darhol tugaydi</b> — undan keyingi kod ishlamaydi. Shu sababli bir funksiyada bir nechta <code>return</code> bo'lishi mumkin (masalan, <code>if</code> tarmoqlarida).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. return dan keyingi kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  console.log(<span class=\"s\">'1'</span>);\n  <span class=\"k\">return</span> <span class=\"s\">'natija'</span>;\n  console.log(<span class=\"s\">'2'</span>);     <span class=\"c\">// hech qachon bajarilmaydi</span>\n}\nconsole.log(func());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  console.log(&#x27;1&#x27;);\\n  return &#x27;natija&#x27;;\\n  console.log(&#x27;2&#x27;);     // hech qachon bajarilmaydi\\n}\\nconsole.log(func());&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func(num) {\n  <span class=\"k\">return</span> num;\n  <span class=\"k\">let</span> res = num ** <span class=\"n\">2</span>;\n  <span class=\"k\">return</span> res;\n}\nconsole.log(func(<span class=\"n\">3</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func(num) {\\n  return num;\\n  let res = num ** 2;\\n  return res;\\n}\\nconsole.log(func(3));&quot;}\"></div>\n</div>\n<div class=\"note\">Birinchi <code>return</code> funksiyani tugatadi: <code>3</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func(num) {\n  <span class=\"k\">if</span> (num &lt;= <span class=\"n\">0</span>) {\n    <span class=\"k\">return</span> Math.abs(num);\n  } <span class=\"k\">else</span> {\n    <span class=\"k\">return</span> num ** <span class=\"n\">2</span>;\n  }\n}\nconsole.log(func(<span class=\"n\">10</span>));\nconsole.log(func(-<span class=\"n\">5</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func(num) {\\n  if (num &lt;= 0) {\\n    return Math.abs(num);\\n  } else {\\n    return num ** 2;\\n  }\\n}\\nconsole.log(func(10));\\nconsole.log(func(-5));&quot;}\"></div>\n</div>\n<div class=\"note\"><code>100</code> va <code>5</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func(num) {\n  <span class=\"k\">if</span> (num &lt;= <span class=\"n\">0</span>) {\n    <span class=\"k\">return</span> Math.abs(num);\n  }\n  <span class=\"k\">return</span> num ** <span class=\"n\">2</span>;\n}\nconsole.log(func(<span class=\"n\">10</span>));\nconsole.log(func(-<span class=\"n\">5</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func(num) {\\n  if (num &lt;= 0) {\\n    return Math.abs(num);\\n  }\\n  return num ** 2;\\n}\\nconsole.log(func(10));\\nconsole.log(func(-5));&quot;}\"></div>\n</div>\n<div class=\"note\">Natija xuddi oldingidek: <code>100</code> va <code>5</code> — <code>else</code> kerak emas, chunki return funksiyani to'xtatadi.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>return</code> bajarilgach funksiya nima bo'ladi?",
+   "options": [
+    "Kutib turadi",
+    "Darhol tugaydi",
+    "Oxirigacha davom etadi",
+    "Qaytadan boshlanadi"
+   ]
+  },
+  {
+   "q": "<code>function f(n) { return n; let r = n ** 2; return r; } f(3);</code>?",
+   "options": [
+    "9",
+    "3",
+    "<code>undefined</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Bir funksiyada nechta <code>return</code> bo'lishi mumkin?",
+   "options": [
+    "Bir nechta (masalan if tarmoqlarida)",
+    "Kamida ikkita",
+    "Umuman bo'lmaydi",
+    "Faqat bitta"
+   ]
+  },
+  {
+   "q": "<code>function f(n) { if (n &lt;= 0) return Math.abs(n); return n ** 2; } f(-5);</code>?",
+   "options": [
+    "25",
+    "5",
+    "-25",
+    "-5"
+   ]
+  },
+  {
+   "q": "Shu funksiyada <code>f(10)</code>?",
+   "options": [
+    "10",
+    "20",
+    "100",
+    "-10"
+   ]
+  }
+ ],
+ "source_n": 208
+}

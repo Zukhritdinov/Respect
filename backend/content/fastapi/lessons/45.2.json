@@ -1,0 +1,74 @@
+{
+ "id": "45.2",
+ "topic": 45,
+ "title": "ServerSentEvent, Last-Event-ID va mavzu xulosasi",
+ "html": "<p>Oddiy model faqat <code>data</code> ni beradi. Hodisa turini, raqamini va qayta ulanish vaqtini boshqarish uchun <code>ServerSentEvent</code> yield qilinadi. Raqam (<code>id</code>) ayniqsa muhim: ulanish uzilganda brauzer oxirgi olgan raqamni <code>Last-Event-ID</code> header'ida qaytarib yuboradi va server qolgan joyidan davom ettiradi:</p>\n<pre><span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> AsyncIterable\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n<span class=\"k\">from</span> fastapi.sse <span class=\"k\">import</span> EventSourceResponse, ServerSentEvent\n\napp = FastAPI()\n\nXABARLAR = [<span class=\"s\">\"Dars boshlandi\"</span>, <span class=\"s\">\"Uyga vazifa qo'shildi\"</span>, <span class=\"s\">\"Test natijasi: 92\"</span>]\n\n\n@app.get(<span class=\"s\">\"/bildirishnomalar\"</span>, response_class=EventSourceResponse)\n<span class=\"k\">async</span> <span class=\"k\">def</span> bildirishnomalar(last_event_id: Annotated[<span class=\"t\">int</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; AsyncIterable[ServerSentEvent]:\n    boshlash = 0 <span class=\"k\">if</span> last_event_id <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> last_event_id + 1\n    <span class=\"k\">if</span> boshlash == 0:\n        <span class=\"k\">yield</span> ServerSentEvent(comment=<span class=\"s\">\"ulanish o'rnatildi\"</span>, retry=5000)\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(boshlash, <span class=\"t\">len</span>(XABARLAR)):\n        <span class=\"k\">yield</span> ServerSentEvent(data={<span class=\"s\">\"matn\"</span>: XABARLAR[i]}, event=<span class=\"s\">\"bildirishnoma\"</span>, <span class=\"t\">id</span>=<span class=\"t\">str</span>(i))\n    <span class=\"k\">yield</span> ServerSentEvent(raw_data=<span class=\"s\">\"tamom\"</span>, event=<span class=\"s\">\"yakun\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> bildirishnomalar(last_event_id: Annotated[<span class=\"t\">int</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; AsyncIterable[ServerSentEvent]:</code></td><td>Brauzer qayta ulanganda <code>Last-Event-ID</code> header'ini yuboradi. Birinchi ulanishda u yo'q — <code>None</code>.</td></tr><tr><td>14</td><td><code>boshlash = 0 <span class=\"k\">if</span> last_event_id <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> last_event_id + 1</code></td><td>Oxirgi olingan raqamdan keyingisidan boshlaymiz — mijoz hech narsani ikki marta olmaydi va yo'qotmaydi.</td></tr><tr><td>16</td><td><code><span class=\"k\">yield</span> ServerSentEvent(comment=<span class=\"s\">\"ulanish o'rnatildi\"</span>, retry=5000)</code></td><td><code>comment</code> — <code>:</code> bilan boshlanadigan izoh qatori, brauzer uni e'tiborsiz qoldiradi. <code>retry</code> — uzilganda necha millisekunddan keyin qayta ulanish.</td></tr><tr><td>18</td><td><code><span class=\"k\">yield</span> ServerSentEvent(data={<span class=\"s\">\"matn\"</span>: XABARLAR[i]}, event=<span class=\"s\">\"bildirishnoma\"</span>, <span class=\"t\">id</span>=<span class=\"t\">str</span>(i))</code></td><td><code>event</code> — hodisa turi: brauzerda <code>manba.addEventListener(\"bildirishnoma\", ...)</code> bilan alohida ushlanadi. <code>id</code> — matn bo'lishi kerak.</td></tr><tr><td>19</td><td><code><span class=\"k\">yield</span> ServerSentEvent(raw_data=<span class=\"s\">\"tamom\"</span>, event=<span class=\"s\">\"yakun\"</span>)</code></td><td><code>raw_data</code> — JSON'ga aylantirilmaydigan oddiy matn (<code>data</code> da esa hatto matn ham qo'shtirnoqqa olinadi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /bildirishnomalar\n← 200\n: ulanish o'rnatildi\nretry: 5000\n\nevent: bildirishnoma\ndata: {\"matn\": \"Dars boshlandi\"}\nid: 0\n\nevent: bildirishnoma\ndata: {\"matn\": \"Uyga vazifa qo'shildi\"}\nid: 1\n\nevent: bildirishnoma\ndata: {\"matn\": \"Test natijasi: 92\"}\nid: 2\n\nevent: yakun\ndata: tamom\n\n\n\n→ GET /bildirishnomalar\n  Last-Event-ID: 1\n← 200\nevent: bildirishnoma\ndata: {\"matn\": \"Test natijasi: 92\"}\nid: 2\n\nevent: yakun\ndata: tamom</pre></details>\n<p>Ikkinchi so'rov <code>Last-Event-ID: 1</code> bilan keldi — server 0 va 1-xabarlarni qayta yubormadi, faqat 2-dan davom etdi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Hodisalar orasida uzoq pauza bo'lsa, ba'zi proksi-serverlar \"jim\" ulanishni uzib qo'yadi. FastAPI buni o'zi hal qiladi: 15 soniya davomida hodisa bo'lmasa, oqimga <code>: ping</code> izoh qatorini qo'shadi. Bundan tashqari, <code>EventSourceResponse</code> faqat <code>GET</code> emas, istalgan metod (masalan, <code>POST</code>) bilan ishlaydi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th><code>ServerSentEvent</code> maydoni</th><th>SSE qatori</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>data=...</code></td><td><code>data: &lt;JSON&gt;</code></td><td>Hodisa ma'lumoti (JSON'ga aylantiriladi)</td></tr><tr><td><code>raw_data=\"...\"</code></td><td><code>data: ...</code></td><td>Oddiy matn, aylantirmasdan</td></tr><tr><td><code>event=\"tur\"</code></td><td><code>event: tur</code></td><td>Hodisa turi (<code>addEventListener</code>)</td></tr><tr><td><code>id=\"5\"</code></td><td><code>id: 5</code></td><td>Raqam → <code>Last-Event-ID</code></td></tr><tr><td><code>retry=5000</code></td><td><code>retry: 5000</code></td><td>Qayta ulanish kutishi (ms)</td></tr><tr><td><code>comment=\"...\"</code></td><td><code>: ...</code></td><td>Izoh (brauzer e'tiborsiz qoldiradi)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"45.2\"><div class=\"card\"><b>🧪 Simulyator:</b> 3 ta element: Plumbus(0), Portal Gun(1), Meeseeks Box(2). Oxirgi olingan id: <select id=\"e2l\" onchange=\"seB()\"><option value=\"\">(yo'q — birinchi ulanish)</option><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option></select>\n<pre id=\"e2o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🤖 Mini-chat animatsiyasi:</b> <input id=\"e3t\" value=\"Salom FastAPI olami\" style=\"width:200px\"> <button class=\"b\" onclick=\"seC()\">▶ POST /chat/stream</button>\n<div id=\"e3o\" style=\"margin-top:8px;min-height:50px;font-size:18px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>ServerSentEvent</code> — hodisa turi, raqami, qayta ulanish vaqti va izohni boshqarish.</li><li><code>id</code> + <code>Last-Event-ID</code> header'i — uzilishdan keyin qolgan joydan davom ettirish.</li><li><code>data</code> doim JSON, <code>raw_data</code> — oddiy matn; ikkalasi birga bo'lmaydi.</li><li>Keyingi mavzu: javobdan keyin bajariladigan fon vazifalari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Brauzer qayta ulanganda oxirgi hodisa raqamini qaysi header'da yuboradi?"
+  },
+  {
+   "q": "JSON'ga aylantirmasdan oddiy matn yuborish uchun <code>ServerSentEvent</code> maydoni?"
+  },
+  {
+   "q": "FastAPI jim oqimga necha soniyada <code>: ping</code> qo'shadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>id</code> maydoni nima uchun?",
+   "options": [
+    "Tartiblash",
+    "Kesh",
+    "Xavfsizlik",
+    "Qayta ulanganda Last-Event-ID orqali davom ettirish"
+   ]
+  },
+  {
+   "q": "<code>event=\"yakun\"</code> brauzerda qanday ushlanadi?",
+   "options": [
+    "Ushlanmaydi",
+    "addEventListener(\"yakun\", ...)",
+    "onmessage",
+    "onerror"
+   ]
+  },
+  {
+   "q": "<code>retry</code> birligi?",
+   "options": [
+    "Soniya",
+    "Millisekund",
+    "Daqiqa",
+    "Urinishlar soni"
+   ]
+  },
+  {
+   "q": "<code>comment</code> brauzerda?",
+   "options": [
+    "onmessage ga keladi",
+    "E'tiborsiz qoldiriladi",
+    "Xato",
+    "Sahifada ko'rinadi"
+   ]
+  },
+  {
+   "q": "<code>data</code> va <code>raw_data</code> birga?",
+   "options": [
+    "Mumkin",
+    "data ustun",
+    "Mumkin emas — xato",
+    "raw_data ustun"
+   ]
+  },
+  {
+   "q": "SSE POST bilan ishlaydimi?",
+   "options": [
+    "Ha, istalgan metod",
+    "Faqat WebSocket",
+    "Yo'q",
+    "Faqat GET"
+   ]
+  }
+ ]
+}

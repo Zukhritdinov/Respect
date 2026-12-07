@@ -1,0 +1,74 @@
+{
+ "id": "85.1",
+ "topic": 85,
+ "title": "fastapi dev, fastapi run va entrypoint",
+ "html": "<p>Kurs davomida serverni <code>uvicorn app.main:app</code> bilan ishga tushirdik. <code>fastapi</code> buyrug'i — uning ustidagi qulay qobiq: ilovani o'zi topadi va muhitga mos sozlamalarni tanlaydi. U alohida o'rnatiladi:</p>\n<pre class=\"shell\">pip install \"fastapi[standard]\"\nfastapi --version</pre>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Oddiy <code>pip install fastapi</code> dan keyin <code>fastapi dev</code> yozsangiz, \"please install fastapi[standard]\" degan xato chiqadi. Kursdagi loyiha muhitida ham shunday — u yerda <code>uvicorn</code> ishlatiladi.</div>\n<table><thead><tr><th></th><th><code>fastapi dev</code></th><th><code>fastapi run</code></th></tr></thead><tbody><tr><td>Maqsad</td><td>Ishlab chiqish</td><td>Ishlab chiqarish (server)</td></tr><tr><td>Avto-qayta yuklash</td><td>Yoqilgan</td><td>O'chirilgan</td></tr><tr><td>Tinglaydigan manzil</td><td><code>127.0.0.1</code> — faqat shu kompyuter</td><td><code>0.0.0.0</code> — tarmoqdagi hamma</td></tr><tr><td>Port</td><td>8000</td><td>8000 (yoki <code>PORT</code> muhit o'zgaruvchisi)</td></tr><tr><td><code>--workers</code></td><td>Yo'q</td><td>Bor (92-mavzu)</td></tr></tbody></table>\n<h3>Ilova qanday topiladi?</h3>\n<p>Yo'l berilmasa, CLI shu fayllarni navbat bilan qidiradi: <code>main.py</code>, <code>app.py</code>, <code>api.py</code>, <code>app/main.py</code>, <code>app/app.py</code>, <code>app/api.py</code>; ichidan <code>app</code> yoki <code>api</code> nomli o'zgaruvchini (bo'lmasa — birinchi topilgan FastAPI obyektini) oladi. Ishonchliroq yo'l — <code>pyproject.toml</code> da bir marta yozib qo'yish:</p>\n<pre class=\"shell\"># pyproject.toml\n[tool.fastapi]\nentrypoint = \"app.main:app\"      # app/main.py ichidagi app o'zgaruvchisi</pre>\n<p>Shundan keyin loyiha papkasida <code>fastapi run</code> yoki <code>fastapi dev</code> yetarli. Quyida — shu sozlama bilan ishga tushirilgan haqiqiy chiqish (qisqartirilgan):</p>\n<pre class=\"shell\">fastapi run --port 8123\n\n Starting FastAPI in production mode\n Using import string: app.main:app\n Server started at http://0.0.0.0:8123\n    Documentation at http://0.0.0.0:8123/docs\n\nINFO:     Started server process\nINFO:     Application startup complete.\nINFO:     127.0.0.1 - \"GET / HTTP/1.1\" 200 OK</pre>\n<p><code>app.main:app</code> matnini kod qanday ma'noga aylantirishini ko'rish oson — <code>:</code> dan oldin modul, keyin o'zgaruvchi:</p>\n<p class=\"ex-title\">📄 app/__init__.py</p><pre class=\"\"></pre>\n<p class=\"ex-title\">📄 app/main.py</p><pre class=\"\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI(title=<span class=\"s\">\"Kitob do'koni\"</span>)</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> importlib <span class=\"k\">import</span> import_module\n\n\n<span class=\"k\">def</span> ilovani_top(entrypoint: <span class=\"t\">str</span>):\n    modul, _, nom = entrypoint.partition(<span class=\"s\">\":\"</span>)\n    <span class=\"k\">return</span> <span class=\"t\">getattr</span>(import_module(modul), nom)\n\n\n<span class=\"t\">print</span>(ilovani_top(<span class=\"s\">\"app.main:app\"</span>).title)\nilovani_top(<span class=\"s\">\"app.main:server\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>modul, _, nom = entrypoint.partition(<span class=\"s\">\":\"</span>)</code></td><td><code>partition(\":\")</code> — modul va o'zgaruvchi nomini ajratadi.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> <span class=\"t\">getattr</span>(import_module(modul), nom)</code></td><td>Modul import qilinadi, o'zgaruvchi olinadi. Uvicorn ham, CLI ham mohiyatan shuni bajaradi.</td></tr><tr><td>10</td><td><code>ilovani_top(<span class=\"s\">\"app.main:server\"</span>)</code></td><td>O'zgaruvchi nomi xato — eng ko'p uchraydigan ishga tushirish xatosi. Modul topilmasa, <code>ModuleNotFoundError</code> — odatda buyruq noto'g'ri papkadan berilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Kitob do'koni\nTraceback (most recent call last):\n  ...\nAttributeError: module 'app.main' has no attribute 'server'</pre></details>\n<table><thead><tr><th>Parametr</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>--port</code>, <code>--host</code></td><td>Port va manzil</td></tr><tr><td><code>--entrypoint</code>, <code>-e</code></td><td><code>modul:ilova</code> ni buyruqda berish</td></tr><tr><td><code>--app</code></td><td>O'zgaruvchi nomi (<code>app</code> bo'lmasa)</td></tr><tr><td><code>--workers</code> (run)</td><td>Ishchi jarayonlar soni</td></tr><tr><td><code>--root-path</code></td><td>Proksi prefiksi (69.2)</td></tr><tr><td><code>--forwarded-allow-ips</code></td><td>Ishonchli proksilar (69.1)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>fastapi dev</code> ni serverda ishlatmang: avto-qayta yuklash ko'p resurs oladi va barqaror emas. <code>fastapi run</code> ni esa umumiy Wi-Fi'dagi noutbukda o'ylamasdan ishlatmang: <code>0.0.0.0</code> tufayli tarmoqdagi boshqalar ham kira oladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"85.1\"><div class=\"card\"><b>🧪 Simulyator — dev yoki run?</b> <button class=\"b\" onclick=\"cliA('dev')\">fastapi dev</button> <button class=\"b\" onclick=\"cliA('run')\">fastapi run</button>\n<pre id=\"cl_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>pip install \"fastapi[standard]\"</code> — CLI shu bilan keladi.</li><li><code>fastapi dev</code>: qayta yuklash, 127.0.0.1; <code>fastapi run</code>: barqaror, 0.0.0.0, <code>--workers</code>.</li><li><code>pyproject.toml</code>: <code>[tool.fastapi] entrypoint = \"app.main:app\"</code>.</li><li>Ichkarida — Uvicorn; <code>uvicorn app.main:app</code> ham to'liq yetarli.</li><li>Keyingi mavzu: muharrirlarda ishlash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ishlab chiqish rejimida ishga tushiruvchi buyruq?"
+  },
+  {
+   "q": "CLI'ni o'rnatadigan paket yozuvi? (<code>pip install \"...\"</code>)"
+  },
+  {
+   "q": "<code>fastapi run</code> standart holatda qaysi manzilda tinglaydi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>fastapi dev</code> avto-qayta yuklashi?",
+   "options": [
+    "Yoqilgan",
+    "Yo'q",
+    "Faqat --reload bilan",
+    "O'chirilgan"
+   ]
+  },
+  {
+   "q": "<code>fastapi dev</code> manzili?",
+   "options": [
+    "0.0.0.0",
+    "Tasodifiy",
+    "localhost:80",
+    "127.0.0.1"
+   ]
+  },
+  {
+   "q": "<code>app.main:app</code> dagi birinchi qism?",
+   "options": [
+    "Modul (app/main.py)",
+    "Port",
+    "Papka",
+    "O'zgaruvchi"
+   ]
+  },
+  {
+   "q": "Serverda qaysi buyruq?",
+   "options": [
+    "python main.py --reload",
+    "fastapi dev",
+    "fastapi test",
+    "fastapi run"
+   ]
+  },
+  {
+   "q": "<code>--workers</code> qaysi buyruqda?",
+   "options": [
+    "run",
+    "dev",
+    "Ikkalasida",
+    "Hech birida"
+   ]
+  },
+  {
+   "q": "CLI ichkarida nimani ishlatadi?",
+   "options": [
+    "Gunicorn majburiy",
+    "Flask",
+    "Nginx",
+    "Uvicorn"
+   ]
+  }
+ ]
+}

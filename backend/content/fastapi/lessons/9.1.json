@@ -1,0 +1,65 @@
+{
+ "id": "9.1",
+ "topic": 9,
+ "title": "Query parametrlarini modelga yig'ish",
+ "html": "<p>Do'konning ro'yxat endpoint'larini tasavvur qiling: <code>/kitoblar</code>, <code>/mualliflar</code>, <code>/sharhlar</code>. Har birida bir xil parametrlar — <code>limit</code>, <code>offset</code>, <code>tartib</code>, <code>teglar</code> — va har birida bir xil chegaralar. Ularni har bir funksiyada qayta yozish — takror kod; bitta joyda chegarani o'zgartirib, boshqasida unutish oson.</p>\n<p>FastAPI 0.115 dan boshlab query parametrlarini ham body kabi <b>Pydantic modeliga</b> yig'ish mumkin. Faqat parametrni <code>Query()</code> bilan belgilash kerak — aks holda FastAPI modelni body deb tushunadi (6-mavzu qoidasi).</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Filtr(BaseModel):\n    limit: <span class=\"t\">int</span> = Field(10, gt=0, le=100)\n    offset: <span class=\"t\">int</span> = Field(0, ge=0)\n    tartib: Literal[<span class=\"s\">\"narx\"</span>, <span class=\"s\">\"nom\"</span>] = <span class=\"s\">\"nom\"</span>\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(filtr: Annotated[Filtr, Query()]):\n    <span class=\"k\">return</span> filtr</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>limit: <span class=\"t\">int</span> = Field(10, gt=0, le=100)</code></td><td><code>Field(10, gt=0, le=100)</code> — model maydoni uchun <code>Query()</code> ning o'rinbosari: birinchi argument standart qiymat, keyin chegaralar. <code>Field</code> ni 11-mavzuda batafsil o'rganamiz.</td></tr><tr><td>12</td><td><code>tartib: Literal[<span class=\"s\">\"narx\"</span>, <span class=\"s\">\"nom\"</span>] = <span class=\"s\">\"nom\"</span></code></td><td><code>Literal[\"narx\", \"nom\"]</code> — \"faqat shu ikki qiymatdan biri\". Bir-ikki qiymat uchun alohida Enum klassi yozishdan qisqaroq (4.3-dars).</td></tr><tr><td>13</td><td><code>teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []</code></td><td>Model ichida ro'yxat uchun alohida <code>Query()</code> kerak emas — butun model allaqachon query'dan o'qiladi.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> kitoblar(filtr: Annotated[Filtr, Query()]):</code></td><td>Asosiy qator: tur — model, belgi — <code>Query()</code>. FastAPI modelning har bir maydonini alohida query parametri sifatida o'qiydi.</td></tr><tr><td>18</td><td><code><span class=\"k\">return</span> filtr</code></td><td>Funksiya ichida <code>filtr.limit</code>, <code>filtr.tartib</code> kabi murojaat qilinadi; modelni qaytarsak — JSON bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n{\"limit\": 10, \"offset\": 0, \"tartib\": \"nom\", \"teglar\": []}\n\n→ GET /kitoblar?limit=5&amp;tartib=narx&amp;teglar=roman&amp;teglar=tarix\n← 200\n{\"limit\": 5, \"offset\": 0, \"tartib\": \"narx\", \"teglar\": [\"roman\", \"tarix\"]}\n\n→ GET /kitoblar?tartib=sana\n← 422\n{\"detail\": [{\"type\": \"literal_error\", \"loc\": [\"query\", \"tartib\"], \"msg\": \"Input should be 'narx' or 'nom'\", \"input\": \"sana\", \"ctx\": {\"expected\": \"'narx' or 'nom'\"}}]}\n\n→ GET /kitoblar?limit=0\n← 422\n{\"detail\": [{\"type\": \"greater_than\", \"loc\": [\"query\", \"limit\"], \"msg\": \"Input should be greater than 0\", \"input\": \"0\", \"ctx\": {\"gt\": 0}}]}</pre></details>\n<p>Natija avvalgi darslardagi bilan bir xil: standart qiymatlar, ro'yxat, chegaralar, 422 xatolari va <code>loc: [\"query\", ...]</code>. <code>/docs</code> da ham to'rtta alohida query parametri ko'rinadi — mijoz uchun hech narsa o'zgarmadi, o'zgargani faqat sizning kodingiz tartibi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>Literal</code> va Enum'dan qaysi birini tanlash kerak? Qiymatlar faqat bitta joyda ishlatilsa — <code>Literal</code> qulay. Ular ko'p joyda kerak bo'lsa yoki kodda <code>Tartib.narx</code> kabi murojaat qilmoqchi bo'lsangiz — Enum.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"9.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET </code><input id=\"fu\" value=\"/items/?limit=10&order_by=updated_at&tags=a&tags=b\" size=\"42\" oninput=\"fpm()\">\n<label style=\"margin-left:8px\"><input type=\"checkbox\" id=\"ffb\" onchange=\"fpm()\"> extra=\"forbid\"</label>\n<div class=\"chips\"><span onclick=\"$('#fu').value='/items/';fpm()\">(hammasi default)</span><span onclick=\"$('#fu').value='/items/?limit=500';fpm()\">limit=500</span><span onclick=\"$('#fu').value='/items/?order_by=name';fpm()\">order_by=name</span><span onclick=\"$('#fu').value='/items/?limit=10&tool=plumbus';fpm()\">?tool=plumbus</span></div>\n<pre id=\"fo\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"9.4\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/?</code><input id=\"du\" value=\"start=2026-01-01&end=2026-02-01\" size=\"40\" oninput=\"drg()\">\n<div class=\"chips\"><span onclick=\"$('#du').value='limit=5';drg()\">(sana yo'q)</span><span onclick=\"$('#du').value='start=2026-01-01';drg()\">faqat start</span><span onclick=\"$('#du').value='start=2026-01-01&end=2026-02-01';drg()\">ikkalasi</span><span onclick=\"$('#du').value='start=abc&end=2026-02-01';drg()\">start=abc</span></div>\n<pre id=\"dout\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Query parametrlarini modelga yig'ish: <code>filtr: Annotated[Filtr, Query()]</code>.</li><li><code>Query()</code> shart — usiz model body deb tushuniladi.</li><li>Model maydonlarida chegaralar <code>Field(standart, gt=..., le=...)</code> bilan yoziladi.</li><li><code>Literal[\"a\", \"b\"]</code> — ruxsat etilgan qiymatlarning qisqa yozuvi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic modeli query parametri sifatida o'qilishi uchun <code>Annotated</code> ichida nima yoziladi?"
+  },
+  {
+   "q": "Faqat <code>\"a\"</code> yoki <code>\"b\"</code> qiymatini qabul qiladigan tur izohi? (<code>typing</code> dan)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> F(BaseModel):\n    a: <span class=\"t\">int</span> = 1\n    b: <span class=\"t\">int</span> = 2\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(p: Annotated[F, Query()]): <span class=\"k\">return</span> p.a * p.b\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?b=7\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(filtr: Filtr)</code> (<code>Query()</code> siz, <code>Filtr</code> — BaseModel) — <code>filtr</code> qayerdan o'qiladi?",
+   "options": [
+    "Body'dan",
+    "Path'dan",
+    "Query'dan",
+    "Header'dan"
+   ]
+  },
+  {
+   "q": "Query modelining asosiy foydasi?",
+   "options": [
+    "422 ni o'chiradi",
+    "Bir xil parametrlar va chegaralar bitta joyda, qayta ishlatiladi",
+    "Tezroq ishlaydi",
+    "Body'ni almashtiradi"
+   ]
+  },
+  {
+   "q": "<code>tartib: Literal[\"narx\", \"nom\"]</code> va <code>?tartib=sana</code>?",
+   "options": [
+    "200",
+    "422 missing",
+    "tartib=None",
+    "422 literal_error"
+   ]
+  },
+  {
+   "q": "Query modeli <code>/docs</code> da qanday ko'rinadi?",
+   "options": [
+    "Request body bo'limida",
+    "Ko'rinmaydi",
+    "Har bir maydon alohida query parametri bo'lib",
+    "Bitta JSON maydoni bo'lib"
+   ]
+  },
+  {
+   "q": "Model maydoniga chegara qo'yish vositasi?",
+   "options": [
+    "<code>Path(...)</code>",
+    "<code>Query(...)</code>",
+    "<code>Field(...)</code>",
+    "<code>Limit(...)</code>"
+   ]
+  }
+ ]
+}

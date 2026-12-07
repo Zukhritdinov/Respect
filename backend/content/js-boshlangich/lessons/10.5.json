@@ -1,0 +1,56 @@
+{
+ "id": "10.5",
+ "topic": 10,
+ "title": "Funksiya va o'zgaruvchi nomi mos kelishi",
+ "html": "<div class=\"theory\"><p>Funksiya nomi o'zgaruvchi bo'lgani uchun, xuddi shu nomda <code>let</code> e'lon qilib bo'lmaydi — xatolik beradi. Nomlar har xil bo'lishi kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Nomlar to'qnashuvi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() { <span class=\"k\">return</span> <span class=\"n\">1</span>; }\n<span class=\"c\">// let func = 2;   // SyntaxError: allaqachon e'lon qilingan</span>\n<span class=\"k\">let</span> res = func();  <span class=\"c\">// boshqa nom ishlatamiz</span>\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() { return 1; }\\n// let func = 2;   // SyntaxError: allaqachon e&#x27;lon qilingan\\nlet res = func();  // boshqa nom ishlatamiz\\nconsole.log(res);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod xatolik beradi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> sum(a, b) {\n  <span class=\"k\">return</span> a + b;\n}\n<span class=\"k\">let</span> sum = sum(<span class=\"n\">1</span>, <span class=\"n\">2</span>);\nconsole.log(sum);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function sum(a, b) {\\n  return a + b;\\n}\\nlet sum = sum(1, 2);\\nconsole.log(sum);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> sum(a, b) {\n  <span class=\"k\">return</span> a + b;\n}\n<span class=\"k\">let</span> res = sum(<span class=\"n\">1</span>, <span class=\"n\">2</span>);    <span class=\"c\">// boshqa nom</span>\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function sum(a, b) {\\n  return a + b;\\n}\\nlet res = sum(1, 2);    // boshqa nom\\nconsole.log(res);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Funksiya nomi bilan bir xil nomda <code>let</code> e'lon qilsa nima bo'ladi?",
+   "options": [
+    "Ikkalasi ishlaydi",
+    "Funksiya o'chadi",
+    "Ogohlantirish",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "<code>function sum() {} let sum = 1;</code> xatoni qanday tuzatish kerak?",
+   "options": [
+    "Qavs qo'shish",
+    "<code>var</code> ishlatish",
+    "Funksiyani o'chirish",
+    "O'zgaruvchiga boshqa nom berish"
+   ]
+  },
+  {
+   "q": "Bu xato qachon chiqadi?",
+   "options": [
+    "Hech qachon",
+    "Sahifa yopilganda",
+    "Kod ishga tushishidan oldin (sintaksis tekshiruvida)",
+    "Funksiya chaqirilganda"
+   ]
+  },
+  {
+   "q": "<code>function f() {} f = 1;</code> (let siz) xato beradimi?",
+   "options": [
+    "Ha, TypeError",
+    "Ha, SyntaxError",
+    "Faqat konsolda",
+    "Yo'q — qayta tayinlash"
+   ]
+  },
+  {
+   "q": "Funksiya va o'zgaruvchi nomlari qanday bo'lishi kerak?",
+   "options": [
+    "Bir xil",
+    "Faqat raqam",
+    "Farqi yo'q",
+    "Har xil"
+   ]
+  }
+ ],
+ "source_n": 228
+}

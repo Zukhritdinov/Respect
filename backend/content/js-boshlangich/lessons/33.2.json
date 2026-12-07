@@ -1,0 +1,56 @@
+{
+ "id": "33.2",
+ "topic": 33,
+ "title": "Yopilmalar orqali modullar",
+ "html": "<div class=\"theory\"><p><b>Modul</b> — o'z o'zgaruvchi va funksiyalarini tashqi koddan yashiradigan kod bo'lagi. Eng oddiy modul — IIFE: ichidagi hamma narsa lokal bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. IIFE moduli</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">;(<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> str = <span class=\"s\">'modul o\\'zgaruvchisi'</span>;    <span class=\"c\">// tashqaridan ko'rinmaydi</span>\n  <span class=\"k\">function</span> func() {\n    console.log(str);\n  }\n  func();\n})();\nconsole.log(<span class=\"k\">typeof</span> str, <span class=\"k\">typeof</span> func);    <span class=\"c\">// undefined undefined</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;;(function() {\\n  let str = &#x27;modul o\\\\&#x27;zgaruvchisi&#x27;;    // tashqaridan ko&#x27;rinmaydi\\n  function func() {\\n    console.log(str);\\n  }\\n  func();\\n})();\\nconsole.log(typeof str, typeof func);    // undefined undefined&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki xil modulda bir xil nomli <code>func</code> funksiyasini e'lon qilib, to'qnashuv yo'qligini ko'rsating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">;(<span class=\"k\">function</span>() {\n  <span class=\"k\">function</span> func() { <span class=\"k\">return</span> <span class=\"s\">'A modul'</span>; }\n  console.log(func());\n})();\n;(<span class=\"k\">function</span>() {\n  <span class=\"k\">function</span> func() { <span class=\"k\">return</span> <span class=\"s\">'B modul'</span>; }\n  console.log(func());\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;;(function() {\\n  function func() { return &#x27;A modul&#x27;; }\\n  console.log(func());\\n})();\\n;(function() {\\n  function func() { return &#x27;B modul&#x27;; }\\n  console.log(func());\\n})();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Modul nima?",
+   "options": [
+    "HTML teg",
+    "Taymer",
+    "O'z o'zgaruvchilarini tashqaridan yashiradigan kod bo'lagi",
+    "CSS fayli"
+   ]
+  },
+  {
+   "q": "Eng oddiy modul?",
+   "options": [
+    "for sikli",
+    "IIFE (darhol chaqiriladigan funksiya)",
+    "if bloki",
+    "setTimeout"
+   ]
+  },
+  {
+   "q": "IIFE ichidagi <code>let str</code> tashqarida?",
+   "options": [
+    "window.str bo'ladi",
+    "Ko'rinmaydi",
+    "Xato beradi e'londa",
+    "Ko'rinadi"
+   ]
+  },
+  {
+   "q": "<code>typeof</code> e'lon qilinmagan o'zgaruvchi uchun?",
+   "options": [
+    "<code>'undefined'</code>",
+    "<code>'null'</code>",
+    "<code>'object'</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "IIFE oldidagi <code>;</code> nimaga?",
+   "options": [
+    "Majburiy sintaksis",
+    "Modulni yopish uchun",
+    "Oldingi qator bilan qo'shilib ketmasligi uchun",
+    "Tezlik uchun"
+   ]
+  }
+ ],
+ "source_n": 497
+}

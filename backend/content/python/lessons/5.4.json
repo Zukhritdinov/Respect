@@ -1,0 +1,86 @@
+{
+ "id": "5.4",
+ "topic": 5,
+ "title": "split(), join() va tekshiruv metodlari",
+ "html": "<h2>split() — matnni bo'laklarga ajratish</h2>\n<p><code>split()</code> matnni bo'laklarga bo'lib, <b>ro'yxat</b> (list) qaytaradi. Ro'yxatlarni 8-mavzuda batafsil o'rganamiz; hozircha bu — kvadrat qavs ichidagi qiymatlar to'plami ekanini bilish yetarli:</p>\n<pre>gap = <span class=\"s\">\"Python juda qulay til\"</span>\n<span class=\"t\">print</span>(gap.split())\nsana = <span class=\"s\">\"07.11.2026\"</span>\n<span class=\"t\">print</span>(sana.split(<span class=\"s\">\".\"</span>))\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(gap.split()))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(gap.split())</code></td><td>Argumentsiz <code>split()</code> bo'sh joylar (va tab, yangi qator) bo'yicha ajratadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(sana.split(<span class=\"s\">\".\"</span>))</code></td><td>Argument bilan — ko'rsatilgan belgi bo'yicha: kun, oy, yil alohida bo'ldi. Bo'laklar hamon matn, son emas.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(gap.split()))</code></td><td>So'zlar sonini sanashning eng oson usuli.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['Python', 'juda', 'qulay', 'til']\n['07', '11', '2026']\n4</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Argumentsiz <code>split()</code> ketma-ket kelgan bir nechta bo'sh joyni bitta deb hisoblaydi: <code>\"a   b\".split()</code> → <code>['a', 'b']</code>. <code>split(\" \")</code> esa har bir bo'sh joyda bo'ladi va bo'sh bo'laklar qoldiradi.</div>\n<h2>Ajratib, nomlarga bog'lash</h2>\n<pre>kun, oy, yil = <span class=\"s\">\"07.11.2026\"</span>.split(<span class=\"s\">\".\"</span>)\n<span class=\"t\">print</span>(yil, oy, kun)\nism, familiya = <span class=\"t\">input</span>(<span class=\"s\">\"Ism va familiya: \"</span>).split()\n<span class=\"t\">print</span>(familiya.upper(), ism)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>kun, oy, yil = <span class=\"s\">\"07.11.2026\"</span>.split(<span class=\"s\">\".\"</span>)</code></td><td><code>split</code> uchta bo'lak qaytaradi va ular chapdagi uchta nomga tartib bilan bog'lanadi (2.1-dars).</td></tr><tr><td>3</td><td><code>ism, familiya = <span class=\"t\">input</span>(<span class=\"s\">\"Ism va familiya: \"</span>).split()</code></td><td>Foydalanuvchi ikki so'z yozadi — ular ikki nomga bo'linadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">2026 11 07\nIsm va familiya: Lola Karimova\nKARIMOVA Lola</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>Lola Karimova</code></p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bo'laklar soni nomlar soniga teng bo'lmasa — <code>ValueError</code>. Masalan, foydalanuvchi faqat ismini yozsa, <code>ism, familiya = ...split()</code> xato beradi. Bunday holatni qanday ushlashni 17-mavzuda o'rganamiz.</div>\n<h2>join() — bo'laklarni birlashtirish</h2>\n<p><code>join()</code> — <code>split()</code> ning teskarisi. G'alati ko'rinishi mumkin, lekin u <b>ajratuvchi</b> matndan chaqiriladi va bo'laklar ro'yxatini argument sifatida oladi:</p>\n<pre>sozlar = [<span class=\"s\">\"Respect\"</span>, <span class=\"s\">\"School\"</span>, <span class=\"s\">\"Python\"</span>]\n<span class=\"t\">print</span>(<span class=\"s\">\" \"</span>.join(sozlar))\n<span class=\"t\">print</span>(<span class=\"s\">\"-\"</span>.join(sozlar))\n<span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.join([<span class=\"s\">\"2\"</span>, <span class=\"s\">\"0\"</span>, <span class=\"s\">\"2\"</span>, <span class=\"s\">\"6\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\" \"</span>.join(sozlar))</code></td><td>Bo'sh joy ajratuvchi: \"bo'laklarni bo'sh joy bilan birlashtir\".</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.join([<span class=\"s\">\"2\"</span>, <span class=\"s\">\"0\"</span>, <span class=\"s\">\"2\"</span>, <span class=\"s\">\"6\"</span>]))</code></td><td>Bo'sh ajratuvchi — bo'laklar yopishtirib yuboriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Respect School Python\nRespect-School-Python\n2026</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'p bo'lakni birlashtirishda <code>join</code> sikl ichida <code>+=</code> qilishdan ancha tezroq: har bir <code>+=</code> yangi satr yaratadi, <code>join</code> esa natijani bir marta yasaydi.</div>\n<p class=\"ex-title\">🧪 split + join: ortiqcha bo'sh joylarni tozalash</p>\n<pre>matn = <span class=\"s\">\"  Men    Python   o'rganyapman  \"</span>\ntoza = <span class=\"s\">\" \"</span>.join(matn.split())\n<span class=\"t\">print</span>(toza)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>toza = <span class=\"s\">\" \"</span>.join(matn.split())</code></td><td><code>split()</code> so'zlarga ajratadi (barcha bo'sh joylar yo'qoladi), <code>join</code> esa ularni bittadan bo'sh joy bilan qayta birlashtiradi. 5.2-darsda va'da qilingan \"o'rtadagi bo'sh joylarni tozalash\" usuli.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Men Python o'rganyapman</pre></details>\n<h2>Tekshiruv metodlari (is...)</h2>\n<p>Bu metodlar satr ma'lum turdagi belgilardan iboratmi, degan savolga <code>True</code> yoki <code>False</code> bilan javob beradi:</p>\n<table><thead><tr><th>Metod</th><th>Qachon True</th><th>Misol</th></tr></thead><tbody><tr><td><code>isdigit()</code></td><td>Faqat raqamlar</td><td><code>\"2026\".isdigit()</code> → <code>True</code></td></tr><tr><td><code>isalpha()</code></td><td>Faqat harflar</td><td><code>\"Salom\".isalpha()</code> → <code>True</code></td></tr><tr><td><code>isalnum()</code></td><td>Faqat harf va/yoki raqam</td><td><code>\"ali99\".isalnum()</code> → <code>True</code></td></tr><tr><td><code>isspace()</code></td><td>Faqat bo'sh joylar</td><td><code>\"   \".isspace()</code> → <code>True</code></td></tr><tr><td><code>isupper()</code> / <code>islower()</code></td><td>Barcha harflar katta / kichik</td><td><code>\"ABC\".isupper()</code> → <code>True</code></td></tr></tbody></table>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"12\"</span>.isdigit())\n<span class=\"t\">print</span>(<span class=\"s\">\"-12\"</span>.isdigit())\n<span class=\"t\">print</span>(<span class=\"s\">\"12.5\"</span>.isdigit())\n<span class=\"t\">print</span>(<span class=\"s\">\"Ali Vali\"</span>.isalpha())\n<span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.isdigit())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"12\"</span>.isdigit())</code></td><td>Satr faqat raqam belgilaridan iborat — <code>True</code>.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"-12\"</span>.isdigit())</code></td><td>Minus belgisi raqam emas, shuning uchun <code>False</code>. Ya'ni <code>isdigit()</code> bilan manfiy sonlarni tekshirib bo'lmaydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"12.5\"</span>.isdigit())</code></td><td>Nuqta ham raqam emas — kasr sonlar uchun ham <code>False</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Ali Vali\"</span>.isalpha())</code></td><td>Ikki so'z orasidagi bo'sh joy harf emas — <code>False</code>.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"\"</span>.isdigit())</code></td><td>Bo'sh satr uchun barcha <code>is...</code> metodlari <code>False</code> qaytaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse\nFalse\nFalse\nFalse</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>isdigit()</code> faqat musbat butun sonlarni taniydi. Foydalanuvchi kiritgan son yaroqli ekanini ishonchli tekshirish uchun <code>int()</code> ni sinab ko'rib, xatoni ushlash usuli yaxshiroq (17-mavzu).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>s.split()</code> — bo'sh joylar bo'yicha, <code>s.split(\",\")</code> — ko'rsatilgan belgi bo'yicha ajratadi; natija — matnlar ro'yxati.</li><li><code>a, b = s.split()</code> — bo'laklar soni nomlar soniga teng bo'lishi kerak.</li><li><code>\"-\".join(royxat)</code> — ajratuvchi matndan chaqiriladi; ko'p bo'lak uchun <code>+=</code> dan tezroq.</li><li><code>\" \".join(s.split())</code> — ortiqcha bo'sh joylarni tozalaydi.</li><li><code>isdigit()</code> manfiy va kasr sonlar uchun <code>False</code> qaytaradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(len(\"bir ikki uch\".split()))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"+\".join([\"1\", \"2\", \"3\"]))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"a,b,c\".split(\",\")[1])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"3.5\".isdigit())</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"a b c\".split()</code> natijasi?",
+   "options": [
+    "<code>('a', 'b', 'c')</code>",
+    "<code>['a', 'b', 'c']</code>",
+    "<code>['a b c']</code>",
+    "<code>\"abc\"</code>"
+   ]
+  },
+  {
+   "q": "<code>\"-\".join([\"x\", \"y\"])</code> natijasi?",
+   "options": [
+    "\"x-y\"",
+    "\"xy-\"",
+    "\"-x-y-\"",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>\"-5\".isdigit()</code> natijasi?",
+   "options": [
+    "Xato",
+    "-5",
+    "False",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>\"ali99\".isalnum()</code> natijasi?",
+   "options": [
+    "True",
+    "None",
+    "False",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>ism, fam = \"Ali\".split()</code> nima beradi?",
+   "options": [
+    "ism=\"Ali\", fam=\"\"",
+    "ism=\"A\", fam=\"li\"",
+    "Hech narsa",
+    "ValueError"
+   ]
+  },
+  {
+   "q": "<code>\" \".join(\"  a   b \".split())</code> natijasi?",
+   "options": [
+    "\"ab\"",
+    "\"a   b\"",
+    "\"  a   b \"",
+    "\"a b\""
+   ]
+  },
+  {
+   "q": "<code>join</code> qaysi obyektdan chaqiriladi?",
+   "options": [
+    "<code>str</code> modulidan",
+    "Ro'yxatdan",
+    "Har bir bo'lakdan",
+    "Ajratuvchi satrdan"
+   ]
+  }
+ ]
+}

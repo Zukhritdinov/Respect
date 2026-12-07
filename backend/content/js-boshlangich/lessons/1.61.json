@@ -1,0 +1,56 @@
+{
+ "id": "1.61",
+ "topic": 1,
+ "title": "Noaniq hisoblashlar",
+ "html": "<div class=\"theory\">\n<p>Kompyuter kasr sonlarni ikkilik sanoq tizimida saqlaydi. Shuning uchun ba'zan kichik xato chiqadi: <code>0.1 + 0.2</code> → <code>0.30000000000000004</code>.</p>\n<p>Yechim: natijani yaxlitlash. Masalan, <code>(0.1 + 0.2).toFixed(2)</code> yoki <code>Math.round</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 0.1 + 0.2</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"n\">0.1</span> + <span class=\"n\">0.2</span>);              <span class=\"c\">// 0.30000000000000004</span>\nconsole.log((<span class=\"n\">0.1</span> + <span class=\"n\">0.2</span>).toFixed(<span class=\"n\">2</span>));  <span class=\"c\">// '0.30' — 2 xonagacha yaxlitlangan satr</span>\nconsole.log(+(<span class=\"n\">0.1</span> + <span class=\"n\">0.2</span>).toFixed(<span class=\"n\">2</span>)); <span class=\"c\">// 0.3   — yana songa aylantirildi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(0.1 + 0.2);              // 0.30000000000000004\\nconsole.log((0.1 + 0.2).toFixed(2));  // &#x27;0.30&#x27; — 2 xonagacha yaxlitlangan satr\\nconsole.log(+(0.1 + 0.2).toFixed(2)); // 0.3   — yana songa aylantirildi&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>0.1 + 0.2</code> natijasi?",
+   "options": [
+    "0.12",
+    "0.30000000000000004",
+    "NaN",
+    "0.3"
+   ]
+  },
+  {
+   "q": "Bu noaniqlikning sababi?",
+   "options": [
+    "JavaScript da xato bor",
+    "Qat'iy rejim yoqilmagan",
+    "Brauzer eski",
+    "Kasrlar kompyuterda ikkilik ko'rinishda saqlanadi"
+   ]
+  },
+  {
+   "q": "<code>(0.1 + 0.2).toFixed(2)</code> natijasi?",
+   "options": [
+    "0.3 (son)",
+    "'0.30' (satr)",
+    "0.30000000000000004",
+    "'0.3'"
+   ]
+  },
+  {
+   "q": "<code>toFixed</code> natijasini songa qaytarish uchun nima qilinadi?",
+   "options": [
+    "Hech narsa, u son",
+    "String() ga o'rash",
+    "Oldiga - qo'yish",
+    "Oldiga + qo'yish"
+   ]
+  },
+  {
+   "q": "Bunday hisoblarda yechim?",
+   "options": [
+    "Brauzerni almashtirish",
+    "Natijani yaxlitlash",
+    "Natijani satrga ulash",
+    "Kasrlardan butunlay voz kechish"
+   ]
+  }
+ ],
+ "source_n": 60
+}

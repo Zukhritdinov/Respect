@@ -1,0 +1,62 @@
+{
+ "id": "65.1",
+ "topic": 65,
+ "title": "Request: so'rovning xom ko'rinishi",
+ "html": "<p>Odatda FastAPI so'rovni o'zi tahlil qiladi: path, query, header, body — tekshirilgan parametrlar sifatida keladi. Ba'zan esa so'rovning <b>o'zi</b> kerak: mijozning IP manzili, to'liq URL, oldindan nomi noma'lum header'lar yoki tanani imzo tekshiruvi uchun xom baytlar sifatida o'qish. Buning uchun endpoint <code>Request</code> turidagi parametr oladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>, request: Request):\n    <span class=\"k\">return</span> {\n        <span class=\"s\">\"kid\"</span>: kid,\n        <span class=\"s\">\"metod\"</span>: request.method,\n        <span class=\"s\">\"url\"</span>: <span class=\"t\">str</span>(request.url),\n        <span class=\"s\">\"yol\"</span>: request.url.path,\n        <span class=\"s\">\"query\"</span>: <span class=\"t\">dict</span>(request.query_params),\n        <span class=\"s\">\"brauzer\"</span>: request.headers.get(<span class=\"s\">\"user-agent\"</span>),\n        <span class=\"s\">\"ip\"</span>: request.client.host <span class=\"k\">if</span> request.client <span class=\"k\">else</span> <span class=\"k\">None</span>,\n        <span class=\"s\">\"cookie\"</span>: request.cookies.get(<span class=\"s\">\"til\"</span>),\n    }</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>, request: Request):</code></td><td><code>request: Request</code> — oddiy parametrlar (<code>kid</code>) bilan birga ishlatish mumkin: ular odatdagidek tekshiriladi, <code>request</code> esa xom so'rovni beradi.</td></tr><tr><td>11</td><td><code><span class=\"s\">\"url\"</span>: <span class=\"t\">str</span>(request.url),</code></td><td><code>request.url</code> — to'liq manzil; <code>request.url.path</code> — faqat yo'l.</td></tr><tr><td>13</td><td><code><span class=\"s\">\"query\"</span>: <span class=\"t\">dict</span>(request.query_params),</code></td><td><code>query_params</code> — barcha query parametrlari, hatto endpoint'da e'lon qilinmaganlari ham. Ular <b>tekshirilmagan</b> matnlar.</td></tr><tr><td>15</td><td><code><span class=\"s\">\"ip\"</span>: request.client.host <span class=\"k\">if</span> request.client <span class=\"k\">else</span> <span class=\"k\">None</span>,</code></td><td><code>request.client.host</code> — so'rov kelgan IP. <code>TestClient</code> da IP o'rniga <code>testclient</code> yoziladi; proksi (Nginx) ortida esa bu proksining IP'si bo'ladi (69-mavzu).</td></tr><tr><td>16</td><td><code><span class=\"s\">\"cookie\"</span>: request.cookies.get(<span class=\"s\">\"til\"</span>),</code></td><td>Header va cookie'lar lug'atga o'xshash: <code>.get(nom)</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/7?tartib=nom&amp;sahifa=2\n  Cookie: til=uz\n← 200\n{\"kid\": 7, \"metod\": \"GET\", \"url\": \"http://testserver/kitoblar/7?tartib=nom&amp;sahifa=2\", \"yol\": \"/kitoblar/7\", \"query\": {\"tartib\": \"nom\", \"sahifa\": \"2\"}, \"brauzer\": \"testclient\", \"ip\": \"testclient\", \"cookie\": \"uz\"}</pre></details>\n<p>Tanani o'zi o'qish ham mumkin: <code>await request.body()</code> — xom baytlar, <code>await request.json()</code> — JSON. Bu masalan, to'lov tizimlarining <b>webhook</b>'larida kerak: ular tananing imzosini yuboradi, imzo esa aynan xom baytlar bo'yicha tekshiriladi (Pydantic qayta yasagan JSON baytlari asl nusxadan farq qilishi mumkin):</p>\n<pre><span class=\"k\">import</span> hashlib\n<span class=\"k\">import</span> hmac\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header, HTTPException, Request\n\napp = FastAPI()\nWEBHOOK_KALIT = <span class=\"s\">b\"tolov-tizimi-bergan-maxfiy-kalit\"</span>\n\n\n@app.post(<span class=\"s\">\"/webhook/tolov\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> tolov_webhook(request: Request, x_imzo: <span class=\"t\">str</span> = Header()):\n    tana = <span class=\"k\">await</span> request.body()\n    kutilgan = hmac.new(WEBHOOK_KALIT, tana, hashlib.sha256).hexdigest()\n    <span class=\"k\">if</span> <span class=\"k\">not</span> hmac.compare_digest(kutilgan, x_imzo):\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Imzo noto'g'ri\"</span>)\n    hodisa = <span class=\"k\">await</span> request.json()\n    <span class=\"k\">return</span> {<span class=\"s\">\"qabul_qilindi\"</span>: hodisa[<span class=\"s\">\"tur\"</span>], <span class=\"s\">\"baytlar\"</span>: <span class=\"t\">len</span>(tana)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> tolov_webhook(request: Request, x_imzo: <span class=\"t\">str</span> = Header()):</code></td><td>Tanani o'qish asinxron — endpoint <code>async def</code> bo'ladi.</td></tr><tr><td>12</td><td><code>tana = <span class=\"k\">await</span> request.body()</code></td><td><code>await request.body()</code> — tananing aynan mijoz yuborgan baytlari.</td></tr><tr><td>13</td><td><code>kutilgan = hmac.new(WEBHOOK_KALIT, tana, hashlib.sha256).hexdigest()</code></td><td>HMAC-SHA256 imzosi: maxfiy kalit + xom tana. To'lov tizimi xuddi shunday hisoblab, <code>X-Imzo</code> da yuboradi.</td></tr><tr><td>14</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> hmac.compare_digest(kutilgan, x_imzo):</code></td><td>Solishtirish vaqtga chidamli (64-mavzudagi <code>compare_digest</code> g'oyasi).</td></tr><tr><td>16</td><td><code>hodisa = <span class=\"k\">await</span> request.json()</code></td><td>Tana o'qib bo'lingach ham <code>request.json()</code> ishlaydi — Starlette baytlarni eslab qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /webhook/tolov\n  Content-Type: application/json\n  X-Imzo: b2976f7d9306ebebd1ef41d514950b99375d527afa3421ef5ca2d08e30ca84da\n  body (JSON emas): {\"tur\": \"tolov.muvaffaqiyatli\", \"summa\": 150000}\n← 200\n{\"qabul_qilindi\": \"tolov.muvaffaqiyatli\", \"baytlar\": 48}\n\n→ POST /webhook/tolov\n  Content-Type: application/json\n  X-Imzo: IMZO\n  body (JSON emas): {\"tur\": \"tolov.muvaffaqiyatli\", \"summa\": 150000}\n← 401\n{\"detail\": \"Imzo noto'g'ri\"}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>Request</code> dan o'qilgan qiymatlar <b>tekshirilmaydi</b> va <code>/docs</code> hujjatida ko'rinmaydi. Oddiy holatlarda e'lon qilingan parametrlar (<code>Query</code>, <code>Header</code>, Pydantic modeli) afzal; <code>Request</code> — faqat haqiqatan xom so'rov kerak bo'lganda.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"65.1\"><div class=\"card\"><b>🧪 Simulyator — nimani FastAPI tekshiradi?</b> item_id <input id=\"rq_i\" value=\"foo\" size=\"8\" oninput=\"rqA()\"> mijoz IP <input id=\"rq_ip\" value=\"203.0.113.7\" size=\"12\" oninput=\"rqA()\"> <label><input type=\"checkbox\" id=\"rq_p\" onchange=\"rqA()\"> IP proksi ortida</label>\n<pre id=\"rq_o\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>request: Request</code> — metod, URL, query, header, cookie, mijoz IP'si.</li><li><code>await request.body()</code> / <code>await request.json()</code> — tanani o'zi o'qish (masalan, webhook imzosi uchun).</li><li>Oddiy parametrlar bilan birga ishlatish mumkin.</li><li>Narxi: tekshiruv va hujjat yo'q.</li><li>Keyingi mavzu: Pydantic o'rniga dataclass'lar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "So'rovning xom baytlarini o'qish uchun metod? (<code>await request....()</code>)"
+  },
+  {
+   "q": "Mijoz IP manzili qaysi atributda? (<code>request....host</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>request.query_params</code> dagi qiymatlar tekshirilganmi?",
+   "options": [
+    "Yo'q, xom matn",
+    "Faqat e'lon qilinganlari",
+    "Faqat int",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Webhook imzosi nima bo'yicha tekshiriladi?",
+   "options": [
+    "Pydantic modeli",
+    "Header nomlari",
+    "URL",
+    "Xom tana baytlari"
+   ]
+  },
+  {
+   "q": "<code>await request.body()</code> uchun endpoint?",
+   "options": [
+    "async def",
+    "lambda",
+    "klass",
+    "def"
+   ]
+  },
+  {
+   "q": "Proksi ortida <code>request.client.host</code>?",
+   "options": [
+    "Mijozning haqiqiy IP'si har doim",
+    "None",
+    "Proksining IP'si",
+    "localhost"
+   ]
+  },
+  {
+   "q": "<code>Request</code> parametrlari /docs da?",
+   "options": [
+    "Ko'rinadi",
+    "Ko'rinmaydi",
+    "Faqat query",
+    "Faqat header'lar"
+   ]
+  }
+ ]
+}

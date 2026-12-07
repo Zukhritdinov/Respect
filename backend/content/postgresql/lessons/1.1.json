@@ -1,0 +1,91 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Baza, jadval va birinchi so'rov",
+ "html": "<p><b>Ma'lumotlar bazasi</b> — tartibli saqlangan ma'lumotlar to'plami. Maktab, do'kon, bank — hammasi o'z ma'lumotini bazada saqlaydi. Bazaga savol berish tili — <b>SQL</b> (Structured Query Language, «tuzilmali so'rovlar tili»).</p>\n<p><b>PostgreSQL</b> — eng mashhur ochiq (bepul) relyatsion ma'lumotlar bazasi tizimi. 1986-yildan beri rivojlanib kelmoqda; Instagram, Spotify, ko'plab banklar va davlat tizimlari undan foydalanadi. Bu kursda <b>PostgreSQL 18</b> bilan ishlaymiz.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sinf jurnalini eslang: har sahifa — bitta <b>jadval</b>, har satr — bitta o'quvchi (<b>qator</b>), har katakcha sarlavhasi — ism, familiya, tug'ilgan sana (<b>ustun</b>).</div>\n<table><thead><tr><th>Tushuncha</th><th>Inglizcha</th><th>Jurnaldagi o'xshashi</th></tr></thead><tbody><tr><td>Jadval</td><td>table</td><td>Jurnal sahifasi</td></tr><tr><td>Qator</td><td>row</td><td>Bitta o'quvchi haqidagi satr</td></tr><tr><td>Ustun</td><td>column</td><td>«Ism», «Sinf» kabi sarlavha</td></tr><tr><td>Kalit (<code>id</code>)</td><td>primary key</td><td>Tartib raqami — har qatorda boshqacha</td></tr></tbody></table>\n<h2>PostgreSQL bilan qanday ishlanadi</h2>\n<p>PostgreSQL — <b>server</b> dastur: u fonda ishlaydi va so'rovlarni kutadi. Unga ulanish uchun <b>mijoz</b> kerak:</p>\n<ul><li><code>psql</code> — PostgreSQL bilan birga keladigan terminal dasturi. Professionallar ko'pincha shundan foydalanadi.</li><li><b>pgAdmin</b> — grafik oyna: jadvallarni ko'rish, so'rov yozish. O'rnatuvchi uni ham qo'yib beradi.</li><li>Dasturlar (Python, Node.js…) — kutubxona orqali ulanadi. Buni FastAPI kursida ko'rasiz.</li></ul>\n<pre class=\"shell\">psql -U postgres -d maktab\nmaktab=# SELECT * FROM fanlar;\nmaktab=# \\dt            -- jadvallar ro'yxati\nmaktab=# \\d oquvchilar   -- jadval tuzilishi\nmaktab=# \\q             -- chiqish</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu kursda hech narsa o'rnatish shart emas: har misol ostidagi tugma so'rovni serverimizdagi haqiqiy PostgreSQL'ga yuboradi. <code>\\dt</code> kabi teskari chiziqli buyruqlar faqat <code>psql</code> ning o'zida ishlaydi — ular SQL emas.</div>\n<h2>Bizning o'quv bazamiz — «maktab»</h2>\n<p>Kurs davomida bitta baza bilan ishlaymiz. Unda 5 ta jadval bor. Har ustunning <b>turi</b> ham ko'rsatilgan: <code>integer</code> — butun son, <code>character varying(40)</code> — 40 belgigacha matn, <code>date</code> — sana, <code>smallint</code> — kichik butun son (turlarni keyinroq batafsil o'rganamiz):</p>\n<div class=\"sql-schema\"><div class=\"tbl\"><b>🗂 fanlar</b> <span class=\"muted small\">(8 qator)</span><ul><li><code>id</code> <span class=\"muted\">integer · kalit</span></li><li><code>nomi</code> <span class=\"muted\">character varying(40)</span></li><li><code>soat</code> <span class=\"muted\">smallint</span></li></ul></div><div class=\"tbl\"><b>🗂 oqituvchilar</b> <span class=\"muted small\">(9 qator)</span><ul><li><code>id</code> <span class=\"muted\">integer · kalit</span></li><li><code>ism</code> <span class=\"muted\">character varying(40)</span></li><li><code>familiya</code> <span class=\"muted\">character varying(40)</span></li><li><code>fan_id</code> <span class=\"muted\">integer</span></li><li><code>maosh</code> <span class=\"muted\">integer</span></li><li><code>ishga_kirgan</code> <span class=\"muted\">date</span></li><li><code>telefon</code> <span class=\"muted\">character varying(13)</span></li></ul></div><div class=\"tbl\"><b>🗂 sinflar</b> <span class=\"muted small\">(6 qator)</span><ul><li><code>id</code> <span class=\"muted\">integer · kalit</span></li><li><code>nomi</code> <span class=\"muted\">character varying(10)</span></li><li><code>rahbar_id</code> <span class=\"muted\">integer</span></li><li><code>xona</code> <span class=\"muted\">smallint</span></li></ul></div><div class=\"tbl\"><b>🗂 oquvchilar</b> <span class=\"muted small\">(36 qator)</span><ul><li><code>id</code> <span class=\"muted\">integer · kalit</span></li><li><code>ism</code> <span class=\"muted\">character varying(40)</span></li><li><code>familiya</code> <span class=\"muted\">character varying(40)</span></li><li><code>jins</code> <span class=\"muted\">character(1)</span></li><li><code>tugilgan_sana</code> <span class=\"muted\">date</span></li><li><code>sinf_id</code> <span class=\"muted\">integer</span></li><li><code>shahar</code> <span class=\"muted\">character varying(30)</span></li><li><code>telefon</code> <span class=\"muted\">character varying(13)</span></li></ul></div><div class=\"tbl\"><b>🗂 baholar</b> <span class=\"muted small\">(420 qator)</span><ul><li><code>id</code> <span class=\"muted\">integer · kalit</span></li><li><code>oquvchi_id</code> <span class=\"muted\">integer</span></li><li><code>fan_id</code> <span class=\"muted\">integer</span></li><li><code>baho</code> <span class=\"muted\">smallint</span></li><li><code>sana</code> <span class=\"muted\">date</span></li></ul></div></div>\n<ul><li><code>oquvchilar</code> — o'quvchilar: ism, familiya, jins (<code>E</code> — erkak, <code>A</code> — ayol), tug'ilgan sana, sinfi, shahri, telefoni.</li><li><code>sinflar</code> — sinflar: nomi (<code>7-A</code>), sinf rahbari, xona raqami.</li><li><code>oqituvchilar</code> — o'qituvchilar: qaysi fandan dars beradi, maoshi, ishga kirgan sanasi.</li><li><code>fanlar</code> — fanlar va haftalik soati.</li><li><code>baholar</code> — qaysi o'quvchi qaysi fandan qachon qanday baho olgani.</li></ul>\n<h2>Birinchi so'rov</h2>\n<p>Jadvaldagi hamma narsani ko'rish uchun <code>SELECT * FROM jadval</code> yoziladi. <code>*</code> — «hamma ustunlar» degani.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> fanlar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> fanlar;</code></td><td><code>fanlar</code> jadvalidagi barcha ustun va barcha qatorlarni olib ber, degan buyruq.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>id</th><th>nomi</th><th>soat</th></tr></thead><tbody><tr><td>1</td><td>Matematika</td><td>5</td></tr><tr><td>2</td><td>Ona tili</td><td>4</td></tr><tr><td>3</td><td>Ingliz tili</td><td>3</td></tr><tr><td>4</td><td>Fizika</td><td>2</td></tr><tr><td>5</td><td>Kimyo</td><td>2</td></tr><tr><td>6</td><td>Tarix</td><td>2</td></tr><tr><td>7</td><td>Informatika</td><td>2</td></tr><tr><td>8</td><td>Biologiya</td><td>2</td></tr></tbody></table><p class=\"muted small\">8 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT * FROM fanlar;\"></div>\n<p>So'rov ostidagi <b>▶ Ishga tushirish</b> tugmasini bosing — so'rov serverdagi PostgreSQL'da bajariladi. <b>✏️ Kodni o'zgartirish</b> bilan o'zingiz yozib ko'ring: masalan, <code>fanlar</code> o'rniga <code>sinflar</code> deb yozing.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> SQL kalit so'zlarining katta-kichik harfi farq qilmaydi: <code>select * from fanlar</code> ham ishlaydi. PostgreSQL jadval va ustun nomlarini ham kichik harfga o'tkazadi: <code>FROM Fanlar</code> — <code>fanlar</code> bilan bir xil. Odatda kalit so'zlar KATTA, nomlar kichik yoziladi.</div>\n<h2>Nuqtali vergul va bir nechta buyruq</h2>\n<p>Har buyruq <code>;</code> bilan tugaydi. Bitta oynada bir nechta buyruq yozsangiz, hammasi ketma-ket bajariladi va har birining natijasi chiqadi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> sinflar;\n<span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> fanlar <span class=\"k\">WHERE</span> soat &gt;= 4;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> sinflar;</code></td><td>Birinchi buyruq: barcha sinflar. <code>rahbar_id</code> — sinf rahbari bo'lgan o'qituvchining raqami.</td></tr><tr><td>2</td><td><code><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> fanlar <span class=\"k\">WHERE</span> soat &gt;= 4;</code></td><td>Ikkinchi buyruq: haftasiga 4 soat va undan ko'p o'tiladigan fanlar (<code>WHERE</code> ni keyingi mavzuda o'rganamiz).</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>id</th><th>nomi</th><th>rahbar_id</th><th>xona</th></tr></thead><tbody><tr><td>1</td><td>5-A</td><td>2</td><td>101</td></tr><tr><td>2</td><td>5-B</td><td><i class=\"null\">NULL</i></td><td>102</td></tr><tr><td>3</td><td>6-A</td><td>4</td><td>201</td></tr><tr><td>4</td><td>7-A</td><td>1</td><td>202</td></tr><tr><td>5</td><td>8-A</td><td>7</td><td>301</td></tr><tr><td>6</td><td>9-A</td><td>8</td><td>302</td></tr></tbody></table><p class=\"muted small\">6 qator</p></div><div class=\"sqlres\"><table><thead><tr><th>id</th><th>nomi</th><th>soat</th></tr></thead><tbody><tr><td>1</td><td>Matematika</td><td>5</td></tr><tr><td>2</td><td>Ona tili</td><td>4</td></tr></tbody></table><p class=\"muted small\">2 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT * FROM sinflar;\nSELECT * FROM fanlar WHERE soat &gt;= 4;\"></div>\n<p><code>5-B</code> sinfining <code>rahbar_id</code> katagida <b>NULL</b> turibdi — bu «qiymat yo'q» degani: sinf yangi ochilgan, rahbari hali tayinlanmagan. NULL bilan ishlashni 5-mavzuda batafsil ko'ramiz.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Matn qiymatlari <b>bitta</b> tirnoqda yoziladi: <code>'Toshkent'</code>. Qo'sh tirnoq <code>\"...\"</code> ustun yoki jadval nomi uchun ishlatiladi — <code>\"Toshkent\"</code> desangiz, PostgreSQL bunday ustunni qidiradi va xato beradi.</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> sinflar <span class=\"k\">WHERE</span> nomi = \"7-A\";</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> * <span class=\"k\">FROM</span> sinflar <span class=\"k\">WHERE</span> nomi = \"7-A\";</code></td><td>Qo'sh tirnoqdagi <code>\"7-A\"</code> — ustun nomi deb tushuniladi. Bunday ustun yo'q, shuning uchun xato.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: Bunday ustun yo'q: 7-A  (ERROR: column \"7-A\" does not exist)</pre>\n<div class=\"sql-live\" data-sql=\"SELECT * FROM sinflar WHERE nomi = &quot;7-A&quot;;\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Baza → jadvallar → qatorlar va ustunlar.</li><li><code>SELECT * FROM jadval;</code> — jadvaldagi hamma narsa.</li><li>Kalit so'zlar katta-kichik harfga sezgir emas; buyruq <code>;</code> bilan tugaydi.</li><li>NULL — «qiymat yo'q»; matn — <code>'bitta tirnoqda'</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>oqituvchilar</code> jadvalidagi hamma ma'lumotni chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "<code>sinflar</code> jadvalidagi hamma ma'lumotni chiqaring.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Jadvaldagi bitta yozuv (masalan, bitta o'quvchi) nima deyiladi?",
+   "options": [
+    "Ustun",
+    "Qator",
+    "Kalit so'z",
+    "Baza"
+   ]
+  },
+  {
+   "q": "<code>SELECT *</code> dagi <code>*</code> nimani bildiradi?",
+   "options": [
+    "Barcha ustunlarni",
+    "Birinchi qatorni",
+    "Ko'paytirishni",
+    "Barcha jadvallarni"
+   ]
+  },
+  {
+   "q": "SQL'da matn qanday yoziladi?",
+   "options": [
+    "\"Toshkent\"",
+    "'Toshkent'",
+    "(Toshkent)",
+    "Toshkent"
+   ]
+  },
+  {
+   "q": "<code>select * from fanlar</code> kichik harflarda ishlaydimi?",
+   "options": [
+    "Ha, kalit so'zlar sezgir emas",
+    "Faqat birinchi so'z katta bo'lsa",
+    "Faqat psql da",
+    "Yo'q, xato"
+   ]
+  },
+  {
+   "q": "<code>psql</code> nima?",
+   "options": [
+    "PostgreSQL'ning terminal mijozi",
+    "Alohida baza",
+    "SQL ning yangi versiyasi",
+    "Grafik dastur"
+   ]
+  },
+  {
+   "q": "NULL nimani bildiradi?",
+   "options": [
+    "Qiymat yo'qligini",
+    "Bo'sh matnni ''",
+    "Nol sonini",
+    "Xatoni"
+   ]
+  },
+  {
+   "q": "Har bir qatorni boshqalaridan ajratib turadigan ustun?",
+   "options": [
+    "Ism",
+    "Shahar",
+    "Kalit (id)",
+    "Telefon"
+   ]
+  },
+  {
+   "q": "Bir oynada ikkita buyruq yozish uchun ular orasiga?",
+   "options": [
+    ",",
+    "|",
+    ";",
+    "."
+   ]
+  }
+ ]
+}

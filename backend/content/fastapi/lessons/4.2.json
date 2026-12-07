@@ -1,0 +1,62 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "Marshrutlar tartibi muhim",
+ "html": "<p>So'rov kelganda FastAPI path'larni <b>yozilgan tartibda, yuqoridan pastga</b> tekshiradi va <b>birinchi mos kelgan</b> funksiyani chaqiradi. Bu oddiy qoida bitta mashhur xatoga sabab bo'ladi.</p>\n<p class=\"ex-title\">🧪 Noto'g'ri tartib</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchilar/{ism}\"</span>)\n<span class=\"k\">def</span> foydalanuvchi(ism: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: ism}\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchilar/men\"</span>)\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"joriy foydalanuvchi\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchilar/{ism}\"</span>)</code></td><td>Bu path <code>/foydalanuvchilar/</code> dan keyin <b>istalgan</b> matnga mos keladi — <code>men</code> ga ham.</td></tr><tr><td>11</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchilar/men\"</span>)</code></td><td>Bu funksiya hech qachon chaqirilmaydi: <code>/foydalanuvchilar/men</code> so'rovi yuqoridagi umumiy path'ga allaqachon \"ushlanib qoldi\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /foydalanuvchilar/men\n← 200\n{\"ism\": \"men\"}</pre></details>\n<p>Yechim — <b>aniq</b> path'larni <b>umumiy</b> (parametrli) path'lardan <b>oldin</b> yozish:</p>\n<p class=\"ex-title\">🧪 To'g'ri tartib</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchilar/men\"</span>)\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"joriy foydalanuvchi\"</span>}\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchilar/{ism}\"</span>)\n<span class=\"k\">def</span> foydalanuvchi(ism: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: ism}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchilar/men\"</span>)</code></td><td>Aniq path birinchi — <code>men</code> so'rovi shu yerda ushlanadi.</td></tr><tr><td>11</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchilar/{ism}\"</span>)</code></td><td>Qolgan hamma ismlar uchun umumiy path ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /foydalanuvchilar/men\n← 200\n{\"ism\": \"joriy foydalanuvchi\"}\n\n→ GET /foydalanuvchilar/aziz\n← 200\n{\"ism\": \"aziz\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Tartib muammosi tur izohi bo'lsa ham saqlanadi. Masalan, <code>/kitoblar/{kitob_id}</code> (<code>kitob_id: int</code>) yuqorida tursa, <code>/kitoblar/top</code> so'rovi unga tushib, 422 qaytaradi — chunki \"top\" son emas. Bu xato kodda emas, tartibda ekanini tushunish qiyin bo'lishi mumkin.</div>\n<h2>Bir xil path ikki marta</h2>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> birinchi():\n    <span class=\"k\">return</span> <span class=\"s\">\"birinchi\"</span>\n\n\n@app.get(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> ikkinchi():\n    <span class=\"k\">return</span> <span class=\"s\">\"ikkinchi\"</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>@app.get(<span class=\"s\">\"/salom\"</span>)</code></td><td>Xuddi shu path va metod yana e'lon qilindi. FastAPI xato bermaydi, lekin bu funksiya hech qachon ishlamaydi — birinchisi doim g'olib. Bunday takrorlardan ehtiyot bo'ling.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /salom\n← 200\n\"birinchi\"</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"4.4\"><div class=\"card\"><b>🧪 Tartibni almashtiring:</b>\n<button class=\"b\" onclick=\"ordr(0)\">me → user_id (to'g'ri)</button> <button class=\"b\" style=\"background:var(--bad);color:#fff\" onclick=\"ordr(1)\">user_id → me (xato)</button>\n<div class=\"row\" style=\"margin-top:10px\"><div><b>1-e'lon</b><div class=\"st\" id=\"o1\">—</div></div><div><b>2-e'lon</b><div class=\"st\" id=\"o2\">—</div></div></div>\n<p style=\"margin-top:10px\">So'rov yuboring: <button class=\"b\" onclick=\"oreq('/users/me')\" style=\"background:var(--acc2)\">GET /users/me</button> <button class=\"b\" onclick=\"oreq('/users/42')\" style=\"background:var(--acc2)\">GET /users/42</button></p>\n<pre id=\"oo\" style=\"min-height:60px\"></pre></div></div>\n<div data-sim=\"4.7\"><div class=\"card\"><b>🧪 Simulyator — URL tanlang.</b> <select id=\"pm_u\" onchange=\"pmA()\"><option>/users/me</option><option>/users/42</option><option>/users/me/orders</option><option>/files/a/b/c.txt</option><option>/items/5</option><option>/items/abc</option><option>/items/5/</option><option>/items</option></select>\n<pre id=\"pm_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>FastAPI path'larni yozilgan tartibda tekshiradi; birinchi mos kelgan funksiya chaqiriladi.</li><li>Aniq path'lar (<code>/foydalanuvchilar/men</code>) parametrli path'lardan oldin yoziladi.</li><li>Tartib xatosi 422 ko'rinishida ham namoyon bo'lishi mumkin.</li><li>Bir xil path va metod ikki marta yozilsa, faqat birinchisi ishlaydi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "FastAPI path'larni qaysi tartibda tekshiradi? (bir so'z: yuqoridan ... )"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/a/{x}\"</span>)\n<span class=\"k\">def</span> f(x: <span class=\"t\">str</span>): <span class=\"k\">return</span> <span class=\"s\">\"umumiy\"</span>\n@app.get(<span class=\"s\">\"/a/b\"</span>)\n<span class=\"k\">def</span> g(): <span class=\"k\">return</span> <span class=\"s\">\"aniq\"</span>\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/a/b\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/users/{id}</code> va <code>/users/me</code> — qaysi biri oldin yozilishi kerak?",
+   "options": [
+    "Farqi yo'q",
+    "<code>/users/{id}</code>",
+    "Ikkalasini birlashtirish kerak",
+    "<code>/users/me</code>"
+   ]
+  },
+  {
+   "q": "<code>/kitoblar/{kitob_id}</code> (<code>int</code>) yuqorida, <code>/kitoblar/top</code> pastda. <code>/kitoblar/top</code> so'rovi nima qaytaradi?",
+   "options": [
+    "405",
+    "404",
+    "top ro'yxati",
+    "422"
+   ]
+  },
+  {
+   "q": "Bir xil path va metod ikki marta e'lon qilinsa?",
+   "options": [
+    "Ikkalasi navbatma-navbat",
+    "Server ishga tushmaydi",
+    "Birinchisi ishlaydi, ikkinchisi hech qachon",
+    "Ikkinchisi ishlaydi"
+   ]
+  },
+  {
+   "q": "FastAPI qaysi funksiyani chaqiradi?",
+   "options": [
+    "Yozilgan tartibda birinchi mos kelganini",
+    "Oxirgisini",
+    "Tasodifiysini",
+    "Eng aniq mos kelganini"
+   ]
+  },
+  {
+   "q": "Tartib xatosini topishda nima yordam beradi?",
+   "options": [
+    "Python versiyasi",
+    "Portni almashtirish",
+    "<code>/docs</code> dagi path'lar ro'yxati va kod tartibi",
+    "Brauzerni yangilash"
+   ]
+  }
+ ]
+}

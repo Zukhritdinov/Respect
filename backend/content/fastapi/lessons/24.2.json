@@ -1,0 +1,62 @@
+{
+ "id": "24.2",
+ "topic": 24,
+ "title": "bytes, bir nechta va ixtiyoriy fayllar",
+ "html": "<p>Kichik fayllar uchun soddaroq usul bor: parametr turi <code>bytes</code> va belgi <code>File()</code>. FastAPI faylni to'liq o'qib, mazmunini to'g'ridan-to'g'ri beradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, File, UploadFile\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kichik\"</span>)\n<span class=\"k\">def</span> kichik(fayl: Annotated[<span class=\"t\">bytes</span>, File()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"hajm\"</span>: <span class=\"t\">len</span>(fayl)}\n\n\n@app.post(<span class=\"s\">\"/galereya\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> galereya(rasmlar: <span class=\"t\">list</span>[UploadFile]):\n    <span class=\"k\">return</span> [{<span class=\"s\">\"nom\"</span>: r.filename, <span class=\"s\">\"hajm\"</span>: r.size} <span class=\"k\">for</span> r <span class=\"k\">in</span> rasmlar]\n\n\n@app.post(<span class=\"s\">\"/avatar\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> avatar(rasm: UploadFile | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    <span class=\"k\">if</span> rasm <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"avatar\"</span>: <span class=\"s\">\"standart.png\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"avatar\"</span>: rasm.filename}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kichik(fayl: Annotated[<span class=\"t\">bytes</span>, File()]):</code></td><td><code>bytes</code> + <code>File()</code> — butun fayl xotiraga o'qiladi. Fayl nomi va turi haqida ma'lumot <b>yo'q</b>. Faqat kichik fayllar uchun.</td></tr><tr><td>14</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> galereya(rasmlar: <span class=\"t\">list</span>[UploadFile]):</code></td><td><code>list[UploadFile]</code> — bir xil nomli bir nechta fayl (HTML'da <code>&lt;input type=\"file\" multiple&gt;</code>).</td></tr><tr><td>19</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> avatar(rasm: UploadFile | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td>Ixtiyoriy fayl: <code>UploadFile | None = None</code>. Yuborilmasa — <code>None</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kichik\n  fayl: fayl = a.txt (5 bayt, text/plain)\n← 200\n{\"hajm\": 5}\n\n→ POST /galereya\n  fayl: rasmlar = 1.jpg (4 bayt, image/jpeg)\n  fayl: rasmlar = 2.jpg (6 bayt, image/jpeg)\n← 200\n[{\"nom\": \"1.jpg\", \"hajm\": 4}, {\"nom\": \"2.jpg\", \"hajm\": 6}]\n\n→ POST /avatar\n← 200\n{\"avatar\": \"standart.png\"}</pre></details>\n<table><thead><tr><th></th><th><code>bytes</code> + <code>File()</code></th><th><code>UploadFile</code></th></tr></thead><tbody><tr><td>Xotira</td><td>Butun fayl xotirada</td><td>Kattasi diskda vaqtinchalik</td></tr><tr><td>Fayl nomi, turi</td><td>Yo'q</td><td>Bor</td></tr><tr><td>Funksiya</td><td>Oddiy <code>def</code> ham bo'ladi</td><td>O'qish uchun <code>async def</code> + <code>await</code></td></tr><tr><td>Qachon</td><td>Juda kichik fayllar</td><td>Deyarli har doim</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"24.2\"><div class=\"card\"><b>🧪 Simulyator:</b> avatar tekshiruvi\nnomi: <input id=\"u2n\" value=\"foto.png\" oninput=\"fl2()\"> turi: <select id=\"u2t\" onchange=\"fl2()\"><option>image/png</option><option>image/jpeg</option><option>application/pdf</option><option>text/html</option></select> hajmi: <input id=\"u2s\" type=\"number\" value=\"1.5\" step=\"0.5\" style=\"width:70px\" oninput=\"fl2()\"> MB\n<pre id=\"u2o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>bytes</code> + <code>File()</code> — sodda, lekin butun fayl xotirada va metadata yo'q.</li><li><code>list[UploadFile]</code> — bir nechta fayl; <code>UploadFile | None = None</code> — ixtiyoriy fayl.</li><li>Odatda <code>UploadFile</code> afzal.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir nechta faylni qabul qilish uchun tur izohi?"
+  },
+  {
+   "q": "Ixtiyoriy fayl uchun tur izohi va standart qiymat? (<code>rasm: ...</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>bytes</code> + <code>File()</code> ning kamchiligi?",
+   "options": [
+    "Faqat async",
+    "Faqat rasm",
+    "Butun fayl xotirada, nomi va turi yo'q",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Bir nechta fayl?",
+   "options": [
+    "<code>set[UploadFile]</code>",
+    "<code>UploadFile[]</code>",
+    "Mumkin emas",
+    "<code>list[UploadFile]</code>"
+   ]
+  },
+  {
+   "q": "<code>rasm: UploadFile | None = None</code> yuborilmasa?",
+   "options": [
+    "Bo'sh fayl",
+    "422",
+    "None",
+    "500"
+   ]
+  },
+  {
+   "q": "Katta video uchun qaysi tur?",
+   "options": [
+    "Form",
+    "UploadFile",
+    "bytes",
+    "str"
+   ]
+  },
+  {
+   "q": "<code>bytes</code> bilan oddiy <code>def</code> ishlatish mumkinmi?",
+   "options": [
+    "Ha",
+    "Faqat GET",
+    "Faqat Python 3.14",
+    "Yo'q"
+   ]
+  }
+ ]
+}

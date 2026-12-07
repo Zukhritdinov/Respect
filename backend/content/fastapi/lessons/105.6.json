@@ -1,0 +1,62 @@
+{
+ "id": "105.6",
+ "topic": 105,
+ "title": "Kengaytirish: axlat qutisi va faylga saqlash",
+ "html": "<p>Ilova tayyor. Endi ikki haqiqiy ehtiyojni qo'shamiz: tasodifan o'chirilganni <b>qaytarish</b> va server o'chganda ma'lumotni <b>yo'qotmaslik</b>.</p>\n<h3>Axlat qutisi (yumshoq o'chirish)</h3>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timezone\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    title: <span class=\"t\">str</span>\n    deleted_at: datetime | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, exclude=<span class=\"k\">True</span>)\n\n\napp = FastAPI()\nnotes = {1: Note(<span class=\"t\">id</span>=1, title=<span class=\"s\">\"Non olish\"</span>), 2: Note(<span class=\"t\">id</span>=2, title=<span class=\"s\">\"Dars\"</span>)}\n\n\n<span class=\"k\">def</span> tirik(note_id: <span class=\"t\">int</span>) -&gt; Note:\n    note = notes.get(note_id)\n    <span class=\"k\">if</span> note <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> note.deleted_at:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Eslatma topilmadi\"</span>)\n    <span class=\"k\">return</span> note\n\n\n@app.get(<span class=\"s\">\"/notes\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> list_notes() -&gt; <span class=\"t\">list</span>[Note]:\n    <span class=\"k\">return</span> [n <span class=\"k\">for</span> n <span class=\"k\">in</span> notes.values() <span class=\"k\">if</span> <span class=\"k\">not</span> n.deleted_at]\n\n\n@app.get(<span class=\"s\">\"/notes/{note_id}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> read_note(note_id: <span class=\"t\">int</span>) -&gt; Note:\n    <span class=\"k\">return</span> tirik(note_id)\n\n\n@app.delete(<span class=\"s\">\"/notes/{note_id}\"</span>, status_code=204)\n<span class=\"k\">async</span> <span class=\"k\">def</span> delete_note(note_id: <span class=\"t\">int</span>) -&gt; <span class=\"k\">None</span>:\n    tirik(note_id).deleted_at = datetime.now(timezone.utc)\n\n\n@app.post(<span class=\"s\">\"/notes/{note_id}/restore\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> restore_note(note_id: <span class=\"t\">int</span>) -&gt; Note:\n    note = notes.get(note_id)\n    <span class=\"k\">if</span> note <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> <span class=\"k\">not</span> note.deleted_at:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Axlat qutisida bunday eslatma yo'q\"</span>)\n    note.deleted_at = <span class=\"k\">None</span>\n    <span class=\"k\">return</span> note\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(<span class=\"s\">\"o'chirish:\"</span>, mijoz.delete(<span class=\"s\">\"/notes/1\"</span>).status_code, <span class=\"s\">\"| yana:\"</span>, mijoz.delete(<span class=\"s\">\"/notes/1\"</span>).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"ochish:\"</span>, mijoz.get(<span class=\"s\">\"/notes/1\"</span>).status_code, <span class=\"s\">\"| ro'yxat:\"</span>, mijoz.get(<span class=\"s\">\"/notes\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"qaytarish:\"</span>, mijoz.post(<span class=\"s\">\"/notes/1/restore\"</span>).json(), <span class=\"s\">\"| tirikni qaytarish:\"</span>, mijoz.post(<span class=\"s\">\"/notes/2/restore\"</span>).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"ro'yxat:\"</span>, [n[<span class=\"s\">\"id\"</span>] <span class=\"k\">for</span> n <span class=\"k\">in</span> mijoz.get(<span class=\"s\">\"/notes\"</span>).json()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>deleted_at: datetime | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, exclude=<span class=\"k\">True</span>)</code></td><td><code>deleted</code> degan bool o'rniga <b>vaqt</b>: keyin \"30 kundan eskisini butunlay o'chirish\" oson. <code>exclude=True</code> — javobda ko'rinmaydi.</td></tr><tr><td>20</td><td><code><span class=\"k\">if</span> note <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> note.deleted_at:</code></td><td>Tekshiruv bitta joyda: o'chirilgan eslatma hamma endpoint uchun \"yo'q\".</td></tr><tr><td>27</td><td><code><span class=\"k\">return</span> [n <span class=\"k\">for</span> n <span class=\"k\">in</span> notes.values() <span class=\"k\">if</span> <span class=\"k\">not</span> n.deleted_at]</code></td><td>Eng ko'p unutiladigan joy — ro'yxat va qidiruvdan ham yashirish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">o'chirish: 204 | yana: 404\nochish: 404 | ro'yxat: [{'id': 2, 'title': 'Dars'}]\nqaytarish: {'id': 1, 'title': 'Non olish'} | tirikni qaytarish: 404\nro'yxat: [1, 2]</pre></details>\n<h3>Faylga saqlash</h3>\n<p>Xotirani diskka yozamiz. Faylni to'g'ridan-to'g'ri ustidan yozish xavfli: yozish o'rtasida elektr o'chsa, fayl <b>yarimta</b> qoladi. Yechim — yangi faylga yozib, tayyor bo'lgach almashtirish:</p>\n<pre><span class=\"k\">import</span> os\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, TypeAdapter\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    title: <span class=\"t\">str</span>\n    tags: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\nqolip = TypeAdapter(<span class=\"t\">dict</span>[<span class=\"t\">int</span>, Note])\nFAYL = Path(<span class=\"s\">\"notes.json\"</span>)\n\n\n<span class=\"k\">def</span> saqla(notes: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, Note]) -&gt; <span class=\"k\">None</span>:\n    vaqtinchalik = FAYL.with_suffix(<span class=\"s\">\".tmp\"</span>)\n    <span class=\"k\">with</span> <span class=\"t\">open</span>(vaqtinchalik, <span class=\"s\">\"wb\"</span>) <span class=\"k\">as</span> f:\n        f.write(qolip.dump_json(notes, indent=1))\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(vaqtinchalik, FAYL)\n\n\n<span class=\"k\">def</span> yukla() -&gt; <span class=\"t\">dict</span>[<span class=\"t\">int</span>, Note]:\n    <span class=\"k\">return</span> qolip.validate_json(FAYL.read_bytes()) <span class=\"k\">if</span> FAYL.exists() <span class=\"k\">else</span> {}\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"birinchi ishga tushish:\"</span>, yukla())\nsaqla({1: Note(<span class=\"t\">id</span>=1, title=<span class=\"s\">\"Non olish\"</span>, tags=[<span class=\"s\">\"uy\"</span>]), 7: Note(<span class=\"t\">id</span>=7, title=<span class=\"s\">\"O'qish\"</span>)})\nnotes = yukla()\n<span class=\"t\">print</span>(<span class=\"s\">\"qayta yoqildi:\"</span>, notes)\n<span class=\"t\">print</span>(<span class=\"s\">\"keyingi raqam:\"</span>, <span class=\"t\">max</span>(notes, default=0) + 1)\n<span class=\"t\">print</span>(<span class=\"s\">\"qoldiq fayl:\"</span>, Path(<span class=\"s\">\"notes.tmp\"</span>).exists())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>qolip = TypeAdapter(<span class=\"t\">dict</span>[<span class=\"t\">int</span>, Note])</code></td><td><code>TypeAdapter</code> — model bo'lmagan turlarni (bu yerda lug'at) JSON'ga o'giradi va qaytadan tekshirib o'qiydi. JSON kaliti matn, lekin u yana <code>int</code> ga aylanadi.</td></tr><tr><td>22</td><td><code>os.fsync(f.fileno())</code></td><td><code>fsync</code> — ma'lumot haqiqatan diskka tushsin, operatsion tizim xotirasida qolib ketmasin.</td></tr><tr><td>23</td><td><code>os.replace(vaqtinchalik, FAYL)</code></td><td><code>os.replace</code> — bir lahzada almashtirish: o'quvchi yo eskisini, yo yangisini to'liq ko'radi.</td></tr><tr><td>34</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"keyingi raqam:\"</span>, <span class=\"t\">max</span>(notes, default=0) + 1)</code></td><td>Qayta yoqilganda <code>next_id</code> ni eng katta raqamdan davom ettiramiz — 1 dan boshlasak, eski eslatma ustidan yozilardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">birinchi ishga tushish: {}\nqayta yoqildi: {1: Note(id=1, title='Non olish', tags=['uy']), 7: Note(id=7, title=\"O'qish\", tags=[])}\nkeyingi raqam: 8\nqoldiq fayl: False</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bitta faylga saqlash — kichik, bitta jarayonli ilova uchun. Ikki worker bir faylga yozsa, oxirgisi boshqasining o'zgarishini o'chirib yuboradi. Shuning uchun 2-loyihada <b>baza</b> ishlatamiz.</div>\n<ul><li><b>Oson:</b> <code>color: Literal[\"sariq\", \"yashil\"] = \"sariq\"</code> maydonini qo'shing — qaysi modellar o'zgaradi?</li><li><b>O'rta:</b> <code>updated_at</code> — PATCH'da to'ldiring; bir xil sarlavhaga 409 qaytaring.</li><li><b>Qiyin:</b> 30 kundan eski axlatni butunlay o'chiradigan fon vazifasi (lifespan ichida, 72-mavzu).</li></ul>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"105.10\"><div class=\"card\"><b>🧪 Eng yaxshi tanlov?</b> Vaziyat: \"Mijoz bir eslatmaning faqat rangini o'zgartirmoqchi.\" <select id=\"pm10_s\" onchange=\"pjQ()\"><option value=\"0\">PATCH</option><option value=\"1\">PUT</option><option value=\"2\">POST</option></select><pre id=\"pm10_o\" style=\"min-height:40px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Yumshoq o'chirish: <code>deleted_at</code> vaqti; hamma o'qishda yashiring.</li><li>Faylni xavfsiz yozish: vaqtinchalik fayl + <code>fsync</code> + <code>os.replace</code>.</li><li>Fayl va xotira — bitta jarayon uchun; keyin baza.</li><li>Keyingi mavzu: 2-loyiha — kutubxona API (SQLModel).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Faylni bir lahzada almashtiruvchi funksiya? (<code>os....</code>)"
+  },
+  {
+   "q": "Model maydonini javobdan yashiruvchi <code>Field</code> parametri? (<code>...=True</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>deleted_at</code> vaqti bool'dan yaxshi?",
+   "options": [
+    "Tezroq",
+    "Majburiy",
+    "Qachon o'chirilgani ham bilinadi",
+    "Kam joy"
+   ]
+  },
+  {
+   "q": "Yumshoq o'chirishda ko'p unutiladigan joy?",
+   "options": [
+    "/docs",
+    "POST",
+    "404",
+    "Ro'yxat va qidiruv"
+   ]
+  },
+  {
+   "q": "Faylni to'g'ridan-to'g'ri yozish xavfi?",
+   "options": [
+    "Sekin",
+    "Yarimta qolishi mumkin",
+    "Xato beradi",
+    "Katta bo'ladi"
+   ]
+  },
+  {
+   "q": "Ikki worker bitta JSON faylga yozsa?",
+   "options": [
+    "Tezlashadi",
+    "O'zgarish yo'qolishi mumkin",
+    "Xato chiqadi",
+    "Birlashadi"
+   ]
+  },
+  {
+   "q": "JSON'dagi <code>\"1\"</code> kaliti <code>dict[int, Note]</code> da?",
+   "options": [
+    "Yo'qoladi",
+    "Matn qoladi",
+    "1 (int) bo'ladi",
+    "Xato"
+   ]
+  }
+ ]
+}

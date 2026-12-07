@@ -1,0 +1,90 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "WHERE va taqqoslash operatorlari",
+ "html": "<p><code>WHERE</code> — elak: jadvaldagi har qator shartdan o'tkaziladi, shart <b>rost</b> bo'lgan qatorlargina natijaga tushadi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sinf rahbari: «Toshkentdan bo'lganlar qo'l ko'tarsin!» — qolganlar ro'yxatga kirmaydi. <code>WHERE shahar = 'Toshkent'</code> xuddi shu.</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Samarqand'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Samarqand'</span>;</code></td><td>Faqat <code>shahar</code> ustuni aynan <code>'Samarqand'</code> ga teng qatorlar qoladi. Matn — bitta tirnoqda.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th><th>shahar</th></tr></thead><tbody><tr><td>Zarina</td><td>Ro'ziyeva</td><td>Samarqand</td></tr><tr><td>Shahzoda</td><td>Saidova</td><td>Samarqand</td></tr><tr><td>Ozoda</td><td>Yusupova</td><td>Samarqand</td></tr><tr><td>Madina</td><td>Hamidova</td><td>Samarqand</td></tr><tr><td>Laylo</td><td>Hamidova</td><td>Samarqand</td></tr><tr><td>Ulug'bek</td><td>Toshmatov</td><td>Samarqand</td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya, shahar\nFROM oquvchilar\nWHERE shahar = &#x27;Samarqand&#x27;;\"></div>\n<h2>Taqqoslash operatorlari</h2>\n<table><thead><tr><th>Operator</th><th>Ma'nosi</th><th>Misol</th></tr></thead><tbody><tr><td><code>=</code></td><td>teng</td><td><code>soat = 2</code></td></tr><tr><td><code>&lt;&gt;</code> yoki <code>!=</code></td><td>teng emas</td><td><code>shahar &lt;&gt; 'Toshkent'</code></td></tr><tr><td><code>&lt;</code>  <code>&gt;</code></td><td>kichik, katta</td><td><code>maosh &gt; 6000000</code></td></tr><tr><td><code>&lt;=</code>  <code>&gt;=</code></td><td>kichik yoki teng, katta yoki teng</td><td><code>baho &gt;= 4</code></td></tr></tbody></table>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, maosh\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">WHERE</span> maosh &gt;= 6500000;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> maosh &gt;= 6500000;</code></td><td>Maoshi 6,5 million so'm va undan ko'p bo'lgan o'qituvchilar — <code>&gt;=</code> chegarani ham qo'shadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>maosh</th></tr></thead><tbody><tr><td>Karimov</td><td>7200000</td></tr><tr><td>Nazarova</td><td>6500000</td></tr><tr><td>Mirzayev</td><td>6800000</td></tr><tr><td>Toshmatova</td><td>7500000</td></tr></tbody></table><p class=\"muted small\">4 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, maosh\nFROM oqituvchilar\nWHERE maosh &gt;= 6500000;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Standart SQL'da «teng emas» — <code>&lt;&gt;</code>. PostgreSQL <code>!=</code> ni ham qabul qiladi (uni <code>&lt;&gt;</code> ga aylantiradi), lekin <code>&lt;&gt;</code> ni o'rganib qo'ygan ma'qul.</div>\n<h2>Matn va sanani solishtirish</h2>\n<p>Matn alifbo tartibida solishtiriladi. <code>ishga_kirgan</code> ustuni esa <b><code>date</code></b> turida — haqiqiy sana. Biz <code>'2019-01-01'</code> matnini yozsak, PostgreSQL uni ustun turiga (sanaga) o'zi aylantiradi. Aniqroq yozuv — <code>DATE '2019-01-01'</code>.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya, ishga_kirgan\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">WHERE</span> ishga_kirgan &gt;= <span class=\"s\">'2019-01-01'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> ishga_kirgan &gt;= <span class=\"s\">'2019-01-01'</span>;</code></td><td>2019-yil 1-yanvardan keyin ishga kirgan o'qituvchilar. Sana <code>YYYY-MM-DD</code> (yil-oy-kun) shaklida yoziladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th><th>ishga_kirgan</th></tr></thead><tbody><tr><td>Gulchehra</td><td>Ergasheva</td><td>2020-01-10</td></tr><tr><td>Anvar</td><td>Qodirov</td><td>2021-09-01</td></tr><tr><td>Sanjar</td><td>Mirzayev</td><td>2019-02-15</td></tr><tr><td>Kamron</td><td>Aliyev</td><td>2025-09-01</td></tr></tbody></table><p class=\"muted small\">4 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya, ishga_kirgan\nFROM oqituvchilar\nWHERE ishga_kirgan &gt;= &#x27;2019-01-01&#x27;;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, ishga_kirgan <span class=\"k\">FROM</span> oqituvchilar <span class=\"k\">WHERE</span> ishga_kirgan &gt; <span class=\"s\">'2019-02-30'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> ism, ishga_kirgan <span class=\"k\">FROM</span> oqituvchilar <span class=\"k\">WHERE</span> ishga_kirgan &gt; <span class=\"s\">'2019-02-30'</span>;</code></td><td>Fevralda 30-kun yo'q: <code>date</code> turi noto'g'ri sanani qabul qilmaydi — matn ustunida bunday xato sezilmasdi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: Bunday sana yo'q: 2019-02-30  (ERROR: date/time field value out of range: \"2019-02-30\")</pre>\n<div class=\"sql-live\" data-sql=\"SELECT ism, ishga_kirgan FROM oqituvchilar WHERE ishga_kirgan &gt; &#x27;2019-02-30&#x27;;\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Matn solishtirishda katta-kichik harf muhim: <code>'toshkent'</code> va <code>'Toshkent'</code> — har xil qiymat. <code>WHERE shahar = 'toshkent'</code> hech narsa topmaydi. (Katta-kichik harfga e'tibor bermaslikni 4-mavzuda <code>ILIKE</code> va <code>lower()</code> bilan ko'ramiz.)</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'toshkent'</span>;\n<span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Toshkent'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'toshkent'</span>;</code></td><td>Kichik harf bilan yozilgan <code>'toshkent'</code> — bazada bunday qiymat yo'q, natija 0 bo'ladi.</td></tr><tr><td>2</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Toshkent'</span>;</code></td><td>To'g'ri yozilganda topiladi. <code>count(*)</code> — qatorlarni sanash (6-mavzuda batafsil).</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>soni</th></tr></thead><tbody><tr><td>0</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div><div class=\"sqlres\"><table><thead><tr><th>soni</th></tr></thead><tbody><tr><td>19</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS soni FROM oquvchilar WHERE shahar = &#x27;toshkent&#x27;;\nSELECT count(*) AS soni FROM oquvchilar WHERE shahar = &#x27;Toshkent&#x27;;\"></div>\n<h2>Tutuq belgili matn</h2>\n<p><code>Farg'ona</code> so'zida tutuq belgisi bor, u esa matnni tugatuvchi tirnoq bilan bir xil. Yechim — uni <b>ikki marta</b> yozish: <code>'Farg''ona'</code>.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Farg''ona'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> ism, familiya <span class=\"k\">FROM</span> oquvchilar <span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Farg''ona'</span>;</code></td><td><code>''</code> — matn ichidagi bitta tutuq belgisi. Bitta yozilsa, SQL matnni <code>'Farg'</code> da tugadi deb o'ylaydi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th></tr></thead><tbody><tr><td>Umid</td><td>Abdullayev</td></tr><tr><td>Sardor</td><td>Toshmatov</td></tr><tr><td>Sherzod</td><td>Mirzayev</td></tr><tr><td>Malika</td><td>Aliyeva</td></tr></tbody></table><p class=\"muted small\">4 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya FROM oquvchilar WHERE shahar = &#x27;Farg&#x27;&#x27;ona&#x27;;\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>WHERE shart</code> — faqat shart rost bo'lgan qatorlar.</li><li><code>=  &lt;&gt;  &lt;  &gt;  &lt;=  &gt;=</code>; matn va sana ham solishtiriladi.</li><li>Matnda katta-kichik harf muhim.</li><li>Matn ichidagi tutuq belgisi — <code>''</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Buxorodan bo'lgan o'quvchilarning ismi va familiyasini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Maoshi 6 000 000 so'mdan <b>kam</b> bo'lgan o'qituvchilarning familiyasi va maoshini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Faqat 5 baholarni chiqaring: <code>baholar</code> jadvalidan <code>oquvchi_id</code>, <code>fan_id</code> va <code>sana</code>.",
+   "kind": "sql"
+  },
+  {
+   "q": "Toshkentdan <b>bo'lmagan</b> o'quvchilarning ismi va shahrini chiqaring.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>WHERE</code> qaysi qatorlarni qoldiradi?",
+   "options": [
+    "Birinchi qatorni",
+    "Hammasini",
+    "Shart yolg'on bo'lganlarni",
+    "Shart rost bo'lganlarni"
+   ]
+  },
+  {
+   "q": "Standart SQL'da «teng emas»?",
+   "options": [
+    "&lt;&gt;",
+    "=!",
+    "&gt;&lt;",
+    "~="
+   ]
+  },
+  {
+   "q": "<code>WHERE shahar = 'toshkent'</code> bazadagi 'Toshkent' ni topadimi?",
+   "options": [
+    "Faqat PostgreSQL'da",
+    "Ha",
+    "Xato beradi",
+    "Yo'q, harf katta-kichikligi muhim"
+   ]
+  },
+  {
+   "q": "Farg'ona so'zi SQL'da qanday yoziladi?",
+   "options": [
+    "'Farg''ona'",
+    "'Farg'ona'",
+    "'Farg\\ona'",
+    "\"Farg'ona\""
+   ]
+  },
+  {
+   "q": "<code>maosh &gt;= 6500000</code> 6 500 000 ni o'z ichiga oladimi?",
+   "options": [
+    "Xato",
+    "Yo'q",
+    "Faqat butun bo'lsa",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>WHERE ishga_kirgan &gt;= '2019-01-01'</code> da matn qanday ishlaydi?",
+   "options": [
+    "Matn sifatida solishtiriladi",
+    "Xato beradi",
+    "PostgreSQL uni ustun turiga (date) aylantiradi",
+    "Faqat yilni oladi"
+   ]
+  },
+  {
+   "q": "<code>date</code> ustuniga <code>'2025-02-30'</code> ni solishtirsa?",
+   "options": [
+    "Jimgina o'tadi",
+    "Xato: bunday sana yo'q",
+    "NULL",
+    "1-mart deb oladi"
+   ]
+  }
+ ]
+}

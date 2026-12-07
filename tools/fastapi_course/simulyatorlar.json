@@ -1,0 +1,1452 @@
+{
+ "1.1": [
+  {
+   "eski": "1.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — kim tekshiradi?</b> Chaqiruv: <select id=\"ty1_c\" onchange=\"tpA()\"><option value=\"0\">get_full_name(\"john\", \"doe\")</option><option value=\"1\">get_full_name(5, 7)</option></select>\n<pre id=\"ty1_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "1.2": [
+  {
+   "eski": "1.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — xato qidiruvchi.</b> Kod variantini tanlang:\n<select id=\"ty2_c\" onchange=\"tpB()\"><option value=\"0\">name + \" is this old: \" + age</option><option value=\"1\">name + \" is this old: \" + str(age)</option><option value=\"2\">f\"{name} is this old: {age}\"</option><option value=\"3\">age + 1  (age: int)</option><option value=\"4\">name + 1  (name: str)</option></select>\n<pre id=\"ty2_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "1.3": [
+  {
+   "eski": "1.3",
+   "html": "<div class=\"card\"><b>🧪 Interaktiv: qiymat qaysi tip?</b><br>Qiymat yozing yoki chipni bosing:\n <div class=\"chips\" id=\"chips\"><span>42</span><span>3.14</span><span>True</span><span>\"salom\"</span><span>b\"abc\"</span><span>None</span></div>\n <input id=\"tv\" placeholder='masalan: 7' oninput=\"typeOf()\"> <span class=\"fb\" id=\"tvr\"></span></div>"
+  }
+ ],
+ "1.4": [
+  {
+   "eski": "1.4",
+   "html": "<div class=\"card\"><b>🧪 Interaktiv: tipni tanlang</b><br><select id=\"gs\" onchange=\"gen()\">\n<option value=\"0\">list[str]</option><option value=\"1\">tuple[int, int, str]</option><option value=\"2\">set[bytes]</option><option value=\"3\">dict[str, float]</option></select>\n<div class=\"boxes\" id=\"gb\"></div><div id=\"gt\" class=\"tip\"></div></div>"
+  }
+ ],
+ "1.5": [
+  {
+   "eski": "1.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — None bilan ishlash.</b> Parametr: <select id=\"ty3_t\" onchange=\"tpC()\"><option value=\"0\">name: str</option><option value=\"1\">name: str | None</option></select> Qiymat: <select id=\"ty3_v\" onchange=\"tpC()\"><option value=\"a\">\"Ali\"</option><option value=\"n\">None</option></select> Kod: <select id=\"ty3_k\" onchange=\"tpC()\"><option value=\"0\">name.upper()</option><option value=\"1\">if name is not None: name.upper()</option></select>\n<pre id=\"ty3_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "1.6": [
+  {
+   "eski": "1.6",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — class yoki nusxa?</b> Funksiyaga beramiz: <select id=\"ty4_v\" onchange=\"tpD()\"><option value=\"0\">Person(\"Ali\")</option><option value=\"1\">Person  (classning o'zi)</option><option value=\"2\">\"Ali\"  (oddiy matn)</option></select>\n<pre id=\"ty4_o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "1.7": [
+  {
+   "eski": "1.7",
+   "html": "<div class=\"card\"><b>🧪 Interaktiv: validatsiya</b><br>\n<code>id</code> maydoniga tashqaridan kelgan qiymatni yozing: <input id=\"pi\" value=\"123\" size=\"8\"> \n<button class=\"b\" onclick=\"pyd()\">Tekshirish</button>\n<div class=\"flow\" id=\"pf\"><div class=\"st\">Tashqi ma'lumot</div><span class=\"ar\">→</span><div class=\"st\">Pydantic User</div><span class=\"ar\">→</span><div class=\"st\">Natija</div></div>\n<pre id=\"po\" style=\"min-height:60px\"></pre></div>"
+  }
+ ],
+ "1.8": [
+  {
+   "eski": "1.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — Annotated ichida nima?</b> Yozuv: <select id=\"ty5_a\" onchange=\"tpE()\"><option value=\"0\">Annotated[str, \"this is just metadata\"]</option><option value=\"1\">Annotated[int, Query(gt=0)]</option><option value=\"2\">Annotated[str, Query(max_length=50), \"izoh\"]</option></select>\n<pre id=\"ty5_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "1.9": [
+  {
+   "eski": "1.9",
+   "html": "<div class=\"card\"><b>🎬 FastAPI nima qiladi?</b> <button class=\"b\" onclick=\"flow()\" style=\"margin-left:8px\">▶ Boshlash</button>\n<div class=\"flow\" id=\"ff\">\n <div class=\"st\">📥 Request</div><span class=\"ar\">→</span><div class=\"st\">📋 Talablar<br><small>path, query, body</small></div><span class=\"ar\">→</span><div class=\"st\">🔄 O'girish<br><small>\"5\" → 5</small></div><span class=\"ar\">→</span><div class=\"st\">✅ Tekshirish<br><small>xato → 422</small></div><span class=\"ar\">→</span><div class=\"st\">📚 Hujjat<br><small>OpenAPI / Swagger</small></div></div></div>"
+  }
+ ],
+ "2.1": [
+  {
+   "eski": "2.1",
+   "html": "<div class=\"card\"><b>🧪 Interaktiv: qaysi birini yozaman?</b> Vaziyatni tanlang:\n<div class=\"chips\" id=\"dc\"><span onclick=\"dec(0)\">Kutubxona <code>await</code> bilan chaqiriladi</span><span onclick=\"dec(1)\">Kutubxona bor, lekin <code>await</code> yo'q (masalan, ko'p DB kutubxonalari)</span><span onclick=\"dec(2)\">Hech narsa bilan bog'lanmaydi, hech narsa kutmaydi</span><span onclick=\"dec(3)\">Bilmayman</span></div>\n<div id=\"dr\" class=\"tip\" style=\"min-height:70px\">👆 Vaziyatni tanlang</div></div>"
+  }
+ ],
+ "2.2": [
+  {
+   "eski": "2.2",
+   "html": "<div class=\"card\"><b>🎬 Poyga: sinxron va asinxron</b><br>So'rovlar soni: <input type=\"range\" id=\"rn\" min=\"2\" max=\"6\" value=\"4\" oninput=\"$('#rv').textContent=this.value\"> <b id=\"rv\">4</b> <button class=\"b\" onclick=\"race()\">▶ Boshlash</button>\n<p style=\"margin:10px 0 2px\"><b>Sinxron</b> (ketma-ket) <span id=\"ta\" class=\"fb\"></span></p><div id=\"ra\"></div>\n<p style=\"margin:10px 0 2px\"><b>Asinxron</b> (kutish vaqtida boshqa ish) <span id=\"tb\" class=\"fb\"></span></p><div id=\"rb\"></div></div>"
+  }
+ ],
+ "2.3": [
+  {
+   "eski": "2.3",
+   "html": "<div class=\"card\"><button class=\"b\" onclick=\"bst(0)\">🍔 Concurrent burgerlar</button> <button class=\"b\" onclick=\"bst(1)\" style=\"background:var(--acc2)\">⚙️ Parallel burgerlar</button>\n<div id=\"bs\" style=\"text-align:center;padding:14px\"></div></div>"
+  }
+ ],
+ "2.5": [
+  {
+   "eski": "2.5",
+   "html": "<div class=\"card\"><b>🧪 Qoida tekshiruvchi:</b> funksiya turini tanlang va <code>await</code> ishlatsa bo'ladimi?<br>\n<button class=\"b\" onclick=\"aw(1)\">async def ichida</button> <button class=\"b\" onclick=\"aw(0)\" style=\"background:var(--acc2)\">oddiy def ichida</button><div class=\"fb\" id=\"awr\" style=\"margin-top:8px\"></div></div>"
+  }
+ ],
+ "2.6": [
+  {
+   "eski": "2.6",
+   "html": "<div class=\"card\"><b>🎬 Funksiya turi → qayerda bajariladi?</b> <button class=\"b\" onclick=\"tp()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"row\" style=\"margin-top:10px\"><div><b>async def</b><div class=\"flow\" id=\"tp1\"><div class=\"st\">So'rov</div><span class=\"ar\">→</span><div class=\"st\">Event loop<br><small>to'g'ridan-to'g'ri chaqiriladi</small></div></div></div>\n<div><b>oddiy def</b><div class=\"flow\" id=\"tp2\"><div class=\"st\">So'rov</div><span class=\"ar\">→</span><div class=\"st\">Threadpool 🧵<br><small>alohida oqimda, <code>await</code> qilinadi</small></div></div></div></div></div>"
+  }
+ ],
+ "2.7": [
+  {
+   "eski": "2.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — 5 ta bir vaqtdagi so'rov, har biri 1 soniya \"kutadi\".</b> Yozuv: <select id=\"bl_m\" onchange=\"blkA()\"><option value=\"bad\">1) async def + time.sleep ❌</option><option value=\"ga\">2) async def + await asyncio.sleep ✔</option><option value=\"gs\">3) def + time.sleep (threadpool) ✔</option></select> So'rovlar soni: <input id=\"bl_n\" type=\"number\" value=\"5\" min=\"1\" max=\"12\" style=\"width:55px\" oninput=\"blkA()\">\n<pre id=\"bl_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "2.8": [
+  {
+   "eski": "2.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — vaziyat tanlang, javob ko'ring.</b> <select id=\"dg_s\" onchange=\"dgA()\"><option value=\"0\">httpx.AsyncClient bilan tashqi API</option><option value=\"1\">requests.get() bilan tashqi API</option><option value=\"2\">SQLAlchemy sinxron session</option><option value=\"3\">asyncpg / async SQLAlchemy</option><option value=\"4\">faylni oddiy open() bilan o'qish</option><option value=\"5\">faqat dict qaytaradigan \"ping\"</option><option value=\"6\">rasmni PIL bilan qayta ishlash (CPU)</option><option value=\"7\">Redis (redis.asyncio)</option><option value=\"8\">time.sleep(2) bilan \"imitatsiya\"</option><option value=\"9\">bilmayman nima chaqirilyapti</option></select>\n<pre id=\"dg_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "3.1": [
+  {
+   "eski": "3.1",
+   "html": "<div class=\"card\"><b>🎬 Serverni ishga tushiramiz</b> <button class=\"b\" onclick=\"term()\" style=\"margin-left:8px\">▶ Boshlash</button>\n<pre id=\"tm\" style=\"min-height:190px;font-size:13px\"></pre></div>\n<div class=\"card\"><b>🧩 Kodni qadamma-qadam yig'amiz</b> (hujjatdagi \"Recap, step by step\")\n<div class=\"flow\" id=\"sc-b\" style=\"margin-top:8px\"></div><pre id=\"sc\" style=\"min-height:130px\"></pre><div id=\"sct\" class=\"tip\"></div></div>"
+  },
+  {
+   "eski": "3.6",
+   "html": "<div class=\"card\"><b>🧪 Entrypoint yasagich:</b> fayl yo'li: <input id=\"ep\" value=\"backend/main.py\" size=\"20\" oninput=\"epf()\"> app nomi: <input id=\"ea\" value=\"app\" size=\"8\" oninput=\"epf()\"><pre id=\"eo\"></pre></div>"
+  }
+ ],
+ "3.2": [
+  {
+   "eski": "3.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — manzilni oching.</b> <select id=\"dx_u\" onchange=\"dxA()\"><option>/</option><option selected>/docs</option><option>/redoc</option><option>/openapi.json</option><option>/docs/</option><option>/unknown</option></select>\n<pre id=\"dx_o\" style=\"min-height:210px\"></pre></div>"
+  },
+  {
+   "eski": "3.3",
+   "html": "<div class=\"card\"><b>🧪 \"Schema\" so'zining ikki ma'nosi:</b>\n<div class=\"chips\"><span onclick=\"ssel(0)\">Umumiy ma'no</span><span onclick=\"ssel(1)\">API \"schema\"</span><span onclick=\"ssel(2)\">Data \"schema\"</span></div>\n<div class=\"tip\" id=\"ssr\" style=\"min-height:80px;margin-top:8px\">👆 Birini tanlang</div></div>"
+  }
+ ],
+ "3.3": [
+  {
+   "eski": "3.4",
+   "html": "<div class=\"card\"><b>🧪 Path ajratgich:</b> URL yozing: <input id=\"pu\" size=\"34\" value=\"https://example.com/items/foo\" oninput=\"pth()\"><div class=\"fb good\" id=\"pr\"></div></div>\n<div class=\"card\"><b>🎬 CRUD:</b> metodni bosing\n<div class=\"chips\"><span onclick=\"msel(0)\">POST</span><span onclick=\"msel(1)\">GET</span><span onclick=\"msel(2)\">PUT</span><span onclick=\"msel(3)\">DELETE</span></div>\n<div class=\"tip\" id=\"mr\" style=\"min-height:60px;margin-top:8px\">👆 Metodni tanlang</div></div>"
+  },
+  {
+   "eski": "3.5",
+   "html": "<div class=\"card\"><b>🧪 Dekorator yasang:</b> metod: <select id=\"bm\" onchange=\"bld()\"><option>get</option><option>post</option><option>put</option><option>delete</option><option>patch</option></select> path: <input id=\"bp\" value=\"/items\" size=\"14\" oninput=\"bld()\">\n<pre id=\"bo\"></pre><div class=\"tip\" id=\"bt\"></div></div>"
+  }
+ ],
+ "3.4": [
+  {
+   "eski": "3.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — xatoni tanlang.</b> <select id=\"ho_e\" onchange=\"hoA()\"><option value=\"0\">ModuleNotFoundError: No module named 'fastapi'</option><option value=\"1\">Error loading ASGI app. Could not import module \"main\"</option><option value=\"2\">Address already in use (port 8000)</option><option value=\"3\">404 Not Found (\"/\" ochilganda)</option><option value=\"4\">405 Method Not Allowed</option><option value=\"5\">Cannot find app / entrypoint topilmadi</option><option value=\"6\">Sahifa o'zgarmayapti (kod o'zgardi)</option></select>\n<pre id=\"ho_o\" style=\"min-height:190px\"></pre></div>"
+  },
+  {
+   "eski": "3.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — so'rov yuboring.</b> Metod: <select id=\"ho2_m\" onchange=\"hoB()\"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select> Yo'l: <select id=\"ho2_p\" onchange=\"hoB()\"><option>/</option><option>/rooms</option><option>/rooms/</option><option>/Rooms</option><option>/guests</option></select>\n<pre id=\"ho2_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "4.1": [
+  {
+   "eski": "4.1",
+   "html": "<div class=\"card\"><b>🧪 Interaktiv: URL → funksiya</b><br>\n<code>/items/</code><input id=\"p1i\" value=\"3\" size=\"8\" oninput=\"pp1()\"> tip: <select id=\"p1t\" onchange=\"pp1()\"><option value=\"s\">tip e'lon qilinmagan: item_id</option><option value=\"i\">item_id: int</option></select>\n<div class=\"flow\" style=\"margin-top:10px\"><div class=\"st\">URL<br><small id=\"p1u\"></small></div><span class=\"ar\">→</span><div class=\"st hot\">read_item(item_id=<span id=\"p1a\"></span>)</div><span class=\"ar\">→</span><div class=\"st\">Javob<br><small id=\"p1r\"></small></div></div></div>"
+  },
+  {
+   "eski": "4.2",
+   "html": "<div class=\"card\"><b>🧪 Validatsiya laboratoriyasi</b><br>\n<code>/items/</code><input id=\"vi\" value=\"3\" size=\"8\" oninput=\"pv()\"> tip: <select id=\"vt\" onchange=\"pv()\"><option>int</option><option>float</option><option>str</option></select>\n<div class=\"chips\"><span onclick=\"$('#vi').value='3';pv()\">3</span><span onclick=\"$('#vi').value='foo';pv()\">foo</span><span onclick=\"$('#vi').value='4.2';pv()\">4.2</span><span onclick=\"$('#vi').value='-7';pv()\">-7</span></div>\n<pre id=\"vo\" style=\"min-height:120px\"></pre><div class=\"fb\" id=\"vs\"></div></div>"
+  },
+  {
+   "eski": "4.3",
+   "html": "<div class=\"card\"><b>🎬 Bitta e'londan nimalar chiqadi?</b> <button class=\"b\" onclick=\"fl4a()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f4\"><div class=\"st\">item_id: int</div><span class=\"ar\">→</span><div class=\"st\">✏️ Muharrir yordami</div><div class=\"st\">🔄 Parsing</div><div class=\"st\">✅ Validatsiya</div><div class=\"st\">📚 Swagger UI</div><div class=\"st\">📗 ReDoc</div></div></div>"
+  }
+ ],
+ "4.2": [
+  {
+   "eski": "4.4",
+   "html": "<div class=\"card\"><b>🧪 Tartibni almashtiring:</b>\n<button class=\"b\" onclick=\"ordr(0)\">me → user_id (to'g'ri)</button> <button class=\"b\" style=\"background:var(--bad);color:#fff\" onclick=\"ordr(1)\">user_id → me (xato)</button>\n<div class=\"row\" style=\"margin-top:10px\"><div><b>1-e'lon</b><div class=\"st\" id=\"o1\">—</div></div><div><b>2-e'lon</b><div class=\"st\" id=\"o2\">—</div></div></div>\n<p style=\"margin-top:10px\">So'rov yuboring: <button class=\"b\" onclick=\"oreq('/users/me')\" style=\"background:var(--acc2)\">GET /users/me</button> <button class=\"b\" onclick=\"oreq('/users/42')\" style=\"background:var(--acc2)\">GET /users/42</button></p>\n<pre id=\"oo\" style=\"min-height:60px\"></pre></div>"
+  },
+  {
+   "eski": "4.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — URL tanlang.</b> <select id=\"pm_u\" onchange=\"pmA()\"><option>/users/me</option><option>/users/42</option><option>/users/me/orders</option><option>/files/a/b/c.txt</option><option>/items/5</option><option>/items/abc</option><option>/items/5/</option><option>/items</option></select>\n<pre id=\"pm_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "4.3": [
+  {
+   "eski": "4.5",
+   "html": "<div class=\"card\"><b>🧪 Modelni tanlang:</b> <code>/models/</code><select id=\"em\" onchange=\"enm()\"><option>alexnet</option><option>resnet</option><option>lenet</option><option>vgg</option></select>\n<pre id=\"eo2\" style=\"min-height:130px\"></pre><div class=\"fb\" id=\"es\"></div></div>"
+  }
+ ],
+ "4.4": [
+  {
+   "eski": "4.6",
+   "html": "<div class=\"card\"><b>🧪 Convertor bilan va usiz:</b><br>\n<code>/files/</code><input id=\"fi\" value=\"home/johndoe/myfile.txt\" size=\"26\" oninput=\"fp()\"><br>\ne'lon: <select id=\"fc\" onchange=\"fp()\"><option value=\"0\">/files/{file_path}</option><option value=\"1\">/files/{file_path:path}</option></select>\n<pre id=\"fo\" style=\"min-height:70px\"></pre></div>"
+  },
+  {
+   "eski": "4.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> <select id=\"lb_u\" onchange=\"lbA()\"><option>/books/2</option><option>/books/9</option><option>/books/abc</option><option>/books/latest</option><option>/genres/epic</option><option>/genres/poem</option><option>/shelves/A/3/top</option></select>\n<pre id=\"lb_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "5.1": [
+  {
+   "eski": "5.1",
+   "html": "<div class=\"card\"><b>🧪 Sahifalash (pagination) demosi:</b> <small>(hujjatda 3 ta element; tushunarli bo'lishi uchun 6 ta qildim)</small><br>\nskip: <input type=\"range\" id=\"sk\" min=\"0\" max=\"6\" value=\"0\" oninput=\"pag()\"> <b id=\"skv\">0</b> &nbsp; limit: <input type=\"range\" id=\"lm\" min=\"1\" max=\"6\" value=\"3\" oninput=\"pag()\"> <b id=\"lmv\">3</b>\n<div class=\"boxes\" id=\"pg\"></div><pre id=\"pgc\" style=\"margin:4px 0\"></pre></div>"
+  },
+  {
+   "eski": "5.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <small>endpoint: <code>read_item(skip: int = 0, limit: int = 10)</code></small><input type=\"hidden\" id=\"q2e\" value=\"a\"><br>\n<code>GET </code><input id=\"q2u\" value=\"/items/?skip=2&limit=2\" size=\"34\" oninput=\"qlab('q2')\">\n<div class=\"chips\"><span onclick=\"$('#q2u').value='/items/';qlab('q2')\">/items/</span><span onclick=\"$('#q2u').value='/items/?skip=4';qlab('q2')\">?skip=4</span><span onclick=\"$('#q2u').value='/items/?limit=1';qlab('q2')\">?limit=1</span><span onclick=\"$('#q2u').value='/items/?skip=abc';qlab('q2')\">?skip=abc</span></div>\n<pre id=\"q2o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "5.2": [
+  {
+   "eski": "5.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <small><code>read_item(item_id: str, q: str | None = None)</code></small><input type=\"hidden\" id=\"q3e\" value=\"b\"><br>\n<code>GET </code><input id=\"q3u\" value=\"/items/foo?q=salom\" size=\"34\" oninput=\"qlab('q3')\">\n<div class=\"chips\"><span onclick=\"$('#q3u').value='/items/foo';qlab('q3')\">/items/foo</span><span onclick=\"$('#q3u').value='/items/foo?q=salom';qlab('q3')\">?q=salom</span><span onclick=\"$('#q3u').value='/items/bar?q=';qlab('q3')\">?q= (bo'sh)</span></div>\n<pre id=\"q3o\" style=\"min-height:70px\"></pre></div>"
+  },
+  {
+   "eski": "5.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"q4e\" value=\"c\"><br>\n<code>GET </code><input id=\"q4u\" value=\"/items/foo?short=on\" size=\"34\" oninput=\"qlab('q4')\">\n<div class=\"chips\"><span onclick=\"$('#q4u').value='/items/foo?short=1';qlab('q4')\">short=1</span><span onclick=\"$('#q4u').value='/items/foo?short=True';qlab('q4')\">short=True</span><span onclick=\"$('#q4u').value='/items/foo?short=yes';qlab('q4')\">short=yes</span><span onclick=\"$('#q4u').value='/items/foo?short=no';qlab('q4')\">short=no</span><span onclick=\"$('#q4u').value='/items/foo';qlab('q4')\">(berilmagan)</span><span onclick=\"$('#q4u').value='/items/foo?short=maybe';qlab('q4')\">short=maybe</span></div>\n<pre id=\"q4o\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "5.6",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <select id=\"q6e\" onchange=\"qlab('q6')\"><option value=\"d\">read_user_item(item_id: str, needy: str)</option><option value=\"e\">read_user_item(item_id: str, needy: str, skip: int = 0, limit: int | None = None)</option></select><br>\n<code>GET </code><input id=\"q6u\" value=\"/items/foo-item\" size=\"34\" oninput=\"qlab('q6')\">\n<div class=\"chips\"><span onclick=\"$('#q6u').value='/items/foo-item';qlab('q6')\">needy'siz</span><span onclick=\"$('#q6u').value='/items/foo-item?needy=sooooneedy';qlab('q6')\">needy bilan</span><span onclick=\"$('#q6u').value='/items/foo-item?needy=x&skip=5&limit=2';qlab('q6')\">hammasi bilan</span></div>\n<pre id=\"q6o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "5.3": [
+  {
+   "eski": "5.5",
+   "html": "<div class=\"card\"><b>🎬 Qaysi qismi qaysi parametr?</b> URL'ni yozing, FastAPI uni ranglab ajratadi:<br>\n<input id=\"q5r\" value=\"/users/7/items/foo?q=salom&short=1\" size=\"40\" oninput=\"q5c()\"><div id=\"q5d\" style=\"font:15px ui-monospace,monospace;margin:8px 0\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"q5e\" value=\"f\"><br>\n<code>GET </code><input id=\"q5u\" value=\"/users/7/items/foo?q=salom&short=1\" size=\"38\" oninput=\"qlab('q5');q5c()\">\n<div class=\"chips\"><span onclick=\"$('#q5u').value='/users/7/items/foo?q=salom&short=1';qlab('q5')\">to'g'ri</span><span onclick=\"$('#q5u').value='/users/abc/items/foo';qlab('q5')\">user_id=abc</span><span onclick=\"$('#q5u').value='/users/7/items/foo?short=0';qlab('q5')\">short=0</span></div>\n<pre id=\"q5o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "5.4": [
+  {
+   "eski": "5.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> 12 ta element. skip: <input id=\"pg_s\" type=\"number\" value=\"0\" min=\"0\" max=\"20\" oninput=\"pgA()\" style=\"width:60px\"> limit: <input id=\"pg_l\" type=\"number\" value=\"5\" min=\"0\" max=\"20\" oninput=\"pgA()\" style=\"width:60px\">\n<pre id=\"pg_o\" style=\"min-height:190px\"></pre></div>"
+  },
+  {
+   "eski": "5.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> kategoriya <select id=\"qm_c\" onchange=\"qmA()\"><option value=\"\">hammasi</option><option>main</option><option>soup</option><option>starter</option></select> max narx <input id=\"qm_p\" type=\"number\" placeholder=\"∞\" oninput=\"qmA()\" style=\"width:70px\"> <label><input id=\"qm_v\" type=\"checkbox\" onchange=\"qmA()\"> vegan</label> qidiruv <input id=\"qm_q\" oninput=\"qmA()\" style=\"width:90px\">\n<pre id=\"qm_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "6.1": [
+  {
+   "eski": "6.1",
+   "html": "<div class=\"card\"><b>🎬 Ma'lumot yo'li</b> <button class=\"b\" onclick=\"fl6()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f6\"><div class=\"st\">🧑‍💻 Mijoz<br><small>brauzer</small></div><span class=\"ar\">→</span><div class=\"st\">📦 Request body<br><small>{\"name\": \"Foo\"}</small></div><span class=\"ar\">→</span><div class=\"st\">⚡ FastAPI<br><small>o'qiydi, tekshiradi</small></div><span class=\"ar\">→</span><div class=\"st\">📨 Response body<br><small>JSON javob</small></div><span class=\"ar\">→</span><div class=\"st\">🧑‍💻 Mijoz</div></div></div>\n<div class=\"card\"><b>🧪 Qaysi metod bilan body yuboriladi?</b>\n<div class=\"chips\"><span onclick=\"bm1(0)\">POST</span><span onclick=\"bm1(1)\">PUT</span><span onclick=\"bm1(2)\">DELETE</span><span onclick=\"bm1(3)\">PATCH</span><span onclick=\"bm1(4)\">GET</span></div>\n<div class=\"tip\" id=\"bm1r\" style=\"margin-top:8px;min-height:60px\">👆 Metodni tanlang</div></div>"
+  },
+  {
+   "eski": "6.2",
+   "html": "<div class=\"card\"><b>🧪 JSON \"object\" yig'ing:</b> qaysi maydonlarni yuboramiz?<br>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_name\" checked onchange=\"mdl()\"> name <small>(majburiy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_desc\" checked onchange=\"mdl()\"> description <small>(ixtiyoriy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_price\" checked onchange=\"mdl()\"> price <small>(majburiy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_tax\" checked onchange=\"mdl()\"> tax <small>(ixtiyoriy)</small></label>\n<pre id=\"mo\" style=\"min-height:110px\"></pre><div class=\"fb\" id=\"mv\"></div></div>"
+  }
+ ],
+ "6.2": [
+  {
+   "eski": "6.3",
+   "html": "<div class=\"card\"><button class=\"b\" onclick=\"fl63()\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f63\"><div class=\"st\">1. Body'ni <b>JSON</b> sifatida o'qiydi</div><div class=\"st\">2. Tiplarni o'giradi</div><div class=\"st\">3. Tekshiradi (xato bo'lsa aniq xabar)</div><div class=\"st\">4. <code>item</code> parametriga beradi</div><div class=\"st\">5. JSON Schema yaratadi</div><div class=\"st\">6. Hujjatga qo'shadi</div></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> <code>POST /items/</code> <small>(<code>create_item(item: Item)</code>)</small><input type=\"hidden\" id=\"b3e\" value=\"create\"><input type=\"hidden\" id=\"b3u\" value=\"/items/\">\n<textarea id=\"b3b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b3')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b3',0)\">to'liq</span><span onclick=\"bset('b3',1)\">minimal</span><span onclick=\"bset('b3',2)\">price yo'q</span><span onclick=\"bset('b3',3)\">price=\"abc\"</span><span onclick=\"bset('b3',4)\">name=123</span><span onclick=\"bset('b3',5)\">buzuq JSON</span></div>\n<pre id=\"b3o\" style=\"min-height:150px\"></pre></div>"
+  },
+  {
+   "eski": "6.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>POST /items/</code> <small>(narx + soliq hisoblanadi)</small><input type=\"hidden\" id=\"b4e\" value=\"use\"><input type=\"hidden\" id=\"b4u\" value=\"/items/\">\n<textarea id=\"b4b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b4')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b4',0)\">tax bilan</span><span onclick=\"bset('b4',1)\">tax'siz</span><span onclick=\"bset('b4',6)\">tax: null</span></div>\n<pre id=\"b4o\" style=\"min-height:150px\"></pre></div>"
+  },
+  {
+   "eski": "6.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> name <input id=\"sd_n\" value=\"Choynak\" oninput=\"sdA()\" style=\"width:90px\"> price <input id=\"sd_p\" type=\"number\" value=\"50\" oninput=\"sdA()\" style=\"width:70px\"> tax <input id=\"sd_t\" type=\"number\" placeholder=\"yo'q\" value=\"5\" oninput=\"sdA()\" style=\"width:70px\">\n<pre id=\"sd_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "6.3": [
+  {
+   "eski": "6.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT</code> <input type=\"hidden\" id=\"b5e\" value=\"upd\"><input id=\"b5u\" value=\"/items/5?q=yangi\" size=\"26\" oninput=\"bsim('b5')\">\n<textarea id=\"b5b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b5')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b5',0)\">to'liq</span><span onclick=\"$('#b5u').value='/items/abc';bsim('b5')\">item_id=abc</span><span onclick=\"$('#b5u').value='/items/5';bsim('b5')\">q'siz</span><span onclick=\"bset('b5',2)\">price yo'q</span></div>\n<pre id=\"b5o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "6.4": [
+  {
+   "eski": "6.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — body variantini tanlang.</b> <select id=\"bd_v\" onchange=\"bdA()\"><option value=\"0\">to'g'ri</option><option value=\"1\">price yo'q</option><option value=\"2\">price = \"abc\"</option><option value=\"3\">name = null</option><option value=\"4\">JSON sintaksis xato (ortiqcha vergul)</option><option value=\"5\">bo'sh body</option><option value=\"6\">ortiqcha maydon (color)</option></select>\n<pre id=\"bd_o\" style=\"min-height:260px\"></pre></div>"
+  }
+ ],
+ "7.2": [
+  {
+   "eski": "7.3",
+   "html": "<div class=\"card\"><b>🧪 Validatsiya laboratoriyasi</b><br>\n<code>q</code> qiymati: <input id=\"lq\" value=\"fixedquery\" size=\"14\" oninput=\"vl()\"> min_length: <input id=\"lmin\" type=\"number\" value=\"3\" style=\"width:60px\" oninput=\"vl()\"> max_length: <input id=\"lmax\" type=\"number\" value=\"50\" style=\"width:60px\" oninput=\"vl()\"><br>\npattern: <select id=\"lpat\" onchange=\"vl()\"><option value=\"\">(yo'q)</option><option value=\"^fixedquery$\">^fixedquery$</option><option value=\"^[a-z]+$\">^[a-z]+$</option></select>\n<div class=\"chips\"><span onclick=\"$('#lq').value='ab';vl()\">ab</span><span onclick=\"$('#lq').value='fixedquery';vl()\">fixedquery</span><span onclick=\"$('#lq').value='fixedquery2';vl()\">fixedquery2</span><span onclick=\"$('#lq').value='x'.repeat(51);vl()\">51 ta x</span></div>\n<pre id=\"lo\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "7.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> imzoni tanlang<br>\n<select id=\"sm\" onchange=\"sv()\"><option value=\"opt\">Annotated[str | None, Query(min_length=3)] = None</option><option value=\"def\">Annotated[str, Query(min_length=3)] = \"fixedquery\"</option><option value=\"req\">Annotated[str, Query(min_length=3)]  (majburiy)</option><option value=\"reqn\">Annotated[str | None, Query(min_length=3)]  (default yo'q)</option></select><br>\n<code>GET </code><input id=\"su\" value=\"/items/?q=abc\" size=\"30\" oninput=\"sv()\">\n<div class=\"chips\"><span onclick=\"$('#su').value='/items/';sv()\">(q yo'q)</span><span onclick=\"$('#su').value='/items/?q=';sv()\">?q=</span><span onclick=\"$('#su').value='/items/?q=None';sv()\">?q=None</span><span onclick=\"$('#su').value='/items/?q=ab';sv()\">?q=ab</span><span onclick=\"$('#su').value='/items/?q=abc';sv()\">?q=abc</span></div>\n<pre id=\"so\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "7.3": [
+  {
+   "eski": "7.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET </code><input id=\"lu\" value=\"/items/?q=foo&q=bar\" size=\"28\" oninput=\"ls()\"><br>\ntip: <select id=\"lt\" onchange=\"ls()\"><option value=\"s\">list[str] | None = None</option><option value=\"i\">list[int] | None = None</option><option value=\"d\">list[str] = [\"foo\", \"bar\"]</option><option value=\"p\">list = []  (tipsiz)</option></select>\n<div class=\"chips\"><span onclick=\"$('#lu').value='/items/?q=foo&q=bar';ls()\">?q=foo&q=bar</span><span onclick=\"$('#lu').value='/items/?q=1&q=2&q=3';ls()\">?q=1&q=2&q=3</span><span onclick=\"$('#lu').value='/items/?q=1&q=x';ls()\">?q=1&q=x</span><span onclick=\"$('#lu').value='/items/';ls()\">(q yo'q)</span></div>\n<pre id=\"lo2\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "7.4": [
+  {
+   "eski": "7.6",
+   "html": "<div class=\"card\"><b>🧪 Alias sinovi:</b> <code>GET </code><input id=\"au\" value=\"/items/?item-query=foobaritems\" size=\"30\" oninput=\"al()\"><br>\n<label><input type=\"radio\" name=\"am\" value=\"1\" checked onchange=\"al()\"> alias=\"item-query\" bilan</label> &nbsp; <label><input type=\"radio\" name=\"am\" value=\"0\" onchange=\"al()\"> aliassiz (parametr nomi q)</label>\n<div class=\"chips\"><span onclick=\"$('#au').value='/items/?item-query=foobaritems';al()\">?item-query=…</span><span onclick=\"$('#au').value='/items/?item_query=foobaritems';al()\">?item_query=…</span><span onclick=\"$('#au').value='/items/?q=foobaritems';al()\">?q=…</span></div>\n<pre id=\"ao\" style=\"min-height:70px\"></pre></div>\n<div class=\"card\"><b>🧪 Hujjatda qanday ko'rinadi?</b><br>\n<label><input type=\"checkbox\" id=\"d1\" checked onchange=\"dp()\"> title + description</label> <label><input type=\"checkbox\" id=\"d2\" onchange=\"dp()\"> deprecated=True</label> <label><input type=\"checkbox\" id=\"d3\" onchange=\"dp()\"> include_in_schema=False</label>\n<div class=\"ed\" id=\"dpo\" style=\"margin-top:8px;min-height:90px\"></div></div>"
+  },
+  {
+   "eski": "7.7",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/?id=</code><input id=\"ci\" value=\"isbn-9781529046137\" size=\"22\" oninput=\"cv()\">\n<div class=\"chips\"><span onclick=\"$('#ci').value='isbn-9781529046137';cv()\">isbn-…</span><span onclick=\"$('#ci').value='imdb-tt0371724';cv()\">imdb-…</span><span onclick=\"$('#ci').value='abc-123';cv()\">abc-123</span><span onclick=\"$('#ci').value='';cv()\">(bo'sh — tasodifiy)</span></div>\n<pre id=\"co\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "7.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> q <input id=\"vq_q\" value=\"palov\" oninput=\"vqA()\" style=\"width:90px\"> teglar (vergul bilan) <input id=\"vq_t\" value=\"issiq,tez\" oninput=\"vqA()\" style=\"width:100px\"> sort <select id=\"vq_s\" onchange=\"vqA()\"><option>name</option><option>price</option><option>date</option></select>\n<pre id=\"vq_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "8.1": [
+  {
+   "eski": "8.3",
+   "html": "<div class=\"card\"><b>🧪 Raqam laboratoriyasi</b><br>\ntip: <select id=\"nt\" onchange=\"nv()\"><option>float</option><option>int</option></select>\nge: <input id=\"nge\" style=\"width:60px\" value=\"\" oninput=\"nv()\"> gt: <input id=\"ngt\" style=\"width:60px\" value=\"0\" oninput=\"nv()\"> le: <input id=\"nle\" style=\"width:60px\" value=\"1000\" oninput=\"nv()\"> lt: <input id=\"nlt\" style=\"width:60px\" value=\"\" oninput=\"nv()\"><br>\nqiymat: <input id=\"nvl\" value=\"0.5\" size=\"8\" oninput=\"nv()\"> <b id=\"nint\" style=\"margin-left:10px\"></b>\n<div class=\"chips\"><span onclick=\"$('#nvl').value='0';nv()\">0</span><span onclick=\"$('#nvl').value='0.5';nv()\">0.5</span><span onclick=\"$('#nvl').value='1000';nv()\">1000</span><span onclick=\"$('#nvl').value='1001';nv()\">1001</span><span onclick=\"$('#nvl').value='abc';nv()\">abc</span></div>\n<pre id=\"nout\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "8.3": [
+  {
+   "eski": "8.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> PUT /books/<input id=\"np_b\" type=\"number\" value=\"7\" oninput=\"npA()\" style=\"width:70px\">/rate?stars=<input id=\"np_s\" type=\"number\" value=\"4\" oninput=\"npA()\" style=\"width:60px\">\n<pre id=\"np_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "9.1": [
+  {
+   "eski": "9.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET </code><input id=\"fu\" value=\"/items/?limit=10&order_by=updated_at&tags=a&tags=b\" size=\"42\" oninput=\"fpm()\">\n<label style=\"margin-left:8px\"><input type=\"checkbox\" id=\"ffb\" onchange=\"fpm()\"> extra=\"forbid\"</label>\n<div class=\"chips\"><span onclick=\"$('#fu').value='/items/';fpm()\">(hammasi default)</span><span onclick=\"$('#fu').value='/items/?limit=500';fpm()\">limit=500</span><span onclick=\"$('#fu').value='/items/?order_by=name';fpm()\">order_by=name</span><span onclick=\"$('#fu').value='/items/?limit=10&tool=plumbus';fpm()\">?tool=plumbus</span></div>\n<pre id=\"fo\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "9.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/?</code><input id=\"du\" value=\"start=2026-01-01&end=2026-02-01\" size=\"40\" oninput=\"drg()\">\n<div class=\"chips\"><span onclick=\"$('#du').value='limit=5';drg()\">(sana yo'q)</span><span onclick=\"$('#du').value='start=2026-01-01';drg()\">faqat start</span><span onclick=\"$('#du').value='start=2026-01-01&end=2026-02-01';drg()\">ikkalasi</span><span onclick=\"$('#du').value='start=abc&end=2026-02-01';drg()\">start=abc</span></div>\n<pre id=\"dout\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "9.2": [
+  {
+   "eski": "9.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — query satrini yozing.</b> GET /items/?<input id=\"ql_q\" value=\"limit=10&offset=0&order_by=created_at&tags=a&tags=b\" oninput=\"qlA()\" style=\"width:100%\">\n<pre id=\"ql_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "9.3": [
+  {
+   "eski": "9.3",
+   "html": "<div class=\"card\"><b>🧪 URL'ni modellarga ajratamiz:</b><br><code>/items/?</code><input id=\"cu\" value=\"limit=5&offset=10&tags=red&tags=blue&search=shirt\" size=\"46\" oninput=\"cmb()\">\n<div class=\"row\" style=\"margin-top:8px\"><div class=\"ed\"><b>Pagination</b><span id=\"c1\"></span></div><div class=\"ed\"><b>Filters</b><span id=\"c2\"></span></div><div class=\"ed\"><b>search (oddiy)</b><span id=\"c3\"></span></div></div></div>"
+  }
+ ],
+ "10.1": [
+  {
+   "eski": "10.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m1e\" value=\"opt\"><code>PUT </code><input id=\"m1u\" value=\"/items/5?q=yangi\" size=\"26\" oninput=\"mbs('m1')\">\n<textarea id=\"m1b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m1')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m1',0)\">item bilan</span><span onclick=\"mset('m1',1)\">body'siz</span><span onclick=\"$('#m1u').value='/items/5000';mbs('m1')\">item_id=5000</span><span onclick=\"mset('m1',2)\">price yo'q</span></div>\n<pre id=\"m1o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "10.2": [
+  {
+   "eski": "10.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m2e\" value=\"multi\"><code>PUT </code><input id=\"m2u\" value=\"/items/5\" size=\"18\" oninput=\"mbs('m2')\">\n<textarea id=\"m2b\" rows=\"9\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m2')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m2',3)\">to'g'ri</span><span onclick=\"mset('m2',4)\">user yo'q</span><span onclick=\"mset('m2',5)\">ichma-ich xato</span></div>\n<pre id=\"m2o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "10.3": [
+  {
+   "eski": "10.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m3e\" value=\"imp\"><code>PUT </code><input id=\"m3u\" value=\"/items/5?q=salom\" size=\"22\" oninput=\"mbs('m3')\">\n<textarea id=\"m3b\" rows=\"12\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m3')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m3',6)\">to'g'ri</span><span onclick=\"mset('m3',7)\">importance=0</span><span onclick=\"mset('m3',8)\">importance yo'q</span></div>\n<pre id=\"m3o\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "10.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m4e\" value=\"emb\"><code>PUT </code><input id=\"m4u\" value=\"/items/5\" size=\"18\" oninput=\"mbs('m4')\">\n<textarea id=\"m4b\" rows=\"7\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m4')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m4',9)\">embed'li body</span><span onclick=\"mset('m4',0)\">yassi body (xato)</span></div>\n<pre id=\"m4o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "10.4": [
+  {
+   "eski": "10.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qaysi parametrlar bor?</b>\n<label><input type=\"checkbox\" id=\"bm_o\" checked onchange=\"bmA()\"> order</label>\n<label><input type=\"checkbox\" id=\"bm_c\" checked onchange=\"bmA()\"> customer</label>\n<label><input type=\"checkbox\" id=\"bm_i\" checked onchange=\"bmA()\"> importance (Body)</label>\n<label><input type=\"checkbox\" id=\"bm_e\" onchange=\"bmA()\"> faqat order, Body(embed=True)</label>\n<pre id=\"bm_o2\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "11.1": [
+  {
+   "eski": "11.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qoidani sinang.</b> Maydon: <select id=\"fl_f\" onchange=\"flA()\"><option value=\"0\">price: float = Field(gt=0)</option><option value=\"1\">age: int = Field(ge=0, le=120)</option><option value=\"2\">login: str = Field(min_length=3, max_length=10)</option><option value=\"3\">code: str = Field(pattern=\"^[A-Z]{2}[0-9]{3}$\")</option></select> Qiymat: <input id=\"fl_v\" value=\"5\" oninput=\"flA()\" style=\"width:120px\">\n<pre id=\"fl_o\" style=\"min-height:90px\"></pre></div>"
+  },
+  {
+   "eski": "11.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT /items/</code><input id=\"fbi\" value=\"5\" size=\"4\" oninput=\"fbs()\"> <small>(<code>Body(embed=True)</code> bilan)</small>\n<textarea id=\"fbb\" rows=\"9\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fbs()\"></textarea>\n<div class=\"chips\"><span onclick=\"fset(0)\">to'g'ri</span><span onclick=\"fset(1)\">price=0</span><span onclick=\"fset(2)\">uzun description</span><span onclick=\"fset(3)\">price yo'q</span></div>\n<pre id=\"fbo\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "11.2": [
+  {
+   "eski": "11.4",
+   "html": "<div class=\"card\"><b>🧪 JSON Schema'ga qanday tushadi?</b><br>\n<pre style=\"margin:6px 0\">price: float = Field(gt=0, description=\"The price must be greater than zero\", json_schema_extra={\"<input id=\"jk\" value=\"note\" size=\"8\" oninput=\"jsx()\">\": \"<input id=\"jv\" value=\"custom\" size=\"10\" oninput=\"jsx()\">\"})</pre>\n<pre id=\"jo\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "11.3": [
+  {
+   "eski": "11.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> login <input id=\"fr_l\" value=\"salom\" oninput=\"frA()\" style=\"width:90px\"> age <input id=\"fr_a\" type=\"number\" value=\"25\" oninput=\"frA()\" style=\"width:60px\"> bio <input id=\"fr_b\" value=\"\" oninput=\"frA()\" style=\"width:120px\">\n<pre id=\"fr_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "12.1": [
+  {
+   "eski": "12.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — JSON massiv kiriting.</b> Tur: <select id=\"lt_t\" onchange=\"ltA('lt')\"><option>list</option><option selected>list[str]</option><option>list[int]</option></select> JSON: <input id=\"lt_i\" value='[\"rock\",\"metal\",\"rock\"]' oninput=\"ltA('lt')\" style=\"width:240px\">\n<pre id=\"lt_o\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "12.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> Tur: <select id=\"ls_t\" onchange=\"ltA('ls')\"><option>list[str]</option><option selected>set[str]</option><option>tuple[str, str]</option></select> JSON: <input id=\"ls_i\" value='[\"rock\",\"metal\",\"rock\",\"pop\"]' oninput=\"ltA('ls')\" style=\"width:240px\">\n<pre id=\"ls_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "12.2": [
+  {
+   "eski": "12.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT /items/1</code> — <code>Item</code> (<code>tags: set[str]</code>, <code>image: Image | None</code>, <code>url: HttpUrl</code>)\n<textarea id=\"nb\" rows=\"12\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"nst()\"></textarea>\n<div class=\"chips\"><span onclick=\"nset(0)\">to'g'ri</span><span onclick=\"nset(1)\">url xato</span><span onclick=\"nset(2)\">image'siz</span><span onclick=\"nset(3)\">tags xato</span></div>\n<pre id=\"no\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "12.3": [
+  {
+   "eski": "12.6",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> <select id=\"cr_s\" onchange=\"crA()\"><option value=\"0\">hammasi to'g'ri</option><option value=\"1\">2-mahsulot narxi 0</option><option value=\"2\">1-mahsulot qty=0</option><option value=\"3\">photo noto'g'ri URL</option><option value=\"4\">items umuman yo'q</option><option value=\"5\">promo takroriy</option></select>\n<pre id=\"cr_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "12.4": [
+  {
+   "eski": "12.5",
+   "html": "<div class=\"card\"><b>🧪 <code>dict[int, float]</code> simulyatori:</b><br>\n<textarea id=\"dwb\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"dw()\"></textarea>\n<div class=\"chips\"><span onclick=\"$('#dwb').value='{\\n  &quot;1&quot;: 2.5,\\n  &quot;2&quot;: &quot;3.5&quot;,\\n  &quot;10&quot;: 7\\n}';dw()\">to'g'ri</span><span onclick=\"$('#dwb').value='{\\n  &quot;a&quot;: 1.5\\n}';dw()\">kalit son emas</span><span onclick=\"$('#dwb').value='{\\n  &quot;1&quot;: &quot;x&quot;\\n}';dw()\">qiymat son emas</span></div>\n<pre id=\"dwo\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "13.1": [
+  {
+   "eski": "13.1",
+   "html": "<div class=\"card\"><b>🧪 JSON Schema qanday o'zgaradi?</b> Usulni tanlang:<br>\n<label><input type=\"radio\" name=\"sxm\" value=\"1\" checked onchange=\"scx()\"> model_config / json_schema_extra</label> &nbsp; <label><input type=\"radio\" name=\"sxm\" value=\"2\" onchange=\"scx()\"> Field(examples=...)</label><br>\n<code>name</code> misoli: <input id=\"sxn\" value=\"Foo\" size=\"8\" oninput=\"scx()\"> &nbsp; <code>price</code> misoli: <input id=\"sxp\" value=\"35.4\" size=\"6\" oninput=\"scx()\">\n<pre id=\"sxo\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "13.3": [
+  {
+   "eski": "13.3",
+   "html": "<div class=\"card\"><b>🧪 Swagger UI simulyatori:</b> misolni tanlang va <b>Execute</b> bosing<br>\n<select id=\"oe\" onchange=\"oset()\"><option value=\"normal\">A normal example</option><option value=\"converted\">An example with converted data</option><option value=\"invalid\">Invalid data is rejected with an error</option></select>\n<div class=\"tip\" id=\"od\" style=\"margin:8px 0\"></div>\n<code>PUT /items/5</code>\n<textarea id=\"ob\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\"></textarea>\n<button class=\"b\" onclick=\"oex()\">▶ Execute</button>\n<pre id=\"oo\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "13.4",
+   "html": "<div class=\"card\"><b>🧪 FastAPI versiyangizni yozing:</b> <input id=\"vv\" value=\"0.115.0\" size=\"10\" oninput=\"ver()\"> <div class=\"tip\" id=\"vo\" style=\"margin-top:8px\"></div></div>"
+  }
+ ],
+ "14.1": [
+  {
+   "eski": "14.1",
+   "html": "<div class=\"card\"><b>🧪 Turni tanlang.</b> <select id=\"ub_t\" onchange=\"ubA()\"><option>UUID</option><option>datetime</option><option>date</option><option>time</option><option>timedelta</option></select>\n<pre id=\"ub_o\" style=\"min-height:220px\"></pre></div>"
+  }
+ ],
+ "14.2": [
+  {
+   "eski": "14.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator</b> <small>(<code>PUT /items/{item_id}</code>)</small><br>\nitem_id (UUID): <input id=\"xi\" value=\"3fa85f64-5717-4562-b3fc-2c963f66afa6\" size=\"38\" oninput=\"xd()\"><br>\nstart_datetime: <input id=\"xs\" value=\"2008-09-15T15:53:00+05:00\" size=\"26\" oninput=\"xd()\"> end_datetime: <input id=\"xe\" value=\"2008-09-16T15:53:00+05:00\" size=\"26\" oninput=\"xd()\"><br>\nprocess_after (sekund): <input id=\"xp\" value=\"3600\" size=\"8\" oninput=\"xd()\"> repeat_at (ixtiyoriy): <input id=\"xr\" value=\"14:23:55\" size=\"10\" oninput=\"xd()\">\n<pre id=\"xo\" style=\"min-height:170px\"></pre>\n<small>Eslatma: hujjatga ko'ra <code>timedelta</code> javobda jami sekundlar (<code>float</code>) ko'rinishida; Pydantic versiyasiga qarab ISO 8601 davomiylik ko'rinishida ham bo'lishi mumkin — o'z versiyangizda tekshiring.</small></div>"
+  }
+ ],
+ "14.3": [
+  {
+   "eski": "14.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — float va Decimal.</b> a <input id=\"uc_a\" value=\"0.1\" oninput=\"ucA()\" style=\"width:70px\"> + b <input id=\"uc_b\" value=\"0.2\" oninput=\"ucA()\" style=\"width:70px\">\n<pre id=\"uc_o\" style=\"min-height:100px\"></pre></div>"
+  }
+ ],
+ "14.4": [
+  {
+   "eski": "14.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> kirish <input id=\"ev_d\" type=\"date\" value=\"2026-11-05\" oninput=\"evA()\"> tun <input id=\"ev_n\" type=\"number\" value=\"3\" oninput=\"evA()\" style=\"width:55px\"> narx <input id=\"ev_p\" value=\"49.90\" oninput=\"evA()\" style=\"width:70px\">\n<pre id=\"ev_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "15.1": [
+  {
+   "eski": "15.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> brauzer so'rovi<br>\n<code>Cookie:</code> <input id=\"cki\" value=\"ads_id=abc123; theme=dark\" size=\"34\" oninput=\"ckq()\"> <code>URL:</code> <input id=\"cku\" value=\"/items/\" size=\"14\" oninput=\"ckq()\"><br>\n<label><input type=\"radio\" name=\"ckm\" value=\"1\" checked onchange=\"ckq()\"> <code>Annotated[str | None, Cookie()]</code></label> &nbsp; <label><input type=\"radio\" name=\"ckm\" value=\"0\" onchange=\"ckq()\"> <code>ads_id: str | None = None</code> (Cookie'siz)</label>\n<div class=\"chips\"><span onclick=\"$('#cku').value='/items/?ads_id=q1';ckq()\">?ads_id=q1 qo'shish</span><span onclick=\"$('#cki').value='theme=dark';ckq()\">cookie'siz</span></div>\n<pre id=\"cko\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "15.2": [
+  {
+   "eski": "15.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — brauzer va server.</b> <button class=\"b\" onclick=\"jkA('visit')\">Saytga kirish</button> <button class=\"b\" onclick=\"jkA('set')\">Server cookie beradi</button> <button class=\"b\" onclick=\"jkA('clear')\">Cookie'ni o'chirish</button>\n<pre id=\"jk_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "16.1": [
+  {
+   "eski": "16.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> so'rov headerlari (har qatorda bittadan)\n<textarea id=\"h1h\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h1')\">Host: 127.0.0.1:8000\nUser-Agent: Mozilla/5.0\nAccept: */*</textarea>\n<input type=\"hidden\" id=\"h1n\" value=\"user_agent\"><input type=\"hidden\" id=\"h1t\" value=\"s\">\n<pre id=\"h1o\" style=\"min-height:70px\"></pre></div>"
+  }
+ ],
+ "16.2": [
+  {
+   "eski": "16.2",
+   "html": "<div class=\"card\"><b>🧪 Konvertatsiya laboratoriyasi</b><br>\nPython parametr nomi: <input id=\"h2n\" value=\"strange_header\" size=\"16\" oninput=\"hd('h2')\"> &nbsp; <label><input type=\"checkbox\" id=\"h2c\" checked onchange=\"hd('h2')\"> convert_underscores (default: True)</label>\n<input type=\"hidden\" id=\"h2t\" value=\"s\">\n<textarea id=\"h2h\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h2')\">strange-header: salom\nStrange_Header: ostidan\nAccept: */*</textarea>\n<pre id=\"h2o\" style=\"min-height:90px\"></pre></div>"
+  },
+  {
+   "eski": "16.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> tur: <select id=\"h3t\" onchange=\"hd('h3')\"><option value=\"l\">list[str] | None</option><option value=\"s\">str | None</option></select><input type=\"hidden\" id=\"h3n\" value=\"x_token\">\n<textarea id=\"h3h\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h3')\">X-Token: foo\nX-Token: bar\nAccept: */*</textarea>\n<pre id=\"h3o\" style=\"min-height:80px\"></pre></div>"
+  }
+ ],
+ "16.3": [
+  {
+   "eski": "16.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> Accept-Language: <select id=\"hv_l\" onchange=\"hvB()\"><option value=\"\">(yo'q)</option><option>uz-UZ</option><option>ru</option><option>en-US</option><option>de</option></select> X-App-Version: <input id=\"hv_v\" value=\"5\" oninput=\"hvB()\" style=\"width:50px\">\n<pre id=\"hv_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "17.1": [
+  {
+   "eski": "17.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>Cookie:</code> <input id=\"u1c\" value=\"session_id=abc; fatebook_tracker=x1\" size=\"42\" oninput=\"cm('u1')\">\n<label style=\"margin-left:8px\"><input type=\"checkbox\" id=\"u1f\" onchange=\"cm('u1')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"u1m\" value=\"cookies\">\n<div class=\"chips\"><span onclick=\"$('#u1c').value='fatebook_tracker=x1';cm('u1')\">session_id yo'q</span><span onclick=\"$('#u1c').value='session_id=abc; santa_tracker=good-list-please';cm('u1')\">santa_tracker</span><span onclick=\"$('#u1c').value='session_id=abc';cm('u1')\">faqat session_id</span></div>\n<pre id=\"u1o\" style=\"min-height:120px\"></pre></div>"
+  },
+  {
+   "eski": "17.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>Cookie:</code> <input id=\"u3c\" value=\"theme=dark; locale=uz\" size=\"34\" oninput=\"cm('u3')\"><input type=\"hidden\" id=\"u3m\" value=\"pref\">\n<div class=\"chips\"><span onclick=\"$('#u3c').value='';cm('u3')\">cookie yo'q</span><span onclick=\"$('#u3c').value='theme=dark';cm('u3')\">faqat theme</span><span onclick=\"$('#u3c').value='theme=dark; locale=uz';cm('u3')\">ikkalasi</span></div>\n<pre id=\"u3o\" style=\"min-height:100px\"></pre></div>"
+  }
+ ],
+ "17.2": [
+  {
+   "eski": "17.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — Cookie headerini yozing.</b> Cookie: <input id=\"cm_c\" value=\"session_id=abc; tracker_a=1\" oninput=\"cmA()\" style=\"width:100%\"> <label><input type=\"checkbox\" id=\"cm_f\" onchange=\"cmA()\"> extra=\"forbid\"</label>\n<pre id=\"cm_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "18.1": [
+  {
+   "eski": "18.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> so'rov headerlari (har qatorda bittadan)<input type=\"hidden\" id=\"g1m\" value=\"common\">\n<textarea id=\"g1h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g1')\">Host: 127.0.0.1:8000\nSave-Data: true\nX-Tag: foo\nX-Tag: bar</textarea>\n<div class=\"chips\"><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nX-Tag: foo';hm('g1')\">Save-Data yo'q</span><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nSave-Data: maybe';hm('g1')\">Save-Data: maybe</span><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nSave-Data: on\\nTraceparent: 00-abc';hm('g1')\">on + traceparent</span></div>\n<pre id=\"g1o\" style=\"min-height:130px\"></pre>\n<small>Xato <code>loc</code> nomlari va matnlari taxminiy.</small></div>"
+  },
+  {
+   "eski": "18.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g3c\" checked onchange=\"hm('g3')\"> convert_underscores (default: True)</label><input type=\"hidden\" id=\"g3m\" value=\"common\">\n<textarea id=\"g3h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g3')\">Host: 127.0.0.1:8000\nSave-Data: true</textarea>\n<div class=\"chips\"><span onclick=\"$('#g3h').value='Host: 127.0.0.1:8000\\nsave_data: true';hm('g3')\">save_data (pastki chiziq)</span><span onclick=\"$('#g3h').value='Host: 127.0.0.1:8000\\nSave-Data: true';hm('g3')\">Save-Data (defis)</span></div>\n<pre id=\"g3o\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "18.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — headerlar (har qatorda bittadan).</b>\n<textarea id=\"hm_h\" rows=\"6\" style=\"width:100%\" oninput=\"hmA()\">Host: example.com\nSave-Data: true\nX-Request-ID: abc-1\nX-Tag: a\nX-Tag: b</textarea><label><input type=\"checkbox\" id=\"hm_u\" onchange=\"hmA()\"> convert_underscores=False (Save_Data deb yozish kerak)</label>\n<pre id=\"hm_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "18.2": [
+  {
+   "eski": "18.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g2f\" checked onchange=\"hm('g2')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"g2m\" value=\"common\">\n<textarea id=\"g2h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g2')\">Host: 127.0.0.1:8000\nSave-Data: true\nTool: plumbus</textarea>\n<div class=\"chips\"><span onclick=\"$('#g2h').value='Host: 127.0.0.1:8000\\nSave-Data: true';hm('g2')\">ortiqchasiz</span><span onclick=\"$('#g2h').value='Host: 127.0.0.1:8000\\nSave-Data: true\\nUser-Agent: Mozilla/5.0\\nAccept: */*';hm('g2')\">brauzer headerlari</span></div>\n<pre id=\"g2o\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "18.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g4a\" onchange=\"hm('g4')\"> extra=\"allow\"</label><input type=\"hidden\" id=\"g4m\" value=\"client\">\n<textarea id=\"g4h\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g4')\">Host: 127.0.0.1:8000\nX-Client-Name: mobile-app\nX-Client-Version: 1.2.0</textarea>\n<div class=\"chips\"><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000';hm('g4')\">faqat Host</span><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000\\nX-Client-Name: mobile-app';hm('g4')\">faqat name</span><span onclick=\"$('#g4h').value='Host: 127.0.0.1:8000\\nX-Client-Name: mobile-app\\nX-Client-Version: 1.2.0';hm('g4')\">ikkalasi</span></div>\n<pre id=\"g4o\" style=\"min-height:120px\"></pre>\n<small><code>extra=\"allow\"</code> bilan faqat <code>Host</code> yuborilsa ham model \"mavjud\" bo'ladi va ikkala maydon talab qilinadi (hujjatdagi qoida bo'yicha).</small></div>"
+  }
+ ],
+ "19.1": [
+  {
+   "eski": "19.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> kiruvchi JSON → javob\n<textarea id=\"r2b\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"rm1()\">{\"username\": \"ali\", \"password\": \"maxfiy123\", \"email\": \"ali@example.com\", \"full_name\": \"Ali Valiyev\"}</textarea>\n<label><input type=\"radio\" name=\"r2m\" value=\"out\" checked onchange=\"rm1()\"> response_model=UserOut (filtr)</label> <label><input type=\"radio\" name=\"r2m\" value=\"in\" onchange=\"rm1()\"> -> UserIn (filtrsiz)</label>\n<pre id=\"r2o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "19.2": [
+  {
+   "eski": "19.4",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> element va flaglar\n<select id=\"r4i\" onchange=\"rm3()\"><option>foo</option><option>bar</option><option>baz</option></select>\n<label><input type=\"checkbox\" id=\"r4u\" checked onchange=\"rm3()\"> exclude_unset</label> <label><input type=\"checkbox\" id=\"r4d\" onchange=\"rm3()\"> exclude_defaults</label> <label><input type=\"checkbox\" id=\"r4n\" onchange=\"rm3()\"> exclude_none</label>\n<pre id=\"r4o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "19.3": [
+  {
+   "eski": "19.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> Mahsulot: <select id=\"pr_p\" onchange=\"prA()\"><option value=\"0\">Choynak (hamma maydon bor)</option><option value=\"1\">Piyola (tags berilmagan)</option></select>\nModel: <select id=\"pr_m\" onchange=\"prA()\"><option value=\"0\">Product (ichki)</option><option value=\"1\" selected>ProductPublic</option></select>\n<label><input type=\"checkbox\" id=\"pr_u\" onchange=\"prA()\"> exclude_unset</label> <label><input type=\"checkbox\" id=\"pr_n\" onchange=\"prA()\"> exclude_none</label>\n<pre id=\"pr_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "20.1": [
+  {
+   "eski": "20.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — parol sayohati.</b> parol: <input id=\"dr_p\" value=\"maxfiy123\" oninput=\"drA()\" style=\"width:120px\">\n<pre id=\"dr_o\" style=\"min-height:250px\"></pre></div>"
+  }
+ ],
+ "20.2": [
+  {
+   "eski": "20.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> element tanlang va Union tartibini almashtiring\n<select id=\"e3i\" onchange=\"em3()\"><option>item1</option><option>item2</option></select>\n<label><input type=\"checkbox\" id=\"e3o\" checked onchange=\"em3()\"> PlaneItem | CarItem (aniq tip birinchi)</label>\n<pre id=\"e3r\" style=\"min-height:120px\"></pre>\n<small>Eslatma: bu soddalashtirilgan taqlid — Pydantic haqiqatda \"smart\" Union rejimida ishlaydi; tartib ahamiyati g'oyasini ko'rsatadi.</small></div>"
+  }
+ ],
+ "21.1": [
+  {
+   "eski": "21.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> vaziyatni tanlang\n<select id=\"s1v\" onchange=\"st2()\"><option value=\"0\">Yangi element yaratildi</option><option value=\"1\">Element o'chirildi, javob bo'sh</option><option value=\"2\">Element topilmadi</option><option value=\"3\">So'rovda xato (klient aybi)</option><option value=\"4\">Server ichida kutilmagan xato</option><option value=\"5\">Hammasi yaxshi (GET)</option></select>\n<pre id=\"s1o\" style=\"min-height:90px\"></pre></div>"
+  },
+  {
+   "eski": "21.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — so'rov yuboring.</b> <select id=\"tk_a\" onchange=\"tkA()\"><option value=\"POST\">POST /todos {\"title\":\"Non olish\"}</option><option value=\"GET1\">GET /todos/1</option><option value=\"GET9\">GET /todos/9</option><option value=\"DEL1\">DELETE /todos/1</option><option value=\"DEL1b\">DELETE /todos/1 (qayta)</option><option value=\"POSTbad\">POST /todos {} (title yo'q)</option></select> <button class=\"b\" onclick=\"tkA(1)\">Yuborish</button> <button class=\"b\" onclick=\"tkA(2)\">Tozalash</button>\n<pre id=\"tk_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "21.2": [
+  {
+   "eski": "21.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — vaziyatni tanlang.</b> <select id=\"stc_s\" onchange=\"stcA()\"><option value=\"0\">Yangi foydalanuvchi yaratildi</option><option value=\"1\">Ro'yxat qaytarildi</option><option value=\"2\">Kitob o'chirildi</option><option value=\"3\">Parol noto'g'ri / token yo'q</option><option value=\"4\">Admin bo'lmagan odam admin sahifasida</option><option value=\"5\">Mahsulot topilmadi</option><option value=\"6\">Login allaqachon band</option><option value=\"7\">Body'da narx matn</option><option value=\"8\">Baza ishlamay qoldi</option></select>\n<pre id=\"stc_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "22.1": [
+  {
+   "eski": "22.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> login formasi (<code>username: Form, password: Form</code>)\n<input id=\"f1u\" placeholder=\"username\" oninput=\"fm1()\" value=\"ali\"> <input id=\"f1p\" placeholder=\"password\" oninput=\"fm1()\" value=\"secret\">\n<div class=\"chips\"><span onclick=\"$('#f1u').value='';$('#f1p').value='x';fm1()\">username yo'q</span><span onclick=\"$('#f1u').value='ali';$('#f1p').value='';fm1()\">password bo'sh</span></div>\n<pre id=\"f1o\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "22.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — xom so'rov.</b> Format: <select id=\"fj_t\" onchange=\"fjA()\"><option value=\"json\">JSON</option><option value=\"form\">Forma (urlencoded)</option><option value=\"multi\">multipart</option></select> username <input id=\"fj_u\" value=\"ali\" oninput=\"fjA()\" style=\"width:80px\"> password <input id=\"fj_p\" value=\"a&amp;b=1\" oninput=\"fjA()\" style=\"width:80px\">\n<pre id=\"fj_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "22.2": [
+  {
+   "eski": "22.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> ro'yxatdan o'tish formasi\n<input id=\"f2e\" value=\"ali@example.com\" oninput=\"fm2()\" placeholder=\"email\"> <input id=\"f2u\" value=\"ali\" oninput=\"fm2()\" placeholder=\"username (3-20)\"> <input id=\"f2p\" value=\"secret1\" oninput=\"fm2()\" placeholder=\"parol (min 6)\">\n<label><input type=\"checkbox\" id=\"f2a\" onchange=\"fm2()\"> agree (checkbox)</label> <label><input type=\"checkbox\" id=\"f2s\" checked onchange=\"fm2()\"> agree maydoni yuborilsin</label>\n<pre id=\"f2o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "23.1": [
+  {
+   "eski": "23.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> forma maydonlari (har qatorda <code>kalit=qiymat</code>)\n<textarea id=\"m1b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fm3('m1')\">username=ali\npassword=secret</textarea>\n<input type=\"hidden\" id=\"m1f\" value=\"0\">\n<div class=\"chips\"><span onclick=\"$('#m1b').value='username=ali';fm3('m1')\">password yo'q</span><span onclick=\"$('#m1b').value='password=secret';fm3('m1')\">username yo'q</span></div>\n<pre id=\"m1o\" style=\"min-height:110px\"></pre></div>"
+  },
+  {
+   "eski": "23.4",
+   "html": "<div class=\"card\"><b>🧪 Taqqoslash:</b> <button class=\"b\" onclick=\"fbx(0)\">Form() parametrlar</button> <button class=\"b\" onclick=\"fbx(1)\">Form modeli</button> <button class=\"b\" onclick=\"fbx(2)\">JSON Body</button>\n<pre id=\"fbo\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "23.2": [
+  {
+   "eski": "23.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"m2c\" checked onchange=\"$('#m2f').value=this.checked?1:0;fm3('m2')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"m2f\" value=\"1\">\n<textarea id=\"m2b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fm3('m2')\">username=ali\npassword=secret\nextra=Extra</textarea>\n<pre id=\"m2o\" style=\"min-height:120px\"></pre></div>"
+  },
+  {
+   "eski": "23.5",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — forma tanasini yozing.</b> Body: <input id=\"lg_b\" value=\"username=ali&password=secret\" oninput=\"lgA()\" style=\"width:100%\"> <label><input type=\"checkbox\" id=\"lg_f\" onchange=\"lgA()\"> extra=\"forbid\"</label>\n<pre id=\"lg_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "24.1": [
+  {
+   "eski": "24.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> faylni yuklab ko'ring — <code>bytes</code> va <code>UploadFile</code> xotirani qanday ishlatadi?\n<input id=\"u1n\" value=\"ta'til.mp4\" style=\"width:140px\" oninput=\"fl1()\"> hajmi: <input id=\"u1s\" type=\"range\" min=\"1\" max=\"2048\" value=\"300\" oninput=\"fl1()\"> <b id=\"u1l\"></b> MB\n<div style=\"margin:10px 0\"><div>🧱 <code>bytes</code> — xotira (RAM)</div><div style=\"background:var(--code);border-radius:8px;height:22px;overflow:hidden\"><div id=\"u1a\" style=\"height:100%;width:0;background:#ef4444;transition:width .8s\"></div></div>\n<div style=\"margin-top:6px\">📦 <code>UploadFile</code> — xotira (RAM)</div><div style=\"background:var(--code);border-radius:8px;height:22px;overflow:hidden\"><div id=\"u1b\" style=\"height:100%;width:0;background:#22c55e;transition:width .8s\"></div></div></div>\n<pre id=\"u1o\" style=\"min-height:70px\"></pre><small>Eslatma: \"spooled\" chegarasi aniq qiymati Starlette sozlamasiga bog'liq; bu yerda o'rgatish uchun 1 MB deb olingan.</small></div>"
+  }
+ ],
+ "24.2": [
+  {
+   "eski": "24.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> avatar tekshiruvi\nnomi: <input id=\"u2n\" value=\"foto.png\" oninput=\"fl2()\"> turi: <select id=\"u2t\" onchange=\"fl2()\"><option>image/png</option><option>image/jpeg</option><option>application/pdf</option><option>text/html</option></select> hajmi: <input id=\"u2s\" type=\"number\" value=\"1.5\" step=\"0.5\" style=\"width:70px\" oninput=\"fl2()\"> MB\n<pre id=\"u2o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "24.3": [
+  {
+   "eski": "24.3",
+   "html": "<div class=\"card\"><b>🖼️ Hayotiy mashq — galereya:</b> nechta rasm tanlaysiz? <input id=\"u3c\" type=\"range\" min=\"0\" max=\"6\" value=\"3\" oninput=\"fl3()\">\n<div id=\"u3g\" style=\"font-size:34px;margin:8px 0;min-height:44px\"></div><pre id=\"u3o\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "25.1": [
+  {
+   "eski": "25.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> \"ariza\" yuborish — multipart tanasi qanday ko'rinishda?\nism: <input id=\"p1n\" value=\"Ali\" oninput=\"fl4()\" style=\"width:90px\"> telefon: <input id=\"p1p\" value=\"+998901234567\" oninput=\"fl4()\" style=\"width:150px\"> CV: <input id=\"p1f\" value=\"cv.pdf\" oninput=\"fl4()\" style=\"width:100px\">\n<pre id=\"p1o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "26.1": [
+  {
+   "eski": "26.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> GET /items/<input id=\"x1i\" value=\"bar\" style=\"width:80px\" oninput=\"er1()\"> &nbsp;<label><input type=\"checkbox\" id=\"x1h\" onchange=\"er1()\"> maxsus header</label> <label><input type=\"checkbox\" id=\"x1d\" onchange=\"er1()\"> detail = dict</label>\n<pre id=\"x1o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "26.3": [
+  {
+   "eski": "26.2",
+   "html": "<div class=\"card\"><b>🦄 Simulyator:</b> GET /unicorns/<input id=\"x2n\" value=\"yolo\" style=\"width:90px\" oninput=\"er2()\"> <small>(\"yolo\" ni sinab ko'ring)</small>\n<div id=\"x2e\" style=\"font-size:40px;min-height:50px;transition:transform .4s\"></div>\n<pre id=\"x2o\" style=\"min-height:90px\"></pre></div>"
+  },
+  {
+   "eski": "26.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> GET /items/<input id=\"x3i\" value=\"foo\" style=\"width:80px\" oninput=\"er3()\"> (<code>item_id: int</code>)\nrejim: <select id=\"x3m\" onchange=\"er3()\"><option value=\"d\">default (422 JSON)</option><option value=\"p\">plain text (400)</option><option value=\"b\">body bilan (422)</option></select>\n<pre id=\"x3o\" style=\"min-height:130px\"></pre><small>Xato matnlari taxminiy.</small></div>"
+  }
+ ],
+ "27.1": [
+  {
+   "eski": "27.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> endpointlarni tag bo'yicha guruhlang\n<select id=\"c1a\" onchange=\"pc1()\"><option value=\"items\">tag: items</option><option value=\"users\">tag: users</option><option value=\"\">(tag yo'q)</option></select>\n<pre id=\"c1o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "27.2": [
+  {
+   "eski": "27.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — /docs kartasi:</b> parametrlarni o'zgartiring\n<input id=\"c2s\" value=\"Create an item\" oninput=\"pc2()\" style=\"width:150px\"> <input id=\"c2r\" value=\"The created item\" oninput=\"pc2()\" style=\"width:150px\"> <label><input type=\"checkbox\" id=\"c2d\" onchange=\"pc2()\"> deprecated</label> <label><input type=\"checkbox\" id=\"c2k\" checked onchange=\"pc2()\"> docstring</label>\n<div id=\"c2o\" style=\"margin:10px 0\"></div></div>"
+  }
+ ],
+ "28.1": [
+  {
+   "eski": "28.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>Item</code> ni kodlang\n<input id=\"n1t\" value=\"Yozgi ta'til\" style=\"width:130px\" oninput=\"en1()\"> <input id=\"n1d\" value=\"2026-07-15T09:30:00\" style=\"width:170px\" oninput=\"en1()\"> <input id=\"n1p\" value=\"\" placeholder=\"description\" style=\"width:120px\" oninput=\"en1()\">\n<pre id=\"n1o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "29.1": [
+  {
+   "eski": "29.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> \"bar\" ni PUT bilan yangilang\n<textarea id=\"b1b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bu1('b1','PUT')\">{\"name\": \"Barz\", \"price\": 62}</textarea>\n<pre id=\"b1o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "29.2": [
+  {
+   "eski": "29.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> xuddi shu body, ikki xil metod — natijani solishtiring\n<textarea id=\"b2b\" rows=\"3\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bu1('b2','PATCH')\">{\"name\": \"Barz\"}</textarea>\n<label><input type=\"radio\" name=\"b2m\" value=\"PUT\" onchange=\"bu1('b2','PUT')\"> PUT</label> <label><input type=\"radio\" name=\"b2m\" value=\"PATCH\" checked onchange=\"bu1('b2','PATCH')\"> PATCH</label>\n<pre id=\"b2o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "30.1": [
+  {
+   "eski": "30.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>/items/</code> yoki <code>/users/</code> ni chaqiring — ikkalasi bir xil dependency'dan foydalanadi\n<select id=\"d1e\" onchange=\"dp1()\"><option>/items/</option><option>/users/</option></select> q=<input id=\"d1q\" style=\"width:70px\" oninput=\"dp1()\"> skip=<input id=\"d1s\" value=\"0\" style=\"width:50px\" oninput=\"dp1()\"> limit=<input id=\"d1l\" value=\"100\" style=\"width:50px\" oninput=\"dp1()\">\n<pre id=\"d1o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "31.1": [
+  {
+   "eski": "31.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>fake_items_db = [Foo, Bar, Baz]</code> — <code>skip</code> va <code>limit</code> bilan o'ynang\nq=<input id=\"d3q\" style=\"width:70px\" oninput=\"dp3()\"> skip=<input id=\"d3s\" type=\"range\" min=\"0\" max=\"4\" value=\"0\" oninput=\"dp3()\"> <b id=\"d3sl\">0</b> limit=<input id=\"d3l\" type=\"range\" min=\"1\" max=\"4\" value=\"2\" oninput=\"dp3()\"> <b id=\"d3ll\">2</b>\n<div id=\"d3v\" style=\"font-size:22px;margin:8px 0;letter-spacing:4px\"></div><pre id=\"d3o\" style=\"min-height:100px\"></pre></div>"
+  }
+ ],
+ "32.1": [
+  {
+   "eski": "32.1",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> FastAPI zanjirni qanday hal qiladi? \"Keyingi qadam\"ni bosing.<div id=\"d4s\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> q=<input id=\"d4q\" style=\"width:90px\" oninput=\"dp4()\"> cookie last_query=<input id=\"d4c\" value=\"telefon\" style=\"width:90px\" oninput=\"dp4()\">\n<pre id=\"d4o\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "32.2": [
+  {
+   "eski": "32.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> uchta dependant bitta <code>get_value()</code> ga bog'liq. Nechta marta chaqiriladi?\n<label><input type=\"checkbox\" id=\"d5c\" checked onchange=\"dp5()\"> use_cache=True (default)</label>\n<button class=\"b\" onclick=\"dp5(1)\">▶ So'rov yuborish</button>\n<pre id=\"d5o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "33.1": [
+  {
+   "eski": "33.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/</code> — header: X-Token = <input id=\"d6t\" value=\"example-token\" style=\"width:150px\" oninput=\"dp6()\">\n<pre id=\"d6o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "34.1": [
+  {
+   "eski": "34.1",
+   "html": "<div class=\"card\"><b>🔭 Qamrov:</b> <button class=\"b\" onclick=\"dp7(0)\">Bitta endpoint</button> <button class=\"b\" onclick=\"dp7(1)\">Router (guruh)</button> <button class=\"b\" onclick=\"dp7(2)\">Butun ilova</button>\n<pre id=\"d7o\" style=\"min-height:150px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator — Rick va Morty API:</b> endpoint: <select id=\"d8e\" onchange=\"dp8()\"><option>/items/</option><option>/users/</option></select> X-Token: <input id=\"d8t\" value=\"fake-super-secret-token\" style=\"width:170px\" oninput=\"dp8()\"> X-Key: <input id=\"d8k\" value=\"fake-super-secret-key\" style=\"width:150px\" oninput=\"dp8()\">\n<pre id=\"d8o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "35.1": [
+  {
+   "eski": "35.1",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> so'rov hayoti. \"Keyingi qadam\"ni bosing.<div id=\"d9s\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> endpointda xato bo'lsinmi? <label><input type=\"checkbox\" id=\"d9e\" onchange=\"dp9()\"> endpoint xato beradi</label> <label><input type=\"checkbox\" id=\"d9f\" checked onchange=\"dp9()\"> try/finally ishlatilgan</label>\n<pre id=\"d9o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "35.2": [
+  {
+   "eski": "35.2",
+   "html": "<div class=\"card\"><b>🥞 Animatsiya — LIFO:</b> A va B resurslari <button class=\"b\" onclick=\"dp10(1)\">▶ ochish</button> <button class=\"b\" onclick=\"dp10(0)\">⏹ yopish</button>\n<div id=\"d10v\" style=\"margin:10px 0;min-height:70px\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> xato ushlansa nima bo'ladi?\n<select id=\"d11m\" onchange=\"dp11()\"><option value=\"r\">except + raise (to'g'ri)</option><option value=\"s\">except, qayta ko'tarilmaydi (yomon)</option><option value=\"h\">except → HTTPException</option></select>\n<pre id=\"d11o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "35.3": [
+  {
+   "eski": "35.3",
+   "html": "<div class=\"card\"><b>⏱️ Taqqoslash:</b> <button class=\"b\" onclick=\"dp12('function')\">scope=function</button> <button class=\"b\" onclick=\"dp12('request')\">scope=request</button>\n<pre id=\"d12o\" style=\"min-height:150px\"></pre></div>"
+  },
+  {
+   "eski": "62.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — chiqish kodi qachon ishlaydi?</b> <select id=\"dv_m\" onchange=\"dpV()\"><option value=\"req\">scope=\"request\" (default, 0.118+)</option><option value=\"fn\">scope=\"function\" (0.121+)</option><option value=\"old\">0.106–0.117 (eski xatti-harakat)</option></select>\n<div id=\"dv_v\"></div><pre id=\"dv_o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "36.1": [
+  {
+   "eski": "36.1",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> <div id=\"s1s\"></div></div>"
+  },
+  {
+   "eski": "36.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/</code> — Authorization header:\n<input id=\"s2h\" value=\"Bearer foobar\" style=\"width:220px\" oninput=\"sc1()\">\n<div class=\"chips\"><span onclick=\"$('#s2h').value='';sc1()\">header yo'q</span><span onclick=\"$('#s2h').value='Basic abc123';sc1()\">Basic abc123</span><span onclick=\"$('#s2h').value='Bearer';sc1()\">Bearer (tokensiz)</span><span onclick=\"$('#s2h').value='Bearer eyJhbGci.abc.def';sc1()\">JWT ko'rinishida</span></div>\n<pre id=\"s2o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "37.1": [
+  {
+   "eski": "37.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> Authorization: Bearer <input id=\"s3t\" value=\"johndoe\" style=\"width:140px\" oninput=\"sc2()\">\n<pre id=\"s3o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "38.2": [
+  {
+   "eski": "38.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — butun oqim:</b> <code>johndoe/secret</code> (faol), <code>alice/secret2</code> (o'chirilgan)\n<input id=\"s5u\" value=\"johndoe\" style=\"width:100px\"> <input id=\"s5p\" value=\"secret\" type=\"text\" style=\"width:100px\"> <button class=\"b\" onclick=\"sc3()\">1️⃣ POST /token</button> <button class=\"b\" onclick=\"sc3(1)\">2️⃣ GET /users/me</button> <button class=\"b\" onclick=\"sc3(2)\">🚫 tokensiz /users/me</button>\n<pre id=\"s5o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "39.1": [
+  {
+   "eski": "39.1",
+   "html": "<div class=\"card\"><b>🧪 JWT yasash va tekshirish (brauzerda, HS256):</b>\nsub: <input id=\"s6s\" value=\"johndoe\" style=\"width:100px\" oninput=\"sc4()\"> muddat (daqiqa): <input id=\"s6e\" type=\"number\" value=\"30\" style=\"width:60px\" oninput=\"sc4()\"> SECRET_KEY: <input id=\"s6k\" value=\"my-secret\" style=\"width:130px\" oninput=\"sc4()\">\n<label><input type=\"checkbox\" id=\"s6t\" onchange=\"sc4()\"> payload'ni o'zgartirish (hujum!)</label> tekshiruv kaliti: <input id=\"s6v\" value=\"my-secret\" style=\"width:110px\" oninput=\"sc4()\">\n<pre id=\"s6o\" style=\"min-height:190px;white-space:pre-wrap;word-break:break-all\"></pre></div>\n<div class=\"card\"><b>🧪 Xesh tajribasi</b> (SHA-256; <i>faqat g'oyani ko'rsatish uchun</i> — real parollar uchun Argon2 kerak): parol: <input id=\"s7p\" value=\"secret\" style=\"width:130px\" oninput=\"sc5()\">\n<pre id=\"s7o\" style=\"min-height:80px;white-space:pre-wrap;word-break:break-all\"></pre></div>"
+  }
+ ],
+ "39.2": [
+  {
+   "eski": "39.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qadamlar:</b> kod qaysi tartibda ishlaydi?<div id=\"s8s\"></div></div>"
+  }
+ ],
+ "40.1": [
+  {
+   "eski": "40.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> endpoint qancha ishlaydi? <input id=\"m1t\" type=\"range\" min=\"1\" max=\"500\" value=\"120\" oninput=\"mwA()\"> <b id=\"m1l\"></b> ms\n<pre id=\"m1o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "40.2": [
+  {
+   "eski": "40.2",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> qatlamlar sonini tanlang va so'rovni yuboring\n<select id=\"m2n\" onchange=\"mwB()\"><option>1</option><option selected>2</option><option>3</option></select> <button class=\"b\" onclick=\"mwB(1)\">▶ so'rov yuborish</button>\n<div id=\"m2v\" style=\"margin:10px 0;min-height:60px\"></div><pre id=\"m2o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "41.1": [
+  {
+   "eski": "41.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — origin taqqoslagich:</b> ikkita manzil bir origin'mi?\nA: <input id=\"c1a\" value=\"http://localhost:8080\" style=\"width:230px\" oninput=\"coA()\"><br>B: <input id=\"c1b\" value=\"http://localhost\" style=\"width:230px\" oninput=\"coA()\">\n<pre id=\"c1o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "41.2": [
+  {
+   "eski": "41.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — CORS qaror qabul qilish:</b>\nfrontend origin: <input id=\"c2o\" value=\"http://localhost:8080\" style=\"width:200px\" oninput=\"coB()\"> metod: <select id=\"c2m\" onchange=\"coB()\"><option>GET</option><option>POST</option><option>DELETE</option></select>\n<label><input type=\"checkbox\" id=\"c2c\" onchange=\"coB()\"> credentials (cookie/token)</label><br>\nallow_origins: <input id=\"c2l\" value=\"http://localhost,http://localhost:8080\" style=\"width:260px\" oninput=\"coB()\"> allow_methods: <input id=\"c2x\" value=\"GET,POST\" style=\"width:110px\" oninput=\"coB()\"> <label><input type=\"checkbox\" id=\"c2k\" onchange=\"coB()\"> allow_credentials</label>\n<pre id=\"c2r\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "42.1": [
+  {
+   "eski": "42.2",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> POST /heroes/ ichida nima bo'ladi?<div id=\"q2s\"></div></div>"
+  }
+ ],
+ "42.3": [
+  {
+   "eski": "42.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — mini baza:</b> <code>POST</code>, <code>PATCH</code>, <code>GET</code>, <code>DELETE</code> ni sinang. \"Haqiqiy\" DB qatorini va mijoz ko'radigan <b>HeroPublic</b>ni solishtiring.\n<textarea id=\"q3b\" rows=\"3\" style=\"width:100%;margin:6px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\">{\"name\": \"Deadpond\", \"age\": 30, \"secret_name\": \"Dive Wilson\"}</textarea>\nid: <input id=\"q3i\" type=\"number\" value=\"1\" style=\"width:60px\">\n<button class=\"b\" onclick=\"sqA('POST')\">POST</button> <button class=\"b\" onclick=\"sqA('GET')\">GET</button> <button class=\"b\" onclick=\"sqA('PATCH')\">PATCH</button> <button class=\"b\" onclick=\"sqA('DELETE')\">DELETE</button>\n<pre id=\"q3o\" style=\"min-height:150px\"></pre><pre id=\"q3d\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "43.2": [
+  {
+   "eski": "43.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> import qayerda joylashgan faylda yozilgan? <select id=\"b2f\" onchange=\"brB()\"><option value=\"app/routers/items.py\">app/routers/items.py</option><option value=\"app/main.py\">app/main.py</option><option value=\"app/internal/admin.py\">app/internal/admin.py</option></select>\nimport: <select id=\"b2d\" onchange=\"brB()\"><option>.</option><option selected>..</option><option>...</option></select> <input id=\"b2m\" value=\"dependencies\" style=\"width:130px\" oninput=\"brB()\">\n<pre id=\"b2o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "43.3": [
+  {
+   "eski": "43.3",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — yo'l yig'uvchi:</b> router prefiksi + include prefiksi + endpoint yo'li\nrouter prefix: <input id=\"b3a\" value=\"/items\" style=\"width:90px\" oninput=\"brA()\"> include prefix: <input id=\"b3b\" value=\"/api/v1\" style=\"width:90px\" oninput=\"brA()\"> endpoint: <input id=\"b3c\" value=\"/{item_id}\" style=\"width:100px\" oninput=\"brA()\">\n<pre id=\"b3o\" style=\"min-height:100px\"></pre></div>"
+  }
+ ],
+ "44.1": [
+  {
+   "eski": "44.1",
+   "html": "<div class=\"card\"><b>🎬 Animatsiya:</b> oddiy <code>return</code> list va <code>yield</code> oqim — qaysi biri birinchi natijani oldinroq beradi?\nelement oralig'i: <input id=\"l1d\" type=\"range\" min=\"200\" max=\"1200\" value=\"600\"> <button class=\"b\" onclick=\"jlA()\">▶ boshlash</button>\n<div id=\"l1v\" style=\"margin:10px 0;font-size:14px;min-height:130px\"></div></div>"
+  }
+ ],
+ "45.1": [
+  {
+   "eski": "45.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — SSE \"sim\"ida nima ketadi?</b> (SSE standartidagi format; haqiqiy chiqish shu ko'rinishga mos)\n<input id=\"e1e\" value=\"item_update\" style=\"width:100px\" placeholder=\"event\" oninput=\"seA()\"> <input id=\"e1i\" value=\"1\" style=\"width:40px\" placeholder=\"id\" oninput=\"seA()\"> <input id=\"e1r\" value=\"5000\" style=\"width:60px\" placeholder=\"retry\" oninput=\"seA()\"> <input id=\"e1c\" value=\"\" style=\"width:130px\" placeholder=\"comment\" oninput=\"seA()\">\n<input id=\"e1d\" value='{\"name\": \"Plumbus\", \"price\": 32.99}' style=\"width:100%;margin:6px 0\" oninput=\"seA()\">\n<label><input type=\"radio\" name=\"e1m\" value=\"data\" checked onchange=\"seA()\"> data (JSON)</label> <label><input type=\"radio\" name=\"e1m\" value=\"raw\" onchange=\"seA()\"> raw_data (matn)</label>\n<pre id=\"e1o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "45.2": [
+  {
+   "eski": "45.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator:</b> 3 ta element: Plumbus(0), Portal Gun(1), Meeseeks Box(2). Oxirgi olingan id: <select id=\"e2l\" onchange=\"seB()\"><option value=\"\">(yo'q — birinchi ulanish)</option><option value=\"0\">0</option><option value=\"1\">1</option><option value=\"2\">2</option></select>\n<pre id=\"e2o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🤖 Mini-chat animatsiyasi:</b> <input id=\"e3t\" value=\"Salom FastAPI olami\" style=\"width:200px\"> <button class=\"b\" onclick=\"seC()\">▶ POST /chat/stream</button>\n<div id=\"e3o\" style=\"margin-top:8px;min-height:50px;font-size:18px\"></div></div>"
+  }
+ ],
+ "46.1": [
+  {
+   "eski": "46.1",
+   "html": "<div class=\"card\"><b>⏱️ Simulyator — vaqt chizig'i:</b> task davomiyligi <input id=\"k1t\" type=\"range\" min=\"1\" max=\"10\" value=\"4\" oninput=\"bkA()\"> <b id=\"k1l\"></b> s &nbsp; <label><input type=\"checkbox\" id=\"k1b\" checked onchange=\"bkA()\"> BackgroundTasks ishlatilsin</label>\n<div id=\"k1v\" style=\"margin:10px 0\"></div><pre id=\"k1o\" style=\"min-height:100px\"></pre></div>"
+  }
+ ],
+ "47.1": [
+  {
+   "eski": "47.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — o'zingizning API pasportingiz.</b> Maydonlarni o'zgartiring, <code>/docs</code> tepasi va OpenAPI <code>info</code> qanday o'zgarishini ko'ring.<br>\ntitle: <input id=\"mt_t\" value=\"ChimichangApp\" oninput=\"mtA()\"> version: <input id=\"mt_v\" value=\"0.0.1\" size=\"8\" oninput=\"mtA()\"><br>\nLitsenziya: <select id=\"mt_l\" onchange=\"mtA()\"><option value=\"url\">name + url</option><option value=\"id\">name + identifier (SPDX)</option><option value=\"both\">name + url + identifier ❌</option><option value=\"none\">license_info yo'q</option></select>\n<label><input type=\"checkbox\" id=\"mt_s\" checked onchange=\"mtA()\"> summary</label> <label><input type=\"checkbox\" id=\"mt_c\" checked onchange=\"mtA()\"> contact</label>\n<div id=\"mt_p\" style=\"margin:8px 0\"></div>\n<pre id=\"mt_o\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "47.2": [
+  {
+   "eski": "47.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator 1 — javonlar tartibi:</b> ro'yxat tartibi: <select id=\"mt_ord\" onchange=\"mtB()\"><option value=\"ui\">users, items</option><option value=\"iu\">items, users</option><option value=\"none\">openapi_tags yo'q (alifbo)</option></select>\n<div id=\"mt_ob\" style=\"margin-top:8px\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — URL sozlamalari.</b> Qiymat yozing (yoki <code>none</code>):<br>\nopenapi_url <input id=\"mu_o\" value=\"/openapi.json\" oninput=\"mtC()\"> docs_url <input id=\"mu_d\" value=\"/docs\" oninput=\"mtC()\"> redoc_url <input id=\"mu_r\" value=\"/redoc\" oninput=\"mtC()\">\n<pre id=\"mu_out\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "48.1": [
+  {
+   "eski": "48.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — so'rov qayerga tushadi?</b> API'da <code>GET /api/items</code> route bor; dist ichida: <code>/index.html</code>, <code>/assets/app.js</code>.<br>\nMetod <select id=\"fe_m\" onchange=\"fe1()\"><option>GET</option><option>POST</option><option>HEAD</option></select>\nYo'l <input id=\"fe_p\" value=\"/dashboard/settings\" oninput=\"fe1()\">\nAccept <select id=\"fe_a\" onchange=\"fe1()\"><option value=\"html\">text/html (brauzer)</option><option value=\"json\">application/json</option></select><br>\nfallback <select id=\"fe_f\" onchange=\"fe1()\"><option value=\"auto\">auto</option><option value=\"index.html\">index.html</option><option value=\"404.html\">404.html</option><option value=\"none\">None</option></select>\n<label><input type=\"checkbox\" id=\"fe_4\" onchange=\"fe1()\"> dist ichida 404.html bor</label>\n<pre id=\"fe_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "49.1": [
+  {
+   "eski": "49.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — mount qanday yo'naltiradi?</b> Ilovada: <code>GET /</code>, <code>GET /items</code> route'lari bor; <code>static/</code> ichida: <code>style.css</code>, <code>app.js</code>, <code>img/logo.png</code>.<br>\nmount yo'li <input id=\"sf_m\" value=\"/static\" oninput=\"sf1()\"> so'rov URL <input id=\"sf_u\" value=\"/static/style.css\" size=\"26\" oninput=\"sf1()\">\n<pre id=\"sf_o\" style=\"min-height:130px\"></pre>\n<button class=\"b\" onclick=\"$('#sf_u').value='/static/img/logo.png';sf1()\">logo</button> <button class=\"b\" onclick=\"$('#sf_u').value='/static/nope.png';sf1()\">yo'q fayl</button> <button class=\"b\" onclick=\"$('#sf_u').value='/items';sf1()\">/items</button> <button class=\"b\" onclick=\"$('#sf_u').value='/docs';sf1()\">/docs</button></div>"
+  }
+ ],
+ "50.1": [
+  {
+   "eski": "50.1",
+   "html": "<div class=\"card\"><b>🧪 Test hayot sikli:</b><div id=\"st501\"></div></div>"
+  },
+  {
+   "eski": "50.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — mini pytest.</b> Ilovadagi sir tokenini o'zgartiring yoki \"xato kiritib\" testlar qanday yiqilishini ko'ring:<br>\nfake_secret_token <input id=\"ts_tok\" value=\"coneofsilence\" oninput=\"ts1()\">\nXato <select id=\"ts_bug\" onchange=\"ts1()\"><option value=\"none\">yo'q (to'g'ri kod)</option><option value=\"notoken\">token tekshiruvini unutdim</option><option value=\"no409\">409 tekshiruvi yo'q</option><option value=\"code\">404 o'rniga 400 qaytaryapti</option></select>\n<pre id=\"ts_o\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "51.1": [
+  {
+   "eski": "51.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qanday ishga tushirdingiz?</b> <select id=\"dbg_m\" onchange=\"dbg1()\"><option value=\"run\">python myapp.py</option><option value=\"imp\">boshqa fayl: from myapp import app</option><option value=\"uv\">uvicorn myapp:app (buyruq qatori)</option></select>\n<pre id=\"dbg_o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🧪 Debug seansi:</b><div id=\"st511\"></div></div>"
+  }
+ ],
+ "52.1": [
+  {
+   "eski": "52.1",
+   "html": "<div class=\"card\"><div id=\"adv_c\" class=\"chips\"></div><pre id=\"adv_o\" style=\"min-height:120px;margin-top:8px\"></pre></div>"
+  }
+ ],
+ "53.1": [
+  {
+   "eski": "53.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — to'liq javob vs oqim.</b> Bo'laklar orasidagi kechikish: <input id=\"stm_d\" type=\"range\" min=\"100\" max=\"900\" value=\"400\" oninput=\"$('#stm_dl').textContent=this.value\"> <b id=\"stm_dl\">400</b> ms<br>\n<button class=\"b\" onclick=\"stm1('list')\">📦 Hammasini yig'ib yuborish</button> <button class=\"b\" onclick=\"stm1('yield')\">🚰 yield bilan oqim</button>\n<pre id=\"stm_o\" style=\"min-height:180px\"></pre><div id=\"stm_b\" style=\"height:10px;border-radius:6px;background:rgba(100,116,139,.3)\"><div id=\"stm_f\" style=\"height:10px;width:0;border-radius:6px;background:#22c55e;transition:width .3s\"></div></div></div>"
+  }
+ ],
+ "53.2": [
+  {
+   "eski": "53.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — yorliq bor/yo'q:</b> <select id=\"stm_c\" onchange=\"stm2()\"><option value=\"plain\">response_class=StreamingResponse</option><option value=\"png\">response_class=PNGStreamingResponse</option></select>\n<pre id=\"stm2_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "54.1": [
+  {
+   "eski": "54.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator 1 — operationId qanday hosil bo'ladi?</b> funksiya <input id=\"op_n\" value=\"read_items\" size=\"14\" oninput=\"opA()\"> yo'l <input id=\"op_p\" value=\"/items/\" size=\"12\" oninput=\"opA()\"> metod <select id=\"op_m\" onchange=\"opA()\"><option>get</option><option>post</option><option>put</option><option>delete</option></select>\n<label><input type=\"checkbox\" id=\"op_d\" onchange=\"opA()\"> ikkinchi endpoint ham shu nomda (boshqa faylda)</label>\n<pre id=\"op_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "54.2": [
+  {
+   "eski": "54.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator 2 — YAML endpoint.</b> Soddalashtirilgan YAML (faqat <code>name:</code> va <code>tags: [a, b]</code>) yozing:<br>\n<textarea id=\"oy_t\" rows=\"3\" style=\"width:100%\" oninput=\"opB()\">name: Portal Gun\ntags: [sci-fi, gadget]</textarea>\n<pre id=\"oy_o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "55.1": [
+  {
+   "eski": "55.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — upsert.</b> Bazada: <code>foo</code>, <code>bar</code>.<br>\nitem_id <select id=\"sc_i\" onchange=\"$('#sc_h').textContent=''\"><option>foo</option><option>bar</option><option>baz</option><option>new1</option></select> name <input id=\"sc_n\" value=\"Rockets\" size=\"10\"> size <input id=\"sc_s\" value=\"9\" size=\"3\">\n<button class=\"b\" onclick=\"scU()\">PUT yuborish</button> <button class=\"b\" onclick=\"scU(1)\">↺ bazani tiklash</button>\n<pre id=\"sc_o\" style=\"min-height:130px\"></pre><div id=\"sc_h\"></div></div>"
+  }
+ ],
+ "56.1": [
+  {
+   "eski": "56.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — nimani qaytaryapsiz?</b> <select id=\"rd_m\" onchange=\"rdA()\"><option value=\"dict\">dict qaytarish (default)</option><option value=\"model\">Pydantic model + response_model</option><option value=\"bad\">JSONResponse(content=model) — encoder'siz</option><option value=\"enc\">JSONResponse(jsonable_encoder(model))</option><option value=\"xml\">Response(xml, media_type=\"application/xml\")</option></select>\n<pre id=\"rd_o\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "57.1": [
+  {
+   "eski": "57.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — response class tanlang:</b> <select id=\"rc_c\" onchange=\"rcA()\"><option value=\"json\">JSONResponse (default)</option><option value=\"html\">HTMLResponse</option><option value=\"text\">PlainTextResponse</option><option value=\"none\">response_class'siz Response(content=...)</option></select>\n<pre id=\"rc_o\" style=\"min-height:170px\"></pre><div id=\"rc_v\" style=\"border:1px dashed #64748b;border-radius:8px;padding:8px;margin-top:6px\"></div></div>"
+  }
+ ],
+ "57.2": [
+  {
+   "eski": "57.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — redirect:</b> <select id=\"rc2_m\" onchange=\"rcB()\"><option value=\"a\">return RedirectResponse(url)</option><option value=\"b\">response_class=RedirectResponse, return \"url\"</option><option value=\"c\">response_class + status_code=302</option></select>\n<pre id=\"rc2_o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "58.1": [
+  {
+   "eski": "58.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — <code>responses</code> konstruktori.</b> Belgilang, OpenAPI'da qanday javoblar paydo bo'lishini ko'ring:<br>\n<label><input type=\"checkbox\" id=\"ar_404\" checked onchange=\"arA()\"> 404 + model Message</label> <label><input type=\"checkbox\" id=\"ar_403\" onchange=\"arA()\"> 403 (**shared)</label> <label><input type=\"checkbox\" id=\"ar_302\" onchange=\"arA()\"> 302 (**shared)</label> <label><input type=\"checkbox\" id=\"ar_png\" onchange=\"arA()\"> 200 + image/png</label> <label><input type=\"checkbox\" id=\"ar_ex\" onchange=\"arA()\"> 200 + example</label>\n<pre id=\"ar_o\" style=\"min-height:260px\"></pre></div>"
+  }
+ ],
+ "59.1": [
+  {
+   "eski": "59.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — Set-Cookie header'ini yasang:</b><br>\nkey <input id=\"ck_k\" value=\"fakesession\" size=\"12\" oninput=\"ckA()\"> value <input id=\"ck_v\" value=\"fake-cookie-session-value\" size=\"22\" oninput=\"ckA()\"> max_age <input id=\"ck_a\" value=\"3600\" size=\"6\" oninput=\"ckA()\"><br>\n<label><input type=\"checkbox\" id=\"ck_h\" checked onchange=\"ckA()\"> httponly</label> <label><input type=\"checkbox\" id=\"ck_s\" onchange=\"ckA()\"> secure</label> samesite <select id=\"ck_ss\" onchange=\"ckA()\"><option>lax</option><option>strict</option><option>none</option></select>\n<pre id=\"ck_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "60.1": [
+  {
+   "eski": "60.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — brauzer JS qaysi headerlarni ko'radi?</b> Server <code>X-Cat-Dog</code>ni qo'ydi. Boshqa-origin'dan <code>fetch</code> qilinmoqda:<br>\n<label><input type=\"checkbox\" id=\"hx_e\" onchange=\"hxA()\"> CORS: expose_headers=[\"X-Cat-Dog\"]</label> <label><input type=\"checkbox\" id=\"hx_x\" checked onchange=\"hxA()\"> server headerni qo'shdi</label>\n<pre id=\"hx_o\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "61.1": [
+  {
+   "eski": "61.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> task_id: <select id=\"sh_i\"><option>foo</option><option>bar</option><option>new</option></select> <button class=\"b\" onclick=\"stC()\">PUT yuborish</button> <button class=\"b\" onclick=\"stC(1)\">↺ tiklash</button>\n<pre id=\"sh_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "62.1": [
+  {
+   "eski": "62.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — ikkita nusxa.</b> <code>checker_bar = FixedContentQueryChecker(\"bar\")</code>, <code>checker_foo = FixedContentQueryChecker(\"foo\")</code><br>\nq = <input id=\"dc_q\" value=\"foobar\" oninput=\"dpC()\"> <pre id=\"dc_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "63.1": [
+  {
+   "eski": "63.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — login oynasi.</b> Foydalanuvchi qaysi scope'larni so'raydi?<br>\n<label><input type=\"checkbox\" id=\"sl_me\" checked onchange=\"scL()\"> me — Read information about the current user.</label><br>\n<label><input type=\"checkbox\" id=\"sl_it\" onchange=\"scL()\"> items — Read items.</label> <label><input type=\"checkbox\" id=\"sl_ad\" onchange=\"scL()\"> admin (e'lon qilinmagan!)</label>\n<pre id=\"sl_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "63.2": [
+  {
+   "eski": "63.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qo'riqchi.</b> Endpointni tanlang va token ichidagi scope'larni belgilang:<br>\n<select id=\"so_e\" onchange=\"scG()\"><option value=\"items\">GET /users/me/items/</option><option value=\"me\">GET /users/me/</option><option value=\"status\">GET /status/</option></select>\n<label><input type=\"checkbox\" id=\"so_me\" checked onchange=\"scG()\"> token: me</label> <label><input type=\"checkbox\" id=\"so_it\" onchange=\"scG()\"> token: items</label> <label><input type=\"checkbox\" id=\"so_tk\" checked onchange=\"scG()\"> token to'g'ri</label>\n<pre id=\"so_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "64.1": [
+  {
+   "eski": "64.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — timing hujumi.</b> To'g'ri username <code>stanleyjobson</code>. Taxminingiz: <input id=\"ba_g\" value=\"stanleyjobsox\" oninput=\"baA()\">\n<pre id=\"ba_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "65.1": [
+  {
+   "eski": "65.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — nimani FastAPI tekshiradi?</b> item_id <input id=\"rq_i\" value=\"foo\" size=\"8\" oninput=\"rqA()\"> mijoz IP <input id=\"rq_ip\" value=\"203.0.113.7\" size=\"12\" oninput=\"rqA()\"> <label><input type=\"checkbox\" id=\"rq_p\" onchange=\"rqA()\"> IP proksi ortida</label>\n<pre id=\"rq_o\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "66.1": [
+  {
+   "eski": "66.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — dataclass body.</b> name <input id=\"dc2_n\" value=\"Plumbus\" size=\"10\" oninput=\"dcA()\"> price <input id=\"dc2_p\" value=\"32.5\" size=\"6\" oninput=\"dcA()\"> tax <input id=\"dc2_t\" value=\"\" size=\"5\" oninput=\"dcA()\">\n<pre id=\"dc2_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "67.1": [
+  {
+   "eski": "67.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator 1 — GZip.</b> Javob hajmi <input id=\"gz_s\" type=\"range\" min=\"100\" max=\"20000\" value=\"2500\" oninput=\"gzA()\"> <b id=\"gz_sl\"></b> B; minimum_size <input id=\"gz_m\" value=\"1000\" size=\"5\" oninput=\"gzA()\"> compresslevel <select id=\"gz_l\" onchange=\"gzA()\"><option>1</option><option>5</option><option selected>9</option></select> <label><input type=\"checkbox\" id=\"gz_a\" checked onchange=\"gzA()\"> Accept-Encoding: gzip</label>\n<pre id=\"gz_o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — TrustedHost + HTTPS.</b> Host: <input id=\"th_h\" value=\"api.example.com\" oninput=\"thA()\"> sxema <select id=\"th_s\" onchange=\"thA()\"><option>http</option><option>https</option></select> <label><input type=\"checkbox\" id=\"th_r\" checked onchange=\"thA()\"> HTTPSRedirectMiddleware</label> allowed_hosts = [\"example.com\", \"*.example.com\"]\n<pre id=\"th_o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "68.1": [
+  {
+   "eski": "68.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — so'rov kimga boradi?</b> Yo'l: <input id=\"sa_p\" value=\"/subapi/sub\" oninput=\"saA()\"> <button class=\"b\" onclick=\"$('#sa_p').value='/app';saA()\">/app</button> <button class=\"b\" onclick=\"$('#sa_p').value='/subapi/docs';saA()\">/subapi/docs</button> <button class=\"b\" onclick=\"$('#sa_p').value='/sub';saA()\">/sub</button> <button class=\"b\" onclick=\"$('#sa_p').value='/docs';saA()\">/docs</button>\n<pre id=\"sa_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "69.1": [
+  {
+   "eski": "69.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — redirect qaerga boradi?</b> Mijoz: <code>GET https://mysuperapp.com/items</code> (proksi → <code>http://127.0.0.1:8000/items</code>)<br>\n<label><input type=\"checkbox\" id=\"px_f\" onchange=\"pxA()\"> --forwarded-allow-ips=\"*\"</label>\n<pre id=\"px_o\" style=\"min-height:190px\"></pre></div>\n<div class=\"card\"><div id=\"st691\"></div></div>"
+  }
+ ],
+ "69.2": [
+  {
+   "eski": "69.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — prefiks va root_path.</b> Proksi prefiksi <input id=\"rp_p\" value=\"/api/v1\" size=\"8\" oninput=\"rpA()\"> <label><input type=\"checkbox\" id=\"rp_s\" checked onchange=\"rpA()\"> proksi prefiksni kesadi</label> <label><input type=\"checkbox\" id=\"rp_r\" checked onchange=\"rpA()\"> --root-path berilgan</label> <label><input type=\"checkbox\" id=\"rp_v\" onchange=\"rpA()\"> servers=[staging, prod]</label> <label><input type=\"checkbox\" id=\"rp_n\" onchange=\"rpA()\"> root_path_in_servers=False</label>\n<pre id=\"rp_o\" style=\"min-height:280px\"></pre></div>"
+  }
+ ],
+ "70.1": [
+  {
+   "eski": "70.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — shablon render qilinishi.</b> id <input id=\"tm_i\" value=\"42\" size=\"6\" oninput=\"tmA()\"> <label><input type=\"checkbox\" id=\"tm_p\" onchange=\"tmA()\"> <code>.path</code> ishlatish</label> <label><input type=\"checkbox\" id=\"tm_x\" onchange=\"tmA()\"> id'ga <code>&lt;b&gt;</code> yozish (XSS sinovi)</label>\n<pre id=\"tm_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "71.1": [
+  {
+   "eski": "71.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator 1 — echo-chat.</b>\n<button class=\"b\" onclick=\"wsA('connect')\">🔌 Ulanish</button> <input id=\"ws_t\" value=\"Salom!\" size=\"14\"> <button class=\"b\" onclick=\"wsA('send')\">➤ Yuborish</button> <button class=\"b\" onclick=\"wsA('close')\">✖ Uzish</button>\n<pre id=\"ws_o\" style=\"min-height:170px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — dependency bilan ulanish.</b> Item ID <input id=\"wc_i\" value=\"foo\" size=\"6\" oninput=\"wsC()\"> token (query) <input id=\"wc_t\" value=\"some-key-token\" size=\"14\" oninput=\"wsC()\"> session cookie <input id=\"wc_c\" size=\"10\" oninput=\"wsC()\"> q <input id=\"wc_q\" size=\"3\" oninput=\"wsC()\"> xabar <input id=\"wc_m\" value=\"Salom\" size=\"8\" oninput=\"wsC()\">\n<pre id=\"wc_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "71.2": [
+  {
+   "eski": "71.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — 3 tabli chat.</b> Har bir \"tab\" o'z xabarini yuboradi; uzilsa, qolganlarga xabar boradi.\n<div id=\"wb_b\"></div>\n<pre id=\"wb_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "72.1": [
+  {
+   "eski": "72.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — server hayoti.</b>\n<button class=\"b\" onclick=\"lfA('start')\">▶ Serverni ishga tushirish</button> <button class=\"b\" onclick=\"lfA('req')\">📨 /predict?x=2</button> <button class=\"b\" onclick=\"lfA('stop')\">⏹ To'xtatish</button> <button class=\"b\" onclick=\"lfA('reset')\">↺</button>\n<pre id=\"lf_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "73.1": [
+  {
+   "eski": "73.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — nima yoziladi?</b> So'rov: <select id=\"ot_p\"  onchange=\"otA()\"><option value=\"/items/1\">GET /items/1</option><option value=\"/health\">GET /health</option><option value=\"/items/abc\">GET /items/abc (422)</option><option value=\"/boom\">GET /boom (500)</option></select>\n<label><input type=\"checkbox\" id=\"ot_t\" checked onchange=\"otA()\"> tracing</label> <label><input type=\"checkbox\" id=\"ot_m\" checked onchange=\"otA()\"> metrics</label> <label><input type=\"checkbox\" id=\"ot_l\" checked onchange=\"otA()\"> logs</label> <label><input type=\"checkbox\" id=\"ot_o\" checked onchange=\"otA()\"> operation_spans</label> <label><input type=\"checkbox\" id=\"ot_e\" onchange=\"otA()\"> exclude /health</label>\n<pre id=\"ot_o2\" style=\"min-height:230px\"></pre></div>"
+  }
+ ],
+ "74.1": [
+  {
+   "eski": "74.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — server nima yuboradi?</b> Server <code>send_json</code> qiymati: <input id=\"tw_s\" value='{\"msg\": \"Hello WebSocket\"}' size=\"30\" oninput=\"twA()\">\n<pre id=\"tw_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "75.1": [
+  {
+   "eski": "75.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — with bor/yo'q.</b> <select id=\"te_m\" onchange=\"teA()\"><option value=\"with\">with TestClient(app) as client</option><option value=\"no\">client = TestClient(app)   (with'siz)</option></select>\n<pre id=\"te_o\" style=\"min-height:200px\"></pre></div>"
+  }
+ ],
+ "76.1": [
+  {
+   "eski": "76.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — override yoqilgan/o'chirilgan.</b> <label><input type=\"checkbox\" id=\"td_o\" checked onchange=\"tdA()\"> app.dependency_overrides[common_parameters] = override_dependency</label><br>\nURL: /items/?q=<input id=\"td_q\" value=\"foo\" size=\"5\" oninput=\"tdA()\">&amp;skip=<input id=\"td_s\" value=\"100\" size=\"4\" oninput=\"tdA()\">&amp;limit=<input id=\"td_l\" value=\"200\" size=\"4\" oninput=\"tdA()\">\n<pre id=\"td_out\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "77.1": [
+  {
+   "eski": "77.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qaysi usul ishlaydi?</b> <select id=\"at_m\" onchange=\"atA()\"><option value=\"sync\">def test + TestClient</option><option value=\"bad\">async def test + TestClient ❌</option><option value=\"ok\">async def test + AsyncClient(ASGITransport)</option><option value=\"life\">AsyncClient + lifespan'ga tayanuvchi ilova</option><option value=\"lm\">AsyncClient + LifespanManager</option></select>\n<pre id=\"at_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "78.1": [
+  {
+   "eski": "78.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — muhit o'zgaruvchilari.</b> Har qatorga <code>KEY=value</code> yozing:<br>\n<textarea id=\"sa2_t\" rows=\"4\" style=\"width:100%\" oninput=\"stA()\">ADMIN_EMAIL=deadpool@example.com\nAPP_NAME=ChimichangApp</textarea>\n<pre id=\"sa2_o\" style=\"min-height:180px\"></pre></div>"
+  }
+ ],
+ "78.2": [
+  {
+   "eski": "78.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — fayl necha marta o'qiladi?</b> <label><input type=\"checkbox\" id=\"sb_c\" checked onchange=\"stB('reset')\"> @lru_cache bor</label> <label><input type=\"checkbox\" id=\"sb_o\" onchange=\"stB('reset')\"> test override yoqilgan</label>\n<button class=\"b\" onclick=\"stB('req')\">📨 GET /info</button> <button class=\"b\" onclick=\"stB('reset')\">↺</button>\n<pre id=\"sb_out\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "79.1": [
+  {
+   "eski": "79.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — webhook oqimi.</b> <button class=\"b\" onclick=\"whA(1)\">1. Mijoz URL kiritadi</button> <button class=\"b\" onclick=\"whA(2)\">2. Voqea: yangi obuna</button> <button class=\"b\" onclick=\"whA(3)\">3. Mijoz javob beradi</button> <button class=\"b\" onclick=\"whA(0)\">↺</button>\n<pre id=\"wh_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "80.1": [
+  {
+   "eski": "80.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — kim javob beradi?</b> URL: <input id=\"wg_u\" value=\"/v1/?name=Ali\" size=\"22\" oninput=\"wgA()\">\n<pre id=\"wg_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "81.1": [
+  {
+   "eski": "81.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — operationId va metod nomi.</b> <select id=\"gc_m\" onchange=\"gcA()\"><option value=\"d\">Standart (funksiya+yo'l+metod)</option><option value=\"c\">generate_unique_id_function (teg-funksiya)</option><option value=\"p\">+ prefiksni olib tashlash skripti</option></select>\n<pre id=\"gc_o\" style=\"min-height:160px\"></pre></div>"
+  }
+ ],
+ "82.1": [
+  {
+   "eski": "82.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — majburiy yoki ixtiyoriy?</b> Imzo: <select id=\"pt_s\" onchange=\"ptA()\"><option value=\"0\">name: str</option><option value=\"1\">name: str | None</option><option value=\"2\">name: str | None = None</option><option value=\"3\">name: Optional[str]</option></select>\nChaqiruv: <select id=\"pt_c\" onchange=\"ptA()\"><option value=\"a\">say_hi()</option><option value=\"b\">say_hi(name=None)</option><option value=\"c\">say_hi(name=\"Ali\")</option></select>\n<pre id=\"pt_o\" style=\"min-height:110px\"></pre></div>"
+  }
+ ],
+ "83.1": [
+  {
+   "eski": "83.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — base64.</b> Matn: <input id=\"b6_t\" value=\"hello\" oninput=\"b64A()\"> yoki base64: <input id=\"b6_b\" value=\"\" placeholder=\"aGVsbG8=\" oninput=\"b64A(1)\">\n<pre id=\"b6_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "84.1": [
+  {
+   "eski": "84.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — so'rov qabul qilinadimi?</b> Content-Type: <select id=\"ct_h\" onchange=\"ctA()\"><option value=\"application/json\">application/json</option><option value=\"\">(yo'q)</option><option value=\"text/plain\">text/plain</option></select> <label><input type=\"checkbox\" id=\"ct_s\" checked onchange=\"ctA()\"> strict_content_type=True (default)</label>\n<pre id=\"ct_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "85.1": [
+  {
+   "eski": "85.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — dev yoki run?</b> <button class=\"b\" onclick=\"cliA('dev')\">fastapi dev</button> <button class=\"b\" onclick=\"cliA('run')\">fastapi run</button>\n<pre id=\"cl_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "86.1": [
+  {
+   "eski": "86.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — Route Search.</b> Qidirish: <input id=\"ed_q\" value=\"items\" oninput=\"edA()\">\n<pre id=\"ed_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "87.1": [
+  {
+   "eski": "87.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — development vs production.</b> <button class=\"b\" onclick=\"dyA('dev')\">💻 Development</button> <button class=\"b\" onclick=\"dyA('prod')\">🏭 Production</button>\n<pre id=\"dy_o\" style=\"min-height:190px\"></pre></div>"
+  },
+  {
+   "eski": "87.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qaysini tanlaymiz?</b> Ustuvorlik: <select id=\"fc_s\" onchange=\"fcA()\"><option value=\"e\">Eng oson (kam sozlash)</option><option value=\"c\">To'liq nazorat</option><option value=\"l\">Konteynerlar bor</option></select>\n<pre id=\"fc_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "88.1": [
+  {
+   "eski": "88.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — versiya diapazoni.</b> Diapazon: <select id=\"vr_r\" onchange=\"vrA()\"><option value=\"0\">==0.112.0</option><option value=\"1\" selected>&gt;=0.112.0,&lt;0.113.0</option><option value=\"2\">&gt;=0.112.0 (cheklovsiz)</option></select> Chiqqan versiya: <input id=\"vr_v\" value=\"0.112.4\" size=\"8\" oninput=\"vrA()\">\n<pre id=\"vr_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "89.1": [
+  {
+   "eski": "89.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — buyruq yig'ish.</b> Fayl <input id=\"mn_f\" value=\"main\" size=\"8\" oninput=\"mnA()\"> ilova <input id=\"mn_a\" value=\"app\" size=\"6\" oninput=\"mnA()\"> port <input id=\"mn_p\" value=\"80\" size=\"4\" oninput=\"mnA()\"> workers <input id=\"mn_w\" value=\"1\" size=\"2\" oninput=\"mnA()\"> <label><input type=\"checkbox\" id=\"mn_r\" onchange=\"mnA()\"> --reload</label>\n<pre id=\"mn_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "90.1": [
+  {
+   "eski": "90.1",
+   "html": "<div class=\"card\"><b>🧪 Animatsiya — HTTPS so'rov yo'li.</b> <div id=\"st901\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator — sertifikat tanlash (SNI).</b> Brauzer so'ragan domen: <select id=\"ht_d\" onchange=\"htA()\"><option>shop.example.com</option><option>api.example.com</option><option>blog.example.org</option><option>noma'lum.uz</option></select>\n<pre id=\"ht_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "91.1": [
+  {
+   "eski": "91.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qaysi konsepsiya qaysi vosita bilan hal bo'ladi?</b> Vosita: <select id=\"cn_t\" onchange=\"cnA()\"><option>uvicorn --workers</option><option>Docker (restart)</option><option>Caddy/Traefik</option><option>Kubernetes Init Container</option><option>Systemd</option></select>\n<pre id=\"cn_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "92.1": [
+  {
+   "eski": "92.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — workers va xotira.</b> Workers <input id=\"wk_n\" type=\"range\" min=\"1\" max=\"8\" value=\"4\" oninput=\"wkA()\"> <b id=\"wk_nv\"></b> &nbsp; Model hajmi (GB) <input id=\"wk_m\" type=\"number\" value=\"1\" min=\"0\" step=\"0.5\" style=\"width:60px\" oninput=\"wkA()\"> &nbsp; Yadrolar <input id=\"wk_c\" type=\"number\" value=\"4\" min=\"1\" style=\"width:50px\" oninput=\"wkA()\">\n<pre id=\"wk_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "93.1": [
+  {
+   "eski": "93.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — Docker kesh qatlamlari.</b> Nima o'zgardi? <select id=\"dk_c\" onchange=\"dkA()\"><option value=\"code\">Faqat kod (app/main.py)</option><option value=\"req\">requirements.txt</option><option value=\"none\">Hech narsa</option></select> &nbsp; <label><input type=\"checkbox\" id=\"dk_w\" onchange=\"dkA()\"> noto'g'ri tartib (avval COPY ./app, keyin pip install)</label>\n<pre id=\"dk_o\" style=\"min-height:170px\"></pre></div>"
+  }
+ ],
+ "94.1": [
+  {
+   "eski": "94.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — retsept qidirish.</b> Qidiring (masalan: <i>403</i>, <i>swagger</i>, <i>graphql</i>): <input id=\"hw_q\" value=\"swagger\" oninput=\"hwA()\">\n<pre id=\"hw_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "95.1": [
+  {
+   "eski": "95.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — mening versiyam ishlaydimi?</b> FastAPI: <input id=\"pv_f\" value=\"0.125.0\" size=\"8\" oninput=\"pvA()\"> model importi: <select id=\"pv_i\" onchange=\"pvA()\"><option value=\"v2\">from pydantic import BaseModel</option><option value=\"v1\">from pydantic.v1 import BaseModel</option></select>\n<pre id=\"pv_o\" style=\"min-height:130px\"></pre></div>"
+  }
+ ],
+ "96.1": [
+  {
+   "eski": "96.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — GraphQL so'rov.</b> Maydonlarni tanlang: <label><input type=\"checkbox\" id=\"gq_n\" checked onchange=\"gqA()\"> name</label> <label><input type=\"checkbox\" id=\"gq_a\" onchange=\"gqA()\"> age</label>\n<pre id=\"gq_o\" style=\"min-height:180px\"></pre></div>"
+  }
+ ],
+ "97.1": [
+  {
+   "eski": "97.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — gzip route.</b> Yuborish: <select id=\"rt_m\" onchange=\"rtA()\"><option value=\"gz\">Content-Encoding: gzip (siqilgan)</option><option value=\"pl\">oddiy (siqilmagan)</option></select> <label><input type=\"checkbox\" id=\"rt_r\" checked onchange=\"rtA()\"> route_class = GzipRoute</label>\n<pre id=\"rt_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "97.2": [
+  {
+   "eski": "97.2",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — qaysi route o'lchanadi?</b> So'rov: <select id=\"rt2_p\" onchange=\"rtB()\"><option>/</option><option selected>/timed</option></select>\n<pre id=\"rt2_o\" style=\"min-height:120px\"></pre></div>"
+  }
+ ],
+ "98.1": [
+  {
+   "eski": "98.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — muhit o'zgaruvchisi.</b> OPENAPI_URL = <input id=\"cd_u\" value=\"\" placeholder=\"(bo'sh)\" size=\"16\" oninput=\"cdA()\">\n<pre id=\"cd_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "99.1": [
+  {
+   "eski": "99.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — OpenAPI JSON.</b> title <input id=\"ox_t\" value=\"Custom title\" size=\"12\" oninput=\"oxA()\"> version <input id=\"ox_v\" value=\"2.5.0\" size=\"6\" oninput=\"oxA()\"> <label><input type=\"checkbox\" id=\"ox_l\" checked onchange=\"oxA()\"> x-logo qo'shish</label>\n<pre id=\"ox_o\" style=\"min-height:190px\"></pre></div>"
+  }
+ ],
+ "101.1": [
+  {
+   "eski": "101.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — fayllar qayerdan?</b> <select id=\"ui_m\" onchange=\"uiA()\"><option value=\"d\">Standart (CDN)</option><option value=\"u\">unpkg CDN</option><option value=\"s\">Self-hosting (/static)</option></select> <label><input type=\"checkbox\" id=\"ui_o\" onchange=\"uiA()\"> internet uzilgan</label>\n<pre id=\"ui_out\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "102.1": [
+  {
+   "eski": "102.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — parametr konstruktori.</b> <label><input type=\"checkbox\" id=\"sw_h\" checked onchange=\"swA()\"> syntaxHighlight yoqilgan</label> theme: <select id=\"sw_t\" onchange=\"swA()\"><option value=\"\">(standart)</option><option>obsidian</option><option>agate</option><option>monokai</option></select> <label><input type=\"checkbox\" id=\"sw_d\" checked onchange=\"swA()\"> deepLinking</label> <label><input type=\"checkbox\" id=\"sw_f\" onchange=\"swA()\"> docExpansion=none</label>\n<pre id=\"sw_o\" style=\"min-height:150px\"></pre></div>"
+  }
+ ],
+ "103.1": [
+  {
+   "eski": "103.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — test oqimi.</b> <button class=\"b\" onclick=\"tbA(1)\">1. Fixture: baza yaratish</button> <button class=\"b\" onclick=\"tbA(2)\">2. Override</button> <button class=\"b\" onclick=\"tbA(3)\">3. POST /heroes/</button> <button class=\"b\" onclick=\"tbA(4)\">4. Tozalash</button>\n<pre id=\"tb_o\" style=\"min-height:180px\"></pre></div>"
+  }
+ ],
+ "104.1": [
+  {
+   "eski": "104.1",
+   "html": "<div class=\"card\"><b>🧪 Simulyator — tokensiz so'rov.</b> <label><input type=\"checkbox\" id=\"ea_o\" onchange=\"eaA()\"> HTTPBearer403 (eski xulq)</label> <label><input type=\"checkbox\" id=\"ea_t\" onchange=\"eaA()\"> token yuborish</label>\n<pre id=\"ea_out\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "105.1": [
+  {
+   "eski": "105.1",
+   "html": "<div class=\"card\"><b>🧪 Harakatni tanlang.</b> <select id=\"pm0_s\" onchange=\"pjMap()\"><option value=\"0\">Yangi eslatma yozish</option><option value=\"1\">Hamma eslatmalarni ko'rish</option><option value=\"2\">Bitta eslatmani ochish</option><option value=\"3\">Eslatmani tahrirlash</option><option value=\"4\">Eslatmani o'chirish</option><option value=\"5\">Qidirish</option></select><pre id=\"pm0_o\" style=\"min-height:90px\"></pre></div>"
+  },
+  {
+   "eski": "105.2",
+   "html": "<div class=\"card\"><b>🧪 Mini-Swagger (1-qadam).</b> Faqat <code>GET /</code> yozilgan; qolgan manzillar 404 beradi:<div id=\"pj1\"></div></div>"
+  },
+  {
+   "eski": "105.3",
+   "html": "<div class=\"card\"><b>🧪 NoteCreate'ni sinab ko'ring.</b> title <input id=\"pm1_t\" value=\"Non olish\" oninput=\"pjM()\" style=\"width:110px\"> text <input id=\"pm1_x\" value=\"\" oninput=\"pjM()\" style=\"width:110px\"> tags (vergul bilan) <input id=\"pm1_g\" value=\"uy, bozor\" oninput=\"pjM()\" style=\"width:110px\"><pre id=\"pm1_o\" style=\"min-height:140px\"></pre></div>"
+  }
+ ],
+ "105.2": [
+  {
+   "eski": "105.4",
+   "html": "<div id=\"pj2\"></div>"
+  },
+  {
+   "eski": "105.5",
+   "html": "<div id=\"pj3\"></div>"
+  }
+ ],
+ "105.3": [
+  {
+   "eski": "105.6",
+   "html": "<div id=\"pj4\"></div>"
+  }
+ ],
+ "105.4": [
+  {
+   "eski": "105.7",
+   "html": "<div id=\"pj5\"></div>"
+  }
+ ],
+ "105.5": [
+  {
+   "eski": "105.9",
+   "html": "<div id=\"pj6\"></div>"
+  }
+ ],
+ "105.6": [
+  {
+   "eski": "105.10",
+   "html": "<div class=\"card\"><b>🧪 Eng yaxshi tanlov?</b> Vaziyat: \"Mijoz bir eslatmaning faqat rangini o'zgartirmoqchi.\" <select id=\"pm10_s\" onchange=\"pjQ()\"><option value=\"0\">PATCH</option><option value=\"1\">PUT</option><option value=\"2\">POST</option></select><pre id=\"pm10_o\" style=\"min-height:40px\"></pre></div>"
+  }
+ ],
+ "106.1": [
+  {
+   "eski": "106.1",
+   "html": "<div class=\"card\"><b>🧪 Jadvalni tanlang.</b> <select id=\"lm0_s\" onchange=\"libMap()\"><option value=\"0\">author</option><option value=\"1\">book</option><option value=\"2\">loan</option></select><pre id=\"lm0_o\" style=\"min-height:160px\"></pre></div>"
+  },
+  {
+   "eski": "106.2",
+   "html": "<div class=\"card\"><b>🧪 Manzil formatlari</b> <select id=\"lq_q\" onchange=\"libSql()\"><option value=\"0\">select(Author)</option><option value=\"1\">where author_id == 1</option><option value=\"2\">ilike \"%kun%\"</option><option value=\"3\">offset/limit</option><option value=\"4\">returned_at == None</option></select><pre id=\"lq_o\" style=\"min-height:50px\"></pre></div>"
+  },
+  {
+   "eski": "106.5",
+   "html": "<div id=\"lc5\"></div>"
+  }
+ ],
+ "106.2": [
+  {
+   "eski": "106.6",
+   "html": "<div id=\"lc6\"></div>"
+  },
+  {
+   "eski": "106.7",
+   "html": "<div id=\"lc7\"></div>"
+  }
+ ],
+ "106.3": [
+  {
+   "eski": "106.8",
+   "html": "<div id=\"lc8\"></div>"
+  }
+ ],
+ "106.5": [
+  {
+   "eski": "106.10",
+   "html": "<div id=\"lc10\"></div>"
+  },
+  {
+   "eski": "106.11",
+   "html": "<div class=\"card\"><b>🧪 Qaysi status?</b> Vaziyat: <select id=\"lq2_s\" onchange=\"document.getElementById('lq2_o').textContent=['409 — to\\'qnashuv (nusxa yo\\'q)','404 — kitob topilmadi','422 — body noto\\'g\\'ri','201 — qarz yaratildi'][this.value]\"><option value=\"0\">Kitobning barcha nusxasi band</option><option value=\"1\">book_id=999</option><option value=\"2\">borrower yo'q</option><option value=\"3\">hammasi joyida</option></select><pre id=\"lq2_o\" style=\"min-height:30px\">409 — to'qnashuv (nusxa yo'q)</pre></div>"
+  }
+ ],
+ "107.1": [
+  {
+   "eski": "107.1",
+   "html": "<div class=\"card\"><b>🧪 Rolni tanlang:</b> <select id=\"rl_s\" onchange=\"rlA()\"><option value=\"0\">Mehmon (token yo'q)</option><option value=\"1\">Boshqa foydalanuvchi</option><option value=\"2\">Post muallifi</option></select><pre id=\"rl_o\" style=\"min-height:150px\"></pre></div>"
+  },
+  {
+   "eski": "107.2",
+   "html": "<div class=\"card\"><b>🧪 Vaziyatni tanlang — qaysi status?</b> <select id=\"ac_s\" onchange=\"acA()\"><option value=\"0\">Token yo'q</option><option value=\"1\">Boshqaning postini tahrirlash</option><option value=\"2\">Mavjud bo'lmagan post</option><option value=\"3\">Boshqaning qoralamasini ko'rish</option><option value=\"4\">Muddati o'tgan token</option><option value=\"5\">Username band</option></select><pre id=\"ac_o\" style=\"min-height:90px\"></pre></div>"
+  }
+ ],
+ "107.2": [
+  {
+   "eski": "107.6",
+   "html": "<div id=\"bm6\"></div>"
+  }
+ ],
+ "107.3": [
+  {
+   "eski": "107.3",
+   "html": "<div class=\"card\"><b>🧪 Parol kiriting va xeshlang:</b> <input id=\"hs_p\" value=\"parol1234\" oninput=\"hsA()\"> <button class=\"b\" onclick=\"hsA()\">Xeshlash</button><pre id=\"hs_o\" style=\"min-height:190px\"></pre></div>"
+  },
+  {
+   "eski": "107.7",
+   "html": "<div id=\"bm7\"></div>"
+  }
+ ],
+ "107.4": [
+  {
+   "eski": "107.4",
+   "html": "<div class=\"card\"><b>🧪 JWT laboratoriyasi</b> (bu sahifa ichida haqiqiy HMAC-SHA256 hisoblanadi, kalit: <code>dev-secret</code>)<br>\nsub (foydalanuvchi id): <input id=\"jw_s\" value=\"1\" size=\"4\" oninput=\"jwA()\"> amal qilish muddati (daqiqa): <input id=\"jw_e\" type=\"number\" value=\"30\" style=\"width:70px\" oninput=\"jwA()\"><br>\nTekshiruvchi kalit: <input id=\"jw_k\" value=\"dev-secret\" oninput=\"jwA()\"> Hujum: <select id=\"jw_t\" onchange=\"jwA()\"><option value=\"\">yo'q</option><option value=\"payload\">payload'ni o'zgartirish (sub=999)</option></select>\n<pre id=\"jw_o\" style=\"min-height:230px;white-space:pre-wrap;word-break:break-all\"></pre></div>"
+  },
+  {
+   "eski": "107.8",
+   "html": "<div id=\"bm8\"></div>"
+  }
+ ],
+ "107.5": [
+  {
+   "eski": "107.9",
+   "html": "<div id=\"bm9\"></div>"
+  },
+  {
+   "eski": "107.10",
+   "html": "<div id=\"bm10\"></div>"
+  }
+ ],
+ "107.6": [
+  {
+   "eski": "107.11",
+   "html": "<div id=\"bm11\"></div>"
+  }
+ ],
+ "108.1": [
+  {
+   "eski": "108.1",
+   "html": "<div class=\"card\"><select id=\"sht_s\" onchange=\"shtA()\"><option>app/config.py</option><option>app/database.py</option><option>app/models.py</option><option>app/deps.py</option><option>app/notifications.py</option><option>app/routers/products.py</option><option>app/routers/orders.py</option><option>app/main.py</option><option>tests/conftest.py</option><option>tests/test_products.py</option><option>tests/test_orders.py</option></select><pre id=\"sht_o\" style=\"min-height:130px\"></pre></div>"
+  },
+  {
+   "eski": "108.5",
+   "html": "<div class=\"card\"><b>🧪 Sinab ko'ring:</b> <select id=\"shd_e\" onchange=\"shdA()\"><option value=\"GET\">GET /products</option><option value=\"POST\">POST /products</option></select> kalit: <input id=\"shd_k\" value=\"\" placeholder=\"X-API-Key\" oninput=\"shdA()\"><pre id=\"shd_o\" style=\"min-height:90px\"></pre><small>To'g'ri kalit: <code>admin-dev-key</code></small></div>"
+  }
+ ],
+ "108.2": [
+  {
+   "eski": "108.6",
+   "html": "<div id=\"sp3\"></div>"
+  },
+  {
+   "eski": "108.7",
+   "html": "<div id=\"sp4\"></div>"
+  }
+ ],
+ "108.3": [
+  {
+   "eski": "108.8",
+   "html": "<div id=\"sp5\"></div>"
+  }
+ ],
+ "108.5": [
+  {
+   "eski": "108.9",
+   "html": "<div class=\"card\"><b>🧪 Taqqoslang:</b> <select id=\"shb_m\" onchange=\"shbA()\"><option value=\"sync\">Fon vazifasiz (hammasi javobdan oldin)</option><option value=\"bg\">BackgroundTasks bilan</option></select> <button class=\"b\" onclick=\"shbA()\">▶ Ishga tushirish</button><pre id=\"shb_o\" style=\"min-height:120px\"></pre></div>"
+  },
+  {
+   "eski": "108.10",
+   "html": "<div id=\"sp6\"></div>"
+  }
+ ],
+ "109.1": [
+  {
+   "eski": "109.3",
+   "html": "<div class=\"card\"><b>🧪 Taqqoslang.</b> So'rovlar soni: <select id=\"p5a_n\" onchange=\"sasA()\"><option value=\"3\">3</option><option value=\"10\" selected>10</option></select> Bazadan javob: <select id=\"p5a_w\" onchange=\"sasA()\"><option value=\"50\">50 ms</option><option value=\"100\" selected>100 ms</option><option value=\"200\">200 ms</option></select><pre id=\"p5a_o\" style=\"min-height:260px\"></pre></div>"
+  }
+ ],
+ "109.2": [
+  {
+   "eski": "109.5",
+   "html": "<div class=\"card\"><b>🧪 Rolni tanlang:</b> <select id=\"p5b_s\" onchange=\"srbA()\"><option value=\"0\">Mehmon</option><option value=\"1\">customer</option><option value=\"2\">manager</option><option value=\"3\">admin</option></select><pre id=\"p5b_o\" style=\"min-height:190px\"></pre></div>"
+  },
+  {
+   "eski": "109.6",
+   "html": "<div id=\"p5c6\"></div>"
+  },
+  {
+   "eski": "109.7",
+   "html": "<div id=\"p5c7\"></div>"
+  }
+ ],
+ "109.3": [
+  {
+   "eski": "109.8",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> Xaridorlar: <select id=\"p5r_n\" onchange=\"srcA()\"><option value=\"2\">2</option><option value=\"5\">5</option><option value=\"10\" selected>10</option></select> Usul: <select id=\"p5r_m\" onchange=\"srcA()\"><option value=\"naive\">Naiv (o'qi → tekshir → yoz)</option><option value=\"atomic\">Atomik UPDATE</option></select><pre id=\"p5r_o\" style=\"min-height:300px\"></pre></div>"
+  },
+  {
+   "eski": "109.9",
+   "html": "<div id=\"p5c9\"></div>"
+  },
+  {
+   "eski": "109.10",
+   "html": "<div id=\"p5c10\"></div>"
+  }
+ ],
+ "109.4": [
+  {
+   "eski": "109.11",
+   "html": "<div class=\"card\"><b>🧪 Simulyator.</b> Tugmalarni ketma-ket bosing: avval buyurtma bering (admin ulanmagan), keyin admin ulansin va yana buyurtma bering.<br>\n<button class=\"b\" onclick=\"swsAct('anon')\">Mehmon ulanadi</button> <button class=\"b\" onclick=\"swsAct('cust')\">Mijoz ulanadi</button> <button class=\"b\" onclick=\"swsAct('admin')\">Admin ulanadi</button> <button class=\"b\" onclick=\"swsAct('order')\">Mijoz buyurtma beradi</button> <button class=\"b\" onclick=\"swsAct('off')\">Admin uziladi</button> <button class=\"b\" onclick=\"swsAct('clear')\">Tozalash</button><pre id=\"p5w_o\" style=\"min-height:170px;max-height:260px;overflow:auto\"></pre></div>"
+  }
+ ],
+ "109.5": [
+  {
+   "eski": "109.12",
+   "html": "<div class=\"card\"><b>🧪 Zanjir simulyatori.</b> <button class=\"b\" onclick=\"smgStep(-1)\">⬅ downgrade -1</button> <button class=\"b\" onclick=\"smgStep(1)\">upgrade +1 ➡</button><pre id=\"p5m_o\" style=\"min-height:150px\"></pre></div>\n<div class=\"card\"><b>🧪 Model o'zgarishi nima beradi?</b> <select id=\"p5m_s\" onchange=\"smgDiff()\"><option value=\"add\">Yangi ixtiyoriy maydon</option><option value=\"req\">Yangi majburiy maydon</option><option value=\"rename\">Maydon nomini o'zgartirish</option><option value=\"drop\">Maydonni olib tashlash</option></select><pre id=\"p5m_c\" style=\"min-height:190px\"></pre></div>"
+  }
+ ]
+}

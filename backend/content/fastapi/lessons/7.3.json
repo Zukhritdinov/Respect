@@ -1,0 +1,65 @@
+{
+ "id": "7.3",
+ "topic": 7,
+ "title": "Bir nechta qiymat: ro'yxat",
+ "html": "<p>Kurslarni bir nechta teg bo'yicha filtrlash kerak bo'lsin: <code>python</code> <b>va</b> <code>web</code>. URL'da bu bitta parametrni takrorlash bilan yoziladi: <code>/kurslar?teg=python&amp;teg=web</code>. FastAPI barcha qiymatlarni ro'yxatga yig'ib berishi uchun parametr turi <code>list[str]</code> bo'lishi va <code>Query()</code> bilan belgilanishi kerak.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar(teg: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Query()] = [<span class=\"s\">\"python\"</span>, <span class=\"s\">\"web\"</span>]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"teglar\"</span>: teg, <span class=\"s\">\"soni\"</span>: <span class=\"t\">len</span>(teg)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kurslar(teg: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Query()] = [<span class=\"s\">\"python\"</span>, <span class=\"s\">\"web\"</span>]):</code></td><td><code>list[str]</code> — matnlar ro'yxati. <code>Query()</code> majburiy: usiz FastAPI ro'yxatni query'dan emas, boshqa joydan qidiradi (quyida). Standart qiymat — ikki tegli ro'yxat.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"teglar\"</span>: teg, <span class=\"s\">\"soni\"</span>: <span class=\"t\">len</span>(teg)}</code></td><td><code>teg</code> funksiyaga allaqachon tayyor Python ro'yxati bo'lib keladi — bitta qiymat bo'lsa ham.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kurslar?teg=api&amp;teg=sql&amp;teg=docker\n← 200\n{\"teglar\": [\"api\", \"sql\", \"docker\"], \"soni\": 3}\n\n→ GET /kurslar?teg=api\n← 200\n{\"teglar\": [\"api\"], \"soni\": 1}\n\n→ GET /kurslar\n← 200\n{\"teglar\": [\"python\", \"web\"], \"soni\": 2}</pre></details>\n<h2>Query() ni unutsangiz nima bo'ladi?</h2>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar(teg: <span class=\"t\">list</span>[<span class=\"t\">str</span>] | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> teg\n\n\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/kurslar?teg=api&amp;teg=sql\"</span>).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> kurslar(teg: <span class=\"t\">list</span>[<span class=\"t\">str</span>] | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td><code>Query()</code> yo'q. FastAPI qoidasi: oddiy tur (<code>str</code>, <code>int</code>) — query, lekin <code>list</code> kabi murakkab tur — <b>body</b>. Parametr body'dan kutiladi.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/kurslar?teg=api&amp;teg=sql\"</span>).json())</code></td><td>Query'da ikkita qiymat bor, lekin funksiya ularni ko'rmaydi: body bo'sh, shuning uchun <code>None</code>. Xato ham chiqmaydi — eng yomon turdagi jim xato.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">None</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ro'yxatli query parametrini doim <code>Annotated[list[...], Query()]</code> deb yozing. <code>/docs</code> da ham farqni ko'rasiz: <code>Query()</code> bilan parametr query bo'limida, usiz — body bo'limida turadi.</div>\n<p>Ro'yxat elementlari ham tur bo'yicha tekshiriladi: <code>Annotated[list[int], Query()]</code> va <code>?id=1&amp;id=ikki</code> — 422, <code>loc</code> esa <code>[\"query\", \"id\", 1]</code> bo'ladi (ikkinchi element, indeks 1).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"7.5\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET </code><input id=\"lu\" value=\"/items/?q=foo&q=bar\" size=\"28\" oninput=\"ls()\"><br>\ntip: <select id=\"lt\" onchange=\"ls()\"><option value=\"s\">list[str] | None = None</option><option value=\"i\">list[int] | None = None</option><option value=\"d\">list[str] = [\"foo\", \"bar\"]</option><option value=\"p\">list = []  (tipsiz)</option></select>\n<div class=\"chips\"><span onclick=\"$('#lu').value='/items/?q=foo&q=bar';ls()\">?q=foo&q=bar</span><span onclick=\"$('#lu').value='/items/?q=1&q=2&q=3';ls()\">?q=1&q=2&q=3</span><span onclick=\"$('#lu').value='/items/?q=1&q=x';ls()\">?q=1&q=x</span><span onclick=\"$('#lu').value='/items/';ls()\">(q yo'q)</span></div>\n<pre id=\"lo2\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitta parametrni takrorlash (<code>?teg=a&amp;teg=b</code>) — ro'yxat yuborish usuli.</li><li>Tur: <code>Annotated[list[str], Query()]</code>; <code>Query()</code> shart, aks holda parametr body'dan kutiladi.</li><li>Standart qiymat ro'yxat bo'lishi mumkin; elementlar ham tur bo'yicha tekshiriladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "URL'da <code>teg</code> parametriga ikki qiymat qanday yuboriladi? (<code>?</code> dan keyingi qism, qiymatlar: a va b)"
+  },
+  {
+   "q": "Ro'yxatli query parametri uchun <code>Annotated</code> ichida tur izohidan tashqari nima bo'lishi shart?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(n: Annotated[<span class=\"t\">list</span>[<span class=\"t\">int</span>], Query()] = []): <span class=\"k\">return</span> <span class=\"t\">sum</span>(n)\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?n=2&amp;n=5&amp;n=10\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>teg: Annotated[list[str], Query()]</code> va <code>?teg=a&amp;teg=b</code> — <code>teg</code>?",
+   "options": [
+    "422",
+    "\"b\"",
+    "\"a,b\"",
+    "[\"a\", \"b\"]"
+   ]
+  },
+  {
+   "q": "<code>teg: list[str] | None = None</code> (<code>Query</code> siz) va <code>?teg=a</code> — <code>teg</code>?",
+   "options": [
+    "[\"a\"]",
+    "\"a\"",
+    "None — parametr body'dan kutiladi",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>?teg=a</code> (bitta qiymat), tur <code>list[str]</code> bilan <code>Query()</code> — <code>teg</code>?",
+   "options": [
+    "422",
+    "None",
+    "[\"a\"]",
+    "\"a\""
+   ]
+  },
+  {
+   "q": "<code>list[int]</code> va <code>?id=1&amp;id=x</code> — <code>loc</code>?",
+   "options": [
+    "[\"body\", \"id\"]",
+    "[\"id\", 0]",
+    "[\"query\", \"id\", 1]",
+    "[\"query\", \"id\"]"
+   ]
+  },
+  {
+   "q": "Ro'yxat query parametri <code>/docs</code> da qayerda ko'rinishi kerak?",
+   "options": [
+    "Request body bo'limida",
+    "Parameters (query) bo'limida",
+    "Ko'rinmaydi",
+    "Headers bo'limida"
+   ]
+  }
+ ]
+}

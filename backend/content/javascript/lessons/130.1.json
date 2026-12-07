@@ -1,0 +1,74 @@
+{
+ "id": "130.1",
+ "topic": 130,
+ "title": "O'z tegimiz",
+ "html": "<p>Bir xil bo'lakni (baho yulduzchalari, hisoblagich) har joyda qayta yozmaslik uchun <b>o'z HTML tegingizni</b> yaratishingiz mumkin. Uni istalgan joyda — React, Vue yoki oddiy sahifada — ishlatsa bo'ladi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Lego qutisidan tashqari o'z g'ishtingizni yasaysiz. Keyin u boshqa g'ishtlar bilan bir xil ulanadi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;salom-teg ism=\"Ali\"&gt;&lt;/salom-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> SalomTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  connectedCallback() {\n    <span class=\"k\">this</span>.textContent = <span class=\"s\">`Salom, ${this.getAttribute(\"ism\") ?? \"mehmon\"}!`</span>;\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"qo'shildi:\"</span>, <span class=\"k\">this</span>.textContent);\n  }\n\n  disconnectedCallback() {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"olib tashlandi\"</span>);\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"salom-teg\"</span>, SalomTeg);\n\n<span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"salom-teg\"</span>);\n<span class=\"t\">console</span>.log(el <span class=\"k\">instanceof</span> SalomTeg);\n<span class=\"t\">document</span>.body.append(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"salom-teg\"</span>));\nel.remove();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>connectedCallback() {</code></td><td>Element hujjatga <b>qo'shilganda</b>. <code>constructor</code> da emas — u paytda atribut va bolalar hali bo'lmasligi mumkin.</td></tr><tr><td>7</td><td><code>disconnectedCallback() {</code></td><td>Olib tashlanganda: taymer va ishlovchilarni shu yerda to'xtating.</td></tr><tr><td>11</td><td><code><span class=\"t\">customElements</span>.define(<span class=\"s\">\"salom-teg\"</span>, SalomTeg);</code></td><td>Nomda <b>tire (-)</b> bo'lishi shart: kelajakdagi standart teglar bilan to'qnashmaydi.</td></tr><tr><td>13</td><td><code><span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"salom-teg\"</span>);</code></td><td>HTML'da oldindan turgan teg e'lon qilingan zahoti \"jonlandi\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">qo'shildi: Salom, Ali!\ntrue\nqo'shildi: Salom, mehmon!\nolib tashlandi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;salom-teg ism=\\&quot;Ali\\&quot;&gt;&lt;/salom-teg&gt;&quot;, &quot;js&quot;: &quot;class SalomTeg extends HTMLElement {\\n  connectedCallback() {\\n    this.textContent = `Salom, ${this.getAttribute(\\&quot;ism\\&quot;) ?? \\&quot;mehmon\\&quot;}!`;\\n    console.log(\\&quot;qo&#x27;shildi:\\&quot;, this.textContent);\\n  }\\n\\n  disconnectedCallback() {\\n    console.log(\\&quot;olib tashlandi\\&quot;);\\n  }\\n}\\ncustomElements.define(\\&quot;salom-teg\\&quot;, SalomTeg);\\n\\nconst el = document.querySelector(\\&quot;salom-teg\\&quot;);\\nconsole.log(el instanceof SalomTeg);\\ndocument.body.append(document.createElement(\\&quot;salom-teg\\&quot;));\\nel.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Atribut va xossa</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;hisob-teg qiymat=\"5\"&gt;&lt;/hisob-teg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> HisobTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  <span class=\"k\">static</span> observedAttributes = [<span class=\"s\">\"qiymat\"</span>];\n\n  <span class=\"k\">get</span> qiymat() {\n    <span class=\"k\">return</span> <span class=\"t\">Number</span>(<span class=\"k\">this</span>.getAttribute(<span class=\"s\">\"qiymat\"</span>) ?? 0);\n  }\n  <span class=\"k\">set</span> qiymat(v) {\n    <span class=\"k\">this</span>.setAttribute(<span class=\"s\">\"qiymat\"</span>, v);\n  }\n\n  connectedCallback() {\n    <span class=\"k\">this</span>.innerHTML = <span class=\"s\">\"&lt;button&gt;-&lt;/button&gt; &lt;b&gt;&lt;/b&gt; &lt;button&gt;+&lt;/button&gt;\"</span>;\n    <span class=\"k\">const</span> [kam, kop] = <span class=\"k\">this</span>.querySelectorAll(<span class=\"s\">\"button\"</span>);\n    kam.onclick = () =&gt; <span class=\"k\">this</span>.#ozgart(-1);\n    kop.onclick = () =&gt; <span class=\"k\">this</span>.#ozgart(+1);\n    <span class=\"k\">this</span>.#chiz();\n  }\n\n  attributeChangedCallback(nom, eski, yangi) {\n    <span class=\"k\">if</span> (eski !== yangi) <span class=\"k\">this</span>.#chiz();\n  }\n\n  #ozgart(n) {\n    <span class=\"k\">this</span>.qiymat += n;\n    <span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"ozgardi\"</span>, { detail: <span class=\"k\">this</span>.qiymat, bubbles: <span class=\"k\">true</span> }));\n  }\n  #chiz() {\n    <span class=\"k\">const</span> b = <span class=\"k\">this</span>.querySelector(<span class=\"s\">\"b\"</span>);\n    <span class=\"k\">if</span> (b) b.textContent = <span class=\"k\">this</span>.qiymat;\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"hisob-teg\"</span>, HisobTeg);\n\n<span class=\"k\">const</span> h = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"hisob-teg\"</span>);\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"ozgardi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"ozgardi:\"</span>, e.detail));\nh.lastElementChild.click();\nh.qiymat = 10;\n<span class=\"t\">console</span>.log(h.getAttribute(<span class=\"s\">\"qiymat\"</span>), h.querySelector(<span class=\"s\">\"b\"</span>).textContent);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">static</span> observedAttributes = [<span class=\"s\">\"qiymat\"</span>];</code></td><td>Faqat shu ro'yxatdagi atributlar o'zgarishi kuzatiladi.</td></tr><tr><td>4</td><td><code><span class=\"k\">get</span> qiymat() {</code></td><td>Xossa atributni <b>o'qiydi va yozadi</b> — haqiqat bitta joyda. Atribut doim satr, shuning uchun <code>Number</code>.</td></tr><tr><td>19</td><td><code>attributeChangedCallback(nom, eski, yangi) {</code></td><td><code>setAttribute</code> qilinsa yoki HTML'da o'zgarsa, brauzer chaqiradi.</td></tr><tr><td>25</td><td><code><span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"ozgardi\"</span>, { detail: <span class=\"k\">this</span>.qiymat, bubbles: <span class=\"k\">true</span> }));</code></td><td>Tashqi dunyoga — o'z hodisamiz (110). Koddan <code>h.qiymat = 10</code> qilinganda hodisa yo'q: <code>input</code> elementidagidek.</td></tr><tr><td>29</td><td><code><span class=\"k\">if</span> (b) b.textContent = <span class=\"k\">this</span>.qiymat;</code></td><td><code>attributeChangedCallback</code> <b>qo'shilishdan oldin</b> ham chaqiriladi — unda <code>&lt;b&gt;</code> hali yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ozgardi: 6\n10 10</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;hisob-teg qiymat=\\&quot;5\\&quot;&gt;&lt;/hisob-teg&gt;&quot;, &quot;js&quot;: &quot;class HisobTeg extends HTMLElement {\\n  static observedAttributes = [\\&quot;qiymat\\&quot;];\\n\\n  get qiymat() {\\n    return Number(this.getAttribute(\\&quot;qiymat\\&quot;) ?? 0);\\n  }\\n  set qiymat(v) {\\n    this.setAttribute(\\&quot;qiymat\\&quot;, v);\\n  }\\n\\n  connectedCallback() {\\n    this.innerHTML = \\&quot;&lt;button&gt;-&lt;/button&gt; &lt;b&gt;&lt;/b&gt; &lt;button&gt;+&lt;/button&gt;\\&quot;;\\n    const [kam, kop] = this.querySelectorAll(\\&quot;button\\&quot;);\\n    kam.onclick = () =&gt; this.#ozgart(-1);\\n    kop.onclick = () =&gt; this.#ozgart(+1);\\n    this.#chiz();\\n  }\\n\\n  attributeChangedCallback(nom, eski, yangi) {\\n    if (eski !== yangi) this.#chiz();\\n  }\\n\\n  #ozgart(n) {\\n    this.qiymat += n;\\n    this.dispatchEvent(new CustomEvent(\\&quot;ozgardi\\&quot;, { detail: this.qiymat, bubbles: true }));\\n  }\\n  #chiz() {\\n    const b = this.querySelector(\\&quot;b\\&quot;);\\n    if (b) b.textContent = this.qiymat;\\n  }\\n}\\ncustomElements.define(\\&quot;hisob-teg\\&quot;, HisobTeg);\\n\\nconst h = document.querySelector(\\&quot;hisob-teg\\&quot;);\\ndocument.addEventListener(\\&quot;ozgardi\\&quot;, (e) =&gt; console.log(\\&quot;ozgardi:\\&quot;, e.detail));\\nh.lastElementChild.click();\\nh.qiymat = 10;\\nconsole.log(h.getAttribute(\\&quot;qiymat\\&quot;), h.querySelector(\\&quot;b\\&quot;).textContent);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Tozalash: taymer qolib ketmasin</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> SoatTeg <span class=\"k\">extends</span> <span class=\"t\">HTMLElement</span> {\n  <span class=\"k\">static</span> faol = 0;\n  #boshqaruv;\n\n  connectedCallback() {\n    <span class=\"k\">this</span>.#boshqaruv = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();\n    <span class=\"k\">const</span> { signal } = <span class=\"k\">this</span>.#boshqaruv;\n    <span class=\"k\">const</span> t = <span class=\"t\">setInterval</span>(() =&gt; (<span class=\"k\">this</span>.textContent = <span class=\"k\">new</span> <span class=\"t\">Date</span>().toLocaleTimeString()), 1000);\n    signal.addEventListener(<span class=\"s\">\"abort\"</span>, () =&gt; <span class=\"t\">clearInterval</span>(t));\n    <span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"keydown\"</span>, () =&gt; {}, { signal });\n    SoatTeg.faol++;\n  }\n\n  disconnectedCallback() {\n    <span class=\"k\">this</span>.#boshqaruv.abort();\n    SoatTeg.faol--;\n  }\n}\n<span class=\"t\">customElements</span>.define(<span class=\"s\">\"soat-teg\"</span>, SoatTeg);\n\n<span class=\"k\">const</span> s = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"soat-teg\"</span>);\n<span class=\"t\">document</span>.body.append(s);\n<span class=\"t\">document</span>.body.prepend(s);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"ko'chirildi:\"</span>, SoatTeg.faol);\ns.remove();\n<span class=\"t\">console</span>.log(<span class=\"s\">\"o'chirildi:\"</span>, SoatTeg.faol);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">this</span>.#boshqaruv = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();</code></td><td>Hamma narsani bitta signalga bog'laymiz (106).</td></tr><tr><td>15</td><td><code><span class=\"k\">this</span>.#boshqaruv.abort();</code></td><td>Bitta <code>abort</code> — taymer ham, hujjatdagi ishlovchi ham to'xtadi. Busiz element o'chsa-da, taymer <b>abadiy</b> ishlardi.</td></tr><tr><td>23</td><td><code><span class=\"t\">document</span>.body.prepend(s);</code></td><td>Ko'chirish = olib tashlash + qo'shish: ikkala callback ham chaqirildi, hisob to'g'ri qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ko'chirildi: 1\no'chirildi: 0</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;class SoatTeg extends HTMLElement {\\n  static faol = 0;\\n  #boshqaruv;\\n\\n  connectedCallback() {\\n    this.#boshqaruv = new AbortController();\\n    const { signal } = this.#boshqaruv;\\n    const t = setInterval(() =&gt; (this.textContent = new Date().toLocaleTimeString()), 1000);\\n    signal.addEventListener(\\&quot;abort\\&quot;, () =&gt; clearInterval(t));\\n    document.addEventListener(\\&quot;keydown\\&quot;, () =&gt; {}, { signal });\\n    SoatTeg.faol++;\\n  }\\n\\n  disconnectedCallback() {\\n    this.#boshqaruv.abort();\\n    SoatTeg.faol--;\\n  }\\n}\\ncustomElements.define(\\&quot;soat-teg\\&quot;, SoatTeg);\\n\\nconst s = document.createElement(\\&quot;soat-teg\\&quot;);\\ndocument.body.append(s);\\ndocument.body.prepend(s);\\nconsole.log(\\&quot;ko&#x27;chirildi:\\&quot;, SoatTeg.faol);\\ns.remove();\\nconsole.log(\\&quot;o&#x27;chirildi:\\&quot;, SoatTeg.faol);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>class X extends HTMLElement</code> + <code>customElements.define(\"tire-li\", X)</code>.</li><li><code>connectedCallback</code> — tayyorlash, <code>disconnectedCallback</code> — tozalash.</li><li><code>observedAttributes</code> + <code>attributeChangedCallback</code>.</li><li>Xossa atribut ustida; tashqariga — CustomEvent.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Tegni ro'yxatdan o'tkazish: <code>customElements.____</code>"
+  },
+  {
+   "q": "Element hujjatga qo'shilganda chaqiriladigan metod?"
+  },
+  {
+   "q": "Kuzatiladigan atributlar ro'yxati xossasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nomda nima shart?",
+   "options": [
+    "Tire",
+    "Raqam",
+    "x- bilan boshlanish",
+    "Katta harf"
+   ]
+  },
+  {
+   "q": "Nega constructor'da HTML yozilmaydi?",
+   "options": [
+    "Atribut/bolalar bo'lmasligi mumkin",
+    "this yo'q",
+    "Taqiqlangan so'z",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "Atribut turi?",
+   "options": [
+    "Istalgan",
+    "Satr",
+    "JSON",
+    "Son"
+   ]
+  },
+  {
+   "q": "Ko'chirishda?",
+   "options": [
+    "constructor",
+    "Faqat connected",
+    "disconnected + connected",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Taymerni qayerda to'xtatish?",
+   "options": [
+    "disconnectedCallback",
+    "constructor",
+    "CSS",
+    "define"
+   ]
+  },
+  {
+   "q": "Tashqariga xabar?",
+   "options": [
+    "CustomEvent",
+    "alert",
+    "return",
+    "global o'zgaruvchi"
+   ]
+  }
+ ]
+}

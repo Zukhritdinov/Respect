@@ -1,0 +1,56 @@
+{
+ "id": "19.24",
+ "topic": 19,
+ "title": "Yilsiz sanani taqqoslash",
+ "html": "<div class=\"theory\"><p>Faqat oy va kunni taqqoslash (masalan, tug'ilgan kun o'tganmi): <code>'MM-DD'</code> satrlarini taqqoslaymiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tug'ilgan kun o'tdimi?</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> pad = n =&gt; String(n).padStart(<span class=\"n\">2</span>, <span class=\"s\">'0'</span>);\n<span class=\"k\">let</span> today = pad(now.getMonth() + <span class=\"n\">1</span>) + <span class=\"s\">'-'</span> + pad(now.getDate());\n<span class=\"k\">let</span> birthday = <span class=\"s\">'05-15'</span>;\nconsole.log(today &gt;= birthday ? <span class=\"s\">\"bu yil o'tdi\"</span> : <span class=\"s\">'hali oldinda'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet pad = n =&gt; String(n).padStart(2, &#x27;0&#x27;);\\nlet today = pad(now.getMonth() + 1) + &#x27;-&#x27; + pad(now.getDate());\\nlet birthday = &#x27;05-15&#x27;;\\nconsole.log(today &gt;= birthday ? \\&quot;bu yil o&#x27;tdi\\&quot; : &#x27;hali oldinda&#x27;);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Bugun yozmi (01-iyun dan 31-avgustgacha) — yilsiz taqqoslash bilan aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> pad = n =&gt; String(n).padStart(<span class=\"n\">2</span>, <span class=\"s\">'0'</span>);\n<span class=\"k\">let</span> md = pad(now.getMonth() + <span class=\"n\">1</span>) + <span class=\"s\">'-'</span> + pad(now.getDate());\nconsole.log(md &gt;= <span class=\"s\">'06-01'</span> &amp;&amp; md &lt;= <span class=\"s\">'08-31'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet pad = n =&gt; String(n).padStart(2, &#x27;0&#x27;);\\nlet md = pad(now.getMonth() + 1) + &#x27;-&#x27; + pad(now.getDate());\\nconsole.log(md &gt;= &#x27;06-01&#x27; &amp;&amp; md &lt;= &#x27;08-31&#x27;);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Faqat oy va kunni taqqoslash uchun format?",
+   "options": [
+    "<code>'MM-DD'</code>",
+    "<code>'YYYY'</code>",
+    "<code>'D-M'</code>",
+    "<code>'DD-MM'</code>"
+   ]
+  },
+  {
+   "q": "Bugun <code>'05-20'</code> va tug'ilgan kun <code>'05-15'</code> — <code>today &gt;= birthday</code>?",
+   "options": [
+    "<code>true</code> — bu yil o'tdi",
+    "Xato",
+    "<code>false</code>",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "Yoz sharti?",
+   "options": [
+    "<code>md &gt;= '01-06'</code>",
+    "<code>md &gt;= '06-01' &amp;&amp; md &lt;= '08-31'</code>",
+    "<code>md === 'yoz'</code>",
+    "<code>md &gt; '06'</code>"
+   ]
+  },
+  {
+   "q": "Nega <code>'DD-MM'</code> formati yaramaydi?",
+   "options": [
+    "Ishlaydi",
+    "Kun birinchi turgani uchun tartib buziladi",
+    "Xato beradi",
+    "Uzun bo'ladi"
+   ]
+  },
+  {
+   "q": "<code>'12-01' &gt; '02-28'</code>?",
+   "options": [
+    "<code>false</code>",
+    "Xato",
+    "<code>true</code>",
+    "<code>NaN</code>"
+   ]
+  }
+ ],
+ "source_n": 336
+}

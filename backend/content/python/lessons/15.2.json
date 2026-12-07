@@ -1,0 +1,86 @@
+{
+ "id": "15.2",
+ "topic": 15,
+ "title": "map, filter va reduce",
+ "html": "<p>Bu funksiyalar boshqa funksiyani olib, uni <b>har bir</b> elementga qo'llaydi.</p>\n<h2>map — har biriga qo'llash</h2>\n<pre>narxlar = [<span class=\"s\">\"4000\"</span>, <span class=\"s\">\"12000\"</span>, <span class=\"s\">\"25000\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">int</span>, narxlar)), <span class=\"t\">sum</span>(<span class=\"t\">map</span>(<span class=\"t\">int</span>, narxlar)))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">str</span>.upper, [<span class=\"s\">\"a\"</span>, <span class=\"s\">\"b\"</span>])), <span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">len</span>, [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>])))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"k\">lambda</span> a, b: a * b, [2, 3], [10, 20])))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">pow</span>, [2, 3, 4], [3, 2, 1])))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">int</span>, narxlar)), <span class=\"t\">sum</span>(<span class=\"t\">map</span>(<span class=\"t\">int</span>, narxlar)))</code></td><td><code>map(funksiya, ketma-ketlik)</code>. Funksiya qavssiz: uni <code>map</code> o'zi chaqiradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"k\">lambda</span> a, b: a * b, [2, 3], [10, 20])))</code></td><td>Ikki ro'yxat: lambda har ikkisidan bittadan oladi (<code>zip</code> kabi).</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">map</span>(<span class=\"t\">pow</span>, [2, 3, 4], [3, 2, 1])))</code></td><td>Tayyor <code>pow</code>: 2³, 3², 4¹.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[4000, 12000, 25000] 41000\n['A', 'B'] [4, 3]\n[20, 60]\n[8, 9, 4]</pre></details>\n<pre>a, b, c = <span class=\"t\">map</span>(<span class=\"t\">int</span>, <span class=\"t\">input</span>(<span class=\"s\">\"Uchta son: \"</span>).split())\n<span class=\"t\">print</span>(a + b + c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a, b, c = <span class=\"t\">map</span>(<span class=\"t\">int</span>, <span class=\"t\">input</span>(<span class=\"s\">\"Uchta son: \"</span>).split())</code></td><td>Juda keng tarqalgan usul: qatorni bo'lamiz, har birini songa aylantiramiz, uch nomga ochamiz.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Uchta son: 5 10 20\n35</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>5 10 20</code></p>\n<h2>filter — tanlab olish</h2>\n<pre>ballar = [45, 92, 67, 30]\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"k\">lambda</span> b: b &gt;= 60, ballar)))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"k\">None</span>, [0, 5, <span class=\"s\">\"\"</span>, <span class=\"s\">\"a\"</span>, <span class=\"k\">None</span>, [1]])))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"t\">str</span>.isdigit, [<span class=\"s\">\"12\"</span>, <span class=\"s\">\"a\"</span>, <span class=\"s\">\"7\"</span>])))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"k\">lambda</span> b: b &gt;= 60, ballar)))</code></td><td>Funksiya rost qaytargan elementlar qoladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"k\">None</span>, [0, 5, <span class=\"s\">\"\"</span>, <span class=\"s\">\"a\"</span>, <span class=\"k\">None</span>, [1]])))</code></td><td>Funksiya o'rniga <code>None</code> — elementning o'zi rostmi (4.2): bo'shlar tashlandi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">filter</span>(<span class=\"t\">str</span>.isdigit, [<span class=\"s\">\"12\"</span>, <span class=\"s\">\"a\"</span>, <span class=\"s\">\"7\"</span>])))</code></td><td>Tayyor metod ham bo'laveradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[92, 67]\n[5, 'a', [1]]\n['12', '7']</pre></details>\n<h2>Dangasa va bir martalik</h2>\n<pre>m = <span class=\"t\">map</span>(<span class=\"t\">int</span>, [<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>])\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(m).<span class=\"t\">__name__</span>)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(m), <span class=\"t\">list</span>(m))\nr = <span class=\"t\">range</span>(2)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(r), <span class=\"t\">list</span>(r))\n<span class=\"t\">print</span>([<span class=\"t\">int</span>(x) <span class=\"k\">for</span> x <span class=\"k\">in</span> [<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>]])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>m = <span class=\"t\">map</span>(<span class=\"t\">int</span>, [<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>])</code></td><td><code>map</code> hali hech narsa hisoblamadi — so'ralganda bajaradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(m), <span class=\"t\">list</span>(m))</code></td><td>Birinchi <code>list</code> hammasini oldi, ikkinchisiga qolmadi. <code>filter</code>, <code>zip</code>, <code>enumerate</code> ham shunday (12.2).</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(r), <span class=\"t\">list</span>(r))</code></td><td><code>range</code> esa qayta-qayta o'qiladi — farqi bor.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>([<span class=\"t\">int</span>(x) <span class=\"k\">for</span> x <span class=\"k\">in</span> [<span class=\"s\">\"1\"</span>, <span class=\"s\">\"2\"</span>]])</code></td><td>Xuddi shu ish comprehension bilan: darrov ro'yxat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">map\n[1, 2] []\n[0, 1] [0, 1]\n[1, 2]</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Nimani tanlash? Tayyor funksiya bo'lsa — <code>map(int, r)</code> qisqa va toza. <code>lambda</code> kerak bo'lib qolsa — comprehension odatda o'qishliroq: <code>[x * 2 for x in r if x &gt; 0]</code>.</div>\n<h2>reduce — bittaga yig'ish</h2>\n<pre><span class=\"k\">import</span> math\n<span class=\"k\">from</span> functools <span class=\"k\">import</span> reduce\n\nsonlar = [2, 3, 4]\n<span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a * b, sonlar), math.prod(sonlar))\n<span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a <span class=\"k\">if</span> <span class=\"t\">len</span>(a) &gt; <span class=\"t\">len</span>(b) <span class=\"k\">else</span> b, [<span class=\"s\">\"nok\"</span>, <span class=\"s\">\"tarvuz\"</span>, <span class=\"s\">\"olma\"</span>]))\n<span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a + b, [], 100))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a * b, sonlar), math.prod(sonlar))</code></td><td>Avval 2 × 3 = 6, keyin 6 × 4 = 24. Ko'paytma uchun tayyor <code>math.prod</code> bor.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a <span class=\"k\">if</span> <span class=\"t\">len</span>(a) &gt; <span class=\"t\">len</span>(b) <span class=\"k\">else</span> b, [<span class=\"s\">\"nok\"</span>, <span class=\"s\">\"tarvuz\"</span>, <span class=\"s\">\"olma\"</span>]))</code></td><td>Har qadamda uzunrog'i qoladi. Bu ham <code>max(..., key=len)</code> bilan oson.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(reduce(<span class=\"k\">lambda</span> a, b: a + b, [], 100))</code></td><td>Uchinchi argument — boshlang'ich qiymat. Busiz bo'sh ro'yxatda xato chiqardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">24 24\ntarvuz\n100</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>map(f, r)</code> — har biriga; <code>filter(f, r)</code> — tanlash; natija dangasa va bir martalik.</li><li><code>a, b = map(int, input().split())</code> — keng tarqalgan.</li><li><code>reduce</code> — ketma-ket yig'ish; avval <code>sum</code>, <code>max</code>, <code>math.prod</code> ni o'ylang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(list(map(len, [\"a\", \"bb\"])))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(list(filter(lambda x: x &gt; 1, [0, 1, 2, 3])))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(sum(map(int, \"123\")))</code>"
+  },
+  {
+   "q": "<code>reduce</code> qaysi moduldan import qilinadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>map(int, r)</code> nima qaytaradi?",
+   "options": [
+    "Ro'yxat",
+    "Son",
+    "Dangasa map obyekti",
+    "Tuple"
+   ]
+  },
+  {
+   "q": "<code>filter(None, r)</code>?",
+   "options": [
+    "Bo'sh",
+    "None larni qoldiradi",
+    "Rost qiymatlarni qoldiradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>list(m); list(m)</code> (m — map)?",
+   "options": [
+    "Teskari",
+    "Bir xil",
+    "Ikkinchisi bo'sh",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>map(pow, [2, 3], [3, 2])</code>?",
+   "options": [
+    "[2, 3]",
+    "6 va 6",
+    "8 va 9",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Lambda bilan map o'rniga odatda?",
+   "options": [
+    "global",
+    "Comprehension",
+    "reduce",
+    "while"
+   ]
+  },
+  {
+   "q": "Ko'paytma uchun tayyor?",
+   "options": [
+    "math.prod",
+    "reduce yagona",
+    "math.mul",
+    "sum"
+   ]
+  },
+  {
+   "q": "Bo'sh ro'yxatda <code>reduce</code> (boshlang'ichsiz)?",
+   "options": [
+    "0",
+    "TypeError",
+    "[]",
+    "None"
+   ]
+  }
+ ]
+}

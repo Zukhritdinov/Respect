@@ -1,0 +1,56 @@
+{
+ "id": "19.14",
+ "topic": 19,
+ "title": "Joriy yilning kuni",
+ "html": "<div class=\"theory\"><p>Joriy yilning kerakli sanasini yaratish: yilni <code>new Date().getFullYear()</code> dan olib, oy va kunni o'zimiz beramiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Shu yilning 1-sentabri</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> year = <span class=\"k\">new</span> Date().getFullYear();\n<span class=\"k\">let</span> date = <span class=\"k\">new</span> Date(year, <span class=\"n\">8</span>, <span class=\"n\">1</span>);    <span class=\"c\">// 8 — sentabr</span>\nconsole.log(date.getDay());         <span class=\"c\">// qaysi hafta kuni</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let year = new Date().getFullYear();\\nlet date = new Date(year, 8, 1);    // 8 — sentabr\\nconsole.log(date.getDay());         // qaysi hafta kuni&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Shu yilning 31-dekabri haftaning qaysi kuni ekanini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> days = [<span class=\"s\">'yakshanba'</span>, <span class=\"s\">'dushanba'</span>, <span class=\"s\">'seshanba'</span>, <span class=\"s\">'chorshanba'</span>, <span class=\"s\">'payshanba'</span>, <span class=\"s\">'juma'</span>, <span class=\"s\">'shanba'</span>];\n<span class=\"k\">let</span> date = <span class=\"k\">new</span> Date(<span class=\"k\">new</span> Date().getFullYear(), <span class=\"n\">11</span>, <span class=\"n\">31</span>);\nconsole.log(days[date.getDay()]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let days = [&#x27;yakshanba&#x27;, &#x27;dushanba&#x27;, &#x27;seshanba&#x27;, &#x27;chorshanba&#x27;, &#x27;payshanba&#x27;, &#x27;juma&#x27;, &#x27;shanba&#x27;];\\nlet date = new Date(new Date().getFullYear(), 11, 31);\\nconsole.log(days[date.getDay()]);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Joriy yilning 1-sentabrini yaratish?",
+   "options": [
+    "<code>new Date(year, 9, 1)</code>",
+    "<code>new Date(9, 1)</code>",
+    "<code>new Date(new Date().getFullYear(), 8, 1)</code>",
+    "<code>Date(1.09)</code>"
+   ]
+  },
+  {
+   "q": "Bu yilning 31-dekabri: oy indeksi?",
+   "options": [
+    "12",
+    "11",
+    "31",
+    "0"
+   ]
+  },
+  {
+   "q": "Hafta kuni nomini olish?",
+   "options": [
+    "<code>days[date.getDate()]</code>",
+    "<code>days[date.getDay()]</code>",
+    "<code>date.getDayName()</code>",
+    "<code>days[date.getMonth()]</code>"
+   ]
+  },
+  {
+   "q": "Nega yil <code>new Date().getFullYear()</code> dan olinadi?",
+   "options": [
+    "Tezlik uchun",
+    "Majburiy",
+    "Kod har yili to'g'ri ishlashi uchun",
+    "Xato bo'lmasligi uchun"
+   ]
+  },
+  {
+   "q": "<code>new Date(2026, 8, 1).getMonth()</code>?",
+   "options": [
+    "8",
+    "1",
+    "9",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 326
+}

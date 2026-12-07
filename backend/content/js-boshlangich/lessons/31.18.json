@@ -1,0 +1,56 @@
+{
+ "id": "31.18",
+ "topic": 31,
+ "title": "Ko'rsatish tugmali ko'p elementlar",
+ "html": "<div class=\"theory\"><p>Har bir element uchun o'z tugmasi: tugma o'ziga tegishli elementni (masalan, keyingi qo'shnini) boshqaradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Akkordeon</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>Savol 1<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"answer hidden\"</span><span class=\"k\">&gt;</span>Javob 1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>Savol 2<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"answer hidden\"</span><span class=\"k\">&gt;</span>Javob 2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.hidden</span><span class=\"k\"> </span>{ <span class=\"t\">display</span>: none; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> btn <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'.item button'</span>)) {\n  btn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">this</span>.nextElementSibling.classList.toggle(<span class=\"s\">'hidden'</span>);\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;item\\&quot;&gt;&lt;button&gt;Savol 1&lt;/button&gt;&lt;p class=\\&quot;answer hidden\\&quot;&gt;Javob 1&lt;/p&gt;&lt;/div&gt;\\n&lt;div class=\\&quot;item\\&quot;&gt;&lt;button&gt;Savol 2&lt;/button&gt;&lt;p class=\\&quot;answer hidden\\&quot;&gt;Javob 2&lt;/p&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.hidden { display: none; }&quot;, &quot;js&quot;: &quot;for (let btn of document.querySelectorAll(&#x27;.item button&#x27;)) {\\n  btn.addEventListener(&#x27;click&#x27;, function() {\\n    this.nextElementSibling.classList.toggle(&#x27;hidden&#x27;);\\n  });\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Oldingi misolni bir vaqtda faqat bitta javob ochiq turadigan qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"answer hidden\"</span><span class=\"k\">&gt;</span>A<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"answer hidden\"</span><span class=\"k\">&gt;</span>B<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"answer hidden\"</span><span class=\"k\">&gt;</span>C<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.hidden</span><span class=\"k\"> </span>{ <span class=\"t\">display</span>: none; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> answers = document.querySelectorAll(<span class=\"s\">'.answer'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> btn <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'.item button'</span>)) {\n  btn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">let</span> mine = <span class=\"k\">this</span>.nextElementSibling;\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> a <span class=\"k\">of</span> answers) {\n      <span class=\"k\">if</span> (a !== mine) a.classList.add(<span class=\"s\">'hidden'</span>);\n    }\n    mine.classList.toggle(<span class=\"s\">'hidden'</span>);\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;item\\&quot;&gt;&lt;button&gt;1&lt;/button&gt;&lt;p class=\\&quot;answer hidden\\&quot;&gt;A&lt;/p&gt;&lt;/div&gt;\\n&lt;div class=\\&quot;item\\&quot;&gt;&lt;button&gt;2&lt;/button&gt;&lt;p class=\\&quot;answer hidden\\&quot;&gt;B&lt;/p&gt;&lt;/div&gt;\\n&lt;div class=\\&quot;item\\&quot;&gt;&lt;button&gt;3&lt;/button&gt;&lt;p class=\\&quot;answer hidden\\&quot;&gt;C&lt;/p&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.hidden { display: none; }&quot;, &quot;js&quot;: &quot;let answers = document.querySelectorAll(&#x27;.answer&#x27;);\\nfor (let btn of document.querySelectorAll(&#x27;.item button&#x27;)) {\\n  btn.addEventListener(&#x27;click&#x27;, function() {\\n    let mine = this.nextElementSibling;\\n    for (let a of answers) {\\n      if (a !== mine) a.classList.add(&#x27;hidden&#x27;);\\n    }\\n    mine.classList.toggle(&#x27;hidden&#x27;);\\n  });\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Har bir tugma o'z elementini boshqarishi uchun?",
+   "options": [
+    "Birinchi elementni olish",
+    "Iloji yo'q",
+    "this.nextElementSibling kabi qo'shnidan foydalanish",
+    "id bilan global qidirish"
+   ]
+  },
+  {
+   "q": "<code>nextElementSibling</code>?",
+   "options": [
+    "Oldingi qo'shni",
+    "Birinchi bola",
+    "Keyingi qo'shni element",
+    "Ota"
+   ]
+  },
+  {
+   "q": "<code>classList.toggle('hidden')</code>?",
+   "options": [
+    "Bor bo'lsa olib tashlaydi, yo'q bo'lsa qo'shadi",
+    "Doim qo'shadi",
+    "Doim olib tashlaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "toggle 2 marta chaqirilsa?",
+   "options": [
+    "Ikki marta qo'shiladi",
+    "O'chadi",
+    "Xato",
+    "Asl holatga qaytadi"
+   ]
+  },
+  {
+   "q": "Bu usul HTML tuzilmasiga bog'liqmi?",
+   "options": [
+    "Faqat id ga",
+    "Ha, element tugmadan keyin turishi kerak",
+    "Yo'q",
+    "Faqat klassga"
+   ]
+  }
+ ],
+ "source_n": 483
+}

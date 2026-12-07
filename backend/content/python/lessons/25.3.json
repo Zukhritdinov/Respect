@@ -1,0 +1,74 @@
+{
+ "id": "25.3",
+ "topic": 25,
+ "title": "Enum — nomlangan doimiy qiymatlar",
+ "html": "<p>Buyurtma holati: <code>\"yangi\"</code>, <code>\"tolandi\"</code>... Kimdir <code>\"Yangi\"</code> yoki <code>\"tolandii\"</code> deb yozsa, xato jimgina ketadi. <b>Enum</b> — ruxsat etilgan qiymatlarning yopiq ro'yxati:</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Svetoforda faqat uch rang bor. \"Pushti\" degan rang yo'q — uni yoqib bo'lmaydi.</div>\n<pre><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum, auto\n\n\n<span class=\"k\">class</span> Holat(Enum):\n    YANGI = <span class=\"s\">\"yangi\"</span>\n    TOLANDI = <span class=\"s\">\"tolandi\"</span>\n    BEKOR = <span class=\"s\">\"bekor\"</span>\n\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> tugagan(self):\n        <span class=\"k\">return</span> self <span class=\"k\">is</span> <span class=\"k\">not</span> Holat.YANGI\n\n\n<span class=\"k\">class</span> Kun(Enum):\n    DU = auto()\n    SE = auto()\n\n\nh = Holat.TOLANDI\n<span class=\"t\">print</span>(h, h.name, h.value, h.tugagan)\n<span class=\"t\">print</span>(Holat(<span class=\"s\">\"bekor\"</span>), Holat[<span class=\"s\">\"YANGI\"</span>], [x.name <span class=\"k\">for</span> x <span class=\"k\">in</span> Holat], Kun.SE.value)\n<span class=\"t\">print</span>(h == <span class=\"s\">\"tolandi\"</span>, h <span class=\"k\">is</span> Holat(<span class=\"s\">\"tolandi\"</span>))\nHolat(<span class=\"s\">\"tolandii\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">class</span> Holat(Enum):</code></td><td>Nomlar KATTA harfda — doimiylar.</td></tr><tr><td>10</td><td><code><span class=\"k\">def</span> tugagan(self):</code></td><td>Enum'da metod va property ham bo'ladi.</td></tr><tr><td>15</td><td><code>DU = auto()</code></td><td><code>auto()</code> — qiymatni o'zi beradi: 1, 2, ...</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(Holat(<span class=\"s\">\"bekor\"</span>), Holat[<span class=\"s\">\"YANGI\"</span>], [x.name <span class=\"k\">for</span> x <span class=\"k\">in</span> Holat], Kun.SE.value)</code></td><td>Qiymatdan (bazadan kelgan matn) Enum olish; nomidan — kvadrat qavs bilan.</td></tr><tr><td>22</td><td><code><span class=\"t\">print</span>(h == <span class=\"s\">\"tolandi\"</span>, h <span class=\"k\">is</span> Holat(<span class=\"s\">\"tolandi\"</span>))</code></td><td>Oddiy Enum matnga <b>teng emas</b> — adashtirishdan himoya. Har a'zo yagona, shuning uchun <code>is</code> ishlaydi.</td></tr><tr><td>23</td><td><code>Holat(<span class=\"s\">\"tolandii\"</span>)</code></td><td>Noto'g'ri qiymat darrov xato berdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Holat.TOLANDI TOLANDI tolandi True\nHolat.BEKOR Holat.YANGI ['YANGI', 'TOLANDI', 'BEKOR'] 2\nFalse True\nTraceback (most recent call last):\n  ...\nValueError: 'tolandii' is not a valid Holat</pre></details>\n<h2>match bilan</h2>\n<pre><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n\n\n<span class=\"k\">class</span> Rang(Enum):\n    QIZIL = 1\n    SARIQ = 2\n    YASHIL = 3\n\n    <span class=\"k\">def</span> keyingi(self):\n        ranglar = <span class=\"t\">list</span>(Rang)\n        <span class=\"k\">return</span> ranglar[(ranglar.index(self) + 1) % <span class=\"t\">len</span>(ranglar)]\n\n\n<span class=\"k\">def</span> harakat(r: Rang) -&gt; <span class=\"t\">str</span>:\n    match r:\n        case Rang.QIZIL:\n            <span class=\"k\">return</span> <span class=\"s\">\"to'xta\"</span>\n        case Rang.SARIQ:\n            <span class=\"k\">return</span> <span class=\"s\">\"tayyorlan\"</span>\n        case Rang.YASHIL:\n            <span class=\"k\">return</span> <span class=\"s\">\"yur\"</span>\n\n\nr = Rang.QIZIL\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(4):\n    <span class=\"t\">print</span>(r.name, harakat(r), end=<span class=\"s\">\"; \"</span>)\n    r = r.keyingi()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>ranglar = <span class=\"t\">list</span>(Rang)</code></td><td>Enum bo'ylab yurish — e'lon qilingan tartibda.</td></tr><tr><td>15</td><td><code>match r:</code></td><td>Nuqtali nom — solishtirish. Hamma holat ko'rinib turibdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">QIZIL to'xta; SARIQ tayyorlan; YASHIL yur; QIZIL to'xta; </pre></details>\n<h2>StrEnum, IntEnum va Flag</h2>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> enum <span class=\"k\">import</span> Flag, IntEnum, StrEnum, auto\n\n\n<span class=\"k\">class</span> Rol(StrEnum):\n    ADMIN = auto()\n    MIJOZ = auto()\n\n\n<span class=\"k\">class</span> Daraja(IntEnum):\n    PAST = 1\n    YUQORI = 3\n\n\n<span class=\"k\">class</span> Ruxsat(Flag):\n    OQISH = auto()\n    YOZISH = auto()\n    OCHIRISH = auto()\n\n\n<span class=\"t\">print</span>(Rol.ADMIN == <span class=\"s\">\"admin\"</span>, json.dumps({<span class=\"s\">\"rol\"</span>: Rol.MIJOZ}), <span class=\"s\">f\"{Rol.ADMIN}\"</span>)\n<span class=\"t\">print</span>(Daraja.YUQORI &gt; Daraja.PAST, Daraja.PAST + 1, <span class=\"t\">sorted</span>([Daraja.YUQORI, Daraja.PAST])[0].name)\nr = Ruxsat.OQISH | Ruxsat.YOZISH\n<span class=\"t\">print</span>(Ruxsat.YOZISH <span class=\"k\">in</span> r, Ruxsat.OCHIRISH <span class=\"k\">in</span> r, r.value)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">class</span> Rol(StrEnum):</code></td><td><code>StrEnum</code> (3.11+) — matn ham, Enum ham: JSON va bazaga qulay. <code>auto()</code> kichik harfli nom beradi.</td></tr><tr><td>10</td><td><code><span class=\"k\">class</span> Daraja(IntEnum):</code></td><td><code>IntEnum</code> — son sifatida solishtiriladi va qo'shiladi.</td></tr><tr><td>15</td><td><code><span class=\"k\">class</span> Ruxsat(Flag):</code></td><td><code>Flag</code> — bir nechtasini birga saqlash: ruxsatlar, sozlamalar.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(Ruxsat.YOZISH <span class=\"k\">in</span> r, Ruxsat.OCHIRISH <span class=\"k\">in</span> r, r.value)</code></td><td>Qiymatlar 1, 2, 4 — ikkilik bitlar; <code>|</code> ularni birlashtiradi (3.4).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True {\"rol\": \"mijoz\"} admin\nTrue 2 PAST\nTrue False 3</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Enum — yopiq ro'yxat; xato qiymat darrov bilinadi.</li><li><code>Holat(\"qiymat\")</code>, <code>Holat[\"NOM\"]</code>, <code>.name</code>, <code>.value</code>.</li><li><code>StrEnum</code>/<code>IntEnum</code> — matn/son sifatida ham; <code>Flag</code> — birga bir nechta.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n<span class=\"k\">class</span> A(Enum):\n    X = 5\n<span class=\"t\">print</span>(A.X.value, A(5).name)</pre>"
+  },
+  {
+   "q": "Qiymatni o'zi beradigan funksiya?"
+  },
+  {
+   "q": "Matn sifatida ham ishlaydigan Enum (3.11+)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Holat(\"yoq\")</code>?",
+   "options": [
+    "Yangi a'zo",
+    "ValueError",
+    "KeyError",
+    "None"
+   ]
+  },
+  {
+   "q": "Oddiy Enum <code>== \"tolandi\"</code>?",
+   "options": [
+    "False",
+    "Xato",
+    "None",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>Holat[\"YANGI\"]</code> nima bo'yicha?",
+   "options": [
+    "Indeks",
+    "Qiymat",
+    "Nom",
+    "Tartib"
+   ]
+  },
+  {
+   "q": "Enum a'zolarini solishtirish?",
+   "options": [
+    "is yoki ==",
+    "Faqat .value",
+    "in",
+    "&lt; doim"
+   ]
+  },
+  {
+   "q": "<code>Flag</code> nimaga qulay?",
+   "options": [
+    "Matn",
+    "Sana",
+    "Saralash",
+    "Ruxsatlar to'plami"
+   ]
+  },
+  {
+   "q": "<code>IntEnum</code> a'zosi + 1?",
+   "options": [
+    "Son",
+    "None",
+    "Xato",
+    "Enum"
+   ]
+  }
+ ]
+}

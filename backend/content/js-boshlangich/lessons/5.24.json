@@ -1,0 +1,56 @@
+{
+ "id": "5.24",
+ "topic": 5,
+ "title": "Sikl kodini yozish bo'yicha maslahatlar",
+ "html": "<div class=\"theory\">\n<p>Murakkab masalani bosqichma-bosqich yeching: avval elementlarni shunchaki chiqaring, keyin shart qo'shing, keyin hisoblashni qo'shing. Har qadamdan keyin natijani tekshiring.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bosqichma-bosqich</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">10</span>, <span class=\"n\">20</span>, <span class=\"n\">30</span>];\n<span class=\"c\">// 1-qadam: elementlarni ko'ramiz</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  console.log(elem);\n}\n<span class=\"c\">// 2-qadam: birinchi raqamini olamiz</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  console.log(String(elem)[<span class=\"n\">0</span>]);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [10, 20, 30];\\n// 1-qadam: elementlarni ko&#x27;ramiz\\nfor (let elem of arr) {\\n  console.log(elem);\\n}\\n// 2-qadam: birinchi raqamini olamiz\\nfor (let elem of arr) {\\n  console.log(String(elem)[0]);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>[10, 20, 30, 40, 21, 32, 51]</code> massividan birinchi raqami 1 yoki 2 bo'lgan elementlar yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">10</span>, <span class=\"n\">20</span>, <span class=\"n\">30</span>, <span class=\"n\">40</span>, <span class=\"n\">21</span>, <span class=\"n\">32</span>, <span class=\"n\">51</span>];\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">let</span> first = String(elem)[<span class=\"n\">0</span>];      <span class=\"c\">// birinchi raqam</span>\n  <span class=\"k\">if</span> (first === <span class=\"s\">'1'</span> || first === <span class=\"s\">'2'</span>) {\n    sum += elem;\n  }\n}\nconsole.log(sum);  <span class=\"c\">// 10 + 20 + 21 = 51</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [10, 20, 30, 40, 21, 32, 51];\\nlet sum = 0;\\nfor (let elem of arr) {\\n  let first = String(elem)[0];      // birinchi raqam\\n  if (first === &#x27;1&#x27; || first === &#x27;2&#x27;) {\\n    sum += elem;\\n  }\\n}\\nconsole.log(sum);  // 10 + 20 + 21 = 51&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Murakkab sikl masalasini qanday yechish tavsiya etiladi?",
+   "options": [
+    "Sikl ishlatmasdan",
+    "Bosqichma-bosqich: chiqarish, shart, hisob",
+    "Faqat while bilan",
+    "Birdaniga hammasini yozib"
+   ]
+  },
+  {
+   "q": "[10, 20, 30, 21, 51] dan birinchi raqami 1 yoki 2 bo'lganlar yig'indisi?",
+   "options": [
+    "30",
+    "102",
+    "51",
+    "81"
+   ]
+  },
+  {
+   "q": "Elementning birinchi raqami qanday olinadi?",
+   "options": [
+    "<code>elem / 10</code>",
+    "<code>elem % 10</code>",
+    "<code>elem[0]</code>",
+    "<code>String(elem)[0]</code>"
+   ]
+  },
+  {
+   "q": "<code>String(elem)[0] === '1'</code> da nega '1' qo'shtirnoqda?",
+   "options": [
+    "Qoida shunday",
+    "Belgi satr bo'lgani uchun",
+    "Xato",
+    "1 son bo'lmagani uchun"
+   ]
+  },
+  {
+   "q": "Har qadamdan keyin nima qilish kerak?",
+   "options": [
+    "Kodni o'chirish",
+    "Natijani tekshirish",
+    "Hech narsa",
+    "Brauzerni yangilash xolos"
+   ]
+  }
+ ],
+ "source_n": 165
+}

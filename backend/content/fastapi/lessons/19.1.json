@@ -1,0 +1,62 @@
+{
+ "id": "19.1",
+ "topic": 19,
+ "title": "Qaytish turi: javobni filtrlash",
+ "html": "<p>Hozirgacha biz faqat <b>kiruvchi</b> ma'lumotni tekshirdik. Lekin <b>chiquvchi</b> ma'lumot ham muhim. 11.3-darsda parolni javobga qo'shmaslik uchun lug'atni qo'lda yasagan edik. Bu xatoga moyil: bir kun kimdir <code>return f</code> deb yozib qo'yadi va parol hammaga ochiladi. FastAPI'da javob shaklini <b>funksiyaning qaytish turi</b> bilan belgilash mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> RoyxatKirish(BaseModel):\n    login: <span class=\"t\">str</span>\n    parol: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Foydalanuvchi(BaseModel):\n    login: <span class=\"t\">str</span>\n\n\n@app.post(<span class=\"s\">\"/royxat\"</span>)\n<span class=\"k\">def</span> royxat(f: RoyxatKirish) -&gt; Foydalanuvchi:\n    <span class=\"k\">return</span> f</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">class</span> RoyxatKirish(BaseModel):</code></td><td>Kirish modeli — mijoz nima yuboradi: login va parol.</td></tr><tr><td>12</td><td><code><span class=\"k\">class</span> Foydalanuvchi(BaseModel):</code></td><td>Chiqish modeli — mijozga nima qaytadi: faqat login.</td></tr><tr><td>16</td><td><code>@app.post(<span class=\"s\">\"/royxat\"</span>)</code></td><td><code>-&gt; Foydalanuvchi</code> — qaytish turi. FastAPI javobni shu model orqali o'tkazadi.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> royxat(f: RoyxatKirish) -&gt; Foydalanuvchi:</code></td><td>Biz parolli obyektning o'zini qaytardik, lekin javobda parol yo'q — chiqish modelida bunday maydon yo'qligi uchun u filtrlab tashlandi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /royxat\n  body: {\"login\": \"aziz\", \"parol\": \"maxfiy123\"}\n← 200\n{\"login\": \"aziz\"}</pre></details>\n<p>Qaytish turi uch ish qiladi: <b>filtrlaydi</b> (modelda yo'q maydonlarni olib tashlaydi), <b>tekshiradi</b> (javob modelga mos kelmasa — server xatosi, 19.3-dars) va <b>hujjatlaydi</b> (<code>/docs</code> da javob sxemasi ko'rinadi).</p>\n<h2>response_model parametri</h2>\n<p>Ba'zan funksiya lug'at yoki boshqa tur qaytaradi va qaytish turini model qilib yozish noto'g'ri bo'ladi (muharrir \"lug'at <code>Foydalanuvchi</code> emas\" deb ogohlantiradi). Bunday holatda model dekoratorga <code>response_model=</code> bilan beriladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Any\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Foydalanuvchi(BaseModel):\n    login: <span class=\"t\">str</span>\n\n\nBAZA = {<span class=\"s\">\"aziz\"</span>: {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol_xeshi\"</span>: <span class=\"s\">\"a1b2c3\"</span>, <span class=\"s\">\"admin\"</span>: <span class=\"k\">False</span>}}\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchilar/{login}\"</span>, response_model=Foydalanuvchi)\n<span class=\"k\">def</span> olish(login: <span class=\"t\">str</span>) -&gt; Any:\n    <span class=\"k\">return</span> BAZA[login]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code></code></td><td>\"Baza\"dagi yozuvda maxfiy maydonlar ham bor: parol xeshi va admin belgisi.</td></tr><tr><td>15</td><td><code></code></td><td><code>response_model=</code> qaytish turidan ustun turadi: javob shu model bo'yicha filtrlanadi.</td></tr><tr><td>16</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchilar/{login}\"</span>, response_model=Foydalanuvchi)</code></td><td><code>-&gt; Any</code> — muharrirga \"bu yerda istalgan narsa qaytishi mumkin\" deymiz; filtrlashni <code>response_model</code> bajaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /foydalanuvchilar/aziz\n← 200\n{\"login\": \"aziz\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ikkalasi berilsa, <code>response_model</code> ustun. Qoida: model qaytarsangiz — qaytish turi; lug'at yoki baza obyekti qaytarsangiz — <code>response_model=</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"19.2\"><div class=\"card\"><b>🧪 Simulyator:</b> kiruvchi JSON → javob\n<textarea id=\"r2b\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"rm1()\">{\"username\": \"ali\", \"password\": \"maxfiy123\", \"email\": \"ali@example.com\", \"full_name\": \"Ali Valiyev\"}</textarea>\n<label><input type=\"radio\" name=\"r2m\" value=\"out\" checked onchange=\"rm1()\"> response_model=UserOut (filtr)</label> <label><input type=\"radio\" name=\"r2m\" value=\"in\" onchange=\"rm1()\"> -> UserIn (filtrsiz)</label>\n<pre id=\"r2o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Qaytish turi (<code>-&gt; Model</code>) yoki <code>response_model=Model</code> — javob shakli.</li><li>Modelda yo'q maydonlar (parol, xesh) javobdan avtomatik olib tashlanadi.</li><li>Kirish va chiqish uchun alohida modellar — xavfsiz amaliyot.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Javob modelini dekoratorda beradigan parametr nomi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> O(BaseModel):\n    a: <span class=\"t\">int</span>\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f() -&gt; O: <span class=\"k\">return</span> {<span class=\"s\">\"a\"</span>: 1, <span class=\"s\">\"b\"</span>: 2}\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaytish turi <code>-&gt; Foydalanuvchi</code> (faqat login) va parolli obyekt qaytarildi — javobda?",
+   "options": [
+    "Login va parol",
+    "422",
+    "500",
+    "Faqat login"
+   ]
+  },
+  {
+   "q": "Qaytish turining uchta vazifasi?",
+   "options": [
+    "Faqat hujjat",
+    "Tezlashtirish, siqish, keshlash",
+    "Faqat tekshirish",
+    "Filtrlash, tekshirish, hujjatlash"
+   ]
+  },
+  {
+   "q": "Ikkalasi berilsa (<code>-&gt; A</code> va <code>response_model=B</code>), qaysi ishlatiladi?",
+   "options": [
+    "Ikkalasi",
+    "Qaytish turi (A)",
+    "response_model (B)",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Nega kirish va chiqish modellari alohida?",
+   "options": [
+    "Majburiy sintaksis",
+    "Tezlik uchun",
+    "Maxfiy maydonlar javobga tushmasligi uchun",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Funksiya baza yozuvini (lug'at) qaytarsa, qaysi usul qulay?",
+   "options": [
+    "<code>response_model=Model</code> va <code>-&gt; Any</code>",
+    "<code>-&gt; dict</code>",
+    "<code>-&gt; Model</code>",
+    "Hech qaysi"
+   ]
+  }
+ ]
+}

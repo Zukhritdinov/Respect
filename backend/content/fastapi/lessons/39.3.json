@@ -1,0 +1,62 @@
+{
+ "id": "39.3",
+ "topic": 39,
+ "title": "JWT cheklovlari: bekor qilish va eskirgan ma'lumot, mavzu xulosasi",
+ "html": "<p>JWT'ning afzalligi — server tokenni <b>bazaga murojaatsiz</b> tekshiradi: imzo va muddat yetarli. Lekin shu afzallikning teskari tomoni bor: berilgan tokenni muddati tugamaguncha \"qaytarib olish\" qiyin. Foydalanuvchi \"chiqish\" tugmasini bossa ham, token o'g'irlangan bo'lsa ham, u <code>exp</code> gacha amal qiladi. Uchta amaliy yechim:</p>\n<ul><li><b>Qisqa muddat</b> (15–30 daqiqa) + uzoq muddatli <b>refresh token</b> — yangi kirish tokenini olish uchun. Refresh token bazada saqlanadi va uni bekor qilish mumkin.</li><li><b>Qora ro'yxat</b>: har tokenga noyob <code>jti</code> (JWT ID) beriladi; chiqishda u ro'yxatga yoziladi va tekshiruvda qaraladi.</li><li><b>Versiya raqami</b>: foydalanuvchida <code>token_versiya</code> maydoni; parol almashtirilganda u oshiriladi va eski versiyali tokenlar rad etiladi.</li></ul>\n<p>Qora ro'yxatning oddiy ko'rinishi (haqiqiy loyihada ro'yxat Redis yoki bazada, muddati o'tgan yozuvlar o'chirilib turiladi):</p>\n<pre><span class=\"k\">import</span> secrets\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timedelta, timezone\n\n<span class=\"k\">import</span> jwt\n\nKALIT = <span class=\"s\">\"bu-faqat-misol-uchun-kalit-32-baytdan-uzun\"</span>\nQORA_ROYXAT: <span class=\"t\">set</span>[<span class=\"t\">str</span>] = <span class=\"t\">set</span>()\n\n\n<span class=\"k\">def</span> token_yarat(login: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    yuk = {<span class=\"s\">\"sub\"</span>: login, <span class=\"s\">\"jti\"</span>: secrets.token_hex(8), <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) + timedelta(minutes=30)}\n    <span class=\"k\">return</span> jwt.encode(yuk, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>)\n\n\n<span class=\"k\">def</span> tekshir(token: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span> | <span class=\"k\">None</span>:\n    <span class=\"k\">try</span>:\n        yuk = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"exp\"</span>, <span class=\"s\">\"sub\"</span>, <span class=\"s\">\"jti\"</span>]})\n    <span class=\"k\">except</span> jwt.InvalidTokenError:\n        <span class=\"k\">return</span> <span class=\"k\">None</span>\n    <span class=\"k\">if</span> yuk[<span class=\"s\">\"jti\"</span>] <span class=\"k\">in</span> QORA_ROYXAT:\n        <span class=\"k\">return</span> <span class=\"k\">None</span>\n    <span class=\"k\">return</span> yuk[<span class=\"s\">\"sub\"</span>]\n\n\n<span class=\"k\">def</span> chiqish(token: <span class=\"t\">str</span>) -&gt; <span class=\"k\">None</span>:\n    yuk = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>])\n    QORA_ROYXAT.add(yuk[<span class=\"s\">\"jti\"</span>])\n\n\nt = token_yarat(<span class=\"s\">\"aziz\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"chiqishdan oldin:\"</span>, tekshir(t))\nchiqish(t)\n<span class=\"t\">print</span>(<span class=\"s\">\"chiqishdan keyin:\"</span>, tekshir(t))\n<span class=\"t\">print</span>(<span class=\"s\">\"yangi kirish:\"</span>, tekshir(token_yarat(<span class=\"s\">\"aziz\"</span>)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>yuk = {<span class=\"s\">\"sub\"</span>: login, <span class=\"s\">\"jti\"</span>: secrets.token_hex(8), <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) + timedelta(minutes=30)}</code></td><td><code>jti</code> — har token uchun noyob identifikator. Ikki marta kirsangiz, ikki xil <code>jti</code> bo'ladi.</td></tr><tr><td>20</td><td><code><span class=\"k\">if</span> yuk[<span class=\"s\">\"jti\"</span>] <span class=\"k\">in</span> QORA_ROYXAT:</code></td><td>Imzo va muddat to'g'ri bo'lsa ham, qora ro'yxatdagi token rad etiladi.</td></tr><tr><td>26</td><td><code>yuk = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>])</code></td><td>Chiqish — tokenning <code>jti</code> sini ro'yxatga yozish. Faqat shu token bekor bo'ladi, boshqa qurilmalardagi kirishlar saqlanadi.</td></tr><tr><td>34</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"yangi kirish:\"</span>, tekshir(token_yarat(<span class=\"s\">\"aziz\"</span>)))</code></td><td>Yangi kirishda yangi <code>jti</code> — u qora ro'yxatda yo'q, token ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">chiqishdan oldin: aziz\nchiqishdan keyin: None\nyangi kirish: aziz</pre></details>\n<p>Ikkinchi cheklov — <b>eskirgan ma'lumot</b>. Tokenga <code>rol: admin</code> yozsangiz va keyin foydalanuvchini adminlikdan olsangiz, eski token hali ham \"admin\" deydi. Shuning uchun ruxsatlarni tokendan emas, bazadan (yoki qisqa muddatli tokendan) oling — 39.2-darsda <code>joriy_foydalanuvchi</code> bazani shu sababli ham tekshiradi.</p>\n<h2>Mavzu xulosasi (36–39-mavzular)</h2>\n<table><thead><tr><th>Qism</th><th>Vosita</th><th>Muhim qoida</th></tr></thead><tbody><tr><td>Login</td><td><code>OAuth2PasswordRequestForm</code></td><td>Forma, <code>username</code>/<code>password</code></td></tr><tr><td>Parol</td><td><code>pwdlib</code> (Argon2)</td><td>Faqat xesh saqlanadi</td></tr><tr><td>Token yaratish</td><td><code>jwt.encode({\"sub\", \"exp\"})</code></td><td>Qisqa muddat, UTC</td></tr><tr><td>Token olish</td><td><code>OAuth2PasswordBearer</code></td><td><code>Authorization: Bearer ...</code></td></tr><tr><td>Token tekshirish</td><td><code>jwt.decode(..., algorithms=[...], options={\"require\": [...]})</code></td><td>Har xato — 401</td></tr><tr><td>Kalit</td><td><code>pydantic-settings</code>, muhit o'zgaruvchisi</td><td>≥ 32 bayt, kodda emas</td></tr><tr><td>Bekor qilish</td><td>refresh token, <code>jti</code> qora ro'yxati</td><td>JWT o'zi bekor bo'lmaydi</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>JWT muddati tugaguncha amal qiladi — bekor qilish uchun qisqa muddat, refresh token yoki <code>jti</code> qora ro'yxati.</li><li>Tokendagi ma'lumot eskirishi mumkin — ruxsatlarni bazadan tekshiring.</li><li>Keyingi mavzu: middleware — har bir so'rov uchun umumiy ishlov.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Har bir JWT uchun noyob identifikator kaliti?"
+  },
+  {
+   "q": "Qisqa muddatli kirish tokenini yangilash uchun ishlatiladigan uzoq muddatli token qanday ataladi? (inglizcha, ikki so'z)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JWT'ni muddatidan oldin bekor qilish?",
+   "options": [
+    "jwt.revoke()",
+    "Kalitni o'chirish bilan har doim",
+    "Imkonsiz va keraksiz",
+    "Faqat qo'shimcha mexanizm bilan (qora ro'yxat, versiya)"
+   ]
+  },
+  {
+   "q": "Tokendagi <code>rol</code> eskirishi mumkinmi?",
+   "options": [
+    "Faqat exp bilan",
+    "Ha — rol o'zgarsa ham token eski rolni saqlaydi",
+    "Faqat HS256 da",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Kirish tokeni muddati odatda?",
+   "options": [
+    "1 soniya",
+    "Muddatsiz",
+    "1 yil",
+    "15–30 daqiqa"
+   ]
+  },
+  {
+   "q": "<code>jti</code> qora ro'yxati chiqishda nimani bekor qiladi?",
+   "options": [
+    "Parolni",
+    "Hisobni",
+    "Barcha tokenlarni",
+    "Faqat o'sha tokenni"
+   ]
+  },
+  {
+   "q": "JWT'ning asosiy afzalligi?",
+   "options": [
+    "Shifrlangan",
+    "Bekor qilish oson",
+    "Qisqa",
+    "Bazaga murojaatsiz tekshiriladi"
+   ]
+  }
+ ]
+}

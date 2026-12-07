@@ -1,0 +1,56 @@
+{
+ "id": "18.3",
+ "topic": 18,
+ "title": "Elementlarni tashlab o'tish",
+ "html": "<div class=\"theory\"><p>Keraksiz elementni tashlab o'tish uchun vergul qoldiriladi: <code>let [, b, , d] = arr;</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Faqat kerakli elementlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">2025</span>, <span class=\"n\">12</span>, <span class=\"n\">31</span>];\n<span class=\"k\">let</span> [, month, day] = arr;   <span class=\"c\">// yilni tashlaymiz</span>\nconsole.log(month, day);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [2025, 12, 31];\\nlet [, month, day] = arr;   // yilni tashlaymiz\\nconsole.log(month, day);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>['a', 'b', 'c', 'd']</code> massividan faqat ikkinchi va to'rtinchi elementlarni oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> [, second, , fourth] = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>, <span class=\"s\">'d'</span>];\nconsole.log(second, fourth);  <span class=\"c\">// 'b' 'd'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let [, second, , fourth] = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;];\\nconsole.log(second, fourth);  // &#x27;b&#x27; &#x27;d&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Keraksiz elementni qanday tashlab o'tish kerak?",
+   "options": [
+    "<code>skip</code> so'zi",
+    "Vergul qoldirish: <code>let [, b] = arr</code>",
+    "Iloji yo'q",
+    "<code>null</code> yozish"
+   ]
+  },
+  {
+   "q": "<code>let [, month, day] = [2025, 12, 31];</code> — month?",
+   "options": [
+    "31",
+    "2025",
+    "<code>undefined</code>",
+    "12"
+   ]
+  },
+  {
+   "q": "<code>let [, s, , f] = ['a', 'b', 'c', 'd'];</code> — s va f?",
+   "options": [
+    "<code>'b'</code> va <code>'c'</code>",
+    "<code>'a'</code> va <code>'d'</code>",
+    "<code>'b'</code> va <code>'d'</code>",
+    "<code>'a'</code> va <code>'c'</code>"
+   ]
+  },
+  {
+   "q": "<code>let [, , c] = [1, 2, 3];</code> — c?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "<code>let [a, , c] = [1, 2];</code> — c?",
+   "options": [
+    "<code>undefined</code>",
+    "Xato",
+    "2",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 300
+}

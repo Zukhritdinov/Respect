@@ -1,0 +1,74 @@
+{
+ "id": "18.3",
+ "topic": 18,
+ "title": "pip va virtual muhit (venv)",
+ "html": "<p>Standart kutubxonada yo'q narsalar (FastAPI, aiogram, requests) <b>PyPI</b> omborida. Ularni <code>pip</code> o'rnatadi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Har loyihaga alohida <b>quti</b>: bu qutida Django 4, unisida Django 5. Qutilar bir-biriga aralashmaydi. Virtual muhit — shu quti.</div>\n<ol><li>Loyiha papkasida muhit yarating (bir marta).</li><li>Uni faollashtiring (har safar terminal ochganda).</li><li>Paketlarni o'rnating.</li><li>Ro'yxatini <code>requirements.txt</code> ga yozing.</li></ol>\n<pre class=\"shell\">mkdir loyiha\ncd loyiha\npython -m venv .venv\n.venv\\Scripts\\Activate.ps1</pre>\n<p>Faollashganini qator boshidagi <code>(.venv)</code> dan bilasiz. Linux/macOS'da: <code>source .venv/bin/activate</code>.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> PowerShell \"running scripts is disabled\" desa, bir marta: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. Bu faqat sizning hisobingizga ta'sir qiladi.</div>\n<pre class=\"shell\">pip install requests\npip install \"fastapi&gt;=0.115\"\npip list\npip show requests\npip uninstall requests</pre>\n<table><thead><tr><th>Buyruq</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>pip install paket</code></td><td>O'rnatish</td></tr><tr><td><code>pip install -U paket</code></td><td>Yangilash</td></tr><tr><td><code>pip list</code></td><td>O'rnatilganlar</td></tr><tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Aniq versiyalari bilan ro'yxat</td></tr><tr><td><code>pip install -r requirements.txt</code></td><td>Ro'yxatdan o'rnatish (boshqa kompyuterda)</td></tr></tbody></table>\n<h2>Muhitdamizmi? Dastur ichidan tekshirish</h2>\n<pre><span class=\"k\">import</span> importlib.util\n<span class=\"k\">import</span> sys\n\n<span class=\"t\">print</span>(sys.prefix != sys.base_prefix)\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> [<span class=\"s\">\"json\"</span>, <span class=\"s\">\"yoq_paket_123\"</span>]:\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"bor\"</span> <span class=\"k\">if</span> importlib.util.find_spec(nom) <span class=\"k\">else</span> <span class=\"s\">\"yo'q\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">print</span>(sys.prefix != sys.base_prefix)</code></td><td>Virtual muhitda bu ikki yo'l har xil bo'ladi (kursning o'zi ham muhit ichida tekshirilgan — <code>True</code>).</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(nom, <span class=\"s\">\"bor\"</span> <span class=\"k\">if</span> importlib.util.find_spec(nom) <span class=\"k\">else</span> <span class=\"s\">\"yo'q\"</span>)</code></td><td>Modul bor-yo'qligini import qilmasdan tekshirish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\njson bor\nyoq_paket_123 yo'q</pre></details>\n<ul><li><code>.venv</code> papkasini git'ga <b>qo'shmang</b> (<code>.gitignore</code> ga yozing) — uni <code>requirements.txt</code> dan qayta tiklasa bo'ladi.</li><li>VS Code: <code>Ctrl+Shift+P</code> → \"Python: Select Interpreter\" → <code>.venv</code>. PyCharm muhitni odatda o'zi topadi.</li><li>Noma'lum paketni o'rnatishdan oldin nomini tekshiring: zararli paketlar mashhur nomga o'xshatib qo'yiladi (<code>reqeusts</code>).</li></ul>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har loyihaga <code>python -m venv .venv</code> va faollashtirish.</li><li><code>pip install</code>, <code>pip freeze &gt; requirements.txt</code>, <code>pip install -r</code>.</li><li><code>.venv</code> git'ga qo'shilmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Virtual muhit yaratish buyrug'i (papka nomi <code>.venv</code>)?"
+  },
+  {
+   "q": "<code>requests</code> paketini o'rnatish?"
+  },
+  {
+   "q": "Ro'yxatdan o'rnatish: <code>pip install ____ requirements.txt</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Virtual muhit nima uchun?",
+   "options": [
+    "Loyihalar paketlari aralashmasin",
+    "Majburiy emas, foydasiz",
+    "Tezlik",
+    "Internet uchun"
+   ]
+  },
+  {
+   "q": "Muhit faolligini qayerdan bilasiz?",
+   "options": [
+    "(.venv) yozuvidan",
+    "Ovozidan",
+    "Bilib bo'lmaydi",
+    "Rangidan"
+   ]
+  },
+  {
+   "q": "<code>.venv</code> ni git'ga?",
+   "options": [
+    "Qo'shilmaydi",
+    "Majburiy",
+    "Farqi yo'q",
+    "Qo'shiladi"
+   ]
+  },
+  {
+   "q": "<code>pip freeze</code> nima chiqaradi?",
+   "options": [
+    "Xatolar",
+    "Paketlar aniq versiyasi bilan",
+    "Kod",
+    "Faqat nomlar"
+   ]
+  },
+  {
+   "q": "Paketlar qayerdan keladi?",
+   "options": [
+    "Google",
+    "GitHub majburiy",
+    "PyPI",
+    "Windows"
+   ]
+  },
+  {
+   "q": "Boshqa kompyuterda paketlarni tiklash?",
+   "options": [
+    "papkani ko'chirish",
+    "pip restore",
+    "qo'lda yozish",
+    "pip install -r requirements.txt"
+   ]
+  }
+ ]
+}

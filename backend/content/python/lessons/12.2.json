@@ -1,0 +1,86 @@
+{
+ "id": "12.2",
+ "topic": 12,
+ "title": "Lug'at, to'plam va generator ifodalari",
+ "html": "<h2>Dict comprehension</h2>\n<pre>mevalar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"uzum\"</span>]\n<span class=\"t\">print</span>({m: <span class=\"t\">len</span>(m) <span class=\"k\">for</span> m <span class=\"k\">in</span> mevalar})\nnarxlar = {<span class=\"s\">\"non\"</span>: 4000, <span class=\"s\">\"sut\"</span>: 12000, <span class=\"s\">\"choy\"</span>: 25000}\n<span class=\"t\">print</span>({k: v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> narxlar.items() <span class=\"k\">if</span> v &gt; 10000})\n<span class=\"t\">print</span>({k: v * 90 // 100 <span class=\"k\">for</span> k, v <span class=\"k\">in</span> narxlar.items()})\n<span class=\"t\">print</span>({v: k <span class=\"k\">for</span> k, v <span class=\"k\">in</span> {<span class=\"s\">\"uz\"</span>: <span class=\"s\">\"O'zbek\"</span>, <span class=\"s\">\"ru\"</span>: <span class=\"s\">\"Rus\"</span>}.items()})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>({m: <span class=\"t\">len</span>(m) <span class=\"k\">for</span> m <span class=\"k\">in</span> mevalar})</code></td><td>Jingalak qavs va <code>kalit: qiymat</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>({k: v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> narxlar.items() <span class=\"k\">if</span> v &gt; 10000})</code></td><td>Lug'atni elakdan o'tkazish — <code>items()</code> bilan juftlab.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>({k: v * 90 // 100 <span class=\"k\">for</span> k, v <span class=\"k\">in</span> narxlar.items()})</code></td><td>Hamma narxga 10% chegirma: kalit o'sha, qiymat yangi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>({v: k <span class=\"k\">for</span> k, v <span class=\"k\">in</span> {<span class=\"s\">\"uz\"</span>: <span class=\"s\">\"O'zbek\"</span>, <span class=\"s\">\"ru\"</span>: <span class=\"s\">\"Rus\"</span>}.items()})</code></td><td>Kalit va qiymatni almashtirish. Qiymatlar takrorlansa, oxirgisi qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'olma': 4, 'anor': 4, 'uzum': 4}\n{'sut': 12000, 'choy': 25000}\n{'non': 3600, 'sut': 10800, 'choy': 22500}\n{\"O'zbek\": 'uz', 'Rus': 'ru'}</pre></details>\n<h2>Set comprehension</h2>\n<pre>sozlar = [<span class=\"s\">\"Olma\"</span>, <span class=\"s\">\"olma\"</span>, <span class=\"s\">\"NOK\"</span>, <span class=\"s\">\"nok\"</span>, <span class=\"s\">\"uzum\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>({s.lower() <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar}))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>({<span class=\"t\">len</span>(s) <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar}))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>({s.lower() <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar}))</code></td><td>Ikki nuqta yo'q — demak to'plam: takrorlar o'zi yo'qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['nok', 'olma', 'uzum']\n[3, 4]</pre></details>\n<h2>Generator ifodasi</h2>\n<p>Kvadrat qavs o'rniga <b>dumaloq</b> qavs yozilsa, ro'yxat yasalmaydi: qiymatlar <b>so'ralganda</b> bittadan hisoblanadi. Natija darrov <code>sum</code>, <code>max</code>, <code>any</code>ga berilsa, qulay va xotira sarflamaydi:</p>\n<pre><span class=\"k\">import</span> sys\n\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(x * x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 4)), <span class=\"t\">max</span>(<span class=\"t\">len</span>(s) <span class=\"k\">for</span> s <span class=\"k\">in</span> [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>]))\nballar = [45, 92, 67]\n<span class=\"t\">print</span>(<span class=\"t\">any</span>(b &lt; 50 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar), <span class=\"t\">all</span>(b &gt;= 40 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar))\nroyxat = [x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(1_000_000)]\ngenerator = (x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(1_000_000))\n<span class=\"t\">print</span>(sys.getsizeof(royxat) &gt; 1000 * sys.getsizeof(generator))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sum</span>(x * x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 4)), <span class=\"t\">max</span>(<span class=\"t\">len</span>(s) <span class=\"k\">for</span> s <span class=\"k\">in</span> [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>]))</code></td><td>Funksiyaning yagona argumenti bo'lsa, ortiqcha qavs kerak emas.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">any</span>(b &lt; 50 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar), <span class=\"t\">all</span>(b &gt;= 40 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar))</code></td><td><code>any</code> — kamida bittasi; <code>all</code> — hammasi. Javob aniq bo'lishi bilan <b>to'xtaydi</b>, qolganini hisoblamaydi.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(sys.getsizeof(royxat) &gt; 1000 * sys.getsizeof(generator))</code></td><td>Million elementli ro'yxat xotirada turibdi, generator esa faqat \"qanday hisoblash\"ni biladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">14 4\nTrue True\nTrue</pre></details>\n<p class=\"ex-title\">🧪 Generator bir martalik</p>\n<pre>g = (x * 2 <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(3))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(g))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(g))\n<span class=\"t\">print</span>(<span class=\"t\">tuple</span>(x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"s\">\"ab\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(g))</code></td><td>Birinchi o'qishda hamma qiymatlar olindi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(g))</code></td><td>Ikkinchisida bo'sh: generator tugagan. Qayta kerak bo'lsa — ro'yxat yasang.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">tuple</span>(x <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"s\">\"ab\"</span>))</code></td><td><code>(x for x in ...)</code> tuple emas, generator. Tuple kerak bo'lsa — <code>tuple(...)</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 2, 4]\n[]\n('a', 'b')</pre></details>\n<h2>Bir marta hisoblab, ikki marta ishlatish</h2>\n<pre>kirish = [<span class=\"s\">\" 12 \"</span>, <span class=\"s\">\"\"</span>, <span class=\"s\">\" abc\"</span>, <span class=\"s\">\"7\"</span>]\n<span class=\"t\">print</span>([<span class=\"t\">int</span>(s) <span class=\"k\">for</span> x <span class=\"k\">in</span> kirish <span class=\"k\">if</span> (s := x.strip()).isdigit()])\nsozlar = [<span class=\"s\">\"kitob\"</span>, <span class=\"s\">\"daftar\"</span>, <span class=\"s\">\"kitob\"</span>, <span class=\"s\">\"ruchka\"</span>, <span class=\"s\">\"kitob\"</span>]\n<span class=\"t\">print</span>({s: sozlar.count(s) <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>([<span class=\"t\">int</span>(s) <span class=\"k\">for</span> x <span class=\"k\">in</span> kirish <span class=\"k\">if</span> (s := x.strip()).isdigit()])</code></td><td><code>:=</code> (7.2) tozalangan matnni <code>s</code> ga oladi; uni ham shartda, ham natijada ishlatdik.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>({s: sozlar.count(s) <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar})</code></td><td>Qisqa sanash. Lekin har so'z uchun ro'yxat <b>qayta</b> o'qiladi — uzun matnda 11.3 dagi usul ancha tez.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[12, 7]\n{'kitob': 3, 'daftar': 1, 'ruchka': 1}</pre></details>\n<table><thead><tr><th>Yozilishi</th><th>Natija</th></tr></thead><tbody><tr><td><code>[x for x in a]</code></td><td>Ro'yxat</td></tr><tr><td><code>{x for x in a}</code></td><td>To'plam</td></tr><tr><td><code>{k: v for k, v in a}</code></td><td>Lug'at</td></tr><tr><td><code>(x for x in a)</code></td><td>Generator (dangasa, bir martalik)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>{k: v for ...}</code> — lug'at, <code>{x for ...}</code> — to'plam.</li><li><code>(x for ...)</code> — generator: xotira tejaydi, bir martalik.</li><li><code>any</code>/<code>all</code>/<code>sum</code>/<code>max</code> ga generator bering.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print({x: x * x for x in [1, 2]})</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(sum(x for x in range(5) if x % 2 == 0))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(any(x &gt; 5 for x in [1, 9]))</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">g = (x <span class=\"k\">for</span> x <span class=\"k\">in</span> [1, 2])\n<span class=\"t\">list</span>(g)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(g))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{x for x in [1, 1, 2]}</code>?",
+   "options": [
+    "[1, 2]",
+    "{1: 1}",
+    "{1, 2}",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>(x for x in a)</code> turi?",
+   "options": [
+    "generator",
+    "list",
+    "tuple",
+    "set"
+   ]
+  },
+  {
+   "q": "Generatorni ikki marta o'qish?",
+   "options": [
+    "Ikkinchisi bo'sh",
+    "Teskari",
+    "Xato",
+    "Bir xil"
+   ]
+  },
+  {
+   "q": "Generator foydasi?",
+   "options": [
+    "Tartib",
+    "Qayta o'qish",
+    "Indeks",
+    "Xotira tejaydi"
+   ]
+  },
+  {
+   "q": "<code>all([])</code>?",
+   "options": [
+    "True",
+    "None",
+    "False",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>any([])</code>?",
+   "options": [
+    "False",
+    "True",
+    "Xato",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>{v: k for k, v in d.items()}</code> takror qiymatda?",
+   "options": [
+    "Ro'yxat bo'ladi",
+    "Xato",
+    "Oxirgisi qoladi",
+    "Birinchisi"
+   ]
+  }
+ ]
+}

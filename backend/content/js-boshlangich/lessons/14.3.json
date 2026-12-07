@@ -1,0 +1,56 @@
+{
+ "id": "14.3",
+ "topic": 14,
+ "title": "Rekursiya bilan massiv yig'indisi",
+ "html": "<div class=\"theory\"><p>Massiv yig'indisi = birinchi element + qolgan elementlar yig'indisi. Bo'sh massiv yig'indisi — 0 (to'xtash sharti).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Rekursiv yig'indi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getSum(arr) {\n  <span class=\"k\">if</span> (arr.length === <span class=\"n\">0</span>) {\n    <span class=\"k\">return</span> <span class=\"n\">0</span>;                       <span class=\"c\">// to'xtash sharti</span>\n  }\n  <span class=\"k\">return</span> arr[<span class=\"n\">0</span>] + getSum(arr.slice(<span class=\"n\">1</span>));   <span class=\"c\">// bosh + qolgani</span>\n}\nconsole.log(getSum([<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>]));   <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getSum(arr) {\\n  if (arr.length === 0) {\\n    return 0;                       // to&#x27;xtash sharti\\n  }\\n  return arr[0] + getSum(arr.slice(1));   // bosh + qolgani\\n}\\nconsole.log(getSum([1, 2, 3, 4, 5]));   // 15&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Rekursiya bilan sonning faktorialini hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> fact(n) {\n  <span class=\"k\">if</span> (n &lt;= <span class=\"n\">1</span>) <span class=\"k\">return</span> <span class=\"n\">1</span>;\n  <span class=\"k\">return</span> n * fact(n - <span class=\"n\">1</span>);\n}\nconsole.log(fact(<span class=\"n\">5</span>));   <span class=\"c\">// 120</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function fact(n) {\\n  if (n &lt;= 1) return 1;\\n  return n * fact(n - 1);\\n}\\nconsole.log(fact(5));   // 120&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Rekursiv massiv yig'indisi g'oyasi?",
+   "options": [
+    "Birinchi element + qolganlar yig'indisi",
+    "Faqat juftlarni qo'shish",
+    "Elementlarni tartiblash",
+    "Oxirgi element × uzunlik"
+   ]
+  },
+  {
+   "q": "To'xtash sharti?",
+   "options": [
+    "Birinchi element 0 bo'lsa",
+    "Uzunlik 10 bo'lsa",
+    "Shart kerak emas",
+    "Bo'sh massiv yig'indisi 0"
+   ]
+  },
+  {
+   "q": "<code>getSum([1, 2, 3, 4, 5])</code>?",
+   "options": [
+    "10",
+    "5",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>arr.slice(1)</code> nima beradi?",
+   "options": [
+    "Birinchisidan boshqa elementlarni",
+    "Oxirgi elementni",
+    "Faqat birinchi elementni",
+    "Massivni teskari"
+   ]
+  },
+  {
+   "q": "<code>fact(5)</code> (n · fact(n − 1), fact(1) = 1)?",
+   "options": [
+    "15",
+    "25",
+    "24",
+    "120"
+   ]
+  }
+ ],
+ "source_n": 276
+}

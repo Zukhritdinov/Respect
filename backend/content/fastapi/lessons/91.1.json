@@ -1,0 +1,65 @@
+{
+ "id": "91.1",
+ "topic": 91,
+ "title": "Olti savol: kim hal qiladi?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Do'kon ochish: eshik qulfi (HTTPS), ertalab o'zi ochiladigan eshik (avtomatik ishga tushish), chiroq o'chsa qayta yoqish (restart), bir nechta kassa (replikatsiya), har kassaga stol (xotira), ochishdan oldin tozalash (oldingi qadamlar).</div>\n<p>Qaysi platformani tanlamang, oltita savolga javob bo'lishi kerak. Javob dasturingizda, vositada yoki bulut xizmatida bo'lishi mumkin — muhimi, <b>bo'lsin</b>:</p>\n<table><thead><tr><th>Savol</th><th>Nega</th><th>Kim hal qiladi (misol)</th></tr></thead><tbody><tr><td>HTTPS</td><td>Xavfsizlik</td><td>Caddy, Traefik, bulut (90)</td></tr><tr><td>Kompyuter yonganda o'zi ishga tushish</td><td>Svet o'chdi-yondi — sayt ishlasin</td><td>systemd, Docker, bulut</td></tr><tr><td>Yiqilsa qayta ko'tarish</td><td>Xotira tugashi, kutilmagan to'xtash</td><td>systemd, Docker <code>--restart</code></td></tr><tr><td>Replikatsiya</td><td>Ko'p yadro va ko'p so'rov</td><td><code>--workers</code> (92), bir nechta konteyner</td></tr><tr><td>Xotira</td><td>Nusxalar ko'paysa, xotira ham ko'payadi</td><td>Hisob-kitob va chegara</td></tr><tr><td>Oldingi qadamlar (migratsiya)</td><td>Yangi kod eski jadval bilan ishlamaydi</td><td>Alohida buyruq, <b>bir marta</b></td></tr></tbody></table>\n<h3>Replikatsiya va xotira: har jarayon alohida</h3>\n<p><b>Jarayon</b> — dasturning ishlab turgan nusxasi. Ikki nusxa bitta kodni bajarsa ham, o'zgaruvchilari <b>bo'lishilmaydi</b>. Ikki haqiqiy jarayon bilan ko'ramiz:</p>\n<p class=\"ex-title\">📄 ishchi.py</p><pre class=\"\"><span class=\"k\">import</span> os\n\nsoni = 0\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    soni += 1\n<span class=\"t\">print</span>(soni, os.getpid())</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n\nnatijalar = []\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2):\n    p = subprocess.run([sys.executable, <span class=\"s\">\"ishchi.py\"</span>], capture_output=<span class=\"k\">True</span>, text=<span class=\"k\">True</span>)\n    natijalar.append(p.stdout.split())\n\n<span class=\"t\">print</span>(<span class=\"s\">\"hisoblagichlar:\"</span>, [<span class=\"t\">int</span>(n[0]) <span class=\"k\">for</span> n <span class=\"k\">in</span> natijalar])\n<span class=\"t\">print</span>(<span class=\"s\">\"jarayonlar har xil:\"</span>, natijalar[0][1] != natijalar[1][1])\n\nmodel_gb, ishchilar = 1.5, 4\n<span class=\"t\">print</span>(<span class=\"s\">f\"{ishchilar} ishchi x {model_gb} GB model = {ishchilar * model_gb} GB xotira\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>p = subprocess.run([sys.executable, <span class=\"s\">\"ishchi.py\"</span>], capture_output=<span class=\"k\">True</span>, text=<span class=\"k\">True</span>)</code></td><td>Har chaqiruv — yangi jarayon: o'z xotirasi, o'z PID raqami.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"hisoblagichlar:\"</span>, [<span class=\"t\">int</span>(n[0]) <span class=\"k\">for</span> n <span class=\"k\">in</span> natijalar])</code></td><td>Ikkalasi 3 gacha sanadi. Bitta umumiy hisoblagich bo'lganda 6 bo'lardi.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{ishchilar} ishchi x {model_gb} GB model = {ishchilar * model_gb} GB xotira\"</span>)</code></td><td>Katta model yuklaydigan ilovada xotira ishchilar soniga ko'payadi — serverni shunga qarab tanlang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hisoblagichlar: [3, 3]\njarayonlar har xil: True\n4 ishchi x 1.5 GB model = 6.0 GB xotira</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Shuning uchun global o'zgaruvchidagi kesh, hisoblagich, WebSocket ro'yxati (71.2) yoki so'rovlar chegarasi bir nechta jarayonda <b>noto'g'ri</b> ishlaydi. Umumiy holat — bazada yoki Redis'da (92).</div>\n<h3>Qayta ishga tushirish: nazoratchi</h3>\n<p>Endpoint'dagi oddiy xato jarayonni yiqitmaydi — FastAPI 500 qaytaradi va davom etadi. Lekin xotira tugasa yoki <code>sys.exit</code> bo'lsa, <b>butun jarayon</b> to'xtaydi va uni tashqaridan kimdir ko'tarishi kerak. Docker va systemd shu ishni qiladi; g'oyasi — oddiy sikl:</p>\n<p class=\"ex-title\">📄 beqaror.py</p><pre class=\"\"><span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\nf = Path(<span class=\"s\">'urinish.txt'</span>)\nn = <span class=\"t\">int</span>(f.read_text()) + 1 <span class=\"k\">if</span> f.exists() <span class=\"k\">else</span> 1\nf.write_text(<span class=\"t\">str</span>(n))\n<span class=\"k\">raise</span> <span class=\"t\">SystemExit</span>(0 <span class=\"k\">if</span> n == 3 <span class=\"k\">else</span> 1)</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n\n\n<span class=\"k\">def</span> nazoratchi(buyruq: <span class=\"t\">list</span>[<span class=\"t\">str</span>], eng_kop: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">for</span> urinish <span class=\"k\">in</span> <span class=\"t\">range</span>(1, eng_kop + 1):\n        kod = subprocess.run(buyruq).returncode\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{urinish}-ishga tushirish, chiqish kodi {kod}\"</span>)\n        <span class=\"k\">if</span> kod == 0:\n            <span class=\"k\">return</span> <span class=\"s\">\"oddiy tugadi\"</span>\n    <span class=\"k\">return</span> <span class=\"s\">\"juda ko'p yiqildi — to'xtatildi\"</span>\n\n\n<span class=\"t\">print</span>(nazoratchi([sys.executable, <span class=\"s\">\"beqaror.py\"</span>], eng_kop=5))\n<span class=\"t\">print</span>(nazoratchi([sys.executable, <span class=\"s\">\"-c\"</span>, <span class=\"s\">\"raise SystemExit(1)\"</span>], eng_kop=2))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>kod = subprocess.run(buyruq).returncode</code></td><td>Jarayon tugaguncha kutiladi. <code>0</code> — oddiy tugash, boshqa son — yiqilish.</td></tr><tr><td>6</td><td><code><span class=\"k\">for</span> urinish <span class=\"k\">in</span> <span class=\"t\">range</span>(1, eng_kop + 1):</code></td><td>Chegara muhim: darhol yiqiladigan dasturni cheksiz qayta ko'tarish faqat resursni yeydi va xatoni yashiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-ishga tushirish, chiqish kodi 1\n2-ishga tushirish, chiqish kodi 1\n3-ishga tushirish, chiqish kodi 0\noddiy tugadi\n1-ishga tushirish, chiqish kodi 1\n2-ishga tushirish, chiqish kodi 1\njuda ko'p yiqildi — to'xtatildi</pre></details>\n<h3>Oldingi qadamlar</h3>\n<p>Baza migratsiyasi (<code>alembic upgrade head</code>) ilova ishga tushishidan <b>oldin</b> va <b>bitta</b> jarayonda bajarilishi kerak. Uni <code>lifespan</code> ga qo'ysangiz, 4 ishchi bir vaqtda to'rt marta bajaradi. To'g'risi — joylashtirish skriptida alohida buyruq:</p>\n<pre class=\"shell\">alembic upgrade head &amp;&amp; uvicorn app.main:app --workers 4</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Xotira va protsessor uchun taxminiy mo'ljal: 50–90% band. Doim 10% — pulni isrof qilyapsiz; doim 95% — birinchi katta oqimda yiqiladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"91.1\"><div class=\"card\"><b>🧪 Simulyator — qaysi konsepsiya qaysi vosita bilan hal bo'ladi?</b> Vosita: <select id=\"cn_t\" onchange=\"cnA()\"><option>uvicorn --workers</option><option>Docker (restart)</option><option>Caddy/Traefik</option><option>Kubernetes Init Container</option><option>Systemd</option></select>\n<pre id=\"cn_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Olti savol: HTTPS, avtomatik start, restart, replikatsiya, xotira, oldingi qadamlar.</li><li>Har jarayonning xotirasi alohida; umumiy holat — baza yoki Redis.</li><li>Nazoratchi yiqilgan jarayonni qayta ko'taradi, lekin chegara bilan.</li><li>Migratsiya — ilovadan oldin, bir marta.</li><li>Keyingi mavzu: ishchi jarayonlar (workers).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bir xil kodning ishlab turgan nusxasi nima deyiladi?"
+  },
+  {
+   "q": "1 GB model va 4 ishchi — modellar jami necha GB xotira oladi?"
+  },
+  {
+   "q": "Alembic migratsiyasini bajaradigan buyruq?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Global o'zgaruvchi 4 ishchida?",
+   "options": [
+    "Xato beradi",
+    "Bazada saqlanadi",
+    "Har birida alohida",
+    "Umumiy"
+   ]
+  },
+  {
+   "q": "Endpoint'dagi oddiy istisno jarayonni yiqitadimi?",
+   "options": [
+    "Faqat POST",
+    "Ha",
+    "Faqat async",
+    "Yo'q — 500 qaytadi"
+   ]
+  },
+  {
+   "q": "Restartga nega chegara kerak?",
+   "options": [
+    "Tezlik",
+    "Kerak emas",
+    "Xavfsizlik",
+    "Darhol yiqiladigan dastur cheksiz aylanmasin"
+   ]
+  },
+  {
+   "q": "Migratsiyani lifespan'ga qo'ysak (4 ishchi)?",
+   "options": [
+    "1 marta",
+    "Xavfsiz",
+    "Bajarilmaydi",
+    "4 marta bajariladi"
+   ]
+  },
+  {
+   "q": "Kompyuter qayta yonganda ilovani kim ko'taradi?",
+   "options": [
+    "systemd / Docker",
+    "Git",
+    "FastAPI",
+    "Brauzer"
+   ]
+  }
+ ]
+}

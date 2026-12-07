@@ -1,0 +1,81 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "IN va BETWEEN",
+ "html": "<p>Bir ustunni ko'p qiymat bilan solishtirish uchun <code>OR</code> zanjiri uzun bo'lib ketadi. <code>IN</code> — qisqa yo'l: «qiymat shu ro'yxatda bormi?»</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> shahar <span class=\"k\">IN</span> (<span class=\"s\">'Buxoro'</span>, <span class=\"s\">'Namangan'</span>, <span class=\"s\">'Andijon'</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> shahar <span class=\"k\">IN</span> (<span class=\"s\">'Buxoro'</span>, <span class=\"s\">'Namangan'</span>, <span class=\"s\">'Andijon'</span>);</code></td><td><code>shahar = 'Buxoro' OR shahar = 'Namangan' OR shahar = 'Andijon'</code> bilan bir xil, lekin qisqa va o'qishli.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>shahar</th></tr></thead><tbody><tr><td>Dilnoza</td><td>Andijon</td></tr><tr><td>Bobur</td><td>Andijon</td></tr><tr><td>Islom</td><td>Andijon</td></tr><tr><td>Kamola</td><td>Namangan</td></tr><tr><td>Ali</td><td>Namangan</td></tr><tr><td>Munisa</td><td>Buxoro</td></tr><tr><td>Sevara</td><td>Andijon</td></tr></tbody></table><p class=\"muted small\">7 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, shahar\nFROM oquvchilar\nWHERE shahar IN (&#x27;Buxoro&#x27;, &#x27;Namangan&#x27;, &#x27;Andijon&#x27;);\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> nomi\n<span class=\"k\">FROM</span> fanlar\n<span class=\"k\">WHERE</span> id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> id <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (1, 2, 3);</code></td><td><code>NOT IN</code> — ro'yxatda <b>yo'q</b> qiymatlar: matematika, ona tili va ingliz tilidan boshqa fanlar.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>nomi</th></tr></thead><tbody><tr><td>Fizika</td></tr><tr><td>Kimyo</td></tr><tr><td>Tarix</td></tr><tr><td>Informatika</td></tr><tr><td>Biologiya</td></tr></tbody></table><p class=\"muted small\">5 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT nomi\nFROM fanlar\nWHERE id NOT IN (1, 2, 3);\"></div>\n<p><code>IN</code> ichiga ro'yxat o'rniga butun so'rov ham yozish mumkin (bunga <b>ichki so'rov</b> deyiladi, 12-mavzuda batafsil):</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> sinf_id <span class=\"k\">IN</span> (<span class=\"k\">SELECT</span> id <span class=\"k\">FROM</span> sinflar <span class=\"k\">WHERE</span> nomi <span class=\"k\">LIKE</span> <span class=\"s\">'9%'</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> sinf_id <span class=\"k\">IN</span> (<span class=\"k\">SELECT</span> id <span class=\"k\">FROM</span> sinflar <span class=\"k\">WHERE</span> nomi <span class=\"k\">LIKE</span> <span class=\"s\">'9%'</span>);</code></td><td>Ichki so'rov 9-sinflarning <code>id</code> larini qaytaradi, tashqi so'rov shu sinflardagi o'quvchilarni oladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th></tr></thead><tbody><tr><td>Asadbek</td><td>Hamidov</td></tr><tr><td>Malika</td><td>Aliyeva</td></tr><tr><td>Nodir</td><td>Karimov</td></tr><tr><td>Munisa</td><td>Saidova</td></tr><tr><td>Jasur</td><td>Xolmatov</td></tr><tr><td>Sevara</td><td>Ro'ziyeva</td></tr><tr><td>Ulug'bek</td><td>Toshmatov</td></tr></tbody></table><p class=\"muted small\">7 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya\nFROM oquvchilar\nWHERE sinf_id IN (SELECT id FROM sinflar WHERE nomi LIKE &#x27;9%&#x27;);\"></div>\n<h2>BETWEEN — oraliq</h2>\n<p><code>x BETWEEN a AND b</code> — bu <code>x &gt;= a AND x &lt;= b</code> degani. <b>Ikkala chegara ham kiradi.</b></p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, maosh\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">WHERE</span> maosh <span class=\"k\">BETWEEN</span> 5000000 <span class=\"k\">AND</span> 6000000\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> maosh <span class=\"k\">BETWEEN</span> 5000000 <span class=\"k\">AND</span> 6000000</code></td><td>5 mln dan 6 mln gacha (ikkalasi ham kiradi) maosh oladigan o'qituvchilar.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>maosh</th></tr></thead><tbody><tr><td>Qodirov</td><td>5100000</td></tr><tr><td>Ergasheva</td><td>5400000</td></tr><tr><td>Yusupov</td><td>5800000</td></tr></tbody></table><p class=\"muted small\">3 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, maosh\nFROM oqituvchilar\nWHERE maosh BETWEEN 5000000 AND 6000000\nORDER BY maosh;\"></div>\n<p>Sanalar bilan ham ishlaydi — masalan, oktabr oyidagi baholar soni:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> oktabr_baholari\n<span class=\"k\">FROM</span> baholar\n<span class=\"k\">WHERE</span> sana <span class=\"k\">BETWEEN</span> <span class=\"s\">'2025-10-01'</span> <span class=\"k\">AND</span> <span class=\"s\">'2025-10-31'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> sana <span class=\"k\">BETWEEN</span> <span class=\"s\">'2025-10-01'</span> <span class=\"k\">AND</span> <span class=\"s\">'2025-10-31'</span>;</code></td><td>Oktabrning birinchi va oxirgi kuni ham kiradi. <code>sana</code> ustuni <code>date</code> turida, matn avtomatik sanaga aylanadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>oktabr_baholari</th></tr></thead><tbody><tr><td>109</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS oktabr_baholari\nFROM baholar\nWHERE sana BETWEEN &#x27;2025-10-01&#x27; AND &#x27;2025-10-31&#x27;;\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Sana <b>va vaqt</b> saqlangan ustunda (<code>'2025-10-31 14:30'</code>) <code>BETWEEN '2025-10-01' AND '2025-10-31'</code> oxirgi kunning soatlarini tashlab ketadi: <code>'2025-10-31 14:30'</code> matni <code>'2025-10-31'</code> dan katta. Bunday holda <code>sana &gt;= '2025-10-01' AND sana &lt; '2025-11-01'</code> yozing.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>IN (a, b, c)</code> — ro'yxatdagi qiymatlar; <code>NOT IN</code> — yo'qlari.</li><li><code>IN (SELECT …)</code> — ro'yxatni boshqa so'rov beradi.</li><li><code>BETWEEN a AND b</code> — chegaralar bilan birga.</li><li>Vaqtli sanalarda <code>&gt;= boshi AND &lt; keyingi_kun</code> xavfsizroq.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Samarqand yoki Farg'onadan bo'lgan o'quvchilarning ismi va shahrini chiqaring (<code>IN</code> bilan).",
+   "kind": "sql"
+  },
+  {
+   "q": "Haftalik soati 3 dan 5 gacha (chegaralar bilan) bo'lgan fanlarning nomini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "2011-yilda tug'ilgan o'quvchilarning ismi va tug'ilgan sanasini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "1, 2 va 3-sinflarda (<code>sinf_id</code>) <b>o'qimaydigan</b> o'quvchilarning ismini chiqaring. (Diqqat: sinfi yo'q o'quvchi ham bor — u natijaga tushadimi? Natijani ko'rib, 5-mavzuda javobini bilib olasiz.)",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>x IN (1, 2, 3)</code> nimaga teng?",
+   "options": [
+    "x BETWEEN 1 AND 3 (har doim)",
+    "x = 1 AND x = 2 AND x = 3",
+    "x &gt; 3",
+    "x = 1 OR x = 2 OR x = 3"
+   ]
+  },
+  {
+   "q": "<code>BETWEEN 5 AND 10</code> 10 ni o'z ichiga oladimi?",
+   "options": [
+    "Faqat butun sonlarda",
+    "Bazaga bog'liq",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>BETWEEN 10 AND 5</code> (teskari tartib) nima qaytaradi?",
+   "options": [
+    "Hech narsa",
+    "5 dan 10 gacha",
+    "Xato",
+    "Hammasi"
+   ]
+  },
+  {
+   "q": "<code>IN</code> ichiga nima yozish mumkin?",
+   "options": [
+    "Faqat sonlar",
+    "Jadval nomi",
+    "Faqat bitta qiymat",
+    "Qiymatlar ro'yxati yoki SELECT"
+   ]
+  },
+  {
+   "q": "Vaqtli sanalar uchun oy oralig'i eng xavfsiz yozuvi?",
+   "options": [
+    "BETWEEN '2025-10-01' AND '2025-10-31'",
+    "&gt;= '2025-10-01' AND &lt; '2025-11-01'",
+    "= '2025-10'",
+    "LIKE '2025-10'"
+   ]
+  },
+  {
+   "q": "<code>NOT IN (1, 2)</code> nimani qaytaradi?",
+   "options": [
+    "Xato",
+    "1 dan kichiklarni",
+    "Faqat 1 va 2 ni",
+    "1 va 2 dan boshqa qiymatlarni"
+   ]
+  }
+ ]
+}

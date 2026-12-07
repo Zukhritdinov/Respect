@@ -1,0 +1,65 @@
+{
+ "id": "113.2",
+ "topic": 113,
+ "title": "Aylantirish hodisasi",
+ "html": "<p>Sahifa aylantirilganda <code>scroll</code> hodisasi <b>soniyasiga o'nlab marta</b> chiqadi. Har safar og'ir ish qilinsa, sahifa qotadi. Shuning uchun ishni <b>siyraklashtiramiz</b> (throttle).</p>\n<pre><span class=\"k\">function</span> siyrak(f, ms) {\n  <span class=\"k\">let</span> vaqt = 0;\n  <span class=\"k\">return</span> (...a) =&gt; {\n    <span class=\"k\">const</span> hozir = performance.now();\n    <span class=\"k\">if</span> (hozir - vaqt &lt; ms) <span class=\"k\">return</span>;\n    vaqt = hozir;\n    f(...a);\n  };\n}\n\n<span class=\"k\">let</span> xom = 0, siyraklangan = 0;\n<span class=\"k\">const</span> sanash = siyrak(() =&gt; siyraklangan++, 100);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; 10; i++) {\n  xom++;\n  sanash();\n  <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r, 30));\n}\n<span class=\"t\">console</span>.log(<span class=\"s\">\"hodisa:\"</span>, xom, <span class=\"s\">\"| bajarildi kammi:\"</span>, siyraklangan &lt; xom / 2);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">if</span> (hozir - vaqt &lt; ms) <span class=\"k\">return</span>;</code></td><td>Oxirgi bajarilishdan beri 100 ms o'tmagan bo'lsa — o'tkazib yuboramiz.</td></tr><tr><td>16</td><td><code><span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r, 30));</code></td><td>Har 30 ms da bitta hodisa: 10 ta hodisadan taxminan 3 tasigina bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hodisa: 10 | bajarildi kammi: true</pre></details>\n<h2>Aylantirish foizi</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;#chiziq { position: fixed; top: 0; left: 0; height: 4px; background: green; }&lt;/style&gt;\n&lt;div id=\"chiziq\"&gt;&lt;/div&gt;\n&lt;div style=\"height: 3000px\"&gt;uzun maqola&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> chiziq = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#chiziq\"</span>);\n\n<span class=\"k\">function</span> yangila() {\n  <span class=\"k\">const</span> h = <span class=\"t\">document</span>.documentElement;\n  <span class=\"k\">const</span> foiz = <span class=\"t\">Math</span>.round((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100);\n  chiziq.style.width = foiz + <span class=\"s\">\"%\"</span>;\n  <span class=\"k\">return</span> foiz;\n}\naddEventListener(<span class=\"s\">\"scroll\"</span>, yangila, { passive: <span class=\"k\">true</span> });\n\n<span class=\"t\">console</span>.log(yangila());\nscrollTo(0, 1e6);\n<span class=\"t\">console</span>.log(yangila(), chiziq.style.width);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">const</span> foiz = <span class=\"t\">Math</span>.round((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100);</code></td><td>Qancha aylantirildi / eng ko'pi qancha (103–104-mavzular).</td></tr><tr><td>9</td><td><code>addEventListener(<span class=\"s\">\"scroll\"</span>, yangila, { passive: <span class=\"k\">true</span> });</code></td><td><code>passive: true</code> — aylantirish ishlovchini kutmaydi (109).</td></tr><tr><td>12</td><td><code>scrollTo(0, 1e6);</code></td><td>Juda katta son — brauzer pastgacha tushib to'xtaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\n100 100%</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;#chiziq { position: fixed; top: 0; left: 0; height: 4px; background: green; }&lt;/style&gt;\\n&lt;div id=\\&quot;chiziq\\&quot;&gt;&lt;/div&gt;\\n&lt;div style=\\&quot;height: 3000px\\&quot;&gt;uzun maqola&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const chiziq = document.querySelector(\\&quot;#chiziq\\&quot;);\\n\\nfunction yangila() {\\n  const h = document.documentElement;\\n  const foiz = Math.round((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100);\\n  chiziq.style.width = foiz + \\&quot;%\\&quot;;\\n  return foiz;\\n}\\naddEventListener(\\&quot;scroll\\&quot;, yangila, { passive: true });\\n\\nconsole.log(yangila());\\nscrollTo(0, 1e6);\\nconsole.log(yangila(), chiziq.style.width);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>IntersectionObserver — \"ko'rindimi?\"</h2>\n<p>Rasm ekranga kirganda yuklash yoki ro'yxat oxiriga yetganda davomini olish uchun <code>scroll</code> ni tinglash shart emas. Brauzer o'zi xabar beradi:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div class=\"rasm\" id=\"r1\" style=\"height:200px\"&gt;1&lt;/div&gt;\n&lt;div style=\"height:3000px\"&gt;&lt;/div&gt;\n&lt;div class=\"rasm\" id=\"r2\" style=\"height:200px\"&gt;2&lt;/div&gt;\n&lt;div style=\"height:3000px\"&gt;&lt;/div&gt;\n&lt;div class=\"rasm\" id=\"r3\" style=\"height:200px\"&gt;3&lt;/div&gt;\n&lt;div style=\"height:900px\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> kuzatuvchi = <span class=\"k\">new</span> <span class=\"t\">IntersectionObserver</span>((yozuvlar) =&gt; {\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> y <span class=\"k\">of</span> yozuvlar) {\n    <span class=\"k\">if</span> (!y.isIntersecting) <span class=\"k\">continue</span>;\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"ko'rindi:\"</span>, y.target.id);\n    kuzatuvchi.unobserve(y.target);\n  }\n}, { rootMargin: <span class=\"s\">\"100px\"</span> });\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> el <span class=\"k\">of</span> <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\".rasm\"</span>)) kuzatuvchi.observe(el);\n<span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#r3\"</span>).scrollIntoView(), 200);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> kuzatuvchi = <span class=\"k\">new</span> <span class=\"t\">IntersectionObserver</span>((yozuvlar) =&gt; {</code></td><td>Kuzatilayotgan elementlar ekranga kirsa/chiqsa, funksiya chaqiriladi.</td></tr><tr><td>5</td><td><code>kuzatuvchi.unobserve(y.target);</code></td><td>Bir marta kerak edi — kuzatishni to'xtatamiz.</td></tr><tr><td>7</td><td><code>}, { rootMargin: <span class=\"s\">\"100px\"</span> });</code></td><td><code>rootMargin</code> — ekranga 100 px qolganda oldindan xabar berish.</td></tr><tr><td>10</td><td><code><span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#r3\"</span>).scrollIntoView(), 200);</code></td><td>Uchinchi rasmga o'tdik. Ikkinchisi <code>scroll</code> yo'lida bo'lsa ham, sakrab o'tilgani uchun ko'rinmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ko'rindi: r1\nko'rindi: r3</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;rasm\\&quot; id=\\&quot;r1\\&quot; style=\\&quot;height:200px\\&quot;&gt;1&lt;/div&gt;\\n&lt;div style=\\&quot;height:3000px\\&quot;&gt;&lt;/div&gt;\\n&lt;div class=\\&quot;rasm\\&quot; id=\\&quot;r2\\&quot; style=\\&quot;height:200px\\&quot;&gt;2&lt;/div&gt;\\n&lt;div style=\\&quot;height:3000px\\&quot;&gt;&lt;/div&gt;\\n&lt;div class=\\&quot;rasm\\&quot; id=\\&quot;r3\\&quot; style=\\&quot;height:200px\\&quot;&gt;3&lt;/div&gt;\\n&lt;div style=\\&quot;height:900px\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const kuzatuvchi = new IntersectionObserver((yozuvlar) =&gt; {\\n  for (const y of yozuvlar) {\\n    if (!y.isIntersecting) continue;\\n    console.log(\\&quot;ko&#x27;rindi:\\&quot;, y.target.id);\\n    kuzatuvchi.unobserve(y.target);\\n  }\\n}, { rootMargin: \\&quot;100px\\&quot; });\\n\\nfor (const el of document.querySelectorAll(\\&quot;.rasm\\&quot;)) kuzatuvchi.observe(el);\\nsetTimeout(() =&gt; document.querySelector(\\&quot;#r3\\&quot;).scrollIntoView(), 200);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Rasmni kechiktirib yuklash uchun endi hatto JS kerak emas: <code>&lt;img loading=\"lazy\" src=\"...\"&gt;</code>.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>scroll</code> juda tez-tez chiqadi — siyraklashtiring, <code>passive</code> yozing.</li><li>Foiz: <code>scrollTop / (scrollHeight - clientHeight)</code>.</li><li>\"Ko'rindimi?\" — <code>IntersectionObserver</code>.</li><li>Rasm uchun <code>loading=\"lazy\"</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Elementning ko'ringanini xabar qiluvchi klass?"
+  },
+  {
+   "q": "Rasmni kechiktirib yuklash atributi: <code>loading=\"____\"</code>"
+  },
+  {
+   "q": "Ko'rindi-ko'rinmadi xossasi (yozuvda)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Throttle nima?",
+   "options": [
+    "Kechiktirib bir marta",
+    "Tezlashtirish",
+    "To'xtatish",
+    "Chaqiruvlarni siyraklashtirish"
+   ]
+  },
+  {
+   "q": "<code>scroll</code> ishlovchisida og'ir ish?",
+   "options": [
+    "Xato",
+    "Zarari yo'q",
+    "Tezlashadi",
+    "Sahifa qotadi"
+   ]
+  },
+  {
+   "q": "<code>unobserve</code>?",
+   "options": [
+    "Elementni o'chiradi",
+    "Kuzatishni to'xtatadi",
+    "Yashiradi",
+    "Qayta boshlaydi"
+   ]
+  },
+  {
+   "q": "<code>rootMargin: \"100px\"</code>?",
+   "options": [
+    "Tashqi bo'shliq",
+    "Oldinroq xabar",
+    "Kattalik",
+    "Kechikish"
+   ]
+  },
+  {
+   "q": "Cheksiz ro'yxat uchun eng qulay?",
+   "options": [
+    "click",
+    "Oxiridagi elementni kuzatish",
+    "setInterval",
+    "mousemove"
+   ]
+  }
+ ]
+}

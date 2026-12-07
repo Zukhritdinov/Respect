@@ -1,0 +1,62 @@
+{
+ "id": "20.2",
+ "topic": 20,
+ "title": "Union javoblar va mavzu xulosasi",
+ "html": "<p>Ba'zan endpoint holatga qarab ikki xil shakldagi javob qaytaradi. Masalan, uy hayvonlari katalogida mushukning zoti yo'q, itning esa bor. Qaytish turini <code>A | B</code> qilib yozish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mushuk(BaseModel):\n    tur: Literal[<span class=\"s\">\"mushuk\"</span>]\n    ism: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> It(BaseModel):\n    tur: Literal[<span class=\"s\">\"it\"</span>]\n    ism: <span class=\"t\">str</span>\n    zot: <span class=\"t\">str</span>\n\n\nHAYVONLAR = {1: {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"it\"</span>, <span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Bars\"</span>, <span class=\"s\">\"zot\"</span>: <span class=\"s\">\"alabay\"</span>}, 2: {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"mushuk\"</span>, <span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Mosh\"</span>}}\n\n\n@app.get(<span class=\"s\">\"/hayvonlar/{hid}\"</span>)\n<span class=\"k\">def</span> hayvon(hid: <span class=\"t\">int</span>) -&gt; It | Mushuk:\n    <span class=\"k\">return</span> HAYVONLAR[hid]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>tur: Literal[<span class=\"s\">\"mushuk\"</span>]</code></td><td><code>tur</code> maydoni — \"belgi\": har bir model faqat bitta aniq qiymatni qabul qiladi. Shu orqali Pydantic qaysi model mos kelishini aniq ajratadi.</td></tr><tr><td>23</td><td><code>@app.get(<span class=\"s\">\"/hayvonlar/{hid}\"</span>)</code></td><td><code>It | Mushuk</code> — javob ikki modeldan biriga mos kelishi kerak. <code>/docs</code> da ikkala sxema ham \"anyOf\" bo'lib ko'rsatiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /hayvonlar/1\n← 200\n{\"tur\": \"it\", \"ism\": \"Bars\", \"zot\": \"alabay\"}\n\n→ GET /hayvonlar/2\n← 200\n{\"tur\": \"mushuk\", \"ism\": \"Mosh\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Union'da tartib muhim bo'lishi mumkin: Pydantic avval aniqroq mos keladigan modelni tanlashga harakat qiladi, lekin modellar o'xshash bo'lsa, <code>Literal</code> belgisi kabi ajratuvchi maydon qo'shish ishonchli yo'l. Murakkabroq holatlar uchun Pydantic'da \"discriminated union\" (<code>Field(discriminator=\"tur\")</code>) bor.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Vazifa</th><th>Yechim</th></tr></thead><tbody><tr><td>Kirish/chiqish/baza farqi</td><td>Asosiy model + meros olgan variantlar</td></tr><tr><td>Modeldan modelga o'tish</td><td><code>Yangi(**eski.model_dump(), ...)</code></td></tr><tr><td>Maxfiy maydonni yashirish</td><td>Javob modelida bo'lmasin + <code>response_model</code></td></tr><tr><td>Ikki xil javob</td><td><code>-&gt; A | B</code>, ajratuvchi <code>Literal</code> maydon bilan</td></tr><tr><td>Ro'yxat / lug'at javob</td><td><code>-&gt; list[A]</code>, <code>-&gt; dict[str, float]</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"20.3\"><div class=\"card\"><b>🧪 Simulyator:</b> element tanlang va Union tartibini almashtiring\n<select id=\"e3i\" onchange=\"em3()\"><option>item1</option><option>item2</option></select>\n<label><input type=\"checkbox\" id=\"e3o\" checked onchange=\"em3()\"> PlaneItem | CarItem (aniq tip birinchi)</label>\n<pre id=\"e3r\" style=\"min-height:120px\"></pre>\n<small>Eslatma: bu soddalashtirilgan taqlid — Pydantic haqiqatda \"smart\" Union rejimida ishlaydi; tartib ahamiyati g'oyasini ko'rsatadi.</small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Union javob: <code>-&gt; It | Mushuk</code>; ajratuvchi <code>Literal</code> maydon tanlovni aniq qiladi.</li><li>Har bir qatlam o'z modeliga ega — kod xavfsizroq va tushunarliroq.</li><li>Keyingi mavzu: javob status kodlari (201, 204, 404...).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ikki modeldan biri qaytishi mumkin bo'lgan qaytish turi qanday yoziladi? (<code>It</code> va <code>Mushuk</code>)"
+  },
+  {
+   "q": "Union'da modellarni ajratish uchun qulay maydon turi? (<code>typing</code> dan)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>-&gt; It | Mushuk</code> va <code>{\"tur\": \"mushuk\", \"ism\": \"Mosh\"}</code>?",
+   "options": [
+    "Mushuk sifatida qaytadi",
+    "It sifatida",
+    "500",
+    "422"
+   ]
+  },
+  {
+   "q": "Union javob <code>/docs</code> da qanday ko'rinadi?",
+   "options": [
+    "Faqat birinchisi",
+    "Ko'rinmaydi",
+    "Bitta birlashgan model",
+    "anyOf — ikkala sxema"
+   ]
+  },
+  {
+   "q": "Modellarni ishonchli ajratish usuli?",
+   "options": [
+    "Model nomi",
+    "Maydonlar tartibi",
+    "Tasodif",
+    "Literal ajratuvchi maydon (discriminator)"
+   ]
+  },
+  {
+   "q": "Qatlamlar bo'yicha alohida modellar foydasi?",
+   "options": [
+    "Kamroq fayl",
+    "Xavfsizlik va tushunarlilik",
+    "Majburiy",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Hech biriga mos kelmasa?",
+   "options": [
+    "500 (ResponseValidationError)",
+    "None",
+    "422",
+    "200"
+   ]
+  }
+ ]
+}

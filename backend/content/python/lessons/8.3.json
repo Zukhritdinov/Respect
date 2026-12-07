@@ -1,0 +1,83 @@
+{
+ "id": "8.3",
+ "topic": 8,
+ "title": "Saralash va hisoblash funksiyalari",
+ "html": "<h2>sort() va sorted()</h2>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> <code>sort()</code> — javondagi kitoblarni <b>joyida</b> terib chiqish. <code>sorted()</code> — kitoblar ro'yxatini tartiblab, <b>yangi qog'ozga</b> yozish; javon o'zgarmaydi.</div>\n<pre>ballar = [72, 95, 61, 88]\nyangi = <span class=\"t\">sorted</span>(ballar)\n<span class=\"t\">print</span>(yangi, ballar)\nballar.sort(reverse=<span class=\"k\">True</span>)\n<span class=\"t\">print</span>(ballar)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"s\">\"python\"</span>), <span class=\"t\">sorted</span>([<span class=\"s\">\"10\"</span>, <span class=\"s\">\"9\"</span>, <span class=\"s\">\"2\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>yangi = <span class=\"t\">sorted</span>(ballar)</code></td><td><code>sorted</code> — yangi ro'yxat, asli o'zgarmaydi. Istalgan ketma-ketlik bilan ishlaydi.</td></tr><tr><td>4</td><td><code>ballar.sort(reverse=<span class=\"k\">True</span>)</code></td><td><code>sort</code> — ro'yxatning o'zini tartiblaydi (va <code>None</code> qaytaradi). <code>reverse=True</code> — kamayish tartibida.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"s\">\"python\"</span>), <span class=\"t\">sorted</span>([<span class=\"s\">\"10\"</span>, <span class=\"s\">\"9\"</span>, <span class=\"s\">\"2\"</span>]))</code></td><td>Matnlar <b>belgi bo'yicha</b> solishtiriladi: <code>\"10\"</code> <code>\"2\"</code> dan oldin. Sonlarni matn ko'rinishida saralamang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[61, 72, 88, 95] [72, 95, 61, 88]\n[95, 88, 72, 61]\n['h', 'n', 'o', 'p', 't', 'y'] ['10', '2', '9']</pre></details>\n<h2>key — nima bo'yicha saralash</h2>\n<p><code>key</code> ga funksiya beriladi. Python har elementni undan o'tkazadi va <b>natijalarni</b> solishtiradi, elementlarning o'zi esa o'zgarmaydi:</p>\n<pre>shaharlar = [<span class=\"s\">\"Toshkent\"</span>, <span class=\"s\">\"Xiva\"</span>, <span class=\"s\">\"Samarqand\"</span>, <span class=\"s\">\"Nukus\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(shaharlar, key=<span class=\"t\">len</span>))\nismlar = [<span class=\"s\">\"bek\"</span>, <span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"zarina\"</span>, <span class=\"s\">\"Lola\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ismlar))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ismlar, key=<span class=\"t\">str</span>.lower))\n<span class=\"t\">print</span>(<span class=\"t\">max</span>(shaharlar, key=<span class=\"t\">len</span>), <span class=\"t\">sorted</span>([<span class=\"s\">\"10\"</span>, <span class=\"s\">\"9\"</span>, <span class=\"s\">\"2\"</span>], key=<span class=\"t\">int</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(shaharlar, key=<span class=\"t\">len</span>))</code></td><td>Uzunlik bo'yicha. <code>len</code> qavssiz — funksiyaning <b>o'zini</b> beryapmiz, uni Python chaqiradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ismlar))</code></td><td>Katta harflar kichiklardan oldin turadi — odamga g'alati tuyuladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ismlar, key=<span class=\"t\">str</span>.lower))</code></td><td><code>str.lower</code> bilan taqqoslash kichik harfda, lekin chiqqan ismlar asl holida.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">max</span>(shaharlar, key=<span class=\"t\">len</span>), <span class=\"t\">sorted</span>([<span class=\"s\">\"10\"</span>, <span class=\"s\">\"9\"</span>, <span class=\"s\">\"2\"</span>], key=<span class=\"t\">int</span>))</code></td><td><code>key</code> <code>max</code>/<code>min</code> da ham ishlaydi. <code>key=int</code> matn-sonlarni to'g'ri tartiblaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['Xiva', 'Nukus', 'Toshkent', 'Samarqand']\n['Ali', 'Lola', 'bek', 'zarina']\n['Ali', 'bek', 'Lola', 'zarina']\nSamarqand ['2', '9', '10']</pre></details>\n<p>Saralash <b>barqaror</b>: teng elementlar avvalgi tartibini saqlaydi. Shuning uchun ikki mezon bo'yicha saralash mumkin:</p>\n<pre>talabalar = [[<span class=\"s\">\"Lola\"</span>, 5], [<span class=\"s\">\"Ali\"</span>, 4], [<span class=\"s\">\"Bek\"</span>, 5], [<span class=\"s\">\"Zara\"</span>, 4]]\ntalabalar.sort()\ntalabalar.sort(key=<span class=\"k\">lambda</span> t: t[1], reverse=<span class=\"k\">True</span>)\n<span class=\"t\">print</span>(talabalar)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>talabalar.sort()</code></td><td>Avval ikkinchi darajali mezon: ism bo'yicha (ichki ro'yxatlar birinchi elementi bilan solishtiriladi).</td></tr><tr><td>3</td><td><code>talabalar.sort(key=<span class=\"k\">lambda</span> t: t[1], reverse=<span class=\"k\">True</span>)</code></td><td>Keyin asosiysi: baho, kattadan kichikka. <code>lambda t: t[1]</code> — \"t ning 1-elementi\" degan kichik funksiya (15-mavzu). Baholari teng bo'lganlar alifbo tartibida qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[['Bek', 5], ['Lola', 5], ['Ali', 4], ['Zara', 4]]</pre></details>\n<p class=\"ex-title\">🧪 Aralash turlarni saralab bo'lmaydi</p>\n<pre><span class=\"t\">print</span>(<span class=\"t\">sorted</span>([3, <span class=\"s\">\"a\"</span>, 1]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>([3, <span class=\"s\">\"a\"</span>, 1]))</code></td><td>Python matn bilan sonni qaysi biri kichik ekanini bilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: '&lt;' not supported between instances of 'str' and 'int'</pre></details>\n<h2>Hisoblash funksiyalari va teskari tartib</h2>\n<pre>ballar = [72, 95, 61, 88]\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(ballar), <span class=\"t\">sum</span>(ballar), <span class=\"t\">min</span>(ballar), <span class=\"t\">max</span>(ballar))\n<span class=\"t\">print</span>(<span class=\"t\">round</span>(<span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar), 1))\nballar.reverse()\n<span class=\"t\">print</span>(ballar, <span class=\"t\">list</span>(<span class=\"t\">reversed</span>([1, 2, 3])))\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>([]), <span class=\"t\">max</span>([], default=<span class=\"s\">\"bo'sh\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">round</span>(<span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar), 1))</code></td><td>O'rtacha — yig'indi bo'lingan soni. Bo'sh ro'yxatda nolga bo'lish xatosi chiqadi — avval tekshiring.</td></tr><tr><td>4</td><td><code>ballar.reverse()</code></td><td><code>reverse</code> joyida teskari qiladi, <code>reversed</code> esa yangi ketma-ketlik beradi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sum</span>([]), <span class=\"t\">max</span>([], default=<span class=\"s\">\"bo'sh\"</span>))</code></td><td>Bo'sh ro'yxatda <code>max</code> xato beradi; <code>default</code> — o'shanda qaytadigan qiymat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 316 61 95\n79.0\n[88, 61, 95, 72] [3, 2, 1]\n0 bo'sh</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>sorted</code> — yangi ro'yxat; <code>sort</code> — joyida va <code>None</code> qaytaradi.</li><li><code>key=</code> — nima bo'yicha; <code>reverse=True</code> — kamayish.</li><li>Saralash barqaror: avval ikkilamchi, keyin asosiy mezon.</li><li><code>sum</code>, <code>min</code>, <code>max</code>, <code>len</code>; bo'sh ro'yxat uchun <code>default=</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(sorted([3, 1, 2], reverse=True))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(sorted([\"bb\", \"a\", \"ccc\"], key=len))</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [2, 1]\nb = <span class=\"t\">sorted</span>(a)\n<span class=\"t\">print</span>(a, b)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Asl ro'yxatni o'zgartirmaydigani?",
+   "options": [
+    "a.sort()",
+    "a.clear()",
+    "sorted(a)",
+    "a.reverse()"
+   ]
+  },
+  {
+   "q": "<code>key=len</code> da nega qavs yo'q?",
+   "options": [
+    "Qavs ixtiyoriy",
+    "Funksiyaning o'zi beriladi",
+    "len son",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>sorted([\"10\", \"9\"])</code>?",
+   "options": [
+    "['9', '10']",
+    "[9, 10]",
+    "Xato",
+    "['10', '9']"
+   ]
+  },
+  {
+   "q": "Barqaror saralash nimani anglatadi?",
+   "options": [
+    "Xatosiz",
+    "O'zgarmaydi",
+    "Tez ishlaydi",
+    "Teng elementlar tartibi saqlanadi"
+   ]
+  },
+  {
+   "q": "<code>max([])</code>?",
+   "options": [
+    "0",
+    "ValueError",
+    "[]",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>sorted([1, \"a\"])</code>?",
+   "options": [
+    "[1, 'a']",
+    "TypeError",
+    "None",
+    "['a', 1]"
+   ]
+  },
+  {
+   "q": "<code>a.reverse()</code> nima qaytaradi?",
+   "options": [
+    "Iterator",
+    "True",
+    "Teskari ro'yxat",
+    "None"
+   ]
+  }
+ ]
+}

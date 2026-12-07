@@ -1,0 +1,74 @@
+{
+ "id": "3.4",
+ "topic": 3,
+ "title": "Birinchi xatolar — diagnostika",
+ "html": "<p>Boshlovchi FastAPI dasturchilari deyarli har doim bir xil xatolarga duch keladi. Ularni oldindan bilib olsangiz, ko'p vaqt tejaysiz. Har bir xatoda avval <b>terminalni</b> o'qing — sabab deyarli doim o'sha yerda yozilgan bo'ladi.</p>\n<table><thead><tr><th>Belgi (terminal yoki brauzerda)</th><th>Sababi</th><th>Yechim</th></tr></thead><tbody><tr><td><code>ModuleNotFoundError: No module named 'fastapi'</code></td><td>FastAPI boshqa muhitga o'rnatilgan yoki virtual muhit faol emas</td><td>Satr boshida <code>(.venv)</code> bormi? Yo'q bo'lsa — faollashtiring va qayta o'rnating</td></tr><tr><td><code>'fastapi' is not recognized</code> / <code>fastapi</code> buyrug'i topilmadi</td><td><code>fastapi[standard]</code> emas, faqat <code>fastapi</code> o'rnatilgan</td><td><code>pip install \"fastapi[standard]\"</code></td></tr><tr><td><code>Address already in use</code> / port band</td><td>8000-port boshqa server tomonidan band (masalan, oldingi terminalda ochiq qolgan)</td><td>Eski serverni Ctrl + C bilan to'xtating yoki <code>--port 8001</code></td></tr><tr><td><code>Error loading ASGI app</code> / <code>Attribute \"app\" not found</code></td><td><code>uvicorn main:app</code> dagi fayl yoki o'zgaruvchi nomi noto'g'ri</td><td>Fayl nomi va <code>app = FastAPI()</code> qatorini tekshiring</td></tr><tr><td>Brauzerda <code>{\"detail\":\"Not Found\"}</code></td><td>Bunday path yo'q (404) — ko'pincha imlo yoki oxirgi <code>/</code> farqi</td><td><code>/docs</code> dan mavjud path'larni ko'ring</td></tr><tr><td><code>{\"detail\":\"Method Not Allowed\"}</code></td><td>Path bor, lekin bu metod uchun funksiya yo'q (405)</td><td>Metodni tekshiring (GET/POST)</td></tr><tr><td>O'zgarishlar ko'rinmayapti</td><td>Server <code>dev</code>/<code>--reload</code> siz ishga tushirilgan yoki fayl saqlanmagan</td><td>Faylni saqlang; <code>fastapi dev</code> ishlating</td></tr></tbody></table>\n<h2>Ichki xato: 500</h2>\n<p>Agar funksiyangiz ichida Python xatosi chiqsa, mijoz <b>500 Internal Server Error</b> oladi, terminalda esa to'liq xato xabari (traceback) chiqadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/ortacha\"</span>)\n<span class=\"k\">def</span> ortacha():\n    ballar = []\n    <span class=\"k\">return</span> {<span class=\"s\">\"ortacha\"</span>: <span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>ballar = []</code></td><td>Bo'sh ro'yxat — uzunligi 0.</td></tr><tr><td>9</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"ortacha\"</span>: <span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar)}</code></td><td>Nolga bo'lish. Server ishga tushirilganda mijoz <code>500 Internal Server Error</code> matnini oladi, terminalda esa aynan shu <code>ZeroDivisionError</code> xabari ko'rinadi. Bu darsda sinov vositasi xatoni to'g'ridan-to'g'ri ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nZeroDivisionError: division by zero</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> 500 xatosi — har doim <b>sizning kodingizdagi</b> muammo. Mijozga \"nimadir buzildi\" degan tushunarsiz javob ketmasligi uchun kutilgan xatolarni o'zingiz to'g'ri status kodi bilan qaytarishni 26-mavzuda (<code>HTTPException</code>) o'rganamiz.</div>\n<h2>Oxirgi / (slash) haqida</h2>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/\"</span>)\n<span class=\"k\">def</span> kitoblar():\n    <span class=\"k\">return</span> []</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/kitoblar/\"</span>)</code></td><td>Path oxirida <code>/</code> bilan e'lon qilingan.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> []</code></td><td>Ikkinchi so'rov oxirgi <code>/</code> siz yuborildi — FastAPI uni <b>307</b> (vaqtinchalik yo'naltirish) bilan to'g'ri manzilga jo'natadi. Brauzer buni o'zi bajaradi, lekin ba'zi mijozlar (masalan, POST so'rovlarda) bunda adashishi mumkin. Shuning uchun path'larni bir xil uslubda yozing.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/\n← 200\n[]\n\n→ GET /kitoblar\n← 307</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"3.7\"><div class=\"card\"><b>🧪 Simulyator — xatoni tanlang.</b> <select id=\"ho_e\" onchange=\"hoA()\"><option value=\"0\">ModuleNotFoundError: No module named 'fastapi'</option><option value=\"1\">Error loading ASGI app. Could not import module \"main\"</option><option value=\"2\">Address already in use (port 8000)</option><option value=\"3\">404 Not Found (\"/\" ochilganda)</option><option value=\"4\">405 Method Not Allowed</option><option value=\"5\">Cannot find app / entrypoint topilmadi</option><option value=\"6\">Sahifa o'zgarmayapti (kod o'zgardi)</option></select>\n<pre id=\"ho_o\" style=\"min-height:190px\"></pre></div></div>\n<div data-sim=\"3.8\"><div class=\"card\"><b>🧪 Simulyator — so'rov yuboring.</b> Metod: <select id=\"ho2_m\" onchange=\"hoB()\"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select> Yo'l: <select id=\"ho2_p\" onchange=\"hoB()\"><option>/</option><option>/rooms</option><option>/rooms/</option><option>/Rooms</option><option>/guests</option></select>\n<pre id=\"ho2_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Xatoni topishda avval terminalni o'qing.</li><li><code>ModuleNotFoundError</code> — virtual muhit faol emas; <code>fastapi</code> buyrug'i yo'q — <code>fastapi[standard]</code> o'rnatilmagan.</li><li>Port band — eski serverni to'xtating yoki boshqa port.</li><li>404 — path yo'q, 405 — metod yo'q, 500 — kodingiz ichida xato.</li><li>Oxirgi <code>/</code> farqi 307 yo'naltirishga olib keladi — path'larni bir xil yozing.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Funksiya ichida Python xatosi chiqsa, mijoz qaysi status kodini oladi?"
+  },
+  {
+   "q": "Serverni boshqa portda ishga tushirish uchun qo'shiladigan parametr: <code>--____ 8001</code>"
+  },
+  {
+   "q": "<code>ModuleNotFoundError: No module named 'fastapi'</code> ko'rsangiz, satr boshida nima borligini tekshirish kerak? (qavslari bilan)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Address already in use</code> xatosi nimani bildiradi?",
+   "options": [
+    "Internet yo'q",
+    "Kodda sintaksis xatosi",
+    "FastAPI o'rnatilmagan",
+    "Port boshqa jarayon tomonidan band"
+   ]
+  },
+  {
+   "q": "Brauzerda <code>{\"detail\":\"Not Found\"}</code> chiqdi. Eng ehtimoliy sabab?",
+   "options": [
+    "Server o'chiq",
+    "Baza ishlamayapti",
+    "Metod noto'g'ri",
+    "Bunday path yo'q"
+   ]
+  },
+  {
+   "q": "500 xatosi kimning muammosi?",
+   "options": [
+    "Brauzerning",
+    "Internetning",
+    "Server kodining",
+    "Mijozning"
+   ]
+  },
+  {
+   "q": "Kod o'zgarishlari serverda ko'rinmayapti. Birinchi tekshiruv?",
+   "options": [
+    "Kompyuterni o'chirish",
+    "Brauzerni almashtirish",
+    "Fayl saqlanganmi va server <code>dev</code> rejimidami",
+    "FastAPI'ni qayta o'rnatish"
+   ]
+  },
+  {
+   "q": "<code>/kitoblar/</code> deb e'lon qilingan path'ga <code>/kitoblar</code> so'rovi nima qaytaradi?",
+   "options": [
+    "500",
+    "200 to'g'ridan-to'g'ri",
+    "404",
+    "307 yo'naltirish"
+   ]
+  },
+  {
+   "q": "<code>Attribute \"app\" not found</code> xatosi qachon chiqadi?",
+   "options": [
+    "Internet yo'qligida",
+    "Port band bo'lganda",
+    "JSON xato bo'lganda",
+    "Buyruqdagi o'zgaruvchi nomi fayldagisiga mos kelmaganda"
+   ]
+  }
+ ]
+}

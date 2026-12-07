@@ -1,0 +1,74 @@
+{
+ "id": "137.1",
+ "topic": 137,
+ "title": "XSS va ichki oynalar",
+ "html": "<p><b>XSS</b> — begona kod sizning sahifangizda bajarilishi. Masalan, sharhga yozilgan <code>&lt;img onerror=...&gt;</code> boshqa o'quvchining brauzerida ishlaydi va uning nomidan so'rov yuboradi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> E'lonlar taxtasiga kimdir qog'oz ilib ketdi. Siz uni e'lon deb o'qiysiz — zarari yo'q. Lekin <b>buyruq</b> deb bajarsangiz — tamom. Matn matnligicha qolishi kerak.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p id=\"xato\"&gt;&lt;/p&gt;\n&lt;p id=\"togri\"&gt;&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> sharh = <span class=\"s\">`&lt;img src=\"x\" onerror=\"console.log('XSS! begona kod ishladi')\"&gt;Zo'r kitob`</span>;\n\n<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#xato\"</span>).innerHTML = sharh;\n<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#togri\"</span>).textContent = sharh;\n\n<span class=\"t\">setTimeout</span>(() =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#xato img\"</span>) !== <span class=\"k\">null</span>, <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#togri img\"</span>) === <span class=\"k\">null</span>);\n}, 200);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> sharh = <span class=\"s\">`&lt;img src=\"x\" onerror=\"console.log('XSS! begona kod ishladi')\"&gt;Zo'r kitob`</span>;</code></td><td>Foydalanuvchi yozgan \"sharh\".</td></tr><tr><td>3</td><td><code><span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#xato\"</span>).innerHTML = sharh;</code></td><td><code>innerHTML</code> uni <b>HTML</b> deb o'qidi: rasm topilmadi, <code>onerror</code> ishladi — begona kod bajarildi.</td></tr><tr><td>4</td><td><code><span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#togri\"</span>).textContent = sharh;</code></td><td><code>textContent</code> — matn. Teglar shunchaki yozuv.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">XSS! begona kod ishladi\ntrue true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;xato\\&quot;&gt;&lt;/p&gt;\\n&lt;p id=\\&quot;togri\\&quot;&gt;&lt;/p&gt;&quot;, &quot;js&quot;: &quot;const sharh = `&lt;img src=\\&quot;x\\&quot; onerror=\\&quot;console.log(&#x27;XSS! begona kod ishladi&#x27;)\\&quot;&gt;Zo&#x27;r kitob`;\\n\\ndocument.querySelector(\\&quot;#xato\\&quot;).innerHTML = sharh;\\ndocument.querySelector(\\&quot;#togri\\&quot;).textContent = sharh;\\n\\nsetTimeout(() =&gt; {\\n  console.log(document.querySelector(\\&quot;#xato img\\&quot;) !== null, document.querySelector(\\&quot;#togri img\\&quot;) === null);\\n}, 200);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<table><thead><tr><th>Xavfli</th><th>O'rniga</th></tr></thead><tbody><tr><td><code>el.innerHTML = matn</code></td><td><code>el.textContent = matn</code> yoki <code>template</code></td></tr><tr><td><code>a.href = foydalanuvchi</code></td><td>Protokolni tekshirish (quyida)</td></tr><tr><td><code>eval(matn)</code>, <code>setTimeout(\"matn\")</code></td><td>Funksiya</td></tr><tr><td><code>document.write</code></td><td>DOM metodlari</td></tr><tr><td>HTML kerak bo'lsa</td><td>DOMPurify kabi tozalovchi</td></tr></tbody></table>\n<pre><span class=\"k\">function</span> xavfsizHavola(matn) {\n  <span class=\"k\">if</span> (!<span class=\"t\">URL</span>.canParse(matn, <span class=\"s\">\"https://dars.uz\"</span>)) <span class=\"k\">return</span> <span class=\"s\">\"#\"</span>;\n  <span class=\"k\">const</span> u = <span class=\"k\">new</span> <span class=\"t\">URL</span>(matn, <span class=\"s\">\"https://dars.uz\"</span>);\n  <span class=\"k\">return</span> [<span class=\"s\">\"https:\"</span>, <span class=\"s\">\"http:\"</span>, <span class=\"s\">\"mailto:\"</span>].includes(u.protocol) ? u.href : <span class=\"s\">\"#\"</span>;\n}\n<span class=\"k\">for</span> (<span class=\"k\">const</span> h <span class=\"k\">of</span> [<span class=\"s\">\"https://a.uz\"</span>, <span class=\"s\">\"/kitob\"</span>, <span class=\"s\">\"javascript:alert(1)\"</span>, <span class=\"s\">\" JAVA\\nscript:alert(1)\"</span>, <span class=\"s\">\"data:text/html,x\"</span>]) {\n  <span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(h).padEnd(28), xavfsizHavola(h));\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">return</span> [<span class=\"s\">\"https:\"</span>, <span class=\"s\">\"http:\"</span>, <span class=\"s\">\"mailto:\"</span>].includes(u.protocol) ? u.href : <span class=\"s\">\"#\"</span>;</code></td><td>Ruxsat etilganlar ro'yxati. \"javascript: bilan boshlanmasin\" degan tekshiruv <b>yetmaydi</b>: katta harf, yangi qator bilan aldab o'tiladi (to'rtinchi misol).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">\"https://a.uz\"               https://a.uz/\n\"/kitob\"                     https://dars.uz/kitob\n\"javascript:alert(1)\"        #\n\" JAVA\\nscript:alert(1)\"     #\n\"data:text/html,x\"           #</pre></details>\n<h2>CSP — ikkinchi qatlam</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"q\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">setTimeout</span>(() =&gt; {\n  <span class=\"k\">const</span> s = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"script\"</span>);\n  s.textContent = <span class=\"s\">\"console.log('begona skript ishladi')\"</span>;\n  <span class=\"t\">document</span>.body.append(s);\n  <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#q\"</span>).innerHTML = <span class=\"s\">'&lt;img src=\"x\" onerror=\"console.log(1)\"&gt;'</span>;\n}, 50);\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"securitypolicyviolation\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bloklandi:\"</span>, e.effectiveDirective));\n<span class=\"k\">const</span> meta = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"meta\"</span>);\nmeta.httpEquiv = <span class=\"s\">\"Content-Security-Policy\"</span>;\nmeta.content = <span class=\"s\">\"script-src 'self'\"</span>;\n<span class=\"t\">document</span>.head.append(meta);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>s.textContent = <span class=\"s\">\"console.log('begona skript ishladi')\"</span>;</code></td><td>Sahifaga tushib qolgan begona skript...</td></tr><tr><td>5</td><td><code><span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#q\"</span>).innerHTML = <span class=\"s\">'&lt;img src=\"x\" onerror=\"console.log(1)\"&gt;'</span>;</code></td><td>...va zararli hodisa atributi (<code>onerror</code>).</td></tr><tr><td>7</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"securitypolicyviolation\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bloklandi:\"</span>, e.effectiveDirective));</code></td><td>Brauzer ikkalasini ham <b>bajarmadi</b> va xabar berdi.</td></tr><tr><td>10</td><td><code>meta.content = <span class=\"s\">\"script-src 'self'\"</span>;</code></td><td>Faqat o'z domenimizdagi skript fayllari. Odatda bu meta emas, <b>server sarlavhasi</b> bo'ladi (FastAPI 90).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bloklandi: script-src-elem\nbloklandi: script-src-attr</pre></details>\n<h2>iframe: sandbox va postMessage</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre>addEventListener(<span class=\"s\">\"message\"</span>, (e) =&gt; {\n  <span class=\"k\">if</span> (e.source !== oyna.contentWindow) <span class=\"k\">return</span>;\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"xabar:\"</span>, e.data.matn, <span class=\"s\">\"| manba:\"</span>, e.origin);\n});\n\n<span class=\"k\">const</span> oyna = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"iframe\"</span>);\noyna.setAttribute(<span class=\"s\">\"sandbox\"</span>, <span class=\"s\">\"allow-scripts\"</span>);\noyna.srcdoc = <span class=\"s\">`&lt;script&gt;\n  let holat = \"ochiq\";\n  try { parent.document.title } catch (x) { holat = x.name }\n  parent.postMessage({ matn: \"ota sahifa: \" + holat }, \"*\");\n&lt;\\/script&gt;`</span>;\n<span class=\"t\">document</span>.body.append(oyna);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> (e.source !== oyna.contentWindow) <span class=\"k\">return</span>;</code></td><td><b>Kimdan</b> kelganini tekshiring (<code>source</code> yoki <code>origin</code>). Istalgan sayt bizga xabar yuborishi mumkin.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"xabar:\"</span>, e.data.matn, <span class=\"s\">\"| manba:\"</span>, e.origin);</code></td><td>Qumdondagi oynaning manbasi yo'q — <code>null</code>.</td></tr><tr><td>7</td><td><code>oyna.setAttribute(<span class=\"s\">\"sandbox\"</span>, <span class=\"s\">\"allow-scripts\"</span>);</code></td><td><code>sandbox</code> — hamma narsa taqiqlangan; kerakligini qo'shasiz. <code>allow-same-origin</code> bilan <code>allow-scripts</code> ni <b>birga</b> bermang — qumdon foydasiz bo'lib qoladi.</td></tr><tr><td>11</td><td><code>parent.postMessage({ matn: <span class=\"s\">\"ota sahifa: \"</span> + holat }, <span class=\"s\">\"*\"</span>);</code></td><td>Bu darslardagi \"Ishga tushirish\" tugmasi ham xuddi shunday ishlaydi: kodingiz saytga tega olmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">xabar: ota sahifa: SecurityError | manba: null</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;addEventListener(\\&quot;message\\&quot;, (e) =&gt; {\\n  if (e.source !== oyna.contentWindow) return;\\n  console.log(\\&quot;xabar:\\&quot;, e.data.matn, \\&quot;| manba:\\&quot;, e.origin);\\n});\\n\\nconst oyna = document.createElement(\\&quot;iframe\\&quot;);\\noyna.setAttribute(\\&quot;sandbox\\&quot;, \\&quot;allow-scripts\\&quot;);\\noyna.srcdoc = `&lt;script&gt;\\n  let holat = \\&quot;ochiq\\&quot;;\\n  try { parent.document.title } catch (x) { holat = x.name }\\n  parent.postMessage({ matn: \\&quot;ota sahifa: \\&quot; + holat }, \\&quot;*\\&quot;);\\n&lt;\\\\/script&gt;`;\\ndocument.body.append(oyna);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Clickjacking</h2>\n<p>Yomon sayt sizning sahifangizni <b>ko'rinmas</b> iframe qilib, ustiga o'z tugmasini qo'yadi: odam \"Sovg'ani olish\" ni bosdim deb, aslida sizning \"O'chirish\" tugmangizni bosadi. Himoya — server sarlavhasi: <code>Content-Security-Policy: frame-ancestors 'none'</code> (eskisi: <code>X-Frame-Options: DENY</code>).</p>\n<ul><li>Tashqi kutubxonani aniq versiya va <code>integrity</code> (SRI) bilan ulang.</li><li><code>target=\"_blank\"</code> havolalarda <code>rel=\"noopener\"</code> (zamonaviy brauzerda standart).</li><li>Paketlarni <code>npm audit</code> bilan tekshiring, keraksizini o'rnatmang.</li><li>Maxfiy kalit frontend kodida <b>bo'lmaydi</b>: u yerdagi hamma narsa ko'rinadi.</li></ul>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>XSS: <code>textContent</code>, protokol ro'yxati, <code>eval</code> yo'q.</li><li>CSP — bitta xato o'tib ketsa, ikkinchi to'siq.</li><li><code>iframe sandbox</code> + <code>postMessage</code> (manbani tekshirib).</li><li>Clickjacking — <code>frame-ancestors</code>; kalit frontendda bo'lmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Matnni xavfsiz qo'yuvchi xossa?"
+  },
+  {
+   "q": "iframe'ni cheklovchi atribut?"
+  },
+  {
+   "q": "Oynalar orasida xabar yuborish metodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "XSS nima?",
+   "options": [
+    "Serverga hujum",
+    "Begona kod sahifada bajarilishi",
+    "Parol taxmin qilish",
+    "Virus fayl"
+   ]
+  },
+  {
+   "q": "<code>javascript:</code> havolani to'sish?",
+   "options": [
+    "Ruxsatlar ro'yxati",
+    "startsWith tekshiruvi",
+    "CSS",
+    "replace"
+   ]
+  },
+  {
+   "q": "CSP qayerda yoziladi?",
+   "options": [
+    "cookie'da",
+    "Server sarlavhasida",
+    "localStorage'da",
+    "CSS'da"
+   ]
+  },
+  {
+   "q": "<code>message</code> hodisasida nima shart?",
+   "options": [
+    "Manbani tekshirish",
+    "JSON.parse",
+    "alert",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "sandbox'da birga berilmaydi?",
+   "options": [
+    "allow-forms va allow-scripts",
+    "Hech qaysi",
+    "allow-scripts va allow-same-origin",
+    "allow-popups"
+   ]
+  },
+  {
+   "q": "Clickjacking himoyasi?",
+   "options": [
+    "CORS",
+    "innerHTML",
+    "SameSite yetadi",
+    "frame-ancestors"
+   ]
+  }
+ ]
+}

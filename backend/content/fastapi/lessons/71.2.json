@@ -1,0 +1,62 @@
+{
+ "id": "71.2",
+ "topic": 71,
+ "title": "Ulanishlar menejeri: ko'p mijozli chat, Depends va yopish kodi",
+ "html": "<p>Chatda bitta mijozning xabari <b>hammaga</b> yetishi kerak. Buning uchun ochiq ulanishlar ro'yxati saqlanadi. WebSocket endpoint'lari <code>Depends</code> ni ham qo'llab-quvvatlaydi — masalan, tokenni query'dan olib tekshirish; ruxsat bo'lmasa ulanish maxsus kod bilan yopiladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, WebSocket, WebSocketDisconnect, WebSocketException, status\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\nTOKENLAR = {<span class=\"s\">\"t-aziz\"</span>: <span class=\"s\">\"Aziz\"</span>, <span class=\"s\">\"t-malika\"</span>: <span class=\"s\">\"Malika\"</span>}\n\n\n<span class=\"k\">class</span> Menejer:\n    <span class=\"k\">def</span> __init__(self):\n        self.ulanishlar: <span class=\"t\">list</span>[WebSocket] = []\n\n    <span class=\"k\">async</span> <span class=\"k\">def</span> ulash(self, ws: WebSocket):\n        <span class=\"k\">await</span> ws.accept()\n        self.ulanishlar.append(ws)\n\n    <span class=\"k\">def</span> uzish(self, ws: WebSocket):\n        self.ulanishlar.remove(ws)\n\n    <span class=\"k\">async</span> <span class=\"k\">def</span> hammaga(self, xabar: <span class=\"t\">str</span>):\n        <span class=\"k\">for</span> ws <span class=\"k\">in</span> self.ulanishlar:\n            <span class=\"k\">await</span> ws.send_text(xabar)\n\n\nmenejer = Menejer()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> foydalanuvchi(token: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> token <span class=\"k\">not</span> <span class=\"k\">in</span> TOKENLAR:\n        <span class=\"k\">raise</span> WebSocketException(code=status.WS_1008_POLICY_VIOLATION, reason=<span class=\"s\">\"Token yaroqsiz\"</span>)\n    <span class=\"k\">return</span> TOKENLAR[token]\n\n\n@app.websocket(<span class=\"s\">\"/chat\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> chat(websocket: WebSocket, ism: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]):\n    <span class=\"k\">await</span> menejer.ulash(websocket)\n    <span class=\"k\">await</span> menejer.hammaga(<span class=\"s\">f\"[{ism} qo'shildi]\"</span>)\n    <span class=\"k\">try</span>:\n        <span class=\"k\">while</span> <span class=\"k\">True</span>:\n            <span class=\"k\">await</span> menejer.hammaga(<span class=\"s\">f\"{ism}: {await websocket.receive_text()}\"</span>)\n    <span class=\"k\">except</span> WebSocketDisconnect:\n        menejer.uzish(websocket)\n        <span class=\"k\">await</span> menejer.hammaga(<span class=\"s\">f\"[{ism} chiqdi]\"</span>)\n\n\nmijoz = TestClient(app)\n<span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/chat?token=t-aziz\"</span>) <span class=\"k\">as</span> aziz:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Aziz:\"</span>, aziz.receive_text())\n    <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/chat?token=t-malika\"</span>) <span class=\"k\">as</span> malika:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Aziz:\"</span>, aziz.receive_text())\n        <span class=\"t\">print</span>(<span class=\"s\">\"Malika:\"</span>, malika.receive_text())\n        malika.send_text(<span class=\"s\">\"Salom!\"</span>)\n        <span class=\"t\">print</span>(<span class=\"s\">\"Aziz:\"</span>, aziz.receive_text())\n        <span class=\"t\">print</span>(<span class=\"s\">\"Malika:\"</span>, malika.receive_text())\n    <span class=\"t\">print</span>(<span class=\"s\">\"Aziz:\"</span>, aziz.receive_text())\n\n<span class=\"k\">try</span>:\n    <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/chat?token=soxta\"</span>) <span class=\"k\">as</span> ws:\n        ws.receive_text()\n<span class=\"k\">except</span> WebSocketDisconnect <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"soxta token:\"</span>, e.code, e.reason)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">class</span> Menejer:</code></td><td>Menejer — barcha ochiq ulanishlar ro'yxati va \"hammaga yuborish\" metodi.</td></tr><tr><td>29</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> foydalanuvchi(token: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Bog'liqlik WebSocket'da ham ishlaydi. Token query'da — brauzerning <code>WebSocket</code> API'si maxsus header yubora olmaydi.</td></tr><tr><td>31</td><td><code><span class=\"k\">raise</span> WebSocketException(code=status.WS_1008_POLICY_VIOLATION, reason=<span class=\"s\">\"Token yaroqsiz\"</span>)</code></td><td><code>WebSocketException</code> — HTTP'dagi <code>HTTPException</code> o'rnida. <code>1008</code> — \"siyosat buzilishi\" kodi; ulanish qabul qilinmasdan yopiladi.</td></tr><tr><td>43</td><td><code>menejer.uzish(websocket)</code></td><td>Uzilgan mijozni ro'yxatdan olib tashlaymiz va qolganlarga xabar beramiz.</td></tr><tr><td>56</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Aziz:\"</span>, aziz.receive_text())</code></td><td>Malika <code>with</code> dan chiqdi — Aziz <code>[Malika chiqdi]</code> xabarini oldi.</td></tr><tr><td>62</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"soxta token:\"</span>, e.code, e.reason)</code></td><td>Mijoz tomonida yopilish <code>WebSocketDisconnect</code> sifatida keladi: kod va sabab bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Aziz: [Aziz qo'shildi]\nAziz: [Malika qo'shildi]\nMalika: [Malika qo'shildi]\nAziz: Malika: Salom!\nMalika: Malika: Salom!\nAziz: [Malika chiqdi]\nsoxta token: 1008 Token yaroqsiz</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu menejer ulanishlarni <b>bitta jarayon</b> xotirasida saqlaydi. Server bir nechta ishchi jarayon (<code>--workers 4</code>, 92-mavzu) yoki bir nechta serverda ishlasa, har biri o'z ro'yxatiga ega bo'ladi va xabarlar hammaga yetmaydi. Bunday holda xabarlar Redis Pub/Sub kabi umumiy kanal orqali tarqatiladi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Endpoint</td><td><code>@app.websocket(\"/ws\")</code> + <code>websocket: WebSocket</code></td></tr><tr><td>Parametrlar va bog'liqliklar</td><td>path, query, <code>Depends</code> — odatdagidek</td></tr><tr><td>Ruxsatsiz ulanishni rad etish</td><td><code>raise WebSocketException(code=1008)</code></td></tr><tr><td>Hammaga yuborish</td><td>ulanishlar ro'yxati (menejer)</td></tr><tr><td>Bir nechta jarayon/server</td><td>Redis Pub/Sub kabi umumiy kanal</td></tr><tr><td>Testlash</td><td><code>with TestClient(app).websocket_connect(...) as ws:</code> (74)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"71.2\"><div class=\"card\"><b>🧪 Simulyator — 3 tabli chat.</b> Har bir \"tab\" o'z xabarini yuboradi; uzilsa, qolganlarga xabar boradi.\n<div id=\"wb_b\"></div>\n<pre id=\"wb_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ko'p mijozli chat — ochiq ulanishlar ro'yxati va <code>hammaga()</code>.</li><li><code>Depends</code> WebSocket'da ishlaydi; token odatda query'da.</li><li>Rad etish — <code>WebSocketException(code=1008)</code>.</li><li>Xotiradagi menejer faqat bitta jarayon uchun.</li><li>Keyingi mavzu: lifespan — ilovaning ishga tushishi va to'xtashi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "WebSocket'da ruxsatsiz ulanishni rad etish uchun ko'tariladigan istisno?"
+  },
+  {
+   "q": "\"Siyosat buzilishi\" WebSocket yopilish kodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Brauzer WebSocket'ida token qayerda yuboriladi (odatda)?",
+   "options": [
+    "Body'da",
+    "Query parametrida",
+    "Maxsus header'da",
+    "Cookie'da majburiy"
+   ]
+  },
+  {
+   "q": "WebSocket'da Depends?",
+   "options": [
+    "Ishlaydi",
+    "Faqat klass",
+    "Faqat global",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Xotiradagi menejer 4 ta ishchi jarayonda?",
+   "options": [
+    "Xabarlar hammaga yetmaydi",
+    "Ishlaydi",
+    "Tezlashadi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "Uzilgan mijozni ro'yxatdan olib tashlamasa?",
+   "options": [
+    "Avtomatik o'chadi",
+    "Unga yuborishda xato chiqadi",
+    "Tezlashadi",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Ko'p serverli chat uchun?",
+   "options": [
+    "Global o'zgaruvchi",
+    "Redis Pub/Sub kabi umumiy kanal",
+    "Cookie",
+    "CORS"
+   ]
+  }
+ ]
+}

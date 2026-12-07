@@ -1,0 +1,62 @@
+{
+ "id": "108.3",
+ "topic": 108,
+ "title": "Buyurtma: hammasi yoki hech narsa",
+ "html": "<p>Buyurtmada bir nechta mahsulot bo'ladi. Non yetarli, sut yetmaydi — nima qilamiz? To'g'ri javob: <b>hech narsa</b> o'zgarmaydi va 409. Har mahsulot atomik kamaytiriladi (106.3), hammasi bitta tranzaksiyada:</p>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> Counter\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field <span class=\"k\">as</span> Ustun\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Session, SQLModel, create_engine, select, update\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Ustun(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    name: <span class=\"t\">str</span>\n    price: <span class=\"t\">int</span>\n    stock: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> Qator(BaseModel):\n    product_id: <span class=\"t\">int</span>\n    quantity: <span class=\"t\">int</span> = Field(gt=0, le=100)\n\n\n<span class=\"k\">class</span> OrderCreate(BaseModel):\n    items: <span class=\"t\">list</span>[Qator] = Field(min_length=1, max_length=20)\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    s.add_all([Product(<span class=\"t\">id</span>=1, name=<span class=\"s\">\"Non\"</span>, price=5000, stock=10), Product(<span class=\"t\">id</span>=2, name=<span class=\"s\">\"Sut\"</span>, price=12000, stock=1)])\n    s.commit()\n\n\n<span class=\"k\">def</span> get_session():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        <span class=\"k\">yield</span> s\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/orders\"</span>, status_code=201)\n<span class=\"k\">def</span> create_order(data: OrderCreate, s: Annotated[Session, Depends(get_session)]):\n    kerak: Counter[<span class=\"t\">int</span>] = Counter()\n    <span class=\"k\">for</span> q <span class=\"k\">in</span> data.items:\n        kerak[q.product_id] += q.quantity\n    total = 0\n    <span class=\"k\">for</span> pid, soni <span class=\"k\">in</span> <span class=\"t\">sorted</span>(kerak.items()):\n        r = s.<span class=\"t\">exec</span>(update(Product).where(Product.<span class=\"t\">id</span> == pid, Product.stock &gt;= soni).values(stock=Product.stock - soni))\n        product = s.get(Product, pid)\n        <span class=\"k\">if</span> product <span class=\"k\">is</span> <span class=\"k\">None</span>:\n            <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">f\"Mahsulot topilmadi: {pid}\"</span>)\n        <span class=\"k\">if</span> r.rowcount == 0:\n            <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">f\"'{product.name}' yetarli emas\"</span>)\n        total += product.price * soni\n    s.commit()\n    <span class=\"k\">return</span> {<span class=\"s\">\"total\"</span>: total}\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> items <span class=\"k\">in</span> [[(1, 2), (2, 1)], [(1, 2), (2, 1)], [(1, 6), (1, 6)], [(1, 1), (99, 1)], []]:\n    r = mijoz.post(<span class=\"s\">\"/orders\"</span>, json={<span class=\"s\">\"items\"</span>: [{<span class=\"s\">\"product_id\"</span>: p, <span class=\"s\">\"quantity\"</span>: n} <span class=\"k\">for</span> p, n <span class=\"k\">in</span> items]})\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        ombor = <span class=\"t\">dict</span>(s.<span class=\"t\">exec</span>(select(Product.name, Product.stock)).<span class=\"t\">all</span>())\n    <span class=\"t\">print</span>(items, <span class=\"s\">\"-&gt;\"</span>, r.status_code, r.json().get(<span class=\"s\">\"total\"</span>) <span class=\"k\">or</span> r.json()[<span class=\"s\">\"detail\"</span>] <span class=\"k\">if</span> r.status_code != 422 <span class=\"k\">else</span> <span class=\"s\">\"bo'sh ro'yxat\"</span>, ombor)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>45</td><td><code>kerak: Counter[<span class=\"t\">int</span>] = Counter()</code></td><td>Bitta mahsulot ikki qatorda kelishi mumkin — avval qo'shamiz. Aks holda 6 + 6 = 12 ta, omborda esa 8.</td></tr><tr><td>49</td><td><code><span class=\"k\">for</span> pid, soni <span class=\"k\">in</span> <span class=\"t\">sorted</span>(kerak.items()):</code></td><td><code>sorted</code> — hamma so'rov mahsulotlarni <b>bir xil tartibda</b> qulflaydi. Tartib har xil bo'lsa, PostgreSQL'da ikki buyurtma bir-birini kutib qoladi (deadlock).</td></tr><tr><td>55</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">f\"'{product.name}' yetarli emas\"</span>)</code></td><td>Istisno chiqdi: <code>commit</code> ga yetmadi, sessiya yopilganda nonning kamayishi ham <b>qaytariladi</b>.</td></tr><tr><td>57</td><td><code>s.commit()</code></td><td>Yagona <code>commit</code> — eng oxirida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[(1, 2), (2, 1)] -&gt; 201 22000 {'Non': 8, 'Sut': 0}\n[(1, 2), (2, 1)] -&gt; 409 'Sut' yetarli emas {'Non': 8, 'Sut': 0}\n[(1, 6), (1, 6)] -&gt; 409 'Non' yetarli emas {'Non': 8, 'Sut': 0}\n[(1, 1), (99, 1)] -&gt; 404 Mahsulot topilmadi: 99 {'Non': 8, 'Sut': 0}\n[] -&gt; 422 bo'sh ro'yxat {'Non': 8, 'Sut': 0}</pre></details>\n<p>Ikkinchi buyurtmaga qarang: non kamaytirilgan edi, lekin sut yetmadi — non 8 ligicha qoldi. Uchinchisida 12 so'raldi, 8 bor: 409.</p>\n<div class=\"idea\"><b>💡 Maslahat:</b> Yakuniy kodda mahsulot <code>populate_existing=True</code> bilan qayta o'qiladi: <code>UPDATE</code> dan keyin sessiya xotirasidagi eski nusxa emas, bazadagi haqiqiy qiymat olinadi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"108.8\"><div id=\"sp5\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Takror qatorlarni birlashtiring, keyin tekshiring.</li><li>Atomik <code>UPDATE</code>lar + bitta <code>commit</code> = hammasi yoki hech narsa.</li><li>Qulflash tartibi bir xil bo'lsin (<code>sorted</code>).</li><li>Keyingi dars: buyurtmani begonalardan himoyalash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ikki tranzaksiya bir-birini kutib qolishi nima deyiladi?"
+  },
+  {
+   "q": "Miqdorlarni yig'ish uchun <code>collections</code> klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sut yetmadi, non yetarli. Natija?",
+   "options": [
+    "Sut manfiy bo'ladi",
+    "500",
+    "Non sotiladi",
+    "Hech narsa o'zgarmaydi, 409"
+   ]
+  },
+  {
+   "q": "Takror qatorlar birlashtirilmasa?",
+   "options": [
+    "Tezroq",
+    "Farqi yo'q",
+    "Ombordan ortiq sotilishi yoki chalkash xato",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>sorted</code> nega?",
+   "options": [
+    "Deadlock bo'lmasin",
+    "Majburiy sintaksis",
+    "Narx uchun",
+    "Chiroyli"
+   ]
+  },
+  {
+   "q": "<code>commit</code> nechta va qayerda?",
+   "options": [
+    "Boshida",
+    "Bitta, oxirida",
+    "Kerak emas",
+    "Har mahsulotdan keyin"
+   ]
+  },
+  {
+   "q": "Istisno chiqsa kamaytirilgan ombor?",
+   "options": [
+    "Qaytariladi",
+    "0 bo'ladi",
+    "Kam qoladi",
+    "Xato"
+   ]
+  }
+ ]
+}

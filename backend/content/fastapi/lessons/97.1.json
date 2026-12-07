@@ -1,0 +1,65 @@
+{
+ "id": "97.1",
+ "topic": 97,
+ "title": "get_route_handler: so'rovni yo'lda o'zgartirish",
+ "html": "<p>Middleware (40) — butun ilovaning darvozasi. <code>APIRoute</code> esa <b>bitta endpoint</b>ning darvozasi: undan meros olib, so'rov FastAPI'ga yetib borishidan oldin o'zgartirish mumkin. Misol: mijoz katta JSON'ni gzip bilan siqib yuboradi. FastAPI uni JSON deb o'qiy olmaydi — avval ochish kerak:</p>\n<pre><span class=\"k\">import</span> gzip\n<span class=\"k\">import</span> zlib\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI, HTTPException, Request, Response\n<span class=\"k\">from</span> fastapi.routing <span class=\"k\">import</span> APIRoute\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nENG_KOP = 1_000_000\n\n\n<span class=\"k\">def</span> och(siqilgan: <span class=\"t\">bytes</span>) -&gt; <span class=\"t\">bytes</span>:\n    ochuvchi = zlib.decompressobj(wbits=31)\n    <span class=\"k\">try</span>:\n        natija = ochuvchi.decompress(siqilgan, ENG_KOP + 1)\n    <span class=\"k\">except</span> zlib.error:\n        <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">\"gzip buzuq\"</span>)\n    <span class=\"k\">if</span> <span class=\"t\">len</span>(natija) &gt; ENG_KOP:\n        <span class=\"k\">raise</span> HTTPException(status_code=413, detail=<span class=\"s\">\"Ochilgan tana juda katta\"</span>)\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"k\">class</span> GzipSorov(Request):\n    <span class=\"k\">async</span> <span class=\"k\">def</span> body(self) -&gt; <span class=\"t\">bytes</span>:\n        <span class=\"k\">if</span> <span class=\"k\">not</span> <span class=\"t\">hasattr</span>(self, <span class=\"s\">\"_body\"</span>):\n            tana = <span class=\"k\">await</span> <span class=\"t\">super</span>().body()\n            <span class=\"k\">if</span> <span class=\"s\">\"gzip\"</span> <span class=\"k\">in</span> self.headers.getlist(<span class=\"s\">\"Content-Encoding\"</span>):\n                tana = och(tana)\n            self._body = tana\n        <span class=\"k\">return</span> self._body\n\n\n<span class=\"k\">class</span> GzipYol(APIRoute):\n    <span class=\"k\">def</span> get_route_handler(self):\n        asl = <span class=\"t\">super</span>().get_route_handler()\n\n        <span class=\"k\">async</span> <span class=\"k\">def</span> ishlov(request: Request) -&gt; Response:\n            <span class=\"k\">return</span> <span class=\"k\">await</span> asl(GzipSorov(request.scope, request.receive))\n\n        <span class=\"k\">return</span> ishlov\n\n\napp = FastAPI()\napp.router.route_class = GzipYol\n\n\n@app.post(<span class=\"s\">\"/yigindi\"</span>)\n<span class=\"k\">def</span> yigindi(sonlar: Annotated[<span class=\"t\">list</span>[<span class=\"t\">int</span>], Body()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"yigindi\"</span>: <span class=\"t\">sum</span>(sonlar)}\n\n\nmijoz = TestClient(app)\ngz = {<span class=\"s\">\"Content-Encoding\"</span>: <span class=\"s\">\"gzip\"</span>, <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span>}\nbomba = gzip.compress(<span class=\"s\">b\"[\"</span> + <span class=\"s\">b\"0,\"</span> * 5_000_000 + <span class=\"s\">b\"0]\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"oddiy:\"</span>, mijoz.post(<span class=\"s\">\"/yigindi\"</span>, json=[1, 2, 3]).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"gzip:\"</span>, mijoz.post(<span class=\"s\">\"/yigindi\"</span>, content=gzip.compress(<span class=\"s\">b\"[10, 20]\"</span>), headers=gz).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"buzuq:\"</span>, mijoz.post(<span class=\"s\">\"/yigindi\"</span>, content=<span class=\"s\">b\"gzip emas\"</span>, headers=gz).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"bomba:\"</span>, <span class=\"t\">len</span>(bomba) // 1000, <span class=\"s\">\"KB -&gt;\"</span>, mijoz.post(<span class=\"s\">\"/yigindi\"</span>, content=bomba, headers=gz).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>natija = ochuvchi.decompress(siqilgan, ENG_KOP + 1)</code></td><td>Ochilgan hajm <b>chegara bilan</b> ochiladi. Oddiy <code>gzip.decompress</code> chegarasiz: kichik fayl gigabaytlarga ochilib, server xotirasini to'ldirishi mumkin (\"zip bomba\").</td></tr><tr><td>23</td><td><code><span class=\"k\">class</span> GzipSorov(Request):</code></td><td><code>Request</code> dan meros: <code>body()</code> ni almashtiramiz. <code>_body</code> da saqlash — tana faqat bir marta o'qiladi va ochiladi.</td></tr><tr><td>34</td><td><code><span class=\"k\">def</span> get_route_handler(self):</code></td><td><code>get_route_handler()</code> — endpoint'ni bajaradigan funksiyani qaytaradi. Biz uni o'raymiz.</td></tr><tr><td>38</td><td><code><span class=\"k\">return</span> <span class=\"k\">await</span> asl(GzipSorov(request.scope, request.receive))</code></td><td>Yangi so'rov obyekti uchun <code>scope</code> va <code>receive</code> (67.2) yetarli. FastAPI ochilgan tanani oladi va odatdagidek tekshiradi.</td></tr><tr><td>44</td><td><code>app.router.route_class = GzipYol</code></td><td>Shu qatordan <b>keyin</b> e'lon qilingan endpoint'lar yangi klassdan foydalanadi.</td></tr><tr><td>58</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bomba:\"</span>, <span class=\"t\">len</span>(bomba) // 1000, <span class=\"s\">\"KB -&gt;\"</span>, mijoz.post(<span class=\"s\">\"/yigindi\"</span>, content=bomba, headers=gz).status_code)</code></td><td>10 KB atrofidagi fayl 10 MB ga ochilishi kerak edi — 413 bilan to'xtatildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">oddiy: {'yigindi': 6}\ngzip: {'yigindi': 30}\nbuzuq: 400\nbomba: 9 KB -&gt; 413</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Javoblarni siqish uchun bu kerak emas — <code>GZipMiddleware</code> (67.1) bor. Bu yerdagi misol <b>so'rovni</b> ochish uchun; undan ko'ra muhimi — usulning o'zi: JSON bo'lmagan tanani (msgpack, YAML) JSON'ga aylantirishda ham xuddi shunday ishlatiladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"97.1\"><div class=\"card\"><b>🧪 Simulyator — gzip route.</b> Yuborish: <select id=\"rt_m\" onchange=\"rtA()\"><option value=\"gz\">Content-Encoding: gzip (siqilgan)</option><option value=\"pl\">oddiy (siqilmagan)</option></select> <label><input type=\"checkbox\" id=\"rt_r\" checked onchange=\"rtA()\"> route_class = GzipRoute</label>\n<pre id=\"rt_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>APIRoute.get_route_handler()</code> — endpoint atrofini o'rash.</li><li><code>Request</code> avlodida <code>body()</code> ni almashtirib, tanani oldindan o'zgartirish.</li><li>Siqilgan tanani doim chegara bilan oching (zip bomba).</li><li><code>app.router.route_class = ...</code> — endpoint'lardan oldin.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Endpoint bajaruvchisini o'rash uchun <code>APIRoute</code> ning qaysi metodi almashtiriladi?"
+  },
+  {
+   "q": "Juda kichik, lekin ochilganda ulkan bo'ladigan siqilgan fayl nomi?"
+  },
+  {
+   "q": "Ochilgan tana juda katta bo'lsa qaytariladigan status?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "APIRoute va middleware farqi?",
+   "options": [
+    "APIRoute — bitta endpoint/router, middleware — butun ilova",
+    "Farqi yo'q",
+    "Middleware faqat GET",
+    "APIRoute tezroq"
+   ]
+  },
+  {
+   "q": "Nega tana <code>_body</code> da saqlanadi?",
+   "options": [
+    "Log uchun",
+    "Majburiy emas",
+    "Tezlik uchun shart emas",
+    "Faqat bir marta o'qilib, ochilsin"
+   ]
+  },
+  {
+   "q": "Chegarasiz <code>gzip.decompress</code> xavfi?",
+   "options": [
+    "Xavf yo'q",
+    "Xotira to'lishi (zip bomba)",
+    "Xato matn",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "<code>route_class</code> qachon o'rnatiladi?",
+   "options": [
+    "Endpoint'lardan oldin",
+    "Faqat testda",
+    "Farqi yo'q",
+    "Keyin"
+   ]
+  },
+  {
+   "q": "Yangi Request yasash uchun?",
+   "options": [
+    "app",
+    "scope va receive",
+    "url va body",
+    "headers"
+   ]
+  }
+ ]
+}

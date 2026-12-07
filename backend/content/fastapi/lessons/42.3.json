@@ -1,0 +1,62 @@
+{
+ "id": "42.3",
+ "topic": 42,
+ "title": "Yangilash, o'chirish, sahifalash va mavzu xulosasi",
+ "html": "<p>CRUD'ning qolgan qismlari: <code>PATCH</code> (29-mavzu g'oyasi bilan — faqat yuborilgan maydonlar) va <code>DELETE</code>. Ro'yxatga esa sahifalash qo'shamiz — bazada million yozuv bo'lsa, hammasini bir so'rovda qaytarib bo'lmaydi:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, Query\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> KitobAsos(SQLModel):\n    nom: <span class=\"t\">str</span> = Field(min_length=1)\n    narx: <span class=\"t\">int</span> = Field(gt=0)\n\n\n<span class=\"k\">class</span> Kitob(KitobAsos, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n\n\n<span class=\"k\">class</span> KitobOmmaviy(KitobAsos):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> KitobYangilash(SQLModel):\n    nom: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, min_length=1)\n    narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, gt=0)\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.add_all([Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000), Kitob(nom=<span class=\"s\">\"Ufq\"</span>, narx=55000), Kitob(nom=<span class=\"s\">\"Kecha va kunduz\"</span>, narx=60000)])\n        s.commit()\n    <span class=\"k\">yield</span>\n\n\n<span class=\"k\">def</span> sessiya_olish():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> sessiya:\n        <span class=\"k\">yield</span> sessiya\n\n\nSessiyaDep = Annotated[Session, Depends(sessiya_olish)]\napp = FastAPI(lifespan=lifespan)\n\n\n<span class=\"k\">def</span> topish(sessiya: Session, kid: <span class=\"t\">int</span>) -&gt; Kitob:\n    kitob = sessiya.get(Kitob, kid)\n    <span class=\"k\">if</span> kitob <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">return</span> kitob\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> royxat(sessiya: SessiyaDep, offset: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(le=100)] = 2) -&gt; <span class=\"t\">list</span>[KitobOmmaviy]:\n    <span class=\"k\">return</span> sessiya.<span class=\"t\">exec</span>(select(Kitob).order_by(Kitob.<span class=\"t\">id</span>).offset(offset).limit(limit)).<span class=\"t\">all</span>()\n\n\n@app.patch(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> yangila(kid: <span class=\"t\">int</span>, ozgarish: KitobYangilash, sessiya: SessiyaDep) -&gt; KitobOmmaviy:\n    kitob = topish(sessiya, kid)\n    kitob.sqlmodel_update(ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))\n    sessiya.add(kitob)\n    sessiya.commit()\n    sessiya.refresh(kitob)\n    <span class=\"k\">return</span> kitob\n\n\n@app.delete(<span class=\"s\">\"/kitoblar/{kid}\"</span>, status_code=204)\n<span class=\"k\">def</span> ochir(kid: <span class=\"t\">int</span>, sessiya: SessiyaDep):\n    sessiya.delete(topish(sessiya, kid))\n    sessiya.commit()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>22</td><td><code><span class=\"k\">class</span> KitobYangilash(SQLModel):</code></td><td>Yangilash modeli — hammasi ixtiyoriy, lekin qoidalar saqlangan: <code>narx</code> yuborilsa, u musbat bo'lishi shart.</td></tr><tr><td>34</td><td><code>s.add_all([Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000), Kitob(nom=<span class=\"s\">\"Ufq\"</span>, narx=55000), Kitob(nom=<span class=\"s\">\"Kecha va kunduz\"</span>, narx=60000)])</code></td><td>Misol uchun boshlang'ich ma'lumotlar: ilova ishga tushganda uchta kitob qo'shiladi.</td></tr><tr><td>48</td><td><code><span class=\"k\">def</span> topish(sessiya: Session, kid: <span class=\"t\">int</span>) -&gt; Kitob:</code></td><td>Takrorlanuvchi \"topish yoki 404\" mantiqi — oddiy yordamchi funksiya.</td></tr><tr><td>57</td><td><code><span class=\"k\">return</span> sessiya.<span class=\"t\">exec</span>(select(Kitob).order_by(Kitob.<span class=\"t\">id</span>).offset(offset).limit(limit)).<span class=\"t\">all</span>()</code></td><td><code>offset</code> — nechta yozuvni o'tkazib yuborish, <code>limit</code> — nechtasini olish. <code>order_by</code> siz tartib kafolatlanmaydi — sahifalashda doim tartiblang.</td></tr><tr><td>63</td><td><code>kitob.sqlmodel_update(ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>sqlmodel_update(lug'at)</code> — faqat yuborilgan maydonlarni obyektga yozadi (29-mavzudagi <code>exclude_unset</code> bilan).</td></tr><tr><td>72</td><td><code>sessiya.delete(topish(sessiya, kid))</code></td><td>O'chirish: obyektni topib, <code>delete</code> → <code>commit</code>. Ikkinchi marta o'chirishda — 404.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n[{\"nom\": \"Sarob\", \"narx\": 70000, \"id\": 1}, {\"nom\": \"Ufq\", \"narx\": 55000, \"id\": 2}]\n\n→ GET /kitoblar?offset=2\n← 200\n[{\"nom\": \"Kecha va kunduz\", \"narx\": 60000, \"id\": 3}]\n\n→ PATCH /kitoblar/1\n  body: {\"narx\": 65000}\n← 200\n{\"nom\": \"Sarob\", \"narx\": 65000, \"id\": 1}\n\n→ DELETE /kitoblar/2\n← 204\n\n→ DELETE /kitoblar/2\n← 404\n{\"detail\": \"Kitob topilmadi\"}\n\n→ GET /kitoblar?limit=10\n← 200\n[{\"nom\": \"Sarob\", \"narx\": 65000, \"id\": 1}, {\"nom\": \"Kecha va kunduz\", \"narx\": 60000, \"id\": 3}]</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Amal</th><th>SQLModel</th></tr></thead><tbody><tr><td>Jadvallarni yaratish</td><td><code>SQLModel.metadata.create_all(engine)</code> (lifespan'da)</td></tr><tr><td>Yaratish</td><td><code>s.add(obj)</code>; <code>s.commit()</code>; <code>s.refresh(obj)</code></td></tr><tr><td>Bittasini o'qish</td><td><code>s.get(Model, id)</code></td></tr><tr><td>Ro'yxat</td><td><code>s.exec(select(Model).order_by(...).offset(o).limit(l)).all()</code></td></tr><tr><td>Qisman yangilash</td><td><code>obj.sqlmodel_update(m.model_dump(exclude_unset=True))</code></td></tr><tr><td>O'chirish</td><td><code>s.delete(obj)</code>; <code>s.commit()</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> PostgreSQL'ga o'tish uchun faqat ulanish manzili o'zgaradi: <code>create_engine(\"postgresql+psycopg2://foydalanuvchi:parol@host/baza\")</code>. Manzil (parol bilan!) <code>.env</code> da saqlanadi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"42.3\"><div class=\"card\"><b>🧪 Simulyator — mini baza:</b> <code>POST</code>, <code>PATCH</code>, <code>GET</code>, <code>DELETE</code> ni sinang. \"Haqiqiy\" DB qatorini va mijoz ko'radigan <b>HeroPublic</b>ni solishtiring.\n<textarea id=\"q3b\" rows=\"3\" style=\"width:100%;margin:6px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\">{\"name\": \"Deadpond\", \"age\": 30, \"secret_name\": \"Dive Wilson\"}</textarea>\nid: <input id=\"q3i\" type=\"number\" value=\"1\" style=\"width:60px\">\n<button class=\"b\" onclick=\"sqA('POST')\">POST</button> <button class=\"b\" onclick=\"sqA('GET')\">GET</button> <button class=\"b\" onclick=\"sqA('PATCH')\">PATCH</button> <button class=\"b\" onclick=\"sqA('DELETE')\">DELETE</button>\n<pre id=\"q3o\" style=\"min-height:150px\"></pre><pre id=\"q3d\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sahifalash: <code>offset</code> + <code>limit</code> + doim <code>order_by</code>.</li><li><code>PATCH</code>: <code>sqlmodel_update</code> + <code>exclude_unset=True</code>.</li><li>Keyingi mavzu: katta ilovani fayllarga bo'lish (<code>APIRouter</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Obyektga faqat berilgan maydonlarni yozadigan SQLModel metodi?"
+  },
+  {
+   "q": "Sahifalashda nechta yozuvni o'tkazib yuborishni bildiruvchi parametr (odatda)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sahifalashda <code>order_by</code> nega kerak?",
+   "options": [
+    "Tezlik",
+    "Tartibsiz natija sahifalar orasida aralashadi",
+    "Majburiy emas",
+    "Xavfsizlik"
+   ]
+  },
+  {
+   "q": "<code>sessiya.delete(obj)</code> dan keyin nima kerak?",
+   "options": [
+    "refresh",
+    "add",
+    "commit",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "O'chirilgan yozuvni qayta o'chirish?",
+   "options": [
+    "500",
+    "404",
+    "204",
+    "200"
+   ]
+  },
+  {
+   "q": "<code>limit</code> ga <code>Query(le=100)</code> nega?",
+   "options": [
+    "Bitta so'rovda juda ko'p yozuv so'ralmasligi uchun",
+    "Majburiy",
+    "SQLite talabi",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "PostgreSQL'ga o'tishda nima o'zgaradi?",
+   "options": [
+    "FastAPI versiyasi",
+    "Barcha modellar",
+    "Ulanish manzili",
+    "Endpoint'lar"
+   ]
+  }
+ ]
+}

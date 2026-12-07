@@ -1,0 +1,99 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Saralash va eng yaxshi N ta",
+ "html": "<p>SQL natijadagi qatorlar tartibini <b>kafolatlamaydi</b>: <code>ORDER BY</code> yozilmasa, baza ularni o'zi qulay tartibda beradi. Tartib kerak bo'lsa — <code>ORDER BY</code> yozing.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, maosh\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh;</code></td><td>Maosh bo'yicha o'sish tartibida (kichikdan kattaga). Bu odatiy tartib — <code>ASC</code> yozish shart emas.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>maosh</th></tr></thead><tbody><tr><td>Aliyev</td><td>4200000</td></tr><tr><td>Qodirov</td><td>5100000</td></tr><tr><td>Ergasheva</td><td>5400000</td></tr><tr><td>Yusupov</td><td>5800000</td></tr><tr><td>Saidova</td><td>6100000</td></tr><tr><td>Nazarova</td><td>6500000</td></tr><tr><td>Mirzayev</td><td>6800000</td></tr><tr><td>Karimov</td><td>7200000</td></tr><tr><td>Toshmatova</td><td>7500000</td></tr></tbody></table><p class=\"muted small\">9 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, maosh\nFROM oqituvchilar\nORDER BY maosh;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, maosh\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh <span class=\"k\">DESC</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh <span class=\"k\">DESC</span>;</code></td><td><code>DESC</code> (descending) — kamayish tartibi: eng katta maosh birinchi chiqadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>maosh</th></tr></thead><tbody><tr><td>Toshmatova</td><td>7500000</td></tr><tr><td>Karimov</td><td>7200000</td></tr><tr><td>Mirzayev</td><td>6800000</td></tr><tr><td>Nazarova</td><td>6500000</td></tr><tr><td>Saidova</td><td>6100000</td></tr><tr><td>Yusupov</td><td>5800000</td></tr><tr><td>Ergasheva</td><td>5400000</td></tr><tr><td>Qodirov</td><td>5100000</td></tr><tr><td>Aliyev</td><td>4200000</td></tr></tbody></table><p class=\"muted small\">9 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, maosh\nFROM oqituvchilar\nORDER BY maosh DESC;\"></div>\n<h2>Bir nechta ustun bo'yicha</h2>\n<p>Birinchi ustunda qiymatlar teng bo'lsa, ikkinchi ustun hal qiladi. Har ustunga o'z yo'nalishini berish mumkin.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, familiya, ism\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> sinf_id = 4\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> shahar, familiya <span class=\"k\">DESC</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> sinf_id = 4</code></td><td>Faqat 7-A sinf (<code>id = 4</code>) o'quvchilari — natija qisqa bo'lsin.</td></tr><tr><td>4</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> shahar, familiya <span class=\"k\">DESC</span>;</code></td><td>Avval shahar bo'yicha A→Z; bitta shahar ichida familiya bo'yicha Z→A (<code>DESC</code> faqat <code>familiya</code> ga tegishli).</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>shahar</th><th>familiya</th><th>ism</th></tr></thead><tbody><tr><td>Farg'ona</td><td>Toshmatov</td><td>Sardor</td></tr><tr><td>Samarqand</td><td>Hamidova</td><td>Madina</td></tr><tr><td>Toshkent</td><td>Xolmatov</td><td>Vali</td></tr><tr><td>Toshkent</td><td>Saidova</td><td>Feruza</td></tr><tr><td>Toshkent</td><td>Nazarov</td><td>Otabek</td></tr><tr><td>Toshkent</td><td>Hamidova</td><td>Robiya</td></tr><tr><td>Toshkent</td><td>Ergashev</td><td>Doniyor</td></tr></tbody></table><p class=\"muted small\">7 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT shahar, familiya, ism\nFROM oquvchilar\nWHERE sinf_id = 4\nORDER BY shahar, familiya DESC;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>ORDER BY</code> da taxallus va ifoda ham ishlatsa bo'ladi: <code>ORDER BY maosh * 12 DESC</code> yoki <code>SELECT maosh * 12 AS yillik … ORDER BY yillik</code>.</div>\n<h2>LIMIT va OFFSET</h2>\n<p><code>LIMIT n</code> — ko'pi bilan n ta qator. <code>ORDER BY</code> bilan birga u «eng … N ta» savoliga javob beradi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, maosh\n<span class=\"k\">FROM</span> oqituvchilar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh <span class=\"k\">DESC</span>\n<span class=\"k\">LIMIT</span> 3;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> maosh <span class=\"k\">DESC</span></code></td><td>Avval maosh bo'yicha kamayish tartibida saralanadi — eng katta maoshlar tepaga chiqadi.</td></tr><tr><td>4</td><td><code><span class=\"k\">LIMIT</span> 3;</code></td><td>Keyin birinchi uchtasi olinadi: eng ko'p maosh oladigan 3 o'qituvchi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>familiya</th><th>maosh</th></tr></thead><tbody><tr><td>Toshmatova</td><td>7500000</td></tr><tr><td>Karimov</td><td>7200000</td></tr><tr><td>Mirzayev</td><td>6800000</td></tr></tbody></table><p class=\"muted small\">3 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT familiya, maosh\nFROM oqituvchilar\nORDER BY maosh DESC\nLIMIT 3;\"></div>\n<p><code>OFFSET k</code> — boshidan k ta qatorni tashlab o'tadi. Saytlardagi <b>sahifalash</b> shunday ishlaydi: har sahifada 5 ta bo'lsa, 2-sahifa — <code>LIMIT 5 OFFSET 5</code>.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> id, ism, familiya\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> id\n<span class=\"k\">LIMIT</span> 5 <span class=\"k\">OFFSET</span> 5;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">LIMIT</span> 5 <span class=\"k\">OFFSET</span> 5;</code></td><td>Birinchi 5 tasi (1–5) tashlab o'tiladi, keyingi 5 tasi (6–10) olinadi — bu «2-sahifa».</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>id</th><th>ism</th><th>familiya</th></tr></thead><tbody><tr><td>6</td><td>Zarina</td><td>Ro'ziyeva</td></tr><tr><td>7</td><td>Bekzod</td><td>Sobirov</td></tr><tr><td>8</td><td>Shahzoda</td><td>Saidova</td></tr><tr><td>9</td><td>Bobur</td><td>Yusupov</td></tr><tr><td>10</td><td>Ozoda</td><td>Yusupova</td></tr></tbody></table><p class=\"muted small\">5 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT id, ism, familiya\nFROM oquvchilar\nORDER BY id\nLIMIT 5 OFFSET 5;\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>ORDER BY</code> siz <code>LIMIT</code> — «qaysidir 3 ta qator». Har safar har xil chiqishi mumkin. Sahifalashda ham albatta <code>ORDER BY</code> yozing, aks holda bir qator ikki sahifada chiqishi yoki umuman chiqmasligi mumkin.</div>\n<h2>NULL qayerga tushadi?</h2>\n<p>PostgreSQL NULL ni «eng katta qiymat» deb hisoblaydi: o'sish tartibida NULL <b>oxirida</b>, kamayish (<code>DESC</code>) tartibida esa <b>boshida</b> turadi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> nomi, rahbar_id\n<span class=\"k\">FROM</span> sinflar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> rahbar_id <span class=\"k\">DESC</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> rahbar_id <span class=\"k\">DESC</span>;</code></td><td>Kamayish tartibi: rahbari yo'q (<code>NULL</code>) 5-B sinfi eng <b>tepaga</b> chiqib qoldi — ko'pincha bu kutilmagan natija.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>nomi</th><th>rahbar_id</th></tr></thead><tbody><tr><td>5-B</td><td><i class=\"null\">NULL</i></td></tr><tr><td>9-A</td><td>8</td></tr><tr><td>8-A</td><td>7</td></tr><tr><td>6-A</td><td>4</td></tr><tr><td>5-A</td><td>2</td></tr><tr><td>7-A</td><td>1</td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT nomi, rahbar_id\nFROM sinflar\nORDER BY rahbar_id DESC;\"></div>\n<p>NULL qayerda turishini o'zingiz belgilang: <code>NULLS FIRST</code> yoki <code>NULLS LAST</code>.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> nomi, rahbar_id\n<span class=\"k\">FROM</span> sinflar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> rahbar_id <span class=\"k\">DESC</span> <span class=\"k\">NULLS</span> <span class=\"k\">LAST</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> rahbar_id <span class=\"k\">DESC</span> <span class=\"k\">NULLS</span> <span class=\"k\">LAST</span>;</code></td><td>Kamayish tartibida ham NULL eng oxirga tushadi — hisobotlarda odatda shunday kerak.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>nomi</th><th>rahbar_id</th></tr></thead><tbody><tr><td>9-A</td><td>8</td></tr><tr><td>8-A</td><td>7</td></tr><tr><td>6-A</td><td>4</td></tr><tr><td>5-A</td><td>2</td></tr><tr><td>7-A</td><td>1</td></tr><tr><td>5-B</td><td><i class=\"null\">NULL</i></td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT nomi, rahbar_id\nFROM sinflar\nORDER BY rahbar_id DESC NULLS LAST;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>LIMIT</code> PostgreSQL'da (MySQL va SQLite'da ham) ishlaydi, lekin standart SQL'dagi yozuvi boshqacha: <code>FETCH FIRST 3 ROWS ONLY</code>. PostgreSQL ikkalasini ham tushunadi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Tartib kerak bo'lsa — faqat <code>ORDER BY</code>.</li><li><code>ASC</code> (odatiy) va <code>DESC</code>; bir nechta ustun — vergul bilan.</li><li><code>LIMIT n OFFSET k</code> — eng yaxshi N ta va sahifalash.</li><li>PostgreSQL'da NULL — eng katta: ASC da oxirida, DESC da boshida; <code>NULLS FIRST/LAST</code> bilan boshqariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Fanlar nomini alifbo tartibida (A→Z) chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Eng kech ishga kirgan 2 o'qituvchining familiyasi va ishga kirgan sanasini chiqaring (eng kechi birinchi).",
+   "kind": "sql"
+  },
+  {
+   "q": "Eng yosh 3 o'quvchining ismi va tug'ilgan sanasini chiqaring (eng yoshi birinchi).",
+   "kind": "sql"
+  },
+  {
+   "q": "Sahifada 10 ta o'quvchi. <code>id</code> tartibida <b>3-sahifadagi</b> o'quvchilarning <code>id</code> va ismini chiqaring.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>ORDER BY</code> siz natija tartibi?",
+   "options": [
+    "Alifbo bo'yicha",
+    "Kafolatlanmagan",
+    "id bo'yicha",
+    "Qo'shilgan vaqti bo'yicha"
+   ]
+  },
+  {
+   "q": "Odatiy saralash yo'nalishi?",
+   "options": [
+    "DESC",
+    "Yo'q",
+    "Tasodifiy",
+    "ASC (o'sish)"
+   ]
+  },
+  {
+   "q": "<code>ORDER BY shahar, familiya DESC</code> da DESC nimaga tegishli?",
+   "options": [
+    "Faqat familiyaga",
+    "Ikkalasiga",
+    "Faqat shaharga",
+    "Xato"
+   ]
+  },
+  {
+   "q": "4-sahifa, har sahifada 10 ta: OFFSET?",
+   "options": [
+    "4",
+    "10",
+    "30",
+    "40"
+   ]
+  },
+  {
+   "q": "<code>LIMIT 3</code> ni <code>ORDER BY</code> siz ishlatish?",
+   "options": [
+    "Xato",
+    "Qaysidir 3 qator — har safar boshqacha bo'lishi mumkin",
+    "Birinchi 3 qator kafolatli",
+    "Oxirgi 3 qator"
+   ]
+  },
+  {
+   "q": "PostgreSQL'da <code>ORDER BY x</code> (ASC) da NULL qayerda?",
+   "options": [
+    "Tushib qoladi",
+    "Oxirida",
+    "Boshida",
+    "O'rtada"
+   ]
+  },
+  {
+   "q": "<code>ORDER BY x DESC</code> da NULL qayerda?",
+   "options": [
+    "Xato",
+    "Boshida",
+    "Tushib qoladi",
+    "Oxirida"
+   ]
+  },
+  {
+   "q": "Eng arzon 5 mahsulot uchun?",
+   "options": [
+    "LIMIT 5",
+    "ORDER BY narx DESC LIMIT 5",
+    "WHERE narx &lt; 5",
+    "ORDER BY narx LIMIT 5"
+   ]
+  }
+ ]
+}

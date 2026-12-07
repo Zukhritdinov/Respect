@@ -1,0 +1,65 @@
+{
+ "id": "38.1",
+ "topic": 38,
+ "title": "/token endpoint'i va OAuth2PasswordRequestForm",
+ "html": "<p>36-mavzuda <code>tokenUrl=\"token\"</code> deb yozdik, lekin endpoint'ning o'zi yo'q edi. OAuth2 standarti bu endpoint qanday bo'lishini aniq belgilaydi: login va parol <b>forma</b> sifatida (JSON emas!) <code>username</code> va <code>password</code> nomli maydonlarda keladi, javobda esa <code>access_token</code> va <code>token_type</code> bo'ladi. FastAPI'da formani o'qish uchun tayyor klass bor — <code>OAuth2PasswordRequestForm</code>:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordRequestForm\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/token\"</span>)\n<span class=\"k\">def</span> token(forma: Annotated[OAuth2PasswordRequestForm, Depends()]):\n    <span class=\"t\">print</span>(<span class=\"s\">\"login:\"</span>, forma.username, <span class=\"s\">\"| scope'lar:\"</span>, forma.scopes)\n    <span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: <span class=\"s\">\"hali-soxta-\"</span> + forma.username, <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">def</span> token(forma: Annotated[OAuth2PasswordRequestForm, Depends()]):</code></td><td><code>OAuth2PasswordRequestForm</code> — klass bog'liqlik (31-mavzu), shuning uchun <code>Depends()</code> qisqartmasi. U <code>username</code>, <code>password</code>, <code>scope</code> forma maydonlarini o'qiydi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"login:\"</span>, forma.username, <span class=\"s\">\"| scope'lar:\"</span>, forma.scopes)</code></td><td><code>scope</code> maydoni bo'shliq bilan ajratilgan matn sifatida keladi; <code>forma.scopes</code> uni tayyor ro'yxatga aylantiradi.</td></tr><tr><td>12</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: <span class=\"s\">\"hali-soxta-\"</span> + forma.username, <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}</code></td><td>Javob shakli standart: <code>access_token</code> va <code>token_type</code> (\"bearer\"). <code>/docs</code> dagi Authorize oynasi aynan shu kalitlarni kutadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">login: aziz | scope'lar: ['kurslar:oqish', 'profil']\n→ POST /token\n  forma: username=aziz, password=maxfiy123, scope=kurslar:oqish profil\n← 200\n{\"access_token\": \"hali-soxta-aziz\", \"token_type\": \"bearer\"}\n\n→ POST /token\n  body: {\"username\": \"aziz\", \"password\": \"maxfiy123\"}\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"username\"], \"msg\": \"Field required\", \"input\": null}, {\"type\": \"missing\", \"loc\": [\"body\", \"password\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>JSON bilan yuborilgan so'rov 422 oldi: <code>username</code> va <code>password</code> forma maydonlari sifatida topilmadi. Bu standart talabi, va <code>/docs</code> dagi Authorize oynasi ham formani yuboradi. Forma bilan ishlash uchun <code>python-multipart</code> paketi kerak (22-mavzu).</p>\n<table><thead><tr><th>Forma maydoni</th><th>Majburiy</th><th>Obyektda</th></tr></thead><tbody><tr><td><code>username</code></td><td>Ha</td><td><code>forma.username</code></td></tr><tr><td><code>password</code></td><td>Ha</td><td><code>forma.password</code></td></tr><tr><td><code>scope</code></td><td>Yo'q</td><td><code>forma.scopes</code> (ro'yxat)</td></tr><tr><td><code>grant_type</code></td><td>Yo'q (<code>OAuth2PasswordRequestFormStrict</code> da majburiy)</td><td><code>forma.grant_type</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Maydon nomi aynan <code>username</code> bo'lishi shart — standart shunday. Foydalanuvchilar email bilan kirsa ham, email shu <code>username</code> maydonida yuboriladi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>/token</code> login/parolni <b>forma</b> sifatida qabul qiladi: <code>username</code>, <code>password</code>, ixtiyoriy <code>scope</code>.</li><li><code>Annotated[OAuth2PasswordRequestForm, Depends()]</code> — tayyor forma bog'liqligi.</li><li>Javob: <code>{\"access_token\": ..., \"token_type\": \"bearer\"}</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Login va parol forma maydonlarini o'qiydigan FastAPI klassi?"
+  },
+  {
+   "q": "<code>/token</code> javobidagi tokenning kalit nomi?"
+  },
+  {
+   "q": "<code>token_type</code> qiymati qanday bo'ladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>/token</code> ga login/parol qanday formatda keladi?",
+   "options": [
+    "JSON",
+    "Forma (form data)",
+    "Query",
+    "Header"
+   ]
+  },
+  {
+   "q": "Login maydonining nomi?",
+   "options": [
+    "username",
+    "user",
+    "email",
+    "login"
+   ]
+  },
+  {
+   "q": "<code>forma.scopes</code> turi?",
+   "options": [
+    "Matn",
+    "Lug'at",
+    "Ro'yxat",
+    "To'plam"
+   ]
+  },
+  {
+   "q": "Nega <code>Depends()</code> bo'sh?",
+   "options": [
+    "Tezlik uchun",
+    "Xato",
+    "OAuth2PasswordRequestForm klass, tur shu",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "JSON bilan <code>/token</code> ga yuborilsa?",
+   "options": [
+    "415",
+    "200",
+    "401",
+    "422"
+   ]
+  }
+ ]
+}

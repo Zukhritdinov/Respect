@@ -1,0 +1,90 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "HAVING va bajarilish tartibi",
+ "html": "<p><code>WHERE</code> qatorlarni filtrlaydi — guruhlashdan <b>oldin</b>. Guruhlarni (agregat natijasi bo'yicha) filtrlash uchun <code>HAVING</code> bor — u guruhlashdan <b>keyin</b> ishlaydi.</p>\n<p>Savol: qaysi shaharlarda 4 tadan ko'p o'quvchi bor? <code>WHERE count(*) &gt; 4</code> yozib bo'lmaydi — <code>WHERE</code> paytida guruhlar hali yo'q:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> <span class=\"t\">count</span>(*) &gt; 4\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> <span class=\"t\">count</span>(*) &gt; 4</code></td><td>Xato: agregat <code>WHERE</code> ichida. Baza hali guruhlamagan — sanaydigan narsa yo'q.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: Agregat funksiyani WHERE ichida ishlatib bo'lmaydi (HAVING kerakmi?)  (ERROR: aggregate functions are not allowed in WHERE)</pre>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar\n<span class=\"k\">HAVING</span> <span class=\"t\">count</span>(*) &gt; 4;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">HAVING</span> <span class=\"t\">count</span>(*) &gt; 4;</code></td><td><code>HAVING</code> guruhlar tayyor bo'lgach ishlaydi: o'quvchisi 4 tadan ko'p shaharlar qoladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>shahar</th><th>soni</th></tr></thead><tbody><tr><td>Samarqand</td><td>6</td></tr><tr><td>Toshkent</td><td>19</td></tr></tbody></table><p class=\"muted small\">2 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT shahar, count(*) AS soni\nFROM oquvchilar\nGROUP BY shahar\nHAVING count(*) &gt; 4;\"></div>\n<h2>WHERE va HAVING birga</h2>\n<p>Vazifa: 4 va 5 baholar hisobga olinsin; shunday baholarni <b>10 tadan ko'p</b> olgan o'quvchilar va ularning soni.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> oquvchi_id, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> yaxshi_baholar\n<span class=\"k\">FROM</span> baholar\n<span class=\"k\">WHERE</span> baho &gt;= 4\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> oquvchi_id\n<span class=\"k\">HAVING</span> <span class=\"t\">count</span>(*) &gt; 10\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> yaxshi_baholar <span class=\"k\">DESC</span>, oquvchi_id;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> baho &gt;= 4</code></td><td>Avval qatorlar filtri: faqat 4 va 5 baholar guruhlashga kiradi.</td></tr><tr><td>4</td><td><code><span class=\"k\">GROUP</span> <span class=\"k\">BY</span> oquvchi_id</code></td><td>Qolgan baholar o'quvchi bo'yicha guruhlanadi va har o'quvchida sanaladi.</td></tr><tr><td>5</td><td><code><span class=\"k\">HAVING</span> <span class=\"t\">count</span>(*) &gt; 10</code></td><td>Endi guruh filtri: 10 tadan ko'p yaxshi baho olganlar qoladi.</td></tr><tr><td>6</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> yaxshi_baholar <span class=\"k\">DESC</span>, oquvchi_id;</code></td><td>Teng bo'lsa — <code>oquvchi_id</code> bo'yicha: tartib doim bir xil bo'lsin.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>oquvchi_id</th><th>yaxshi_baholar</th></tr></thead><tbody><tr><td>15</td><td>12</td></tr><tr><td>34</td><td>12</td></tr><tr><td>33</td><td>11</td></tr><tr><td>35</td><td>11</td></tr></tbody></table><p class=\"muted small\">4 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT oquvchi_id, count(*) AS yaxshi_baholar\nFROM baholar\nWHERE baho &gt;= 4\nGROUP BY oquvchi_id\nHAVING count(*) &gt; 10\nORDER BY yaxshi_baholar DESC, oquvchi_id;\"></div>\n<h2>So'rov qanday tartibda bajariladi</h2>\n<p>Biz <code>SELECT</code> ni birinchi yozamiz, lekin baza uni deyarli oxirida bajaradi. Bu tartibni bilish ko'p xatoning oldini oladi:</p>\n<ol><li><code>FROM</code> — qaysi jadval(lar)dan.</li><li><code>WHERE</code> — qatorlarni filtrlash.</li><li><code>GROUP BY</code> — guruhlarga bo'lish.</li><li><code>HAVING</code> — guruhlarni filtrlash.</li><li><code>SELECT</code> — ustunlar va ifodalarni hisoblash (taxalluslar shu yerda paydo bo'ladi).</li><li><code>ORDER BY</code> — saralash (shuning uchun u yerda taxallus ishlaydi).</li><li><code>LIMIT</code> / <code>OFFSET</code> — kerakli qismini olish.</li></ol>\n<p>Shuning uchun <code>WHERE</code> da taxallusni ishlatib bo'lmaydi (u hali yo'q), <code>ORDER BY</code> da esa bo'ladi.</p>\n<p>Xuddi shu sababdan <code>HAVING</code> da ham taxallusni ishlatib bo'lmaydi — u <code>SELECT</code> dan oldin bajariladi:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar\n<span class=\"k\">HAVING</span> soni &gt; 4;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">HAVING</span> soni &gt; 4;</code></td><td><code>soni</code> taxallusi hali yo'q — PostgreSQL uni ustun deb qidiradi. To'g'risi: <code>HAVING count(*) &gt; 4</code>.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: Bunday ustun yo'q: soni  (ERROR: column \"soni\" does not exist)</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ba'zi bazalar (MySQL, SQLite) <code>HAVING</code> da taxallusni qabul qiladi, PostgreSQL esa yo'q. Agregatni <code>HAVING</code> da to'liq yozish — hamma joyda ishlaydigan usul.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>WHERE</code> — qatorlar (guruhlashdan oldin), <code>HAVING</code> — guruhlar (keyin).</li><li>Agregat sharti faqat <code>HAVING</code> da.</li><li>Tartib: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kamida 7 ta o'quvchi bor shaharlarni va o'quvchilar sonini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "O'rtacha bahosi 4 dan yuqori bo'lgan fanlarning <code>fan_id</code> va o'rtacha bahosini (2 xona) chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Kamida bitta <b>2</b> baho olgan o'quvchilarning <code>oquvchi_id</code> va ikkilar sonini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Faqat matematika (<code>fan_id = 1</code>) baholari bo'yicha: o'rtachasi 4,5 va undan yuqori o'quvchilarning <code>oquvchi_id</code> sini chiqaring.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>HAVING</code> qachon ishlaydi?",
+   "options": [
+    "FROM dan oldin",
+    "Guruhlashdan oldin",
+    "ORDER BY dan keyin",
+    "Guruhlashdan keyin"
+   ]
+  },
+  {
+   "q": "<code>WHERE count(*) &gt; 4</code> nega xato?",
+   "options": [
+    "WHERE paytida guruhlar hali yo'q",
+    "Xato emas",
+    "count yozilishi xato",
+    "4 noto'g'ri"
+   ]
+  },
+  {
+   "q": "Bajarilish tartibida SELECT qayerda?",
+   "options": [
+    "WHERE dan oldin",
+    "Oxirgi",
+    "HAVING dan keyin, ORDER BY dan oldin",
+    "Birinchi"
+   ]
+  },
+  {
+   "q": "PostgreSQL'da taxallusni qayerda ishlatish mumkin?",
+   "options": [
+    "ORDER BY",
+    "HAVING",
+    "Hech qayerda",
+    "WHERE"
+   ]
+  },
+  {
+   "q": "4–5 baholarni sanab, 10 tadan ko'pini olish uchun <code>baho &gt;= 4</code> qayerga yoziladi?",
+   "options": [
+    "SELECT",
+    "WHERE",
+    "ORDER BY",
+    "HAVING"
+   ]
+  },
+  {
+   "q": "<code>HAVING</code> siz <code>GROUP BY</code> mumkinmi?",
+   "options": [
+    "Faqat ORDER BY bilan",
+    "Yo'q",
+    "Faqat PostgreSQL'da",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>HAVING</code> <code>GROUP BY</code> siz yozilsa?",
+   "options": [
+    "WHERE kabi ishlaydi",
+    "Har doim xato",
+    "Butun jadval bitta guruh deb olinadi",
+    "E'tiborsiz qoladi"
+   ]
+  }
+ ]
+}

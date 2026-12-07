@@ -1,0 +1,56 @@
+{
+ "id": "12.3",
+ "topic": 12,
+ "title": "Leksik muhitni qo'llash",
+ "html": "<div class=\"theory\"><p>Leksik muhit tufayli qaytarilgan funksiya tashqi funksiya tugagandan keyin ham uning o'zgaruvchilaridan foydalana oladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ko'paytiruvchi yasash</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeMul(k) {\n  <span class=\"k\">return</span> n =&gt; n * k;      <span class=\"c\">// k eslab qolinadi</span>\n}\n<span class=\"k\">let</span> double = makeMul(<span class=\"n\">2</span>);\n<span class=\"k\">let</span> triple = makeMul(<span class=\"n\">3</span>);\nconsole.log(double(<span class=\"n\">5</span>), triple(<span class=\"n\">5</span>));   <span class=\"c\">// 10 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeMul(k) {\\n  return n =&gt; n * k;      // k eslab qolinadi\\n}\\nlet double = makeMul(2);\\nlet triple = makeMul(3);\\nconsole.log(double(5), triple(5));   // 10 15&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>makeAdd(n)</code> — o'ziga berilgan songa <code>n</code> qo'shuvchi funksiya qaytarsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeAdd(n) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span>(x) {\n    <span class=\"k\">return</span> x + n;\n  };\n}\n<span class=\"k\">let</span> add5 = makeAdd(<span class=\"n\">5</span>);\nconsole.log(add5(<span class=\"n\">10</span>));  <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeAdd(n) {\\n  return function(x) {\\n    return x + n;\\n  };\\n}\\nlet add5 = makeAdd(5);\\nconsole.log(add5(10));  // 15&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Tashqi funksiya tugagach, qaytarilgan funksiya uning o'zgaruvchilarini ishlata oladimi?",
+   "options": [
+    "Yo'q, ular o'chadi",
+    "Ha, leksik muhit tufayli",
+    "Faqat global bo'lsa",
+    "Faqat bir marta"
+   ]
+  },
+  {
+   "q": "<code>function makeMul(k) { return n =&gt; n * k; } makeMul(3)(5)</code>?",
+   "options": [
+    "15",
+    "3",
+    "Funksiya",
+    "8"
+   ]
+  },
+  {
+   "q": "<code>let double = makeMul(2); let triple = makeMul(3);</code> — <code>double(5)</code>?",
+   "options": [
+    "5",
+    "15",
+    "25",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>makeAdd(5)(10)</code> (x + n)?",
+   "options": [
+    "50",
+    "10",
+    "15",
+    "5"
+   ]
+  },
+  {
+   "q": "Nega double va triple bir-biriga ta'sir qilmaydi?",
+   "options": [
+    "Ular bitta funksiya",
+    "Tasodifan",
+    "Har chaqiruv alohida muhit yaratadi",
+    "k global"
+   ]
+  }
+ ],
+ "source_n": 260
+}

@@ -1,0 +1,56 @@
+{
+ "id": "8.9",
+ "topic": 8,
+ "title": "Sikl va return",
+ "html": "<div class=\"theory\"><p>Sikl ichidagi <code>return</code> nafaqat siklni, balki <b>butun funksiyani</b> to'xtatadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Sikl ichida return</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">10</span>; i++) {\n    <span class=\"k\">if</span> (i == <span class=\"n\">3</span>) {\n      <span class=\"k\">return</span> i;        <span class=\"c\">// sikl ham, funksiya ham tugaydi</span>\n    }\n  }\n  console.log(<span class=\"s\">'bu qator ishlamaydi'</span>);\n}\nconsole.log(func());   <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  for (let i = 1; i &lt;= 10; i++) {\\n    if (i == 3) {\\n      return i;        // sikl ham, funksiya ham tugaydi\\n    }\\n  }\\n  console.log(&#x27;bu qator ishlamaydi&#x27;);\\n}\\nconsole.log(func());   // 3&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {\n  <span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n    sum += i;\n    <span class=\"k\">return</span> sum;\n  }\n}\nconsole.log(func());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {\\n  let sum = 0;\\n  for (let i = 1; i &lt;= 5; i++) {\\n    sum += i;\\n    return sum;\\n  }\\n}\\nconsole.log(func());&quot;}\"></div>\n</div>\n<div class=\"note\">Birinchi iteratsiyadayoq return: <code>1</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Sikl ichidagi <code>return</code> nimani to'xtatadi?",
+   "options": [
+    "Hech narsani",
+    "Faqat joriy iteratsiyani",
+    "Butun funksiyani",
+    "Faqat siklni"
+   ]
+  },
+  {
+   "q": "<code>function f() { for (let i = 1; i &lt;= 10; i++) { if (i == 3) return i; } } f();</code>?",
+   "options": [
+    "10",
+    "3",
+    "<code>undefined</code>",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>function f() { let s = 0; for (let i = 1; i &lt;= 5; i++) { s += i; return s; } } f();</code>?",
+   "options": [
+    "5",
+    "0",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "q": "Sikldan keyingi kod qachon bajariladi?",
+   "options": [
+    "Doim",
+    "Faqat xato bo'lsa",
+    "Sikl ichida return ishlamagan bo'lsa",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "Sikl ichidagi <code>break</code> va <code>return</code> farqi?",
+   "options": [
+    "Farqi yo'q",
+    "break faqat siklni, return funksiyani tugatadi",
+    "return faqat siklni tugatadi",
+    "break funksiyani tugatadi"
+   ]
+  }
+ ],
+ "source_n": 209
+}

@@ -1,0 +1,65 @@
+{
+ "id": "14.2",
+ "topic": 14,
+ "title": "Vaqt mintaqasi: naive va aware",
+ "html": "<p>\"Soat 14:00 da\" — Toshkentdami yoki Londondami? Bu farq 5 soat. Python'da mintaqasiz <code>datetime</code> <b>naive</b> (sodda), mintaqali esa <b>aware</b> (mintaqani biladigan) deyiladi. Ular bilan ishlash qoidalari har xil, va API'da bu ko'p xatolar manbai.</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timezone\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/vaqt\"</span>)\n<span class=\"k\">def</span> vaqt(v: Annotated[datetime, Body(embed=<span class=\"k\">True</span>)]):\n    utc = v.astimezone(timezone.utc) <span class=\"k\">if</span> v.tzinfo <span class=\"k\">else</span> <span class=\"k\">None</span>\n    <span class=\"k\">return</span> {<span class=\"s\">\"qabul\"</span>: v, <span class=\"s\">\"mintaqa\"</span>: <span class=\"t\">str</span>(v.tzinfo), <span class=\"s\">\"utc\"</span>: utc}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">def</span> vaqt(v: Annotated[datetime, Body(embed=<span class=\"k\">True</span>)]):</code></td><td><code>embed=True</code> — JSON <code>{\"v\": ...}</code> ko'rinishida bo'lishi uchun (10.3-dars).</td></tr><tr><td>11</td><td><code>utc = v.astimezone(timezone.utc) <span class=\"k\">if</span> v.tzinfo <span class=\"k\">else</span> <span class=\"k\">None</span></code></td><td>Mintaqa ma'lum bo'lsa, vaqtni UTC'ga o'tkazamiz. Naive vaqtni o'tkazib bo'lmaydi — u qaysi mintaqada ekani noma'lum.</td></tr><tr><td>12</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"qabul\"</span>: v, <span class=\"s\">\"mintaqa\"</span>: <span class=\"t\">str</span>(v.tzinfo), <span class=\"s\">\"utc\"</span>: utc}</code></td><td><code>tzinfo</code> — vaqt mintaqasi ma'lumoti; naive vaqtda u <code>None</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /vaqt\n  body: {\"v\": \"2026-11-21T14:00:00+05:00\"}\n← 200\n{\"qabul\": \"2026-11-21T14:00:00+05:00\", \"mintaqa\": \"+05:00\", \"utc\": \"2026-11-21T09:00:00+00:00\"}\n\n→ POST /vaqt\n  body: {\"v\": \"2026-11-21T09:00:00Z\"}\n← 200\n{\"qabul\": \"2026-11-21T09:00:00+00:00\", \"mintaqa\": \"UTC\", \"utc\": \"2026-11-21T09:00:00+00:00\"}\n\n→ POST /vaqt\n  body: {\"v\": \"2026-11-21T14:00:00\"}\n← 200\n{\"qabul\": \"2026-11-21T14:00:00\", \"mintaqa\": \"None\", \"utc\": null}\n\n→ POST /vaqt\n  body: {\"v\": 1763700000}\n← 200\n{\"qabul\": \"2025-11-21T04:40:00+00:00\", \"mintaqa\": \"UTC\", \"utc\": \"2025-11-21T04:40:00+00:00\"}</pre></details>\n<table><thead><tr><th>Yuborilgan</th><th>Turi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>...T14:00:00+05:00</code></td><td>aware</td><td>Toshkent vaqti bilan 14:00 = UTC 09:00</td></tr><tr><td><code>...T09:00:00Z</code></td><td>aware</td><td><code>Z</code> — \"Zulu\", ya'ni UTC</td></tr><tr><td><code>...T14:00:00</code></td><td><b>naive</b></td><td>Qaysi mintaqa — noma'lum!</td></tr><tr><td><code>1763700000</code></td><td>aware (UTC)</td><td>Unix vaqti — 1970-yildan beri o'tgan soniyalar</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Naive vaqt eng xavflisi: server uni o'z mintaqasida deb tushunishi mumkin, frontend esa foydalanuvchi mintaqasida yuborgan bo'ladi. Natijada bron yoki uchrashuv bir necha soatga siljiydi. Amaliy qoida: <b>bazada va API'da vaqtni UTC'da saqlang</b>, faqat foydalanuvchiga ko'rsatishda uning mintaqasiga o'tkazing.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Naive vaqtlarni umuman rad etish uchun Pydantic'da tayyor tur bor: <code>from pydantic import AwareDatetime</code>. U <code>\"2026-11-21T14:00:00\"</code> kabi mintaqasiz qiymatga 422 qaytaradi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"14.3\"><div class=\"card\"><b>🧪 Simulyator</b> <small>(<code>PUT /items/{item_id}</code>)</small><br>\nitem_id (UUID): <input id=\"xi\" value=\"3fa85f64-5717-4562-b3fc-2c963f66afa6\" size=\"38\" oninput=\"xd()\"><br>\nstart_datetime: <input id=\"xs\" value=\"2008-09-15T15:53:00+05:00\" size=\"26\" oninput=\"xd()\"> end_datetime: <input id=\"xe\" value=\"2008-09-16T15:53:00+05:00\" size=\"26\" oninput=\"xd()\"><br>\nprocess_after (sekund): <input id=\"xp\" value=\"3600\" size=\"8\" oninput=\"xd()\"> repeat_at (ixtiyoriy): <input id=\"xr\" value=\"14:23:55\" size=\"10\" oninput=\"xd()\">\n<pre id=\"xo\" style=\"min-height:170px\"></pre>\n<small>Eslatma: hujjatga ko'ra <code>timedelta</code> javobda jami sekundlar (<code>float</code>) ko'rinishida; Pydantic versiyasiga qarab ISO 8601 davomiylik ko'rinishida ham bo'lishi mumkin — o'z versiyangizda tekshiring.</small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Naive — mintaqasiz, aware — mintaqali (<code>+05:00</code>, <code>Z</code>).</li><li>Unix vaqti (son) UTC'dagi aware <code>datetime</code> ga o'giriladi.</li><li>Vaqtni UTC'da saqlang; naive vaqtni rad etish uchun <code>AwareDatetime</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "ISO 8601 da UTC vaqtini bildiruvchi qisqa harf?"
+  },
+  {
+   "q": "Mintaqasiz <code>datetime</code> qanday ataladi? (inglizcha)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\nv = datetime.fromisoformat(<span class=\"s\">\"2026-11-21T14:00:00+05:00\"</span>)\n<span class=\"t\">print</span>(v.utcoffset().total_seconds() / 3600)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"2026-11-21T14:00:00+05:00\"</code> UTC bo'yicha soat nechi?",
+   "options": [
+    "14:00",
+    "05:00",
+    "09:00",
+    "19:00"
+   ]
+  },
+  {
+   "q": "<code>\"...T14:00:00\"</code> (mintaqasiz) qanday datetime?",
+   "options": [
+    "Xato",
+    "naive",
+    "UTC",
+    "aware"
+   ]
+  },
+  {
+   "q": "Vaqtni bazada qaysi mintaqada saqlash tavsiya etiladi?",
+   "options": [
+    "UTC",
+    "Farqi yo'q",
+    "Server mintaqasida",
+    "Foydalanuvchi mintaqasida"
+   ]
+  },
+  {
+   "q": "Naive vaqtlarni rad etadigan Pydantic turi?",
+   "options": [
+    "AwareDatetime",
+    "UTCDatetime",
+    "NaiveDatetime",
+    "StrictDatetime"
+   ]
+  },
+  {
+   "q": "JSON'dagi <code>1763700000</code> soni <code>datetime</code> maydonida?",
+   "options": [
+    "Matn bo'lib qoladi",
+    "Yil 1763700000",
+    "Unix vaqti sifatida UTC sana-vaqtga o'giriladi",
+    "422"
+   ]
+  }
+ ]
+}

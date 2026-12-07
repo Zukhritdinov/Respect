@@ -1,0 +1,65 @@
+{
+ "id": "8.1",
+ "topic": 8,
+ "title": "Path() va son chegaralari",
+ "html": "<p><code>Query()</code> query parametrlari uchun qanday bo'lsa, <code>Path()</code> path parametrlari uchun xuddi shunday: qo'shimcha qoidalar va hujjat ma'lumotlari. Sonlar uchun eng ko'p ishlatiladigan qoidalar — <b>chegaralar</b>: id musbat bo'lsin, baho 1 dan 5 gacha bo'lsin, narx noldan katta bo'lsin.</p>\n<table><thead><tr><th>Argument</th><th>Ingliz tilida</th><th>Ma'nosi</th><th>Matematikada</th></tr></thead><tbody><tr><td><code>gt</code></td><td>greater than</td><td>katta</td><td><code>x &gt; n</code></td></tr><tr><td><code>ge</code></td><td>greater than or equal</td><td>katta yoki teng</td><td><code>x ≥ n</code></td></tr><tr><td><code>lt</code></td><td>less than</td><td>kichik</td><td><code>x &lt; n</code></td></tr><tr><td><code>le</code></td><td>less than or equal</td><td>kichik yoki teng</td><td><code>x ≤ n</code></td></tr></tbody></table>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path, Query\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kitoblar/{kitob_id}/baho\"</span>)\n<span class=\"k\">def</span> baho_qoy(\n    kitob_id: Annotated[<span class=\"t\">int</span>, Path(title=<span class=\"s\">\"Kitob ID\"</span>, ge=1, le=1000)],\n    baho: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=5)],\n    chegirma: Annotated[<span class=\"t\">float</span>, Query(ge=0, lt=1)] = 0,\n):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"baho\"</span>: baho, <span class=\"s\">\"chegirma\"</span>: chegirma}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>kitob_id: Annotated[<span class=\"t\">int</span>, Path(title=<span class=\"s\">\"Kitob ID\"</span>, ge=1, le=1000)],</code></td><td><code>Path(...)</code> — path parametri uchun qoidalar. <code>title</code> hujjat uchun, <code>ge=1, le=1000</code> — id 1 dan 1000 gacha (ikkala chegara ham kiradi).</td></tr><tr><td>11</td><td><code>baho: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=5)],</code></td><td>Xuddi shu argumentlar <code>Query</code> da ham ishlaydi: baho 1, 2, 3, 4 yoki 5.</td></tr><tr><td>12</td><td><code>chegirma: Annotated[<span class=\"t\">float</span>, Query(ge=0, lt=1)] = 0,</code></td><td>Kasr sonlar uchun ham: chegirma 0 dan boshlab, lekin 1 ga (100%) <b>yetmasligi</b> kerak — shuning uchun <code>lt</code>, <code>le</code> emas.</td></tr><tr><td>14</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"baho\"</span>: baho, <span class=\"s\">\"chegirma\"</span>: chegirma}</code></td><td>Funksiya faqat uchala parametr ham qoidalardan o'tgandagina chaqiriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar/7/baho?baho=5&amp;chegirma=0.15\n← 200\n{\"kitob_id\": 7, \"baho\": 5, \"chegirma\": 0.15}\n\n→ POST /kitoblar/0/baho?baho=5\n← 422\n{\"detail\": [{\"type\": \"greater_than_equal\", \"loc\": [\"path\", \"kitob_id\"], \"msg\": \"Input should be greater than or equal to 1\", \"input\": \"0\", \"ctx\": {\"ge\": 1}}]}\n\n→ POST /kitoblar/7/baho?baho=6\n← 422\n{\"detail\": [{\"type\": \"less_than_equal\", \"loc\": [\"query\", \"baho\"], \"msg\": \"Input should be less than or equal to 5\", \"input\": \"6\", \"ctx\": {\"le\": 5}}]}\n\n→ POST /kitoblar/7/baho?baho=4&amp;chegirma=1\n← 422\n{\"detail\": [{\"type\": \"less_than\", \"loc\": [\"query\", \"chegirma\"], \"msg\": \"Input should be less than 1\", \"input\": \"1\", \"ctx\": {\"lt\": 1.0}}]}</pre></details>\n<p>Har bir xato o'z <code>type</code> i bilan keladi: <code>greater_than_equal</code>, <code>less_than_equal</code>, <code>less_than</code> — argument nomlarining to'liq inglizcha shakli. <code>ctx</code> esa buzilgan chegarani beradi. <code>input</code> qo'shtirnoqda (<code>\"0\"</code>) — URL'dan matn bo'lib kelganini eslatadi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Qaysi birini tanlash kerak, <code>ge</code> yoki <code>gt</code>? Chegara qiymatining o'zi ruxsat etilganmi, shuni o'ylang. \"Baho kamida 1\" — <code>ge=1</code>. \"Narx musbat\" — <code>gt=0</code> (0 so'm narx ma'nosiz). \"Foiz 100 dan oshmasin\" — <code>le=100</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"8.3\"><div class=\"card\"><b>🧪 Raqam laboratoriyasi</b><br>\ntip: <select id=\"nt\" onchange=\"nv()\"><option>float</option><option>int</option></select>\nge: <input id=\"nge\" style=\"width:60px\" value=\"\" oninput=\"nv()\"> gt: <input id=\"ngt\" style=\"width:60px\" value=\"0\" oninput=\"nv()\"> le: <input id=\"nle\" style=\"width:60px\" value=\"1000\" oninput=\"nv()\"> lt: <input id=\"nlt\" style=\"width:60px\" value=\"\" oninput=\"nv()\"><br>\nqiymat: <input id=\"nvl\" value=\"0.5\" size=\"8\" oninput=\"nv()\"> <b id=\"nint\" style=\"margin-left:10px\"></b>\n<div class=\"chips\"><span onclick=\"$('#nvl').value='0';nv()\">0</span><span onclick=\"$('#nvl').value='0.5';nv()\">0.5</span><span onclick=\"$('#nvl').value='1000';nv()\">1000</span><span onclick=\"$('#nvl').value='1001';nv()\">1001</span><span onclick=\"$('#nvl').value='abc';nv()\">abc</span></div>\n<pre id=\"nout\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Path()</code> — path parametrlari uchun <code>Query()</code> ning juftligi: qoidalar va metadata.</li><li><code>gt</code> (&gt;), <code>ge</code> (≥), <code>lt</code> (&lt;), <code>le</code> (≤) — <code>int</code> va <code>float</code> uchun, path'da ham, query'da ham.</li><li>Xato turlari: <code>greater_than</code>, <code>greater_than_equal</code>, <code>less_than</code>, <code>less_than_equal</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "\"Katta yoki teng\" chegarasi qaysi argument bilan beriladi?"
+  },
+  {
+   "q": "Narx 0 dan qat'iy katta bo'lishi uchun qaysi argument? (<code>...=0</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x/{n}\"</span>)\n<span class=\"k\">def</span> f(n: Annotated[<span class=\"t\">int</span>, Path(lt=10)]): <span class=\"k\">return</span> n\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x/10\"</span>).json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"type\"</span>])</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>baho: Annotated[int, Query(ge=1, le=5)]</code> — qaysi qiymat o'tadi?",
+   "options": [
+    "-1",
+    "0",
+    "6",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>Query(lt=1)</code> va qiymat <code>1</code> — natija?",
+   "options": [
+    "200",
+    "422 less_than",
+    "422 less_than_equal",
+    "422 missing"
+   ]
+  },
+  {
+   "q": "Path parametriga chegara qanday qo'yiladi?",
+   "options": [
+    "<code>Annotated[int, Query(ge=1)]</code>",
+    "<code>int &gt;= 1</code>",
+    "<code>Annotated[int, Path(ge=1)]</code>",
+    "<code>Path[int](1)</code>"
+   ]
+  },
+  {
+   "q": "<code>gt=0</code> bilan <code>0.001</code> o'tadimi (float)?",
+   "options": [
+    "422 missing",
+    "Ha",
+    "Yo'q",
+    "Faqat int bo'lsa"
+   ]
+  },
+  {
+   "q": "Xato javobida <code>input: \"0\"</code> nega qo'shtirnoqda?",
+   "options": [
+    "Xato tufayli",
+    "URL'dan matn bo'lib kelgani uchun",
+    "JSON qoidasi bo'yicha har doim",
+    "Son 0 bo'lgani uchun"
+   ]
+  }
+ ]
+}

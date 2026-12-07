@@ -1,0 +1,74 @@
+{
+ "id": "112.1",
+ "topic": 112,
+ "title": "Pointer va drag",
+ "html": "<p>Telefonda sichqoncha yo'q — barmoq bor. Ikki xil kod yozmaslik uchun <b>pointer</b> hodisalari bor: <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>. Ular sichqoncha, barmoq va qalam uchun <b>bir xil</b> ishlaydi.</p>\n<table><thead><tr><th>Pointer</th><th>Sichqonchadagi o'xshashi</th></tr></thead><tbody><tr><td><code>pointerdown</code></td><td><code>mousedown</code></td></tr><tr><td><code>pointermove</code></td><td><code>mousemove</code></td></tr><tr><td><code>pointerup</code></td><td><code>mouseup</code></td></tr><tr><td><code>pointercancel</code></td><td>yo'q: brauzer harakatni o'ziga oldi (masalan, sahifa aylana boshladi)</td></tr></tbody></table>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;button&gt;Teging&lt;/button&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> t = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>);\nt.addEventListener(<span class=\"s\">\"pointerdown\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(e.pointerType, e.pointerId, e.isPrimary, <span class=\"s\">\"bosim:\"</span>, e.pressure);\n});\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> [tur, id, asosiy] <span class=\"k\">of</span> [[<span class=\"s\">\"mouse\"</span>, 1, <span class=\"k\">true</span>], [<span class=\"s\">\"touch\"</span>, 2, <span class=\"k\">true</span>], [<span class=\"s\">\"touch\"</span>, 3, <span class=\"k\">false</span>], [<span class=\"s\">\"pen\"</span>, 4, <span class=\"k\">true</span>]]) {\n  t.dispatchEvent(<span class=\"k\">new</span> PointerEvent(<span class=\"s\">\"pointerdown\"</span>, { pointerType: tur, pointerId: id, isPrimary: asosiy, pressure: 0.5 }));\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">console</span>.log(e.pointerType, e.pointerId, e.isPrimary, <span class=\"s\">\"bosim:\"</span>, e.pressure);</code></td><td><code>pointerType</code> — nima bilan; <code>pointerId</code> — har barmoqning o'z raqami; <code>isPrimary</code> — asosiy barmoqmi; <code>pressure</code> — bosim kuchi.</td></tr><tr><td>6</td><td><code><span class=\"k\">for</span> (<span class=\"k\">const</span> [tur, id, asosiy] <span class=\"k\">of</span> [[<span class=\"s\">\"mouse\"</span>, 1, <span class=\"k\">true</span>], [<span class=\"s\">\"touch\"</span>, 2, <span class=\"k\">true</span>], [<span class=\"s\">\"touch\"</span>, 3, <span class=\"k\">false</span>], [<span class=\"s\">\"pen\"</span>, 4, <span class=\"k\">true</span>]]) {</code></td><td>Ikkinchi barmoq asosiy emas (<code>false</code>). Ko'p barmoqli harakat kerak bo'lmasa, faqat <code>isPrimary</code> ni hisobga oling.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mouse 1 true bosim: 0.5\ntouch 2 true bosim: 0.5\ntouch 3 false bosim: 0.5\npen 4 true bosim: 0.5</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button&gt;Teging&lt;/button&gt;&quot;, &quot;js&quot;: &quot;const t = document.querySelector(\\&quot;button\\&quot;);\\nt.addEventListener(\\&quot;pointerdown\\&quot;, (e) =&gt; {\\n  console.log(e.pointerType, e.pointerId, e.isPrimary, \\&quot;bosim:\\&quot;, e.pressure);\\n});\\n\\nfor (const [tur, id, asosiy] of [[\\&quot;mouse\\&quot;, 1, true], [\\&quot;touch\\&quot;, 2, true], [\\&quot;touch\\&quot;, 3, false], [\\&quot;pen\\&quot;, 4, true]]) {\\n  t.dispatchEvent(new PointerEvent(\\&quot;pointerdown\\&quot;, { pointerType: tur, pointerId: id, isPrimary: asosiy, pressure: 0.5 }));\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Sudrash — uch qadam</h2>\n<ol><li><code>pointerdown</code>: ushlagan nuqtani eslab qolamiz va ko'rsatkichni <b>egallaymiz</b> (<code>setPointerCapture</code>).</li><li><code>pointermove</code>: elementni siljitamiz.</li><li><code>pointerup</code>: tugatamiz.</li></ol>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  #shar { position: absolute; left: 10px; top: 10px; width: 40px; height: 40px;\n    border-radius: 50%; background: tomato; touch-action: none; }\n&lt;/style&gt;\n&lt;div id=\"shar\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> shar = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#shar\"</span>);\n<span class=\"k\">let</span> dx = 0, dy = 0, sudralyapti = <span class=\"k\">false</span>;\n\nshar.addEventListener(<span class=\"s\">\"pointerdown\"</span>, (e) =&gt; {\n  sudralyapti = <span class=\"k\">true</span>;\n  dx = e.clientX - shar.offsetLeft;\n  dy = e.clientY - shar.offsetTop;\n  <span class=\"k\">if</span> (e.isTrusted) shar.setPointerCapture(e.pointerId);\n});\nshar.addEventListener(<span class=\"s\">\"pointermove\"</span>, (e) =&gt; {\n  <span class=\"k\">if</span> (!sudralyapti) <span class=\"k\">return</span>;\n  shar.style.left = e.clientX - dx + <span class=\"s\">\"px\"</span>;\n  shar.style.top = e.clientY - dy + <span class=\"s\">\"px\"</span>;\n});\n<span class=\"k\">for</span> (<span class=\"k\">const</span> tur <span class=\"k\">of</span> [<span class=\"s\">\"pointerup\"</span>, <span class=\"s\">\"pointercancel\"</span>]) {\n  shar.addEventListener(tur, () =&gt; (sudralyapti = <span class=\"k\">false</span>));\n}\n\n<span class=\"k\">function</span> harakat(tur, x, y) {\n  shar.dispatchEvent(<span class=\"k\">new</span> PointerEvent(tur, { clientX: x, clientY: y }));\n}\nharakat(<span class=\"s\">\"pointerdown\"</span>, 15, 15);\nharakat(<span class=\"s\">\"pointermove\"</span>, 115, 65);\nharakat(<span class=\"s\">\"pointerup\"</span>, 115, 65);\nharakat(<span class=\"s\">\"pointermove\"</span>, 300, 300);\n<span class=\"t\">console</span>.log(shar.style.left, shar.style.top);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>dx = e.clientX - shar.offsetLeft;</code></td><td>Sharning chap burchagidan ushlangan nuqtagacha masofa. Busiz shar birinchi harakatda \"sakrab\" ketardi.</td></tr><tr><td>8</td><td><code><span class=\"k\">if</span> (e.isTrusted) shar.setPointerCapture(e.pointerId);</code></td><td>Egallash: barmoq shardan tashqariga chiqib ketsa ham hodisalar sharga kelaveradi. Taqlid qilingan hodisada haqiqiy ko'rsatkich yo'q, shuning uchun <code>isTrusted</code> tekshirildi.</td></tr><tr><td>15</td><td><code><span class=\"k\">for</span> (<span class=\"k\">const</span> tur <span class=\"k\">of</span> [<span class=\"s\">\"pointerup\"</span>, <span class=\"s\">\"pointercancel\"</span>]) {</code></td><td><code>pointercancel</code> ni unutmang: telefonda qo'ng'iroq kelsa, <code>pointerup</code> bo'lmaydi va shar \"yopishib\" qoladi.</td></tr><tr><td>25</td><td><code>harakat(<span class=\"s\">\"pointermove\"</span>, 300, 300);</code></td><td>Qo'yib yuborilgandan keyingi harakat e'tiborga olinmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">110px 60px</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  #shar { position: absolute; left: 10px; top: 10px; width: 40px; height: 40px;\\n    border-radius: 50%; background: tomato; touch-action: none; }\\n&lt;/style&gt;\\n&lt;div id=\\&quot;shar\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const shar = document.querySelector(\\&quot;#shar\\&quot;);\\nlet dx = 0, dy = 0, sudralyapti = false;\\n\\nshar.addEventListener(\\&quot;pointerdown\\&quot;, (e) =&gt; {\\n  sudralyapti = true;\\n  dx = e.clientX - shar.offsetLeft;\\n  dy = e.clientY - shar.offsetTop;\\n  if (e.isTrusted) shar.setPointerCapture(e.pointerId);\\n});\\nshar.addEventListener(\\&quot;pointermove\\&quot;, (e) =&gt; {\\n  if (!sudralyapti) return;\\n  shar.style.left = e.clientX - dx + \\&quot;px\\&quot;;\\n  shar.style.top = e.clientY - dy + \\&quot;px\\&quot;;\\n});\\nfor (const tur of [\\&quot;pointerup\\&quot;, \\&quot;pointercancel\\&quot;]) {\\n  shar.addEventListener(tur, () =&gt; (sudralyapti = false));\\n}\\n\\nfunction harakat(tur, x, y) {\\n  shar.dispatchEvent(new PointerEvent(tur, { clientX: x, clientY: y }));\\n}\\nharakat(\\&quot;pointerdown\\&quot;, 15, 15);\\nharakat(\\&quot;pointermove\\&quot;, 115, 65);\\nharakat(\\&quot;pointerup\\&quot;, 115, 65);\\nharakat(\\&quot;pointermove\\&quot;, 300, 300);\\nconsole.log(shar.style.left, shar.style.top);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> CSS'da <code>touch-action: none</code> yozmasangiz, telefonda barmoq harakatini brauzer <b>sahifani aylantirish</b> deb tushunadi va <code>pointercancel</code> yuboradi.</div>\n<h2>Qaysi savatga tashlandi? elementFromPoint</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  .savat { width: 100px; height: 50px; background: #cde; margin: 5px; }\n  #shar { position: fixed; left: 0; top: 0; }\n&lt;/style&gt;\n&lt;div class=\"savat\" id=\"a\"&gt;A&lt;/div&gt;\n&lt;div class=\"savat\" id=\"b\"&gt;B&lt;/div&gt;\n&lt;div id=\"shar\"&gt;o&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> shar = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#shar\"</span>);\n\n<span class=\"k\">function</span> ostidagi(x, y) {\n  shar.hidden = <span class=\"k\">true</span>;\n  <span class=\"k\">const</span> el = <span class=\"t\">document</span>.elementFromPoint(x, y);\n  shar.hidden = <span class=\"k\">false</span>;\n  <span class=\"k\">return</span> el?.closest(<span class=\"s\">\".savat\"</span>)?.id ?? <span class=\"s\">\"savat yo'q\"</span>;\n}\n\n<span class=\"k\">const</span> r = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#b\"</span>).getBoundingClientRect();\n<span class=\"t\">console</span>.log(ostidagi(r.left + 5, r.top + 5));\n<span class=\"t\">console</span>.log(ostidagi(r.left + 5, r.bottom + 200));\n<span class=\"t\">console</span>.log(ostidagi(-10, -10));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>shar.hidden = <span class=\"k\">true</span>;</code></td><td>Shar sichqoncha ostida turadi — uni bir zum yashiramiz, aks holda doim sharning o'zi topiladi.</td></tr><tr><td>5</td><td><code><span class=\"k\">const</span> el = <span class=\"t\">document</span>.elementFromPoint(x, y);</code></td><td>Shu koordinatadagi <b>eng yuqoridagi</b> element.</td></tr><tr><td>7</td><td><code><span class=\"k\">return</span> el?.closest(<span class=\"s\">\".savat\"</span>)?.id ?? <span class=\"s\">\"savat yo'q\"</span>;</code></td><td>Oynadan tashqarida <code>null</code> — shuning uchun <code>?.</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">b\nsavat yo'q\nsavat yo'q</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  .savat { width: 100px; height: 50px; background: #cde; margin: 5px; }\\n  #shar { position: fixed; left: 0; top: 0; }\\n&lt;/style&gt;\\n&lt;div class=\\&quot;savat\\&quot; id=\\&quot;a\\&quot;&gt;A&lt;/div&gt;\\n&lt;div class=\\&quot;savat\\&quot; id=\\&quot;b\\&quot;&gt;B&lt;/div&gt;\\n&lt;div id=\\&quot;shar\\&quot;&gt;o&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const shar = document.querySelector(\\&quot;#shar\\&quot;);\\n\\nfunction ostidagi(x, y) {\\n  shar.hidden = true;\\n  const el = document.elementFromPoint(x, y);\\n  shar.hidden = false;\\n  return el?.closest(\\&quot;.savat\\&quot;)?.id ?? \\&quot;savat yo&#x27;q\\&quot;;\\n}\\n\\nconst r = document.querySelector(\\&quot;#b\\&quot;).getBoundingClientRect();\\nconsole.log(ostidagi(r.left + 5, r.top + 5));\\nconsole.log(ostidagi(r.left + 5, r.bottom + 200));\\nconsole.log(ostidagi(-10, -10));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Pointer hodisalari — sichqoncha, barmoq, qalam uchun bitta kod.</li><li>Sudrash: down → move → up; siljishni eslab qoling.</li><li><code>setPointerCapture</code> va <code>touch-action: none</code>.</li><li><code>pointercancel</code> ni ham ishlang; ostidagini <code>elementFromPoint</code> topadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ko'rsatkichni egallovchi metod?"
+  },
+  {
+   "q": "Barmoq sahifani aylantirmasligi uchun CSS: <code>touch-action: ____</code>"
+  },
+  {
+   "q": "Brauzer harakatni o'ziga olganda chiqadigan hodisa?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Pointer hodisalari afzalligi?",
+   "options": [
+    "Hamma qurilmaga bitta kod",
+    "CSS kerak emas",
+    "Tezroq",
+    "Faqat telefonda"
+   ]
+  },
+  {
+   "q": "<code>setPointerCapture</code> nega?",
+   "options": [
+    "Majburiy",
+    "Tashqariga chiqsa ham hodisa keladi",
+    "Tezlik",
+    "Rang"
+   ]
+  },
+  {
+   "q": "dx/dy nega eslab qolinadi?",
+   "options": [
+    "Element sakramasin",
+    "Majburiy",
+    "Tezlik uchun",
+    "Animatsiya"
+   ]
+  },
+  {
+   "q": "<code>elementFromPoint</code> dan oldin nega yashirdik?",
+   "options": [
+    "Xato beradi",
+    "Sharning o'zi topilardi",
+    "Chiroyli",
+    "Tez"
+   ]
+  },
+  {
+   "q": "<code>isPrimary</code>?",
+   "options": [
+    "Chap tugma",
+    "Asosiy barmoqmi",
+    "Fokus",
+    "Birinchi element"
+   ]
+  },
+  {
+   "q": "<code>pointercancel</code> ishlanmasa?",
+   "options": [
+    "SyntaxError",
+    "Sudrash yopishib qolishi mumkin",
+    "Tezlashadi",
+    "Hech narsa"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "49.2",
+ "topic": 49,
+ "title": "html=True: oddiy sayt berish va mavzu xulosasi",
+ "html": "<p><code>html=True</code> rejimida <code>StaticFiles</code> oddiy veb-server kabi ishlaydi: papka manzili so'ralsa, undagi <code>index.html</code> beriladi, yo'q sahifa uchun esa (bor bo'lsa) <code>404.html</code> ko'rsatiladi. Hujjat sayti yoki oddiy landing sahifa uchun qulay:</p>\n<p class=\"ex-title\">📄 sayt/index.html</p><pre class=\"out\">&lt;h1&gt;Bosh sahifa&lt;/h1&gt;</pre>\n<p class=\"ex-title\">📄 sayt/kurslar/index.html</p><pre class=\"out\">&lt;h1&gt;Kurslar&lt;/h1&gt;</pre>\n<p class=\"ex-title\">📄 sayt/404.html</p><pre class=\"out\">&lt;h1&gt;Sahifa topilmadi&lt;/h1&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.staticfiles <span class=\"k\">import</span> StaticFiles\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/api/salom\"</span>)\n<span class=\"k\">def</span> salom():\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"dunyo\"</span>}\n\n\napp.mount(<span class=\"s\">\"/\"</span>, StaticFiles(directory=<span class=\"s\">\"sayt\"</span>, html=<span class=\"k\">True</span>), name=<span class=\"s\">\"sayt\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>@app.get(<span class=\"s\">\"/api/salom\"</span>)</code></td><td>API endpoint'i <code>mount</code> dan <b>oldin</b> e'lon qilingan — yo'llar tartib bilan tekshiriladi, shuning uchun u ishlaydi.</td></tr><tr><td>12</td><td><code>app.mount(<span class=\"s\">\"/\"</span>, StaticFiles(directory=<span class=\"s\">\"sayt\"</span>, html=<span class=\"k\">True</span>), name=<span class=\"s\">\"sayt\"</span>)</code></td><td><code>/</code> ga mount — qolgan barcha so'rovlar shu papkaga. <code>html=True</code> — papka uchun <code>index.html</code>, yo'q sahifa uchun <code>404.html</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /\n← 200\n&lt;h1&gt;Bosh sahifa&lt;/h1&gt;\n\n\n→ GET /kurslar/\n← 200\n&lt;h1&gt;Kurslar&lt;/h1&gt;\n\n\n→ GET /kurslar\n← 307\n  location: http://testserver/kurslar/\n\n→ GET /yoq-sahifa\n← 404\n&lt;h1&gt;Sahifa topilmadi&lt;/h1&gt;\n\n\n→ GET /api/salom\n← 200\n{\"salom\": \"dunyo\"}</pre></details>\n<p><code>/kurslar</code> (oxirida <code>/</code> siz) so'ralganda server <code>/kurslar/</code> ga yo'naltirdi (307) — sahifadagi nisbiy havolalar to'g'ri ishlashi uchun. <code>/yoq-sahifa</code> uchun status 404, lekin tana — bizning <code>404.html</code> sahifamiz.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>app.mount(\"/\", ...)</code> ni eng <b>oxirida</b> yozing. Undan keyin e'lon qilingan endpoint'lar ishlamaydi: so'rov ularga yetmasdan <code>StaticFiles</code> ga tushadi.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> 48-mavzudagi React/Vue ilovasi uchun <code>html=True</code> yetarli emas: mijoz yo'llari (<code>/kurs/5</code>) uchun <code>index.html</code> kerak, <code>html=True</code> esa <code>404.html</code> beradi. Shuning uchun u yerda SPA fallback endpoint'i yozdik.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Parametr</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>directory=\"static\"</code></td><td>Fayllar papkasi</td></tr><tr><td><code>html=True</code></td><td><code>index.html</code> va <code>404.html</code> rejimi</td></tr><tr><td><code>check_dir=False</code></td><td>Papka hozircha yo'q bo'lsa ham xato bermaslik</td></tr><tr><td><code>name=\"...\"</code></td><td><code>url_path_for</code> uchun nom</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>html=True</code> — papka uchun <code>index.html</code>, yo'q sahifa uchun <code>404.html</code> (status 404).</li><li>Oxirida <code>/</code> siz papka manzili <code>/</code> li manzilga yo'naltiriladi.</li><li><code>mount(\"/\")</code> eng oxirida bo'lsin.</li><li>Keyingi mavzu: ilovani testlash (<code>TestClient</code> va <code>pytest</code>).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Papka manzili so'ralganda <code>index.html</code> berish uchun <code>StaticFiles</code> parametri? (<code>...=True</code>)"
+  },
+  {
+   "q": "<code>html=True</code> rejimida yo'q sahifa uchun beriladigan fayl nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>html=True</code> va <code>/kurslar/</code> so'rovi?",
+   "options": [
+    "404",
+    "sayt/kurslar/index.html beriladi",
+    "500",
+    "Papka ro'yxati"
+   ]
+  },
+  {
+   "q": "<code>mount(\"/\")</code> dan keyin e'lon qilingan endpoint?",
+   "options": [
+    "Ustun turadi",
+    "Ishlaydi",
+    "Ishlamaydi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>/kurslar</code> (slashsiz)?",
+   "options": [
+    "404",
+    "/kurslar/ ga yo'naltiriladi",
+    "500",
+    "index.html"
+   ]
+  },
+  {
+   "q": "<code>404.html</code> berilganda status?",
+   "options": [
+    "200",
+    "500",
+    "404",
+    "302"
+   ]
+  },
+  {
+   "q": "SPA (React Router) uchun html=True yetarlimi?",
+   "options": [
+    "Faqat Vue uchun",
+    "Yo'q — fallback endpoint kerak",
+    "Ha",
+    "Faqat dev'da"
+   ]
+  }
+ ]
+}

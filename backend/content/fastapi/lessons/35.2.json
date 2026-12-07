@@ -1,0 +1,71 @@
+{
+ "id": "35.2",
+ "topic": 35,
+ "title": "Endpoint xatolari: except va qayta ko'tarish",
+ "html": "<p>Endpoint'da istisno ko'tarilsa, u <code>yield</code> qatoriga \"qaytib keladi\" — bog'liqlik uni <code>try/except</code> bilan ko'ra oladi. Masalan, xato bo'lsa bazadagi o'zgarishlarni bekor qilish (rollback) uchun:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> XatoTopildi(<span class=\"t\">Exception</span>):\n    <span class=\"k\">pass</span>\n\n\n<span class=\"k\">def</span> tranzaksiya():\n    <span class=\"t\">print</span>(<span class=\"s\">\"tranzaksiya boshlandi\"</span>)\n    <span class=\"k\">try</span>:\n        <span class=\"k\">yield</span> <span class=\"s\">\"tx\"</span>\n        <span class=\"t\">print</span>(<span class=\"s\">\"commit: o'zgarishlar saqlandi\"</span>)\n    <span class=\"k\">except</span> XatoTopildi:\n        <span class=\"t\">print</span>(<span class=\"s\">\"rollback: o'zgarishlar bekor qilindi\"</span>)\n        <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"Amal bajarilmadi\"</span>)\n    <span class=\"k\">finally</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"ulanish yopildi\"</span>)\n\n\n@app.post(<span class=\"s\">\"/tolov/{summa}\"</span>)\n<span class=\"k\">def</span> tolov(summa: <span class=\"t\">int</span>, tx: Annotated[<span class=\"t\">str</span>, Depends(tranzaksiya)]):\n    <span class=\"k\">if</span> summa &gt; 1000:\n        <span class=\"k\">raise</span> XatoTopildi()\n    <span class=\"k\">if</span> summa &lt;= 0:\n        <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">\"Summa musbat bo'lsin\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"tolandi\"</span>: summa}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"commit: o'zgarishlar saqlandi\"</span>)</code></td><td>Endpoint xatosiz tugasa, <code>yield</code> dan keyingi qator bajariladi — o'zgarishlarni saqlash vaqti.</td></tr><tr><td>17</td><td><code><span class=\"k\">except</span> XatoTopildi:</code></td><td>Endpoint <code>XatoTopildi</code> ko'tarsa, istisno shu yerda ushlanadi — bekor qilish vaqti.</td></tr><tr><td>19</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"Amal bajarilmadi\"</span>)</code></td><td>Ushlangan xatoni mijozga tushunarli <code>HTTPException</code> ga aylantiramiz — ham tozalaymiz, ham to'g'ri status beramiz.</td></tr><tr><td>20</td><td><code><span class=\"k\">finally</span>:</code></td><td><code>finally</code> — uch holatda ham ishladi: muvaffaqiyat, <code>XatoTopildi</code>, <code>HTTPException</code>.</td></tr><tr><td>29</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">\"Summa musbat bo'lsin\"</span>)</code></td><td>Endpoint'ning o'z <code>HTTPException</code> i <code>except XatoTopildi</code> ga tushmaydi (boshqa tur), lekin <code>finally</code> baribir ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tranzaksiya boshlandi\ncommit: o'zgarishlar saqlandi\nulanish yopildi\ntranzaksiya boshlandi\nrollback: o'zgarishlar bekor qilindi\nulanish yopildi\ntranzaksiya boshlandi\nulanish yopildi\n→ POST /tolov/500\n← 200\n{\"tolandi\": 500}\n\n→ POST /tolov/5000\n← 409\n{\"detail\": \"Amal bajarilmadi\"}\n\n→ POST /tolov/0\n← 400\n{\"detail\": \"Summa musbat bo'lsin\"}</pre></details>\n<h3>Xatoni \"yutib yubormang\"</h3>\n<p>Eng xavfli xato — <code>except</code> da istisnoni ushlab, qayta ko'tarmaslik. Shunda FastAPI xato bo'lganini bilmay qoladi va javob bera olmaydi. FastAPI buni sezadi va dasturchiga tushunarli xato bilan to'xtaydi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> yomon_bogliqlik():\n    <span class=\"k\">try</span>:\n        <span class=\"k\">yield</span>\n    <span class=\"k\">except</span> <span class=\"t\">Exception</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"xato ushlandi va... unutildi\"</span>)\n\n\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> x(_: Annotated[<span class=\"k\">None</span>, Depends(yomon_bogliqlik)]):\n    <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"kutilmagan xato\"</span>)\n\n\nTestClient(app).get(<span class=\"s\">\"/x\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">except</span> <span class=\"t\">Exception</span>:</code></td><td><code>except Exception</code> hamma xatoni ushlaydi va keyin hech narsa qilmaydi — <code>raise</code> yo'q.</td></tr><tr><td>21</td><td><code>TestClient(app).get(<span class=\"s\">\"/x\"</span>)</code></td><td>Natija — so'rov javobsiz qoldi va FastAPI \"javob kutilmadi\" xatosini beradi. Xabarning o'zida sababi ham yozilgan: <code>except</code> da <code>raise</code> yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">xato ushlandi va... unutildi\nTraceback (most recent call last):\n  ...\nFastAPIError: Response not awaited. There's a high chance that the application code is raising an exception and a dependency with yield has a block with a bare except, or a block with except Exception, and is not raising the exception again. Read more about it in the docs: https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#dependencies-with-yield-and-except</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>except</code> blokida har doim <code>raise</code> qiling: yoki o'sha xatoni (<code>raise</code>), yoki <code>HTTPException</code> ni. Faqat log yozish kerak bo'lsa — log yozib, keyin <code>raise</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"35.2\"><div class=\"card\"><b>🥞 Animatsiya — LIFO:</b> A va B resurslari <button class=\"b\" onclick=\"dp10(1)\">▶ ochish</button> <button class=\"b\" onclick=\"dp10(0)\">⏹ yopish</button>\n<div id=\"d10v\" style=\"margin:10px 0;min-height:70px\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> xato ushlansa nima bo'ladi?\n<select id=\"d11m\" onchange=\"dp11()\"><option value=\"r\">except + raise (to'g'ri)</option><option value=\"s\">except, qayta ko'tarilmaydi (yomon)</option><option value=\"h\">except → HTTPException</option></select>\n<pre id=\"d11o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Endpoint xatosi <code>yield</code> qatorida ko'tariladi — bog'liqlik <code>except</code> bilan ushlay oladi.</li><li><code>except</code> da xatoni qayta ko'taring yoki <code>HTTPException</code> ga aylantiring.</li><li>Xatoni yutib yuborish — so'rov javobsiz qoladi (<code>FastAPIError</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>except</code> blokida ushlangan xatoni o'zgartirmasdan qayta ko'taradigan bitta kalit so'z?"
+  },
+  {
+   "q": "Endpoint muvaffaqiyatli tugasa, <code>try: yield ... except ... finally</code> dagi qaysi bloklar bajariladi? (<code>yield</code> dan keyingi qator va ...)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Endpoint xatosi bog'liqlikda qayerda ko'rinadi?",
+   "options": [
+    "finally'da emas",
+    "Ko'rinmaydi",
+    "<code>yield</code> qatorida",
+    "Funksiya boshida"
+   ]
+  },
+  {
+   "q": "<code>except</code> da <code>raise</code> qilinmasa?",
+   "options": [
+    "Xato e'tiborsiz",
+    "FastAPI xato beradi: javob kutilmadi",
+    "200",
+    "Hammasi yaxshi"
+   ]
+  },
+  {
+   "q": "Endpoint'dagi <code>HTTPException(400)</code> <code>except XatoTopildi</code> ga tushadimi?",
+   "options": [
+    "Bog'liqlik chaqirilmaydi",
+    "Ha",
+    "Yo'q, boshqa tur; lekin finally ishlaydi",
+    "500 bo'ladi"
+   ]
+  },
+  {
+   "q": "Rollback qaysi blokka yoziladi?",
+   "options": [
+    "yield'dan oldin",
+    "finally",
+    "Endpoint'ga",
+    "except"
+   ]
+  },
+  {
+   "q": "Commit qayerga yoziladi?",
+   "options": [
+    "yield'dan oldin",
+    "finally'ga",
+    "except'ga",
+    "<code>yield</code> dan keyin, <code>try</code> ichida"
+   ]
+  },
+  {
+   "q": "<code>except</code> da faqat log yozish kerak bo'lsa?",
+   "options": [
+    "Faqat log",
+    "pass",
+    "Log yozib, keyin <code>raise</code>",
+    "return"
+   ]
+  }
+ ]
+}

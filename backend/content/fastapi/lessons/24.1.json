@@ -1,0 +1,65 @@
+{
+ "id": "24.1",
+ "topic": 24,
+ "title": "UploadFile: faylni qabul qilish",
+ "html": "<p>Fayl (rasm, PDF, Excel) JSON ichida yuborilmaydi — buning uchun formaning maxsus turi <b><code>multipart/form-data</code></b> ishlatiladi. U bitta so'rovda matnli maydonlarni ham, fayllarni ham \"bo'laklar\" (parts) ko'rinishida olib keladi. HTML'da bu <code>&lt;form enctype=\"multipart/form-data\"&gt;</code> va <code>&lt;input type=\"file\"&gt;</code> bilan yoziladi.</p>\n<p>FastAPI'da faylni qabul qilishning asosiy usuli — <code>UploadFile</code> turi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, UploadFile\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/yuklash\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> yuklash(fayl: UploadFile):\n    mazmun = <span class=\"k\">await</span> fayl.read()\n    <span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: fayl.filename, <span class=\"s\">\"turi\"</span>: fayl.content_type, <span class=\"s\">\"hajm\"</span>: fayl.size, <span class=\"s\">\"boshi\"</span>: mazmun[:5].decode()}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, UploadFile</code></td><td><code>UploadFile</code> — FastAPI'dan import qilinadi. Uning uchun alohida <code>File()</code> belgisi shart emas — tur izohining o'zi yetarli.</td></tr><tr><td>6</td><td><code>@app.post(<span class=\"s\">\"/yuklash\"</span>)</code></td><td><code>async def</code> — chunki faylni o'qish asinxron (<code>await</code>) amal. Asinxronlik 2-mavzuda tushuntirilgan.</td></tr><tr><td>7</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> yuklash(fayl: UploadFile):</code></td><td><code>await fayl.read()</code> — fayl mazmuni baytlar (<code>bytes</code>) ko'rinishida.</td></tr><tr><td>8</td><td><code>mazmun = <span class=\"k\">await</span> fayl.read()</code></td><td><code>filename</code> — mijoz kompyuteridagi fayl nomi, <code>content_type</code> — fayl turi (MIME), <code>size</code> — baytlardagi hajm.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /yuklash\n  fayl: fayl = eslatma.txt (13 bayt, text/plain)\n← 200\n{\"nom\": \"eslatma.txt\", \"turi\": \"text/plain\", \"hajm\": 13, \"boshi\": \"Salom\"}\n\n→ POST /yuklash\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"fayl\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<table><thead><tr><th>Atribut / metod</th><th>Nima beradi</th></tr></thead><tbody><tr><td><code>filename</code></td><td>Mijoz yuborgan fayl nomi (<code>rasm.png</code>)</td></tr><tr><td><code>content_type</code></td><td>MIME turi (<code>image/png</code>, <code>application/pdf</code>)</td></tr><tr><td><code>size</code></td><td>Hajm (baytlarda)</td></tr><tr><td><code>await read()</code></td><td>Butun mazmun (<code>bytes</code>)</td></tr><tr><td><code>await seek(0)</code></td><td>O'qish joyini boshiga qaytarish</td></tr><tr><td><code>file</code></td><td>Python fayl obyekti (sinxron kodda ishlatish uchun)</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>UploadFile</code> faylni xotirada ma'lum hajmgacha saqlaydi, undan kattasini esa vaqtinchalik faylga yozadi (\"spooled\" fayl). Shuning uchun katta fayllar ham serverning operativ xotirasini to'ldirib yubormaydi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"24.1\"><div class=\"card\"><b>🧪 Simulyator:</b> faylni yuklab ko'ring — <code>bytes</code> va <code>UploadFile</code> xotirani qanday ishlatadi?\n<input id=\"u1n\" value=\"ta'til.mp4\" style=\"width:140px\" oninput=\"fl1()\"> hajmi: <input id=\"u1s\" type=\"range\" min=\"1\" max=\"2048\" value=\"300\" oninput=\"fl1()\"> <b id=\"u1l\"></b> MB\n<div style=\"margin:10px 0\"><div>🧱 <code>bytes</code> — xotira (RAM)</div><div style=\"background:var(--code);border-radius:8px;height:22px;overflow:hidden\"><div id=\"u1a\" style=\"height:100%;width:0;background:#ef4444;transition:width .8s\"></div></div>\n<div style=\"margin-top:6px\">📦 <code>UploadFile</code> — xotira (RAM)</div><div style=\"background:var(--code);border-radius:8px;height:22px;overflow:hidden\"><div id=\"u1b\" style=\"height:100%;width:0;background:#22c55e;transition:width .8s\"></div></div></div>\n<pre id=\"u1o\" style=\"min-height:70px\"></pre><small>Eslatma: \"spooled\" chegarasi aniq qiymati Starlette sozlamasiga bog'liq; bu yerda o'rgatish uchun 1 MB deb olingan.</small></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Fayllar <code>multipart/form-data</code> bilan yuboriladi.</li><li><code>fayl: UploadFile</code> — fayl nomi, turi, hajmi va mazmuni (<code>await fayl.read()</code>).</li><li>Fayl yuborilmasa — 422 <code>missing</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Fayl yuborish uchun forma turi (Content-Type)?"
+  },
+  {
+   "q": "<code>UploadFile</code> ning fayl nomini beradigan atributi?"
+  },
+  {
+   "q": "Fayl mazmunini o'qish uchun nima yoziladi? (<code>await fayl....()</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Faylni JSON ichida yuborish to'g'rimi?",
+   "options": [
+    "Faqat kichik fayl",
+    "Ha",
+    "Yo'q, multipart/form-data ishlatiladi",
+    "Faqat rasm"
+   ]
+  },
+  {
+   "q": "<code>fayl.content_type</code> nima?",
+   "options": [
+    "MIME turi (image/png)",
+    "Fayl nomi",
+    "Hajm",
+    "Mazmun"
+   ]
+  },
+  {
+   "q": "Nega <code>async def</code>?",
+   "options": [
+    "Majburiy sintaksis",
+    "Tezlik uchun",
+    "<code>await fayl.read()</code> asinxron amal",
+    "Fayl katta bo'lgani uchun"
+   ]
+  },
+  {
+   "q": "Katta fayl serverda qayerda saqlanadi?",
+   "options": [
+    "Bazada",
+    "Ma'lum hajmdan keyin vaqtinchalik faylda",
+    "Hech qayerda",
+    "Doim xotirada"
+   ]
+  },
+  {
+   "q": "<code>UploadFile</code> uchun <code>File()</code> belgisi shartmi?",
+   "options": [
+    "Faqat async",
+    "Faqat bir nechta fayl",
+    "Ha",
+    "Yo'q"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "47.2",
+ "topic": 47,
+ "title": "Hujjat manzillari: o'zgartirish va o'chirish, mavzu xulosasi",
+ "html": "<p>34-mavzuda ko'rdik: global bog'liqlik <code>/docs</code> va <code>/openapi.json</code> ni yopmaydi. Ishlab chiqarish serverida API tuzilishini begonalarga ko'rsatmaslik yoki hujjatni boshqa manzilga ko'chirish uchun uchta parametr bor:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nishlab_chiqarish = FastAPI(docs_url=<span class=\"s\">\"/hujjat\"</span>, redoc_url=<span class=\"k\">None</span>)\nyopiq = FastAPI(openapi_url=<span class=\"k\">None</span>)\n\n<span class=\"k\">for</span> nom, app <span class=\"k\">in</span> [(<span class=\"s\">\"ishlab_chiqarish\"</span>, ishlab_chiqarish), (<span class=\"s\">\"yopiq\"</span>, yopiq)]:\n    mijoz = TestClient(app)\n    natija = {yol: mijoz.get(yol).status_code <span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/hujjat\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/openapi.json\"</span>]}\n    <span class=\"t\">print</span>(nom, natija)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>ishlab_chiqarish = FastAPI(docs_url=<span class=\"s\">\"/hujjat\"</span>, redoc_url=<span class=\"k\">None</span>)</code></td><td><code>docs_url</code> — Swagger UI manzilini o'zgartiradi; <code>redoc_url=None</code> — ReDoc sahifasini o'chiradi.</td></tr><tr><td>5</td><td><code>yopiq = FastAPI(openapi_url=<span class=\"k\">None</span>)</code></td><td><code>openapi_url=None</code> — sxemaning o'zi o'chadi va u bilan birga <code>/docs</code> va <code>/redoc</code> ham ishlamaydi: ular sxemadan chiziladi.</td></tr><tr><td>9</td><td><code>natija = {yol: mijoz.get(yol).status_code <span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/hujjat\"</span>, <span class=\"s\">\"/redoc\"</span>, <span class=\"s\">\"/openapi.json\"</span>]}</code></td><td>Har bir manzilga so'rov yuborib, status kodlarini solishtiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ishlab_chiqarish {'/docs': 404, '/hujjat': 200, '/redoc': 404, '/openapi.json': 200}\nyopiq {'/docs': 404, '/hujjat': 404, '/redoc': 404, '/openapi.json': 404}</pre></details>\n<p>Ko'pincha hujjat ishlab chiqishda ochiq, serverda esa yopiq bo'ladi. Buni sozlamadan boshqarish qulay: <code>FastAPI(openapi_url=\"/openapi.json\" if sozlamalar.hujjat_ochiq else None)</code>.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Hujjatni yopish — xavfsizlik emas, faqat \"ko'rinmaslik\". Endpoint'lar baribir ishlaydi va ularni topish mumkin. Himoya — autentifikatsiya (36–39).</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Parametr</th><th>Standart</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>\"FastAPI\"</code></td><td>API nomi</td></tr><tr><td><code>version</code></td><td><code>\"0.1.0\"</code></td><td>API versiyasi</td></tr><tr><td><code>summary</code>, <code>description</code></td><td>—</td><td>Qisqa va uzun (Markdown) tavsif</td></tr><tr><td><code>contact</code>, <code>license_info</code></td><td>—</td><td>Aloqa va litsenziya</td></tr><tr><td><code>openapi_tags</code></td><td>—</td><td>Teglar tavsifi va tartibi</td></tr><tr><td><code>openapi_url</code></td><td><code>\"/openapi.json\"</code></td><td>Sxema; <code>None</code> — hujjat butunlay o'chadi</td></tr><tr><td><code>docs_url</code></td><td><code>\"/docs\"</code></td><td>Swagger UI; <code>None</code> — o'chadi</td></tr><tr><td><code>redoc_url</code></td><td><code>\"/redoc\"</code></td><td>ReDoc; <code>None</code> — o'chadi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"47.2\"><div class=\"card\"><b>🧪 Simulyator 1 — javonlar tartibi:</b> ro'yxat tartibi: <select id=\"mt_ord\" onchange=\"mtB()\"><option value=\"ui\">users, items</option><option value=\"iu\">items, users</option><option value=\"none\">openapi_tags yo'q (alifbo)</option></select>\n<div id=\"mt_ob\" style=\"margin-top:8px\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — URL sozlamalari.</b> Qiymat yozing (yoki <code>none</code>):<br>\nopenapi_url <input id=\"mu_o\" value=\"/openapi.json\" oninput=\"mtC()\"> docs_url <input id=\"mu_d\" value=\"/docs\" oninput=\"mtC()\"> redoc_url <input id=\"mu_r\" value=\"/redoc\" oninput=\"mtC()\">\n<pre id=\"mu_out\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>docs_url</code>, <code>redoc_url</code> — sahifa manzillari; <code>None</code> — o'chirish.</li><li><code>openapi_url=None</code> — sxema va barcha hujjat sahifalari o'chadi.</li><li>Hujjatni yopish — himoya emas.</li><li>Keyingi mavzu: frontend (React/Vue build) ni FastAPI bilan birga berish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Swagger UI manzilini belgilovchi parametr?"
+  },
+  {
+   "q": "Butun OpenAPI hujjatini o'chirish uchun qaysi parametrga <code>None</code> beriladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>openapi_url=None</code> bo'lsa <code>/docs</code>?",
+   "options": [
+    "Ishlaydi",
+    "500",
+    "404 — u ham o'chadi",
+    "Bo'sh sahifa"
+   ]
+  },
+  {
+   "q": "<code>redoc_url=None</code>?",
+   "options": [
+    "Xato",
+    "Swagger o'chadi",
+    "Faqat ReDoc o'chadi",
+    "Hammasi o'chadi"
+   ]
+  },
+  {
+   "q": "Hujjatni yopish API'ni himoyalaydimi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat POST'ni",
+    "Faqat HTTPS'da"
+   ]
+  },
+  {
+   "q": "Hujjatni serverda yopishning qulay yo'li?",
+   "options": [
+    "Middleware",
+    "Sozlamaga qarab openapi_url berish",
+    "CORS",
+    "Kodni o'chirish"
+   ]
+  },
+  {
+   "q": "<code>docs_url=\"/hujjat\"</code> bo'lsa <code>/docs</code>?",
+   "options": [
+    "Yo'naltiradi",
+    "500",
+    "404",
+    "200"
+   ]
+  }
+ ]
+}

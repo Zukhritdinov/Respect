@@ -1,0 +1,65 @@
+{
+ "id": "89.1",
+ "topic": 89,
+ "title": "ASGI server: Uvicorn",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> FastAPI — oshpaz: buyurtmani qanday tayyorlashni biladi. Lekin eshikni ochib, mijozni kutib oladigan va taomni olib boradigan ofitsiant kerak. Bu — <b>ASGI server</b>.</div>\n<p>FastAPI'ning o'zi tarmoqni tinglamaydi: u faqat <code>scope, receive, send</code> (67.2) bilan chaqiriladigan ilova. Portni ochish, HTTP baytlarini o'qish va javobni yuborish — server ishi. <code>TestClient</code> serverni chetlab o'tardi; bu yerda esa <b>haqiqiy</b> Uvicorn serverini yoqib, unga tarmoq orqali so'rov yuboramiz:</p>\n<pre><span class=\"k\">import</span> threading\n<span class=\"k\">import</span> time\n<span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">import</span> uvicorn\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    <span class=\"t\">print</span>(<span class=\"s\">\"1) ilova ishga tushdi\"</span>)\n    <span class=\"k\">yield</span>\n    <span class=\"t\">print</span>(<span class=\"s\">\"3) ilova to'g'ri to'xtadi\"</span>)\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> bosh(request: Request):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kim\"</span>: request.client.host, <span class=\"s\">\"http\"</span>: request.scope[<span class=\"s\">\"http_version\"</span>]}\n\n\nserver = uvicorn.Server(uvicorn.Config(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=0, log_level=<span class=\"s\">\"warning\"</span>))\noqim = threading.Thread(target=server.run)\noqim.start()\n<span class=\"k\">while</span> <span class=\"k\">not</span> server.started:\n    time.sleep(0.01)\nport = server.servers[0].sockets[0].getsockname()[1]\n\njavob = httpx.get(<span class=\"s\">f\"http://127.0.0.1:{port}/\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"2)\"</span>, javob.status_code, javob.json(), <span class=\"s\">\"| server:\"</span>, javob.headers[<span class=\"s\">\"server\"</span>])\n\nserver.should_exit = <span class=\"k\">True</span>\noqim.join()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>25</td><td><code>server = uvicorn.Server(uvicorn.Config(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=0, log_level=<span class=\"s\">\"warning\"</span>))</code></td><td>Buyruq qatoridagi <code>uvicorn main:app --host 127.0.0.1 --port ...</code> ning koddagi ko'rinishi. <code>port=0</code> — bo'sh portni tizim tanlaydi (misol boshqa serverga xalaqit bermasin).</td></tr><tr><td>28</td><td><code><span class=\"k\">while</span> <span class=\"k\">not</span> server.started:</code></td><td>Server lifespan tugaguncha <code>started</code> bo'lmaydi — ilova tayyor bo'lmasdan so'rov qabul qilinmaydi.</td></tr><tr><td>32</td><td><code>javob = httpx.get(<span class=\"s\">f\"http://127.0.0.1:{port}/\"</span>)</code></td><td>Haqiqiy tarmoq so'rovi. <code>TestClient</code> da <code>kim</code> o'rnida <code>testclient</code> edi (65-mavzu), bu yerda — haqiqiy IP.</td></tr><tr><td>35</td><td><code>server.should_exit = <span class=\"k\">True</span></code></td><td>To'xtatish so'raladi: yangi ulanishlar qabul qilinmaydi, boshlangan so'rovlar tugatiladi, keyin lifespan yopiladi. <code>Ctrl+C</code> ham shunday.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1) ilova ishga tushdi\n2) 200 {'kim': '127.0.0.1', 'http': '1.1'} | server: uvicorn\n3) ilova to'g'ri to'xtadi</pre></details>\n<h3>Buyruq qatorida</h3>\n<pre class=\"shell\">pip install \"uvicorn[standard]\"\n\nuvicorn main:app --host 0.0.0.0 --port 8000      # server uchun\nuvicorn main:app --reload                        # faqat ishlab chiqish uchun</pre>\n<table><thead><tr><th>Parametr</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>main:app</code></td><td><code>main.py</code> ichidagi <code>app</code> o'zgaruvchisi (85-mavzu)</td></tr><tr><td><code>--host 127.0.0.1</code></td><td>Faqat shu kompyuterdan (standart)</td></tr><tr><td><code>--host 0.0.0.0</code></td><td>Barcha tarmoq manzillaridan</td></tr><tr><td><code>--port 8000</code></td><td>Port</td></tr><tr><td><code>--reload</code></td><td>Kod o'zgarsa qayta yuklash — serverda <b>ishlatmang</b></td></tr><tr><td><code>--workers 4</code></td><td>Ishchi jarayonlar (92-mavzu)</td></tr></tbody></table>\n<p>Uvicorn yagona emas, ASGI standart bo'lgani uchun boshqasini ham qo'yish mumkin: <b>Hypercorn</b> (HTTP/2), <b>Granian</b> (Rust asosida), <b>Daphne</b> (Django Channels). Ilova kodi o'zgarmaydi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> \"Server\" so'zi ikki ma'noda ishlatiladi: masofadagi <b>kompyuter</b> va unda ishlaydigan <b>dastur</b> (Uvicorn). Xabarlarda qaysi biri haqida gap ketayotganiga e'tibor bering.</div>\n<p>Bu buyruq bilan ilova ishlaydi, lekin hali joylashtirilgan emas: HTTPS yo'q (90), kompyuter qayta yonsa o'zi ko'tarilmaydi (91), bitta jarayon (92).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"89.1\"><div class=\"card\"><b>🧪 Simulyator — buyruq yig'ish.</b> Fayl <input id=\"mn_f\" value=\"main\" size=\"8\" oninput=\"mnA()\"> ilova <input id=\"mn_a\" value=\"app\" size=\"6\" oninput=\"mnA()\"> port <input id=\"mn_p\" value=\"80\" size=\"4\" oninput=\"mnA()\"> workers <input id=\"mn_w\" value=\"1\" size=\"2\" oninput=\"mnA()\"> <label><input type=\"checkbox\" id=\"mn_r\" onchange=\"mnA()\"> --reload</label>\n<pre id=\"mn_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>FastAPI — ilova, portni tinglaydigan — ASGI server (Uvicorn, Hypercorn, Granian).</li><li><code>uvicorn main:app --host 0.0.0.0 --port 8000</code>; serverda <code>--reload</code> yo'q.</li><li>To'g'ri to'xtashda boshlangan so'rovlar tugatiladi va lifespan yopiladi.</li><li>Keyingi mavzu: HTTPS.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "FastAPI bilan eng ko'p ishlatiladigan ASGI server?"
+  },
+  {
+   "q": "Barcha tarmoq manzillaridan qabul qilish uchun <code>--host</code> qiymati?"
+  },
+  {
+   "q": "Serverda ishlatilmasligi kerak bo'lgan, kodni kuzatuvchi parametr?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FastAPI portni o'zi tinglaydimi?",
+   "options": [
+    "Faqat HTTPS'da",
+    "Ha",
+    "Yo'q, ASGI server tinglaydi",
+    "Faqat 80-portda"
+   ]
+  },
+  {
+   "q": "<code>main:app</code> ma'nosi?",
+   "options": [
+    "main.py dagi app o'zgaruvchisi",
+    "Port",
+    "main papkasi",
+    "app fayli"
+   ]
+  },
+  {
+   "q": "<code>--host 127.0.0.1</code>?",
+   "options": [
+    "Faqat Docker",
+    "Hammadan",
+    "Faqat shu kompyuterdan",
+    "Faqat HTTPS"
+   ]
+  },
+  {
+   "q": "Uvicorn'ni Hypercorn'ga almashtirsak ilova kodi?",
+   "options": [
+    "Faqat import o'zgaradi",
+    "Qayta yoziladi",
+    "O'zgarmaydi",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Server to'g'ri to'xtaganda boshlangan so'rovlar?",
+   "options": [
+    "Qayta yuboriladi",
+    "Uziladi",
+    "Tugatiladi",
+    "Saqlanadi"
+   ]
+  }
+ ]
+}

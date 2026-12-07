@@ -1,0 +1,56 @@
+{
+ "id": "10.17",
+ "topic": 10,
+ "title": "Funksiyalar obyektini qo'llash",
+ "html": "<div class=\"theory\"><p>Funksiyalar obyekti <code>switch</code> o'rnini bosishi mumkin: amal nomi kalit sifatida o'zgaruvchidan olinadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kalkulyator</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> ops = {\n  <span class=\"s\">'+'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a + b; },\n  <span class=\"s\">'-'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a - b; },\n  <span class=\"s\">'*'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a * b; },\n  <span class=\"s\">'/'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a / b; },\n};\n<span class=\"k\">let</span> op = <span class=\"s\">'*'</span>;\nconsole.log(ops[op](<span class=\"n\">3</span>, <span class=\"n\">4</span>));   <span class=\"c\">// 12</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let ops = {\\n  &#x27;+&#x27;: function(a, b) { return a + b; },\\n  &#x27;-&#x27;: function(a, b) { return a - b; },\\n  &#x27;*&#x27;: function(a, b) { return a * b; },\\n  &#x27;/&#x27;: function(a, b) { return a / b; },\\n};\\nlet op = &#x27;*&#x27;;\\nconsole.log(ops[op](3, 4));   // 12&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Shu obyektdan foydalanib, <code>'8 / 2'</code> satrini hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> ops = {\n  <span class=\"s\">'+'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a + b; },\n  <span class=\"s\">'-'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a - b; },\n  <span class=\"s\">'*'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a * b; },\n  <span class=\"s\">'/'</span>: <span class=\"k\">function</span>(a, b) { <span class=\"k\">return</span> a / b; },\n};\n<span class=\"k\">let</span> parts = <span class=\"s\">'8 / 2'</span>.split(<span class=\"s\">' '</span>);            <span class=\"c\">// ['8', '/', '2']</span>\nconsole.log(ops[parts[<span class=\"n\">1</span>]](Number(parts[<span class=\"n\">0</span>]), Number(parts[<span class=\"n\">2</span>])));  <span class=\"c\">// 4</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let ops = {\\n  &#x27;+&#x27;: function(a, b) { return a + b; },\\n  &#x27;-&#x27;: function(a, b) { return a - b; },\\n  &#x27;*&#x27;: function(a, b) { return a * b; },\\n  &#x27;/&#x27;: function(a, b) { return a / b; },\\n};\\nlet parts = &#x27;8 / 2&#x27;.split(&#x27; &#x27;);            // [&#x27;8&#x27;, &#x27;/&#x27;, &#x27;2&#x27;]\\nconsole.log(ops[parts[1]](Number(parts[0]), Number(parts[2])));  // 4&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Funksiyalar obyekti nimaning o'rnini bosishi mumkin?",
+   "options": [
+    "<code>switch</code>",
+    "<code>let</code>",
+    "<code>for</code>",
+    "<code>return</code>"
+   ]
+  },
+  {
+   "q": "<code>let op = '*'; ops[op](3, 4);</code>?",
+   "options": [
+    "Xato",
+    "7",
+    "12",
+    "34"
+   ]
+  },
+  {
+   "q": "Nega <code>ops.op</code> emas, <code>ops[op]</code>?",
+   "options": [
+    "Nuqta ishlamaydi",
+    "Tezroq",
+    "Farqi yo'q",
+    "Kalit o'zgaruvchida"
+   ]
+  },
+  {
+   "q": "<code>'8 / 2'.split(' ')</code> dan keyin amal belgisi qaysi elementda?",
+   "options": [
+    "<code>[3]</code>",
+    "<code>[0]</code>",
+    "<code>[2]</code>",
+    "<code>[1]</code>"
+   ]
+  },
+  {
+   "q": "Mavjud bo'lmagan amal kaliti (masalan <code>'%'</code>) bilan <code>ops['%'](1, 2)</code>?",
+   "options": [
+    "0",
+    "Xato: funksiya emas",
+    "<code>undefined</code>",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 240
+}

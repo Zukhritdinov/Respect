@@ -1,0 +1,56 @@
+{
+ "id": "3.14",
+ "topic": 3,
+ "title": "Hisoblanadigan xossalar",
+ "html": "<div class=\"theory\"><p>Obyekt yaratishda kalitni o'zgaruvchidan olish uchun uni kvadrat qavsga yoziladi: <code>{[key]: qiymat}</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. {[key]: ...}</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> key = <span class=\"s\">'color'</span>;\n<span class=\"k\">let</span> obj = {[key]: <span class=\"s\">'qizil'</span>, [key + <span class=\"s\">'2'</span>]: <span class=\"s\">'ko\\'k'</span>};  <span class=\"c\">// kalit hisoblanadi</span>\nconsole.log(obj);  <span class=\"c\">// {\"color\":\"qizil\",\"color2\":\"ko'k\"}</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let key = &#x27;color&#x27;;\\nlet obj = {[key]: &#x27;qizil&#x27;, [key + &#x27;2&#x27;]: &#x27;ko\\\\&#x27;k&#x27;};  // kalit hisoblanadi\\nconsole.log(obj);  // {\\&quot;color\\&quot;:\\&quot;qizil\\&quot;,\\&quot;color2\\&quot;:\\&quot;ko&#x27;k\\&quot;}&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Obyekt yaratishda kalitni o'zgaruvchidan olish qanday yoziladi?",
+   "options": [
+    "<code>{key: qiymat}</code>",
+    "<code>{'key': qiymat}</code>",
+    "<code>{[key]: qiymat}</code>",
+    "<code>{(key): qiymat}</code>"
+   ]
+  },
+  {
+   "q": "<code>let key = 'color'; let o = {[key]: 'qizil'};</code> dan keyin o?",
+   "options": [
+    "Xato",
+    "{color: 'qizil'}",
+    "{'[key]': 'qizil'}",
+    "{key: 'qizil'}"
+   ]
+  },
+  {
+   "q": "<code>let key = 'a'; let o = {key: 1};</code> dan keyin o?",
+   "options": [
+    "{key: 1}",
+    "Xato",
+    "{a: 1}",
+    "{1: key}"
+   ]
+  },
+  {
+   "q": "<code>let k = 'x'; ({[k + '2']: 5})</code> natijasi?",
+   "options": [
+    "{x2: 5}",
+    "{x: 5}",
+    "{'k + 2': 5}",
+    "{k2: 5}"
+   ]
+  },
+  {
+   "q": "Bunday xossalar qanday ataladi?",
+   "options": [
+    "Hisoblanadigan xossalar",
+    "Statik xossalar",
+    "Global xossalar",
+    "Yashirin xossalar"
+   ]
+  }
+ ],
+ "source_n": 92
+}

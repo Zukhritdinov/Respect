@@ -1,0 +1,56 @@
+{
+ "id": "7.4",
+ "topic": 7,
+ "title": "Tasodifiy sonlar: Math.random",
+ "html": "<div class=\"theory\"><p><code>Math.random()</code> 0 (kiradi) dan 1 (kirmaydi) gacha tasodifiy kasr son qaytaradi. <code>min</code> dan <code>max</code> gacha butun son: <code>Math.floor(Math.random() * (max - min + 1)) + min</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 1 dan 100 gacha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(Math.random());                       <span class=\"c\">// 0.123...</span>\n<span class=\"k\">let</span> num = Math.floor(Math.random() * <span class=\"n\">100</span>) + <span class=\"n\">1</span>;    <span class=\"c\">// 1..100</span>\nconsole.log(num);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(Math.random());                       // 0.123...\\nlet num = Math.floor(Math.random() * 100) + 1;    // 1..100\\nconsole.log(num);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">1 dan 100 gacha tasodifiy butun son chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = Math.floor(Math.random() * <span class=\"n\">100</span>) + <span class=\"n\">1</span>;\nconsole.log(num);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = Math.floor(Math.random() * 100) + 1;\\nconsole.log(num);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Massivni 10 ta tasodifiy son (1–10) bilan to'ldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; <span class=\"n\">10</span>; i++) {\n  arr.push(Math.floor(Math.random() * <span class=\"n\">10</span>) + <span class=\"n\">1</span>);\n}\nconsole.log(arr);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];\\nfor (let i = 0; i &lt; 10; i++) {\\n  arr.push(Math.floor(Math.random() * 10) + 1);\\n}\\nconsole.log(arr);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>Math.random()</code> qanday oraliqda son beradi?",
+   "options": [
+    "0 (kiradi) dan 1 (kirmaydi) gacha",
+    "1 dan 10 gacha",
+    "0 dan 100 gacha",
+    "-1 dan 1 gacha"
+   ]
+  },
+  {
+   "q": "1 dan 100 gacha butun tasodifiy son?",
+   "options": [
+    "<code>Math.round(Math.random())</code>",
+    "<code>Math.floor(Math.random() * 100) + 1</code>",
+    "<code>Math.random() * 100</code>",
+    "<code>Math.random(1, 100)</code>"
+   ]
+  },
+  {
+   "q": "<code>Math.floor(Math.random() * 6) + 1</code> qanday sonlar beradi?",
+   "options": [
+    "0 dan 5 gacha",
+    "0 dan 6 gacha",
+    "1 dan 7 gacha",
+    "1 dan 6 gacha"
+   ]
+  },
+  {
+   "q": "<code>Math.random()</code> 1 ni qaytara oladimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Har doim",
+    "Faqat ba'zan"
+   ]
+  },
+  {
+   "q": "min..max oralig'i formulasidagi <code>(max - min + 1)</code> nega +1?",
+   "options": [
+    "0 ni chiqarib tashlash uchun",
+    "max ham kirishi uchun",
+    "Kasrni yo'qotish uchun",
+    "Xatoni oldini olish uchun"
+   ]
+  }
+ ],
+ "source_n": 188
+}

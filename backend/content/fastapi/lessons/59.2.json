@@ -1,0 +1,62 @@
+{
+ "id": "59.2",
+ "topic": 59,
+ "title": "Cookie'ni o'chirish, to'g'ridan-to'g'ri javob va mavzu xulosasi",
+ "html": "<p>Cookie'ni o'chirish — uni muddati o'tgan qilib qayta qo'yish: <code>delete_cookie</code>. Agar endpoint javobni o'zi qaytarsa (<code>JSONResponse</code>, <code>RedirectResponse</code> — 56–57), cookie o'sha javob obyektiga qo'yiladi — <code>Response</code> parametriga qo'yilgani bunday holda <b>yo'qoladi</b>:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Response\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> RedirectResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/chiqish\"</span>)\n<span class=\"k\">def</span> chiqish():\n    javob = RedirectResponse(<span class=\"s\">\"/\"</span>, status_code=303)\n    javob.delete_cookie(<span class=\"s\">\"sessiya\"</span>)\n    <span class=\"k\">return</span> javob\n\n\n@app.post(<span class=\"s\">\"/notogri\"</span>)\n<span class=\"k\">def</span> notogri(response: Response):\n    response.set_cookie(<span class=\"s\">\"til\"</span>, <span class=\"s\">\"uz\"</span>)\n    <span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/\"</span>, status_code=303)\n\n\n@app.post(<span class=\"s\">\"/togri\"</span>)\n<span class=\"k\">def</span> togri():\n    javob = RedirectResponse(<span class=\"s\">\"/\"</span>, status_code=303)\n    javob.set_cookie(<span class=\"s\">\"til\"</span>, <span class=\"s\">\"uz\"</span>, samesite=<span class=\"s\">\"lax\"</span>)\n    <span class=\"k\">return</span> javob\n\n\nmijoz = TestClient(app, follow_redirects=<span class=\"k\">False</span>)\nr = mijoz.post(<span class=\"s\">\"/chiqish\"</span>)\ncookie = r.headers[<span class=\"s\">\"set-cookie\"</span>]\n<span class=\"t\">print</span>(r.status_code, cookie.split(<span class=\"s\">\";\"</span>)[0], <span class=\"s\">\"Max-Age=0\"</span> <span class=\"k\">in</span> cookie)\n<span class=\"t\">print</span>(<span class=\"s\">\"notogri:\"</span>, mijoz.post(<span class=\"s\">\"/notogri\"</span>).headers.get(<span class=\"s\">\"set-cookie\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"togri:\"</span>, mijoz.post(<span class=\"s\">\"/togri\"</span>).headers.get(<span class=\"s\">\"set-cookie\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>javob.delete_cookie(<span class=\"s\">\"sessiya\"</span>)</code></td><td><code>delete_cookie</code> — bo'sh qiymat va <code>Max-Age=0</code> bilan qayta qo'yadi: brauzer cookie'ni darhol o'chiradi. Nomi (va <code>path</code>, <code>domain</code>) qo'yilgandagi bilan bir xil bo'lishi kerak.</td></tr><tr><td>17</td><td><code>response.set_cookie(<span class=\"s\">\"til\"</span>, <span class=\"s\">\"uz\"</span>)</code></td><td>Xato: cookie vaqtinchalik <code>response</code> ga qo'yildi, lekin endpoint <b>boshqa</b> javob obyektini qaytardi — vaqtinchalik javob tashlab yuborildi.</td></tr><tr><td>24</td><td><code>javob.set_cookie(<span class=\"s\">\"til\"</span>, <span class=\"s\">\"uz\"</span>, samesite=<span class=\"s\">\"lax\"</span>)</code></td><td>To'g'ri: cookie qaytariladigan javobning o'ziga qo'yiladi.</td></tr><tr><td>31</td><td><code><span class=\"t\">print</span>(r.status_code, cookie.split(<span class=\"s\">\";\"</span>)[0], <span class=\"s\">\"Max-Age=0\"</span> <span class=\"k\">in</span> cookie)</code></td><td>O'chirish header'ida <code>Max-Age=0</code> bor (aniq vaqt ham yoziladi, u har safar boshqacha bo'lgani uchun chop etmadik).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">303 sessiya=\"\" True\nnotogri: None\ntogri: til=uz; Path=/; SameSite=lax</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Cookie'da maxfiy ma'lumot (parol, karta raqami) saqlamang: foydalanuvchi uni brauzerda ko'radi va o'zgartira oladi. Cookie'da faqat tasodifiy sessiya identifikatori yoki imzolangan token (39-mavzu) bo'lsin, server esa unga ishonmasdan har safar tekshirsin.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Cookie qo'yish</td><td><code>response.set_cookie(\"nom\", \"qiymat\", httponly=True, secure=True, samesite=\"lax\", max_age=...)</code></td></tr><tr><td>Cookie o'chirish</td><td><code>response.delete_cookie(\"nom\")</code></td></tr><tr><td>O'zingiz qaytargan javobda</td><td><code>javob = JSONResponse(...)</code>; <code>javob.set_cookie(...)</code>; <code>return javob</code></td></tr><tr><td>Cookie o'qish</td><td><code>nom: Annotated[str | None, Cookie()] = None</code> (15)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>delete_cookie</code> — <code>Max-Age=0</code> bilan qayta qo'yish.</li><li>O'zingiz qaytargan javobga cookie'ni o'sha javob obyektiga qo'ying.</li><li>Cookie'da maxfiy ma'lumot emas, faqat identifikator yoki imzolangan token.</li><li>Keyingi mavzu: javobga header qo'shish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Cookie'ni o'chiradigan <code>Response</code> metodi?"
+  },
+  {
+   "q": "O'chirilgan cookie'ning <code>Max-Age</code> qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>response</code> ga cookie qo'yib, <code>RedirectResponse</code> qaytarilsa?",
+   "options": [
+    "Cookie saqlanadi",
+    "Xato",
+    "Cookie yo'qoladi",
+    "Ikki marta qo'yiladi"
+   ]
+  },
+  {
+   "q": "Cookie qanday o'chiriladi?",
+   "options": [
+    "DELETE so'rovi bilan",
+    "O'chirib bo'lmaydi",
+    "Server o'zi o'chiradi",
+    "Max-Age=0 bilan qayta qo'yiladi"
+   ]
+  },
+  {
+   "q": "Cookie'da parol saqlash?",
+   "options": [
+    "Tavsiya etiladi",
+    "httponly bilan mumkin",
+    "secure bilan mumkin",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Chiqishdan keyin forma sahifasiga yo'naltirish kodi?",
+   "options": [
+    "404",
+    "303",
+    "200",
+    "201"
+   ]
+  },
+  {
+   "q": "delete_cookie'da path boshqacha bo'lsa?",
+   "options": [
+    "Xato",
+    "Hammasi o'chadi",
+    "Cookie o'chmaydi",
+    "Baribir o'chadi"
+   ]
+  }
+ ]
+}

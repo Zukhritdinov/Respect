@@ -1,0 +1,83 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "while sikli",
+ "html": "<p><code>for</code> necha marta aylanishi ma'lum bo'lganda qulay. Ba'zan esa buni oldindan bilmaymiz: foydalanuvchi parolni nechanchi urinishda topadi? <code>while</code> (\"<b>toki</b>\") shart rost ekan aylanaveradi.</p>\n<pre>son = 1\n<span class=\"k\">while</span> son &lt;= 4:\n    <span class=\"t\">print</span>(son)\n    son += 1\n<span class=\"t\">print</span>(<span class=\"s\">\"Chiqdik, son =\"</span>, son)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">while</span> son &lt;= 4:</code></td><td>Shart <b>har aylanishdan oldin</b> tekshiriladi. Boshidayoq yolg'on bo'lsa, tana biror marta ham bajarilmaydi.</td></tr><tr><td>4</td><td><code>son += 1</code></td><td>Eng muhim qator: shartga ta'sir qiladigan qiymat o'zgarishi kerak. Bo'lmasa sikl to'xtamaydi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Chiqdik, son =\"</span>, son)</code></td><td><code>son</code> 5 ga yetgach shart yolg'on bo'ldi. Siklning qiymati keyin ham saqlanib qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n2\n3\n4\nChiqdik, son = 5</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>son += 1</code> unutilsa, <b>cheksiz sikl</b> hosil bo'ladi: dastur to'xtamaydi. Bunday paytda terminalda <b>Ctrl + C</b> bosing — Python <code>KeyboardInterrupt</code> bilan to'xtaydi.</div>\n<h2>To'g'ri javob kelguncha so'rash</h2>\n<pre>parol = <span class=\"s\">\"\"</span>\n<span class=\"k\">while</span> parol != <span class=\"s\">\"python\"</span>:\n    parol = <span class=\"t\">input</span>(<span class=\"s\">\"Parol: \"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Kirish ruxsat etildi!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>parol = <span class=\"s\">\"\"</span></code></td><td>Boshida bo'sh matn: shart rost bo'lib, sikl hech bo'lmasa bir marta aylansin.</td></tr><tr><td>3</td><td><code>parol = <span class=\"t\">input</span>(<span class=\"s\">\"Parol: \"</span>)</code></td><td>Har aylanishda qayta so'raladi va shart yangi qiymat bilan tekshiriladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Parol: 123\nParol: salom\nParol: python\nKirish ruxsat etildi!</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>123</code>, <code>salom</code>, <code>python</code></p>\n<h2>Nomlab tekshirish: <code>:=</code></h2>\n<p>Yuqorida <code>parol = \"\"</code> degan \"yolg'ondakam\" boshlanish kerak bo'ldi. <code>:=</code> operatori (laqabi — walrus, \"morj\") qiymatni <b>shartning ichida</b> nomlaydi va shu zahoti ishlatadi:</p>\n<pre><span class=\"k\">while</span> (javob := <span class=\"t\">input</span>(<span class=\"s\">\"Son yoki stop: \"</span>)) != <span class=\"s\">\"stop\"</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Kvadrati:\"</span>, <span class=\"t\">int</span>(javob) ** 2)\n<span class=\"t\">print</span>(<span class=\"s\">\"Xayr!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">while</span> (javob := <span class=\"t\">input</span>(<span class=\"s\">\"Son yoki stop: \"</span>)) != <span class=\"s\">\"stop\"</span>:</code></td><td>Avval <code>input</code> bajariladi, natijasi <code>javob</code> ga yoziladi, keyin <code>\"stop\"</code> bilan solishtiriladi. Qavslar shart, aks holda <code>!=</code> oldin bajarilardi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Kvadrati:\"</span>, <span class=\"t\">int</span>(javob) ** 2)</code></td><td><code>javob</code> tanada tayyor turibdi — qayta so'rash shart emas.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Son yoki stop: 4\nKvadrati: 16\nSon yoki stop: 7\nKvadrati: 49\nSon yoki stop: stop\nXayr!</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>4</code>, <code>7</code>, <code>stop</code></p>\n<h2>Sonni raqamlarga ajratish</h2>\n<pre>son = 2026\njami = 0\n<span class=\"k\">while</span> son &gt; 0:\n    jami += son % 10\n    son //= 10\n<span class=\"t\">print</span>(jami)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>jami += son % 10</code></td><td><code>% 10</code> — oxirgi raqam: avval 6, keyin 2, 0, 2.</td></tr><tr><td>5</td><td><code>son //= 10</code></td><td><code>// 10</code> oxirgi raqamni olib tashlaydi: 2026 → 202 → 20 → 2 → 0. Son 0 bo'lgach sikl tugaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10</pre></details>\n<table><thead><tr><th>Vaziyat</th><th>Sikl</th></tr></thead><tbody><tr><td>To'plamdagi har element; aniq N marta</td><td><code>for</code></td></tr><tr><td>Shart bajarilguncha, necha marta ekani noma'lum</td><td><code>while</code></td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>while shart:</code> — shart rost ekan aylanadi, har safar oldin tekshiradi.</li><li>Tana ichida shartga ta'sir qiladigan qiymat o'zgarishi shart.</li><li>To'xtamagan dastur — Ctrl + C.</li><li><code>(x := ifoda)</code> — qiymatni shart ichida nomlash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 10\n<span class=\"k\">while</span> x &gt; 0:\n    x -= 3\n<span class=\"t\">print</span>(x)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">n = 1\n<span class=\"k\">while</span> n &lt; 50:\n    n *= 2\n<span class=\"t\">print</span>(n)</pre>"
+  },
+  {
+   "q": "Qiymatni shart ichida nomlaydigan operator?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>while</code> sharti qachon tekshiriladi?",
+   "options": [
+    "Har aylanishdan oldin",
+    "Har aylanishdan keyin",
+    "Faqat boshida",
+    "Faqat oxirida"
+   ]
+  },
+  {
+   "q": "<code>i = 0</code>, keyin <code>while i &lt; 3: i += 1</code>. Sikldan so'ng <code>i</code>?",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "3"
+   ]
+  },
+  {
+   "q": "Cheksiz siklning eng ko'p sababi?",
+   "options": [
+    "<code>range</code> xato",
+    "Nom uzun",
+    "Shartdagi qiymat o'zgarmaydi",
+    "<code>print</code> yo'q"
+   ]
+  },
+  {
+   "q": "<code>while False:</code> tanasi necha marta bajariladi?",
+   "options": [
+    "Cheksiz",
+    "0",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>(x := 5) &gt; 3</code> nima qiladi?",
+   "options": [
+    "x ni 3 qiladi",
+    "x ga 5 beradi va solishtiradi",
+    "Xato",
+    "Faqat solishtiradi"
+   ]
+  },
+  {
+   "q": "<code>2026 % 10</code> va <code>2026 // 10</code>?",
+   "options": [
+    "6 va 202.6",
+    "2 va 026",
+    "6 va 202",
+    "202 va 6"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi \"stop\" yozguncha so'rash uchun?",
+   "options": [
+    "for",
+    "if",
+    "match",
+    "while"
+   ]
+  }
+ ]
+}

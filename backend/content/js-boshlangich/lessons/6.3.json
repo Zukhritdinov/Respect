@@ -1,0 +1,56 @@
+{
+ "id": "6.3",
+ "topic": 6,
+ "title": "Ixtiyoriy massivlar",
+ "html": "<div class=\"theory\"><p>Ichki massivlarning uzunligi har xil bo'lishi, elementlar esa aralash (oddiy qiymat va massiv) bo'lishi mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Notekis massiv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, [<span class=\"n\">2</span>, <span class=\"n\">3</span>], [<span class=\"n\">4</span>, [<span class=\"n\">5</span>, <span class=\"n\">6</span>]]];\nconsole.log(arr[<span class=\"n\">0</span>]);        <span class=\"c\">// 1</span>\nconsole.log(arr[<span class=\"n\">1</span>][<span class=\"n\">1</span>]);     <span class=\"c\">// 3</span>\nconsole.log(arr[<span class=\"n\">2</span>][<span class=\"n\">1</span>][<span class=\"n\">0</span>]);  <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, [2, 3], [4, [5, 6]]];\\nconsole.log(arr[0]);        // 1\\nconsole.log(arr[1][1]);     // 3\\nconsole.log(arr[2][1][0]);  // 5&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>[[1, 2, 3], [4], [5, 6]]</code> massividagi har bir ichki massiv uzunligini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [[<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>], [<span class=\"n\">4</span>], [<span class=\"n\">5</span>, <span class=\"n\">6</span>]];\nconsole.log(arr[<span class=\"n\">0</span>].length);  <span class=\"c\">// 3</span>\nconsole.log(arr[<span class=\"n\">1</span>].length);  <span class=\"c\">// 1</span>\nconsole.log(arr[<span class=\"n\">2</span>].length);  <span class=\"c\">// 2</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [[1, 2, 3], [4], [5, 6]];\\nconsole.log(arr[0].length);  // 3\\nconsole.log(arr[1].length);  // 1\\nconsole.log(arr[2].length);  // 2&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichki massivlar uzunligi har xil bo'lishi mumkinmi?",
+   "options": [
+    "Faqat bo'sh bo'lsa",
+    "Ha",
+    "Yo'q, hammasi teng bo'lishi shart",
+    "Faqat satrlar bo'lsa"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1, [2, 3], [4, [5, 6]]];</code> — <code>arr[2][1][0]</code> nima?",
+   "options": [
+    "6",
+    "2",
+    "5",
+    "4"
+   ]
+  },
+  {
+   "q": "Shu massivda <code>arr[0]</code> nima?",
+   "options": [
+    "<code>[2, 3]</code>",
+    "<code>undefined</code>",
+    "<code>1</code>",
+    "<code>[1]</code>"
+   ]
+  },
+  {
+   "q": "<code>[[1,2,3],[4],[5,6]][1].length</code> nechaga teng?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "2"
+   ]
+  },
+  {
+   "q": "Bir massivda oddiy qiymat va massiv aralash turishi mumkinmi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat satr bilan",
+    "Faqat oxirida"
+   ]
+  }
+ ],
+ "source_n": 171
+}

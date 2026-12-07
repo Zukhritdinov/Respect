@@ -1,0 +1,62 @@
+{
+ "id": "57.1",
+ "topic": 57,
+ "title": "HTMLResponse, PlainTextResponse va response_class",
+ "html": "<p>56-mavzuda <code>Response</code> ni qo'lda qaytardik. Tez-tez uchraydigan formatlar uchun tayyor klasslar bor. Ularni ikki usulda ishlatish mumkin: javobni qaytarish yoki dekoratorda <code>response_class=</code> deb ko'rsatish. Ikkinchi usul yaxshiroq — <code>/docs</code> hujjatida to'g'ri tur ko'rinadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> HTMLResponse, PlainTextResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/sahifa\"</span>, response_class=HTMLResponse)\n<span class=\"k\">def</span> sahifa():\n    <span class=\"k\">return</span> <span class=\"s\">\"&lt;h1&gt;Respect School&lt;/h1&gt;&lt;p&gt;Xush kelibsiz!&lt;/p&gt;\"</span>\n\n\n@app.get(<span class=\"s\">\"/robots.txt\"</span>, response_class=PlainTextResponse)\n<span class=\"k\">def</span> robots():\n    <span class=\"k\">return</span> <span class=\"s\">\"User-agent: *\\nDisallow: /admin/\"</span>\n\n\n@app.get(<span class=\"s\">\"/qolda\"</span>)\n<span class=\"k\">def</span> qolda():\n    <span class=\"k\">return</span> HTMLResponse(<span class=\"s\">\"&lt;b&gt;qo'lda qaytarilgan&lt;/b&gt;\"</span>)\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/sahifa\"</span>, <span class=\"s\">\"/robots.txt\"</span>, <span class=\"s\">\"/qolda\"</span>]:\n    r = mijoz.get(yol)\n    <span class=\"t\">print</span>(yol, <span class=\"s\">\"|\"</span>, r.headers[<span class=\"s\">\"content-type\"</span>], <span class=\"s\">\"|\"</span>, r.text.replace(<span class=\"t\">chr</span>(10), <span class=\"s\">\" / \"</span>))\n\nyollar = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(yollar[<span class=\"s\">\"/sahifa\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>][<span class=\"s\">\"200\"</span>][<span class=\"s\">\"content\"</span>]))\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(yollar[<span class=\"s\">\"/qolda\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>][<span class=\"s\">\"200\"</span>][<span class=\"s\">\"content\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>@app.get(<span class=\"s\">\"/sahifa\"</span>, response_class=HTMLResponse)</code></td><td><code>response_class=HTMLResponse</code> — endpoint oddiy matn qaytaradi, FastAPI uni HTML javobiga o'raydi.</td></tr><tr><td>13</td><td><code>@app.get(<span class=\"s\">\"/robots.txt\"</span>, response_class=PlainTextResponse)</code></td><td><code>PlainTextResponse</code> — oddiy matn (<code>text/plain</code>), masalan <code>robots.txt</code> uchun.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> HTMLResponse(<span class=\"s\">\"&lt;b&gt;qo'lda qaytarilgan&lt;/b&gt;\"</span>)</code></td><td>Javob obyektini qaytarish ham ishlaydi, lekin hujjat bundan bexabar.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(yollar[<span class=\"s\">\"/sahifa\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>][<span class=\"s\">\"200\"</span>][<span class=\"s\">\"content\"</span>]))</code></td><td><code>response_class</code> bilan — hujjatda <code>text/html</code>.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(yollar[<span class=\"s\">\"/qolda\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>][<span class=\"s\">\"200\"</span>][<span class=\"s\">\"content\"</span>]))</code></td><td>Qo'lda qaytarilganda hujjat standart <code>application/json</code> deb o'ylaydi — noto'g'ri.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/sahifa | text/html; charset=utf-8 | &lt;h1&gt;Respect School&lt;/h1&gt;&lt;p&gt;Xush kelibsiz!&lt;/p&gt;\n/robots.txt | text/plain; charset=utf-8 | User-agent: * / Disallow: /admin/\n/qolda | text/html; charset=utf-8 | &lt;b&gt;qo'lda qaytarilgan&lt;/b&gt;\n['text/html']\n['application/json']</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> HTML'ga foydalanuvchi kiritgan matnni to'g'ridan-to'g'ri qo'ymang — bu XSS hujumiga yo'l ochadi. <code>html.escape(matn)</code> ishlating yoki Jinja2 shablonlaridan foydalaning (70-mavzu): ular avtomatik ekranlaydi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"57.1\"><div class=\"card\"><b>🧪 Simulyator — response class tanlang:</b> <select id=\"rc_c\" onchange=\"rcA()\"><option value=\"json\">JSONResponse (default)</option><option value=\"html\">HTMLResponse</option><option value=\"text\">PlainTextResponse</option><option value=\"none\">response_class'siz Response(content=...)</option></select>\n<pre id=\"rc_o\" style=\"min-height:170px\"></pre><div id=\"rc_v\" style=\"border:1px dashed #64748b;border-radius:8px;padding:8px;margin-top:6px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>response_class=HTMLResponse</code> / <code>PlainTextResponse</code> — endpoint matn qaytaradi, FastAPI o'raydi.</li><li><code>response_class</code> hujjatda to'g'ri turni ko'rsatadi; qo'lda qaytarish — yo'q.</li><li>Foydalanuvchi matnini HTML'ga ekranlab qo'ying.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "HTML javob uchun dekorator parametri? (<code>...=HTMLResponse</code>)"
+  },
+  {
+   "q": "Oddiy matn javob klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>response_class</code> ning qo'lda qaytarishdan afzalligi?",
+   "options": [
+    "Tezroq",
+    "Farqi yo'q",
+    "Xavfsizroq",
+    "Hujjatda to'g'ri tur ko'rinadi"
+   ]
+  },
+  {
+   "q": "<code>HTMLResponse</code> content-type?",
+   "options": [
+    "application/json",
+    "application/xml",
+    "text/plain",
+    "text/html"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi matnini HTML'ga qo'yish xavfi?",
+   "options": [
+    "SQL injection",
+    "DDoS",
+    "XSS",
+    "CORS"
+   ]
+  },
+  {
+   "q": "<code>robots.txt</code> uchun mos klass?",
+   "options": [
+    "JSONResponse",
+    "HTMLResponse",
+    "FileResponse",
+    "PlainTextResponse"
+   ]
+  },
+  {
+   "q": "Qo'lda HTMLResponse qaytarilsa hujjat?",
+   "options": [
+    "Xato",
+    "Ko'rsatmaydi",
+    "text/html",
+    "application/json deb o'ylaydi"
+   ]
+  }
+ ]
+}

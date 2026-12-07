@@ -1,0 +1,74 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "So'rov tanasi va Pydantic modeli",
+ "html": "<p>Hozirgacha mijoz serverga ma'lumotni faqat URL orqali berdi: path va query. Bu qisqa narsalar uchun qulay — id, filtr, sahifa raqami. Lekin yangi mahsulot qo'shishda nomi, narxi, tavsifi, rasmlari kabi ko'p ma'lumot yuboriladi. Ular URL'ga sig'maydi va u yerda turishi ham noto'g'ri.</p>\n<p>Bunday ma'lumot so'rovning <b>tanasida</b> (body) yuboriladi — odatda JSON ko'rinishida va odatda <code>POST</code>, <code>PUT</code> yoki <code>PATCH</code> metodlari bilan. Pochta tilida aytsak: URL — konvert ustidagi manzil, body — konvert ichidagi xat.</p>\n<p>FastAPI'da body qanday ko'rinishda bo'lishi kerakligini <b>Pydantic modeli</b> bilan tasvirlaymiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n    tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(mahsulot: Mahsulot):\n    <span class=\"k\">return</span> mahsulot</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel</code></td><td><code>BaseModel</code> — Pydantic'ning asosiy klassi. Undan meros olgan har bir klass \"ma'lumot qolipi\" bo'ladi.</td></tr><tr><td>7</td><td><code><span class=\"k\">class</span> Mahsulot(BaseModel):</code></td><td>Model — oddiy klass, maydonlar esa tur izohli klass atributlari (Python kursidagi dataclass'ga o'xshaydi).</td></tr><tr><td>8</td><td><code>nom: <span class=\"t\">str</span></code></td><td><code>nom</code> va <code>narx</code> — standart qiymati yo'q, demak <b>majburiy</b> maydonlar (query parametrlaridagi qoidaning o'zi).</td></tr><tr><td>10</td><td><code>tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span></code></td><td><code>tavsif</code> — ixtiyoriy: yuborilmasa <code>None</code> bo'ladi.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> yarat(mahsulot: Mahsulot):</code></td><td>Parametr turi — Pydantic modeli. FastAPI shundan bu parametrni body'dan o'qish kerakligini tushunadi.</td></tr><tr><td>15</td><td><code><span class=\"k\">return</span> mahsulot</code></td><td>Model obyektini to'g'ridan-to'g'ri qaytarish mumkin — FastAPI uni o'zi JSON'ga aylantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /mahsulotlar\n  body: {\"nom\": \"Olma\", \"narx\": 12000}\n← 200\n{\"nom\": \"Olma\", \"narx\": 12000.0, \"tavsif\": null}\n\n→ POST /mahsulotlar\n  body: {\"nom\": \"Anor\", \"narx\": \"15000\", \"tavsif\": \"Qizil, shirin\", \"rang\": \"qizil\"}\n← 200\n{\"nom\": \"Anor\", \"narx\": 15000.0, \"tavsif\": \"Qizil, shirin\"}</pre></details>\n<p>Ikki so'rovda Pydantic qilgan ishlarni sanab chiqamiz:</p>\n<ul><li><code>narx: 12000</code> (butun son) <code>float</code> ga o'girildi — javobda <code>12000.0</code>.</li><li><code>tavsif</code> yuborilmadi — standart qiymat <code>null</code> (<code>None</code>) qo'yildi.</li><li>Ikkinchi so'rovda <code>narx</code> matn (<code>\"15000\"</code>) bo'lib keldi, lekin son ko'rinishida bo'lgani uchun o'girildi.</li><li>Modelda yo'q <code>rang</code> maydoni jimgina tashlab yuborildi — javobda u yo'q.</li></ul>\n<div class=\"tip\"><b>📌 Eslatma:</b> Pydantic standart rejimda \"yumshoq\": <code>\"15000\"</code> ni songa o'giradi. Qat'iy tekshiruv (faqat haqiqiy son) va ortiqcha maydonlarni taqiqlash ham mumkin — bular 11-mavzuda (<code>Field</code>) va 82-mavzuda ko'riladi.</div>\n<p>Bundan tashqari FastAPI modelni <code>/docs</code> ga ham qo'shadi: endpoint'da namunaviy JSON va pastda <b>Schemas</b> bo'limida <code>Mahsulot</code> sxemasi paydo bo'ladi. Frontend dasturchi nima yuborish kerakligini o'sha yerdan ko'radi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"6.1\"><div class=\"card\"><b>🎬 Ma'lumot yo'li</b> <button class=\"b\" onclick=\"fl6()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f6\"><div class=\"st\">🧑‍💻 Mijoz<br><small>brauzer</small></div><span class=\"ar\">→</span><div class=\"st\">📦 Request body<br><small>{\"name\": \"Foo\"}</small></div><span class=\"ar\">→</span><div class=\"st\">⚡ FastAPI<br><small>o'qiydi, tekshiradi</small></div><span class=\"ar\">→</span><div class=\"st\">📨 Response body<br><small>JSON javob</small></div><span class=\"ar\">→</span><div class=\"st\">🧑‍💻 Mijoz</div></div></div>\n<div class=\"card\"><b>🧪 Qaysi metod bilan body yuboriladi?</b>\n<div class=\"chips\"><span onclick=\"bm1(0)\">POST</span><span onclick=\"bm1(1)\">PUT</span><span onclick=\"bm1(2)\">DELETE</span><span onclick=\"bm1(3)\">PATCH</span><span onclick=\"bm1(4)\">GET</span></div>\n<div class=\"tip\" id=\"bm1r\" style=\"margin-top:8px;min-height:60px\">👆 Metodni tanlang</div></div></div>\n<div data-sim=\"6.2\"><div class=\"card\"><b>🧪 JSON \"object\" yig'ing:</b> qaysi maydonlarni yuboramiz?<br>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_name\" checked onchange=\"mdl()\"> name <small>(majburiy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_desc\" checked onchange=\"mdl()\"> description <small>(ixtiyoriy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_price\" checked onchange=\"mdl()\"> price <small>(majburiy)</small></label>\n<label style=\"display:inline-block;margin:4px 10px 4px 0\"><input type=\"checkbox\" id=\"m_tax\" checked onchange=\"mdl()\"> tax <small>(ixtiyoriy)</small></label>\n<pre id=\"mo\" style=\"min-height:110px\"></pre><div class=\"fb\" id=\"mv\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ko'p yoki murakkab ma'lumot URL'da emas, so'rov tanasida (body) JSON bo'lib yuboriladi.</li><li>Body qolipi — <code>BaseModel</code> dan meros olgan klass; standart qiymatsiz maydonlar majburiy.</li><li>Parametr turi model bo'lsa, FastAPI uni body'dan o'qiydi, o'giradi va tekshiradi.</li><li>Modelda yo'q maydonlar standart rejimda tashlab yuboriladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic modeli qaysi klassdan meros oladi?"
+  },
+  {
+   "q": "Body odatda qaysi formatda yuboriladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    x: <span class=\"t\">int</span>\n    y: <span class=\"t\">int</span> = 5\napp = FastAPI()\n@app.post(<span class=\"s\">\"/m\"</span>)\n<span class=\"k\">def</span> f(m: M): <span class=\"k\">return</span> m.x + m.y\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/m\"</span>, json={<span class=\"s\">\"x\"</span>: 2}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Yangi foydalanuvchini ro'yxatdan o'tkazish ma'lumotlari qayerda yuborilishi kerak?",
+   "options": [
+    "Query satrida",
+    "So'rov tanasida (body)",
+    "Path'da",
+    "Cookie'da"
+   ]
+  },
+  {
+   "q": "FastAPI parametr body'dan o'qilishini qanday biladi?",
+   "options": [
+    "Metod POST bo'lgani uchun",
+    "Nomi <code>body</code> bo'lgani uchun",
+    "Path'da yo'qligi uchun",
+    "Parametr turi Pydantic modeli bo'lgani uchun"
+   ]
+  },
+  {
+   "q": "<code>narx: float</code> maydoniga <code>12000</code> yuborilsa, javobda?",
+   "options": [
+    "12000.0",
+    "\"12000\"",
+    "422",
+    "12000"
+   ]
+  },
+  {
+   "q": "Modelda yo'q maydon yuborilsa (standart rejimda)?",
+   "options": [
+    "422",
+    "500",
+    "Modelga qo'shiladi",
+    "Jimgina tashlab yuboriladi"
+   ]
+  },
+  {
+   "q": "<code>tavsif: str | None = None</code> maydoni yuborilmasa?",
+   "options": [
+    "422",
+    "\"\" bo'ladi",
+    "None bo'ladi",
+    "Maydon yo'qoladi"
+   ]
+  },
+  {
+   "q": "Modelning sxemasi <code>/docs</code> da qayerda ko'rinadi?",
+   "options": [
+    "Hech qayerda",
+    "Schemas bo'limida va endpoint namunasida",
+    "Faqat terminalda",
+    "Faqat /redoc da"
+   ]
+  }
+ ]
+}

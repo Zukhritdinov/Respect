@@ -1,0 +1,86 @@
+{
+ "id": "9.2",
+ "topic": 9,
+ "title": "Unpacking — qiymatlarni ajratib olish",
+ "html": "<p><b>Unpacking</b> — ketma-ketlikdagi qiymatlarni bir qatorda alohida nomlarga tarqatish.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Uchta narsa solingan paketni ochib, har birini o'z joyiga qo'yasiz: sut — muzlatgichga, non — savatga, tuz — javonga.</div>\n<pre>sana = (7, 11, 2026)\nkun, oy, yil = sana\n<span class=\"t\">print</span>(<span class=\"s\">f\"{yil}-yil, {oy}-oy, {kun}-kun\"</span>)\na, b = <span class=\"s\">\"ok\"</span>\nx, y = [10, 20]\n<span class=\"t\">print</span>(a, b, x + y)\nx, y = y, x\n<span class=\"t\">print</span>(x, y)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>kun, oy, yil = sana</code></td><td>Chapda nechta nom bo'lsa, o'ngda shuncha qiymat bo'lishi kerak.</td></tr><tr><td>4</td><td><code>a, b = <span class=\"s\">\"ok\"</span></code></td><td>Istalgan ketma-ketlik ochiladi: satr, ro'yxat, <code>range</code>...</td></tr><tr><td>7</td><td><code>x, y = y, x</code></td><td>Almashtirish: avval o'ng tomonda <code>(20, 10)</code> tuple yasaladi, keyin nomlarga tarqatiladi. Uchinchi o'zgaruvchi kerak emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2026-yil, 11-oy, 7-kun\no k 30\n20 10</pre></details>\n<p class=\"ex-title\">🧪 Soni mos kelmasa</p>\n<pre>kun, oy = (7, 11, 2026)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>kun, oy = (7, 11, 2026)</code></td><td>Uch qiymat, ikki nom. Python qaysi birini tashlashni bilmaydi — xato.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nValueError: too many values to unpack (expected 2, got 3)</pre></details>\n<h2>Yulduzcha — \"qolganlari\"</h2>\n<pre>ballar = [95, 88, 76, 64]\nbirinchi, *qolgan = ballar\n*boshi, oxirgi = ballar\nbosh, *orta, oxir = ballar\n<span class=\"t\">print</span>(birinchi, qolgan)\n<span class=\"t\">print</span>(boshi, oxirgi)\n<span class=\"t\">print</span>(orta)\nyolgiz, *bosh_royxat = [7]\n<span class=\"t\">print</span>(yolgiz, bosh_royxat)\nism, _, yosh = (<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Toshkent\"</span>, 15)\n<span class=\"t\">print</span>(ism, yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>birinchi, *qolgan = ballar</code></td><td><code>*qolgan</code> — ortganlarining hammasini <b>ro'yxat</b> qilib oladi.</td></tr><tr><td>4</td><td><code>bosh, *orta, oxir = ballar</code></td><td>Yulduzcha o'rtada ham bo'lishi mumkin, lekin bitta qatorda faqat bitta.</td></tr><tr><td>8</td><td><code>yolgiz, *bosh_royxat = [7]</code></td><td>Qolgani bo'lmasa — bo'sh ro'yxat, xato emas.</td></tr><tr><td>10</td><td><code>ism, _, yosh = (<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Toshkent\"</span>, 15)</code></td><td>Kerak bo'lmagan qiymatga <code>_</code> nomi beriladi — \"buni ishlatmayman\" degan kelishuv.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">95 [88, 76, 64]\n[95, 88, 76] 64\n[88, 76]\n7 []\nAli 15</pre></details>\n<h2>Sikllarda va ichma-ich</h2>\n<p><code>enumerate</code> va <code>zip</code> (7.4) har qadamda tuple beradi, biz esa uni darrov ochar edik. Ichma-ich tuzilmani ham shunday ochish mumkin:</p>\n<pre>talabalar = [(<span class=\"s\">\"Ali\"</span>, 85), (<span class=\"s\">\"Lola\"</span>, 92)]\n<span class=\"k\">for</span> ism, ball <span class=\"k\">in</span> talabalar:\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{ism:&lt;6}{ball}\"</span>)\n<span class=\"k\">for</span> raqam, (ism, ball) <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(talabalar, start=1):\n    <span class=\"t\">print</span>(raqam, ism, ball)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> ism, ball <span class=\"k\">in</span> talabalar:</code></td><td>Har element — juftlik, uni ikki nomga ochamiz.</td></tr><tr><td>4</td><td><code><span class=\"k\">for</span> raqam, (ism, ball) <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(talabalar, start=1):</code></td><td><code>enumerate</code> beradigani <code>(1, (\"Ali\", 85))</code>. Shakli qanday bo'lsa, chap tomonni ham <b>shunday</b> yozamiz — ichki qavs shart.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali   85\nLola  92\n1 Ali 85\n2 Lola 92</pre></details>\n<h2>Bir nechta natija</h2>\n<pre>butun, qoldiq = <span class=\"t\">divmod</span>(17, 5)\n<span class=\"t\">print</span>(butun, qoldiq)\nboshi, *_, oxiri = <span class=\"s\">\"Samarqand\"</span>\n<span class=\"t\">print</span>(boshi, oxiri)\njuft = [*<span class=\"t\">range</span>(3), *<span class=\"s\">\"ab\"</span>]\n<span class=\"t\">print</span>(juft)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>butun, qoldiq = <span class=\"t\">divmod</span>(17, 5)</code></td><td><code>divmod</code> ikki natijani tuple qilib qaytaradi: bo'linma va qoldiq. O'z funksiyalaringiz ham shunday qila oladi (13-mavzu).</td></tr><tr><td>3</td><td><code>boshi, *_, oxiri = <span class=\"s\">\"Samarqand\"</span></code></td><td><code>*_</code> — o'rtadagilari kerak emas.</td></tr><tr><td>5</td><td><code>juft = [*<span class=\"t\">range</span>(3), *<span class=\"s\">\"ab\"</span>]</code></td><td>Yulduzcha <b>o'ng</b> tomonda teskari ish qiladi: ketma-ketlikni ochib, yangi ro'yxatga soladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3 2\nS d\n[0, 1, 2, 'a', 'b']</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>a, b = juftlik</code> — soni teng bo'lishi shart, aks holda <code>ValueError</code>.</li><li><code>*qolgan</code> — ortganlari ro'yxat bo'lib tushadi.</li><li><code>x, y = y, x</code> — almashtirish.</li><li>Ichma-ich shaklni chapda ham xuddi shunday yozing.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a, *b = [1, 2, 3]\n<span class=\"t\">print</span>(b)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x, y = 1, 2\nx, y = y, x\n<span class=\"t\">print</span>(x, y)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a, b, *c = <span class=\"s\">\"ok\"</span>\n<span class=\"t\">print</span>(c)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">(a, b), c = (1, 2), 3\n<span class=\"t\">print</span>(a + b + c)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>a, b = [1, 2, 3]</code>?",
+   "options": [
+    "ValueError",
+    "a=1, b=2",
+    "a=1, b=[2, 3]",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>a, *b = [1]</code> da <code>b</code>?",
+   "options": [
+    "[]",
+    "None",
+    "Xato",
+    "[1]"
+   ]
+  },
+  {
+   "q": "<code>*a, *b = [1, 2]</code>?",
+   "options": [
+    "a=[1], b=[2]",
+    "Ishlaydi",
+    "SyntaxError",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>a, b = b, a</code> nima qiladi?",
+   "options": [
+    "Ikkalasi b bo'ladi",
+    "Qiymatlarni almashtiradi",
+    "Hech narsa",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>_</code> nomi odatda?",
+   "options": [
+    "Xato",
+    "Global",
+    "Maxfiy",
+    "Kerak bo'lmagan qiymat"
+   ]
+  },
+  {
+   "q": "<code>[*\"ab\", 1]</code>?",
+   "options": [
+    "['*ab', 1]",
+    "['a', 'b', 1]",
+    "['ab', 1]",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>for i, (a, b) in enumerate(juftlar)</code> da ichki qavs?",
+   "options": [
+    "Shart",
+    "Xato",
+    "Ixtiyoriy",
+    "Faqat tuple'da"
+   ]
+  }
+ ]
+}

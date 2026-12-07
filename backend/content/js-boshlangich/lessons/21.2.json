@@ -1,0 +1,56 @@
+{
+ "id": "21.2",
+ "topic": 21,
+ "title": "Atributni o'rnatish (setAttribute)",
+ "html": "<div class=\"theory\">\n<p><code>elem.setAttribute('nomi', 'qiymati')</code> atributga qiymat yozadi. Atribut bo'lmasa, uni <b>yaratadi</b>. Bor bo'lsa, eski qiymatni <b>almashtiradi</b>.</p>\n<ul>\n  <li><b>1-parametr:</b> atribut nomi (HTML dagidek, masalan <code>'class'</code>);</li>\n  <li><b>2-parametr:</b> yangi qiymat (satrga aylantiriladi).</li>\n</ul></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Atribut yaratish va o'zgartirish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.valid</span><span class=\"k\"> </span>{ <span class=\"t\">outline</span>: 2px solid #16a34a; }   <span class=\"c\">/* yashil ramka */</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nelem.setAttribute(<span class=\"s\">'value'</span>, <span class=\"s\">'salom'</span>);        <span class=\"c\">// value atributi yaratildi</span>\nelem.setAttribute(<span class=\"s\">'class'</span>, <span class=\"s\">'valid'</span>);        <span class=\"c\">// class atributi — CSS ishlaydi</span>\nelem.setAttribute(<span class=\"s\">'placeholder'</span>, <span class=\"s\">'yozing'</span>); <span class=\"c\">// istalgan atribut</span>\n\nconsole.log(elem.outerHTML); <span class=\"c\">// elementning to'liq HTML kodi — yangi atributlar bilan</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot;&gt;&quot;, &quot;css&quot;: &quot;.valid { outline: 2px solid #16a34a; }   /* yashil ramka */&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nelem.setAttribute(&#x27;value&#x27;, &#x27;salom&#x27;);        // value atributi yaratildi\\nelem.setAttribute(&#x27;class&#x27;, &#x27;valid&#x27;);        // class atributi — CSS ishlaydi\\nelem.setAttribute(&#x27;placeholder&#x27;, &#x27;yozing&#x27;); // istalgan atribut\\n\\nconsole.log(elem.outerHTML); // elementning to&#x27;liq HTML kodi — yangi atributlar bilan&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>&lt;input id=\"elem\"&gt;</code> elementi berilgan. Uning <code>value</code> atributiga <code>'text'</code> yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nelem.setAttribute(<span class=\"s\">'value'</span>, <span class=\"s\">'text'</span>); <span class=\"c\">// nom, qiymat</span>\nconsole.log(elem.outerHTML);        <span class=\"c\">// &lt;input id=\"elem\" value=\"text\"&gt;</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nelem.setAttribute(&#x27;value&#x27;, &#x27;text&#x27;); // nom, qiymat\\nconsole.log(elem.outerHTML);        // &lt;input id=\\&quot;elem\\&quot; value=\\&quot;text\\&quot;&gt;&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>&lt;input id=\"elem\"&gt;</code> elementi berilgan. Uning <code>class</code> atributiga <code>'valid'</code> yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"c\">/* natija ko'rinib turishi uchun */</span>\n<span class=\"k\">.valid</span><span class=\"k\"> </span>{\n  <span class=\"t\">outline</span>: 2px solid #16a34a;   <span class=\"c\">/* yashil ramka */</span>\n  <span class=\"t\">background</span>: #dcfce7;          <span class=\"c\">/* och yashil fon */</span>\n}</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nelem.setAttribute(<span class=\"s\">'class'</span>, <span class=\"s\">'valid'</span>); <span class=\"c\">// input \"valid\" klassini oldi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot;&gt;&quot;, &quot;css&quot;: &quot;/* natija ko&#x27;rinib turishi uchun */\\n.valid {\\n  outline: 2px solid #16a34a;   /* yashil ramka */\\n  background: #dcfce7;          /* och yashil fon */\\n}&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nelem.setAttribute(&#x27;class&#x27;, &#x27;valid&#x27;); // input \\&quot;valid\\&quot; klassini oldi&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>setAttribute('nomi', 'qiymat')</code> atribut yo'q bo'lsa?",
+   "options": [
+    "null qaytaradi",
+    "Hech narsa",
+    "Xato",
+    "Yaratadi"
+   ]
+  },
+  {
+   "q": "Atribut bor bo'lsa setAttribute?",
+   "options": [
+    "O'chiradi",
+    "Qo'shib qo'yadi",
+    "Xato",
+    "Qiymatini almashtiradi"
+   ]
+  },
+  {
+   "q": "<code>elem.setAttribute('class', 'valid')</code> nima qiladi?",
+   "options": [
+    "Xato",
+    "Hech narsa",
+    "class atributini 'valid' ga o'rnatadi (eski klasslar o'chadi)",
+    "Klass qo'shadi"
+   ]
+  },
+  {
+   "q": "Ikkinchi parametr son bo'lsa?",
+   "options": [
+    "E'tiborsiz qoladi",
+    "null bo'ladi",
+    "Xato",
+    "Satrga aylantiriladi"
+   ]
+  },
+  {
+   "q": "Istalgan atributni o'rnatsa bo'ladimi (masalan placeholder)?",
+   "options": [
+    "Faqat class",
+    "Yo'q",
+    "Faqat id",
+    "Ha"
+   ]
+  }
+ ],
+ "source_n": 368
+}

@@ -1,0 +1,74 @@
+{
+ "id": "24.2",
+ "topic": 24,
+ "title": "Amaliy: to'lov tizimi va Protocol",
+ "html": "<p>Do'kon pulni turli yo'l bilan oladi: naqd, karta, bo'lib to'lash. Do'kon kodi <b>qaysi biri</b> ekanini bilmasin — faqat shartnomani bilsin:</p>\n<pre><span class=\"k\">from</span> abc <span class=\"k\">import</span> ABC, abstractmethod\n\n\n<span class=\"k\">class</span> Tolov(ABC):\n    komissiya = 0\n\n    <span class=\"k\">def</span> tola(self, summa):\n        <span class=\"k\">if</span> summa &lt;= 0:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"summa musbat bo'lsin\"</span>)\n        jami = summa + summa * self.komissiya // 100\n        self._otkaz(jami)\n        <span class=\"k\">return</span> <span class=\"s\">f\"{type(self).__name__}: {jami:,} so'm\"</span>\n\n    @abstractmethod\n    <span class=\"k\">def</span> _otkaz(self, jami): ...\n\n\n<span class=\"k\">class</span> Naqd(Tolov):\n    <span class=\"k\">def</span> _otkaz(self, jami):\n        <span class=\"k\">pass</span>\n\n\n<span class=\"k\">class</span> Karta(Tolov):\n    komissiya = 1\n\n    <span class=\"k\">def</span> __init__(self, balans):\n        self.balans = balans\n\n    <span class=\"k\">def</span> _otkaz(self, jami):\n        <span class=\"k\">if</span> jami &gt; self.balans:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"kartada mablag' yetmaydi\"</span>)\n        self.balans -= jami\n\n\n<span class=\"k\">def</span> sotib_ol(tolov: Tolov, summa):\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> tolov.tola(summa)\n    <span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> x:\n        <span class=\"k\">return</span> <span class=\"s\">f\"rad etildi: {x}\"</span>\n\n\nkarta = Karta(50_000)\n<span class=\"k\">for</span> t, s <span class=\"k\">in</span> [(Naqd(), 20_000), (karta, 40_000), (karta, 40_000), (Naqd(), 0)]:\n    <span class=\"t\">print</span>(sotib_ol(t, s))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> tola(self, summa):</code></td><td><b>Qolip metod</b>: umumiy qadamlar (tekshirish, komissiya) bir joyda.</td></tr><tr><td>11</td><td><code>self._otkaz(jami)</code></td><td>O'zgaradigan qadam — bolaniki.</td></tr><tr><td>34</td><td><code></code></td><td>Do'kon faqat <code>Tolov</code> ni biladi. Yangi usul qo'shilsa, bu funksiya o'zgarmaydi.</td></tr><tr><td>43</td><td><code><span class=\"k\">for</span> t, s <span class=\"k\">in</span> [(Naqd(), 20_000), (karta, 40_000), (karta, 40_000), (Naqd(), 0)]:</code></td><td>Ikkinchi karta to'lovida mablag' yetmadi — qoida har bolaning o'zida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Naqd: 20,000 so'm\nKarta: 40,400 so'm\nrad etildi: kartada mablag' yetmaydi\nrad etildi: summa musbat bo'lsin</pre></details>\n<h2>Abstraksiya va polimorfizm</h2>\n<table><thead><tr><th></th><th>Abstraksiya</th><th>Polimorfizm</th></tr></thead><tbody><tr><td>Savol</td><td>Nima qila olishi <b>shart</b>?</td><td>Kim qanday bajaradi?</td></tr><tr><td>Vosita</td><td><code>ABC</code>, <code>@abstractmethod</code></td><td>Metodni qayta yozish</td></tr><tr><td>Bu misolda</td><td><code>Tolov</code> shartnomasi</td><td><code>Naqd</code>, <code>Karta</code> bajarishi</td></tr></tbody></table>\n<h2>Protocol — merossiz shartnoma</h2>\n<p>Boshqa birov yozgan klass sizning <code>Tolov</code> ingizdan meros olmagan bo'lishi mumkin. <code>Protocol</code> — \"shunday metodi bo'lsa bas\" (duck typing'ning rasmiy ko'rinishi):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Protocol, runtime_checkable\n\n\n@runtime_checkable\n<span class=\"k\">class</span> Yuboruvchi(Protocol):\n    <span class=\"k\">def</span> yubor(self, matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">bool</span>: ...\n\n\n<span class=\"k\">class</span> Sms:\n    <span class=\"k\">def</span> yubor(self, matn):\n        <span class=\"k\">return</span> <span class=\"k\">True</span>\n\n\n<span class=\"k\">class</span> Kaptar:\n    <span class=\"k\">def</span> uch(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"uchdi\"</span>\n\n\n<span class=\"k\">def</span> xabar(y: Yuboruvchi, matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">bool</span>:\n    <span class=\"k\">return</span> y.yubor(matn)\n\n\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(Sms(), Yuboruvchi), <span class=\"t\">isinstance</span>(Kaptar(), Yuboruvchi))\n<span class=\"t\">print</span>(xabar(Sms(), <span class=\"s\">\"salom\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>@runtime_checkable</code></td><td><code>isinstance</code> bilan tekshirish mumkin bo'lsin (faqat metod <b>nomi</b> borligini ko'radi).</td></tr><tr><td>9</td><td><code><span class=\"k\">class</span> Sms:</code></td><td>Hech kimdan meros olmadi, lekin shakli mos.</td></tr><tr><td>19</td><td><code><span class=\"k\">def</span> xabar(y: Yuboruvchi, matn: <span class=\"t\">str</span>) -&gt; <span class=\"t\">bool</span>:</code></td><td>mypy va muharrir <code>Kaptar</code> berilsa, oldindan ogohlantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True False\nTrue</pre></details>\n<table><thead><tr><th>Vaziyat</th><th>Tanlov</th></tr></thead><tbody><tr><td>O'z klasslaringiz, umumiy kod bor</td><td><code>ABC</code></td></tr><tr><td>Begona klasslar, faqat shakl muhim</td><td><code>Protocol</code></td></tr><tr><td>Kichik dastur</td><td>Oddiy duck typing</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Qolip metod: umumiy qadamlar otada, o'zgaradigani bolada.</li><li>Foydalanuvchi kod faqat shartnomani biladi.</li><li><code>Protocol</code> — merossiz shartnoma.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Merossiz shartnoma klassi (<code>typing</code> dan)?"
+  },
+  {
+   "q": "<code>isinstance</code> bilan Protocol'ni tekshirish dekoratori?"
+  },
+  {
+   "q": "Umumiy qadamlarni otada, o'zgaradiganini bolada qoldiradigan metod nima deyiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Tolov.tola</code> nima?",
+   "options": [
+    "Abstrakt metod",
+    "Statik metod",
+    "Mixin",
+    "Qolip metod"
+   ]
+  },
+  {
+   "q": "Yangi to'lov usuli qo'shilsa <code>sotib_ol</code>?",
+   "options": [
+    "O'zgarmaydi",
+    "Qayta yoziladi",
+    "Xato beradi",
+    "O'chiriladi"
+   ]
+  },
+  {
+   "q": "Protocol uchun meros kerakmi?",
+   "options": [
+    "Faqat object",
+    "Faqat ABC",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "runtime_checkable nimani tekshiradi?",
+   "options": [
+    "Tezlikni",
+    "Natijani",
+    "Parametr turlarini",
+    "Metod borligini"
+   ]
+  },
+  {
+   "q": "ABC qachon yaxshi?",
+   "options": [
+    "Har doim",
+    "O'z klasslaringizda umumiy kod bo'lsa",
+    "Hech qachon",
+    "Begona klasslarda"
+   ]
+  },
+  {
+   "q": "Abstraksiya savoli?",
+   "options": [
+    "Nima qila olishi shart?",
+    "Qayerda?",
+    "Kim bajaradi?",
+    "Qachon?"
+   ]
+  }
+ ]
+}

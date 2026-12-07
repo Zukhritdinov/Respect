@@ -1,0 +1,62 @@
+{
+ "id": "22.2",
+ "topic": 22,
+ "title": "Forma qiymatlari: turlar, checkbox va ro'yxat",
+ "html": "<p>Forma maydonlari ham URL kabi doim <b>matn</b> bo'lib keladi, va FastAPI ularni tur izohi bo'yicha o'giradi. HTML formalardagi ba'zi elementlarning o'ziga xos xulqi bor:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/sorovnoma\"</span>)\n<span class=\"k\">def</span> sorovnoma(\n    yosh: Annotated[<span class=\"t\">int</span>, Form(ge=7, le=100)],\n    obuna: Annotated[<span class=\"t\">bool</span>, Form()] = <span class=\"k\">False</span>,\n    fanlar: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Form()] = [],\n):\n    <span class=\"k\">return</span> {<span class=\"s\">\"yosh\"</span>: yosh, <span class=\"s\">\"obuna\"</span>: obuna, <span class=\"s\">\"fanlar\"</span>: fanlar}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>yosh: Annotated[<span class=\"t\">int</span>, Form(ge=7, le=100)],</code></td><td>Forma qiymati matn <code>\"15\"</code> — u <code>int</code> ga o'giriladi va 7–100 chegarasida tekshiriladi.</td></tr><tr><td>11</td><td><code>obuna: Annotated[<span class=\"t\">bool</span>, Form()] = <span class=\"k\">False</span>,</code></td><td>HTML checkbox belgilansa <code>on</code> yuboradi (5.2-darsdagi bool qoidasi bo'yicha <code>True</code>), belgilanmasa — <b>umuman hech narsa</b> yubormaydi. Shuning uchun standart qiymat <code>False</code> muhim.</td></tr><tr><td>12</td><td><code>fanlar: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Form()] = [],</code></td><td>Bir xil nomli bir nechta maydon (masalan, <code>&lt;select multiple&gt;</code> yoki bir nechta checkbox) ro'yxatga yig'iladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /sorovnoma\n  forma: yosh=15, obuna=on, fanlar=['matematika', 'fizika']\n← 200\n{\"yosh\": 15, \"obuna\": true, \"fanlar\": [\"matematika\", \"fizika\"]}\n\n→ POST /sorovnoma\n  forma: yosh=15\n← 200\n{\"yosh\": 15, \"obuna\": false, \"fanlar\": []}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ikkinchi so'rov HTML formaning odatiy xulqini ko'rsatadi: belgilanmagan checkbox va tanlanmagan variantlar so'rovda umuman bo'lmaydi. Standart qiymatsiz bo'lsa — 422 olardingiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"22.2\"><div class=\"card\"><b>🧪 Simulyator:</b> ro'yxatdan o'tish formasi\n<input id=\"f2e\" value=\"ali@example.com\" oninput=\"fm2()\" placeholder=\"email\"> <input id=\"f2u\" value=\"ali\" oninput=\"fm2()\" placeholder=\"username (3-20)\"> <input id=\"f2p\" value=\"secret1\" oninput=\"fm2()\" placeholder=\"parol (min 6)\">\n<label><input type=\"checkbox\" id=\"f2a\" onchange=\"fm2()\"> agree (checkbox)</label> <label><input type=\"checkbox\" id=\"f2s\" checked onchange=\"fm2()\"> agree maydoni yuborilsin</label>\n<pre id=\"f2o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Forma qiymatlari matn; tur izohi o'giradi va chegaralar tekshiriladi.</li><li>Checkbox belgilanmasa hech narsa yubormaydi — <code>bool</code> maydonga <code>= False</code> bering.</li><li>Takroriy maydonlar: <code>Annotated[list[str], Form()] = []</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "HTML checkbox belgilanganda standart holatda qanday qiymat yuboradi?"
+  },
+  {
+   "q": "Belgilanmagan checkbox so'rovda nima yuboradi? (bir so'z)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>obuna: Annotated[bool, Form()]</code> (standart qiymatsiz), checkbox belgilanmagan?",
+   "options": [
+    "None",
+    "422 — maydon kelmadi",
+    "True",
+    "False"
+   ]
+  },
+  {
+   "q": "Forma qiymati <code>\"15\"</code> va tur <code>int</code>?",
+   "options": [
+    "15 ga o'giriladi",
+    "Matn qoladi",
+    "422",
+    "0"
+   ]
+  },
+  {
+   "q": "Bir nechta tanlangan variant (<code>fanlar</code>)?",
+   "options": [
+    "<code>list[str]</code> bilan ro'yxatga yig'iladi",
+    "Faqat birinchisi",
+    "Faqat oxirgisi",
+    "422"
+   ]
+  },
+  {
+   "q": "Checkbox <code>on</code> qiymati bool sifatida?",
+   "options": [
+    "\"on\"",
+    "422",
+    "False",
+    "True"
+   ]
+  },
+  {
+   "q": "Forma maydonlariga chegara qo'yish mumkinmi?",
+   "options": [
+    "Faqat matnga",
+    "Faqat Field bilan",
+    "Yo'q",
+    "Ha, <code>Form(ge=..., le=...)</code>"
+   ]
+  }
+ ]
+}

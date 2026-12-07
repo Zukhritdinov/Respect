@@ -1,0 +1,56 @@
+{
+ "id": "7.13",
+ "topic": 7,
+ "title": "Massivni kesish: splice",
+ "html": "<div class=\"theory\"><p><code>arr.splice(start, count, ...yangi)</code> — <code>start</code> dan <code>count</code> ta elementni o'chiradi va o'rniga yangilarini qo'yadi. <b>Asl massivni o'zgartiradi</b>, o'chirilganlarni qaytaradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. O'chirish va qo'shish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\narr.splice(<span class=\"n\">1</span>, <span class=\"n\">2</span>);              <span class=\"c\">// 2 va 3 o'chdi</span>\nconsole.log(arr);              <span class=\"c\">// [1, 4, 5]</span>\narr.splice(<span class=\"n\">1</span>, <span class=\"n\">0</span>, <span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>);    <span class=\"c\">// hech narsa o'chirmay qo'shamiz</span>\nconsole.log(arr);              <span class=\"c\">// [1, 'a', 'b', 4, 5]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\narr.splice(1, 2);              // 2 va 3 o&#x27;chdi\\nconsole.log(arr);              // [1, 4, 5]\\narr.splice(1, 0, &#x27;a&#x27;, &#x27;b&#x27;);    // hech narsa o&#x27;chirmay qo&#x27;shamiz\\nconsole.log(arr);              // [1, &#x27;a&#x27;, &#x27;b&#x27;, 4, 5]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>[1, 2, 3, 4, 5]</code> massivini <code>splice</code> bilan <code>[1, 'a', 'b', 2, 3, 4, 'c', 5, 'e']</code> ga aylantiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\narr.splice(<span class=\"n\">1</span>, <span class=\"n\">0</span>, <span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>);   <span class=\"c\">// [1, a, b, 2, 3, 4, 5]</span>\narr.splice(<span class=\"n\">6</span>, <span class=\"n\">0</span>, <span class=\"s\">'c'</span>);        <span class=\"c\">// [1, a, b, 2, 3, 4, c, 5]</span>\narr.push(<span class=\"s\">'e'</span>);\nconsole.log(arr);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\narr.splice(1, 0, &#x27;a&#x27;, &#x27;b&#x27;);   // [1, a, b, 2, 3, 4, 5]\\narr.splice(6, 0, &#x27;c&#x27;);        // [1, a, b, 2, 3, 4, c, 5]\\narr.push(&#x27;e&#x27;);\\nconsole.log(arr);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>splice</code> asl massivni o'zgartiradimi?",
+   "options": [
+    "Yo'q",
+    "Faqat qo'shganda",
+    "Faqat o'chirganda",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>let a = [1,2,3,4,5]; a.splice(1, 2);</code> — <code>a</code>?",
+   "options": [
+    "<code>[1, 4, 5]</code>",
+    "<code>[1, 2, 5]</code>",
+    "<code>[2, 3]</code>",
+    "<code>[3, 4, 5]</code>"
+   ]
+  },
+  {
+   "q": "Shu chaqiruv nima qaytaradi?",
+   "options": [
+    "<code>[1, 4, 5]</code>",
+    "2",
+    "<code>[2, 3]</code>",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "Hech narsa o'chirmay qo'shish?",
+   "options": [
+    "<code>arr.splice(1, 0, 'a')</code>",
+    "<code>arr.slice(1, 0, 'a')</code>",
+    "<code>arr.splice('a', 1)</code>",
+    "<code>arr.splice(1, 1, 'a')</code>"
+   ]
+  },
+  {
+   "q": "<code>let a = [1, 2, 3]; a.splice(1, 1, 'x');</code> — <code>a</code>?",
+   "options": [
+    "<code>[1, 'x', 2, 3]</code>",
+    "<code>['x', 2, 3]</code>",
+    "<code>[1, 'x', 3]</code>",
+    "<code>[1, 2, 'x']</code>"
+   ]
+  }
+ ],
+ "source_n": 197
+}

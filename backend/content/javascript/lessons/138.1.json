@@ -1,0 +1,74 @@
+{
+ "id": "138.1",
+ "topic": 138,
+ "title": "Hisoblash masalalari",
+ "html": "<p>Bu mavzu \"JavaScript Amaliy Mashqlar\" to'plamidagi <b>daraja-daraja</b> masalalar g'oyasiga tayanadi. Yechishdan oldin har safar uch savolga javob bering: nima <b>berilgan</b>? nima <b>kerak</b>? qaysi <b>amal</b> olib boradi?</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oshpaz avval masalliqni stolga qo'yadi, keyin retseptni o'qiydi, oxirida pishiradi. Masalada ham: berilgan → kerak → amal.</div>\n<h2>1. Qutilarga joylash</h2>\n<pre><span class=\"k\">const</span> olma = 47;\n<span class=\"k\">const</span> sigimi = 6;\n\n<span class=\"k\">const</span> qutilar = <span class=\"t\">Math</span>.floor(olma / sigimi);\n<span class=\"k\">const</span> ortgan = olma % sigimi;\n<span class=\"t\">console</span>.log(qutilar, ortgan, qutilar * sigimi + ortgan === olma);\n\n<span class=\"k\">const</span> kerakliQuti = <span class=\"t\">Math</span>.ceil(olma / sigimi);\n<span class=\"t\">console</span>.log(kerakliQuti);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> qutilar = <span class=\"t\">Math</span>.floor(olma / sigimi);</code></td><td>To'liq qutilar — bo'linmaning butun qismi (pastga yaxlitlash).</td></tr><tr><td>5</td><td><code><span class=\"k\">const</span> ortgan = olma % sigimi;</code></td><td><code>%</code> — bo'lishdan ortgani.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(qutilar, ortgan, qutilar * sigimi + ortgan === olma);</code></td><td>O'zini tekshirish: qutilar × sig'im + ortgan = boshlang'ich son.</td></tr><tr><td>8</td><td><code><span class=\"k\">const</span> kerakliQuti = <span class=\"t\">Math</span>.ceil(olma / sigimi);</code></td><td>Savol boshqacha bo'lsa — \"hammasi sig'ishi uchun <b>nechta</b> quti kerak?\" — tepaga yaxlitlaymiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">7 5 true\n8</pre></details>\n<h2>2. Do'kon: chek</h2>\n<pre><span class=\"k\">function</span> chek({ narx, soni, yetkazish = 0, berildi }) {\n  <span class=\"k\">const</span> mahsulot = narx * soni;\n  <span class=\"k\">const</span> jami = mahsulot + yetkazish;\n  <span class=\"k\">if</span> (berildi &lt; jami) <span class=\"k\">return</span> { jami, yetmaydi: jami - berildi };\n  <span class=\"k\">return</span> { mahsulot, jami, qaytim: berildi - jami };\n}\n<span class=\"t\">console</span>.log(chek({ narx: 85_000, soni: 4, yetkazish: 15_000, berildi: 400_000 }));\n<span class=\"t\">console</span>.log(chek({ narx: 85_000, soni: 4, yetkazish: 15_000, berildi: 300_000 }));\n\n<span class=\"k\">const</span> pul = (n) =&gt; n.toLocaleString(<span class=\"s\">\"ru-RU\"</span>).replace(<span class=\"s\">/\\s/g</span>, <span class=\"s\">\" \"</span>) + <span class=\"s\">\" so'm\"</span>;\n<span class=\"t\">console</span>.log(pul(355_000));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">if</span> (berildi &lt; jami) <span class=\"k\">return</span> { jami, yetmaydi: jami - berildi };</code></td><td>Masalada aytilmagan holat: pul <b>yetmasa-chi</b>? Yaxshi dastur buni ham o'ylaydi.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(chek({ narx: 85_000, soni: 4, yetkazish: 15_000, berildi: 400_000 }));</code></td><td>Katta sonlarda <code>_</code> — o'qish oson, qiymatga ta'sir qilmaydi.</td></tr><tr><td>10</td><td><code><span class=\"k\">const</span> pul = (n) =&gt; n.toLocaleString(<span class=\"s\">\"ru-RU\"</span>).replace(<span class=\"s\">/\\s/g</span>, <span class=\"s\">\" \"</span>) + <span class=\"s\">\" so'm\"</span>;</code></td><td>Ko'rsatish hisobdan <b>alohida</b>: hisob son bilan, ko'rsatish satr bilan. <code>\\s</code> — ajratgich maxsus bo'sh joy bo'lgani uchun oddiysiga almashtirdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{ mahsulot: 340000, jami: 355000, qaytim: 45000 }\n{ jami: 355000, yetmaydi: 55000 }\n355 000 so'm</pre></details>\n<h2>3. Qaytimni kupyuralarga bo'lish</h2>\n<pre><span class=\"k\">function</span> kupyuralar(summa, turlari = [200_000, 100_000, 50_000, 20_000, 10_000, 5_000, 2_000, 1_000]) {\n  <span class=\"k\">const</span> natija = {};\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> k <span class=\"k\">of</span> turlari) {\n    <span class=\"k\">const</span> dona = <span class=\"t\">Math</span>.floor(summa / k);\n    <span class=\"k\">if</span> (dona) natija[k + <span class=\"s\">\" so'm\"</span>] = dona;\n    summa %= k;\n  }\n  <span class=\"k\">return</span> summa ? { ...natija, qoldi: summa } : natija;\n}\n<span class=\"t\">console</span>.log(kupyuralar(388_000));\n<span class=\"t\">console</span>.log(kupyuralar(1_500));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> dona = <span class=\"t\">Math</span>.floor(summa / k);</code></td><td>Eng kattasidan boshlab: nechtasi sig'adi?</td></tr><tr><td>6</td><td><code>summa %= k;</code></td><td>Qolgani — keyingi kupyuraga. 1- va 3-masaladagi <code>/</code> va <code>%</code> birga ishladi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> summa ? { ...natija, qoldi: summa } : natija;</code></td><td>Mayda qolsa, yashirmay aytamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\n  \"200000 so'm\": 1,\n  \"100000 so'm\": 1,\n  \"50000 so'm\": 1,\n  \"20000 so'm\": 1,\n  \"10000 so'm\": 1,\n  \"5000 so'm\": 1,\n  \"2000 so'm\": 1,\n  \"1000 so'm\": 1\n}\n{ \"1000 so'm\": 1, qoldi: 500 }</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Berilgan → kerak → amal; oxirida o'zini tekshirish.</li><li><code>Math.floor(a/b)</code> va <code>a % b</code> — juft vositalar.</li><li>Aytilmagan holatni o'ylang (pul yetmasa).</li><li>Hisob va ko'rsatishni ajrating.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "47 ta olma 6 tadan: nechta ortadi?"
+  },
+  {
+   "q": "2 ning 5-darajasi?"
+  },
+  {
+   "q": "Tepaga yaxlitlovchi funksiya: <code>Math.____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "To'liq qutilar soni?",
+   "options": [
+    "Math.floor(a / b)",
+    "a * b",
+    "Math.ceil(a / b)",
+    "a % b"
+   ]
+  },
+  {
+   "q": "Hamma sig'ishi uchun qutilar?",
+   "options": [
+    "Math.floor",
+    "Math.trunc",
+    "Math.ceil",
+    "%"
+   ]
+  },
+  {
+   "q": "<code>12 + 5 * 3</code>?",
+   "options": [
+    "20",
+    "45",
+    "27",
+    "51"
+   ]
+  },
+  {
+   "q": "<code>const PI = 3.14; PI = 3</code>?",
+   "options": [
+    "undefined",
+    "3.14",
+    "3",
+    "TypeError"
+   ]
+  },
+  {
+   "q": "<code>27 % 10</code>?",
+   "options": [
+    "7",
+    "2",
+    "2.7",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>85_000</code>?",
+   "options": [
+    "\"85_000\"",
+    "Xato",
+    "85000",
+    "85"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "105.2",
+ "topic": 105,
+ "title": "Yaratish, ro'yxat va 404",
+ "html": "<p>Hozircha \"javon\" — oddiy Python lug'ati: kalit — raqam, qiymat — eslatma. Eng sodda variantdan boshlaymiz va uning kamchiligini ko'ramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\nnotes = {1: {<span class=\"s\">\"id\"</span>: 1, <span class=\"s\">\"title\"</span>: <span class=\"s\">\"Non olish\"</span>}}\n\n\n@app.get(<span class=\"s\">\"/sodda/{note_id}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> sodda(note_id: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> notes[note_id]\n\n\n<span class=\"k\">def</span> get_or_404(note_id: <span class=\"t\">int</span>) -&gt; <span class=\"t\">dict</span>:\n    note = notes.get(note_id)\n    <span class=\"k\">if</span> note <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Eslatma topilmadi\"</span>)\n    <span class=\"k\">return</span> note\n\n\n@app.get(<span class=\"s\">\"/notes/{note_id}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> read_note(note_id: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> get_or_404(note_id)\n\n\nmijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/sodda/1\"</span>, <span class=\"s\">\"/sodda/99\"</span>, <span class=\"s\">\"/notes/1\"</span>, <span class=\"s\">\"/notes/99\"</span>, <span class=\"s\">\"/notes/abc\"</span>]:\n    <span class=\"t\">print</span>(yol, <span class=\"s\">\"-&gt;\"</span>, mijoz.get(yol).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">return</span> notes[note_id]</code></td><td>Yo'q raqam so'ralsa <code>KeyError</code> → <b>500</b>: \"server buzildi\". Aslida xato mijozda.</td></tr><tr><td>13</td><td><code><span class=\"k\">def</span> get_or_404(note_id: <span class=\"t\">int</span>) -&gt; <span class=\"t\">dict</span>:</code></td><td>Yordamchi: topadi yoki 404 beradi. Uni GET, PATCH va DELETE birga ishlatadi — kod takrorlanmaydi.</td></tr><tr><td>27</td><td><code><span class=\"t\">print</span>(yol, <span class=\"s\">\"-&gt;\"</span>, mijoz.get(yol).status_code)</code></td><td><code>abc</code> — 404 emas, <b>422</b>: yo'l parametri son bo'lishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/sodda/1 -&gt; 200\n/sodda/99 -&gt; 500\n/notes/1 -&gt; 200\n/notes/99 -&gt; 404\n/notes/abc -&gt; 422</pre></details>\n<h3>Yaratish va ro'yxat</h3>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timezone\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, status\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\n\n<span class=\"k\">class</span> NoteCreate(BaseModel):\n    title: <span class=\"t\">str</span> = Field(min_length=1, max_length=100)\n    tags: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\n<span class=\"k\">class</span> Note(NoteCreate):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    created_at: datetime\n\n\napp = FastAPI()\nnotes: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, Note] = {}\nnext_id = 1\n\n\n@app.post(<span class=\"s\">\"/notes\"</span>, status_code=status.HTTP_201_CREATED)\n<span class=\"k\">async</span> <span class=\"k\">def</span> create_note(data: NoteCreate) -&gt; Note:\n    <span class=\"k\">global</span> next_id\n    note = Note(<span class=\"t\">id</span>=next_id, created_at=datetime.now(timezone.utc), **data.model_dump())\n    notes[next_id] = note\n    next_id += 1\n    <span class=\"k\">return</span> note\n\n\n@app.get(<span class=\"s\">\"/notes\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> list_notes() -&gt; <span class=\"t\">list</span>[Note]:\n    <span class=\"k\">return</span> <span class=\"t\">list</span>(notes.values())\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> tana <span class=\"k\">in</span> [{<span class=\"s\">\"title\"</span>: <span class=\"s\">\"Non olish\"</span>, <span class=\"s\">\"tags\"</span>: [<span class=\"s\">\"uy\"</span>]}, {<span class=\"s\">\"title\"</span>: <span class=\"s\">\"Dars\"</span>}, {<span class=\"s\">\"title\"</span>: <span class=\"s\">\"\"</span>}]:\n    r = mijoz.post(<span class=\"s\">\"/notes\"</span>, json=tana)\n    <span class=\"t\">print</span>(r.status_code, r.json().get(<span class=\"s\">\"id\"</span>))\n<span class=\"t\">print</span>([(n[<span class=\"s\">\"id\"</span>], n[<span class=\"s\">\"title\"</span>], n[<span class=\"s\">\"tags\"</span>]) <span class=\"k\">for</span> n <span class=\"k\">in</span> mijoz.get(<span class=\"s\">\"/notes\"</span>).json()])\n<span class=\"t\">print</span>(<span class=\"s\">\"xotirada:\"</span>, <span class=\"t\">list</span>(notes), <span class=\"s\">\"| keyingi raqam:\"</span>, next_id)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>24</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> create_note(data: NoteCreate) -&gt; Note:</code></td><td>Qaytish turi <code>Note</code> — javob shu modelga moslab beriladi va hujjatda ko'rinadi.</td></tr><tr><td>25</td><td><code><span class=\"k\">global</span> next_id</code></td><td><code>global</code> — funksiya tashqi o'zgaruvchini o'zgartirmoqchi.</td></tr><tr><td>26</td><td><code>note = Note(<span class=\"t\">id</span>=next_id, created_at=datetime.now(timezone.utc), **data.model_dump())</code></td><td>Vaqt doim UTC'da (14.2): har xil mintaqadagi foydalanuvchilar chalkashmaydi.</td></tr><tr><td>28</td><td><code>next_id += 1</code></td><td>Xato tana saqlanmadi, raqam ham sarflanmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">201 1\n201 2\n422 None\n[(1, 'Non olish', ['uy']), (2, 'Dars', [])]\nxotirada: [1, 2] | keyingi raqam: 3</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Nega bu yerda <code>async def</code>? Ichida <code>await</code> yo'q, ya'ni <code>next_id</code> ni o'qish va oshirish orasida boshqa so'rov aralasha olmaydi. Oddiy <code>def</code> bo'lganda so'rovlar turli oqimlarda parallel ishlab, ikki eslatma <b>bir xil raqam</b> olishi mumkin edi (2.7). Bu hiyla faqat <b>bitta</b> server jarayonida ishlaydi; haqiqiy ilovada raqamni baza beradi.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Server qayta ishga tushsa, xotiradagi hamma eslatma yo'qoladi. Bir nechta worker (92) ishlatilsa, har birining lug'ati <b>alohida</b> bo'ladi. 2-loyihada bazaga o'tamiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"105.4\"><div id=\"pj2\"></div></div>\n<div data-sim=\"105.5\"><div id=\"pj3\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Yo'q raqam — <code>KeyError</code>/500 emas, 404.</li><li><code>get_or_404</code> — bitta joyda, hamma endpoint uchun.</li><li><code>POST</code> 201 va yaratilgan obyektni qaytaradi.</li><li>Keyingi dars: tahrirlash va o'chirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Lug'atdan xatosiz o'qish metodi (yo'q bo'lsa <code>None</code>)?"
+  },
+  {
+   "q": "<code>/notes/abc</code> (yo'l parametri <code>int</code>) qaysi status beradi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>notes[99]</code> (yo'q kalit) endpoint'da?",
+   "options": [
+    "404",
+    "500",
+    "200",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>raise HTTPException(404)</code> nima qiladi?",
+   "options": [
+    "Ijroni to'xtatib 404 qaytaradi",
+    "Serverni to'xtatadi",
+    "Log yozadi",
+    "None qaytaradi"
+   ]
+  },
+  {
+   "q": "Xotiradagi lug'at serverni qayta yoqqanda?",
+   "options": [
+    "Saqlanadi",
+    "Bo'shaydi",
+    "Faylga yoziladi",
+    "Bazaga o'tadi"
+   ]
+  },
+  {
+   "q": "Ikki worker'da <code>notes</code>?",
+   "options": [
+    "Xato",
+    "Sinxronlanadi",
+    "Har birida alohida",
+    "Umumiy"
+   ]
+  },
+  {
+   "q": "422 bo'lgan POST'dan keyin <code>next_id</code>?",
+   "options": [
+    "0",
+    "O'zgarmaydi",
+    "Oshadi",
+    "Kamayadi"
+   ]
+  }
+ ]
+}

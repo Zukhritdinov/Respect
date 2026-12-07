@@ -1,0 +1,74 @@
+{
+ "id": "110.1",
+ "topic": 110,
+ "title": "CustomEvent",
+ "html": "<p>Savatcha o'zgarganda sarlavhadagi son ham, narx ham yangilanishi kerak. Savatcha ularning hammasini <b>bilishi shart emas</b> — u shunchaki \"savat o'zgardi\" deb e'lon qiladi, kimga kerak bo'lsa, tinglaydi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Maktab qo'ng'irog'i: u qaysi sinfda nima dars ekanini bilmaydi. Shunchaki chalinadi, har kim o'zi nima qilishni biladi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;b id=\"soni\"&gt;0&lt;/b&gt;\n&lt;div id=\"savat\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> savat = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#savat\"</span>);\n<span class=\"k\">let</span> soni = 0;\n\n<span class=\"k\">function</span> qosh(nom) {\n  soni++;\n  savat.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"savat:ozgardi\"</span>, {\n    bubbles: <span class=\"k\">true</span>,\n    detail: { nom, soni },\n  }));\n}\n\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"savat:ozgardi\"</span>, (e) =&gt; {\n  <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#soni\"</span>).textContent = e.detail.soni;\n});\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"savat:ozgardi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"jurnal:\"</span>, e.detail.nom));\n\nqosh(<span class=\"s\">\"Non\"</span>);\nqosh(<span class=\"s\">\"Sut\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#soni\"</span>).textContent);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>savat.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"savat:ozgardi\"</span>, {</code></td><td><code>dispatchEvent</code> — hodisani chiqarish. Nomga <code>savat:</code> kabi old qo'shimcha qo'ying, standart nomlar bilan chalkashmasin.</td></tr><tr><td>7</td><td><code>bubbles: <span class=\"k\">true</span>,</code></td><td><code>bubbles: true</code> bo'lmasa, hodisa hujjatgacha ko'tarilmasdi.</td></tr><tr><td>8</td><td><code>detail: { nom, soni },</code></td><td><code>detail</code> — o'z ma'lumotimiz. Faqat <code>CustomEvent</code> da bor.</td></tr><tr><td>12</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"savat:ozgardi\"</span>, (e) =&gt; {</code></td><td>Savatcha sarlavha borligini bilmaydi. Yangi tinglovchi qo'shish uchun <code>qosh</code> o'zgarmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">jurnal: Non\njurnal: Sut\n2</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;b id=\\&quot;soni\\&quot;&gt;0&lt;/b&gt;\\n&lt;div id=\\&quot;savat\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const savat = document.querySelector(\\&quot;#savat\\&quot;);\\nlet soni = 0;\\n\\nfunction qosh(nom) {\\n  soni++;\\n  savat.dispatchEvent(new CustomEvent(\\&quot;savat:ozgardi\\&quot;, {\\n    bubbles: true,\\n    detail: { nom, soni },\\n  }));\\n}\\n\\ndocument.addEventListener(\\&quot;savat:ozgardi\\&quot;, (e) =&gt; {\\n  document.querySelector(\\&quot;#soni\\&quot;).textContent = e.detail.soni;\\n});\\ndocument.addEventListener(\\&quot;savat:ozgardi\\&quot;, (e) =&gt; console.log(\\&quot;jurnal:\\&quot;, e.detail.nom));\\n\\nqosh(\\&quot;Non\\&quot;);\\nqosh(\\&quot;Sut\\&quot;);\\nconsole.log(document.querySelector(\\&quot;#soni\\&quot;).textContent);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Bekor qilsa bo'ladigan hodisa</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"a\"&gt;A&lt;/div&gt;\n&lt;div id=\"b\"&gt;B&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> yashir(el) {\n  <span class=\"k\">const</span> h = <span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"yashirish\"</span>, { cancelable: <span class=\"k\">true</span> });\n  <span class=\"k\">if</span> (el.dispatchEvent(h)) {\n    el.hidden = <span class=\"k\">true</span>;\n  }\n  <span class=\"k\">return</span> el.hidden;\n}\n\n<span class=\"k\">const</span> a = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#a\"</span>);\n<span class=\"k\">const</span> b = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#b\"</span>);\nb.addEventListener(<span class=\"s\">\"yashirish\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"saqlanmagan matn bor!\"</span>);\n  e.preventDefault();\n});\n<span class=\"t\">console</span>.log(yashir(a), yashir(b));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">if</span> (el.dispatchEvent(h)) {</code></td><td><code>dispatchEvent</code> <code>false</code> qaytarsa — kimdir <code>preventDefault</code> chaqirgan: \"yo'q, yashirma\".</td></tr><tr><td>13</td><td><code>e.preventDefault();</code></td><td>Standart harakatimizni tashqaridan to'xtatish imkoni berdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">saqlanmagan matn bor!\ntrue false</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;a\\&quot;&gt;A&lt;/div&gt;\\n&lt;div id=\\&quot;b\\&quot;&gt;B&lt;/div&gt;&quot;, &quot;js&quot;: &quot;function yashir(el) {\\n  const h = new CustomEvent(\\&quot;yashirish\\&quot;, { cancelable: true });\\n  if (el.dispatchEvent(h)) {\\n    el.hidden = true;\\n  }\\n  return el.hidden;\\n}\\n\\nconst a = document.querySelector(\\&quot;#a\\&quot;);\\nconst b = document.querySelector(\\&quot;#b\\&quot;);\\nb.addEventListener(\\&quot;yashirish\\&quot;, (e) =&gt; {\\n  console.log(\\&quot;saqlanmagan matn bor!\\&quot;);\\n  e.preventDefault();\\n});\\nconsole.log(yashir(a), yashir(b));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Sinxronlik va EventTarget</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> Xona <span class=\"k\">extends</span> EventTarget {\n  #odamlar = <span class=\"k\">new</span> <span class=\"t\">Set</span>();\n\n  kir(ism) {\n    <span class=\"k\">this</span>.#odamlar.add(ism);\n    <span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"kirdi\"</span>, { detail: ism }));\n  }\n}\n\n<span class=\"k\">const</span> xona = <span class=\"k\">new</span> Xona();\nxona.addEventListener(<span class=\"s\">\"kirdi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"salom,\"</span>, e.detail));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"1\"</span>);\nxona.kir(<span class=\"s\">\"Ali\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">class</span> Xona <span class=\"k\">extends</span> EventTarget {</code></td><td><code>EventTarget</code> dan meros olib, <b>istalgan obyektni</b> hodisa chiqaradigan qilsa bo'ladi — DOM kerak emas.</td></tr><tr><td>6</td><td><code><span class=\"k\">this</span>.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">CustomEvent</span>(<span class=\"s\">\"kirdi\"</span>, { detail: ism }));</code></td><td>Hodisa <b>sinxron</b>: ishlovchilar shu qatorda, darrov bajariladi — \"salom\" 1 va 2 orasida chiqdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\nsalom, Ali\n2</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;class Xona extends EventTarget {\\n  #odamlar = new Set();\\n\\n  kir(ism) {\\n    this.#odamlar.add(ism);\\n    this.dispatchEvent(new CustomEvent(\\&quot;kirdi\\&quot;, { detail: ism }));\\n  }\\n}\\n\\nconst xona = new Xona();\\nxona.addEventListener(\\&quot;kirdi\\&quot;, (e) =&gt; console.log(\\&quot;salom,\\&quot;, e.detail));\\nconsole.log(\\&quot;1\\&quot;);\\nxona.kir(\\&quot;Ali\\&quot;);\\nconsole.log(\\&quot;2\\&quot;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>new CustomEvent(nom, {detail, bubbles, cancelable})</code> + <code>dispatchEvent</code>.</li><li>Qismlar bir-birini bilmasdan bog'lanadi.</li><li><code>dispatchEvent</code> <code>false</code> — bekor qilingan.</li><li>Hodisa sinxron; <code>EventTarget</code> dan meros olish mumkin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hodisani chiqaruvchi metod?"
+  },
+  {
+   "q": "O'z ma'lumotimizni qo'yadigan maydon?"
+  },
+  {
+   "q": "Yuqoriga ko'tarilishi uchun sozlama: <code>{____: true}</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>detail</code> qaysi klassda?",
+   "options": [
+    "MouseEvent",
+    "CustomEvent",
+    "Event",
+    "Hammasida"
+   ]
+  },
+  {
+   "q": "<code>bubbles</code> yozilmasa?",
+   "options": [
+    "Ko'tarilmaydi",
+    "Ko'tariladi",
+    "Bekor",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>dispatchEvent</code> false qaytardi?",
+   "options": [
+    "Xato",
+    "Ikki marta",
+    "Tinglovchi yo'q",
+    "Bekor qilingan"
+   ]
+  },
+  {
+   "q": "O'z hodisasi qachon ishlaydi?",
+   "options": [
+    "Sahifa yuklangach",
+    "Keyinroq",
+    "Darrov, sinxron",
+    "Mikrovazifada"
+   ]
+  },
+  {
+   "q": "Hodisa nomiga old qo'shimcha nega?",
+   "options": [
+    "Standart nomlar bilan chalkashmasin",
+    "Majburiy",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "DOM'siz hodisa chiqarish?",
+   "options": [
+    "EventTarget dan meros",
+    "alert",
+    "Mumkin emas",
+    "window kerak"
+   ]
+  }
+ ]
+}

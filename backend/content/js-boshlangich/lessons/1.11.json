@@ -1,0 +1,56 @@
+{
+ "id": "1.11",
+ "topic": 1,
+ "title": "Izohlar",
+ "html": "<div class=\"theory\">\n<p><b>Izoh</b> — kod ichidagi tushuntirish matni. Brauzer uni bajarmaydi. Bu kursdagi barcha kodlar izohlar bilan tushuntirilgan.</p>\n<ul>\n  <li><code>// matn</code> — bir qatorli izoh (qator oxirigacha);</li>\n  <li><code>/* matn */</code> — ko'p qatorli izoh.</li>\n</ul>\n<p>Izoh bilan kodning bir qismini vaqtincha \"o'chirib\" qo'yish ham mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki xil izoh</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// Bu bir qatorli izoh — bajarilmaydi</span>\nalert(<span class=\"s\">'1'</span>); <span class=\"c\">// qator oxirida ham bo'ladi</span>\n\n<span class=\"c\">/*\n  Bu ko'p qatorli izoh.\n  alert('2');  &lt;- bu qator ham bajarilmaydi\n*/</span>\n\nalert(<span class=\"s\">'3'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// Bu bir qatorli izoh — bajarilmaydi\\nalert(&#x27;1&#x27;); // qator oxirida ham bo&#x27;ladi\\n\\n/*\\n  Bu ko&#x27;p qatorli izoh.\\n  alert(&#x27;2&#x27;);  &lt;- bu qator ham bajarilmaydi\\n*/\\n\\nalert(&#x27;3&#x27;);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodga ikki xil izoh yozing va ikkinchi <code>alert</code> ni izoh orqali o'chirib qo'ying.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">alert(<span class=\"s\">'ko\\'rinadi'</span>);   <span class=\"c\">// bu ishlaydi</span>\n<span class=\"c\">// alert('ko\\'rinmaydi'); — izohga olindi</span>\n<span class=\"c\">/* bu yerga uzun\n   tushuntirish yozish mumkin */</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;alert(&#x27;ko\\\\&#x27;rinadi&#x27;);   // bu ishlaydi\\n// alert(&#x27;ko\\\\&#x27;rinmaydi&#x27;); — izohga olindi\\n/* bu yerga uzun\\n   tushuntirish yozish mumkin */&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Izoh nima?",
+   "options": [
+    "Xato xabari",
+    "Ekranga chiqadigan matn",
+    "Kod ichidagi tushuntirish, brauzer uni bajarmaydi",
+    "Maxsus funksiya"
+   ]
+  },
+  {
+   "q": "Bir qatorli izoh qanday boshlanadi?",
+   "options": [
+    "<code>&lt;!--</code>",
+    "<code>/*</code>",
+    "<code>#</code>",
+    "<code>//</code>"
+   ]
+  },
+  {
+   "q": "Ko'p qatorli izoh qanday yoziladi?",
+   "options": [
+    "<code>## ... ##</code>",
+    "<code>// ... //</code>",
+    "<code>/* ... */</code>",
+    "<code>&lt;!-- ... --&gt;</code>"
+   ]
+  },
+  {
+   "q": "<code>// alert(1);</code> qatori bajarilsa nima bo'ladi?",
+   "options": [
+    "Hech narsa: qator izohga aylangan",
+    "Konsolga <code>alert(1)</code> yoziladi",
+    "1 chiqadi",
+    "Xato chiqadi"
+   ]
+  },
+  {
+   "q": "<code>alert('1'); // salom</code> qatorida nima bajariladi?",
+   "options": [
+    "Ikkalasi ham",
+    "Faqat <code>alert('1')</code>",
+    "Faqat izoh",
+    "Hech biri"
+   ]
+  }
+ ],
+ "source_n": 10
+}

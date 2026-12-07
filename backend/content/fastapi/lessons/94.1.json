@@ -1,0 +1,62 @@
+{
+ "id": "94.1",
+ "topic": 94,
+ "title": "\"Menga ... kerak\" xaritasi va API tekshiruvchisi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oshxona kitobi ikki xil bo'ladi: darslik — boshidan oxirigacha o'qiladi; retseptlar to'plami — faqat kerakli sahifa ochiladi. 94–104-mavzular — ikkinchisi.</div>\n<p>Bu bo'limdagi mavzular bir-biridan mustaqil. Avval bu yerga kelgan odatiy savollarga javob qaysi mavzuda ekanini ko'ring:</p>\n<table><thead><tr><th>Menga ... kerak</th><th>Mavzu</th></tr></thead><tbody><tr><td>Javobda ortiqcha (maxfiy) maydon chiqmasin</td><td>19, 20 — javob modeli</td></tr><tr><td>Javob tezroq bo'lsin</td><td>19, 57 — return turi (Pydantic to'g'ridan-to'g'ri JSON yasaydi)</td></tr><tr><td><code>/docs</code> da guruhlash, tavsif, eskirgan belgisi</td><td>27</td></tr><tr><td>API nomi, versiyasi, hujjat manzillari</td><td>47</td></tr><tr><td>Hujjatni sozlamaga qarab o'chirish</td><td>98</td></tr><tr><td>Hujjat sxemasini o'zgartirish</td><td>99, 100</td></tr><tr><td>Hujjat sahifasi internetsiz ishlasin yoki boshqacha ko'rinsin</td><td>101, 102</td></tr><tr><td>So'rov tanasini o'qishdan oldin o'zgartirish</td><td>97</td></tr><tr><td>Eski Pydantic v1 kodi</td><td>95</td></tr><tr><td>GraphQL</td><td>96</td></tr><tr><td>Bazani testlash</td><td>76, 103</td></tr><tr><td>Token yo'q bo'lsa 403 kutadigan eski mijozlar</td><td>104</td></tr></tbody></table>\n<h3>Retsept: API'ngizni o'zi tekshiradigan skript</h3>\n<p>Katta loyihada kimdir javob modelisiz endpoint qo'shib yuborsa, uni qo'lda topish qiyin. <code>openapi.json</code> — tayyor ma'lumot, uni o'qib kamchiliklarni topamiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>])\n<span class=\"k\">def</span> kitoblar() -&gt; <span class=\"t\">list</span>[Kitob]:\n    <span class=\"s\">\"\"\"Barcha kitoblar.\"\"\"</span>\n    <span class=\"k\">return</span> []\n\n\n@app.get(<span class=\"s\">\"/foydalanuvchi\"</span>)\n<span class=\"k\">def</span> foydalanuvchi():\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol_xesh\"</span>: <span class=\"s\">\"...\"</span>}\n\n\n@app.delete(<span class=\"s\">\"/kitoblar/{kid}\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>], status_code=204)\n<span class=\"k\">def</span> ochir(kid: <span class=\"t\">int</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"s\">\"\"\"Kitobni o'chirish.\"\"\"</span>\n\n\n<span class=\"k\">def</span> kamchiliklar(sxema: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    natija = []\n    <span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>].items():\n        <span class=\"k\">for</span> metod, op <span class=\"k\">in</span> metodlar.items():\n            joy = <span class=\"s\">f\"{metod.upper()} {yol}\"</span>\n            <span class=\"k\">if</span> <span class=\"k\">not</span> op.get(<span class=\"s\">\"tags\"</span>):\n                natija.append(<span class=\"s\">f\"{joy}: teg yo'q\"</span>)\n            <span class=\"k\">if</span> <span class=\"k\">not</span> op.get(<span class=\"s\">\"description\"</span>):\n                natija.append(<span class=\"s\">f\"{joy}: tavsif yo'q\"</span>)\n            ok = <span class=\"t\">next</span>((j <span class=\"k\">for</span> kod, j <span class=\"k\">in</span> op[<span class=\"s\">\"responses\"</span>].items() <span class=\"k\">if</span> kod.startswith(<span class=\"s\">\"2\"</span>)), {})\n            <span class=\"k\">for</span> tur <span class=\"k\">in</span> ok.get(<span class=\"s\">\"content\"</span>, {}).values():\n                <span class=\"k\">if</span> <span class=\"k\">not</span> tur.get(<span class=\"s\">\"schema\"</span>):\n                    natija.append(<span class=\"s\">f\"{joy}: javob modeli yo'q — ortiqcha maydon chiqishi mumkin!\"</span>)\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"k\">for</span> k <span class=\"k\">in</span> kamchiliklar(app.openapi()):\n    <span class=\"t\">print</span>(<span class=\"s\">\"-\"</span>, k)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>17</td><td><code>@app.get(<span class=\"s\">\"/foydalanuvchi\"</span>)</code></td><td>Return turi ham, <code>response_model</code> ham yo'q — <code>parol_xesh</code> javobga chiqib ketadi.</td></tr><tr><td>36</td><td><code>ok = <span class=\"t\">next</span>((j <span class=\"k\">for</span> kod, j <span class=\"k\">in</span> op[<span class=\"s\">\"responses\"</span>].items() <span class=\"k\">if</span> kod.startswith(<span class=\"s\">\"2\"</span>)), {})</code></td><td>Muvaffaqiyatli (2xx) javobni olamiz. 204 javobda <code>content</code> yo'q — u tekshiruvdan toza o'tadi.</td></tr><tr><td>38</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> tur.get(<span class=\"s\">\"schema\"</span>):</code></td><td>Javob turi noma'lum bo'lsa, FastAPI bo'sh sxema (<code>{}</code>) yozadi — shu belgi orqali topamiz.</td></tr><tr><td>43</td><td><code><span class=\"k\">for</span> k <span class=\"k\">in</span> kamchiliklar(app.openapi()):</code></td><td><code>app.openapi()</code> — sxemani so'rovsiz, to'g'ridan-to'g'ri olish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">- GET /foydalanuvchi: teg yo'q\n- GET /foydalanuvchi: tavsif yo'q\n- GET /foydalanuvchi: javob modeli yo'q — ortiqcha maydon chiqishi mumkin!</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu funksiyani testga aylantiring: <code>assert kamchiliklar(app.openapi()) == []</code>. Endi javob modelisiz endpoint testdan o'tmaydi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"94.1\"><div class=\"card\"><b>🧪 Simulyator — retsept qidirish.</b> Qidiring (masalan: <i>403</i>, <i>swagger</i>, <i>graphql</i>): <input id=\"hw_q\" value=\"swagger\" oninput=\"hwA()\">\n<pre id=\"hw_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>94–104 — mustaqil retseptlar, keragini o'qing.</li><li><code>app.openapi()</code> — API haqida to'liq ma'lumot, undan tekshiruvlar yozish mumkin.</li><li>Javob modelisiz endpoint — ma'lumot sizishi xavfi.</li><li>Keyingi mavzu: Pydantic v1 dan v2 ga o'tish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "OpenAPI sxemasini so'rovsiz oladigan ilova metodi? (<code>app....()</code>)"
+  },
+  {
+   "q": "Javob modeli yo'q endpoint'ning sxemasi qanday yoziladi? (bo'sh lug'at)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How-To bo'limi qanday o'qiladi?",
+   "options": [
+    "Boshidan oxirigacha",
+    "Yoddan",
+    "Keragi ochiladi, mustaqil",
+    "Faqat oxiri"
+   ]
+  },
+  {
+   "q": "Javob modelisiz endpoint xavfi?",
+   "options": [
+    "Ishlamaydi",
+    "Sekin yuklanadi",
+    "Xavf yo'q",
+    "Maxfiy maydon chiqib ketadi"
+   ]
+  },
+  {
+   "q": "<code>app.openapi()</code> nima qaytaradi?",
+   "options": [
+    "JSON matn",
+    "Sxema lug'atini",
+    "None",
+    "HTML sahifa"
+   ]
+  },
+  {
+   "q": "204 javobda <code>content</code>?",
+   "options": [
+    "Yo'q",
+    "JSON",
+    "HTML",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Tekshiruvchini qayerda ishlatish foydali?",
+   "options": [
+    "Frontendda",
+    "Bazada",
+    "Har so'rovda",
+    "Testlarda"
+   ]
+  }
+ ]
+}

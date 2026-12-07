@@ -1,0 +1,65 @@
+{
+ "id": "12.1",
+ "topic": 12,
+ "title": "Ro'yxat va to'plam maydonlari",
+ "html": "<p>Real ma'lumot kamdan-kam hollarda \"tekis\" bo'ladi. Kitobning bir nechta tegi, buyurtmaning bir nechta mahsuloti, foydalanuvchining bir nechta manzili bor. Eng oddiy holatdan boshlaymiz: maydon qiymati — ro'yxat.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    baholar: <span class=\"t\">list</span>[<span class=\"t\">int</span>] = []\n    teglar: <span class=\"t\">set</span>[<span class=\"t\">str</span>] = <span class=\"t\">set</span>()\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> yarat(kitob: Kitob):\n    <span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: kitob.nom, <span class=\"s\">\"baholar\"</span>: kitob.baholar, <span class=\"s\">\"teglar\"</span>: <span class=\"t\">sorted</span>(kitob.teglar), <span class=\"s\">\"teglar_soni\"</span>: <span class=\"t\">len</span>(kitob.teglar)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>baholar: <span class=\"t\">list</span>[<span class=\"t\">int</span>] = []</code></td><td><code>list[int]</code> — butun sonlar ro'yxati. Har bir element alohida tekshiriladi va o'giriladi: <code>\"4\"</code> → <code>4</code>.</td></tr><tr><td>10</td><td><code>teglar: <span class=\"t\">set</span>[<span class=\"t\">str</span>] = <span class=\"t\">set</span>()</code></td><td><code>set[str]</code> — matnlar <b>to'plami</b>: takroriy qiymatlar avtomatik olib tashlanadi. Teg ikki marta yuborilsa ham, bitta qoladi.</td></tr><tr><td>15</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: kitob.nom, <span class=\"s\">\"baholar\"</span>: kitob.baholar, <span class=\"s\">\"teglar\"</span>: <span class=\"t\">sorted</span>(kitob.teglar), <span class=\"s\">\"teglar_soni\"</span>: <span class=\"t\">len</span>(kitob.teglar)}</code></td><td>To'plam elementlarining tartibi kafolatlanmagan, shuning uchun javobda <code>sorted()</code> bilan alifbo tartibida qaytaramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"baholar\": [5, \"4\", 5], \"teglar\": [\"roman\", \"klassika\", \"roman\"]}\n← 200\n{\"nom\": \"Sarob\", \"baholar\": [5, 4, 5], \"teglar\": [\"klassika\", \"roman\"], \"teglar_soni\": 2}\n\n→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"baholar\": [5, \"a'lo\"]}\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"body\", \"baholar\", 1], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"a'lo\"}]}</pre></details>\n<p>Ikkinchi so'rovdagi xatoning <code>loc</code> iga qarang: <code>[\"body\", \"baholar\", 1]</code>. Uchinchi element — <b>indeks</b>: xato ro'yxatning ikkinchi elementida (sanash 0 dan). Frontend xatoli elementni aniq belgilab ko'rsatishi mumkin.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ro'yxat uchun <code>baholar: list[int] = []</code> yozish Pydantic'da xavfsiz: har bir model obyekti o'z nusxasini oladi. Oddiy Python funksiyalarida esa o'zgaruvchan standart qiymat (<code>def f(x=[])</code>) mashhur xato manbai (Python kursi, funksiyalar mavzusi). Bu farqni chalkashtirmang.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"12.1\"><div class=\"card\"><b>🧪 Simulyator — JSON massiv kiriting.</b> Tur: <select id=\"lt_t\" onchange=\"ltA('lt')\"><option>list</option><option selected>list[str]</option><option>list[int]</option></select> JSON: <input id=\"lt_i\" value='[\"rock\",\"metal\",\"rock\"]' oninput=\"ltA('lt')\" style=\"width:240px\">\n<pre id=\"lt_o\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"12.2\"><div class=\"card\"><b>🧪 Simulyator.</b> Tur: <select id=\"ls_t\" onchange=\"ltA('ls')\"><option>list[str]</option><option selected>set[str]</option><option>tuple[str, str]</option></select> JSON: <input id=\"ls_i\" value='[\"rock\",\"metal\",\"rock\",\"pop\"]' oninput=\"ltA('ls')\" style=\"width:240px\">\n<pre id=\"ls_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>list[T]</code> — ro'yxat; har bir element <code>T</code> turiga o'giriladi va tekshiriladi.</li><li><code>set[T]</code> — takrorlarsiz to'plam; tartibi kafolatlanmagan.</li><li>Ro'yxat ichidagi xato: <code>loc</code> da indeks — <code>[\"body\", \"baholar\", 1]</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Takroriy qiymatlarni avtomatik olib tashlaydigan tur izohi? (matnlar uchun)"
+  },
+  {
+   "q": "<code>loc: [\"body\", \"baholar\", 2]</code> — xato ro'yxatning nechanchi elementida? (odamcha sanash: 1, 2, 3...)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    t: <span class=\"t\">set</span>[<span class=\"t\">int</span>] = <span class=\"t\">set</span>()\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(M(t=[1, 2, 2, 3, 3, 3]).t))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>list[int]</code> maydoniga <code>[1, \"2\"]</code> yuborilsa?",
+   "options": [
+    "[1, 2]",
+    "[1]",
+    "[1, \"2\"]",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>set[str]</code> ga <code>[\"a\", \"a\", \"b\"]</code>?",
+   "options": [
+    "422",
+    "3 ta element",
+    "1 ta element",
+    "2 ta element"
+   ]
+  },
+  {
+   "q": "To'plam elementlari tartibi?",
+   "options": [
+    "Yuborilgan tartibda",
+    "Kafolatlanmagan",
+    "Doim alifbo bo'yicha",
+    "Teskari tartibda"
+   ]
+  },
+  {
+   "q": "<code>loc</code> dagi son nimani bildiradi?",
+   "options": [
+    "Qator raqamini",
+    "Ro'yxatdagi element indeksini",
+    "Status kodni",
+    "Xatolar sonini"
+   ]
+  },
+  {
+   "q": "Pydantic modelida <code>x: list[int] = []</code> xavflimi?",
+   "options": [
+    "Yo'q, har bir obyekt o'z nusxasini oladi",
+    "422 beradi",
+    "Server ishlamaydi",
+    "Ha, hamma obyektlar bitta ro'yxatni ulashadi"
+   ]
+  }
+ ]
+}

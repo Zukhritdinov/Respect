@@ -1,0 +1,62 @@
+{
+ "id": "104.1",
+ "topic": 104,
+ "title": "make_not_authenticated_error",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Eshikdagi qorovul: \"Siz kimsiz?\" — <b>401</b>, kimligingiz noma'lum. \"Sizni taniyman, lekin bu xonaga kirolmaysiz\" — <b>403</b>, ruxsat yo'q.</div>\n<p>Eski FastAPI versiyalarida ba'zi xavfsizlik vositalari token <b>yo'q</b> bo'lganda ham 403 qaytarardi. 0.122 dan boshlab hammasi 401 va <code>WWW-Authenticate</code> header'ini qaytaradi. To'rt vositani tekshiramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> APIKeyHeader, HTTPBasic, HTTPBearer, OAuth2PasswordBearer\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nvositalar = [OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>), HTTPBearer(), HTTPBasic(), APIKeyHeader(name=<span class=\"s\">\"X-Kalit\"</span>)]\n<span class=\"k\">for</span> v <span class=\"k\">in</span> vositalar:\n    app = FastAPI()\n\n    @app.get(<span class=\"s\">\"/men\"</span>)\n    <span class=\"k\">def</span> men(k=Depends(v)):\n        <span class=\"k\">return</span> <span class=\"s\">\"ok\"</span>\n\n    r = TestClient(app).get(<span class=\"s\">\"/men\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{type(v).__name__:&lt;21} {r.status_code} {r.headers['www-authenticate']}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>vositalar = [OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>), HTTPBearer(), HTTPBasic(), APIKeyHeader(name=<span class=\"s\">\"X-Kalit\"</span>)]</code></td><td>Token (36), Bearer, login-parol (64) va API kalit header'i.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{type(v).__name__:&lt;21} {r.status_code} {r.headers['www-authenticate']}\"</span>)</code></td><td>Hammasi 401 va mijozga qanday kirish kerakligini aytuvchi header bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OAuth2PasswordBearer  401 Bearer\nHTTPBearer            401 Bearer\nHTTPBasic             401 Basic\nAPIKeyHeader          401 APIKey</pre></details>\n<h3>Eski mijoz 403 kutsa</h3>\n<p>Yangilanmagan mobil ilova aynan 403 ga qarab login oynasini ochadigan bo'lishi mumkin. Bunday holda vositadan meros olib, bitta metodni almashtirasiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> HTTPAuthorizationCredentials, HTTPBearer\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">class</span> Bearer403(HTTPBearer):\n    <span class=\"k\">def</span> make_not_authenticated_error(self) -&gt; HTTPException:\n        <span class=\"k\">return</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Not authenticated\"</span>)\n\n\napp = FastAPI()\nKirish = Annotated[HTTPAuthorizationCredentials, Depends(Bearer403())]\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(k: Kirish):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sxema\"</span>: k.scheme, <span class=\"s\">\"token\"</span>: k.credentials}\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> sarlavha <span class=\"k\">in</span> [<span class=\"k\">None</span>, <span class=\"s\">\"Basic YTpi\"</span>, <span class=\"s\">\"Bearer\"</span>, <span class=\"s\">\"Bearer abc123\"</span>]:\n    r = mijoz.get(<span class=\"s\">\"/men\"</span>, headers={<span class=\"s\">\"Authorization\"</span>: sarlavha} <span class=\"k\">if</span> sarlavha <span class=\"k\">else</span> {})\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{str(sarlavha):&lt;14} -&gt; {r.status_code} {r.json()}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> make_not_authenticated_error(self) -&gt; HTTPException:</code></td><td>Metod istisnoni <b>qaytaradi</b> (<code>return</code>), ko'tarmaydi (<code>raise</code> emas) — ko'tarishni FastAPI bajaradi.</td></tr><tr><td>23</td><td><code><span class=\"k\">for</span> sarlavha <span class=\"k\">in</span> [<span class=\"k\">None</span>, <span class=\"s\">\"Basic YTpi\"</span>, <span class=\"s\">\"Bearer\"</span>, <span class=\"s\">\"Bearer abc123\"</span>]:</code></td><td><code>Bearer</code> so'zi bor, token yo'q — <code>HTTPBearer</code> uni rad etadi. (Solishtiring: <code>OAuth2PasswordBearer</code> bo'sh tokenni o'tkazib yuboradi — 36.1 simulyatori.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">None           -&gt; 403 {'detail': 'Not authenticated'}\nBasic YTpi     -&gt; 403 {'detail': 'Not authenticated'}\nBearer         -&gt; 403 {'detail': 'Not authenticated'}\nBearer abc123  -&gt; 200 {'sxema': 'Bearer', 'token': 'abc123'}</pre></details>\n<table><thead><tr><th>Holat</th><th>Status</th><th>Kim qaytaradi</th></tr></thead><tbody><tr><td>Token yo'q yoki yaroqsiz</td><td>401 + <code>WWW-Authenticate</code></td><td>Xavfsizlik vositasi yoki <code>joriy_foydalanuvchi</code> (37)</td></tr><tr><td>Token to'g'ri, ruxsat yo'q</td><td>403</td><td>Rol/scope tekshiruvi (63)</td></tr><tr><td>Resurs borligini ham yashirish kerak</td><td>404</td><td>Egalik tekshiruvi</td></tr><tr><td>Eski mijoz uchun</td><td>403 (vaqtincha)</td><td><code>make_not_authenticated_error</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Yangi loyihada 401 ni qoldiring. 403 ga qaytarish — vaqtinchalik yechim: mijozlar yangilangach, klassni olib tashlang va buni kodda izoh bilan yozib qo'ying.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"104.1\"><div class=\"card\"><b>🧪 Simulyator — tokensiz so'rov.</b> <label><input type=\"checkbox\" id=\"ea_o\" onchange=\"eaA()\"> HTTPBearer403 (eski xulq)</label> <label><input type=\"checkbox\" id=\"ea_t\" onchange=\"eaA()\"> token yuborish</label>\n<pre id=\"ea_out\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Hozirgi FastAPI: token yo'q — 401 + <code>WWW-Authenticate</code>.</li><li>Eski xatti-harakat: meros + <code>make_not_authenticated_error</code> (istisno <code>return</code> qilinadi).</li><li>401 — kimligi noma'lum, 403 — ruxsat yo'q.</li><li>Keyingi qism: amaliy loyihalar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Xavfsizlik klassida almashtiriladigan metod nomi?"
+  },
+  {
+   "q": "Token umuman yo'q bo'lsa hozirgi FastAPI qaysi status qaytaradi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>make_not_authenticated_error</code> istisnoni?",
+   "options": [
+    "raise qiladi",
+    "print qiladi",
+    "return qiladi",
+    "yutadi"
+   ]
+  },
+  {
+   "q": "401 bilan keladigan header?",
+   "options": [
+    "Allow",
+    "WWW-Authenticate",
+    "Retry-After",
+    "Location"
+   ]
+  },
+  {
+   "q": "Token to'g'ri, lekin rol yetmaydi?",
+   "options": [
+    "401",
+    "404",
+    "422",
+    "403"
+   ]
+  },
+  {
+   "q": "403 ga qaytarish qachon?",
+   "options": [
+    "Yangi loyihada",
+    "Hech qachon mumkin emas",
+    "Har doim",
+    "Eski mijozlar uchun vaqtincha"
+   ]
+  },
+  {
+   "q": "Boshqaning maxfiy resursi borligini yashirish?",
+   "options": [
+    "401",
+    "200",
+    "404",
+    "403"
+   ]
+  }
+ ]
+}

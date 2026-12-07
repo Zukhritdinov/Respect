@@ -1,0 +1,65 @@
+{
+ "id": "1.9",
+ "topic": 1,
+ "title": "FastAPI tiplardan qanday foydalanadi?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Zavodda bitta chizma bo'yicha material olinadi, shakl beriladi, sifat tekshiriladi va yo'riqnoma yoziladi. FastAPI'da shu chizma — <b>tip ko'rsatmasi</b>.</div>\n<p>Siz parametrni bir marta yozasiz, FastAPI undan <b>to'rt ish</b> qiladi. Hammasini bitta ilovada ko'ramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    mahsulot: <span class=\"t\">str</span>\n    soni: <span class=\"t\">int</span> = 1\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/dokonlar/{dokon_id}/buyurtma\"</span>)\n<span class=\"k\">def</span> buyurtma_ber(dokon_id: <span class=\"t\">int</span>, b: Buyurtma, tezkor: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"dokon\"</span>: dokon_id, <span class=\"s\">\"turi\"</span>: <span class=\"t\">type</span>(dokon_id).<span class=\"t\">__name__</span>, <span class=\"s\">\"soni\"</span>: b.soni, <span class=\"s\">\"tezkor\"</span>: tezkor}\n\n\nmijoz = TestClient(app)\nr = mijoz.post(<span class=\"s\">\"/dokonlar/7/buyurtma?tezkor=yes\"</span>, json={<span class=\"s\">\"mahsulot\"</span>: <span class=\"s\">\"non\"</span>, <span class=\"s\">\"soni\"</span>: <span class=\"s\">\"3\"</span>})\n<span class=\"t\">print</span>(r.status_code, r.json())\nr = mijoz.post(<span class=\"s\">\"/dokonlar/abc/buyurtma\"</span>, json={<span class=\"s\">\"soni\"</span>: <span class=\"s\">\"kop\"</span>})\n<span class=\"t\">print</span>(r.status_code, [(x[<span class=\"s\">\"loc\"</span>], x[<span class=\"s\">\"type\"</span>]) <span class=\"k\">for</span> x <span class=\"k\">in</span> r.json()[<span class=\"s\">\"detail\"</span>]])\nop = app.openapi()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/dokonlar/{dokon_id}/buyurtma\"</span>][<span class=\"s\">\"post\"</span>]\n<span class=\"t\">print</span>([(p[<span class=\"s\">\"name\"</span>], p[<span class=\"s\">\"in\"</span>], p[<span class=\"s\">\"schema\"</span>][<span class=\"s\">\"type\"</span>], p[<span class=\"s\">\"required\"</span>]) <span class=\"k\">for</span> p <span class=\"k\">in</span> op[<span class=\"s\">\"parameters\"</span>]])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">def</span> buyurtma_ber(dokon_id: <span class=\"t\">int</span>, b: Buyurtma, tezkor: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):</code></td><td>Bir qatorda uch manba: <code>dokon_id</code> <b>yo'lda</b> (nomi <code>{}</code> ichida), <code>b</code> — Pydantic model, demak <b>tanada</b>, <code>tezkor</code> — oddiy tip, demak <b>query</b>da.</td></tr><tr><td>20</td><td><code>r = mijoz.post(<span class=\"s\">\"/dokonlar/7/buyurtma?tezkor=yes\"</span>, json={<span class=\"s\">\"mahsulot\"</span>: <span class=\"s\">\"non\"</span>, <span class=\"s\">\"soni\"</span>: <span class=\"s\">\"3\"</span>})</code></td><td><b>1. O'girish:</b> manzildagi <code>7</code>, <code>yes</code> va JSON'dagi <code>\"3\"</code> — kerakli turga o'tdi.</td></tr><tr><td>23</td><td><code><span class=\"t\">print</span>(r.status_code, [(x[<span class=\"s\">\"loc\"</span>], x[<span class=\"s\">\"type\"</span>]) <span class=\"k\">for</span> x <span class=\"k\">in</span> r.json()[<span class=\"s\">\"detail\"</span>]])</code></td><td><b>2. Tekshirish:</b> uchta xato joyi bilan, 422. Funksiyamiz chaqirilmadi ham.</td></tr><tr><td>25</td><td><code><span class=\"t\">print</span>([(p[<span class=\"s\">\"name\"</span>], p[<span class=\"s\">\"in\"</span>], p[<span class=\"s\">\"schema\"</span>][<span class=\"s\">\"type\"</span>], p[<span class=\"s\">\"required\"</span>]) <span class=\"k\">for</span> p <span class=\"k\">in</span> op[<span class=\"s\">\"parameters\"</span>]])</code></td><td><b>3. Hujjat:</b> <code>/docs</code> uchun tavsif o'zi yasaldi. <b>4.</b> esa muharrir: <code>b.</code> deb yozsangiz <code>mahsulot</code>, <code>soni</code> chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 {'dokon': 7, 'turi': 'int', 'soni': 3, 'tezkor': True}\n422 [(['path', 'dokon_id'], 'int_parsing'), (['body', 'mahsulot'], 'missing'), (['body', 'soni'], 'int_parsing')]\n[('dokon_id', 'path', 'integer', True), ('tezkor', 'query', 'boolean', False)]</pre></details>\n<table><thead><tr><th>Yozuv</th><th>FastAPI tushunishi</th><th>Mavzu</th></tr></thead><tbody><tr><td><code>{id}</code> yo'lda + <code>id: int</code></td><td>Yo'l parametri</td><td>4</td></tr><tr><td><code>q: str</code></td><td>Majburiy query</td><td>5</td></tr><tr><td><code>q: str | None = None</code></td><td>Ixtiyoriy query</td><td>5</td></tr><tr><td><code>b: PydanticModel</code></td><td>So'rov tanasi (JSON)</td><td>6</td></tr><tr><td><code>Annotated[int, Query(ge=1)]</code></td><td>Query + qoida</td><td>7</td></tr><tr><td><code>-&gt; Model</code></td><td>Javob modeli</td><td>19</td></tr></tbody></table>\n<h3>Mavzu xulosasi</h3>\n<table><thead><tr><th>Maqsad</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Matn, son, kasr, ha/yo'q</td><td><code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code></td></tr><tr><td>Ro'yxat, lug'at</td><td><code>list[str]</code>, <code>dict[str, int]</code></td></tr><tr><td>Yoki</td><td><code>int | str</code></td></tr><tr><td>Bo'lmasligi mumkin</td><td><code>str | None = None</code></td></tr><tr><td>Tekshiriladigan ma'lumot</td><td><code>class X(BaseModel)</code></td></tr><tr><td>Tip + qoida</td><td><code>Annotated[int, Query(ge=1)]</code></td></tr><tr><td>Qaytish turi</td><td><code>-&gt; int</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.9\"><div class=\"card\"><b>🎬 FastAPI nima qiladi?</b> <button class=\"b\" onclick=\"flow()\" style=\"margin-left:8px\">▶ Boshlash</button>\n<div class=\"flow\" id=\"ff\">\n <div class=\"st\">📥 Request</div><span class=\"ar\">→</span><div class=\"st\">📋 Talablar<br><small>path, query, body</small></div><span class=\"ar\">→</span><div class=\"st\">🔄 O'girish<br><small>\"5\" → 5</small></div><span class=\"ar\">→</span><div class=\"st\">✅ Tekshirish<br><small>xato → 422</small></div><span class=\"ar\">→</span><div class=\"st\">📚 Hujjat<br><small>OpenAPI / Swagger</small></div></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitta ko'rsatma = o'girish + tekshirish + hujjat + muharrir yordami.</li><li>Parametr qayerdan kelishini FastAPI tip va nomdan aniqlaydi.</li><li>Noto'g'ri ma'lumot — 422, funksiya chaqirilmaydi.</li><li>Keyingi mavzu: async va await.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Noto'g'ri ma'lumot kelganda FastAPI qaysi status qaytaradi?"
+  },
+  {
+   "q": "Parametr tipi Pydantic model bo'lsa, u so'rovning qayeridan olinadi?"
+  },
+  {
+   "q": "Ixtiyoriy query parametrini yozing: <code>q: ____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>tezkor: bool = False</code> ga <code>?tezkor=yes</code>?",
+   "options": [
+    "\"yes\"",
+    "False",
+    "True",
+    "422"
+   ]
+  },
+  {
+   "q": "422 bo'lganda endpoint funksiyasi?",
+   "options": [
+    "Ikki marta",
+    "Yarmi bajariladi",
+    "Chaqirilmaydi",
+    "Chaqiriladi"
+   ]
+  },
+  {
+   "q": "FastAPI yo'l parametrini qanday taniydi?",
+   "options": [
+    "Birinchi turgani",
+    "Izohdan",
+    "Tipi int",
+    "Nomi {} ichida"
+   ]
+  },
+  {
+   "q": "Qaysi biri FastAPI'ning tipdan oladigan foydasi EMAS?",
+   "options": [
+    "Kodni tezlashtirish",
+    "Hujjat",
+    "O'girish",
+    "Tekshirish"
+   ]
+  },
+  {
+   "q": "<code>b: Buyurtma</code> (BaseModel) qayerdan olinadi?",
+   "options": [
+    "JSON tanadan",
+    "Query'dan",
+    "Yo'ldan",
+    "Header'dan"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "1.29",
+ "topic": 1,
+ "title": "Satrlarni qo'shish",
+ "html": "<div class=\"theory\">\n<p>Satrlar <code>+</code> bilan <b>qo'shiladi</b> (ulanadi, yopishtiriladi). Bu \"konkatenatsiya\" deyiladi.</p>\n<div class=\"warn\">Son va satrni qo'shsangiz, natija <b>satr</b> bo'ladi: <code>'1' + 2</code> → <code>'12'</code>.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Satrlarni ulash</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str1 = <span class=\"s\">'abc'</span>;\n<span class=\"k\">let</span> str2 = <span class=\"s\">'def'</span>;\nalert(str1 + str2);         <span class=\"c\">// abcdef</span>\nalert(str1 + <span class=\"s\">' '</span> + str2);   <span class=\"c\">// abc def — o'rtasiga bo'sh joy</span>\nalert(<span class=\"s\">'1'</span> + <span class=\"n\">2</span>);             <span class=\"c\">// 12 — satr + son = satr</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str1 = &#x27;abc&#x27;;\\nlet str2 = &#x27;def&#x27;;\\nalert(str1 + str2);         // abcdef\\nalert(str1 + &#x27; &#x27; + str2);   // abc def — o&#x27;rtasiga bo&#x27;sh joy\\nalert(&#x27;1&#x27; + 2);             // 12 — satr + son = satr&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>name</code> ga ismingizni yozing. <code>'Salom, ' + name + '!'</code> ko'rinishidagi satrni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> name = <span class=\"s\">'Aziz'</span>;\nalert(<span class=\"s\">'Salom, '</span> + name + <span class=\"s\">'!'</span>);   <span class=\"c\">// Salom, Aziz!</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let name = &#x27;Aziz&#x27;;\\nalert(&#x27;Salom, &#x27; + name + &#x27;!&#x27;);   // Salom, Aziz!&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>str1 = 'abc'</code>, <code>str2 = 'def'</code>. Ularni ulab, natijani <code>str</code> ga yozing va chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str1 = <span class=\"s\">'abc'</span>;\n<span class=\"k\">let</span> str2 = <span class=\"s\">'def'</span>;\n<span class=\"k\">let</span> str = str1 + str2;   <span class=\"c\">// yangi satr</span>\nalert(str);              <span class=\"c\">// abcdef</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str1 = &#x27;abc&#x27;;\\nlet str2 = &#x27;def&#x27;;\\nlet str = str1 + str2;   // yangi satr\\nalert(str);              // abcdef&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Satrlar qaysi belgi bilan ulanadi?",
+   "options": [
+    "<code>,</code>",
+    "<code>&amp;</code>",
+    "<code>.</code>",
+    "<code>+</code>"
+   ]
+  },
+  {
+   "q": "<code>'abc' + 'def'</code> natijasi?",
+   "options": [
+    "'abc+def'",
+    "'abcdef'",
+    "NaN",
+    "'abc def'"
+   ]
+  },
+  {
+   "q": "<code>'1' + 2</code> natijasi?",
+   "options": [
+    "'3'",
+    "NaN",
+    "3",
+    "'12'"
+   ]
+  },
+  {
+   "q": "Ikki satr orasiga bo'sh joy qanday qo'yiladi?",
+   "options": [
+    "<code>a ' ' b</code>",
+    "<code>a + b + ' '</code>",
+    "<code>a + ' ' + b</code>",
+    "<code>a, b</code>"
+   ]
+  },
+  {
+   "q": "Satrlarni ulash qanday ataladi?",
+   "options": [
+    "Konkatenatsiya",
+    "Iteratsiya",
+    "Destrukturizatsiya",
+    "Rekursiya"
+   ]
+  }
+ ],
+ "source_n": 28
+}

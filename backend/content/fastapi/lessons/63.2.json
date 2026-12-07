@@ -1,0 +1,62 @@
+{
+ "id": "63.2",
+ "topic": 63,
+ "title": "Ichma-ich Security va mavzu xulosasi",
+ "html": "<p><code>SecurityScopes</code> ning foydali xususiyati — u zanjirdagi <b>barcha</b> talablarni yig'adi. Agar <code>faol_foydalanuvchi</code> bog'liqligi <code>joriy_foydalanuvchi</code> ga <code>Security(..., scopes=[\"profil\"])</code> bilan tayansa va endpoint <code>Security(faol_foydalanuvchi, scopes=[\"kitob:yozish\"])</code> talab qilsa, <code>joriy_foydalanuvchi</code> ikkalasini ko'radi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Security\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer, SecurityScopes\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\noauth2 = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>, scopes={<span class=\"s\">\"profil\"</span>: <span class=\"s\">\"Profil\"</span>, <span class=\"s\">\"kitob:yozish\"</span>: <span class=\"s\">\"Yozish\"</span>})\napp = FastAPI()\n\n\n<span class=\"k\">def</span> joriy(kerakli: SecurityScopes, token: Annotated[<span class=\"t\">str</span>, Security(oauth2)]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    <span class=\"k\">return</span> kerakli.scopes\n\n\n<span class=\"k\">def</span> faol(scopes: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Security(joriy, scopes=[<span class=\"s\">\"profil\"</span>])]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    <span class=\"k\">return</span> scopes\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> qosh(scopes: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Security(faol, scopes=[<span class=\"s\">\"kitob:yozish\"</span>])]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"tekshiriladi\"</span>: scopes}\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers={<span class=\"s\">\"Authorization\"</span>: <span class=\"s\">\"Bearer t\"</span>}).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"post\"</span>][<span class=\"s\">\"security\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">def</span> joriy(kerakli: SecurityScopes, token: Annotated[<span class=\"t\">str</span>, Security(oauth2)]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:</code></td><td><code>joriy</code> — zanjirning eng ichki bo'g'ini; <code>SecurityScopes</code> unga yuqoridagi barcha talablarni beradi.</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> faol(scopes: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Security(joriy, scopes=[<span class=\"s\">\"profil\"</span>])]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:</code></td><td><code>faol</code> o'z talabini (<code>profil</code>) qo'shadi.</td></tr><tr><td>20</td><td><code><span class=\"k\">def</span> qosh(scopes: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>], Security(faol, scopes=[<span class=\"s\">\"kitob:yozish\"</span>])]):</code></td><td>Endpoint o'z talabini (<code>kitob:yozish</code>) qo'shadi — natijada ikkalasi ham tekshiriladi.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"post\"</span>][<span class=\"s\">\"security\"</span>])</code></td><td>Hujjatda endpoint uchun kerakli scope'lar ro'yxati — Authorize oynasi shunga qarab belgilaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'tekshiriladi': ['kitob:yozish', 'profil']}\n[{'OAuth2PasswordBearer': ['kitob:yozish', 'profil']}]</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Qism</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>OAuth2PasswordBearer(scopes={...})</code></td><td>Mavjud scope'lar va tavsifi (hujjat)</td></tr><tr><td><code>/token</code> da <code>forma.scopes</code></td><td>So'ralgan scope'lar; ruxsat etilganlar bilan kesishma tokenga</td></tr><tr><td><code>Security(dep, scopes=[...])</code></td><td>Endpoint yoki bog'liqlik talabi</td></tr><tr><td><code>SecurityScopes</code></td><td>Zanjirdagi barcha talablar (<code>.scopes</code>, <code>.scope_str</code>)</td></tr><tr><td>Yetishmasa</td><td>401 + <code>WWW-Authenticate: Bearer scope=\"...\"</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"63.2\"><div class=\"card\"><b>🧪 Simulyator — qo'riqchi.</b> Endpointni tanlang va token ichidagi scope'larni belgilang:<br>\n<select id=\"so_e\" onchange=\"scG()\"><option value=\"items\">GET /users/me/items/</option><option value=\"me\">GET /users/me/</option><option value=\"status\">GET /status/</option></select>\n<label><input type=\"checkbox\" id=\"so_me\" checked onchange=\"scG()\"> token: me</label> <label><input type=\"checkbox\" id=\"so_it\" onchange=\"scG()\"> token: items</label> <label><input type=\"checkbox\" id=\"so_tk\" checked onchange=\"scG()\"> token to'g'ri</label>\n<pre id=\"so_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>SecurityScopes</code> zanjirdagi barcha <code>Security(..., scopes=...)</code> talablarini yig'adi.</li><li>Talablar hujjatga ham yoziladi.</li><li>Keyingi mavzu: HTTP Basic autentifikatsiya.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>SecurityScopes</code> dagi scope'larni bo'shliq bilan birlashtirilgan matn sifatida beradigan atribut?"
+  },
+  {
+   "q": "Zanjirdagi talablar yig'iladimi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ichki bog'liqlikdagi SecurityScopes nimani ko'radi?",
+   "options": [
+    "Zanjirdagi barcha talablarni",
+    "Hech narsani",
+    "Faqat o'zinikini",
+    "Faqat endpoint'nikini"
+   ]
+  },
+  {
+   "q": "<code>kerakli.scope_str</code>?",
+   "options": [
+    "Ro'yxat",
+    "Bo'shliq bilan birlashtirilgan matn",
+    "Token",
+    "Lug'at"
+   ]
+  },
+  {
+   "q": "Scope talablari hujjatda?",
+   "options": [
+    "Xato",
+    "Faqat description'da",
+    "Ko'rinmaydi",
+    "security bo'limida ko'rinadi"
+   ]
+  },
+  {
+   "q": "Mavjud scope'lar tavsifi qayerda?",
+   "options": [
+    "JWT",
+    "Security()",
+    "SecurityScopes",
+    "OAuth2PasswordBearer(scopes=...)"
+   ]
+  },
+  {
+   "q": "<code>Security</code> endpoint'dan tashqari qayerda ishlaydi?",
+   "options": [
+    "Hech qayerda",
+    "Bog'liqliklar ichida ham",
+    "Faqat endpoint'da",
+    "Faqat middleware'da"
+   ]
+  }
+ ]
+}

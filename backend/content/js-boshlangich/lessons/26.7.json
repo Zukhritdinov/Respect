@@ -1,0 +1,56 @@
+{
+ "id": "26.7",
+ "topic": 26,
+ "title": "Ro'yxat bandlari bilan ishlash",
+ "html": "<div class=\"theory\"><p>Yangi band qo'shish: <code>new Option(matn, value)</code> yaratib, <code>select.add(opt)</code>. O'chirish: <code>select.remove(indeks)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Band qo'shish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;option</span><span class=\"k\">&gt;</span>Bir<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span> <span class=\"t\">placeholder</span>=<span class=\"s\">\"yangi band\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Qo'shish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#select'</span>);\n<span class=\"k\">let</span> inp = document.querySelector(<span class=\"s\">'#inp'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  select.add(<span class=\"k\">new</span> Option(inp.value, inp.value));\n  inp.value = <span class=\"s\">''</span>;\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;&lt;option&gt;Bir&lt;/option&gt;&lt;/select&gt;\\n&lt;input id=\\&quot;inp\\&quot; placeholder=\\&quot;yangi band\\&quot;&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Qo&#x27;shish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#select&#x27;);\\nlet inp = document.querySelector(&#x27;#inp&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  select.add(new Option(inp.value, inp.value));\\n  inp.value = &#x27;&#x27;;\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">1 dan 12 gacha oylar raqamlarini ro'yxatga sikl bilan qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"month\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#month'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">12</span>; i++) {\n  select.add(<span class=\"k\">new</span> Option(i + <span class=\"s\">'-oy'</span>, i));\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;month\\&quot;&gt;&lt;/select&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#month&#x27;);\\nfor (let i = 1; i &lt;= 12; i++) {\\n  select.add(new Option(i + &#x27;-oy&#x27;, i));\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Yangi band yaratish?",
+   "options": [
+    "<code>option.create()</code>",
+    "<code>new Option(matn, value)</code>",
+    "<code>document.option()</code>",
+    "<code>new Select()</code>"
+   ]
+  },
+  {
+   "q": "Bandni ro'yxatga qo'shish?",
+   "options": [
+    "<code>select.push(opt)</code>",
+    "<code>select.add(opt)</code>",
+    "<code>select.options = opt</code>",
+    "<code>select.append = opt</code>"
+   ]
+  },
+  {
+   "q": "Bandni o'chirish?",
+   "options": [
+    "<code>select.options = []</code>",
+    "<code>select.remove(indeks)</code>",
+    "<code>select.delete(matn)</code>",
+    "<code>select.pop()</code>"
+   ]
+  },
+  {
+   "q": "<code>new Option('Olma', 'apple')</code> — value?",
+   "options": [
+    "<code>'Olma'</code>",
+    "0",
+    "<code>'apple'</code>",
+    "<code>null</code>"
+   ]
+  },
+  {
+   "q": "Inputdagi matnni band qilib qo'shgach input ni tozalash?",
+   "options": [
+    "<code>inp.value = ''</code>",
+    "<code>inp.remove()</code>",
+    "Shart emas va iloji yo'q",
+    "<code>inp.clear</code>"
+   ]
+  }
+ ],
+ "source_n": 413
+}

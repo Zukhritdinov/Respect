@@ -1,0 +1,86 @@
+{
+ "id": "6.3",
+ "topic": 6,
+ "title": "Qisqa shart va match-case",
+ "html": "<h2>Qisqa shartli ifoda</h2>\n<p>Ko'pincha shart faqat <b>ikki qiymatdan birini tanlash</b> uchun kerak bo'ladi. Buning uchun bir qatorli yozuv bor: <code>A if shart else B</code> — \"shart rost bo'lsa A, aks holda B\". U ifoda, ya'ni qiymat qaytaradi — shuning uchun uni nomga bog'lash yoki to'g'ridan-to'g'ri <code>print</code> ichida ishlatish mumkin:</p>\n<pre>son = 7\nturi = <span class=\"s\">\"juft\"</span> <span class=\"k\">if</span> son % 2 == 0 <span class=\"k\">else</span> <span class=\"s\">\"toq\"</span>\n<span class=\"t\">print</span>(turi)\nyosh = 16\n<span class=\"t\">print</span>(<span class=\"s\">\"kattalar\"</span> <span class=\"k\">if</span> yosh &gt;= 18 <span class=\"k\">else</span> <span class=\"s\">\"bolalar\"</span>, <span class=\"s\">\"chiptasi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>turi = <span class=\"s\">\"juft\"</span> <span class=\"k\">if</span> son % 2 == 0 <span class=\"k\">else</span> <span class=\"s\">\"toq\"</span></code></td><td>Shart yolg'on, shuning uchun <code>else</code> dan keyingi qiymat — <code>\"toq\"</code> — tanlanadi va <code>turi</code> ga bog'lanadi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"kattalar\"</span> <span class=\"k\">if</span> yosh &gt;= 18 <span class=\"k\">else</span> <span class=\"s\">\"bolalar\"</span>, <span class=\"s\">\"chiptasi\"</span>)</code></td><td>Qisqa shart <code>print</code> ichida: tanlangan so'z gapning bir qismiga aylanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">toq\nbolalar chiptasi</pre></details>\n<p>Xuddi shu ish oddiy <code>if</code>/<code>else</code> bilan to'rt qator bo'lardi:</p>\n<pre>son = 7\n<span class=\"k\">if</span> son % 2 == 0:\n    turi = <span class=\"s\">\"juft\"</span>\n<span class=\"k\">else</span>:\n    turi = <span class=\"s\">\"toq\"</span>\n<span class=\"t\">print</span>(turi)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> son % 2 == 0:</code></td><td>Natija bir xil, lekin ikkala tarmoqda ham <code>turi = ...</code> takrorlanyapti. Qisqa shart aynan shunday \"bitta qiymat tanlash\" holatlari uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">toq</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Qisqa shartni faqat <b>oddiy</b> tanlov uchun ishlating. Ichma-ich qisqa shartlar (<code>A if x else B if y else C</code>) o'qishni qiyinlashtiradi — bunday holda <code>if</code>/<code>elif</code> yaxshiroq.</div>\n<h2>match-case (Python 3.10+)</h2>\n<p>Bitta qiymatni ko'p variantlar bilan solishtirish kerak bo'lsa, <code>match</code> qulay. U \"shu qiymat qaysi <code>case</code> ga mos keladi?\" degan savolga javob beradi:</p>\n<pre>buyruq = <span class=\"s\">\"stop\"</span>\nmatch buyruq:\n    case <span class=\"s\">\"start\"</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Ishga tushdi\"</span>)\n    case <span class=\"s\">\"stop\"</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"To'xtadi\"</span>)\n    case _:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Noma'lum buyruq\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>match buyruq:</code></td><td><code>match</code> dan keyin solishtiriladigan qiymat.</td></tr><tr><td>3</td><td><code>case <span class=\"s\">\"start\"</span>:</code></td><td><code>case</code> lar yuqoridan pastga tekshiriladi: <code>\"start\"</code> ga tengmi? Yo'q.</td></tr><tr><td>5</td><td><code>case <span class=\"s\">\"stop\"</span>:</code></td><td><code>\"stop\"</code> ga tengmi? Ha — shu blok bajariladi va butun <code>match</code> tugaydi.</td></tr><tr><td>7</td><td><code>case _:</code></td><td><code>_</code> — \"istalgan qiymat\": yuqoridagilarning hech biri mos kelmasa ishlaydi (<code>else</code> kabi). U eng oxirida turishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">To'xtadi</pre></details>\n<h2>Bir nechta qiymat, as va umumiy nom</h2>\n<pre>buyruq = <span class=\"s\">\"halt\"</span>\nmatch buyruq:\n    case <span class=\"s\">\"go\"</span> | <span class=\"s\">\"start\"</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Yuramiz\"</span>)\n    case <span class=\"s\">\"stop\"</span> | <span class=\"s\">\"halt\"</span> <span class=\"k\">as</span> qaysi:\n        <span class=\"t\">print</span>(<span class=\"s\">\"To'xtaymiz, buyruq:\"</span>, qaysi)\n    case boshqa:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Noma'lum:\"</span>, boshqa)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>case <span class=\"s\">\"go\"</span> | <span class=\"s\">\"start\"</span>:</code></td><td><code>|</code> — \"yoki\": ikki qiymatdan biri bo'lsa mos keladi.</td></tr><tr><td>5</td><td><code>case <span class=\"s\">\"stop\"</span> | <span class=\"s\">\"halt\"</span> <span class=\"k\">as</span> qaysi:</code></td><td><code>as qaysi</code> — mos kelgan aniq qiymat <code>qaysi</code> nomiga bog'lanadi. Bir nechta variantdan qaysi biri kelganini bilish kerak bo'lganda qulay.</td></tr><tr><td>7</td><td><code>case boshqa:</code></td><td>Oddiy nom (<code>boshqa</code>) — <code>_</code> kabi har qanday qiymatga mos keladi, lekin qiymatni nomga ham bog'laydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">To'xtaymiz, buyruq: halt</pre></details>\n<p class=\"ex-title\">🧪 Oylar va fasllar</p>\n<pre>oy = 7\nmatch oy:\n    case 12 | 1 | 2:\n        fasl = <span class=\"s\">\"qish\"</span>\n    case 3 | 4 | 5:\n        fasl = <span class=\"s\">\"bahor\"</span>\n    case 6 | 7 | 8:\n        fasl = <span class=\"s\">\"yoz\"</span>\n    case 9 | 10 | 11:\n        fasl = <span class=\"s\">\"kuz\"</span>\n    case _:\n        fasl = <span class=\"s\">\"noto'g'ri oy\"</span>\n<span class=\"t\">print</span>(fasl)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>case 6 | 7 | 8:</code></td><td>7 shu qatordagi variantlardan biriga teng — <code>fasl</code> \"yoz\" bo'ldi.</td></tr><tr><td>11</td><td><code>case _:</code></td><td>1–12 dan tashqari har qanday son uchun xato xabari.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(fasl)</code></td><td>E'tibor bering: <code>case</code> ichida bog'langan nomlar (<code>fasl</code>) <code>match</code> tugagandan keyin ham ishlatilishi mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">yoz</pre></details>\n<p class=\"ex-title\">🧪 Qo'shimcha shart (guard)</p>\n<pre>ball = 92\nmatch ball:\n    case b <span class=\"k\">if</span> b &gt;= 86:\n        <span class=\"t\">print</span>(<span class=\"s\">\"A'lo\"</span>)\n    case b <span class=\"k\">if</span> b &gt;= 56:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Qoniqarli\"</span>)\n    case _:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Qoniqarsiz\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>case b <span class=\"k\">if</span> b &gt;= 86:</code></td><td>Qiymat <code>b</code> nomiga olinadi va <code>if</code> bilan qo'shimcha shart tekshiriladi. Shart rost bo'lsagina <code>case</code> mos hisoblanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">A'lo</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>match</code> faqat Python <b>3.10</b> va undan yangi versiyalarda ishlaydi. Oraliqlar (<code>&gt;=</code>) bilan ishlashda odatda oddiy <code>if</code>/<code>elif</code> soddaroq — <code>match</code> aniq qiymatlar bilan solishtirishda chiroyli.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>match</code> aslida bundan ham kuchli — u ro'yxat va lug'atlarning <b>tuzilishini</b> solishtira oladi (\"structural pattern matching\"). Bu murakkab mavzu, kerak bo'lganda unga qaytamiz.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>A if shart else B</code> — ikki qiymatdan birini tanlovchi ifoda; oddiy holatlar uchun.</li><li><code>match qiymat:</code> + <code>case ...:</code> — qiymatni variantlar bilan solishtirish (3.10+); faqat birinchi mos <code>case</code> ishlaydi.</li><li><code>case 1 | 2:</code> — bir nechta qiymat; <code>case ... as nom:</code> — mos kelgan qiymatni nomga olish.</li><li><code>case _:</code> — qolgan hammasi; <code>case nom:</code> — qolgan hammasi va qiymatni nomga olish.</li><li><code>case x if shart:</code> — qo'shimcha shart (guard).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"ha\" if 3 &gt; 5 else \"yo'q\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>x = 10</code> keyin <code>print(x * 2 if x &gt; 5 else x)</code>"
+  },
+  {
+   "q": "<code>match</code> da \"qolgan barcha holatlar\" qaysi belgi bilan yoziladi? (<code>case ...:</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">k = 2\nmatch k:\n    case 1 | 2:\n        <span class=\"t\">print</span>(<span class=\"s\">\"kam\"</span>)\n    case _:\n        <span class=\"t\">print</span>(<span class=\"s\">\"ko'p\"</span>)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"A\" if True else \"B\"</code> natijasi?",
+   "options": [
+    "True",
+    "\"B\"",
+    "\"A\"",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>x = -3; y = x if x &gt; 0 else -x</code> dan keyin <code>y</code>?",
+   "options": [
+    "0",
+    "-3",
+    "Xato",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>match</code> qaysi Python versiyasidan boshlab bor?",
+   "options": [
+    "3.6",
+    "3.0",
+    "3.10",
+    "2.7"
+   ]
+  },
+  {
+   "q": "<code>case _:</code> nimani bildiradi?",
+   "options": [
+    "Qolgan barcha holatlar",
+    "Bo'sh qiymat",
+    "Pastki chiziq belgisi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>case \"stop\" | \"halt\" as qaysi:</code> da <code>qaysi</code> nima?",
+   "options": [
+    "True",
+    "Xato",
+    "Har doim \"stop\"",
+    "Mos kelgan aniq qiymat (\"stop\" yoki \"halt\")"
+   ]
+  },
+  {
+   "q": "Birinchi mos <code>case</code> topilgach nima bo'ladi?",
+   "options": [
+    "Uning bloki bajariladi va match tugaydi",
+    "Dastur to'xtaydi",
+    "case _ ham bajariladi",
+    "Keyingi case lar ham tekshiriladi"
+   ]
+  },
+  {
+   "q": "Qaysi holatda qisqa shart eng mos?",
+   "options": [
+    "5 ta variantni solishtirishda",
+    "Ikki qiymatdan birini tanlashda",
+    "Hech qachon",
+    "Uzun bloklarni bajarishda"
+   ]
+  }
+ ]
+}

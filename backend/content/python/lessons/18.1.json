@@ -1,0 +1,74 @@
+{
+ "id": "18.1",
+ "topic": 18,
+ "title": "import va standart kutubxona",
+ "html": "<p><b>Modul</b> — Python kodi yozilgan fayl. Uni <code>import</code> qilib, ichidagi tayyor funksiyalardan foydalanamiz. Python bilan birga yuzlab modul keladi — <b>standart kutubxona</b>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Uyda har asbobni o'zingiz yasamaysiz: tayyor asboblar qutisini olib kelasiz. <code>import</code> — qutini olib kelish, <code>quti.asbob</code> — undan foydalanish.</div>\n<pre><span class=\"k\">import</span> math\n<span class=\"k\">import</span> datetime <span class=\"k\">as</span> dt\n<span class=\"k\">from</span> random <span class=\"k\">import</span> randint, seed\n\n<span class=\"t\">print</span>(math.sqrt(144), math.pi, math.ceil(4.1), math.floor(4.9))\nseed(7)\n<span class=\"t\">print</span>(1 &lt;= randint(1, 6) &lt;= 6)\n<span class=\"t\">print</span>(dt.date(2026, 3, 21).year, math.gcd(12, 18))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> math</code></td><td>Butun modul. Ichidagisiga <code>math.</code> orqali murojaat — qayerdan kelgani ko'rinib turadi.</td></tr><tr><td>2</td><td><code><span class=\"k\">import</span> datetime <span class=\"k\">as</span> dt</code></td><td><code>as</code> — uzun nomga qisqa laqab berish.</td></tr><tr><td>3</td><td><code><span class=\"k\">from</span> random <span class=\"k\">import</span> randint, seed</code></td><td>Faqat kerakli nomlar, to'g'ridan-to'g'ri ishlatiladi.</td></tr><tr><td>6</td><td><code>seed(7)</code></td><td><code>seed</code> — tasodifni <b>takrorlanadigan</b> qiladi: bir xil urug' — bir xil sonlar. Testda qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12.0 3.141592653589793 5 4\nTrue\n2026 6</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>from math import *</code> yozmang: o'nlab nom kelib, o'zingiznikini <b>bosib ketishi</b> mumkin. Masalan, <code>math.pow</code> tayyor <code>pow</code> ning o'rnini egallaydi.</div>\n<h2>random — tasodif</h2>\n<pre><span class=\"k\">import</span> random\n\nrandom.seed(1)\nroyxat = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"nok\"</span>, <span class=\"s\">\"uzum\"</span>, <span class=\"s\">\"anor\"</span>]\n<span class=\"t\">print</span>(random.choice(royxat) <span class=\"k\">in</span> royxat, <span class=\"t\">len</span>(random.sample(royxat, 2)))\nrandom.shuffle(royxat)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(royxat))\n<span class=\"t\">print</span>(0 &lt;= random.random() &lt; 1, <span class=\"t\">len</span>(random.choices(<span class=\"s\">\"ab\"</span>, k=5)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"t\">print</span>(random.choice(royxat) <span class=\"k\">in</span> royxat, <span class=\"t\">len</span>(random.sample(royxat, 2)))</code></td><td><code>choice</code> — bittasini, <code>sample</code> — <b>takrorsiz</b> bir nechtasini tanlaydi.</td></tr><tr><td>6</td><td><code>random.shuffle(royxat)</code></td><td><code>shuffle</code> ro'yxatni joyida aralashtiradi (<code>None</code> qaytaradi!).</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(0 &lt;= random.random() &lt; 1, <span class=\"t\">len</span>(random.choices(<span class=\"s\">\"ab\"</span>, k=5)))</code></td><td><code>random()</code> — 0 dan 1 gacha kasr; <code>choices</code> — takror bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True 2\n['anor', 'nok', 'olma', 'uzum']\nTrue 5</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Parol yoki token uchun <code>random</code> yaramaydi — uni oldindan aytib bo'ladi. <code>secrets</code> modulini oling: <code>secrets.token_hex(16)</code>.</div>\n<h2>datetime — sana va vaqt</h2>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date, datetime, timedelta\n\nnavroz = date(2026, 3, 21)\n<span class=\"t\">print</span>(navroz.strftime(<span class=\"s\">\"%d.%m.%Y\"</span>), navroz.weekday())\n<span class=\"t\">print</span>(navroz + timedelta(days=30), (date(2026, 12, 31) - navroz).days)\nt = datetime.strptime(<span class=\"s\">\"05.01.2026 14:30\"</span>, <span class=\"s\">\"%d.%m.%Y %H:%M\"</span>)\n<span class=\"t\">print</span>(t.hour, t.isoformat())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">print</span>(navroz.strftime(<span class=\"s\">\"%d.%m.%Y\"</span>), navroz.weekday())</code></td><td><code>strftime</code> — sanani matnga. <code>weekday()</code> — 0 dushanba, 6 yakshanba.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(navroz + timedelta(days=30), (date(2026, 12, 31) - navroz).days)</code></td><td>Sanaga kun qo'shish uchun <code>timedelta</code>. Ikki sana ayirmasi ham <code>timedelta</code>.</td></tr><tr><td>6</td><td><code>t = datetime.strptime(<span class=\"s\">\"05.01.2026 14:30\"</span>, <span class=\"s\">\"%d.%m.%Y %H:%M\"</span>)</code></td><td><code>strptime</code> — matndan sanaga. Qolip matnga aynan mos kelishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">21.03.2026 5\n2026-04-20 285\n14 2026-01-05T14:30:00</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>import m</code>, <code>import m as x</code>, <code>from m import nom</code>; <code>*</code> dan qoching.</li><li><code>math</code>, <code>random</code>, <code>datetime</code>, <code>secrets</code> — tayyor.</li><li><code>strftime</code> — sanadan matnga, <code>strptime</code> — matndan sanaga.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> math\n<span class=\"t\">print</span>(math.ceil(2.1))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> datetime <span class=\"k\">import</span> date\n<span class=\"t\">print</span>((date(2026, 1, 10) - date(2026, 1, 1)).days)</pre>"
+  },
+  {
+   "q": "Modulga qisqa laqab beruvchi so'z?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>from math import sqrt</code> dan keyin?",
+   "options": [
+    "sqrt(9)",
+    "import sqrt",
+    "math.sqrt(9)",
+    "sqrt.math(9)"
+   ]
+  },
+  {
+   "q": "<code>import *</code> xavfi?",
+   "options": [
+    "Sekin",
+    "Xato beradi",
+    "Nomlarni bosib ketishi mumkin",
+    "Xavf yo'q"
+   ]
+  },
+  {
+   "q": "<code>random.seed(5)</code> nima beradi?",
+   "options": [
+    "5 ta son",
+    "Takrorlanuvchan natija",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Token uchun qaysi modul?",
+   "options": [
+    "secrets",
+    "datetime",
+    "math",
+    "random"
+   ]
+  },
+  {
+   "q": "<code>strptime</code> vazifasi?",
+   "options": [
+    "Kun qo'shish",
+    "Matndan sana",
+    "Sanadan matn",
+    "Hozirgi vaqt"
+   ]
+  },
+  {
+   "q": "<code>random.shuffle(r)</code> nima qaytaradi?",
+   "options": [
+    "Son",
+    "Yangi ro'yxat",
+    "None",
+    "r"
+   ]
+  }
+ ]
+}

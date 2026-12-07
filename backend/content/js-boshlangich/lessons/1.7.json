@@ -1,0 +1,56 @@
+{
+ "id": "1.7",
+ "topic": 1,
+ "title": "Bir nechta skript fayli",
+ "html": "<div class=\"theory\">\n<p>Bir nechta <code>&lt;script&gt;</code> tegi bilan bir nechta faylni ulash mumkin. Ular <b>yozilgan tartibda</b> ketma-ket bajariladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki faylni ulash</p>\n<p class=\"code-label b-html\">index.html</p><pre class=\"code-html\"><span class=\"k\">&lt;!DOCTYPE</span> html<span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;html</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"t\">charset</span>=<span class=\"s\">\"utf-8\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script1.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>  <span class=\"c\">&lt;!-- avval shu bajariladi --&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script2.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>  <span class=\"c\">&lt;!-- keyin shu --&gt;</span>\n  <span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span></pre>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Uchta skript fayli yarating va ularni HTML faylga ulang. Ishlashini tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">index.html</p><pre class=\"code-html\"><span class=\"k\">&lt;!DOCTYPE</span> html<span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;html</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"t\">charset</span>=<span class=\"s\">\"utf-8\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script1.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script2.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script3.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">script1.js / script2.js / script3.js</p><pre class=\"code-js\"><span class=\"c\">// script1.js:</span>\nalert(<span class=\"n\">1</span>);\n<span class=\"c\">// script2.js:</span>\nalert(<span class=\"n\">2</span>);\n<span class=\"c\">// script3.js:</span>\nalert(<span class=\"n\">3</span>);\n<span class=\"c\">// Sahifa ochilganda 1, 2, 3 ketma-ket chiqadi</span></pre>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bir nechta JS faylni qanday ulash mumkin?",
+   "options": [
+    "Faqat bitta fayl ulash mumkin",
+    "Bitta src ga vergul bilan yozib",
+    "Har biri uchun alohida <code>&lt;script&gt;</code> tegi bilan",
+    "Fayllarni <code>&lt;link&gt;</code> bilan ulab"
+   ]
+  },
+  {
+   "q": "Ulangan fayllar qaysi tartibda bajariladi?",
+   "options": [
+    "Alifbo tartibida",
+    "Yozilgan tartibda, ketma-ket",
+    "Teskari tartibda",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "Birinchi faylda e'lon qilingan o'zgaruvchini ikkinchi faylda ishlatmoqchimiz. Qaysi fayl oldin ulanishi kerak?",
+   "options": [
+    "O'zgaruvchi e'lon qilingan fayl",
+    "O'zgaruvchi ishlatilgan fayl",
+    "Ikkalasi bir tegda",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Sahifada nechta <code>&lt;script&gt;</code> tegi bo'lishi mumkin?",
+   "options": [
+    "Istalgancha",
+    "Faqat head da bitta",
+    "Ko'pi bilan ikkita",
+    "Faqat bitta"
+   ]
+  },
+  {
+   "q": "a.js, keyin b.js ulangan. Birinchi qaysi fayl kodi bajariladi?",
+   "options": [
+    "a.js",
+    "b.js",
+    "Qaysi biri kichik bo'lsa",
+    "Ikkalasi bir vaqtda"
+   ]
+  }
+ ],
+ "source_n": 6
+}

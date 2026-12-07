@@ -1,0 +1,56 @@
+{
+ "id": "19.16",
+ "topic": 19,
+ "title": "Keyingi yoki oldingi yilning kuni",
+ "html": "<div class=\"theory\"><p>Xuddi shunday, yilga <code>± 1</code> qo'shib qo'shni yillarning sanalarini olamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Keyingi yilning bugungi kuni</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> date = <span class=\"k\">new</span> Date(now.getFullYear() + <span class=\"n\">1</span>, now.getMonth(), now.getDate());\nconsole.log(date.getDay());   <span class=\"c\">// keyingi yil shu kun — hafta kuni</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet date = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());\\nconsole.log(date.getDay());   // keyingi yil shu kun — hafta kuni&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Keyingi Yangi yil (1-yanvar) haftaning qaysi kuniga to'g'ri kelishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> days = [<span class=\"s\">'yakshanba'</span>, <span class=\"s\">'dushanba'</span>, <span class=\"s\">'seshanba'</span>, <span class=\"s\">'chorshanba'</span>, <span class=\"s\">'payshanba'</span>, <span class=\"s\">'juma'</span>, <span class=\"s\">'shanba'</span>];\n<span class=\"k\">let</span> date = <span class=\"k\">new</span> Date(<span class=\"k\">new</span> Date().getFullYear() + <span class=\"n\">1</span>, <span class=\"n\">0</span>, <span class=\"n\">1</span>);\nconsole.log(days[date.getDay()]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let days = [&#x27;yakshanba&#x27;, &#x27;dushanba&#x27;, &#x27;seshanba&#x27;, &#x27;chorshanba&#x27;, &#x27;payshanba&#x27;, &#x27;juma&#x27;, &#x27;shanba&#x27;];\\nlet date = new Date(new Date().getFullYear() + 1, 0, 1);\\nconsole.log(days[date.getDay()]);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Keyingi yil shu kuni?",
+   "options": [
+    "<code>now + 365</code>",
+    "<code>new Date(1, 0, 0)</code>",
+    "<code>now.setYear(1)</code>",
+    "<code>new Date(now.getFullYear() + 1, now.getMonth(), now.getDate())</code>"
+   ]
+  },
+  {
+   "q": "Keyingi Yangi yil?",
+   "options": [
+    "<code>new Date(yil, 12, 31)</code>",
+    "<code>new Date(yil, 0, 1)</code>",
+    "<code>new Date(yil + 1, 1, 1)</code>",
+    "<code>new Date(yil + 1, 0, 1)</code>"
+   ]
+  },
+  {
+   "q": "Oldingi yil shu kuni uchun nima o'zgaradi?",
+   "options": [
+    "Oy − 1",
+    "Yil − 1",
+    "Hech narsa",
+    "Kun − 365"
+   ]
+  },
+  {
+   "q": "29-fevral 2024 dan yil + 1 qilinsa?",
+   "options": [
+    "28-fevral 2025",
+    "1-mart 2025",
+    "29-fevral 2025",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>new Date(2025, 0, 1).getDay()</code> dan hafta kuni nomi qanday olinadi?",
+   "options": [
+    "<code>days[...]</code> massivi bilan",
+    "Iloji yo'q",
+    "<code>getDayName()</code>",
+    "<code>toDay()</code>"
+   ]
+  }
+ ],
+ "source_n": 328
+}

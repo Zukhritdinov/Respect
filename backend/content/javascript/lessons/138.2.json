@@ -1,0 +1,74 @@
+{
+ "id": "138.2",
+ "topic": 138,
+ "title": "Massiv va obyekt masalalari",
+ "html": "<p>\"30 ta vazifa\" to'plamidagi masalalarning o'zagi bir xil: <b>guruhlash, saralash, bo'laklash, aylantirish</b>. Shularni o'zlashtirsangiz, qolgani — kombinatsiya.</p>\n<pre><span class=\"k\">const</span> mahsulotlar = [\n  { nom: <span class=\"s\">\"Olma\"</span>, tur: <span class=\"s\">\"meva\"</span>, narx: 12 },\n  { nom: <span class=\"s\">\"Sabzi\"</span>, tur: <span class=\"s\">\"sabzavot\"</span>, narx: 5 },\n  { nom: <span class=\"s\">\"Banan\"</span>, tur: <span class=\"s\">\"meva\"</span>, narx: 20 },\n];\n\n<span class=\"k\">const</span> guruh = <span class=\"t\">Object</span>.groupBy(mahsulotlar, (m) =&gt; m.tur);\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.entries(guruh).map(([tur, m]) =&gt; <span class=\"s\">`${tur}: ${m.map((x) =&gt; x.nom)}`</span>));\n\n<span class=\"k\">const</span> jami = mahsulotlar.reduce((o, m) =&gt; ({ ...o, [m.tur]: (o[m.tur] ?? 0) + m.narx }), {});\n<span class=\"t\">console</span>.log(jami);\n\n<span class=\"k\">const</span> idBoyicha = <span class=\"k\">new</span> <span class=\"t\">Map</span>(mahsulotlar.map((m) =&gt; [m.nom, m]));\n<span class=\"t\">console</span>.log(idBoyicha.<span class=\"k\">get</span>(<span class=\"s\">\"Banan\"</span>).narx);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">const</span> guruh = <span class=\"t\">Object</span>.groupBy(mahsulotlar, (m) =&gt; m.tur);</code></td><td>Tayyor guruhlash. Eski brauzer uchun <code>reduce</code> bilan yoziladi (quyidagidek).</td></tr><tr><td>10</td><td><code><span class=\"k\">const</span> jami = mahsulotlar.reduce((o, m) =&gt; ({ ...o, [m.tur]: (o[m.tur] ?? 0) + m.narx }), {});</code></td><td><code>?? 0</code> — guruh birinchi marta uchrasa.</td></tr><tr><td>13</td><td><code><span class=\"k\">const</span> idBoyicha = <span class=\"k\">new</span> <span class=\"t\">Map</span>(mahsulotlar.map((m) =&gt; [m.nom, m]));</code></td><td>Tez qidirish uchun lug'at: har safar <code>find</code> bilan aylanib chiqmaymiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'meva: Olma,Banan', 'sabzavot: Sabzi' ]\n{ meva: 32, sabzavot: 5 }\n20</pre></details>\n<pre><span class=\"k\">const</span> oquvchilar = [\n  { ism: <span class=\"s\">\"Vali\"</span>, baho: 4 },\n  { ism: <span class=\"s\">\"Ali\"</span>, baho: 5 },\n  { ism: <span class=\"s\">\"Sardor\"</span>, baho: 5 },\n];\n<span class=\"k\">const</span> tartib = oquvchilar.toSorted((a, b) =&gt; b.baho - a.baho || a.ism.localeCompare(b.ism, <span class=\"s\">\"uz\"</span>));\n<span class=\"t\">console</span>.log(tartib.map((o) =&gt; o.ism), oquvchilar[0].ism);\n\n<span class=\"k\">const</span> bolakla = (m, n) =&gt; <span class=\"t\">Array</span>.<span class=\"k\">from</span>({ length: <span class=\"t\">Math</span>.ceil(m.length / n) }, (_, i) =&gt; m.slice(i * n, i * n + n));\n<span class=\"t\">console</span>.log(bolakla([1, 2, 3, 4, 5], 2));\n\n<span class=\"k\">const</span> zip = (...m) =&gt; <span class=\"t\">Array</span>.<span class=\"k\">from</span>({ length: <span class=\"t\">Math</span>.min(...m.map((x) =&gt; x.length)) }, (_, i) =&gt; m.map((x) =&gt; x[i]));\n<span class=\"t\">console</span>.log(zip([<span class=\"s\">\"a\"</span>, <span class=\"s\">\"b\"</span>], [1, 2, 3]));\n<span class=\"t\">console</span>.log([1, [2, [3, [4]]]].flat(Infinity));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">const</span> tartib = oquvchilar.toSorted((a, b) =&gt; b.baho - a.baho || a.ism.localeCompare(b.ism, <span class=\"s\">\"uz\"</span>));</code></td><td>Avval baho (kamayish), teng bo'lsa — ism. <code>||</code> ning vazifasi: 0 (teng) bo'lsa, keyingi mezon. <code>toSorted</code> asl massivni <b>o'zgartirmaydi</b>.</td></tr><tr><td>9</td><td><code><span class=\"k\">const</span> bolakla = (m, n) =&gt; <span class=\"t\">Array</span>.<span class=\"k\">from</span>({ length: <span class=\"t\">Math</span>.ceil(m.length / n) }, (_, i) =&gt; m.slice(i * n, i * n + n));</code></td><td>Nechta bo'lak kerakligini oldindan hisoblab, har biriga <code>slice</code>.</td></tr><tr><td>12</td><td><code><span class=\"k\">const</span> zip = (...m) =&gt; <span class=\"t\">Array</span>.<span class=\"k\">from</span>({ length: <span class=\"t\">Math</span>.min(...m.map((x) =&gt; x.length)) }, (_, i) =&gt; m.map((x) =&gt; x[i]));</code></td><td>Eng qisqasigacha juftlaymiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'Ali', 'Sardor', 'Vali' ] Vali\n[ [ 1, 2 ], [ 3, 4 ], [ 5 ] ]\n[ [ 'a', 1 ], [ 'b', 2 ] ]\n[ 1, 2, 3, 4 ]</pre></details>\n<pre><span class=\"k\">const</span> anagramma = (sozlar) =&gt; <span class=\"t\">Object</span>.values(<span class=\"t\">Object</span>.groupBy(sozlar, (s) =&gt; [...s.toLowerCase()].sort().join(<span class=\"s\">\"\"</span>)));\n<span class=\"t\">console</span>.log(anagramma([<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"mola\"</span>, <span class=\"s\">\"non\"</span>, <span class=\"s\">\"Loma\"</span>]));\n\n<span class=\"k\">const</span> palindrom = (s) =&gt; {\n  <span class=\"k\">const</span> t = s.toLowerCase().match(<span class=\"s\">/\\p{L}/gu</span>) ?? [];\n  <span class=\"k\">return</span> t.length &gt; 0 &amp;&amp; t.every((h, i) =&gt; h === t[t.length - 1 - i]);\n};\n<span class=\"t\">console</span>.log(palindrom(<span class=\"s\">\"Kiyik\"</span>), palindrom(<span class=\"s\">\"kitob\"</span>), palindrom(<span class=\"s\">\"Ana, ona\"</span>), palindrom(<span class=\"s\">\"!!!\"</span>));\n\n<span class=\"k\">function</span> engKop(m, n) {\n  <span class=\"k\">const</span> soni = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> x <span class=\"k\">of</span> m) soni.<span class=\"k\">set</span>(x, (soni.<span class=\"k\">get</span>(x) ?? 0) + 1);\n  <span class=\"k\">return</span> [...soni].sort((a, b) =&gt; b[1] - a[1]).slice(0, n);\n}\n<span class=\"t\">console</span>.log(engKop(<span class=\"s\">\"Ali Vali Ali Gani Ali Vali\"</span>.split(<span class=\"s\">\" \"</span>), 2));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> anagramma = (sozlar) =&gt; <span class=\"t\">Object</span>.values(<span class=\"t\">Object</span>.groupBy(sozlar, (s) =&gt; [...s.toLowerCase()].sort().join(<span class=\"s\">\"\"</span>)));</code></td><td>Harflari saralangani bir xil bo'lsa — anagramma. Kalitni topish — masalaning yarmi.</td></tr><tr><td>5</td><td><code><span class=\"k\">const</span> t = s.toLowerCase().match(<span class=\"s\">/\\p{L}/gu</span>) ?? [];</code></td><td>Faqat harflar; bo'sh natija palindrom emas deb kelishdik — kelishuvni <b>aniq</b> ayting.</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> [...soni].sort((a, b) =&gt; b[1] - a[1]).slice(0, n);</code></td><td>Sanash → saralash → kesish: \"eng ko'p N ta\" masalalarining umumiy yo'li.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ [ 'olma', 'mola', 'Loma' ], [ 'non' ] ]\ntrue false false false\n[ [ 'Ali', 3 ], [ 'Vali', 2 ] ]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Guruhlash: <code>Object.groupBy</code>, <code>reduce</code>, <code>Map</code>.</li><li>Saralash: bir nechta mezon <code>||</code> bilan; <code>toSorted</code>.</li><li>Bo'laklash, zip, flat.</li><li>Kalitni topish + sanash → saralash → kesish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Guruhlovchi tayyor metod: <code>Object.____</code>"
+  },
+  {
+   "q": "Asl massivni o'zgartirmay saralash?"
+  },
+  {
+   "q": "Hamma ichma-ichlikni tekislash: <code>flat(____)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ikki mezonli saralash?",
+   "options": [
+    "a || b",
+    "a &amp;&amp; b",
+    "Ikki sort",
+    "a + b"
+   ]
+  },
+  {
+   "q": "Anagramma kaliti?",
+   "options": [
+    "Birinchi harf",
+    "Saralangan harflar",
+    "Teskari so'z",
+    "Uzunlik"
+   ]
+  },
+  {
+   "q": "<code>toSorted</code> va <code>sort</code>?",
+   "options": [
+    "Tezlik",
+    "Bir xil",
+    "sort nusxa",
+    "toSorted nusxa qaytaradi"
+   ]
+  },
+  {
+   "q": "id bo'yicha tez qidirish?",
+   "options": [
+    "find",
+    "Map",
+    "indexOf",
+    "filter"
+   ]
+  },
+  {
+   "q": "Eng ko'p N ta?",
+   "options": [
+    "max",
+    "find",
+    "Sanash, saralash, kesish",
+    "Faqat sort"
+   ]
+  },
+  {
+   "q": "<code>?? 0</code> nega?",
+   "options": [
+    "Xato ushlash",
+    "0 ga bo'lish",
+    "Tezlik",
+    "Birinchi uchrashda undefined"
+   ]
+  }
+ ]
+}

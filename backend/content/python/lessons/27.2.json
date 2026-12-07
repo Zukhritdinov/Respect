@@ -1,0 +1,74 @@
+{
+ "id": "27.2",
+ "topic": 27,
+ "title": "Parametrli dekoratorlar va amaliyot",
+ "html": "<p><code>@qayta(3)</code> kabi parametrli dekorator uchun yana bir qavat kerak: <code>qayta(3)</code> chaqiriladi va <b>dekorator qaytaradi</b>, keyin u funksiyani o'raydi.</p>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> wraps\n\n\n<span class=\"k\">def</span> qayta(marta, xatolar=(<span class=\"t\">Exception</span>,)):\n    <span class=\"k\">def</span> dekorator(f):\n        @wraps(f)\n        <span class=\"k\">def</span> orovchi(*args, **kwargs):\n            <span class=\"k\">for</span> urinish <span class=\"k\">in</span> <span class=\"t\">range</span>(1, marta + 1):\n                <span class=\"k\">try</span>:\n                    <span class=\"k\">return</span> f(*args, **kwargs)\n                <span class=\"k\">except</span> xatolar <span class=\"k\">as</span> x:\n                    <span class=\"t\">print</span>(<span class=\"s\">f\"{urinish}-urinish: {x}\"</span>)\n                    <span class=\"k\">if</span> urinish == marta:\n                        <span class=\"k\">raise</span>\n\n        <span class=\"k\">return</span> orovchi\n\n    <span class=\"k\">return</span> dekorator\n\n\njavoblar = <span class=\"t\">iter</span>([<span class=\"k\">None</span>, <span class=\"k\">None</span>, <span class=\"s\">\"ma'lumot\"</span>])\n\n\n@qayta(3, xatolar=(<span class=\"t\">ConnectionError</span>,))\n<span class=\"k\">def</span> serverdan():\n    j = <span class=\"t\">next</span>(javoblar)\n    <span class=\"k\">if</span> j <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> <span class=\"t\">ConnectionError</span>(<span class=\"s\">\"ulanmadi\"</span>)\n    <span class=\"k\">return</span> j\n\n\n<span class=\"t\">print</span>(serverdan())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">def</span> qayta(marta, xatolar=(<span class=\"t\">Exception</span>,)):</code></td><td>Eng tashqi qavat — sozlama (necha marta, qaysi xatolar).</td></tr><tr><td>5</td><td><code><span class=\"k\">def</span> dekorator(f):</code></td><td>O'rta qavat — haqiqiy dekorator.</td></tr><tr><td>7</td><td><code><span class=\"k\">def</span> orovchi(*args, **kwargs):</code></td><td>Ichki qavat — o'rovchi. Hammasi closure orqali <code>marta</code> ni ko'radi.</td></tr><tr><td>14</td><td><code><span class=\"k\">raise</span></code></td><td>Oxirgi urinishda ham bo'lmasa — xatoni yashirmay, yuqoriga beramiz.</td></tr><tr><td>23</td><td><code></code></td><td>Ikki urinish yiqildi, uchinchisi muvaffaqiyatli.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-urinish: ulanmadi\n2-urinish: ulanmadi\nma'lumot</pre></details>\n<h2>Ro'yxatga olish — FastAPI siri</h2>\n<pre>yollar = {}\n\n\n<span class=\"k\">def</span> yol(manzil):\n    <span class=\"k\">def</span> dekorator(f):\n        yollar[manzil] = f\n        <span class=\"k\">return</span> f\n\n    <span class=\"k\">return</span> dekorator\n\n\n@yol(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> bosh():\n    <span class=\"k\">return</span> <span class=\"s\">\"Bosh sahifa\"</span>\n\n\n@yol(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> salom(ism=<span class=\"s\">\"mehmon\"</span>):\n    <span class=\"k\">return</span> <span class=\"s\">f\"Salom, {ism}\"</span>\n\n\n<span class=\"k\">def</span> sorov(manzil, **params):\n    f = yollar.get(manzil)\n    <span class=\"k\">return</span> f(**params) <span class=\"k\">if</span> f <span class=\"k\">else</span> <span class=\"s\">\"404\"</span>\n\n\n<span class=\"t\">print</span>(sorov(<span class=\"s\">\"/\"</span>), <span class=\"s\">\"|\"</span>, sorov(<span class=\"s\">\"/salom\"</span>, ism=<span class=\"s\">\"Lola\"</span>), <span class=\"s\">\"|\"</span>, sorov(<span class=\"s\">\"/yoq\"</span>), <span class=\"s\">\"|\"</span>, bosh())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>yollar[manzil] = f</code></td><td>Dekorator funksiyani <b>o'ramaydi</b> — faqat lug'atga yozib qo'yadi va o'zini qaytaradi.</td></tr><tr><td>12</td><td><code>@yol(<span class=\"s\">\"/\"</span>)</code></td><td>FastAPI dagi <code>@app.get(\"/\")</code> aynan shu g'oya.</td></tr><tr><td>27</td><td><code><span class=\"t\">print</span>(sorov(<span class=\"s\">\"/\"</span>), <span class=\"s\">\"|\"</span>, sorov(<span class=\"s\">\"/salom\"</span>, ism=<span class=\"s\">\"Lola\"</span>), <span class=\"s\">\"|\"</span>, sorov(<span class=\"s\">\"/yoq\"</span>), <span class=\"s\">\"|\"</span>, bosh())</code></td><td>Oddiy chaqiruv ham ishlaydi — funksiya o'zgarmagan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Bosh sahifa | Salom, Lola | 404 | Bosh sahifa</pre></details>\n<h2>Bir nechta dekorator va klass dekoratori</h2>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> wraps\n\n\n<span class=\"k\">def</span> teg(nom):\n    <span class=\"k\">def</span> d(f):\n        @wraps(f)\n        <span class=\"k\">def</span> o(*a):\n            <span class=\"k\">return</span> <span class=\"s\">f\"&lt;{nom}&gt;{f(*a)}&lt;/{nom}&gt;\"</span>\n\n        <span class=\"k\">return</span> o\n\n    <span class=\"k\">return</span> d\n\n\n@teg(<span class=\"s\">\"b\"</span>)\n@teg(<span class=\"s\">\"i\"</span>)\n<span class=\"k\">def</span> matn(s):\n    <span class=\"k\">return</span> s\n\n\n<span class=\"k\">def</span> yagona(klass):\n    obyektlar = {}\n\n    @wraps(klass, updated=())\n    <span class=\"k\">def</span> yasa(*a):\n        <span class=\"k\">if</span> klass <span class=\"k\">not</span> <span class=\"k\">in</span> obyektlar:\n            obyektlar[klass] = klass(*a)\n        <span class=\"k\">return</span> obyektlar[klass]\n\n    <span class=\"k\">return</span> yasa\n\n\n@yagona\n<span class=\"k\">class</span> Baza:\n    <span class=\"k\">def</span> __init__(self):\n        <span class=\"t\">print</span>(<span class=\"s\">\"(ulandi)\"</span>)\n\n\n<span class=\"t\">print</span>(matn(<span class=\"s\">\"salom\"</span>))\n<span class=\"t\">print</span>(Baza() <span class=\"k\">is</span> Baza())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code></code></td><td>Pastdagisi <b>birinchi</b> o'raydi: <code>b(i(matn))</code>. Natijada <code>b</code> tashqarida.</td></tr><tr><td>20</td><td><code></code></td><td>Klassni ham dekoratsiya qilsa bo'ladi: bu yerda faqat bitta obyekt yaratiladi.</td></tr><tr><td>38</td><td><code></code></td><td><code>__init__</code> bir marta ishladi, ikkala chaqiruv bir obyektni berdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;b&gt;&lt;i&gt;salom&lt;/i&gt;&lt;/b&gt;\n(ulandi)\nTrue</pre></details>\n<table><thead><tr><th>Tayyor dekorator</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>@property</code>, <code>@classmethod</code>, <code>@staticmethod</code></td><td>22.2, 25.1</td></tr><tr><td><code>@dataclass</code></td><td>25.2</td></tr><tr><td><code>@lru_cache</code>, <code>@cached_property</code></td><td>Natijani eslab qolish</td></tr><tr><td><code>@contextmanager</code></td><td>17.3</td></tr><tr><td><code>@singledispatch</code></td><td>23.3</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Dekorator ichida ko'p narsa yashiringan bo'ladi. O'qiyotgan odam uni bilmasa, kod sehrga o'xshaydi — nomi va docstring'i tushunarli bo'lsin.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Parametrli: sozlama → dekorator → o'rovchi (uch qavat).</li><li>Dekorator o'ramasdan ro'yxatga ham olishi mumkin.</li><li>Bir nechta bo'lsa, pastdagisi birinchi o'raydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Parametrli dekoratorda necha qavat funksiya bo'ladi? (raqam)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> t(n):\n    <span class=\"k\">def</span> d(f):\n        <span class=\"k\">def</span> o(): <span class=\"k\">return</span> f() * n\n        <span class=\"k\">return</span> o\n    <span class=\"k\">return</span> d\n@t(3)\n<span class=\"k\">def</span> g(): <span class=\"k\">return</span> <span class=\"s\">\"a\"</span>\n<span class=\"t\">print</span>(g())</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> a(f): <span class=\"k\">return</span> <span class=\"k\">lambda</span>: <span class=\"s\">\"A\"</span> + f()\n<span class=\"k\">def</span> b(f): <span class=\"k\">return</span> <span class=\"k\">lambda</span>: <span class=\"s\">\"B\"</span> + f()\n@a\n@b\n<span class=\"k\">def</span> g(): <span class=\"k\">return</span> <span class=\"s\">\"!\"</span>\n<span class=\"t\">print</span>(g())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@qayta(3)</code> da <code>qayta(3)</code> nima qaytaradi?",
+   "options": [
+    "Natija",
+    "Dekorator",
+    "O'rovchi",
+    "3"
+   ]
+  },
+  {
+   "q": "Ikki dekoratorning qaysi biri birinchi o'raydi?",
+   "options": [
+    "Yuqoridagisi",
+    "Tasodifiy",
+    "Pastdagisi",
+    "Birga"
+   ]
+  },
+  {
+   "q": "<code>@app.get(\"/\")</code> g'oyasi?",
+   "options": [
+    "Ro'yxatga olish",
+    "Kesh",
+    "Meros",
+    "Vaqt o'lchash"
+   ]
+  },
+  {
+   "q": "Oxirgi urinishda <code>raise</code> nega?",
+   "options": [
+    "Xatoni yashirmaslik",
+    "Qayta urinish",
+    "Majburiy",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Klassni dekoratsiya qilsa bo'ladimi?",
+   "options": [
+    "Faqat dataclass",
+    "Faqat ABC",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Natijani eslab qoluvchi tayyor dekorator?",
+   "options": [
+    "wraps",
+    "property",
+    "lru_cache",
+    "dataclass"
+   ]
+  }
+ ]
+}

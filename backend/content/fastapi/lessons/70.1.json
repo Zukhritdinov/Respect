@@ -1,0 +1,65 @@
+{
+ "id": "70.1",
+ "topic": 70,
+ "title": "Jinja2Templates: server tomonida HTML",
+ "html": "<p>48-mavzuda HTML'ni React kabi frontend chizdi. Kichik saytlar, admin panel yoki xat shablonlari uchun esa HTML'ni <b>server</b>ning o'zida yasash oddiyroq. 57-mavzuda HTML'ni f-string bilan yasash xavfli ekanini aytdik (XSS). To'g'ri vosita — <b>shablon dvigateli</b> Jinja2 (<code>pip install jinja2</code>):</p>\n<p class=\"ex-title\">📄 templates/asos.html</p><pre class=\"out\">&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;{% block sarlavha %}Respect School{% endblock %}&lt;/title&gt;\n&lt;link rel=\"stylesheet\" href=\"{{ url_for('static', path='asosiy.css') }}\"&gt;&lt;/head&gt;\n&lt;body&gt;{% block mazmun %}{% endblock %}&lt;/body&gt;&lt;/html&gt;</pre>\n<p class=\"ex-title\">📄 templates/kurslar.html</p><pre class=\"out\">{% extends \"asos.html\" %}\n{% block sarlavha %}Kurslar — {{ super() }}{% endblock %}\n{% block mazmun %}\n&lt;h1&gt;Salom, {{ ism }}!&lt;/h1&gt;\n&lt;ul&gt;\n{% for k in kurslar %}  &lt;li&gt;&lt;a href=\"{{ url_for('kurs', kid=k.id) }}\"&gt;{{ k.nom }}&lt;/a&gt;{% if k.yangi %} (yangi){% endif %}&lt;/li&gt;\n{% endfor %}&lt;/ul&gt;\n{% endblock %}</pre>\n<p class=\"ex-title\">📄 static/asosiy.css</p><pre class=\"out\">body { font-family: sans-serif; }</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> HTMLResponse\n<span class=\"k\">from</span> fastapi.staticfiles <span class=\"k\">import</span> StaticFiles\n<span class=\"k\">from</span> fastapi.templating <span class=\"k\">import</span> Jinja2Templates\n\napp = FastAPI()\napp.mount(<span class=\"s\">\"/static\"</span>, StaticFiles(directory=<span class=\"s\">\"static\"</span>), name=<span class=\"s\">\"static\"</span>)\nshablonlar = Jinja2Templates(directory=<span class=\"s\">\"templates\"</span>)\n\nKURSLAR = [{<span class=\"s\">\"id\"</span>: 1, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Python\"</span>, <span class=\"s\">\"yangi\"</span>: <span class=\"k\">False</span>}, {<span class=\"s\">\"id\"</span>: 2, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"FastAPI\"</span>, <span class=\"s\">\"yangi\"</span>: <span class=\"k\">True</span>}]\n\n\n@app.get(<span class=\"s\">\"/\"</span>, response_class=HTMLResponse)\n<span class=\"k\">def</span> bosh(request: Request, ism: <span class=\"t\">str</span> = <span class=\"s\">\"mehmon\"</span>):\n    <span class=\"k\">return</span> shablonlar.TemplateResponse(request, <span class=\"s\">\"kurslar.html\"</span>, {<span class=\"s\">\"ism\"</span>: ism, <span class=\"s\">\"kurslar\"</span>: KURSLAR})\n\n\n@app.get(<span class=\"s\">\"/kurs/{kid}\"</span>)\n<span class=\"k\">def</span> kurs(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>shablonlar = Jinja2Templates(directory=<span class=\"s\">\"templates\"</span>)</code></td><td><code>Jinja2Templates(directory=...)</code> — shablon fayllari papkasi.</td></tr><tr><td>13</td><td><code>@app.get(<span class=\"s\">\"/\"</span>, response_class=HTMLResponse)</code></td><td><code>response_class=HTMLResponse</code> — hujjatda javob turi to'g'ri ko'rinsin (57-mavzu).</td></tr><tr><td>15</td><td><code><span class=\"k\">return</span> shablonlar.TemplateResponse(request, <span class=\"s\">\"kurslar.html\"</span>, {<span class=\"s\">\"ism\"</span>: ism, <span class=\"s\">\"kurslar\"</span>: KURSLAR})</code></td><td><code>TemplateResponse(request, shablon_nomi, kontekst)</code> — shablonni kontekst lug'ati bilan to'ldirib HTML qaytaradi. <code>request</code> birinchi argument: shablondagi <code>url_for</code> unga tayanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /?ism=Aziz\n← 200\n  content-type: text/html; charset=utf-8\n&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;Kurslar — Respect School&lt;/title&gt;\n&lt;link rel=\"stylesheet\" href=\"http://testserver/static/asosiy.css\"&gt;&lt;/head&gt;\n&lt;body&gt;\n&lt;h1&gt;Salom, Aziz!&lt;/h1&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;a href=\"http://testserver/kurs/1\"&gt;Python&lt;/a&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;a href=\"http://testserver/kurs/2\"&gt;FastAPI&lt;/a&gt; (yangi)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/body&gt;&lt;/html&gt;\n\n→ GET /?ism=&lt;script&gt;alert(1)&lt;/script&gt;\n← 200\n&lt;!doctype html&gt;\n&lt;html&gt;&lt;head&gt;&lt;title&gt;Kurslar — Respect School&lt;/title&gt;\n&lt;link rel=\"stylesheet\" href=\"http://testserver/static/asosiy.css\"&gt;&lt;/head&gt;\n&lt;body&gt;\n&lt;h1&gt;Salom, &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;!&lt;/h1&gt;\n&lt;ul&gt;\n  &lt;li&gt;&lt;a href=\"http://testserver/kurs/1\"&gt;Python&lt;/a&gt;&lt;/li&gt;\n  &lt;li&gt;&lt;a href=\"http://testserver/kurs/2\"&gt;FastAPI&lt;/a&gt; (yangi)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/body&gt;&lt;/html&gt;</pre></details>\n<p>Shablon fayllaridagi asosiy sintaksis:</p>\n<table><thead><tr><th>Yozuv</th><th>Ma'nosi</th><th>Misoldagi joy</th></tr></thead><tbody><tr><td><code>{{ ifoda }}</code></td><td>Qiymatni chiqarish (avtomatik ekranlanadi)</td><td><code>{{ ism }}</code>, <code>{{ k.nom }}</code></td></tr><tr><td><code>{% for ... %}...{% endfor %}</code></td><td>Sikl</td><td>kurslar ro'yxati</td></tr><tr><td><code>{% if ... %}...{% endif %}</code></td><td>Shart</td><td><code>(yangi)</code> belgisi</td></tr><tr><td><code>{% extends \"asos.html\" %}</code> + <code>{% block %}</code></td><td>Shablon merosi: umumiy qolipdan bloklarni almashtirish</td><td><code>kurslar.html</code> → <code>asos.html</code></td></tr><tr><td><code>{{ url_for('nom', ...) }}</code></td><td>Endpoint yoki statik fayl manzili</td><td>CSS va kurs havolalari</td></tr></tbody></table>\n<p>Ikkinchi so'rovga qarang: <code>ism</code> ga <code>&lt;script&gt;</code> yuborildi, lekin HTML'da u <code>&amp;lt;script&amp;gt;</code> bo'lib chiqdi — brauzer uni oddiy matn sifatida ko'rsatadi, bajarmaydi. FastAPI'ning <code>Jinja2Templates</code> i <code>.html</code> fayllarda <b>avtomatik ekranlash</b>ni yoqadi. Ekranlashni <code>|safe</code> filtri bilan o'chirish mumkin — faqat o'zingiz yaratgan, ishonchli HTML uchun.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"70.1\"><div class=\"card\"><b>🧪 Simulyator — shablon render qilinishi.</b> id <input id=\"tm_i\" value=\"42\" size=\"6\" oninput=\"tmA()\"> <label><input type=\"checkbox\" id=\"tm_p\" onchange=\"tmA()\"> <code>.path</code> ishlatish</label> <label><input type=\"checkbox\" id=\"tm_x\" onchange=\"tmA()\"> id'ga <code>&lt;b&gt;</code> yozish (XSS sinovi)</label>\n<pre id=\"tm_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Jinja2Templates(directory=\"templates\")</code> + <code>TemplateResponse(request, \"fayl.html\", {...})</code>.</li><li><code>{{ }}</code> — chiqarish, <code>{% %}</code> — sikl, shart, meros.</li><li><code>.html</code> shablonlarda avtomatik ekranlash — XSS himoyasi; <code>|safe</code> faqat ishonchli HTML uchun.</li><li><code>url_for</code> — endpoint va statik fayllar manzili (<code>root_path</code> ni ham hisobga oladi).</li><li>Keyingi mavzu: WebSocket — ikki tomonlama jonli aloqa.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Shablonni to'ldirib HTML javob qaytaradigan metod? (<code>shablonlar....(request, ...)</code>)"
+  },
+  {
+   "q": "Jinja2'da qiymatni chiqarish sintaksisi? (ikki belgi bilan ochiladi)"
+  },
+  {
+   "q": "<code>&lt;</code> belgisi ekranlangandan keyin qanday ko'rinadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{% for %}</code> nima?",
+   "options": [
+    "Izoh",
+    "Sikl",
+    "Chiqarish",
+    "Import"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi <code>&lt;script&gt;</code> yuborsa (Jinja2Templates, .html)?",
+   "options": [
+    "Bajariladi",
+    "Ekranlanadi, bajarilmaydi",
+    "500",
+    "O'chiriladi"
+   ]
+  },
+  {
+   "q": "<code>|safe</code> qachon?",
+   "options": [
+    "Har doim",
+    "Faqat ishonchli HTML uchun",
+    "Foydalanuvchi matni uchun",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>TemplateResponse</code> ning birinchi argumenti?",
+   "options": [
+    "status",
+    "request",
+    "shablon nomi",
+    "kontekst"
+   ]
+  },
+  {
+   "q": "Shablon merosi?",
+   "options": [
+    "import",
+    "Mumkin emas",
+    "{% extends %} va {% block %}",
+    "{% include %} faqat"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "9.7",
+ "topic": 9,
+ "title": "Parametr-obyektlar",
+ "html": "<div class=\"theory\"><p>Massiv va obyektlar <b>havola</b> orqali uzatiladi: funksiya ichida ularning elementlarini o'zgartirsak, <b>asl</b> massiv/obyekt ham o'zgaradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Massiv havola orqali</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>];\n<span class=\"k\">function</span> func(a) {\n  a[<span class=\"n\">0</span>] = <span class=\"s\">'!'</span>;           <span class=\"c\">// asl massiv o'zgaradi</span>\n}\nfunc(arr);\nconsole.log(arr);       <span class=\"c\">// ['!', 2, 3]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3];\\nfunction func(a) {\\n  a[0] = &#x27;!&#x27;;           // asl massiv o&#x27;zgaradi\\n}\\nfunc(arr);\\nconsole.log(arr);       // [&#x27;!&#x27;, 2, 3]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>};\n<span class=\"k\">function</span> func(o) {\n  o.a = <span class=\"n\">2</span>;\n  o.b = <span class=\"n\">3</span>;\n}\nfunc(obj);\nconsole.log(obj);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1};\\nfunction func(o) {\\n  o.a = 2;\\n  o.b = 3;\\n}\\nfunc(obj);\\nconsole.log(obj);&quot;}\"></div>\n</div>\n<div class=\"note\"><code>{a: 2, b: 3}</code> — obyekt havola orqali uzatildi.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Massiv funksiyaga qanday uzatiladi?",
+   "options": [
+    "Havola orqali",
+    "Uzatib bo'lmaydi",
+    "Satr sifatida",
+    "Nusxa orqali"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1, 2, 3]; function f(a) { a[0] = '!'; } f(arr); console.log(arr);</code>?",
+   "options": [
+    "<code>['!']</code>",
+    "Xato",
+    "<code>[1, 2, 3]</code>",
+    "<code>['!', 2, 3]</code>"
+   ]
+  },
+  {
+   "q": "<code>let o = {a: 1}; function f(x) { x.a = 2; x.b = 3; } f(o); console.log(o);</code>?",
+   "options": [
+    "<code>{b: 3}</code>",
+    "<code>{a: 2}</code>",
+    "<code>{a: 2, b: 3}</code>",
+    "<code>{a: 1}</code>"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1]; function f(a) { a = [9]; } f(arr); console.log(arr);</code>?",
+   "options": [
+    "<code>[1, 9]</code>",
+    "Xato",
+    "<code>[9]</code>",
+    "<code>[1]</code>"
+   ]
+  },
+  {
+   "q": "Son va massiv uzatishdagi farq?",
+   "options": [
+    "Ikkalasi havola",
+    "Ikkalasi nusxalanadi",
+    "Son nusxalanadi, massiv havola bilan uzatiladi",
+    "Farqi yo'q"
+   ]
+  }
+ ],
+ "source_n": 223
+}

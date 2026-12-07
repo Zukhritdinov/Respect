@@ -1,0 +1,74 @@
+{
+ "id": "19.1",
+ "topic": 19,
+ "title": "Matnli faylni o'qish va yozish",
+ "html": "<p>O'zgaruvchilar dastur tugagach yo'qoladi. Ma'lumot saqlanib qolishi uchun uni <b>faylga</b> yozamiz.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Doskaga yozilgan narsa dars oxirida o'chiriladi (xotira). Daftarga yozilgani — qoladi (fayl).</div>\n<pre><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, <span class=\"s\">\"w\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n    f.write(<span class=\"s\">\"Dushanba: kitob o'qidim\\n\"</span>)\n    f.write(<span class=\"s\">\"Seshanba: sport\\n\"</span>)\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, <span class=\"s\">\"a\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Chorshanba: dars\"</span>, file=f)\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n    matn = f.read()\n<span class=\"t\">print</span>(matn, <span class=\"t\">len</span>(matn.splitlines()))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, <span class=\"s\">\"w\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:</code></td><td><code>with</code> (17.3) faylni o'zi yopadi. <code>\"w\"</code> — yozish: fayl yo'q bo'lsa yaratadi, bor bo'lsa <b>ichini o'chirib</b> yuboradi!</td></tr><tr><td>2</td><td><code>f.write(<span class=\"s\">\"Dushanba: kitob o'qidim\\n\"</span>)</code></td><td><code>write</code> yangi qatorni o'zi qo'shmaydi — <code>\\n</code> ni biz yozamiz.</td></tr><tr><td>4</td><td><code><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, <span class=\"s\">\"a\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:</code></td><td><code>\"a\"</code> (append) — oxiriga qo'shish, eskisi qoladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Chorshanba: dars\"</span>, file=f)</code></td><td><code>print</code> ni ham faylga yo'naltirsa bo'ladi; u <code>\\n</code> ni o'zi qo'yadi.</td></tr><tr><td>6</td><td><code><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"kundalik.txt\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:</code></td><td>Rejim yozilmasa — <code>\"r\"</code>, o'qish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Dushanba: kitob o'qidim\nSeshanba: sport\nChorshanba: dars\n 3</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Har doim <code>encoding=\"utf-8\"</code> yozing. Windows'da busiz boshqa kodlash ishlatilishi mumkin va <code>o'</code>, <code>ў</code>, emoji buziladi.</div>\n<table><thead><tr><th>Rejim</th><th>Ma'nosi</th><th>Fayl bo'lmasa</th><th>Fayl bo'lsa</th></tr></thead><tbody><tr><td><code>\"r\"</code></td><td>O'qish</td><td>Xato</td><td>O'qiydi</td></tr><tr><td><code>\"w\"</code></td><td>Yozish</td><td>Yaratadi</td><td><b>O'chirib</b> yozadi</td></tr><tr><td><code>\"a\"</code></td><td>Qo'shish</td><td>Yaratadi</td><td>Oxiriga qo'shadi</td></tr><tr><td><code>\"x\"</code></td><td>Yangi yaratish</td><td>Yaratadi</td><td>Xato — bexosdan o'chirmaysiz</td></tr><tr><td><code>\"rb\"</code>, <code>\"wb\"</code></td><td>Baytlar (rasm, pdf)</td><td></td><td></td></tr></tbody></table>\n<h2>Qator-qator o'qish</h2>\n<p>Katta faylni butunligicha xotiraga olish shart emas. Fayl bo'ylab sikl qatorlarni <b>bittadan</b> beradi:</p>\n<p class=\"ex-title\">📄 ballar.txt</p><pre class=\"out\">Ali 85\nLola 92\n\nBek oltmish\nZara 78</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre>jami = soni = 0\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"ballar.txt\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n    <span class=\"k\">for</span> raqam, qator <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(f, start=1):\n        qator = qator.strip()\n        <span class=\"k\">if</span> <span class=\"k\">not</span> qator:\n            <span class=\"k\">continue</span>\n        ism, ball = qator.split()\n        <span class=\"k\">try</span>:\n            jami += <span class=\"t\">int</span>(ball)\n            soni += 1\n        <span class=\"k\">except</span> <span class=\"t\">ValueError</span>:\n            <span class=\"t\">print</span>(<span class=\"s\">f\"{raqam}-qator: ball son emas ({ball})\"</span>)\n<span class=\"t\">print</span>(soni, <span class=\"s\">\"ta,\"</span>, <span class=\"s\">\"o'rtacha\"</span>, jami / soni)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">for</span> raqam, qator <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(f, start=1):</code></td><td>Fayl — iterator: har qadamda bitta qator. Gigabaytli fayl ham bemalol.</td></tr><tr><td>4</td><td><code>qator = qator.strip()</code></td><td>Har qator oxirida <code>\\n</code> bor, <code>strip</code> uni olib tashlaydi.</td></tr><tr><td>11</td><td><code><span class=\"k\">except</span> <span class=\"t\">ValueError</span>:</code></td><td>Haqiqiy fayllarda xato qatorlar bo'ladi: raqamini aytib, davom etamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4-qator: ball son emas (oltmish)\n3 ta, o'rtacha 85.0</pre></details>\n<p class=\"ex-title\">🧪 Fayl topilmasa</p>\n<pre><span class=\"k\">try</span>:\n    <span class=\"t\">open</span>(<span class=\"s\">\"yoq.txt\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)\n<span class=\"k\">except</span> <span class=\"t\">FileNotFoundError</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Fayl topilmadi, yangisini boshlaymiz\"</span>)\n<span class=\"t\">open</span>(<span class=\"s\">\"bor.txt\"</span>, <span class=\"s\">\"x\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>).close()\n<span class=\"t\">open</span>(<span class=\"s\">\"bor.txt\"</span>, <span class=\"s\">\"x\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"t\">open</span>(<span class=\"s\">\"bor.txt\"</span>, <span class=\"s\">\"x\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>).close()</code></td><td><code>\"x\"</code> birinchi marta yaratdi.</td></tr><tr><td>6</td><td><code><span class=\"t\">open</span>(<span class=\"s\">\"bor.txt\"</span>, <span class=\"s\">\"x\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)</code></td><td>Ikkinchi marta — xato: bor faylni bexosdan o'chirib yubormadik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Fayl topilmadi, yangisini boshlaymiz\nTraceback (most recent call last):\n  ...\nFileExistsError: [Errno 17] File exists: 'bor.txt'</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>with open(nom, rejim, encoding=\"utf-8\") as f</code>.</li><li><code>w</code> o'chirib yozadi, <code>a</code> qo'shadi, <code>x</code> faqat yangi, <code>b</code> — baytlar.</li><li><code>for qator in f</code> — bittadan; <code>strip()</code> bilan <code>\\n</code> ni oling.</li><li><code>FileNotFoundError</code> ni kuting.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Fayl oxiriga qo'shish rejimi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"t.txt\"</span>, <span class=\"s\">\"w\"</span>) <span class=\"k\">as</span> f:\n    f.write(<span class=\"s\">\"ab\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">open</span>(<span class=\"s\">\"t.txt\"</span>).read())</pre>"
+  },
+  {
+   "q": "O'zbekcha matn uchun doim yoziladigan parametr: <code>encoding=____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"w\"</code> bor faylni?",
+   "options": [
+    "Ichini o'chirib yozadi",
+    "O'qiydi",
+    "Xato beradi",
+    "Oxiriga qo'shadi"
+   ]
+  },
+  {
+   "q": "<code>write</code> yangi qator qo'yadimi?",
+   "options": [
+    "Faqat a rejimida",
+    "Yo'q",
+    "Faqat Windows'da",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Katta faylni o'qish?",
+   "options": [
+    "f.readlines()",
+    "for qator in f",
+    "f.read()",
+    "open ikki marta"
+   ]
+  },
+  {
+   "q": "<code>\"x\"</code> rejimi?",
+   "options": [
+    "Faqat yangi fayl",
+    "Baytlar",
+    "O'qish",
+    "Hammasini o'chiradi"
+   ]
+  },
+  {
+   "q": "Rasmni o'qish rejimi?",
+   "options": [
+    "r",
+    "w",
+    "rb",
+    "a"
+   ]
+  },
+  {
+   "q": "Yo'q faylni o'qish?",
+   "options": [
+    "Yaratadi",
+    "None",
+    "Bo'sh matn",
+    "FileNotFoundError"
+   ]
+  }
+ ]
+}

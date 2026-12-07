@@ -1,0 +1,62 @@
+{
+ "id": "26.2",
+ "topic": 26,
+ "title": "detail va headers: boyroq xato javoblari",
+ "html": "<p><code>detail</code> faqat matn bo'lishi shart emas — JSON'ga aylanadigan istalgan narsa: lug'at, ro'yxat. Frontend uchun mashina o'qiy oladigan <b>xato kodi</b> qo'shish foydali. <code>headers</code> bilan esa javobga sarlavha ham qo'shiladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException, status\n\napp = FastAPI()\n\nLOGINLAR = {<span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"malika\"</span>}\n\n\n@app.post(<span class=\"s\">\"/royxat\"</span>)\n<span class=\"k\">def</span> royxat(login: <span class=\"t\">str</span>):\n    <span class=\"k\">if</span> login <span class=\"k\">in</span> LOGINLAR:\n        <span class=\"k\">raise</span> HTTPException(\n            status_code=status.HTTP_409_CONFLICT,\n            detail={<span class=\"s\">\"kod\"</span>: <span class=\"s\">\"LOGIN_BAND\"</span>, <span class=\"s\">\"xabar\"</span>: <span class=\"s\">f\"'{login}' logini band\"</span>, <span class=\"s\">\"taklif\"</span>: <span class=\"s\">f\"{login}_2026\"</span>},\n        )\n    LOGINLAR.add(login)\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: login}\n\n\n@app.get(<span class=\"s\">\"/maxfiy\"</span>)\n<span class=\"k\">def</span> maxfiy(token: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    <span class=\"k\">if</span> token != <span class=\"s\">\"s3cr3t\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Kirish talab qilinadi\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>})\n    <span class=\"k\">return</span> {<span class=\"s\">\"sir\"</span>: 42}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>status_code=status.HTTP_409_CONFLICT,</code></td><td>409 Conflict — \"so'rov joriy holat bilan to'qnashdi\" (21.2-dars).</td></tr><tr><td>13</td><td><code>detail={<span class=\"s\">\"kod\"</span>: <span class=\"s\">\"LOGIN_BAND\"</span>, <span class=\"s\">\"xabar\"</span>: <span class=\"s\">f\"'{login}' logini band\"</span>, <span class=\"s\">\"taklif\"</span>: <span class=\"s\">f\"{login}_2026\"</span>},</code></td><td><code>detail</code> — lug'at: <code>kod</code> frontend dasturi uchun (tarjima, shartlar), <code>xabar</code> odam uchun, <code>taklif</code> — qo'shimcha yordam.</td></tr><tr><td>22</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Kirish talab qilinadi\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>})</code></td><td>401 javobida <code>WWW-Authenticate</code> sarlavhasi HTTP standarti bo'yicha talab qilinadi: u qaysi usulda kirish kerakligini aytadi (36-mavzuda ko'ramiz).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /royxat?login=aziz\n← 409\n{\"detail\": {\"kod\": \"LOGIN_BAND\", \"xabar\": \"'aziz' logini band\", \"taklif\": \"aziz_2026\"}}\n\n→ POST /royxat?login=bobur\n← 200\n{\"login\": \"bobur\"}\n\n→ GET /maxfiy\n← 401\n  www-authenticate: Bearer\n{\"detail\": \"Kirish talab qilinadi\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Xato kodlarini (<code>LOGIN_BAND</code>, <code>KITOB_TOPILMADI</code>) bir joyda konstanta yoki Enum sifatida saqlang va frontend bilan kelishib oling. Matnli xabar o'zgarishi mumkin, kod esa barqaror bo'lishi kerak.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>detail</code> ga ichki ma'lumotni (SQL so'rov, fayl yo'li, stack trace, parol) yozmang — u to'g'ridan-to'g'ri mijozga ketadi va hujumchiga tizim haqida ma'lumot beradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>detail</code> — matn, lug'at yoki ro'yxat; mashina uchun <code>kod</code> qo'shish foydali.</li><li><code>headers={...}</code> — xato javobiga sarlavha (masalan, 401 uchun <code>WWW-Authenticate</code>).</li><li><code>detail</code> da ichki tafsilotlar bo'lmasin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "\"Login band\" holati uchun status kodi?"
+  },
+  {
+   "q": "HTTPException'ga sarlavha qo'shadigan argument nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>detail</code> lug'at bo'lishi mumkinmi?",
+   "options": [
+    "Faqat son",
+    "Faqat ro'yxat",
+    "Yo'q, faqat matn",
+    "Ha, JSON'ga aylanadigan istalgan narsa"
+   ]
+  },
+  {
+   "q": "401 javobida standart bo'yicha qaysi sarlavha bo'lishi kerak?",
+   "options": [
+    "Authorization",
+    "Location",
+    "WWW-Authenticate",
+    "Set-Cookie"
+   ]
+  },
+  {
+   "q": "Mashina uchun barqaror xato kodi nega kerak?",
+   "options": [
+    "Tezlik",
+    "Majburiy",
+    "Chiroyli",
+    "Matn o'zgarsa ham frontend mantig'i buzilmasin"
+   ]
+  },
+  {
+   "q": "<code>detail</code> ga SQL xato matnini yozish?",
+   "options": [
+    "Yo'q — ichki ma'lumot sizadi",
+    "Faqat 500 da",
+    "Ha, debugging uchun",
+    "Faqat admin uchun"
+   ]
+  },
+  {
+   "q": "<code>raise HTTPException(409, ...)</code> dan keyin <code>LOGINLAR.add(login)</code> bajariladimi?",
+   "options": [
+    "Yo'q",
+    "Ba'zan",
+    "Ha",
+    "Faqat async"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "12.1",
+ "topic": 12,
+ "title": "List comprehension",
+ "html": "<p>Ko'pincha bir ro'yxatdan boshqasini yasaymiz: har elementni o'zgartiramiz yoki keraklisini tanlaymiz. Sikl bilan bu uch qator, <b>list comprehension</b> bilan — bitta.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> \"Qutidagi <b>har bir</b> olmadan sharbat siqib, yangi idishga soling\" — bitta gapda: nima qilish, nimadan olish, qaysilarini.</div>\n<pre>sonlar = [1, 2, 3, 4, 5]\nkvadratlar = []\n<span class=\"k\">for</span> x <span class=\"k\">in</span> sonlar:\n    kvadratlar.append(x ** 2)\n<span class=\"t\">print</span>(kvadratlar)\n<span class=\"t\">print</span>([x ** 2 <span class=\"k\">for</span> x <span class=\"k\">in</span> sonlar])\n<span class=\"t\">print</span>([s.upper() <span class=\"k\">for</span> s <span class=\"k\">in</span> <span class=\"s\">\"ok\"</span>], [<span class=\"t\">len</span>(w) <span class=\"k\">for</span> w <span class=\"k\">in</span> <span class=\"s\">\"men kitob o'qidim\"</span>.split()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>kvadratlar = []</code></td><td>Eski usul: bo'sh ro'yxat, sikl, <code>append</code>.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>([x ** 2 <span class=\"k\">for</span> x <span class=\"k\">in</span> sonlar])</code></td><td>Yangi usul: \"<code>sonlar</code> dagi har <code>x</code> uchun <code>x <b> 2</code>\". Avval </b>nima<b> olinishi, keyin </b>qayerdan**.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>([s.upper() <span class=\"k\">for</span> s <span class=\"k\">in</span> <span class=\"s\">\"ok\"</span>], [<span class=\"t\">len</span>(w) <span class=\"k\">for</span> w <span class=\"k\">in</span> <span class=\"s\">\"men kitob o'qidim\"</span>.split()])</code></td><td>Istalgan ketma-ketlikdan: matndan, <code>split</code> natijasidan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, 4, 9, 16, 25]\n[1, 4, 9, 16, 25]\n['O', 'K'] [3, 5, 7]</pre></details>\n<h2>Filtr: faqat keraklilari</h2>\n<pre>ballar = [45, 92, 67, 88, 30]\n<span class=\"t\">print</span>([b <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar <span class=\"k\">if</span> b &gt;= 60])\nsozlar = [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"\"</span>, <span class=\"s\">\"SQL\"</span>, <span class=\"s\">\"  \"</span>, <span class=\"s\">\"Git\"</span>]\n<span class=\"t\">print</span>([s.lower() <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar <span class=\"k\">if</span> s.strip()])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>([b <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar <span class=\"k\">if</span> b &gt;= 60])</code></td><td>Oxiridagi <code>if</code> — <b>elak</b>: shartdan o'tmagani tashlanadi, ro'yxat qisqaradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>([s.lower() <span class=\"k\">for</span> s <span class=\"k\">in</span> sozlar <span class=\"k\">if</span> s.strip()])</code></td><td><code>strip()</code> dan keyin bo'sh qolsa — yolg'on (4.2), o'tmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[92, 67, 88]\n['python', 'sql', 'git']</pre></details>\n<h2>Tanlov: if-else boshida</h2>\n<pre>ballar = [45, 92, 67]\n<span class=\"t\">print</span>([<span class=\"s\">\"o'tdi\"</span> <span class=\"k\">if</span> b &gt;= 60 <span class=\"k\">else</span> <span class=\"s\">\"yiqildi\"</span> <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar])\n<span class=\"t\">print</span>([b <span class=\"k\">if</span> b &gt;= 60 <span class=\"k\">else</span> 0 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar <span class=\"k\">if</span> b &lt; 90])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>([<span class=\"s\">\"o'tdi\"</span> <span class=\"k\">if</span> b &gt;= 60 <span class=\"k\">else</span> <span class=\"s\">\"yiqildi\"</span> <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar])</code></td><td>Bu 6.3 dagi qisqa shart: har element <b>albatta</b> bitta natija beradi, uzunlik o'zgarmaydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>([b <span class=\"k\">if</span> b &gt;= 60 <span class=\"k\">else</span> 0 <span class=\"k\">for</span> b <span class=\"k\">in</span> ballar <span class=\"k\">if</span> b &lt; 90])</code></td><td>Ikkalasi birga: oxiridagi <code>if</code> 92 ni tashladi, boshidagi <code>if-else</code> qolganlarini o'zgartirdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['yiqildi', \"o'tdi\", \"o'tdi\"]\n[0, 67]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Joyini adashtirmang: <b>elak</b> <code>if</code> — oxirida va <code>else</code> siz; <b>tanlov</b> <code>if-else</code> — boshida va <code>else</code> shart.</div>\n<h2>Sikl o'zgaruvchisi ichkarida qoladi</h2>\n<pre>x = <span class=\"s\">\"eski\"</span>\nnatija = [x * 2 <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\n<span class=\"t\">print</span>(natija, x)\n<span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    <span class=\"k\">pass</span>\n<span class=\"t\">print</span>(x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>natija = [x * 2 <span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]</code></td><td>Comprehension o'zining <code>x</code> ini ishlatadi va tashqaridagiga tegmaydi.</td></tr><tr><td>4</td><td><code><span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(3):</code></td><td>Oddiy <code>for</code> esa tashqaridagi <code>x</code> ni <b>bosib ketadi</b>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 2, 4] eski\n2</pre></details>\n<h2>Jadvallar va ichma-ich</h2>\n<pre>jadval = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n<span class=\"t\">print</span>([qator[1] <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval])\n<span class=\"t\">print</span>([jadval[i][i] <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)])\n<span class=\"t\">print</span>([son <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval <span class=\"k\">for</span> son <span class=\"k\">in</span> qator <span class=\"k\">if</span> son % 2])\n<span class=\"t\">print</span>([[qator[i] <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval] <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)])\ntoza = [[0] * 3 <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2)]\ntoza[0][0] = 1\n<span class=\"t\">print</span>(toza)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>([qator[1] <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval])</code></td><td>Ikkinchi ustun: har qatorning 1-elementi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>([jadval[i][i] <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)])</code></td><td>Bosh diagonal: (0,0), (1,1), (2,2).</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>([son <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval <span class=\"k\">for</span> son <span class=\"k\">in</span> qator <span class=\"k\">if</span> son % 2])</code></td><td>Ikki <code>for</code> — oddiy ichma-ich sikl <b>qaysi tartibda yozilsa, shu tartibda</b>: avval qatorlar, keyin sonlar.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>([[qator[i] <span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval] <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)])</code></td><td>Qatorlarni ustunlarga almashtirish: ichida yana comprehension.</td></tr><tr><td>6</td><td><code>toza = [[0] * 3 <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2)]</code></td><td>8.4 dagi tuzoqning yechimi: har qator uchun <b>yangi</b> ro'yxat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[2, 5, 8]\n[1, 5, 9]\n[1, 3, 5, 7, 9]\n[[1, 4, 7], [2, 5, 8], [3, 6, 9]]\n[[1, 0, 0], [0, 0, 0]]</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Bir qarashda tushunilmasa — oddiy sikl yozing. Ikkitadan ortiq <code>for</code>, murakkab shart yoki ichida <code>print</code> kerak bo'lsa, comprehension o'rinli emas.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>[ifoda for x in to'plam]</code> — yangi ro'yxat.</li><li><code>... if shart]</code> — elak; <code>[a if shart else b for ...]</code> — tanlov.</li><li>Ichidagi <code>x</code> tashqariga chiqmaydi.</li><li>Jadval: <code>[[0] * m for _ in range(n)]</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print([x * 10 for x in range(3)])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print([x for x in range(6) if x % 2])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print([\"j\" if x % 2 == 0 else \"t\" for x in [1, 2]])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print([a + b for a in \"xy\" for b in \"12\"])</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>[x ** 2 for x in [1, 2, 3]]</code>?",
+   "options": [
+    "[1, 4, 9]",
+    "(1, 4, 9)",
+    "[1, 2, 3]",
+    "14"
+   ]
+  },
+  {
+   "q": "Elak <code>if</code> qayerda yoziladi?",
+   "options": [
+    "Farqi yo'q",
+    "O'rtada",
+    "Boshida",
+    "Oxirida"
+   ]
+  },
+  {
+   "q": "<code>[x if x &gt; 0 for x in a]</code>?",
+   "options": [
+    "Filtrlaydi",
+    "Ishlaydi",
+    "None",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "Comprehension'dan keyin tashqi <code>x</code>?",
+   "options": [
+    "O'zgarmaydi",
+    "O'chadi",
+    "None",
+    "Oxirgi qiymat"
+   ]
+  },
+  {
+   "q": "<code>[n for q in j for n in q]</code> nima qiladi?",
+   "options": [
+    "Transponirlaydi",
+    "Saralaydi",
+    "Jadvalni tekis ro'yxat qiladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>[[0] * 2 for _ in range(3)]</code> qatorlari?",
+   "options": [
+    "Tuple",
+    "Alohida ro'yxatlar",
+    "Xato",
+    "Bitta ro'yxat"
+   ]
+  },
+  {
+   "q": "Qachon oddiy sikl yaxshi?",
+   "options": [
+    "Hech qachon",
+    "Murakkab bo'lsa",
+    "Ro'yxat qisqa bo'lsa",
+    "Har doim"
+   ]
+  }
+ ]
+}

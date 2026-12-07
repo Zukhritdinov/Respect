@@ -1,0 +1,65 @@
+{
+ "id": "42.1",
+ "topic": 42,
+ "title": "Jadval, engine, sessiya: birinchi CRUD",
+ "html": "<p>Shu paytgacha \"baza\" o'rnida lug'at ishlatdik — dastur to'xtasa, hamma narsa yo'qoladi. Haqiqiy ilovada ma'lumot <b>SQL bazasida</b> (SQLite, PostgreSQL) saqlanadi. FastAPI muallifi yozgan <b>SQLModel</b> kutubxonasi Pydantic va SQLAlchemy'ni birlashtiradi: bitta klass ham jadval, ham Pydantic modeli bo'ladi (<code>pip install sqlmodel</code>). Misollarda xotiradagi SQLite ishlatiladi — u o'rnatishsiz ishlaydi:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> Kitob(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    nom: <span class=\"t\">str</span> = Field(index=<span class=\"k\">True</span>)\n    narx: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> KitobJavob(SQLModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">yield</span>\n\n\n<span class=\"k\">def</span> sessiya_olish():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> sessiya:\n        <span class=\"k\">yield</span> sessiya\n\n\nSessiyaDep = Annotated[Session, Depends(sessiya_olish)]\napp = FastAPI(lifespan=lifespan)\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> yarat(kitob: Kitob, sessiya: SessiyaDep) -&gt; KitobJavob:\n    sessiya.add(kitob)\n    sessiya.commit()\n    sessiya.refresh(kitob)\n    <span class=\"k\">return</span> kitob\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> royxat(sessiya: SessiyaDep) -&gt; <span class=\"t\">list</span>[KitobJavob]:\n    <span class=\"k\">return</span> sessiya.<span class=\"t\">exec</span>(select(Kitob)).<span class=\"t\">all</span>()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> bitta(kid: <span class=\"t\">int</span>, sessiya: SessiyaDep) -&gt; KitobJavob:\n    kitob = sessiya.get(Kitob, kid)\n    <span class=\"k\">if</span> kitob <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">return</span> kitob</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">class</span> Kitob(SQLModel, table=<span class=\"k\">True</span>):</code></td><td><code>table=True</code> — klass bazadagi <b>jadval</b>. U bir vaqtda Pydantic modeli ham: so'rov tanasini tekshiradi va javobga aylanadi.</td></tr><tr><td>10</td><td><code><span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)</code></td><td><code>id</code> — asosiy kalit. Yaratishda <code>None</code>, baza o'zi raqam beradi (1, 2, ...).</td></tr><tr><td>11</td><td><code>nom: <span class=\"t\">str</span> = Field(index=<span class=\"k\">True</span>)</code></td><td><code>index=True</code> — nom bo'yicha qidiruv tez ishlashi uchun indeks.</td></tr><tr><td>15</td><td><code><span class=\"k\">class</span> KitobJavob(SQLModel):</code></td><td>Javob uchun alohida oddiy model (<code>table=True</code> siz). Endpoint'lar <code>-&gt; KitobJavob</code> orqali shu shaklda javob beradi; nega jadval va javob modellarini ajratish to'g'ri ekanini 42.2-darsda batafsil ko'ramiz.</td></tr><tr><td>21</td><td><code>engine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)</code></td><td><code>engine</code> — bazaga ulanish. <code>\"sqlite://\"</code> — xotiradagi baza; <code>StaticPool</code> barcha so'rovlar bitta ulanishni ishlatishi uchun (xotiradagi baza aks holda har ulanishda bo'sh). Faylda: <code>\"sqlite:///baza.db\"</code>.</td></tr><tr><td>25</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):</code></td><td><code>lifespan</code> — ilova ishga tushganda bir marta bajariladigan kod (eski <code>@app.on_event(\"startup\")</code> o'rniga). Bu yerda jadvallar yaratiladi.</td></tr><tr><td>30</td><td><code><span class=\"k\">def</span> sessiya_olish():</code></td><td>35-mavzudagi <code>yield</code> li bog'liqlik: har so'rovga yangi sessiya, so'rov tugagach <code>with</code> uni yopadi.</td></tr><tr><td>41</td><td><code>sessiya.add(kitob)</code></td><td><code>add</code> → <code>commit</code> (bazaga yozish) → <code>refresh</code> (baza bergan <code>id</code> ni o'qib olish).</td></tr><tr><td>49</td><td><code><span class=\"k\">return</span> sessiya.<span class=\"t\">exec</span>(select(Kitob)).<span class=\"t\">all</span>()</code></td><td><code>select(Kitob)</code> — <code>SELECT * FROM kitob</code> so'rovi; <code>exec(...).all()</code> — natijalar ro'yxati.</td></tr><tr><td>54</td><td><code>kitob = sessiya.get(Kitob, kid)</code></td><td><code>sessiya.get(Model, id)</code> — asosiy kalit bo'yicha bitta yozuv yoki <code>None</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"narx\": 70000}\n← 200\n{\"id\": 1, \"nom\": \"Sarob\", \"narx\": 70000}\n\n→ POST /kitoblar\n  body: {\"nom\": \"Ufq\", \"narx\": 55000}\n← 200\n{\"id\": 2, \"nom\": \"Ufq\", \"narx\": 55000}\n\n→ GET /kitoblar\n← 200\n[{\"id\": 1, \"nom\": \"Sarob\", \"narx\": 70000}, {\"id\": 2, \"nom\": \"Ufq\", \"narx\": 55000}]\n\n→ GET /kitoblar/2\n← 200\n{\"id\": 2, \"nom\": \"Ufq\", \"narx\": 55000}\n\n→ GET /kitoblar/9\n← 404\n{\"detail\": \"Kitob topilmadi\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ishlab chiqishda <code>create_all</code> qulay, lekin u faqat <b>yangi</b> jadvallarni yaratadi — mavjud jadvalga ustun qo'shmaydi. Haqiqiy loyihada jadval o'zgarishlari <b>Alembic</b> migratsiyalari bilan boshqariladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"42.2\"><div class=\"card\"><b>🎬 Animatsiya:</b> POST /heroes/ ichida nima bo'ladi?<div id=\"q2s\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>class X(SQLModel, table=True)</code> — jadval va Pydantic modeli bitta klassda.</li><li><code>create_engine(url)</code> — ulanish; jadvallar <code>lifespan</code> da <code>SQLModel.metadata.create_all(engine)</code> bilan.</li><li>Sessiya — <code>yield</code> li bog'liqlik: <code>with Session(engine) as s: yield s</code>.</li><li>Yozish: <code>add</code> → <code>commit</code> → <code>refresh</code>; o'qish: <code>exec(select(X)).all()</code>, <code>get(X, id)</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "SQLModel klassini bazadagi jadval qilish uchun klass argumenti? (<code>class X(SQLModel, ...)</code>)"
+  },
+  {
+   "q": "O'zgarishlarni bazaga yozadigan sessiya metodi?"
+  },
+  {
+   "q": "Asosiy kalit bo'yicha bitta yozuvni olish metodi? (<code>sessiya....(Kitob, 5)</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>table=True</code> bo'lmagan SQLModel klassi?",
+   "options": [
+    "Jadval",
+    "Xato",
+    "Oddiy Pydantic modeli, jadval emas",
+    "Indeks"
+   ]
+  },
+  {
+   "q": "<code>refresh(obj)</code> nima uchun?",
+   "options": [
+    "Baza bergan qiymatlarni (id) o'qib olish",
+    "O'chirish",
+    "Tozalash",
+    "Saqlash"
+   ]
+  },
+  {
+   "q": "Jadvallar qachon yaratiladi?",
+   "options": [
+    "lifespan'da, ilova ishga tushganda",
+    "Hech qachon",
+    "Model e'lon qilinganda",
+    "Har so'rovda"
+   ]
+  },
+  {
+   "q": "<code>create_all</code> mavjud jadvalga ustun qo'shadimi?",
+   "options": [
+    "Ha",
+    "Faqat PostgreSQL'da",
+    "Faqat SQLite'da",
+    "Yo'q — buning uchun Alembic"
+   ]
+  },
+  {
+   "q": "Sessiya bog'liqligi nega <code>yield</code> bilan?",
+   "options": [
+    "Majburiy emas",
+    "Kesh uchun",
+    "So'rov tugagach sessiya yopilishi uchun",
+    "Tezlik"
+   ]
+  }
+ ]
+}

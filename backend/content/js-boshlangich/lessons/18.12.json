@@ -1,0 +1,56 @@
+{
+ "id": "18.12",
+ "topic": 18,
+ "title": "Nom va standart qiymat birga",
+ "html": "<div class=\"theory\"><p>Qayta nomlash va standart qiymatni birga yozish: <code>let {color: c = 'black'} = obj;</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikkalasi birga</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {width: <span class=\"n\">400</span>};\n<span class=\"k\">let</span> {width: w, color: c = <span class=\"s\">'black'</span>} = options;\nconsole.log(w, c);   <span class=\"c\">// 400 'black'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {width: 400};\\nlet {width: w, color: c = &#x27;black&#x27;} = options;\\nconsole.log(w, c);   // 400 &#x27;black&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>{width: 400}</code> dan <code>w</code>, <code>h</code> (standart 300), <code>c</code> (standart 'red') o'zgaruvchilarini oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {width: <span class=\"n\">400</span>};\n<span class=\"k\">let</span> {width: w, height: h = <span class=\"n\">300</span>, color: c = <span class=\"s\">'red'</span>} = options;\nconsole.log(w, h, c);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {width: 400};\\nlet {width: w, height: h = 300, color: c = &#x27;red&#x27;} = options;\\nconsole.log(w, h, c);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Qayta nomlash va standart qiymat birga?",
+   "options": [
+    "<code>let {c: color = 'black'} = obj;</code>",
+    "Iloji yo'q",
+    "<code>let {color: c = 'black'} = obj;</code>",
+    "<code>let {color = 'black': c} = obj;</code>"
+   ]
+  },
+  {
+   "q": "<code>let {width: w, color: c = 'black'} = {width: 400};</code> — c?",
+   "options": [
+    "Xato",
+    "400",
+    "<code>'black'</code>",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "Shu misolda w?",
+   "options": [
+    "<code>'black'</code>",
+    "400",
+    "<code>undefined</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let {height: h = 300} = {width: 400};</code> — h?",
+   "options": [
+    "400",
+    "300",
+    "Xato",
+    "<code>undefined</code>"
+   ]
+  },
+  {
+   "q": "<code>let {color: c = 'red'} = {color: 'green'};</code> — c?",
+   "options": [
+    "<code>'green'</code>",
+    "<code>'red'</code>",
+    "Xato",
+    "<code>undefined</code>"
+   ]
+  }
+ ],
+ "source_n": 309
+}

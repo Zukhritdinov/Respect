@@ -1,0 +1,62 @@
+{
+ "id": "10.4",
+ "topic": 10,
+ "title": "Amaliyot: buyurtma API'si va mavzu xulosasi",
+ "html": "<p>Hammasini bitta endpoint'da birlashtiramiz: path — qaysi do'kon, query — yetkazish turi, body — mahsulotlar ro'yxati, mijoz va izoh.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI, Path, Query\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Qator(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n    soni: <span class=\"t\">int</span> = 1\n\n\n<span class=\"k\">class</span> Mijoz(BaseModel):\n    ism: <span class=\"t\">str</span>\n    telefon: <span class=\"t\">str</span>\n\n\n@app.post(<span class=\"s\">\"/dokonlar/{dokon_id}/buyurtmalar\"</span>)\n<span class=\"k\">def</span> buyurtma(\n    dokon_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)],\n    qatorlar: <span class=\"t\">list</span>[Qator],\n    mijoz: Mijoz,\n    yetkazish: Annotated[Literal[<span class=\"s\">\"kuryer\"</span>, <span class=\"s\">\"olib_ketish\"</span>], Query()] = <span class=\"s\">\"kuryer\"</span>,\n    izoh: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Body(max_length=100)] = <span class=\"k\">None</span>,\n):\n    jami = <span class=\"t\">sum</span>(q.narx * q.soni <span class=\"k\">for</span> q <span class=\"k\">in</span> qatorlar)\n    <span class=\"k\">if</span> yetkazish == <span class=\"s\">\"kuryer\"</span>:\n        jami += 15000\n    <span class=\"k\">return</span> {<span class=\"s\">\"dokon\"</span>: dokon_id, <span class=\"s\">\"mijoz\"</span>: mijoz.ism, <span class=\"s\">\"jami\"</span>: jami, <span class=\"s\">\"izoh\"</span>: izoh}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>23</td><td><code>qatorlar: <span class=\"t\">list</span>[Qator],</code></td><td><code>list[Qator]</code> — modellar ro'yxati ham body bo'ladi (Python ro'yxati, ichida modellar). Ichma-ich modellarni 12-mavzuda chuqurroq ko'ramiz.</td></tr><tr><td>24</td><td><code>mijoz: Mijoz,</code></td><td>Ikkinchi body parametri — shuning uchun JSON'da <code>qatorlar</code> va <code>mijoz</code> kalitlari.</td></tr><tr><td>25</td><td><code>yetkazish: Annotated[Literal[<span class=\"s\">\"kuryer\"</span>, <span class=\"s\">\"olib_ketish\"</span>], Query()] = <span class=\"s\">\"kuryer\"</span>,</code></td><td><code>Literal</code> + <code>Query()</code> — query'da faqat ikki qiymat ruxsat etiladi, standart <code>kuryer</code>.</td></tr><tr><td>26</td><td><code>izoh: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Body(max_length=100)] = <span class=\"k\">None</span>,</code></td><td>Ixtiyoriy body qiymati: <code>izoh</code> kaliti bo'lmasa — <code>None</code>, bo'lsa — 100 belgigacha.</td></tr><tr><td>28</td><td><code>jami = <span class=\"t\">sum</span>(q.narx * q.soni <span class=\"k\">for</span> q <span class=\"k\">in</span> qatorlar)</code></td><td>Generator ifoda bilan yig'indi: 4000×3 + 12000×1 = 24000, kuryer bilan +15000 = 39000.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /dokonlar/2/buyurtmalar\n  body: {\"qatorlar\": [{\"nom\": \"Non\", \"narx\": 4000, \"soni\": 3}, {\"nom\": \"Sut\", \"narx\": 12000}], \"mijoz\": {\"ism\": \"Malika\", \"telefon\": \"+998901234567\"}, \"izoh\": \"Eshik oldiga\"}\n← 200\n{\"dokon\": 2, \"mijoz\": \"Malika\", \"jami\": 39000.0, \"izoh\": \"Eshik oldiga\"}\n\n→ POST /dokonlar/2/buyurtmalar?yetkazish=olib_ketish\n  body: {\"qatorlar\": [{\"nom\": \"Non\", \"narx\": 4000}], \"mijoz\": {\"ism\": \"Aziz\", \"telefon\": \"+998\"}}\n← 200\n{\"dokon\": 2, \"mijoz\": \"Aziz\", \"jami\": 4000.0, \"izoh\": null}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th><th>JSON shakli</th></tr></thead><tbody><tr><td>Bitta model</td><td><code>m: Model</code></td><td><code>{...maydonlar}</code></td></tr><tr><td>Bitta model, nom ostida</td><td><code>m: Annotated[Model, Body(embed=True)]</code></td><td><code>{\"m\": {...}}</code></td></tr><tr><td>Bir nechta model</td><td><code>a: A, b: B</code></td><td><code>{\"a\": {...}, \"b\": {...}}</code></td></tr><tr><td>Body'dagi oddiy qiymat</td><td><code>k: Annotated[int, Body()]</code></td><td><code>{..., \"k\": 5}</code></td></tr><tr><td>Ixtiyoriy body</td><td><code>m: Model | None = None</code></td><td>body bo'lmasligi mumkin</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"10.5\"><div class=\"card\"><b>🧪 Simulyator — qaysi parametrlar bor?</b>\n<label><input type=\"checkbox\" id=\"bm_o\" checked onchange=\"bmA()\"> order</label>\n<label><input type=\"checkbox\" id=\"bm_c\" checked onchange=\"bmA()\"> customer</label>\n<label><input type=\"checkbox\" id=\"bm_i\" checked onchange=\"bmA()\"> importance (Body)</label>\n<label><input type=\"checkbox\" id=\"bm_e\" onchange=\"bmA()\"> faqat order, Body(embed=True)</label>\n<pre id=\"bm_o2\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Path, query va bir nechta body qismlari bitta endpoint'da erkin birlashadi.</li><li>Body parametrlari soni JSON shaklini belgilaydi — buni frontend bilan kelishib oling.</li><li>Keyingi mavzuda model maydonlarining o'ziga qoidalar va hujjat qo'shamiz (<code>Field</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Modellar ro'yxatini body sifatida qabul qilish uchun tur izohi? (<code>Qator</code> modeli uchun)"
+  },
+  {
+   "q": "10.4-darsdagi birinchi so'rovda kuryersiz summa qancha bo'lardi? (son)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>qatorlar: list[Qator], mijoz: Mijoz</code> — JSON kalitlari?",
+   "options": [
+    "items va user",
+    "qatorlar va mijoz",
+    "Bitta ro'yxat",
+    "Faqat maydonlar"
+   ]
+  },
+  {
+   "q": "<code>yetkazish: Annotated[Literal[...], Query()]</code> qayerdan o'qiladi?",
+   "options": [
+    "Body",
+    "Header",
+    "Path",
+    "Query"
+   ]
+  },
+  {
+   "q": "<code>izoh: Annotated[str | None, Body(max_length=100)] = None</code> yuborilmasa?",
+   "options": [
+    "None",
+    "422",
+    "500",
+    "\"\""
+   ]
+  },
+  {
+   "q": "Body parametrlari sonini o'zgartirish nimaga ta'sir qiladi?",
+   "options": [
+    "Faqat hujjatga",
+    "Hech narsaga",
+    "Kutiladigan JSON shakliga",
+    "Status kodga"
+   ]
+  },
+  {
+   "q": "<code>soni</code> yuborilmagan qatorda <code>soni: int = 1</code> — hisobda?",
+   "options": [
+    "None",
+    "0",
+    "1 dona deb olinadi",
+    "422"
+   ]
+  }
+ ]
+}

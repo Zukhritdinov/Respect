@@ -1,0 +1,56 @@
+{
+ "id": "5.10",
+ "topic": 5,
+ "title": "Sikl bilan satr hosil qilish",
+ "html": "<div class=\"theory\"><p>Satr ham xuddi yig'indi kabi to'planadi: avval <code>let str = ''</code>, keyin har iteratsiyada <code>str += ...</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. '12345' satri</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">''</span>;               <span class=\"c\">// bo'sh satrdan boshlaymiz</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  str += i;                 <span class=\"c\">// son satrga ulanadi</span>\n}\nconsole.log(str);           <span class=\"c\">// '12345'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;&#x27;;               // bo&#x27;sh satrdan boshlaymiz\\nfor (let i = 1; i &lt;= 5; i++) {\\n  str += i;                 // son satrga ulanadi\\n}\\nconsole.log(str);           // &#x27;12345&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Sikl yordamida 5 ta noldan iborat satr hosil qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">''</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  str += <span class=\"s\">'0'</span>;\n}\nconsole.log(str);  <span class=\"c\">// '00000'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;&#x27;;\\nfor (let i = 1; i &lt;= 5; i++) {\\n  str += &#x27;0&#x27;;\\n}\\nconsole.log(str);  // &#x27;00000&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Sikl bilan <code>'123456789'</code> satrini hosil qilib, <code>str</code> ga yozing va chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">''</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">9</span>; i++) {\n  str += i;\n}\nconsole.log(str);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;&#x27;;\\nfor (let i = 1; i &lt;= 9; i++) {\\n  str += i;\\n}\\nconsole.log(str);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Sikl bilan <code>'987654321'</code> satrini hosil qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">''</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">9</span>; i &gt;= <span class=\"n\">1</span>; i--) {\n  str += i;\n}\nconsole.log(str);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;&#x27;;\\nfor (let i = 9; i &gt;= 1; i--) {\\n  str += i;\\n}\\nconsole.log(str);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Sikl bilan <code>'-1-2-3-4-5-6-7-8-9-'</code> satrini hosil qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'-'</span>;                <span class=\"c\">// boshidagi tire</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">9</span>; i++) {\n  str += i + <span class=\"s\">'-'</span>;             <span class=\"c\">// son va undan keyin tire</span>\n}\nconsole.log(str);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;-&#x27;;                // boshidagi tire\\nfor (let i = 1; i &lt;= 9; i++) {\\n  str += i + &#x27;-&#x27;;             // son va undan keyin tire\\n}\\nconsole.log(str);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Sikl bilan satr to'plash uchun o'zgaruvchi qanday boshlanadi?",
+   "options": [
+    "<code>let str = []</code>",
+    "<code>let str</code>",
+    "<code>let str = 0</code>",
+    "<code>let str = ''</code>"
+   ]
+  },
+  {
+   "q": "<code>let s = ''; for (let i = 1; i &lt;= 3; i++) s += i;</code> dan keyin s?",
+   "options": [
+    "6",
+    "'321'",
+    "'6'",
+    "'123'"
+   ]
+  },
+  {
+   "q": "<code>let s = ''; for (let i = 3; i &gt;= 1; i--) s += i;</code> dan keyin s?",
+   "options": [
+    "6",
+    "'321'",
+    "''",
+    "'123'"
+   ]
+  },
+  {
+   "q": "5 ta noldan iborat satr uchun siklda nima qo'shiladi?",
+   "options": [
+    "<code>str += 0</code> va son bo'ladi",
+    "<code>str = '0'</code>",
+    "<code>str += '0'</code>",
+    "<code>str.push('0')</code>"
+   ]
+  },
+  {
+   "q": "Agar <code>let str = 0</code> bo'lsa, <code>str += 1; str += 2;</code> dan keyin str?",
+   "options": [
+    "'012'",
+    "'12'",
+    "3",
+    "NaN"
+   ]
+  }
+ ],
+ "source_n": 151
+}

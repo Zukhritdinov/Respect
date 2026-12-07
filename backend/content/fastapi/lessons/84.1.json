@@ -1,0 +1,71 @@
+{
+ "id": "84.1",
+ "topic": 84,
+ "title": "strict_content_type va CSRF",
+ "html": "<p>So'rov tanasi JSON ekanini server <code>Content-Type: application/json</code> header'idan biladi. FastAPI standart holatda <b>qat'iy</b>: header bo'lmasa, tana JSON sifatida o'qilmaydi — hatto ichida to'g'ri JSON bo'lsa ham. To'rt holatni solishtiramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Buyruq(BaseModel):\n    matn: <span class=\"t\">str</span>\n\n\n<span class=\"k\">def</span> ilova(qatiy: <span class=\"t\">bool</span>) -&gt; TestClient:\n    app = FastAPI(strict_content_type=qatiy)\n\n    @app.post(<span class=\"s\">\"/buyruq\"</span>)\n    <span class=\"k\">def</span> buyruq(b: Buyruq):\n        <span class=\"k\">return</span> {<span class=\"s\">\"bajarildi\"</span>: b.matn}\n\n    <span class=\"k\">return</span> TestClient(app)\n\n\nturlar = [<span class=\"k\">None</span>, <span class=\"s\">\"text/plain\"</span>, <span class=\"s\">\"application/json\"</span>, <span class=\"s\">\"application/vnd.api+json\"</span>]\n<span class=\"k\">for</span> qatiy <span class=\"k\">in</span> (<span class=\"k\">True</span>, <span class=\"k\">False</span>):\n    mijoz = ilova(qatiy)\n    <span class=\"k\">for</span> tur <span class=\"k\">in</span> turlar:\n        h = {<span class=\"s\">\"Content-Type\"</span>: tur} <span class=\"k\">if</span> tur <span class=\"k\">else</span> {}\n        r = mijoz.post(<span class=\"s\">\"/buyruq\"</span>, content=<span class=\"s\">b'{\"matn\": \"salom\"}'</span>, headers=h)\n        <span class=\"t\">print</span>(<span class=\"s\">f\"qat'iy={qatiy!s:&lt;5} {str(tur):&lt;25} -&gt; {r.status_code}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>app = FastAPI(strict_content_type=qatiy)</code></td><td><code>strict_content_type</code> — ilova sozlamasi. Standart qiymati <code>True</code>; bu yerda solishtirish uchun ikkalasi.</td></tr><tr><td>20</td><td><code>turlar = [<span class=\"k\">None</span>, <span class=\"s\">\"text/plain\"</span>, <span class=\"s\">\"application/json\"</span>, <span class=\"s\">\"application/vnd.api+json\"</span>]</code></td><td><code>None</code> — header umuman yuborilmaydi. <code>application/vnd.api+json</code> — oxiri <code>+json</code> bilan tugaydigan maxsus JSON turi.</td></tr><tr><td>25</td><td><code>r = mijoz.post(<span class=\"s\">\"/buyruq\"</span>, content=<span class=\"s\">b'{\"matn\": \"salom\"}'</span>, headers=h)</code></td><td>Tana hamma so'rovda bir xil va to'g'ri JSON.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">qat'iy=True  None                      -&gt; 422\nqat'iy=True  text/plain                -&gt; 422\nqat'iy=True  application/json          -&gt; 200\nqat'iy=True  application/vnd.api+json  -&gt; 200\nqat'iy=False None                      -&gt; 200\nqat'iy=False text/plain                -&gt; 422\nqat'iy=False application/json          -&gt; 200\nqat'iy=False application/vnd.api+json  -&gt; 200</pre></details>\n<p>Farq bitta qatorda: header <b>yo'q</b> so'rov qat'iy rejimda 422, qat'iy bo'lmaganda 200. <code>text/plain</code> ikkala rejimda ham rad etiladi, <code>+json</code> turlari esa ikkalasida ham qabul qilinadi.</p>\n<h3>Nega bu xavfsizlik masalasi?</h3>\n<ol><li>Siz kompyuteringizda autentifikatsiyasiz mahalliy API ishlatasiz (<code>http://localhost:8000</code>) — \"faqat o'zim kiraman\" deb.</li><li>Brauzerda zararli saytni ochasiz. Undagi JavaScript <code>http://localhost:8000/buyruq</code> ga so'rov yuboradi.</li><li>Agar so'rovda <code>Content-Type: application/json</code> bo'lsa, brauzer avval preflight (41.2) yuboradi va API ruxsat bermagani uchun so'rov <b>ketmaydi</b>.</li><li>Lekin <code>Content-Type</code> <b>siz</b> so'rov brauzer uchun \"oddiy\" hisoblanadi — preflight yo'q, so'rov to'g'ridan-to'g'ri ketadi.</li><li>Server uni JSON deb o'qisa — buyruq bajariladi. Javobni sayt o'qiy olmaydi, lekin ish bo'lib o'tgan. Qat'iy rejim aynan shu qadamda to'xtatadi.</li></ol>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Qat'iy rejim CSRF'ning faqat <b>shu turidan</b> himoya qiladi. U autentifikatsiya o'rnini bosmaydi: cookie bilan ishlaydigan API'da <code>samesite</code> (59), token va CORS sozlamalari (41) baribir kerak.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>strict_content_type=False</code> faqat <code>Content-Type</code> yubora olmaydigan eski qurilma yoki mijozlar bo'lganda kerak — va API autentifikatsiya bilan himoyalangan bo'lsin. Eng yaxshisi — mijozni tuzatish.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"84.1\"><div class=\"card\"><b>🧪 Simulyator — so'rov qabul qilinadimi?</b> Content-Type: <select id=\"ct_h\" onchange=\"ctA()\"><option value=\"application/json\">application/json</option><option value=\"\">(yo'q)</option><option value=\"text/plain\">text/plain</option></select> <label><input type=\"checkbox\" id=\"ct_s\" checked onchange=\"ctA()\"> strict_content_type=True (default)</label>\n<pre id=\"ct_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart: <code>Content-Type</code> siz so'rov tanasi JSON deb o'qilmaydi (422).</li><li><code>application/json</code> va <code>...+json</code> qabul qilinadi; <code>text/plain</code> — yo'q.</li><li>Maqsad — preflight'siz yuboriladigan so'rovlar orqali CSRF'dan himoya (ayniqsa localhost API'lar).</li><li><code>strict_content_type=False</code> — faqat eski mijozlar uchun.</li><li>Keyingi mavzu: FastAPI buyruq qatori (CLI).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Qat'iy tekshiruvni boshqaradigan <code>FastAPI(...)</code> parametri?"
+  },
+  {
+   "q": "<code>Content-Type</code> siz JSON so'rovi standart holatda qaysi status kodni oladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>strict_content_type</code> standart qiymati?",
+   "options": [
+    "None",
+    "True",
+    "False",
+    "\"json\""
+   ]
+  },
+  {
+   "q": "<code>application/vnd.api+json</code> qabul qilinadimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Faqat GET",
+    "Faqat qat'iy bo'lmaganda"
+   ]
+  },
+  {
+   "q": "Nega <code>Content-Type</code> siz so'rov xavfli?",
+   "options": [
+    "Brauzer uni preflight'siz yuboradi",
+    "Xavfli emas",
+    "Sekin",
+    "Katta"
+   ]
+  },
+  {
+   "q": "<code>text/plain</code> bilan JSON matni?",
+   "options": [
+    "Ikkala rejimda ham 422",
+    "404",
+    "Qat'iy bo'lmaganda 200",
+    "Har doim 200"
+   ]
+  },
+  {
+   "q": "Qat'iy rejim autentifikatsiya o'rnini bosadimi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Cookie bilan ha",
+    "Localhost'da ha"
+   ]
+  },
+  {
+   "q": "Qaysi ilovalar eng ko'p xavf ostida?",
+   "options": [
+    "Autentifikatsiyasiz mahalliy API'lar",
+    "Mobil ilovalar",
+    "JWT'li API'lar",
+    "Statik saytlar"
+   ]
+  }
+ ]
+}

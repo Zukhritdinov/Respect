@@ -1,0 +1,56 @@
+{
+ "id": "1.56",
+ "topic": 1,
+ "title": "Son raqamlariga murojaat",
+ "html": "<div class=\"theory\">\n<p>Son uchun <code>num[0]</code> ishlamaydi (<code>undefined</code> qaytaradi). Avval sonni satrga aylantirish kerak: <code>String(num)[0]</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Sondan raqam olish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">12345</span>;\nconsole.log(num[<span class=\"n\">0</span>]);          <span class=\"c\">// undefined — sonda indeks yo'q</span>\n<span class=\"k\">let</span> str = String(num);        <span class=\"c\">// '12345'</span>\nconsole.log(str[<span class=\"n\">0</span>]);          <span class=\"c\">// '1'</span>\nconsole.log(+str[str.length - <span class=\"n\">1</span>]); <span class=\"c\">// 5 — oxirgi raqam, son ko'rinishida</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 12345;\\nconsole.log(num[0]);          // undefined — sonda indeks yo&#x27;q\\nlet str = String(num);        // &#x27;12345&#x27;\\nconsole.log(str[0]);          // &#x27;1&#x27;\\nconsole.log(+str[str.length - 1]); // 5 — oxirgi raqam, son ko&#x27;rinishida&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>num = 12345</code> soni berilgan. Uning birinchi va oxirgi raqamlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">12345</span>;\n<span class=\"k\">let</span> str = String(num);                     <span class=\"c\">// satrga aylantiramiz</span>\nconsole.log(+str[<span class=\"n\">0</span>] + +str[str.length - <span class=\"n\">1</span>]); <span class=\"c\">// 1 + 5 = 6</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 12345;\\nlet str = String(num);                     // satrga aylantiramiz\\nconsole.log(+str[0] + +str[str.length - 1]); // 1 + 5 = 6&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let num = 12345; num[0]</code> natijasi?",
+   "options": [
+    "'1'",
+    "1",
+    "12345",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Sonning birinchi raqamini olish uchun nima qilinadi?",
+   "options": [
+    "<code>num.first</code>",
+    "<code>num / 0</code>",
+    "<code>num[0]</code>",
+    "<code>String(num)[0]</code>"
+   ]
+  },
+  {
+   "q": "<code>String(12345)[4]</code> natijasi?",
+   "options": [
+    "undefined",
+    "5",
+    "'5'",
+    "'4'"
+   ]
+  },
+  {
+   "q": "Sonning oxirgi raqamini son ko'rinishida olish ifodasi?",
+   "options": [
+    "<code>num.length</code>",
+    "<code>+String(num)[String(num).length - 1]</code>",
+    "<code>String(num).length</code>",
+    "<code>num[-1]</code>"
+   ]
+  },
+  {
+   "q": "<code>String(907)[1]</code> natijasi?",
+   "options": [
+    "'7'",
+    "'9'",
+    "0",
+    "'0'"
+   ]
+  }
+ ],
+ "source_n": 55
+}

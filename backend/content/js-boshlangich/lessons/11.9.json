@@ -1,0 +1,56 @@
+{
+ "id": "11.9",
+ "topic": 11,
+ "title": "Tashqi va ichki funksiya parametrlari",
+ "html": "<div class=\"theory\"><p>Ichki funksiyaning o'z parametrlari ham bo'lishi mumkin — u ikkalasini ham ishlatadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki daraja parametrlari</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> outer(a) {\n  <span class=\"k\">function</span> inner(b) {\n    <span class=\"k\">return</span> a + b;\n  }\n  <span class=\"k\">return</span> inner(<span class=\"n\">3</span>);\n}\nconsole.log(outer(<span class=\"n\">2</span>));   <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function outer(a) {\\n  function inner(b) {\\n    return a + b;\\n  }\\n  return inner(3);\\n}\\nconsole.log(outer(2));   // 5&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> outer(a) {\n  <span class=\"k\">function</span> inner(b) {\n    <span class=\"k\">return</span> a * b;\n  }\n  <span class=\"k\">return</span> inner(a + <span class=\"n\">1</span>);\n}\nconsole.log(outer(<span class=\"n\">3</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function outer(a) {\\n  function inner(b) {\\n    return a * b;\\n  }\\n  return inner(a + 1);\\n}\\nconsole.log(outer(3));&quot;}\"></div>\n</div>\n<div class=\"note\">3 * 4 = <code>12</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichki funksiyaning o'z parametrlari bo'lishi mumkinmi?",
+   "options": [
+    "Faqat tashqisi bo'lmasa",
+    "Faqat bitta",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>function outer(a) { function inner(b) { return a + b; } return inner(3); } outer(2);</code>?",
+   "options": [
+    "2",
+    "6",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>function outer(a) { function inner(b) { return a * b; } return inner(a + 1); } outer(3);</code>?",
+   "options": [
+    "4",
+    "12",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "q": "Yuqoridagida inner ga qanday qiymat uzatildi?",
+   "options": [
+    "3",
+    "1",
+    "4",
+    "12"
+   ]
+  },
+  {
+   "q": "<code>function o(x) { function i(y) { return x - y; } return i(10); } o(3);</code>?",
+   "options": [
+    "13",
+    "3",
+    "-7",
+    "7"
+   ]
+  }
+ ],
+ "source_n": 249
+}

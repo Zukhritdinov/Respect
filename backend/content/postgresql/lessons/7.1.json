@@ -1,0 +1,81 @@
+{
+ "id": "7.1",
+ "topic": 7,
+ "title": "GROUP BY — har guruh uchun hisob",
+ "html": "<p>6-mavzuda agregat butun jadvalni bitta qatorga siqdi. Ko'pincha esa har <b>guruh</b> uchun alohida javob kerak: har shaharda nechta o'quvchi, har fan bo'yicha o'rtacha baho.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sinf rahbari o'quvchilarni shahar bo'yicha qatorlarga turg'izadi, keyin har qatorni sanaydi — <code>GROUP BY shahar</code> va <code>count(*)</code> xuddi shu.</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> soni <span class=\"k\">DESC</span>, shahar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> shahar, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni</code></td><td>Guruhlash ustuni (<code>shahar</code>) va har guruhdagi qatorlar soni — natijada har shahar uchun bitta qator.</td></tr><tr><td>3</td><td><code><span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar</code></td><td>Bir xil <code>shahar</code> qiymatli qatorlar bitta guruhga yig'iladi.</td></tr><tr><td>4</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> soni <span class=\"k\">DESC</span>, shahar;</code></td><td>Eng ko'p o'quvchili shahar tepada; soni teng bo'lsa — shahar nomi bo'yicha, tartib doim bir xil bo'lsin.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>shahar</th><th>soni</th></tr></thead><tbody><tr><td>Toshkent</td><td>19</td></tr><tr><td>Samarqand</td><td>6</td></tr><tr><td>Andijon</td><td>4</td></tr><tr><td>Farg'ona</td><td>4</td></tr><tr><td>Namangan</td><td>2</td></tr><tr><td>Buxoro</td><td>1</td></tr></tbody></table><p class=\"muted small\">6 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT shahar, count(*) AS soni\nFROM oquvchilar\nGROUP BY shahar\nORDER BY soni DESC, shahar;\"></div>\n<p>Har fan bo'yicha baholar soni va o'rtacha baho:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> fan_id,\n       <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni,\n       <span class=\"t\">round</span>(<span class=\"t\">avg</span>(baho), 2) <span class=\"k\">AS</span> ortacha\n<span class=\"k\">FROM</span> baholar\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> fan_id\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> ortacha <span class=\"k\">DESC</span>, fan_id;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">GROUP</span> <span class=\"k\">BY</span> fan_id</code></td><td>Har <code>fan_id</code> — alohida guruh. Biologiyaning bahosi yo'q, shuning uchun u natijada umuman ko'rinmaydi.</td></tr><tr><td>6</td><td><code><span class=\"k\">ORDER</span> <span class=\"k\">BY</span> ortacha <span class=\"k\">DESC</span>, fan_id;</code></td><td>O'rtachasi eng yuqori fan birinchi. Fan nomini ko'rsatish uchun <code>fanlar</code> bilan bog'lash kerak — 9-mavzu.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>fan_id</th><th>soni</th><th>ortacha</th></tr></thead><tbody><tr><td>4</td><td>56</td><td>4.21</td></tr><tr><td>7</td><td>70</td><td>4.09</td></tr><tr><td>2</td><td>70</td><td>4.00</td></tr><tr><td>5</td><td>14</td><td>4.00</td></tr><tr><td>1</td><td>70</td><td>3.99</td></tr><tr><td>3</td><td>70</td><td>3.91</td></tr><tr><td>6</td><td>70</td><td>3.77</td></tr></tbody></table><p class=\"muted small\">7 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT fan_id,\n       count(*) AS soni,\n       round(avg(baho), 2) AS ortacha\nFROM baholar\nGROUP BY fan_id\nORDER BY ortacha DESC, fan_id;\"></div>\n<h2>Qoida: SELECT da faqat guruh ustunlari va agregatlar</h2>\n<p>Guruhda bir nechta qator bor. <code>SELECT</code> da guruhlanmagan oddiy ustun yozilsa — qaysi qatorniki olinadi? Shuning uchun standart qoida: <code>SELECT</code> da faqat <code>GROUP BY</code> dagi ustunlar va agregat funksiyalar bo'ladi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> shahar, ism, <span class=\"t\">count</span>(*)\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> shahar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> shahar, ism, <span class=\"t\">count</span>(*)</code></td><td><code>ism</code> guruhlanmagan: Toshkent guruhida 19 ta ism bor — qaysi birini ko'rsatsin? PostgreSQL xato beradi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: \"oquvchilar.ism\" ustuni GROUP BY da bo'lishi yoki agregat funksiya ichida bo'lishi kerak  (ERROR: column \"oquvchilar.ism\" must appear in the GROUP BY clause or be used in an aggregate function)</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Istisno: <code>GROUP BY</code> da jadvalning <b>asosiy kaliti</b> (<code>id</code>) bo'lsa, PostgreSQL shu jadvalning qolgan ustunlarini ham <code>SELECT</code> da ruxsat beradi — chunki kalit bo'yicha guruhda bitta qator bo'ladi. Bu JOIN bilan ishlaganda qulay (9-mavzu).</div>\n<h2>Bir nechta ustun bo'yicha</h2>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> sinf_id, jins, <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> sinf_id <span class=\"k\">IS</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span>\n<span class=\"k\">GROUP</span> <span class=\"k\">BY</span> sinf_id, jins\n<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> sinf_id, jins;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> sinf_id <span class=\"k\">IS</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span></code></td><td>Sinfsiz o'quvchini olib tashlaymiz — aks holda NULL ham alohida guruh bo'lib chiqadi.</td></tr><tr><td>4</td><td><code><span class=\"k\">GROUP</span> <span class=\"k\">BY</span> sinf_id, jins</code></td><td>Guruh — (sinf, jins) <b>juftligi</b>: har sinfda qizlar va o'g'il bolalar alohida sanaladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>sinf_id</th><th>jins</th><th>soni</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>3</td></tr><tr><td>1</td><td>E</td><td>4</td></tr><tr><td>3</td><td>A</td><td>4</td></tr><tr><td>3</td><td>E</td><td>3</td></tr><tr><td>4</td><td>A</td><td>3</td></tr><tr><td>4</td><td>E</td><td>4</td></tr><tr><td>5</td><td>A</td><td>4</td></tr><tr><td>5</td><td>E</td><td>3</td></tr><tr><td>6</td><td>A</td><td>3</td></tr><tr><td>6</td><td>E</td><td>4</td></tr></tbody></table><p class=\"muted small\">10 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT sinf_id, jins, count(*) AS soni\nFROM oquvchilar\nWHERE sinf_id IS NOT NULL\nGROUP BY sinf_id, jins\nORDER BY sinf_id, jins;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>GROUP BY</code> da NULL qiymatlar bitta guruhga tushadi (guruhlashda «noma'lum = noma'lum» deb hisoblanadi — <code>WHERE</code> dagi qoidadan farqli).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>GROUP BY ustun</code> — bir xil qiymatli qatorlar bitta guruh, har guruhga bitta natija qatori.</li><li>SELECT da: guruh ustunlari + agregatlar.</li><li>Bir nechta ustun — juftlik (uchlik…) bo'yicha guruh.</li><li>NULL lar bitta guruhga tushadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Har jins bo'yicha o'quvchilar sonini chiqaring (<code>jins</code> va son).",
+   "kind": "sql"
+  },
+  {
+   "q": "Har baho (2, 3, 4, 5) necha marta qo'yilganini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Har o'quvchining (<code>oquvchi_id</code>) o'rtacha bahosini 2 xona aniqlikda chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Har fan (<code>fan_id</code>) bo'yicha nechta o'qituvchi borligini chiqaring (fani biriktirilmagan o'qituvchi ham NULL guruhi bo'lib chiqsin).",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>GROUP BY shahar</code> natijasida nechta qator?",
+   "options": [
+    "Har xil shaharlar soncha",
+    "Bitta",
+    "Ikkita",
+    "Jadvaldagi qatorlar soncha"
+   ]
+  },
+  {
+   "q": "GROUP BY li SELECT da nimalar bo'lishi mumkin?",
+   "options": [
+    "Faqat guruh ustuni",
+    "Guruh ustunlari va agregatlar",
+    "Istalgan ustun",
+    "Faqat agregatlar"
+   ]
+  },
+  {
+   "q": "<code>SELECT shahar, ism, count(*) … GROUP BY shahar</code> PostgreSQL'da?",
+   "options": [
+    "Birinchi ism olinadi",
+    "Ishlaydi",
+    "Xato",
+    "ism NULL bo'ladi"
+   ]
+  },
+  {
+   "q": "<code>GROUP BY sinf_id, jins</code> da guruh nima?",
+   "options": [
+    "Faqat jins",
+    "Avval sinf, jins e'tiborsiz",
+    "(sinf, jins) juftligi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "NULL qiymatlar GROUP BY da?",
+   "options": [
+    "Har biri alohida guruh",
+    "Tushib qoladi",
+    "Xato",
+    "Bitta guruhga tushadi"
+   ]
+  },
+  {
+   "q": "Bahosi yo'q fan <code>GROUP BY fan_id</code> natijasida chiqadimi (baholar jadvalida)?",
+   "options": [
+    "Xato",
+    "Yo'q — unda qator yo'q",
+    "Ha, NULL bilan",
+    "Ha, 0 bilan"
+   ]
+  }
+ ]
+}

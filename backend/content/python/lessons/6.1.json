@@ -1,0 +1,86 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "if va else — dastur qaror qabul qiladi",
+ "html": "<p>Hozirgacha dasturlarimiz har safar bir xil yo'ldan yurardi: yuqoridan pastga, barcha qatorlar. Haqiqiy dasturlar esa <b>vaziyatga qarab</b> turlicha ish qiladi: parol to'g'ri bo'lsa — kiritadi, noto'g'ri bo'lsa — rad etadi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Svetofor: yashil bo'lsa — yurasiz, aks holda — to'xtaysiz. Python'da \"agar\" — <code>if</code>, \"aks holda\" — <code>else</code>.</div>\n<h2>if tuzilishi</h2>\n<pre>yosh = 20\n<span class=\"k\">if</span> yosh &gt;= 18:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Siz voyaga yetgansiz\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"Ovoz berishingiz mumkin\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Dastur tugadi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> yosh &gt;= 18:</code></td><td><code>if</code> dan keyin shart, oxirida <b>ikki nuqta</b>. Python shartni hisoblaydi: 20 ≥ 18 — rost, demak ostidagi blok bajariladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Siz voyaga yetgansiz\"</span>)</code></td><td>Blokka tegishli qatorlar bir xil miqdorda (odatda 4 ta bo'sh joy) surilib yoziladi. Shu surilish \"bu qatorlar <code>if</code> ga tegishli\" degani.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Ovoz berishingiz mumkin\"</span>)</code></td><td>Bu ham blok ichida — u ham faqat shart rost bo'lganda bajariladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Dastur tugadi\"</span>)</code></td><td>Surilmagan qator — blokdan tashqarida. U shartdan qat'i nazar har doim bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Siz voyaga yetgansiz\nOvoz berishingiz mumkin\nDastur tugadi</pre></details>\n<div class=\"flow\"><div class=\"st\">yosh &gt;= 18 ?</div><div class=\"ar\">→ rost →</div><div class=\"st hot\">Blok bajariladi</div><div class=\"ar\">→</div><div class=\"st\">Dastur davom etadi</div></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'p tillarda blok <code>{ }</code> qavslar bilan belgilanadi. Python'da esa faqat bo'sh joy bilan — shuning uchun Python kodi doim tekis va o'qishga oson ko'rinadi. VS Code'da <code>Tab</code> tugmasi o'zi 4 ta bo'sh joy qo'yadi.</div>\n<h2>else — aks holda</h2>\n<pre>son = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Son kiriting: \"</span>))\n<span class=\"k\">if</span> son % 2 == 0:\n    <span class=\"t\">print</span>(son, <span class=\"s\">\"— juft son\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(son, <span class=\"s\">\"— toq son\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> son % 2 == 0:</code></td><td><code>7 % 2</code> = 1, ya'ni 1 == 0 yolg'on — shart bajarilmadi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(son, <span class=\"s\">\"— juft son\"</span>)</code></td><td>Shuning uchun bu qator o'tkazib yuboriladi.</td></tr><tr><td>4</td><td><code><span class=\"k\">else</span>:</code></td><td><code>else</code> — \"shart yolg'on bo'lsa\". U ham <code>:</code> bilan tugaydi va <code>if</code> bilan aynan bir xil darajada yoziladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(son, <span class=\"s\">\"— toq son\"</span>)</code></td><td>Shart yolg'on bo'lgani uchun aynan shu blok bajarildi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Son kiriting: 7\n7 — toq son</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>7</code></p>\n<p><code>if</code> va <code>else</code> bloklaridan har doim <b>aynan bittasi</b> bajariladi — hech qachon ikkalasi birga ham, hech biri ham emas.</p>\n<h2>Ko'p uchraydigan xatolar</h2>\n<p class=\"ex-title\">🧪 Ikki nuqta unutilgan</p>\n<pre><span class=\"k\">if</span> 5 &gt; 3\n    <span class=\"t\">print</span>(<span class=\"s\">\"ha\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">if</span> 5 &gt; 3</code></td><td>Qator oxirida <code>:</code> yo'q. Python aynan shuni aytadi: \"<code>:</code> kutilgan edi\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    if 5 &gt; 3\n            ^\nSyntaxError: expected ':'</pre></details>\n<p class=\"ex-title\">🧪 Blok surilmagan</p>\n<pre><span class=\"k\">if</span> 5 &gt; 3:\n<span class=\"t\">print</span>(<span class=\"s\">\"ha\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"ha\"</span>)</code></td><td><code>if</code> dan keyin kamida bitta surilgan qator bo'lishi shart. Bu qator surilmagani uchun Python <code>if</code> ning blokini topa olmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    print(\"ha\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 1</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>if x = 5:</code> deb yozmang — <code>=</code> qiymat bog'laydi. Tekshirish uchun <code>if x == 5:</code>.</div>\n<h2>Shart sifatida istalgan qiymat</h2>\n<p>4.2-darsda har qanday qiymat rost yoki yolg'on ekanini o'rgandik. Shuning uchun shart sifatida taqqoslash emas, qiymatning o'zini yozish mumkin. <code>if ism:</code> — \"ism bo'sh emasmi?\" degani va <code>if ism != \"\":</code> bilan bir xil, lekin qisqaroq:</p>\n<pre>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)\n<span class=\"k\">if</span> ism:\n    <span class=\"t\">print</span>(<span class=\"s\">f\"Salom, {ism}!\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Ism kiritilmadi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)</code></td><td>Foydalanuvchi hech narsa yozmay Enter bosdi.</td></tr><tr><td>2</td><td><code><span class=\"k\">if</span> ism:</code></td><td>Bo'sh matn yolg'on hisoblanadi, shuning uchun shart bajarilmaydi va <code>else</code> bloki ishlaydi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Ismingiz: \nIsm kiritilmadi</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code></code></p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>if shart:</code> — shart rost bo'lsa, ostidagi blok bajariladi.</li><li><code>else:</code> — shart yolg'on bo'lganda; ikkalasidan aynan biri ishlaydi.</li><li>Blok — bir xil surilgan qatorlar (odatda 4 bo'sh joy); <code>:</code> majburiy.</li><li><code>:</code> yo'q — <code>SyntaxError</code>, surilmagan blok — <code>IndentationError</code>.</li><li><code>if ism:</code> — matn bo'sh emasligini tekshiradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>if</code> qatori qaysi belgi bilan tugaydi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 4\n<span class=\"k\">if</span> x &gt; 5:\n    <span class=\"t\">print</span>(<span class=\"s\">\"katta\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"kichik\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">if</span> <span class=\"s\">\"\"</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"A\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"B\"</span>)</pre>"
+  },
+  {
+   "q": "Standart bo'yicha blok necha bo'sh joy bilan suriladi? (raqam)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>if</code> bloki qachon bajariladi?",
+   "options": [
+    "Shart rost bo'lganda",
+    "Har doim",
+    "Shart yolg'on bo'lganda",
+    "Dastur oxirida"
+   ]
+  },
+  {
+   "q": "Python'da kod bloki nima bilan belgilanadi?",
+   "options": [
+    "<code>begin</code>/<code>end</code> so'zlari bilan",
+    "<code>{ }</code> qavslar bilan",
+    "Nuqtali vergul bilan",
+    "Bo'sh joy (surilish) bilan"
+   ]
+  },
+  {
+   "q": "<code>if 5 &gt; 3</code> (ikki nuqtasiz) nima beradi?",
+   "options": [
+    "True",
+    "Hech narsa",
+    "SyntaxError",
+    "IndentationError"
+   ]
+  },
+  {
+   "q": "<code>if</code> va <code>else</code> bloklaridan nechtasi bajariladi?",
+   "options": [
+    "Hech biri",
+    "Aynan bittasi",
+    "Ikkalasi ham",
+    "Shartga qarab ikkalasi"
+   ]
+  },
+  {
+   "q": "<code>if 0:</code> bloki bajariladimi?",
+   "options": [
+    "Faqat bir marta",
+    "Ha",
+    "Xato beradi",
+    "Yo'q, 0 yolg'on hisoblanadi"
+   ]
+  },
+  {
+   "q": "Qaysi shart to'g'ri yozilgan?",
+   "options": [
+    "<code>if ball == 100:</code>",
+    "<code>if ball == 100</code>",
+    "<code>if (ball == 100)</code>",
+    "<code>if ball = 100:</code>"
+   ]
+  },
+  {
+   "q": "Blokdan keyingi surilmagan qator qachon bajariladi?",
+   "options": [
+    "Faqat shart yolg'on bo'lsa",
+    "Faqat shart rost bo'lsa",
+    "Har doim",
+    "Hech qachon"
+   ]
+  }
+ ]
+}

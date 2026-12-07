@@ -1,0 +1,62 @@
+{
+ "id": "19.2",
+ "topic": 19,
+ "title": "exclude_unset va boshqa sozlamalar",
+ "html": "<p>Javob modelidagi standart qiymatlar ham javobga chiqadi. Ba'zan bu keraksiz: masalan, bazada faqat haqiqatan saqlangan maydonlarni qaytarmoqchimiz. Buning uchun <code>response_model_exclude_unset=True</code> bor (6.2-darsdagi <code>model_dump(exclude_unset=True)</code> ning javob uchun varianti):</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n    tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    soliq: <span class=\"t\">float</span> = 12.0\n\n\nBAZA = {<span class=\"s\">\"olma\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Olma\"</span>, <span class=\"s\">\"narx\"</span>: 12000}, <span class=\"s\">\"anor\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Anor\"</span>, <span class=\"s\">\"narx\"</span>: 18000, <span class=\"s\">\"soliq\"</span>: 0}}\n\n\n@app.get(<span class=\"s\">\"/toliq/{kalit}\"</span>, response_model=Mahsulot)\n<span class=\"k\">def</span> toliq(kalit: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> BAZA[kalit]\n\n\n@app.get(<span class=\"s\">\"/qisqa/{kalit}\"</span>, response_model=Mahsulot, response_model_exclude_unset=<span class=\"k\">True</span>)\n<span class=\"k\">def</span> qisqa(kalit: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> BAZA[kalit]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code></code></td><td>Odatiy holat: barcha maydonlar, standart qiymatlar ham (<code>tavsif: null</code>, <code>soliq: 12.0</code>).</td></tr><tr><td>21</td><td><code></code></td><td><code>exclude_unset=True</code> — faqat ma'lumotda haqiqatan bor maydonlar.</td></tr><tr><td>13</td><td><code></code></td><td>Anor uchun <code>soliq: 0</code> aniq yozilgan — u standart qiymatdan farqli bo'lmasa ham \"berilgan\" hisoblanadi va javobga chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /toliq/olma\n← 200\n{\"nom\": \"Olma\", \"narx\": 12000.0, \"tavsif\": null, \"soliq\": 12.0}\n\n→ GET /qisqa/olma\n← 200\n{\"nom\": \"Olma\", \"narx\": 12000.0}\n\n→ GET /qisqa/anor\n← 200\n{\"nom\": \"Anor\", \"narx\": 18000.0, \"soliq\": 0.0}</pre></details>\n<table><thead><tr><th>Parametr</th><th>Nima qiladi</th></tr></thead><tbody><tr><td><code>response_model_exclude_unset=True</code></td><td>Berilmagan maydonlarni chiqarmaydi</td></tr><tr><td><code>response_model_exclude_defaults=True</code></td><td>Standart qiymatiga teng maydonlarni chiqarmaydi</td></tr><tr><td><code>response_model_exclude_none=True</code></td><td><code>None</code> qiymatli maydonlarni chiqarmaydi</td></tr><tr><td><code>response_model_include={\"nom\"}</code></td><td>Faqat ko'rsatilgan maydonlar</td></tr><tr><td><code>response_model_exclude={\"soliq\"}</code></td><td>Ko'rsatilganlardan tashqari hammasi</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>include</code>/<code>exclude</code> tez yechim, lekin hujjatda model baribir to'liq ko'rinadi. Toza yo'l — kerakli maydonlar bilan alohida model yozish (20-mavzu).</div>\n<h2>Decimal muammosining yechimi</h2>\n<p>14.3-darsda yalang'och <code>Decimal</code> javobda <code>float</code> ga aylanib, aniqlik yo'qolishini ko'rgan edik. Javob modeli buni hal qiladi:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Narx(BaseModel):\n    summa: Decimal\n\n\n@app.get(<span class=\"s\">\"/narx\"</span>, response_model=Narx)\n<span class=\"k\">def</span> narx():\n    <span class=\"k\">return</span> {<span class=\"s\">\"summa\"</span>: Decimal(<span class=\"s\">\"0.10\"</span>) * 3}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"summa\"</span>: Decimal(<span class=\"s\">\"0.10\"</span>) * 3}</code></td><td>Lug'at qaytardik, lekin <code>response_model</code> uni <code>Narx</code> orqali o'tkazdi — <code>Decimal</code> aniq matn bo'lib chiqdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /narx\n← 200\n{\"summa\": \"0.30\"}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"19.4\"><div class=\"card\"><b>🧪 Simulyator:</b> element va flaglar\n<select id=\"r4i\" onchange=\"rm3()\"><option>foo</option><option>bar</option><option>baz</option></select>\n<label><input type=\"checkbox\" id=\"r4u\" checked onchange=\"rm3()\"> exclude_unset</label> <label><input type=\"checkbox\" id=\"r4d\" onchange=\"rm3()\"> exclude_defaults</label> <label><input type=\"checkbox\" id=\"r4n\" onchange=\"rm3()\"> exclude_none</label>\n<pre id=\"r4o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>response_model_exclude_unset=True</code> — faqat haqiqatan berilgan maydonlar.</li><li><code>exclude_defaults</code>, <code>exclude_none</code>, <code>include</code>, <code>exclude</code> — boshqa filtrlar.</li><li>Javob modeli <code>Decimal</code> ni aniq matn sifatida qaytaradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Berilmagan maydonlarni javobdan chiqarmaydigan dekorator parametri? (<code>...=True</code>)"
+  },
+  {
+   "q": "<code>None</code> qiymatli maydonlarni chiqarmaslik uchun parametr?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>exclude_unset=True</code> va ma'lumotda <code>soliq: 0</code> aniq yozilgan — chiqadimi?",
+   "options": [
+    "Yo'q",
+    "Xato",
+    "Ha, chunki berilgan",
+    "Faqat 0 bo'lmasa"
+   ]
+  },
+  {
+   "q": "<code>response_model_exclude_defaults</code> nima qiladi?",
+   "options": [
+    "Standart qiymatiga teng maydonlarni chiqarmaydi",
+    "Berilmaganlarni",
+    "Hammasini",
+    "None'larni"
+   ]
+  },
+  {
+   "q": "<code>include</code>/<code>exclude</code> kamchiligi?",
+   "options": [
+    "Xavfli",
+    "Hujjatda model baribir to'liq ko'rinadi",
+    "Sekin",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>response_model</code> ichidagi <code>Decimal(\"0.30\")</code> javobda?",
+   "options": [
+    "\"0.30\"",
+    "Xato",
+    "0.3",
+    "0.30"
+   ]
+  },
+  {
+   "q": "Odatiy holatda standart qiymatli maydonlar javobga chiqadimi?",
+   "options": [
+    "Faqat None",
+    "Ha",
+    "Faqat int",
+    "Yo'q"
+   ]
+  }
+ ]
+}

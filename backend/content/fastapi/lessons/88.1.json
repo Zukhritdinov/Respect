@@ -1,0 +1,62 @@
+{
+ "id": "88.1",
+ "topic": 88,
+ "title": "Versiyani qotirish va xavfsiz yangilash",
+ "html": "<p><code>requirements.txt</code> da shunchaki <code>fastapi</code> yozilsa, bugun o'rnatilgan versiya bilan uch oydan keyin serverga o'rnatilgani har xil bo'ladi. Kompyuteringizda ishlagan kod serverda buzilishi mumkin — siz esa hech narsani o'zgartirmagansiz. Shuning uchun versiya <b>qotiriladi</b> (pin).</p>\n<p>Versiya <code>0.162.3</code> uch qismdan iborat. FastAPI hali <code>1.0</code> ga yetmagan, va bunday loyihalarda qoida qat'iyroq:</p>\n<table><thead><tr><th>Qism</th><th>O'zgarsa</th><th>Xavf (0.x da)</th></tr></thead><tbody><tr><td>PATCH (<code>0.162.</code><b><code>3</code></b>)</td><td>Xatolar tuzatilgan</td><td>Past — odatda buzmaydi</td></tr><tr><td>MINOR (<code>0.</code><b><code>162</code></b><code>.3</code>)</td><td>Yangi imkoniyat <b>va buzuvchi o'zgarish</b> bo'lishi mumkin</td><td>Tekshirib yangilang</td></tr><tr><td>MAJOR (<b><code>0</code></b><code>.162.3</code>)</td><td>Hali <code>0</code></td><td>—</td></tr></tbody></table>\n<p>Cheklovlar <code>pip</code> uchun qanday ma'no berishini tekshiramiz:</p>\n<pre><span class=\"k\">from</span> packaging.specifiers <span class=\"k\">import</span> SpecifierSet\n\nversiyalar = [<span class=\"s\">\"0.161.9\"</span>, <span class=\"s\">\"0.162.0\"</span>, <span class=\"s\">\"0.162.5\"</span>, <span class=\"s\">\"0.163.0\"</span>, <span class=\"s\">\"1.0.0\"</span>]\n<span class=\"k\">for</span> cheklov <span class=\"k\">in</span> [<span class=\"s\">\"==0.162.0\"</span>, <span class=\"s\">\"~=0.162.0\"</span>, <span class=\"s\">\"&gt;=0.162.0,&lt;0.163.0\"</span>, <span class=\"s\">\"&gt;=0.115\"</span>, <span class=\"s\">\"\"</span>]:\n    mos = [v <span class=\"k\">for</span> v <span class=\"k\">in</span> versiyalar <span class=\"k\">if</span> SpecifierSet(cheklov).contains(v)]\n    <span class=\"t\">print</span>(<span class=\"s\">f\"fastapi{cheklov:&lt;20} -&gt; {mos}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">for</span> cheklov <span class=\"k\">in</span> [<span class=\"s\">\"==0.162.0\"</span>, <span class=\"s\">\"~=0.162.0\"</span>, <span class=\"s\">\"&gt;=0.162.0,&lt;0.163.0\"</span>, <span class=\"s\">\"&gt;=0.115\"</span>, <span class=\"s\">\"\"</span>]:</code></td><td>Beshta yozuv: aniq versiya, \"mos relizlar\", qo'lda diapazon, faqat pastki chegara va umuman cheklovsiz.</td></tr><tr><td>5</td><td><code>mos = [v <span class=\"k\">for</span> v <span class=\"k\">in</span> versiyalar <span class=\"k\">if</span> SpecifierSet(cheklov).contains(v)]</code></td><td><code>SpecifierSet</code> — <code>pip</code> ham ishlatadigan qoidalar (PEP 440).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">fastapi==0.162.0            -&gt; ['0.162.0']\nfastapi~=0.162.0            -&gt; ['0.162.0', '0.162.5']\nfastapi&gt;=0.162.0,&lt;0.163.0   -&gt; ['0.162.0', '0.162.5']\nfastapi&gt;=0.115              -&gt; ['0.161.9', '0.162.0', '0.162.5', '0.163.0', '1.0.0']\nfastapi                     -&gt; ['0.161.9', '0.162.0', '0.162.5', '0.163.0', '1.0.0']</pre></details>\n<ul><li><code>==0.162.0</code> — eng qat'iy: hamma joyda aynan bir xil. Server uchun eng ishonchli.</li><li><code>~=0.162.0</code> — <code>&gt;=0.162.0,&lt;0.163.0</code> bilan bir xil: xato tuzatishlarini oladi, buzuvchi o'zgarishlarni emas.</li><li><code>&gt;=0.115</code> — pastki chegara bor, yuqorisi <b>yo'q</b>: kelajakdagi buzuvchi versiyalar ham o'rnatilaveradi.</li></ul>\n<div class=\"tip\"><b>📌 Eslatma:</b> Faqat FastAPI'ni qotirish yetmaydi: uning bog'liqliklari (Starlette, Pydantic) ham o'zgaradi. To'liq qotirish uchun qulf-fayl ishlating: <code>pip freeze &gt; requirements.lock</code>, yoki <code>uv</code> / Poetry'ning o'z qulf-fayli. Starlette versiyasini alohida yozmang — mos versiyani FastAPI o'zi tanlaydi.</div>\n<h3>Xavfsiz yangilash tartibi</h3>\n<ol><li>Testlaringiz bor va o'tyapti (50–77). Testsiz yangilash — ko'r-ko'rona.</li><li>Yangi versiyaning release notes sahifasida <b>Breaking Changes</b> bo'limini o'qing.</li><li>Alohida tarmoqda (git branch) yangilang va testlarni ogohlantirishlarni xatoga aylantirib ishga tushiring: <code>pytest -W error::DeprecationWarning</code>.</li><li>Tuzating, yangi versiyani qotiring, serverga chiqaring.</li></ol>\n<p>Uchinchi qadam nega muhim: eskirgan imkoniyat bugun faqat ogohlantiradi, ertaga esa o'chiriladi. Ogohlantirishni xatoga aylantirsangiz, uni oldindan topasiz:</p>\n<pre><span class=\"k\">import</span> warnings\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n<span class=\"k\">with</span> warnings.catch_warnings():\n    warnings.simplefilter(<span class=\"s\">\"error\"</span>)\n    <span class=\"k\">try</span>:\n        @app.on_event(<span class=\"s\">\"startup\"</span>)\n        <span class=\"k\">def</span> boshlanish():\n            <span class=\"k\">pass</span>\n    <span class=\"k\">except</span> <span class=\"t\">DeprecationWarning</span> <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">\"topildi:\"</span>, <span class=\"t\">str</span>(e).strip().splitlines()[0])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>warnings.simplefilter(<span class=\"s\">\"error\"</span>)</code></td><td><code>simplefilter(\"error\")</code> — ogohlantirishlar istisno bo'lib ko'tariladi. <code>pytest -W error</code> aynan shuni qiladi.</td></tr><tr><td>10</td><td><code>@app.on_event(<span class=\"s\">\"startup\"</span>)</code></td><td>Eskirgan <code>on_event</code> (72-mavzu) — oddiy holatda jimgina ishlaydi, ogohlantirish ko'pincha e'tiborsiz qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">topildi: on_event is deprecated, use lifespan event handlers instead.</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"88.1\"><div class=\"card\"><b>🧪 Simulyator — versiya diapazoni.</b> Diapazon: <select id=\"vr_r\" onchange=\"vrA()\"><option value=\"0\">==0.112.0</option><option value=\"1\" selected>&gt;=0.112.0,&lt;0.113.0</option><option value=\"2\">&gt;=0.112.0 (cheklovsiz)</option></select> Chiqqan versiya: <input id=\"vr_v\" value=\"0.112.4\" size=\"8\" oninput=\"vrA()\">\n<pre id=\"vr_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>0.x da MINOR o'zgarish buzishi mumkin — versiyani qotiring.</li><li><code>==</code> — aniq; <code>~=0.162.0</code> — faqat PATCH; <code>&gt;=</code> yolg'iz — xavfli.</li><li>Bog'liqliklar uchun qulf-fayl; Starlette'ni alohida qotirmang.</li><li>Yangilash: testlar → release notes → <code>-W error</code> bilan sinash → qotirish.</li><li>Keyingi mavzu: serverni qo'lda ishga tushirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>&gt;=0.162.0,&lt;0.163.0</code> ning qisqa yozilishi?"
+  },
+  {
+   "q": "0.x versiyalarda buzuvchi o'zgarish qaysi qism oshganda bo'lishi mumkin? (MAJOR/MINOR/PATCH)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>~=0.162.0</code> qaysi versiyaga ruxsat beradi?",
+   "options": [
+    "0.161.9",
+    "0.163.0",
+    "0.162.5",
+    "1.0.0"
+   ]
+  },
+  {
+   "q": "<code>fastapi&gt;=0.115</code> kamchiligi?",
+   "options": [
+    "Kamchilik yo'q",
+    "Yuqori chegara yo'q",
+    "Juda qat'iy",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Starlette'ni alohida qotirish?",
+   "options": [
+    "Tavsiya etiladi",
+    "Kerak emas — FastAPI o'zi tanlaydi",
+    "Mumkin emas",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Yangilashdan oldin nima bo'lishi shart?",
+   "options": [
+    "Kubernetes",
+    "Testlar",
+    "Docker",
+    "VPS"
+   ]
+  },
+  {
+   "q": "<code>pytest -W error::DeprecationWarning</code>?",
+   "options": [
+    "Eskirgan imkoniyatlarni xatoga aylantiradi",
+    "Tezlashtiradi",
+    "Log yozadi",
+    "Testlarni o'chiradi"
+   ]
+  }
+ ]
+}

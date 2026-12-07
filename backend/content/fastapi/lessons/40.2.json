@@ -1,0 +1,62 @@
+{
+ "id": "40.2",
+ "topic": 40,
+ "title": "Bir nechta middleware tartibi va mavzu xulosasi",
+ "html": "<p>Bir nechta middleware piyoz qatlamlariga o'xshaydi: so'rov tashqi qatlamdan ichkariga kiradi, javob esa teskari tartibda chiqadi. Muhim nozik joy: <b>oxirgi qo'shilgan</b> middleware eng <b>tashqi</b> qatlam bo'ladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException, Request\n\napp = FastAPI()\n\n\n@app.middleware(<span class=\"s\">\"http\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> birinchi(request: Request, call_next):\n    <span class=\"t\">print</span>(<span class=\"s\">\"birinchi: kirish\"</span>)\n    javob = <span class=\"k\">await</span> call_next(request)\n    <span class=\"t\">print</span>(<span class=\"s\">\"birinchi: chiqish\"</span>)\n    <span class=\"k\">return</span> javob\n\n\n@app.middleware(<span class=\"s\">\"http\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> ikkinchi(request: Request, call_next):\n    <span class=\"t\">print</span>(<span class=\"s\">\"ikkinchi: kirish\"</span>)\n    javob = <span class=\"k\">await</span> call_next(request)\n    <span class=\"t\">print</span>(<span class=\"s\">\"ikkinchi: chiqish, status\"</span>, javob.status_code)\n    <span class=\"k\">return</span> javob\n\n\n@app.get(<span class=\"s\">\"/kurs/{kid}\"</span>)\n<span class=\"k\">def</span> kurs(kid: <span class=\"t\">int</span>):\n    <span class=\"t\">print</span>(<span class=\"s\">\"endpoint\"</span>)\n    <span class=\"k\">if</span> kid != 1:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kurs topilmadi\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.middleware(<span class=\"s\">\"http\"</span>)</code></td><td>Birinchi bo'lib e'lon qilingan — demak ichki qatlam (endpoint'ga yaqinroq).</td></tr><tr><td>14</td><td><code>@app.middleware(<span class=\"s\">\"http\"</span>)</code></td><td>Keyin qo'shilgan — tashqi qatlam: so'rovni birinchi ko'radi, javobni oxirgi.</td></tr><tr><td>26</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kurs topilmadi\"</span>)</code></td><td>Endpoint'dagi <code>HTTPException</code> middleware'ga xato sifatida emas, tayyor 404 <b>javob</b> sifatida yetib keladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ikkinchi: kirish\nbirinchi: kirish\nendpoint\nbirinchi: chiqish\nikkinchi: chiqish, status 200\nikkinchi: kirish\nbirinchi: kirish\nendpoint\nbirinchi: chiqish\nikkinchi: chiqish, status 404\n→ GET /kurs/1\n← 200\n{\"kid\": 1}\n\n→ GET /kurs/9\n← 404\n{\"detail\": \"Kurs topilmadi\"}</pre></details>\n<p>Tartib: ikkinchi → birinchi → endpoint → birinchi → ikkinchi. Bu ayniqsa <code>CORSMiddleware</code> (41-mavzu) kabi tayyor middleware'lar uchun muhim: ular odatda eng tashqi bo'lishi kerak, shuning uchun eng oxirida qo'shiladi.</p>\n<h2>Middleware yoki bog'liqlik?</h2>\n<table><thead><tr><th></th><th>Middleware</th><th>Bog'liqlik</th></tr></thead><tbody><tr><td>Qamrovi</td><td>Barcha so'rovlar (404, statik, /docs)</td><td>Ulangan endpoint'lar</td></tr><tr><td>Endpoint parametrlarini biladimi</td><td>Yo'q</td><td>Ha (tekshirilgan qiymatlar)</td></tr><tr><td>Javobni o'zgartira oladimi</td><td>Ha (header'lar)</td><td>Bevosita yo'q</td></tr><tr><td>Qiymat bera oladimi</td><td>Yo'q</td><td>Ha (foydalanuvchi, sessiya)</td></tr><tr><td>Misollar</td><td>vaqt o'lchash, so'rov ID, CORS, GZip</td><td>autentifikatsiya, baza sessiyasi, sahifalash</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Tayyor middleware'lar <code>app.add_middleware(Klass, ...)</code> bilan qo'shiladi: <code>CORSMiddleware</code> (41), <code>GZipMiddleware</code> (katta javoblarni siqish), <code>TrustedHostMiddleware</code> (ruxsat etilgan domenlar).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"40.2\"><div class=\"card\"><b>🎬 Animatsiya:</b> qatlamlar sonini tanlang va so'rovni yuboring\n<select id=\"m2n\" onchange=\"mwB()\"><option>1</option><option selected>2</option><option>3</option></select> <button class=\"b\" onclick=\"mwB(1)\">▶ so'rov yuborish</button>\n<div id=\"m2v\" style=\"margin:10px 0;min-height:60px\"></div><pre id=\"m2o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Oxirgi qo'shilgan middleware — eng tashqi qatlam.</li><li><code>HTTPException</code> middleware'ga tayyor javob sifatida keladi.</li><li>Hamma uchun umumiy ish — middleware; endpoint'ga bog'liq ish — bog'liqlik.</li><li>Keyingi mavzu: CORS — boshqa domendagi frontend'ga ruxsat berish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ikki middleware'dan qaysi biri eng tashqi: birinchi qo'shilganmi yoki oxirgisimi?"
+  },
+  {
+   "q": "Tayyor middleware klassini qo'shish metodi? (<code>app....(Klass)</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Oxirgi qo'shilgan middleware?",
+   "options": [
+    "Eng ichki",
+    "Eng tashqi",
+    "Faqat javobda",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Endpoint'dagi HTTPException middleware'da?",
+   "options": [
+    "Tayyor javob (masalan 404)",
+    "Istisno",
+    "Ko'rinmaydi",
+    "500"
+   ]
+  },
+  {
+   "q": "Autentifikatsiya qayerda yaxshiroq?",
+   "options": [
+    "Modelda",
+    "Frontendda",
+    "Bog'liqlikda",
+    "Middleware'da"
+   ]
+  },
+  {
+   "q": "GZip siqish qayerda?",
+   "options": [
+    "Middleware",
+    "Endpoint",
+    "Bog'liqlik",
+    "Model"
+   ]
+  },
+  {
+   "q": "Middleware endpoint parametrlarini biladimi?",
+   "options": [
+    "Faqat query",
+    "Ha",
+    "Faqat path",
+    "Yo'q"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "109.3",
+ "topic": 109,
+ "title": "Parallel buyurtma va bekor qilish",
+ "html": "<p>\"Async — bitta oqim, demak poyga bo'lmaydi\" — <b>noto'g'ri</b>. Har <code>await</code> da boshqa so'rov aralashishi mumkin. 10 xaridor 3 ta mahsulotni bir vaqtda oladi:</p>\n<pre><span class=\"k\">import</span> asyncio\n\n<span class=\"k\">from</span> sqlalchemy <span class=\"k\">import</span> event\n<span class=\"k\">from</span> sqlalchemy.ext.asyncio <span class=\"k\">import</span> async_sessionmaker, create_async_engine\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, SQLModel, update\n<span class=\"k\">from</span> sqlmodel.ext.asyncio.session <span class=\"k\">import</span> AsyncSession\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    stock: <span class=\"t\">int</span>\n\n\nengine = create_async_engine(<span class=\"s\">\"sqlite+aiosqlite:///dokon.db\"</span>)\nevent.listen(engine.sync_engine, <span class=\"s\">\"connect\"</span>, <span class=\"k\">lambda</span> u, _: u.execute(<span class=\"s\">\"PRAGMA busy_timeout = 15000\"</span>))\nSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=<span class=\"k\">False</span>)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> sodda(tosiq: asyncio.Barrier) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n        p = <span class=\"k\">await</span> s.get(Product, 1)\n        <span class=\"k\">if</span> p.stock &lt; 1:\n            <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n        <span class=\"k\">await</span> tosiq.wait()\n        p.stock -= 1\n        <span class=\"k\">await</span> s.commit()\n        <span class=\"k\">return</span> <span class=\"s\">\"201\"</span>\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> atomik(tosiq: asyncio.Barrier) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n        <span class=\"k\">await</span> tosiq.wait()\n        r = <span class=\"k\">await</span> s.<span class=\"t\">exec</span>(update(Product).where(Product.<span class=\"t\">id</span> == 1, Product.stock &gt;= 1).values(stock=Product.stock - 1))\n        <span class=\"k\">if</span> r.rowcount == 0:\n            <span class=\"k\">return</span> <span class=\"s\">\"409\"</span>\n        <span class=\"k\">await</span> s.commit()\n        <span class=\"k\">return</span> <span class=\"s\">\"201\"</span>\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    <span class=\"k\">for</span> usul <span class=\"k\">in</span> [sodda, atomik]:\n        <span class=\"k\">async</span> <span class=\"k\">with</span> engine.begin() <span class=\"k\">as</span> u:\n            <span class=\"k\">await</span> u.run_sync(SQLModel.metadata.drop_all)\n            <span class=\"k\">await</span> u.run_sync(SQLModel.metadata.create_all)\n        <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n            s.add(Product(<span class=\"t\">id</span>=1, stock=3))\n            <span class=\"k\">await</span> s.commit()\n        tosiq = asyncio.Barrier(10)\n        natija = <span class=\"k\">await</span> asyncio.gather(*(usul(tosiq) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(10)))\n        <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n            <span class=\"t\">print</span>(<span class=\"s\">f\"{usul.__name__}: sotildi {natija.count('201')}, rad {natija.count('409')}, qoldiq {(await s.get(Product, 1)).stock}\"</span>)\n    <span class=\"k\">await</span> engine.dispose()\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>event.listen(engine.sync_engine, <span class=\"s\">\"connect\"</span>, <span class=\"k\">lambda</span> u, _: u.execute(<span class=\"s\">\"PRAGMA busy_timeout = 15000\"</span>))</code></td><td>SQLite bir vaqtda bitta yozuvchi: qolganlar 15 soniyagacha navbat kutsin.</td></tr><tr><td>21</td><td><code>p = <span class=\"k\">await</span> s.get(Product, 1)</code></td><td><code>await</code> — boshqaruv boshqa vazifaga o'tishi mumkin bo'lgan nuqta.</td></tr><tr><td>25</td><td><code>p.stock -= 1</code></td><td>Hammasi 3 ni ko'rib, 2 ni yozdi: 10 ta sotildi, hisobda esa 2 ta qoldi.</td></tr><tr><td>33</td><td><code>r = <span class=\"k\">await</span> s.<span class=\"t\">exec</span>(update(Product).where(Product.<span class=\"t\">id</span> == 1, Product.stock &gt;= 1).values(stock=Product.stock - 1))</code></td><td>Shart va kamaytirish bitta SQL buyrug'ida — baza navbatni o'zi tartibga soladi.</td></tr><tr><td>48</td><td><code>tosiq = asyncio.Barrier(10)</code></td><td><code>asyncio.Barrier</code> — o'ntasini aynan bir joyda to'plab, poygani aniq ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sodda: sotildi 10, rad 0, qoldiq 2\natomik: sotildi 3, rad 7, qoldiq 0</pre></details>\n<p>Bekor qilish ham xuddi 108.5 dagidek: <code>UPDATE order SET status='cancelled' WHERE id=... AND status='new'</code>. Avvalgi darsimizdagi kodda 6 ta parallel bekor qilish so'rovining <b>hammasi</b> 200 qaytargan va ombor 5 o'rniga 15 bo'lib qolgan edi.</p>\n<table><thead><tr><th>Savol</th><th>Javob</th></tr></thead><tbody><tr><td>Bir nechta mahsulot</td><td><code>sorted</code> tartibda, bitta tranzaksiya (108.3)</td></tr><tr><td>Boshqaning buyurtmasi</td><td>Mijozga 404, xodimga 200 (<code>VisibleOrder</code> bog'liqligi)</td></tr><tr><td>Ro'yxatlar</td><td>Mijoz — <code>/orders/my</code>, xodim — <code>/orders</code> (sahifalash bilan)</td></tr><tr><td>Yo'llar tartibi</td><td><code>/orders/my</code> <code>/orders/{order_id}</code> dan <b>oldin</b> (4.2)</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>UPDATE ... WHERE</code> yetmaydigan murakkab holatda PostgreSQL'da qatorni qulflab o'qish mumkin: <code>select(...).with_for_update()</code>. SQLite buni e'tiborsiz qoldiradi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"109.8\"><div class=\"card\"><b>🧪 Simulyator.</b> Xaridorlar: <select id=\"p5r_n\" onchange=\"srcA()\"><option value=\"2\">2</option><option value=\"5\">5</option><option value=\"10\" selected>10</option></select> Usul: <select id=\"p5r_m\" onchange=\"srcA()\"><option value=\"naive\">Naiv (o'qi → tekshir → yoz)</option><option value=\"atomic\">Atomik UPDATE</option></select><pre id=\"p5r_o\" style=\"min-height:300px\"></pre></div></div>\n<div data-sim=\"109.9\"><div id=\"p5c9\"></div></div>\n<div data-sim=\"109.10\"><div id=\"p5c10\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Async kodda ham poyga bor: har <code>await</code> — xavfli nuqta.</li><li>Atomik <code>UPDATE ... WHERE</code> + <code>rowcount</code> hamma joyda.</li><li>Poygani <code>Barrier</code> va <code>gather</code> bilan sinang.</li><li>Keyingi dars: jonli xabarlar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Async vazifalarni bir nuqtada to'plovchi klass? (<code>asyncio....</code>)"
+  },
+  {
+   "q": "PostgreSQL'da qatorni qulflab o'qish metodi? (<code>.____()</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Async bitta oqimda. Poyga bormi?",
+   "options": [
+    "Yo'q",
+    "Faqat Windows'da",
+    "Ha, har await'da",
+    "Faqat PostgreSQL'da"
+   ]
+  },
+  {
+   "q": "<code>/orders/my</code> qayerda yoziladi?",
+   "options": [
+    "/orders/{id} dan oldin",
+    "Keyin",
+    "main.py da",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Boshqa mijoz buyurtmasi?",
+   "options": [
+    "404",
+    "403",
+    "401",
+    "200"
+   ]
+  },
+  {
+   "q": "6 ta parallel bekor, to'g'ri natija?",
+   "options": [
+    "6 ta 409",
+    "1 ta 200, 5 ta 409",
+    "500",
+    "6 ta 200"
+   ]
+  },
+  {
+   "q": "SQLite'da bir vaqtda yozuvchilar?",
+   "options": [
+    "Cheksiz",
+    "CPU soni",
+    "10",
+    "1"
+   ]
+  }
+ ]
+}

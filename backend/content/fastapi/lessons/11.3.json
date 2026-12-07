@@ -1,0 +1,62 @@
+{
+ "id": "11.3",
+ "topic": 11,
+ "title": "Amaliyot: ro'yxatdan o'tish modeli va mavzu xulosasi",
+ "html": "<p>Ro'yxatdan o'tish formasi uchun model yozamiz. Bu — barcha qoidalar birga ishlaydigan klassik misol: login ko'rinishi, parol uzunligi, yosh chegarasi.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Royxat(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n\n    login: <span class=\"t\">str</span> = Field(min_length=3, max_length=20, pattern=<span class=\"s\">r\"^[a-z0-9_]+$\"</span>, description=<span class=\"s\">\"Kichik lotin harflari, raqam va _\"</span>)\n    parol: <span class=\"t\">str</span> = Field(min_length=8, description=<span class=\"s\">\"Kamida 8 belgi\"</span>)\n    yosh: Annotated[<span class=\"t\">int</span>, Field(ge=12, le=100)]\n    telefon: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, pattern=<span class=\"s\">r\"^\\+998\\d{9}$\"</span>, examples=[<span class=\"s\">\"+998901234567\"</span>])\n\n\n@app.post(<span class=\"s\">\"/royxatdan-otish\"</span>)\n<span class=\"k\">def</span> royxat(f: Royxat):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: f.login, <span class=\"s\">\"yosh\"</span>: f.yosh, <span class=\"s\">\"telefon_bor\"</span>: f.telefon <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}</code></td><td><code>extra: forbid</code> — xavfsizlik uchun muhim: mijoz <code>\"admin\": true</code> kabi ortiqcha maydonni \"yashirincha\" qo'sha olmaydi (9.2-dars).</td></tr><tr><td>12</td><td><code>login: <span class=\"t\">str</span> = Field(min_length=3, max_length=20, pattern=<span class=\"s\">r\"^[a-z0-9_]+$\"</span>, description=<span class=\"s\">\"Kichik lotin harflari, raqam va _\"</span>)</code></td><td>Login: 3–20 belgi va faqat ruxsat etilgan belgilar. Katta harf (<code>Aziz</code>) andozaga mos kelmaydi.</td></tr><tr><td>13</td><td><code>parol: <span class=\"t\">str</span> = Field(min_length=8, description=<span class=\"s\">\"Kamida 8 belgi\"</span>)</code></td><td>Parol uchun faqat uzunlik. Parolni xavfsiz saqlash (xeshlash) xavfsizlik mavzularida (36–39) ko'riladi.</td></tr><tr><td>15</td><td><code>telefon: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, pattern=<span class=\"s\">r\"^\\+998\\d{9}$\"</span>, examples=[<span class=\"s\">\"+998901234567\"</span>])</code></td><td>Telefon ixtiyoriy, lekin berilsa — <code>+998</code> va 9 ta raqam. <code>examples</code> <code>/docs</code> dagi namunani to'ldiradi.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: f.login, <span class=\"s\">\"yosh\"</span>: f.yosh, <span class=\"s\">\"telefon_bor\"</span>: f.telefon <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>}</code></td><td>Javobda parol <b>qaytarilmaydi</b> — maxfiy ma'lumotni hech qachon javobga qo'shmang. Buni 19-mavzuda <code>response_model</code> bilan avtomatlashtiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /royxatdan-otish\n  body: {\"login\": \"aziz_99\", \"parol\": \"maxfiy123\", \"yosh\": 19, \"telefon\": \"+998901234567\"}\n← 200\n{\"login\": \"aziz_99\", \"yosh\": 19, \"telefon_bor\": true}\n\n→ POST /royxatdan-otish\n  body: {\"login\": \"Aziz\", \"parol\": \"123\", \"yosh\": 19, \"admin\": true}\n← 422\n{\"detail\": [{\"type\": \"string_pattern_mismatch\", \"loc\": [\"body\", \"login\"], \"msg\": \"String should match pattern '^[a-z0-9_]+$'\", \"input\": \"Aziz\", \"ctx\": {\"pattern\": \"^[a-z0-9_]+$\"}}, {\"type\": \"string_too_short\", \"loc\": [\"body\", \"parol\"], \"msg\": \"String should have at least 8 characters\", \"input\": \"123\", \"ctx\": {\"min_length\": 8}}, {\"type\": \"extra_forbidden\", \"loc\": [\"body\", \"admin\"], \"msg\": \"Extra inputs are not permitted\", \"input\": true}]}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Email manzil uchun Pydantic'da tayyor <code>EmailStr</code> turi bor, lekin u alohida paket talab qiladi: <code>pip install \"pydantic[email]\"</code>. Bu sayt backend'ida u o'rnatilmagani uchun misolni bu yerda ishga tushirmadik; o'z loyihangizda o'rnatib sinab ko'ring.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Majburiy + qoida</td><td><code>nom: str = Field(min_length=2)</code></td></tr><tr><td>Ixtiyoriy + qoida</td><td><code>tavsif: str | None = Field(default=None, max_length=300)</code></td></tr><tr><td>Standart qiymat + qoida</td><td><code>chegirma: int = Field(0, ge=0, le=90)</code></td></tr><tr><td>Annotated uslubi</td><td><code>yosh: Annotated[int, Field(ge=12)]</code></td></tr><tr><td>Hujjat</td><td><code>Field(description=..., title=..., examples=[...])</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"11.5\"><div class=\"card\"><b>🧪 Simulyator.</b> login <input id=\"fr_l\" value=\"salom\" oninput=\"frA()\" style=\"width:90px\"> age <input id=\"fr_a\" type=\"number\" value=\"25\" oninput=\"frA()\" style=\"width:60px\"> bio <input id=\"fr_b\" value=\"\" oninput=\"frA()\" style=\"width:120px\">\n<pre id=\"fr_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Forma modellarida <code>extra: forbid</code> — ortiqcha maydonlar orqali hujumdan himoya.</li><li>Maxfiy maydonlar (parol) javobga qaytarilmaydi.</li><li>Keyingi mavzuda modellarni bir-birining ichiga joylashni o'rganamiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Parol uzunligi kamida 8 bo'lishi uchun <code>Field</code> argumenti? (<code>...=8</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, ValidationError\n<span class=\"k\">class</span> R(BaseModel):\n    login: <span class=\"t\">str</span> = Field(pattern=<span class=\"s\">r\"^[a-z]+$\"</span>)\n<span class=\"k\">try</span>:\n    R(login=<span class=\"s\">\"Ali\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"ok\"</span>)\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e.errors()[0][<span class=\"s\">\"type\"</span>])</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ro'yxatdan o'tish modelida <code>extra: forbid</code> nega muhim?",
+   "options": [
+    "Tezlik uchun",
+    "Hujjat uchun",
+    "Mijoz <code>admin: true</code> kabi ortiqcha maydon qo'sha olmasligi uchun",
+    "Majburiy emas, farqi yo'q"
+   ]
+  },
+  {
+   "q": "Javobda parolni qaytarish kerakmi?",
+   "options": [
+    "Faqat xeshlangan holda doim",
+    "Hech qachon",
+    "Ha, tekshirish uchun",
+    "Faqat 200 da"
+   ]
+  },
+  {
+   "q": "<code>EmailStr</code> ishlashi uchun nima kerak?",
+   "options": [
+    "<code>pydantic[email]</code> paketi",
+    "FastAPI 1.0",
+    "SQLModel",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<code>login: \"Aziz\"</code>, andoza <code>^[a-z0-9_]+$</code> — natija?",
+   "options": [
+    "422 string_pattern_mismatch",
+    "422 missing",
+    "200",
+    "Avtomatik kichik harfga o'giriladi"
+   ]
+  },
+  {
+   "q": "<code>telefon: str | None = Field(default=None, pattern=...)</code> yuborilmasa?",
+   "options": [
+    "None, andoza tekshirilmaydi",
+    "Bo'sh matn",
+    "Andoza xatosi",
+    "422"
+   ]
+  }
+ ]
+}

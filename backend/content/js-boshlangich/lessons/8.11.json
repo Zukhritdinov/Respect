@@ -1,0 +1,56 @@
+{
+ "id": "8.11",
+ "topic": 8,
+ "title": "return bilan ishlash usuli",
+ "html": "<div class=\"theory\"><p>Usul: avval istisno holatlarni tekshirib, darhol <code>return</code> qilish. Shunda asosiy kod <code>else</code> ichiga kirmay, tekis yoziladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Erta qaytish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> div(a, b) {\n  <span class=\"k\">if</span> (b === <span class=\"n\">0</span>) {\n    <span class=\"k\">return</span> <span class=\"s\">'nolga bo\\'lib bo\\'lmaydi'</span>;   <span class=\"c\">// istisno — darhol chiqamiz</span>\n  }\n  <span class=\"k\">return</span> a / b;                          <span class=\"c\">// asosiy holat</span>\n}\nconsole.log(div(<span class=\"n\">10</span>, <span class=\"n\">2</span>));\nconsole.log(div(<span class=\"n\">1</span>, <span class=\"n\">0</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function div(a, b) {\\n  if (b === 0) {\\n    return &#x27;nolga bo\\\\&#x27;lib bo\\\\&#x27;lmaydi&#x27;;   // istisno — darhol chiqamiz\\n  }\\n  return a / b;                          // asosiy holat\\n}\\nconsole.log(div(10, 2));\\nconsole.log(div(1, 0));&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Son juft bo'lsa <code>true</code>, aks holda <code>false</code> qaytaradigan funksiyani <code>else</code>siz yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> isEven(num) {\n  <span class=\"k\">if</span> (num % <span class=\"n\">2</span> === <span class=\"n\">0</span>) {\n    <span class=\"k\">return</span> <span class=\"k\">true</span>;\n  }\n  <span class=\"k\">return</span> <span class=\"k\">false</span>;\n}\nconsole.log(isEven(<span class=\"n\">4</span>), isEven(<span class=\"n\">7</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function isEven(num) {\\n  if (num % 2 === 0) {\\n    return true;\\n  }\\n  return false;\\n}\\nconsole.log(isEven(4), isEven(7));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Darsdagi usul: istisno holatlar qachon tekshiriladi?",
+   "options": [
+    "Funksiya boshida, darhol return bilan",
+    "Umuman tekshirilmaydi",
+    "Oxirida",
+    "Sikl ichida"
+   ]
+  },
+  {
+   "q": "<code>div(1, 0)</code> (darsdagi) nima qaytaradi?",
+   "options": [
+    "<code>Infinity</code>",
+    "0",
+    "Xato",
+    "Nolga bo'lib bo'lmaydi degan xabar"
+   ]
+  },
+  {
+   "q": "<code>function isEven(n) { if (n % 2 === 0) return true; return false; } isEven(7);</code>?",
+   "options": [
+    "1",
+    "<code>false</code>",
+    "<code>undefined</code>",
+    "<code>true</code>"
+   ]
+  },
+  {
+   "q": "Bu usul nima beradi?",
+   "options": [
+    "Kod tezlashadi",
+    "Xatolar yo'qoladi",
+    "<code>else</code> ga hojat qolmaydi, kod o'qilishi oson",
+    "Funksiya qisqa nomli bo'ladi"
+   ]
+  },
+  {
+   "q": "<code>function f(x) { if (x &lt; 0) return 'manfiy'; return 'musbat'; } f(-1);</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>'musbat'</code>",
+    "Ikkalasi",
+    "<code>'manfiy'</code>"
+   ]
+  }
+ ],
+ "source_n": 211
+}

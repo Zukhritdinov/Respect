@@ -1,0 +1,56 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "Jadvallar asoslari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> table, tr, td, th va caption bilan jadval yaratish, jadvalni qachon ishlatish va qachon ishlatmaslikni bilish.</p>\n<div class=\"theory\"><p>Jadval — qator va ustunlardagi <strong>ma'lumot</strong> uchun: dars jadvali, narxlar, natijalar, statistika.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Jadval maket uchun emas</div><p>Ilgari sahifani ustunlarga bo'lish uchun jadval ishlatilardi. Bugun bu xato: maket uchun CSS (flexbox, grid) bor. Jadval — faqat jadval ko'rinishidagi ma'lumot uchun.</p></div>\n<h2>Jadval elementlari</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Element</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>&lt;table&gt;</code></td><td>butun jadval</td></tr><tr><td><code>&lt;tr&gt;</code></td><td>qator (table row)</td></tr><tr><td><code>&lt;td&gt;</code></td><td>oddiy katak (table data)</td></tr><tr><td><code>&lt;th&gt;</code></td><td>sarlavha katagi (table header) — odatda qalin va markazda</td></tr><tr><td><code>&lt;caption&gt;</code></td><td>jadval nomi — <code>&lt;table&gt;</code> dan keyin birinchi bo'lib yoziladi</td></tr></tbody></table></div>\n<p>Jadval <strong>qatorlab</strong> yoziladi: avval <code>&lt;tr&gt;</code>, uning ichida kataklar.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Dars jadvali&lt;/caption&gt;\\n  &lt;tr&gt;\\n    &lt;th&gt;Kun&lt;/th&gt;\\n    &lt;th&gt;Fan&lt;/th&gt;\\n    &lt;th&gt;Vaqt&lt;/th&gt;\\n  &lt;/tr&gt;\\n  &lt;tr&gt;\\n    &lt;td&gt;Dushanba&lt;/td&gt;\\n    &lt;td&gt;HTML&lt;/td&gt;\\n    &lt;td&gt;14:00&lt;/td&gt;\\n  &lt;/tr&gt;\\n  &lt;tr&gt;\\n    &lt;td&gt;Chorshanba&lt;/td&gt;\\n    &lt;td&gt;CSS&lt;/td&gt;\\n    &lt;td&gt;14:00&lt;/td&gt;\\n  &lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 220, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p><code>border=\"1\"</code> — eski atribut, faqat misolda chiziqlarni ko'rsatish uchun. Haqiqiy loyihada chegaralarni CSS bilan bering.</p>\n<h2>Qator sarlavhalari</h2>\n<p><code>&lt;th&gt;</code> faqat birinchi qatorda emas, qator boshida ham bo'lishi mumkin — u holda u qatorning nomi:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Yanvar&lt;/th&gt;&lt;th&gt;Fevral&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;th&gt;Daromad&lt;/th&gt;&lt;td&gt;10 mln&lt;/td&gt;&lt;td&gt;12 mln&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;th&gt;Xarajat&lt;/th&gt;&lt;td&gt;7 mln&lt;/td&gt;&lt;td&gt;8 mln&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 180, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Nega th muhim</h2>\n<p>Ekran o'quvchi har katakni o'qiganda unga tegishli sarlavhani ham aytadi (\"Fevral, Daromad: 12 mln\"). Shuning uchun sarlavha kataklarini doim <code>&lt;th&gt;</code> bilan yozing, shunchaki qalin <code>&lt;td&gt;</code> bilan emas.</p></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Narxlar jadvali</p><div class=\"task-q\"><p>Jadvalni to'ldiring: birinchi qator sarlavhalar (<code>&lt;th&gt;</code>): <strong>Kurs</strong> va <strong>Narx</strong>; keyin ikkita qator: HTML — 300 000, CSS — 350 000.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;table tr&quot;, &quot;@soni&quot;, &quot;3&quot;], [&quot;table th&quot;, &quot;@soni&quot;, &quot;2&quot;], [&quot;table td&quot;, &quot;@soni&quot;, &quot;4&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th&gt;Kurs&lt;/th&gt;&lt;th&gt;Narx&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;300 000&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;350 000&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Jadval nomi</p><div class=\"task-q\"><p>Jadvalga <code>&lt;caption&gt;</code> qo'shing: <strong>Imtihon natijalari</strong>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th&gt;O&#x27;quvchi&lt;/th&gt;&lt;th&gt;Ball&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;table caption&quot;, &quot;@matn&quot;, &quot;=Imtihon natijalari&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Imtihon natijalari&lt;/caption&gt;\\n  &lt;tr&gt;&lt;th&gt;O&#x27;quvchi&lt;/th&gt;&lt;th&gt;Ball&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Haftalik jadval</p><div class=\"task-q\"><p>O'quv markazining haftalik jadvalini tuzamiz.</p><ol class=\"steps\"><li><p><code>&lt;table&gt;</code> yarating va unga <code>&lt;caption&gt;</code> bering: <strong>Haftalik dars jadvali</strong>.</p></li><li><p>Sarlavha qatori: <strong>Kun</strong>, <strong>Guruh</strong>, <strong>Xona</strong> (<code>&lt;th&gt;</code>).</p></li><li><p>Kamida 3 ta ma'lumot qatori qo'shing (har birida 3 tadan <code>&lt;td&gt;</code>).</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- jadval --&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;table &gt; caption&quot;, &quot;@matn&quot;, &quot;=Haftalik dars jadvali&quot;]], [[&quot;table th&quot;, &quot;@soni&quot;, &quot;&gt;=3&quot;]], [[&quot;table td&quot;, &quot;@soni&quot;, &quot;&gt;=9&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Haftalik dars jadvali&lt;/caption&gt;\\n  &lt;tr&gt;&lt;th&gt;Kun&lt;/th&gt;&lt;th&gt;Guruh&lt;/th&gt;&lt;th&gt;Xona&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Dushanba&lt;/td&gt;&lt;td&gt;HTML-1&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Seshanba&lt;/td&gt;&lt;td&gt;CSS-2&lt;/td&gt;&lt;td&gt;102&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Juma&lt;/td&gt;&lt;td&gt;JS-1&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics\" target=\"_blank\" rel=\"noopener\">HTML table basics</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/table\" target=\"_blank\" rel=\"noopener\">table</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/tr\" target=\"_blank\" rel=\"noopener\">tr</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/th\" target=\"_blank\" rel=\"noopener\">th</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Jadval qatori qaysi element?</p>",
+   "options": [
+    "<code>&lt;tr&gt;</code>",
+    "<code>&lt;td&gt;</code>",
+    "<code>&lt;th&gt;</code>",
+    "<code>&lt;row&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Sarlavha katagi qaysi element?</p>",
+   "options": [
+    "<code>&lt;caption&gt;</code>",
+    "<code>&lt;thead&gt;</code> yolg'iz",
+    "<code>&lt;th&gt;</code>",
+    "<code>&lt;td&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;caption&gt;</code> qayerga yoziladi?</p>",
+   "options": [
+    "<code>&lt;table&gt;</code> dan oldin",
+    "<code>&lt;td&gt;</code> ichiga",
+    "<code>&lt;table&gt;</code> ichida, birinchi bo'lib",
+    "Oxirgi qatordan keyin"
+   ]
+  },
+  {
+   "q": "<p>Sahifani ustunlarga bo'lish (maket) uchun jadval ishlatish to'g'rimi?</p>",
+   "options": [
+    "Faqat <code>border</code> bilan bo'lsa",
+    "Faqat telefonda",
+    "Ha, eng yaxshi usul",
+    "Yo'q, buning uchun CSS bor"
+   ]
+  },
+  {
+   "q": "<p>Sarlavha kataklarini <code>&lt;th&gt;</code> bilan yozish nimaga muhim?</p>",
+   "options": [
+    "<code>&lt;td&gt;</code> sarlavha bo'la olmaydi deb xato beradi",
+    "Jadval tezroq yuklanadi",
+    "Faqat chiroyli bo'lishi uchun",
+    "Ekran o'quvchilar katak bilan sarlavhani bog'lab o'qiydi"
+   ]
+  }
+ ],
+ "source": "12-jadvallar-asos"
+}

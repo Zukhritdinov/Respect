@@ -1,0 +1,74 @@
+{
+ "id": "17.3",
+ "topic": 17,
+ "title": "raise, o'z xato turingiz, assert va with",
+ "html": "<h2>raise — xatoni o'zingiz chiqarish</h2>\n<p>Funksiyaga yaroqsiz qiymat kelsa, <code>None</code> yoki <code>-1</code> qaytarib chalg'itmang — <b>xato chiqaring</b>: chaqirgan odam uni sezmay qolmaydi.</p>\n<pre><span class=\"k\">class</span> BankXatosi(<span class=\"t\">Exception</span>):\n    <span class=\"s\">\"\"\"Shu dasturdagi hamma bank xatolarining otasi.\"\"\"</span>\n\n\n<span class=\"k\">class</span> PulYetmaydi(BankXatosi):\n    <span class=\"k\">def</span> __init__(self, kerak, bor):\n        <span class=\"t\">super</span>().__init__(<span class=\"s\">f\"{kerak} kerak, hisobda {bor}\"</span>)\n        self.yetmaydi = kerak - bor\n\n\n<span class=\"k\">def</span> yechish(balans, summa):\n    <span class=\"k\">if</span> summa &lt;= 0:\n        <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"summa musbat bo'lsin\"</span>)\n    <span class=\"k\">if</span> summa &gt; balans:\n        <span class=\"k\">raise</span> PulYetmaydi(summa, balans)\n    <span class=\"k\">return</span> balans - summa\n\n\n<span class=\"t\">print</span>(yechish(1000, 300))\n<span class=\"k\">for</span> summa <span class=\"k\">in</span> [5000, -1]:\n    <span class=\"k\">try</span>:\n        yechish(1000, summa)\n    <span class=\"k\">except</span> BankXatosi <span class=\"k\">as</span> x:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Bank:\"</span>, x, <span class=\"s\">\"| yetmaydi:\"</span>, x.yetmaydi)\n    <span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> x:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Noto'g'ri:\"</span>, x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">class</span> BankXatosi(<span class=\"t\">Exception</span>):</code></td><td>O'z xato turimiz — <code>Exception</code> dan meros olgan klass (klasslar — 20-mavzu). Nomining o'zi ma'noli.</td></tr><tr><td>7</td><td><code><span class=\"t\">super</span>().__init__(<span class=\"s\">f\"{kerak} kerak, hisobda {bor}\"</span>)</code></td><td>Xabarni otasiga beramiz, qo'shimcha ma'lumotni esa o'zimizda saqlaymiz.</td></tr><tr><td>13</td><td><code><span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"summa musbat bo'lsin\"</span>)</code></td><td>Tayyor tur mos kelsa, yangisini yasash shart emas.</td></tr><tr><td>23</td><td><code><span class=\"k\">except</span> BankXatosi <span class=\"k\">as</span> x:</code></td><td>Otasini ushlasak, uning hamma bolalari ushlanadi: \"bank bilan bog'liq har qanday xato\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">700\nBank: 5000 kerak, hisobda 1000 | yetmaydi: 4000\nNoto'g'ri: summa musbat bo'lsin</pre></details>\n<h2>Qayta ko'tarish va sababini saqlash</h2>\n<pre><span class=\"k\">def</span> sozlama_oqi(matn):\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> <span class=\"t\">int</span>(matn)\n    <span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> asl:\n        <span class=\"k\">raise</span> <span class=\"t\">RuntimeError</span>(<span class=\"s\">\"sozlama buzilgan\"</span>) <span class=\"k\">from</span> asl\n\n\n<span class=\"k\">try</span>:\n    sozlama_oqi(<span class=\"s\">\"abc\"</span>)\n<span class=\"k\">except</span> <span class=\"t\">RuntimeError</span> <span class=\"k\">as</span> x:\n    <span class=\"t\">print</span>(x, <span class=\"s\">\"| sababi:\"</span>, <span class=\"t\">repr</span>(x.__cause__)[:24])\n<span class=\"k\">try</span>:\n    <span class=\"k\">try</span>:\n        1 / 0\n    <span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"yozib qo'ydik\"</span>)\n        <span class=\"k\">raise</span>\n<span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"yuqorida ham ushlandi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">raise</span> <span class=\"t\">RuntimeError</span>(<span class=\"s\">\"sozlama buzilgan\"</span>) <span class=\"k\">from</span> asl</code></td><td><code>from asl</code> — tushunarliroq xato chiqaramiz, lekin asl sababini ham saqlaymiz.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(x, <span class=\"s\">\"| sababi:\"</span>, <span class=\"t\">repr</span>(x.__cause__)[:24])</code></td><td>Asl xato <code>__cause__</code> da; oddiy holatda traceback'da ikkalasi ham ko'rinadi.</td></tr><tr><td>17</td><td><code><span class=\"k\">raise</span></code></td><td>Yolg'iz <code>raise</code> — ushlangan xatoni o'zgarishsiz yana yuqoriga yuboradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sozlama buzilgan | sababi: ValueError(\"invalid lite\nyozib qo'ydik\nyuqorida ham ushlandi</pre></details>\n<h2>assert — dasturchi uchun</h2>\n<pre><span class=\"k\">def</span> ortacha(sonlar):\n    <span class=\"k\">assert</span> sonlar, <span class=\"s\">\"ro'yxat bo'sh bo'lmasin\"</span>\n    <span class=\"k\">return</span> <span class=\"t\">sum</span>(sonlar) / <span class=\"t\">len</span>(sonlar)\n\n\n<span class=\"t\">print</span>(ortacha([4, 6]))\n<span class=\"t\">print</span>(ortacha([]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">assert</span> sonlar, <span class=\"s\">\"ro'yxat bo'sh bo'lmasin\"</span></code></td><td>\"Bu yerda albatta shunday bo'lishi kerak\". Yolg'on bo'lsa — <code>AssertionError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5.0\nTraceback (most recent call last):\n  ...\nAssertionError: ro'yxat bo'sh bo'lmasin</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Foydalanuvchi kiritganini <code>assert</code> bilan tekshirmang: Python <code>-O</code> bilan ishga tushirilsa, hamma <code>assert</code> lar <b>o'chadi</b>. Ular testlar va dasturchi xatolari uchun (30-mavzu).</div>\n<h2>with — o'zi yopadi</h2>\n<p>Fayl ochildi — yopilishi kerak, xato bo'lsa ham. <code>with</code> buni o'zi qiladi: kirishda ochadi, chiqishda (xato bo'lsa ham) yopadi. Bunday obyekt <b>kontekst menejeri</b> deyiladi, o'zimiz ham yasay olamiz:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> contextmanager, suppress\n\n\n@contextmanager\n<span class=\"k\">def</span> bolim(nom):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"&lt;{nom}&gt;\"</span>)\n    <span class=\"k\">try</span>:\n        <span class=\"k\">yield</span> nom.upper()\n    <span class=\"k\">finally</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"&lt;/{nom}&gt;\"</span>)\n\n\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"xat.txt\"</span>, <span class=\"s\">\"w\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>) <span class=\"k\">as</span> f:\n    f.write(<span class=\"s\">\"salom\"</span>)\n<span class=\"t\">print</span>(f.closed)\n<span class=\"k\">with</span> suppress(<span class=\"t\">ZeroDivisionError</span>), bolim(<span class=\"s\">\"hisob\"</span>) <span class=\"k\">as</span> katta:\n    <span class=\"t\">print</span>(katta)\n    1 / 0\n<span class=\"t\">print</span>(<span class=\"s\">\"davom etdik\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">yield</span> nom.upper()</code></td><td><code>yield</code> gacha — kirish, undan keyin — chiqish. <code>yield</code> qiymati <code>as</code> ga tushadi (26-mavzu).</td></tr><tr><td>9</td><td><code><span class=\"k\">finally</span>:</code></td><td><code>finally</code> — blok ichida xato bo'lsa ham yopilsin.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(f.closed)</code></td><td><code>with</code> dan chiqilgach fayl yopilgan.</td></tr><tr><td>16</td><td><code><span class=\"k\">with</span> suppress(<span class=\"t\">ZeroDivisionError</span>), bolim(<span class=\"s\">\"hisob\"</span>) <span class=\"k\">as</span> katta:</code></td><td><code>suppress</code> — aynan shu xatoni jim o'tkazib yuboradi. Bir <code>with</code> da bir nechta menejer bo'lishi mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\n&lt;hisob&gt;\nHISOB\n&lt;/hisob&gt;\ndavom etdik</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>raise ValueError(\"...\")</code> — yaroqsiz qiymatda xato chiqaring.</li><li>O'z xatongiz: <code>class X(Exception)</code>; otasini ushlasangiz, bolalari ham ushlanadi.</li><li><code>raise ... from asl</code>; yolg'iz <code>raise</code> — qayta ko'tarish.</li><li><code>assert</code> — dasturchi uchun; <code>with</code> — o'zi yopadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Xatoni o'zingiz chiqaruvchi kalit so'z?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> X(<span class=\"t\">Exception</span>): <span class=\"k\">pass</span>\n<span class=\"k\">try</span>:\n    <span class=\"k\">raise</span> X(<span class=\"s\">\"a\"</span>)\n<span class=\"k\">except</span> <span class=\"t\">Exception</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e)</pre>"
+  },
+  {
+   "q": "Faylni o'zi yopadigan buyruq?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "O'z xato klassi nimadan meros oladi?",
+   "options": [
+    "Exception",
+    "str",
+    "object yetarli",
+    "Error"
+   ]
+  },
+  {
+   "q": "Yolg'iz <code>raise</code> (except ichida)?",
+   "options": [
+    "Jim",
+    "Sintaksis xatosi",
+    "Xatoni qayta ko'taradi",
+    "Yangi xato"
+   ]
+  },
+  {
+   "q": "<code>raise A from B</code> nima beradi?",
+   "options": [
+    "B yo'qoladi",
+    "Asl sabab saqlanadi",
+    "Xato",
+    "Ikkala xato chiqadi"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi kiritganini tekshirish?",
+   "options": [
+    "assert",
+    "print",
+    "if + raise",
+    "global"
+   ]
+  },
+  {
+   "q": "<code>with open(...)</code> ning foydasi?",
+   "options": [
+    "Xatoni yashiradi",
+    "Tez o'qiydi",
+    "Kodlash kerak emas",
+    "Xato bo'lsa ham yopadi"
+   ]
+  },
+  {
+   "q": "<code>except BankXatosi</code> <code>PulYetmaydi</code> ni ushlaydimi?",
+   "options": [
+    "Yo'q",
+    "Ha, u bolasi",
+    "Faqat as bilan",
+    "Xato"
+   ]
+  }
+ ]
+}

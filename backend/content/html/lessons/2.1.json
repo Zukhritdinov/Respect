@@ -1,0 +1,56 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "Sarlavhalar, paragraflar va bo'shliqlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> h1–h6 sarlavhalar darajasini to'g'ri qo'llash, paragraf, br va hr bilan ishlash, HTML bo'shliqlarni qanday qabul qilishini tushunish.</p>\n<div class=\"theory\"><p>Matnning ikki asosiy qurilish bloki — <strong>sarlavha</strong> va <strong>paragraf</strong>.</p>\n<h2>Sarlavhalar: h1 dan h6 gacha</h2>\n<p>HTML da olti darajali sarlavha bor. <code>&lt;h1&gt;</code> — eng muhimi (sahifa nomi), <code>&lt;h2&gt;</code> — bo'limlar, <code>&lt;h3&gt;</code> — bo'lim ichidagi kichik bo'limlar va hokazo.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h1&gt;h1 — sahifa sarlavhasi&lt;/h1&gt;\\n&lt;h2&gt;h2 — bo&#x27;lim&lt;/h2&gt;\\n&lt;h3&gt;h3 — kichik bo&#x27;lim&lt;/h3&gt;\\n&lt;h4&gt;h4&lt;/h4&gt;\\n&lt;h5&gt;h5&lt;/h5&gt;\\n&lt;h6&gt;h6&lt;/h6&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 290, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p>Sarlavhalar kitobning mundarijasiga o'xshaydi: brauzer, qidiruv tizimlari va ekran o'quvchilar sahifa tuzilishini aynan shular orqali tushunadi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Qoidalar</div><ul><li>Sahifada odatda <strong>bitta</strong> <code>&lt;h1&gt;</code> bo'ladi.</li><li>Darajalarni sakrab o'tmang: <code>&lt;h2&gt;</code> dan keyin to'g'ridan-to'g'ri <code>&lt;h4&gt;</code> emas, <code>&lt;h3&gt;</code>.</li><li>Sarlavhani matnni kattalashtirish uchun ishlatmang — o'lcham CSS ning ishi.</li></ul></div>\n<h2>Paragraf</h2>\n<p><code>&lt;p&gt;</code> — matn paragrafi. Brauzer har paragraf ustida va ostida bo'sh joy qoldiradi.</p>\n<h2>Bo'shliqlar \"yutiladi\"</h2>\n<p>HTML da kod ichidagi bir nechta bo'shliq, tab va yangi qatorlar <strong>bitta bo'shliqqa</strong> aylanadi:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Bu     so&#x27;zlar      orasida\\nko&#x27;p    bo&#x27;shliq    bor,\\nlekin   brauzer   bittasini   ko&#x27;rsatadi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 150, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p>Shuning uchun yangi qatorga o'tish uchun Enter bosish yetmaydi.</p>\n<h2>br — qator ko'chirish</h2>\n<p><code>&lt;br&gt;</code> — matn ichida majburiy yangi qator. U she'r, manzil kabi qator tuzilishi muhim bo'lgan joylarda ishlatiladi. Paragraflar orasida joy ochish uchun <code>&lt;br&gt;&lt;br&gt;</code> yozmang — buning uchun alohida <code>&lt;p&gt;</code> yarating.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Toshkent shahri,&lt;br&gt;\\nAmir Temur ko&#x27;chasi, 1-uy,&lt;br&gt;\\n100000&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 150, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>hr — mavzu almashishi</h2>\n<p><code>&lt;hr&gt;</code> — gorizontal chiziq. Ma'nosi: matnda <strong>mavzu almashdi</strong> (masalan, hikoyada sahna o'zgardi).</p>\n<h2>pre — formatni saqlash</h2>\n<p><code>&lt;pre&gt;</code> ichida bo'shliqlar va qatorlar <strong>aynan</strong> saqlanadi, shrift odatda bir xil enli bo'ladi. Kod yoki ASCII-rasm uchun qulay.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;pre&gt;\\n  /\\\\_/\\\\\\n ( o.o )\\n  &gt; ^ &lt;   mushuk\\n&lt;/pre&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 140, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Maqola tuzilmasi</p><div class=\"task-q\"><p>Maqolaga tuzilma bering: birinchi qatorni <code>&lt;h1&gt;</code>, \"Kirish\" va \"Xulosa\" so'zlarini <code>&lt;h2&gt;</code> qiling, qolgan matnlarni <code>&lt;p&gt;</code> ga o'rang.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;Mening sevimli kitobim\\nKirish\\nBu kitob menga juda yoqdi.\\nXulosa\\nHammaga o&#x27;qishni maslahat beraman.&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;h1&quot;, &quot;@matn&quot;, &quot;=Mening sevimli kitobim&quot;], [&quot;h2&quot;, &quot;@soni&quot;, &quot;2&quot;], [&quot;p&quot;, &quot;@soni&quot;, &quot;2&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h1&gt;Mening sevimli kitobim&lt;/h1&gt;\\n&lt;h2&gt;Kirish&lt;/h2&gt;\\n&lt;p&gt;Bu kitob menga juda yoqdi.&lt;/p&gt;\\n&lt;h2&gt;Xulosa&lt;/h2&gt;\\n&lt;p&gt;Hammaga o&#x27;qishni maslahat beraman.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. She&#x27;r qatorlari</p><div class=\"task-q\"><p>She'r bitta paragrafda turibdi, lekin qatorlar birlashib ketgan. Har qator oxiriga <code>&lt;br&gt;</code> qo'ying (jami 3 ta).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Bahor keldi, gullar ochildi,\\nQushlar qaytdi uyasiga,\\nQuyosh nurin sochdi,\\nShodlik kirdi har uyga.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;p br&quot;, &quot;@soni&quot;, &quot;3&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Bahor keldi, gullar ochildi,&lt;br&gt;\\nQushlar qaytdi uyasiga,&lt;br&gt;\\nQuyosh nurin sochdi,&lt;br&gt;\\nShodlik kirdi har uyga.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Retsept sahifasi</p><div class=\"task-q\"><p>Palov retsepti uchun to'g'ri sarlavha tuzilmasini yaratamiz.</p><ol class=\"steps\"><li><p>Sahifa nomi: <code>&lt;h1&gt;</code> ichida <strong>O'zbek palovi</strong>.</p></li><li><p>Ikkita bo'lim sarlavhasi (<code>&lt;h2&gt;</code>): <strong>Masalliqlar</strong> va <strong>Tayyorlash</strong>.</p></li><li><p>Har bo'lim ostiga kamida bitta paragraf yozing, bo'limlar orasiga <code>&lt;hr&gt;</code> qo'ying.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- retsept --&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;h1&quot;, &quot;@matn&quot;, &quot;=O&#x27;zbek palovi&quot;]], [[&quot;h2&quot;, &quot;@soni&quot;, &quot;2&quot;], [&quot;h2&quot;, &quot;@matn&quot;, &quot;=Masalliqlar&quot;]], [[&quot;p&quot;, &quot;@soni&quot;, &quot;&gt;=2&quot;], [&quot;hr&quot;, &quot;@bor&quot;, &quot;ha&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h1&gt;O&#x27;zbek palovi&lt;/h1&gt;\\n&lt;h2&gt;Masalliqlar&lt;/h2&gt;\\n&lt;p&gt;Guruch, go&#x27;sht, sabzi, piyoz, yog&#x27;.&lt;/p&gt;\\n&lt;hr&gt;\\n&lt;h2&gt;Tayyorlash&lt;/h2&gt;\\n&lt;p&gt;Avval go&#x27;shtni qovuring, keyin sabzi va guruchni qo&#x27;shing.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs\" target=\"_blank\" rel=\"noopener\">Headings and paragraphs</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/Heading_Elements\" target=\"_blank\" rel=\"noopener\">Heading Elements</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/p\" target=\"_blank\" rel=\"noopener\">p</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/br\" target=\"_blank\" rel=\"noopener\">br</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Sahifada odatda nechta <code>&lt;h1&gt;</code> bo'ladi?</p>",
+   "options": [
+    "Har paragrafda bitta",
+    "Umuman bo'lmaydi",
+    "Oltita",
+    "Bitta"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;h2&gt;</code> dan keyin kichik bo'lim uchun qaysi sarlavha to'g'ri?</p>",
+   "options": [
+    "<code>&lt;h4&gt;</code>",
+    "<code>&lt;h6&gt;</code>",
+    "<code>&lt;h3&gt;</code>",
+    "<code>&lt;h1&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Kodda 5 ta bo'shliq yozilsa, brauzer nechta ko'rsatadi (oddiy paragrafda)?</p>",
+   "options": [
+    "Hech qancha",
+    "Bitta",
+    "Beshta",
+    "Ikkita"
+   ]
+  },
+  {
+   "q": "<p>Manzil kabi matnda yangi qatorga o'tish uchun nima ishlatiladi?</p>",
+   "options": [
+    "<code>&lt;h6&gt;</code>",
+    "<code>&lt;hr&gt;</code>",
+    "Bir nechta bo'shliq",
+    "<code>&lt;br&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Qaysi element bo'shliq va qatorlarni aynan saqlaydi?</p>",
+   "options": [
+    "<code>&lt;br&gt;</code>",
+    "<code>&lt;span&gt;</code>",
+    "<code>&lt;pre&gt;</code>",
+    "<code>&lt;p&gt;</code>"
+   ]
+  }
+ ],
+ "source": "03-sarlavha-paragraf"
+}

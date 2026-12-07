@@ -1,0 +1,62 @@
+{
+ "id": "109.1",
+ "topic": 109,
+ "title": "Async baza va sozlamalar",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oshpaz bitta qozon qaynashini kutib turmaydi: kutish paytida boshqa taomni boshlaydi. Async server ham bazadan javob <b>kutayotganda</b> boshqa so'rovlarga xizmat qiladi.</div>\n<p>4-loyihadagi do'konni professional darajaga olib chiqamiz:</p>\n<table><thead><tr><th>4-loyiha</th><th>5-loyiha</th></tr></thead><tbody><tr><td>Sinxron baza</td><td>Async baza (<code>AsyncSession</code>)</td></tr><tr><td>Bitta admin kaliti</td><td>Foydalanuvchilar va rollar (JWT)</td></tr><tr><td><code>create_all</code></td><td>Alembic migratsiyalari</td></tr><tr><td>Xabar yo'q</td><td>WebSocket orqali jonli xabar</td></tr><tr><td>Qo'lda ishga tushirish</td><td>Docker</td></tr></tbody></table>\n<p>Async bazaning eng ko'p uchraydigan xatosi: <code>commit</code> dan keyin obyekt maydonini o'qish. Standart holatda <code>commit</code> obyektni \"eskirgan\" deb belgilaydi va keyingi o'qishda <b>yashirin so'rov</b> yuborilishi kerak — async'da bu mumkin emas:</p>\n<pre><span class=\"k\">import</span> asyncio\n\n<span class=\"k\">from</span> sqlalchemy.exc <span class=\"k\">import</span> StatementError\n<span class=\"k\">from</span> sqlalchemy.ext.asyncio <span class=\"k\">import</span> async_sessionmaker, create_async_engine\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, SQLModel, select\n<span class=\"k\">from</span> sqlmodel.ext.asyncio.session <span class=\"k\">import</span> AsyncSession\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    name: <span class=\"t\">str</span>\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    engine = create_async_engine(<span class=\"s\">\"sqlite+aiosqlite://\"</span>)\n    <span class=\"k\">async</span> <span class=\"k\">with</span> engine.begin() <span class=\"k\">as</span> ulanish:\n        <span class=\"k\">await</span> ulanish.run_sync(SQLModel.metadata.create_all)\n\n    <span class=\"k\">for</span> eskirsin <span class=\"k\">in</span> [<span class=\"k\">True</span>, <span class=\"k\">False</span>]:\n        SessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=eskirsin)\n        <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n            p = Product(name=<span class=\"s\">\"Non\"</span>)\n            s.add(p)\n            <span class=\"k\">await</span> s.commit()\n            <span class=\"k\">try</span>:\n                <span class=\"t\">print</span>(<span class=\"s\">\"expire_on_commit =\"</span>, eskirsin, <span class=\"s\">\"-&gt;\"</span>, p.<span class=\"t\">id</span>, p.name)\n            <span class=\"k\">except</span> StatementError <span class=\"k\">as</span> e:\n                <span class=\"t\">print</span>(<span class=\"s\">\"expire_on_commit =\"</span>, eskirsin, <span class=\"s\">\"-&gt;\"</span>, <span class=\"t\">type</span>(e.orig).<span class=\"t\">__name__</span>)\n\n    <span class=\"k\">async</span> <span class=\"k\">with</span> SessionLocal() <span class=\"k\">as</span> s:\n        <span class=\"t\">print</span>((<span class=\"k\">await</span> s.<span class=\"t\">exec</span>(select(Product.name))).<span class=\"t\">all</span>())\n    <span class=\"k\">await</span> engine.dispose()\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>engine = create_async_engine(<span class=\"s\">\"sqlite+aiosqlite://\"</span>)</code></td><td><code>sqlite+aiosqlite</code> — async drayver. PostgreSQL uchun <code>postgresql+asyncpg://...</code>.</td></tr><tr><td>17</td><td><code><span class=\"k\">await</span> ulanish.run_sync(SQLModel.metadata.create_all)</code></td><td><code>create_all</code> sinxron funksiya — <code>run_sync</code> uni async ulanishda bajaradi.</td></tr><tr><td>20</td><td><code>SessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=eskirsin)</code></td><td>Loyihamizda <code>expire_on_commit=False</code>: obyekt <code>commit</code> dan keyin ham o'qiladi.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"expire_on_commit =\"</span>, eskirsin, <span class=\"s\">\"-&gt;\"</span>, p.<span class=\"t\">id</span>, p.name)</code></td><td><code>True</code> bo'lganda shu qator yashirin so'rov yubormoqchi bo'ldi — xato.</td></tr><tr><td>31</td><td><code><span class=\"t\">print</span>((<span class=\"k\">await</span> s.<span class=\"t\">exec</span>(select(Product.name))).<span class=\"t\">all</span>())</code></td><td><code>await</code> <b>qavs ichida</b>: avval natija kutiladi, keyin <code>.all()</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">expire_on_commit = True -&gt; MissingGreenlet\nexpire_on_commit = False -&gt; 2 Non\n['Non', 'Non']</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Async faqat <b>kutish</b> bo'lgan ishni tezlashtiradi (baza, tarmoq). Hisob-kitob (parol xeshi, rasm) <code>async def</code> ichida butun serverni to'xtatadi — keyingi darsda o'lchaymiz.</div>\n<p>Sozlamalar 107.4 dagidek: <code>secret_key</code> va <code>admin_password</code> majburiy, standart qiymatsiz. SQLite'ga xos sozlamalar (tashqi kalit, kutish vaqti) faqat <code>engine.dialect.name == \"sqlite\"</code> bo'lganda qo'yiladi — avvalgi kodda ular doim berilgan va PostgreSQL'da xato chiqargan bo'lardi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"109.3\"><div class=\"card\"><b>🧪 Taqqoslang.</b> So'rovlar soni: <select id=\"p5a_n\" onchange=\"sasA()\"><option value=\"3\">3</option><option value=\"10\" selected>10</option></select> Bazadan javob: <select id=\"p5a_w\" onchange=\"sasA()\"><option value=\"50\">50 ms</option><option value=\"100\" selected>100 ms</option><option value=\"200\">200 ms</option></select><pre id=\"p5a_o\" style=\"min-height:260px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Async kutishni tezlashtiradi, hisoblashni emas.</li><li><code>AsyncSession</code> + <code>expire_on_commit=False</code>.</li><li><code>(await s.exec(...)).all()</code> — qavsga e'tibor.</li><li>Bazaga xos sozlamani dialektga qarab qo'ying.</li><li>Keyingi dars: rollar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Async sessiyada <code>commit</code> dan keyin obyekt eskirmasligi uchun parametr? (<code>...=False</code>)"
+  },
+  {
+   "q": "SQLite uchun async drayver nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Async nimani tezlashtiradi?",
+   "options": [
+    "Hammasini",
+    "Diskni",
+    "Hisoblashni",
+    "Kutishni"
+   ]
+  },
+  {
+   "q": "<code>MissingGreenlet</code> sababi (bu misolda)?",
+   "options": [
+    "SQL xato",
+    "Parol",
+    "Eskirgan maydonni yashirin o'qish",
+    "Paket yo'q"
+   ]
+  },
+  {
+   "q": "<code>create_all</code> async engine'da?",
+   "options": [
+    "Mumkin emas",
+    "await create_all",
+    "run_sync orqali",
+    "print bilan"
+   ]
+  },
+  {
+   "q": "PostgreSQL async drayveri?",
+   "options": [
+    "requests",
+    "pymysql",
+    "aiosqlite",
+    "asyncpg"
+   ]
+  },
+  {
+   "q": "SQLite PRAGMA'si PostgreSQL'da?",
+   "options": [
+    "Qo'yilmasligi kerak",
+    "Kerak",
+    "Farqi yo'q",
+    "Majburiy"
+   ]
+  }
+ ]
+}

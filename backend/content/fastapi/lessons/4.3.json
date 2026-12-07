@@ -1,0 +1,65 @@
+{
+ "id": "4.3",
+ "topic": 4,
+ "title": "Ruxsat etilgan qiymatlar: Enum",
+ "html": "<p>Ba'zan path parametri faqat bir nechta aniq qiymatdan birini olishi kerak. Masalan, kurslar katalogida yo'nalish faqat <code>backend</code>, <code>frontend</code> yoki <code>mobil</code> bo'lishi mumkin. Buning uchun <b>Enum</b> ishlatiladi (Python kursi, 25.3-dars).</p>\n<pre><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Yonalish(<span class=\"t\">str</span>, Enum):\n    backend = <span class=\"s\">\"backend\"</span>\n    frontend = <span class=\"s\">\"frontend\"</span>\n    mobil = <span class=\"s\">\"mobil\"</span>\n\n\n@app.get(<span class=\"s\">\"/kurslar/{yonalish}\"</span>)\n<span class=\"k\">def</span> kurslar(yonalish: Yonalish):\n    <span class=\"k\">if</span> yonalish <span class=\"k\">is</span> Yonalish.backend:\n        <span class=\"k\">return</span> {<span class=\"s\">\"yonalish\"</span>: yonalish, <span class=\"s\">\"kurslar\"</span>: [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]}\n    <span class=\"k\">if</span> yonalish.value == <span class=\"s\">\"frontend\"</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"yonalish\"</span>: yonalish, <span class=\"s\">\"kurslar\"</span>: [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"React\"</span>]}\n    <span class=\"k\">return</span> {<span class=\"s\">\"yonalish\"</span>: yonalish, <span class=\"s\">\"kurslar\"</span>: [<span class=\"s\">\"Flutter\"</span>]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">class</span> Yonalish(<span class=\"t\">str</span>, Enum):</code></td><td><code>str</code> va <code>Enum</code> dan meros: a'zolar matn sifatida ham ishlaydi — JSON'ga oddiy matn bo'lib chiqadi va hujjatda \"string\" turi ko'rsatiladi.</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> kurslar(yonalish: Yonalish):</code></td><td>Parametr turi — bizning Enum. Endi FastAPI faqat uchta qiymatni qabul qiladi va <code>/docs</code> da ular ochiladigan ro'yxat bo'lib ko'rinadi.</td></tr><tr><td>16</td><td><code><span class=\"k\">if</span> yonalish <span class=\"k\">is</span> Yonalish.backend:</code></td><td>Enum a'zosi bilan solishtirish — <code>is</code> (Enum a'zolari yagona obyektlar).</td></tr><tr><td>18</td><td><code><span class=\"k\">if</span> yonalish.value == <span class=\"s\">\"frontend\"</span>:</code></td><td><code>.value</code> — a'zoning matn qiymati; u bilan oddiy matndek solishtirish ham mumkin.</td></tr><tr><td>19</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"yonalish\"</span>: yonalish, <span class=\"s\">\"kurslar\"</span>: [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"React\"</span>]}</code></td><td>Enum a'zosini qaytarsak ham, FastAPI uni qiymati — <code>\"frontend\"</code> — ko'rinishida JSON'ga yozadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kurslar/backend\n← 200\n{\"yonalish\": \"backend\", \"kurslar\": [\"Python\", \"FastAPI\"]}\n\n→ GET /kurslar/mobil\n← 200\n{\"yonalish\": \"mobil\", \"kurslar\": [\"Flutter\"]}\n\n→ GET /kurslar/dizayn\n← 422\n{\"detail\": [{\"type\": \"enum\", \"loc\": [\"path\", \"yonalish\"], \"msg\": \"Input should be 'backend', 'frontend' or 'mobil'\", \"input\": \"dizayn\", \"ctx\": {\"expected\": \"'backend', 'frontend' or 'mobil'\"}}]}</pre></details>\n<p>Ro'yxatda yo'q <code>dizayn</code> qiymati uchun xato xabari aynan qaysi qiymatlar ruxsat etilganini aytadi. Mijoz dasturchiga bundan yaxshiroq tushuntirish kerak emas.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Python 3.11+ da <code>class Yonalish(StrEnum):</code> deb yozish ham mumkin — natija bir xil. FastAPI hujjatida <code>(str, Enum)</code> ko'rinishi ishlatiladi, chunki u eski versiyalarda ham ishlaydi.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>class Yonalish(Enum):</code> (faqat <code>Enum</code>, <code>str</code> siz) yozsangiz ham tekshiruv ishlaydi, lekin a'zolarni oddiy matn bilan solishtirish (<code>yonalish == \"backend\"</code>) <code>False</code> beradi. <code>(str, Enum)</code> ishlatish xavfsizroq.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"4.5\"><div class=\"card\"><b>🧪 Modelni tanlang:</b> <code>/models/</code><select id=\"em\" onchange=\"enm()\"><option>alexnet</option><option>resnet</option><option>lenet</option><option>vgg</option></select>\n<pre id=\"eo2\" style=\"min-height:130px\"></pre><div class=\"fb\" id=\"es\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Faqat aniq qiymatlar ruxsat etilsa — <code>class Nom(str, Enum)</code> va parametr turi sifatida shu Enum.</li><li>Ro'yxatda yo'q qiymat — 422, xabarda ruxsat etilgan qiymatlar sanab o'tiladi.</li><li><code>/docs</code> da Enum qiymatlari ochiladigan ro'yxat bo'lib ko'rinadi.</li><li>Solishtirish: <code>x is Nom.a</code> yoki <code>x.value == \"a\"</code>; javobda a'zo o'z qiymati bilan chiqadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Path parametri uchun Enum klassi qaysi ikki klassdan meros oladi? (vergul bilan: ..., Enum)"
+  },
+  {
+   "q": "Enum a'zosining matn qiymatini olish uchun qaysi atribut ishlatiladi? (nuqtasiz)"
+  },
+  {
+   "q": "Natija nima? (status kod)<pre class=\"ex-code\"><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">class</span> R(<span class=\"t\">str</span>, Enum):\n    a = <span class=\"s\">\"a\"</span>\napp = FastAPI()\n@app.get(<span class=\"s\">\"/r/{r}\"</span>)\n<span class=\"k\">def</span> f(r: R): <span class=\"k\">return</span> r\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/r/b\"</span>).status_code)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Path parametri faqat 3 ta aniq qiymat olishi kerak. Eng yaxshi usul?",
+   "options": [
+    "<code>int</code>",
+    "<code>str</code> va qo'lda <code>if</code> tekshiruv",
+    "Enum turi",
+    "Bir nechta funksiya"
+   ]
+  },
+  {
+   "q": "Enum'da yo'q qiymat yuborilsa?",
+   "options": [
+    "500",
+    "422 va ruxsat etilgan qiymatlar ro'yxati",
+    "404",
+    "200 va None"
+   ]
+  },
+  {
+   "q": "Nega <code>class Y(str, Enum)</code> — <code>str</code> bilan?",
+   "options": [
+    "Majburiy sintaksis",
+    "A'zolar matn sifatida ham ishlaydi va hujjatda \"string\" ko'rinadi",
+    "Farqi yo'q",
+    "Tezlik uchun"
+   ]
+  },
+  {
+   "q": "Enum a'zosi JSON javobda qanday chiqadi?",
+   "options": [
+    "Raqam",
+    "Uning qiymati (masalan \"backend\")",
+    "<code>Yonalish.backend</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>/docs</code> da Enum parametri qanday ko'rinadi?",
+   "options": [
+    "Oddiy matn maydoni",
+    "Son maydoni",
+    "Ko'rinmaydi",
+    "Ochiladigan ro'yxat (variantlar bilan)"
+   ]
+  }
+ ]
+}

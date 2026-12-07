@@ -1,0 +1,56 @@
+{
+ "id": "6.10",
+ "topic": 6,
+ "title": "Ko'p o'lchovli obyektlarni aylanish",
+ "html": "<div class=\"theory\"><p>Ichma-ich <code>for-in</code> sikllari bilan: tashqi kalit, keyin ichki kalit.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki daraja</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: {x: <span class=\"n\">1</span>, y: <span class=\"n\">2</span>}, b: {x: <span class=\"n\">3</span>, y: <span class=\"n\">4</span>}};\n<span class=\"k\">for</span> (<span class=\"k\">let</span> k1 <span class=\"k\">in</span> obj) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> k2 <span class=\"k\">in</span> obj[k1]) {\n    console.log(k1, k2, obj[k1][k2]);\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: {x: 1, y: 2}, b: {x: 3, y: 4}};\\nfor (let k1 in obj) {\\n  for (let k2 in obj[k1]) {\\n    console.log(k1, k2, obj[k1][k2]);\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki darajali obyekt elementlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {\n  <span class=\"n\">1</span>: {<span class=\"n\">1</span>: <span class=\"n\">11</span>, <span class=\"n\">2</span>: <span class=\"n\">12</span>, <span class=\"n\">3</span>: <span class=\"n\">13</span>},\n  <span class=\"n\">2</span>: {<span class=\"n\">1</span>: <span class=\"n\">21</span>, <span class=\"n\">2</span>: <span class=\"n\">22</span>, <span class=\"n\">3</span>: <span class=\"n\">23</span>},\n  <span class=\"n\">3</span>: {<span class=\"n\">1</span>: <span class=\"n\">24</span>, <span class=\"n\">2</span>: <span class=\"n\">25</span>, <span class=\"n\">3</span>: <span class=\"n\">26</span>},\n};\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i <span class=\"k\">in</span> obj) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j <span class=\"k\">in</span> obj[i]) {\n    sum += obj[i][j];\n  }\n}\nconsole.log(sum);  <span class=\"c\">// 177</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {\\n  1: {1: 11, 2: 12, 3: 13},\\n  2: {1: 21, 2: 22, 3: 23},\\n  3: {1: 24, 2: 25, 3: 26},\\n};\\nlet sum = 0;\\nfor (let i in obj) {\\n  for (let j in obj[i]) {\\n    sum += obj[i][j];\\n  }\\n}\\nconsole.log(sum);  // 177&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Uch darajali obyekt elementlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {\n  <span class=\"n\">1</span>: {<span class=\"n\">1</span>: {<span class=\"n\">1</span>: <span class=\"n\">111</span>, <span class=\"n\">2</span>: <span class=\"n\">112</span>, <span class=\"n\">3</span>: <span class=\"n\">113</span>}, <span class=\"n\">2</span>: {<span class=\"n\">1</span>: <span class=\"n\">121</span>, <span class=\"n\">2</span>: <span class=\"n\">122</span>, <span class=\"n\">3</span>: <span class=\"n\">123</span>}},\n  <span class=\"n\">2</span>: {<span class=\"n\">1</span>: {<span class=\"n\">1</span>: <span class=\"n\">211</span>, <span class=\"n\">2</span>: <span class=\"n\">212</span>, <span class=\"n\">3</span>: <span class=\"n\">213</span>}, <span class=\"n\">2</span>: {<span class=\"n\">1</span>: <span class=\"n\">221</span>, <span class=\"n\">2</span>: <span class=\"n\">222</span>, <span class=\"n\">3</span>: <span class=\"n\">223</span>}},\n  <span class=\"n\">3</span>: {<span class=\"n\">1</span>: {<span class=\"n\">1</span>: <span class=\"n\">311</span>, <span class=\"n\">2</span>: <span class=\"n\">312</span>, <span class=\"n\">3</span>: <span class=\"n\">313</span>}, <span class=\"n\">2</span>: {<span class=\"n\">1</span>: <span class=\"n\">321</span>, <span class=\"n\">2</span>: <span class=\"n\">322</span>, <span class=\"n\">3</span>: <span class=\"n\">323</span>}},\n};\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i <span class=\"k\">in</span> obj) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j <span class=\"k\">in</span> obj[i]) {\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> k <span class=\"k\">in</span> obj[i][j]) {\n      sum += obj[i][j][k];\n    }\n  }\n}\nconsole.log(sum);  <span class=\"c\">// 3906</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {\\n  1: {1: {1: 111, 2: 112, 3: 113}, 2: {1: 121, 2: 122, 3: 123}},\\n  2: {1: {1: 211, 2: 212, 3: 213}, 2: {1: 221, 2: 222, 3: 223}},\\n  3: {1: {1: 311, 2: 312, 3: 313}, 2: {1: 321, 2: 322, 3: 323}},\\n};\\nlet sum = 0;\\nfor (let i in obj) {\\n  for (let j in obj[i]) {\\n    for (let k in obj[i][j]) {\\n      sum += obj[i][j][k];\\n    }\\n  }\\n}\\nconsole.log(sum);  // 3906&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ikki darajali obyekt qanday aylaniladi?",
+   "options": [
+    "Bitta <code>for-of</code>",
+    "Ichma-ich <code>for-in</code>",
+    "<code>for-of</code> ichida <code>for-of</code>",
+    "Aylanib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "Ichki siklda qiymat qanday olinadi?",
+   "options": [
+    "<code>obj[k1][k2]</code>",
+    "<code>k1[k2]</code>",
+    "<code>obj.k1.k2</code>",
+    "<code>obj[k2]</code>"
+   ]
+  },
+  {
+   "q": "<code>{a: {x: 1, y: 2}, b: {x: 3}}</code> ichma-ich <code>for-in</code> bilan nechta qiymat chiqadi?",
+   "options": [
+    "2",
+    "5",
+    "1",
+    "3"
+   ]
+  },
+  {
+   "q": "Nega <code>obj.k1</code> ishlamaydi?",
+   "options": [
+    "Ishlaydi",
+    "k1 son bo'lgani uchun",
+    "U <code>'k1'</code> nomli kalitni qidiradi",
+    "Nuqta umuman ishlamaydi"
+   ]
+  },
+  {
+   "q": "Uch darajali obyekt uchun nechta <code>for-in</code> kerak?",
+   "options": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ]
+  }
+ ],
+ "source_n": 178
+}

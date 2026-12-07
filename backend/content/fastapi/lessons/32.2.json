@@ -1,0 +1,62 @@
+{
+ "id": "32.2",
+ "topic": 32,
+ "title": "Bir so'rovda kesh va use_cache=False",
+ "html": "<p>Bitta bog'liqlik zanjirning bir necha joyida uchrashi mumkin: endpoint ham, uning boshqa bog'liqligi ham <code>foydalanuvchi</code> ni so'raydi. Bazaga ikki marta murojaat qilish isrof bo'lardi. Shuning uchun FastAPI bir <b>so'rov</b> ichida bog'liqlik natijasini eslab qoladi va qayta chaqirmaydi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n\napp = FastAPI()\nchaqiruvlar = []\n\n\n<span class=\"k\">def</span> foydalanuvchi() -&gt; <span class=\"t\">str</span>:\n    chaqiruvlar.append(<span class=\"s\">\"foydalanuvchi\"</span>)\n    <span class=\"k\">return</span> <span class=\"s\">\"aziz\"</span>\n\n\n<span class=\"k\">def</span> til_aniqla(login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"s\">\"uz\"</span> <span class=\"k\">if</span> login == <span class=\"s\">\"aziz\"</span> <span class=\"k\">else</span> <span class=\"s\">\"en\"</span>\n\n\n<span class=\"k\">def</span> tasodifiy_id() -&gt; <span class=\"t\">int</span>:\n    chaqiruvlar.append(<span class=\"s\">\"id\"</span>)\n    <span class=\"k\">return</span> <span class=\"t\">len</span>(chaqiruvlar)\n\n\n@app.get(<span class=\"s\">\"/profil\"</span>)\n<span class=\"k\">def</span> profil(\n    login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)],\n    til: Annotated[<span class=\"t\">str</span>, Depends(til_aniqla)],\n    a: Annotated[<span class=\"t\">int</span>, Depends(tasodifiy_id, use_cache=<span class=\"k\">False</span>)],\n    b: Annotated[<span class=\"t\">int</span>, Depends(tasodifiy_id, use_cache=<span class=\"k\">False</span>)],\n):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: login, <span class=\"s\">\"til\"</span>: til, <span class=\"s\">\"a\"</span>: a, <span class=\"s\">\"b\"</span>: b, <span class=\"s\">\"chaqiruvlar\"</span>: chaqiruvlar}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>chaqiruvlar.append(<span class=\"s\">\"foydalanuvchi\"</span>)</code></td><td>Har chaqiruvni ro'yxatga yozamiz — <code>foydalanuvchi</code> necha marta ishlaganini ko'rish uchun.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> til_aniqla(login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]) -&gt; <span class=\"t\">str</span>:</code></td><td><code>til_aniqla</code> ham <code>foydalanuvchi</code> ga tayanadi — demak u so'rovda ikki joyda kerak.</td></tr><tr><td>25</td><td><code>login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)],</code></td><td>Endpoint'da ham <code>foydalanuvchi</code> bor. Lekin u faqat <b>bir marta</b> chaqiriladi, ikkinchi joyga eslab qolingan natija beriladi.</td></tr><tr><td>27</td><td><code>a: Annotated[<span class=\"t\">int</span>, Depends(tasodifiy_id, use_cache=<span class=\"k\">False</span>)],</code></td><td><code>use_cache=False</code> — keshni o'chiradi: bog'liqlik har uchragan joyda qayta chaqiriladi. <code>a</code> va <code>b</code> turli qiymat oldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /profil\n← 200\n{\"login\": \"aziz\", \"til\": \"uz\", \"a\": 2, \"b\": 3, \"chaqiruvlar\": [\"foydalanuvchi\", \"id\", \"id\"]}</pre></details>\n<p><code>chaqiruvlar</code> ro'yxatida <code>foydalanuvchi</code> bir marta, <code>id</code> esa ikki marta. Kesh faqat <b>bitta so'rov</b> davomida yashaydi: keyingi so'rovda hammasi qaytadan chaqiriladi. Shuning uchun undan \"so'rovlar orasida saqlash\" uchun foydalanib bo'lmaydi — bu oddiy takrorni oldini olish.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>use_cache=False</code> kamdan-kam kerak bo'ladi: masalan, bog'liqlik har safar yangi qiymat (tasodifiy son, vaqt belgisi) berishi shart bo'lganda.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Holat</th><th>Natija</th></tr></thead><tbody><tr><td>Bog'liqlik ichida <code>Depends</code></td><td>Zanjir; FastAPI tartibni o'zi aniqlaydi</td></tr><tr><td>Bir bog'liqlik bir so'rovda bir necha joyda</td><td>Bir marta chaqiriladi, natija qayta ishlatiladi</td></tr><tr><td><code>Depends(f, use_cache=False)</code></td><td>Har uchragan joyda qayta chaqiriladi</td></tr><tr><td>Keyingi so'rov</td><td>Kesh yo'q — hammasi qaytadan</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"32.2\"><div class=\"card\"><b>🧪 Simulyator:</b> uchta dependant bitta <code>get_value()</code> ga bog'liq. Nechta marta chaqiriladi?\n<label><input type=\"checkbox\" id=\"d5c\" checked onchange=\"dp5()\"> use_cache=True (default)</label>\n<button class=\"b\" onclick=\"dp5(1)\">▶ So'rov yuborish</button>\n<pre id=\"d5o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bir so'rov ichida bog'liqlik natijasi keshlanadi.</li><li><code>use_cache=False</code> — har safar qayta chaqirish.</li><li>Kesh so'rovlar orasida saqlanmaydi.</li><li>Keyingi mavzu: qiymati kerak bo'lmagan bog'liqliklar — dekoratordagi <code>dependencies</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bog'liqlikni har safar qayta chaqirish uchun <code>Depends</code> argumenti? (<code>...=False</code>)"
+  },
+  {
+   "q": "Bitta so'rovda ikki joyda kerak bo'lgan bog'liqlik (keshi yoqilgan) necha marta chaqiriladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik keshi qancha yashaydi?",
+   "options": [
+    "1 daqiqa",
+    "Ilova ishlaguncha",
+    "Abadiy",
+    "Bitta so'rov davomida"
+   ]
+  },
+  {
+   "q": "<code>use_cache=False</code> nima qiladi?",
+   "options": [
+    "Keshni ilova darajasida yoqadi",
+    "Bog'liqlikni o'chiradi",
+    "Har uchragan joyda qayta chaqiradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Kesh nima uchun foydali?",
+   "options": [
+    "Tezroq javob kodi",
+    "Xavfsizlik",
+    "So'rovlar orasida saqlaydi",
+    "Bazaga takror murojaatni oldini oladi"
+   ]
+  },
+  {
+   "q": "Kesh standart holatda?",
+   "options": [
+    "Faqat async'da",
+    "Yoqilgan",
+    "O'chirilgan",
+    "Faqat klassda"
+   ]
+  },
+  {
+   "q": "Qachon <code>use_cache=False</code> kerak?",
+   "options": [
+    "Faqat POST'da",
+    "Har safar yangi qiymat kerak bo'lganda",
+    "Hech qachon",
+    "Har doim"
+   ]
+  }
+ ]
+}

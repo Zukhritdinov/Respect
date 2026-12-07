@@ -1,0 +1,74 @@
+{
+ "id": "129.1",
+ "topic": 129,
+ "title": "Kadrma-kadr",
+ "html": "<p>CSS yetmaydigan joyda (o'yin, grafik, murakkab yo'l) har kadrda o'zimiz chizamiz. <code>requestAnimationFrame(f)</code> — \"keyingi chizishdan <b>oldin</b> f ni chaqir\". Odatda soniyasiga 60 marta.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Multfilm — ketma-ket rasmlar. Har rasm orasida qahramon <b>bir xil masofa</b> emas, <b>o'tgan vaqtga yarasha</b> siljishi kerak: aks holda tez kompyuterda multfilm tez aylanadi.</div>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> kadr = 0;\n<span class=\"k\">let</span> oldingi = performance.now();\n<span class=\"k\">let</span> oraliqlar = [];\n\n<span class=\"k\">function</span> har(vaqt) {\n  kadr++;\n  oraliqlar.push(vaqt - oldingi);\n  oldingi = vaqt;\n  <span class=\"k\">if</span> (kadr &lt; 10) <span class=\"t\">requestAnimationFrame</span>(har);\n  <span class=\"k\">else</span> <span class=\"t\">console</span>.log(<span class=\"s\">\"kadr:\"</span>, kadr, <span class=\"s\">\"| oraliq 1 soniyadan kammi:\"</span>, oraliqlar.every((o) =&gt; o &lt; 1000));\n}\n<span class=\"t\">requestAnimationFrame</span>(har);\n\n<span class=\"k\">const</span> id = <span class=\"t\">requestAnimationFrame</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bu chiqmaydi\"</span>));\ncancelAnimationFrame(id);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">function</span> har(vaqt) {</code></td><td>Parametr — kadr vaqti (ms). Ekran 120 Hz bo'lsa, oraliq ~8 ms, 60 Hz da ~16 ms.</td></tr><tr><td>9</td><td><code><span class=\"k\">if</span> (kadr &lt; 10) <span class=\"t\">requestAnimationFrame</span>(har);</code></td><td>Har safar keyingisini <b>qayta</b> so'raymiz. <code>setInterval</code> dan farqi: sahifa ko'rinmasa, to'xtaydi (batareya tejaladi).</td></tr><tr><td>15</td><td><code>cancelAnimationFrame(id);</code></td><td>Bekor qilish — id bo'yicha.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kadr: 10 | oraliq 1 soniyadan kammi: true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let kadr = 0;\\nlet oldingi = performance.now();\\nlet oraliqlar = [];\\n\\nfunction har(vaqt) {\\n  kadr++;\\n  oraliqlar.push(vaqt - oldingi);\\n  oldingi = vaqt;\\n  if (kadr &lt; 10) requestAnimationFrame(har);\\n  else console.log(\\&quot;kadr:\\&quot;, kadr, \\&quot;| oraliq 1 soniyadan kammi:\\&quot;, oraliqlar.every((o) =&gt; o &lt; 1000));\\n}\\nrequestAnimationFrame(har);\\n\\nconst id = requestAnimationFrame(() =&gt; console.log(\\&quot;bu chiqmaydi\\&quot;));\\ncancelAnimationFrame(id);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Vaqtga bog'liq harakat</h2>\n<pre><span class=\"k\">function</span> yurit(fps, tezlik, ms) {\n  <span class=\"k\">let</span> kadrBoyicha = 0, vaqtBoyicha = 0;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> kadr = 0; kadr &lt; (fps * ms) / 1000; kadr++) {\n    kadrBoyicha += 2;\n    vaqtBoyicha += tezlik * (1 / fps);\n  }\n  <span class=\"k\">return</span> [kadrBoyicha, <span class=\"t\">Math</span>.round(vaqtBoyicha)];\n}\n<span class=\"t\">console</span>.log(<span class=\"s\">\"60 fps:\"</span>, yurit(60, 120, 1000));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"144 fps:\"</span>, yurit(144, 120, 1000));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>kadrBoyicha += 2;</code></td><td>Xato usul: har kadrda 2 px. 144 Hz ekranda 2,4 baravar <b>tez</b> ketadi.</td></tr><tr><td>5</td><td><code>vaqtBoyicha += tezlik * (1 / fps);</code></td><td>To'g'ri: tezlik (px/s) × o'tgan vaqt (s).</td></tr><tr><td>10</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"144 fps:\"</span>, yurit(144, 120, 1000));</code></td><td>Vaqt bo'yicha natija bir xil: 120 px.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">60 fps: [ 120, 120 ]\n144 fps: [ 288, 120 ]</pre></details>\n<h2>Universal animate va yumshatish</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div style=\"width:40px;height:40px;background:purple\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> jonlantir({ ms, chiz, egri = (t) =&gt; t }) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal) =&gt; {\n    <span class=\"k\">const</span> boshi = performance.now();\n    <span class=\"t\">requestAnimationFrame</span>(<span class=\"k\">function</span> kadr(hozir) {\n      <span class=\"k\">const</span> t = <span class=\"t\">Math</span>.min(<span class=\"t\">Math</span>.max((hozir - boshi) / ms, 0), 1);\n      chiz(egri(t));\n      <span class=\"k\">if</span> (t &lt; 1) <span class=\"t\">requestAnimationFrame</span>(kadr);\n      <span class=\"k\">else</span> hal();\n    });\n  });\n}\n\n<span class=\"k\">const</span> egrilar = {\n  tekis: (t) =&gt; t,\n  sekinToxtash: (t) =&gt; 1 - (1 - t) ** 3,\n  ikkiTomon: (t) =&gt; (t &lt; 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),\n};\n<span class=\"k\">for</span> (<span class=\"k\">const</span> [nom, f] <span class=\"k\">of</span> <span class=\"t\">Object</span>.entries(egrilar)) <span class=\"t\">console</span>.log(nom, [0, 0.25, 0.5, 0.75, 1].map((t) =&gt; +f(t).toFixed(2)));\n\n<span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"div\"</span>);\njonlantir({ ms: 200, egri: egrilar.sekinToxtash, chiz: (p) =&gt; (quti.style.transform = <span class=\"s\">`translateX(${p * 100}px)`</span>) })\n  .then(() =&gt; <span class=\"t\">console</span>.log(quti.style.transform));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">const</span> t = <span class=\"t\">Math</span>.min(<span class=\"t\">Math</span>.max((hozir - boshi) / ms, 0), 1);</code></td><td><code>t</code> — 0 dan 1 gacha: qancha qismi o'tdi. Birinchi kadr vaqti <code>boshi</code> dan biroz oldin bo'lishi mumkin, shuning uchun pastdan ham chegaraladik.</td></tr><tr><td>6</td><td><code>chiz(egri(t));</code></td><td><code>egri</code> vaqtni <b>harakatga</b> aylantiradi; <code>chiz</code> — natijani ko'rsatadi. Uchalasi bir-biridan mustaqil.</td></tr><tr><td>15</td><td><code>sekinToxtash: (t) =&gt; 1 - (1 - t) ** 3,</code></td><td>Yarim vaqtda yo'lning 88 foizi o'tilgan: tez boshlanib, sekin to'xtaydi.</td></tr><tr><td>22</td><td><code>.then(() =&gt; <span class=\"t\">console</span>.log(quti.style.transform));</code></td><td>Oxirgi qiymat aniq 100px — <code>t</code> roppa-rosa 1 bo'lganda chizildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tekis [0, 0.25, 0.5, 0.75, 1]\nsekinToxtash [0, 0.58, 0.88, 0.98, 1]\nikkiTomon [0, 0.13, 0.5, 0.88, 1]\ntranslateX(100px)</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div style=\\&quot;width:40px;height:40px;background:purple\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;function jonlantir({ ms, chiz, egri = (t) =&gt; t }) {\\n  return new Promise((hal) =&gt; {\\n    const boshi = performance.now();\\n    requestAnimationFrame(function kadr(hozir) {\\n      const t = Math.min(Math.max((hozir - boshi) / ms, 0), 1);\\n      chiz(egri(t));\\n      if (t &lt; 1) requestAnimationFrame(kadr);\\n      else hal();\\n    });\\n  });\\n}\\n\\nconst egrilar = {\\n  tekis: (t) =&gt; t,\\n  sekinToxtash: (t) =&gt; 1 - (1 - t) ** 3,\\n  ikkiTomon: (t) =&gt; (t &lt; 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),\\n};\\nfor (const [nom, f] of Object.entries(egrilar)) console.log(nom, [0, 0.25, 0.5, 0.75, 1].map((t) =&gt; +f(t).toFixed(2)));\\n\\nconst quti = document.querySelector(\\&quot;div\\&quot;);\\njonlantir({ ms: 200, egri: egrilar.sekinToxtash, chiz: (p) =&gt; (quti.style.transform = `translateX(${p * 100}px)`) })\\n  .then(() =&gt; console.log(quti.style.transform));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Canvas: o'zimiz chizamiz</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;canvas width=\"200\" height=\"60\"&gt;&lt;/canvas&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> c = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"canvas\"</span>);\n<span class=\"k\">const</span> g = c.getContext(<span class=\"s\">\"2d\"</span>);\n<span class=\"k\">let</span> x = 10, tezlik = 150, oldingi;\n\n<span class=\"k\">function</span> kadr(vaqt) {\n  <span class=\"k\">const</span> dt = <span class=\"t\">Math</span>.min((vaqt - (oldingi ?? vaqt)) / 1000, 0.1);\n  oldingi = vaqt;\n  x += tezlik * dt;\n  <span class=\"k\">if</span> (x &gt; c.width - 10 || x &lt; 10) {\n    tezlik = -tezlik;\n    x = <span class=\"t\">Math</span>.max(10, <span class=\"t\">Math</span>.min(c.width - 10, x));\n  }\n  g.clearRect(0, 0, c.width, c.height);\n  g.beginPath();\n  g.arc(x, 30, 10, 0, <span class=\"t\">Math</span>.PI * 2);\n  g.fillStyle = <span class=\"s\">\"crimson\"</span>;\n  g.fill();\n  <span class=\"k\">if</span> (vaqt &lt; 3000) <span class=\"t\">requestAnimationFrame</span>(kadr);\n}\n<span class=\"t\">requestAnimationFrame</span>(kadr);\n\n<span class=\"t\">setTimeout</span>(() =&gt; {\n  <span class=\"k\">const</span> [r, gg, b, a] = g.getImageData(<span class=\"t\">Math</span>.round(x), 30, 1, 1).data;\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"shar markazi rangi:\"</span>, r, gg, b, a, <span class=\"s\">\"| chegarada:\"</span>, x &gt;= 10 &amp;&amp; x &lt;= 190);\n}, 500);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">const</span> dt = <span class=\"t\">Math</span>.min((vaqt - (oldingi ?? vaqt)) / 1000, 0.1);</code></td><td><code>dt</code> — o'tgan vaqt (soniya). Chegara 0,1 s: boshqa tabdan qaytganda shar devordan <b>o'tib ketmasin</b>.</td></tr><tr><td>9</td><td><code><span class=\"k\">if</span> (x &gt; c.width - 10 || x &lt; 10) {</code></td><td>Devorga tegdi — yo'nalish teskari, joyi chegara ichiga.</td></tr><tr><td>13</td><td><code>g.clearRect(0, 0, c.width, c.height);</code></td><td>Har kadrda tozalab, qaytadan chizamiz.</td></tr><tr><td>23</td><td><code><span class=\"k\">const</span> [r, gg, b, a] = g.getImageData(<span class=\"t\">Math</span>.round(x), 30, 1, 1).data;</code></td><td>Piksel rangini o'qidik: shar haqiqatan chizilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">shar markazi rangi: 220 20 60 255 | chegarada: true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;canvas width=\\&quot;200\\&quot; height=\\&quot;60\\&quot;&gt;&lt;/canvas&gt;&quot;, &quot;js&quot;: &quot;const c = document.querySelector(\\&quot;canvas\\&quot;);\\nconst g = c.getContext(\\&quot;2d\\&quot;);\\nlet x = 10, tezlik = 150, oldingi;\\n\\nfunction kadr(vaqt) {\\n  const dt = Math.min((vaqt - (oldingi ?? vaqt)) / 1000, 0.1);\\n  oldingi = vaqt;\\n  x += tezlik * dt;\\n  if (x &gt; c.width - 10 || x &lt; 10) {\\n    tezlik = -tezlik;\\n    x = Math.max(10, Math.min(c.width - 10, x));\\n  }\\n  g.clearRect(0, 0, c.width, c.height);\\n  g.beginPath();\\n  g.arc(x, 30, 10, 0, Math.PI * 2);\\n  g.fillStyle = \\&quot;crimson\\&quot;;\\n  g.fill();\\n  if (vaqt &lt; 3000) requestAnimationFrame(kadr);\\n}\\nrequestAnimationFrame(kadr);\\n\\nsetTimeout(() =&gt; {\\n  const [r, gg, b, a] = g.getImageData(Math.round(x), 30, 1, 1).data;\\n  console.log(\\&quot;shar markazi rangi:\\&quot;, r, gg, b, a, \\&quot;| chegarada:\\&quot;, x &gt;= 10 &amp;&amp; x &lt;= 190);\\n}, 500);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>requestAnimationFrame(f)</code> — keyingi kadrdan oldin; <code>cancelAnimationFrame</code>.</li><li>Harakat = tezlik × o'tgan vaqt (<code>dt</code>), kadr soniga emas.</li><li><code>t</code> (0–1) → egri → chizish.</li><li>Canvas: tozalash → chizish; <code>dt</code> ni cheklash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Keyingi kadrda chaqirish funksiyasi?"
+  },
+  {
+   "q": "Bekor qilish funksiyasi?"
+  },
+  {
+   "q": "Canvas'ni tozalovchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>setInterval</code> emas?",
+   "options": [
+    "Aniqroq sekund",
+    "Kadrga mos, yashirin tabda to'xtaydi",
+    "Qisqa",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "Kadr boshiga 2 px xatosi?",
+   "options": [
+    "Sekin",
+    "Xato yo'q",
+    "Ekran tezligiga bog'liq",
+    "Canvas kerak"
+   ]
+  },
+  {
+   "q": "<code>dt</code> nega cheklanadi?",
+   "options": [
+    "Majburiy",
+    "Xotira",
+    "Tezlik",
+    "Tabdan qaytganda sakramasin"
+   ]
+  },
+  {
+   "q": "Yumshatish funksiyasi nima qiladi?",
+   "options": [
+    "0–1 vaqtni 0–1 harakatga",
+    "Kadrni",
+    "Rangni",
+    "O'lchamni"
+   ]
+  },
+  {
+   "q": "<code>getContext(\"2d\")</code>?",
+   "options": [
+    "Oyna",
+    "Kadr",
+    "Chizish asbobi",
+    "Rasm"
+   ]
+  },
+  {
+   "q": "rAF parametri?",
+   "options": [
+    "Vaqt (ms)",
+    "Kadr raqami",
+    "fps",
+    "Yo'q"
+   ]
+  }
+ ]
+}

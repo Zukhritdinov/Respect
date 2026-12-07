@@ -1,0 +1,62 @@
+{
+ "id": "4.4",
+ "topic": 4,
+ "title": "Path ichidagi yo'l va mavzu xulosasi",
+ "html": "<p>Oddiy path parametri <code>/</code> belgisigacha bo'lgan bitta bo'lakni oladi. Ba'zan esa parametr o'zi ham yo'l bo'ladi: masalan, <code>/fayllar/hujjatlar/2026/hisobot.pdf</code> — bu yerda <code>hujjatlar/2026/hisobot.pdf</code> butunligicha bitta parametr bo'lishi kerak.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/fayllar/{yol:path}\"</span>)\n<span class=\"k\">def</span> fayl(yol: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"yol\"</span>: yol, <span class=\"s\">\"bolaklar\"</span>: yol.split(<span class=\"s\">\"/\"</span>)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/fayllar/{yol:path}\"</span>)</code></td><td><code>:path</code> qo'shimchasi — \"bu parametr <code>/</code> belgilarini ham o'z ichiga olishi mumkin\" degani. Bu Starlette'ning imkoniyati, FastAPI uni to'g'ridan-to'g'ri qo'llab-quvvatlaydi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"yol\"</span>: yol, <span class=\"s\">\"bolaklar\"</span>: yol.split(<span class=\"s\">\"/\"</span>)}</code></td><td>Parametr oddiy matn — uni <code>split(\"/\")</code> bilan bo'laklarga ajratish mumkin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /fayllar/hujjatlar/2026/hisobot.pdf\n← 200\n{\"yol\": \"hujjatlar/2026/hisobot.pdf\", \"bolaklar\": [\"hujjatlar\", \"2026\", \"hisobot.pdf\"]}\n\n→ GET /fayllar/rasm.png\n← 200\n{\"yol\": \"rasm.png\", \"bolaklar\": [\"rasm.png\"]}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bunday parametrni foydalanuvchi fayllarini o'qishda ehtiyotkorlik bilan ishlating: <code>../../</code> kabi yo'l bilan ruxsat etilmagan papkalarga chiqishga urinish mumkin. Fayllar bilan xavfsiz ishlash 24-mavzuda (Request Files) va 49-mavzuda (Static Files) ko'riladi.</div>\n<h2>Hammasi birga: kichik katalog</h2>\n<pre><span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Holat(<span class=\"t\">str</span>, Enum):\n    mavjud = <span class=\"s\">\"mavjud\"</span>\n    tugagan = <span class=\"s\">\"tugagan\"</span>\n\n\nKITOBLAR = {1: (<span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"mavjud\"</span>), 2: (<span class=\"s\">\"Kecha va kunduz\"</span>, <span class=\"s\">\"tugagan\"</span>)}\n\n\n@app.get(<span class=\"s\">\"/kitoblar/holat/{holat}\"</span>)\n<span class=\"k\">def</span> holat_boyicha(holat: Holat):\n    <span class=\"k\">return</span> [nom <span class=\"k\">for</span> nom, h <span class=\"k\">in</span> KITOBLAR.values() <span class=\"k\">if</span> h == holat.value]\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}\"</span>)\n<span class=\"k\">def</span> bitta(kitob_id: <span class=\"t\">int</span>):\n    nom, h = KITOBLAR.get(kitob_id, (<span class=\"s\">\"topilmadi\"</span>, <span class=\"k\">None</span>))\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kitob_id, <span class=\"s\">\"nom\"</span>: nom, <span class=\"s\">\"holat\"</span>: h}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">class</span> Holat(<span class=\"t\">str</span>, Enum):</code></td><td>Kitob holati — faqat ikki qiymat, shuning uchun Enum.</td></tr><tr><td>13</td><td><code>KITOBLAR = {1: (<span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"mavjud\"</span>), 2: (<span class=\"s\">\"Kecha va kunduz\"</span>, <span class=\"s\">\"tugagan\"</span>)}</code></td><td>Hozircha kitoblarni lug'atda saqlaymiz: kalit — id, qiymat — (nom, holat) juftligi.</td></tr><tr><td>16</td><td><code>@app.get(<span class=\"s\">\"/kitoblar/holat/{holat}\"</span>)</code></td><td>Aniqroq path (<code>/kitoblar/holat/...</code>) parametrli <code>/kitoblar/{kitob_id}</code> dan oldin — 4.2-darsdagi qoida.</td></tr><tr><td>18</td><td><code><span class=\"k\">return</span> [nom <span class=\"k\">for</span> nom, h <span class=\"k\">in</span> KITOBLAR.values() <span class=\"k\">if</span> h == holat.value]</code></td><td>Holati mos kelgan kitoblar nomlari — comprehension (Python kursi, 12-mavzu).</td></tr><tr><td>23</td><td><code>nom, h = KITOBLAR.get(kitob_id, (<span class=\"s\">\"topilmadi\"</span>, <span class=\"k\">None</span>))</code></td><td>Topilmasa standart qiymat. E'tibor bering: javob 200 — \"topilmadi\" holati uchun to'g'ri status kodi 404 bo'lishi kerak. Buni 26-mavzuda <code>HTTPException</code> bilan tuzatamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/holat/mavjud\n← 200\n[\"O'tkan kunlar\"]\n\n→ GET /kitoblar/2\n← 200\n{\"id\": 2, \"nom\": \"Kecha va kunduz\", \"holat\": \"tugagan\"}\n\n→ GET /kitoblar/9\n← 200\n{\"id\": 9, \"nom\": \"topilmadi\", \"holat\": null}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"4.6\"><div class=\"card\"><b>🧪 Convertor bilan va usiz:</b><br>\n<code>/files/</code><input id=\"fi\" value=\"home/johndoe/myfile.txt\" size=\"26\" oninput=\"fp()\"><br>\ne'lon: <select id=\"fc\" onchange=\"fp()\"><option value=\"0\">/files/{file_path}</option><option value=\"1\">/files/{file_path:path}</option></select>\n<pre id=\"fo\" style=\"min-height:70px\"></pre></div></div>\n<div data-sim=\"4.8\"><div class=\"card\"><b>🧪 Simulyator.</b> <select id=\"lb_u\" onchange=\"lbA()\"><option>/books/2</option><option>/books/9</option><option>/books/abc</option><option>/books/latest</option><option>/genres/epic</option><option>/genres/poem</option><option>/shelves/A/3/top</option></select>\n<pre id=\"lb_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>{yol:path}</code> — <code>/</code> belgilarini ham o'z ichiga oladigan path parametri.</li><li>Path parametri + tur izohi = avtomatik o'girish, tekshirish va hujjat.</li><li>Aniq path'lar parametrli path'lardan oldin; ruxsat etilgan qiymatlar — Enum.</li><li>\"Topilmadi\" holati uchun 404 qaytarishni 26-mavzuda o'rganamiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>/</code> belgilarini ham qabul qiladigan path parametri qanday yoziladi? (<code>{nom:...}</code> dagi qo'shimcha)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/f/{p:path}\"</span>)\n<span class=\"k\">def</span> f(p: <span class=\"t\">str</span>): <span class=\"k\">return</span> <span class=\"t\">len</span>(p.split(<span class=\"s\">\"/\"</span>))\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/f/a/b/c\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@app.get(\"/f/{yol:path}\")</code> va so'rov <code>/f/a/b.txt</code> — <code>yol</code> nima?",
+   "options": [
+    "\"a/b.txt\"",
+    "\"b.txt\"",
+    "\"a\"",
+    "422"
+   ]
+  },
+  {
+   "q": "Oddiy <code>{yol}</code> (path'siz) va so'rov <code>/f/a/b.txt</code> — natija?",
+   "options": [
+    "422",
+    "404 (bunday path yo'q)",
+    "yol = \"a/b.txt\"",
+    "yol = \"a\""
+   ]
+  },
+  {
+   "q": "<code>:path</code> parametri bilan foydalanuvchi fayllarini o'qishning xavfi?",
+   "options": [
+    "Sekinlik",
+    "422 xatosi",
+    "<code>../</code> orqali ruxsatsiz papkalarga chiqish",
+    "Xavfi yo'q"
+   ]
+  },
+  {
+   "q": "\"Kitob topilmadi\" holati uchun to'g'ri status kodi?",
+   "options": [
+    "500",
+    "200",
+    "422",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>/kitoblar/holat/{holat}</code> nima uchun <code>/kitoblar/{kitob_id}</code> dan oldin?",
+   "options": [
+    "Alifbo tartibi uchun",
+    "Tezlik uchun",
+    "Majburiy emas",
+    "Aks holda \"holat\" so'zi kitob_id sifatida ushlanadi"
+   ]
+  }
+ ]
+}

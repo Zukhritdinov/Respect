@@ -1,0 +1,56 @@
+{
+ "id": "8.14",
+ "topic": 8,
+ "title": "Funksiyalar bo'yicha maslahatlar",
+ "html": "<div class=\"theory\">\n<ul><li>Funksiya <b>bitta ishni</b> bajarsin.</li>\n<li>Nomi nima qilishini aytsin: <code>getSum</code>, <code>isEven</code>, <code>showMessage</code>.</li>\n<li>Natijani chiqarish o'rniga <code>return</code> qilsin.</li>\n<li>Tashqi o'zgaruvchilarga emas, parametrlarga tayansin.</li></ul></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kichik funksiyalar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getDigitsSum(num) {\n  <span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> d <span class=\"k\">of</span> String(num)) sum += Number(d);\n  <span class=\"k\">return</span> sum;\n}\n<span class=\"k\">function</span> isLucky(num) {\n  <span class=\"k\">return</span> getDigitsSum(num) % <span class=\"n\">7</span> === <span class=\"n\">0</span>;\n}\nconsole.log(isLucky(<span class=\"n\">25</span>));   <span class=\"c\">// 2+5=7 → true</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getDigitsSum(num) {\\n  let sum = 0;\\n  for (let d of String(num)) sum += Number(d);\\n  return sum;\\n}\\nfunction isLucky(num) {\\n  return getDigitsSum(num) % 7 === 0;\\n}\\nconsole.log(isLucky(25));   // 2+5=7 → true&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivdagi elementlar o'rta arifmetigini qaytaradigan funksiyani, yig'indi funksiyasidan foydalanib yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getSum(arr) {\n  <span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) sum += elem;\n  <span class=\"k\">return</span> sum;\n}\n<span class=\"k\">function</span> getAvg(arr) {\n  <span class=\"k\">return</span> getSum(arr) / arr.length;\n}\nconsole.log(getAvg([<span class=\"n\">2</span>, <span class=\"n\">4</span>, <span class=\"n\">6</span>]));  <span class=\"c\">// 4</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getSum(arr) {\\n  let sum = 0;\\n  for (let elem of arr) sum += elem;\\n  return sum;\\n}\\nfunction getAvg(arr) {\\n  return getSum(arr) / arr.length;\\n}\\nconsole.log(getAvg([2, 4, 6]));  // 4&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Yaxshi funksiya nechta ish bajarishi kerak?",
+   "options": [
+    "Farqi yo'q",
+    "Ikkita",
+    "Bitta",
+    "Iloji boricha ko'p"
+   ]
+  },
+  {
+   "q": "Qaysi nom yaxshiroq?",
+   "options": [
+    "<code>aaa</code>",
+    "<code>doIt</code>",
+    "<code>getSum</code>",
+    "<code>f1</code>"
+   ]
+  },
+  {
+   "q": "<code>is</code> bilan boshlanadigan nom (<code>isEven</code>) odatda nima qaytaradi?",
+   "options": [
+    "<code>true</code>/<code>false</code>",
+    "Satr",
+    "Son",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "Funksiya nimaga tayanishi kerak?",
+   "options": [
+    "Tasodifiy qiymatlarga",
+    "Global o'zgaruvchilarga",
+    "Konsolga",
+    "Parametrlarga"
+   ]
+  },
+  {
+   "q": "<code>isLucky(25)</code> — raqamlar yig'indisi 7 ga bo'linsa true?",
+   "options": [
+    "25",
+    "<code>false</code>",
+    "7",
+    "<code>true</code>"
+   ]
+  }
+ ],
+ "source_n": 214
+}

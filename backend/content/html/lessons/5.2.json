@@ -1,0 +1,56 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "Jadvallar: thead, tbody, tfoot, colspan, rowspan, scope",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Jadvalni thead, tbody, tfoot qismlariga ajratish, kataklarni colspan va rowspan bilan birlashtirish, scope bilan sarlavha yo'nalishini belgilash.</p>\n<div class=\"theory\"><h2>Jadval qismlari: thead, tbody, tfoot</h2>\n<p>Katta jadvalni uch qismga ajratish mumkin:</p>\n<ul><li><code>&lt;thead&gt;</code> — sarlavha qatorlari;</li><li><code>&lt;tbody&gt;</code> — asosiy ma'lumot;</li><li><code>&lt;tfoot&gt;</code> — yakuniy qator (jami, o'rtacha).</li></ul>\n<p>Bu qismlar jadvalning tuzilishini aniq qiladi, CSS bilan har qismni alohida bezash oson bo'ladi, chop etishda uzun jadval sahifalarga bo'linsa, <code>&lt;thead&gt;</code> har sahifada takrorlanishi mumkin.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Choraklik savdo&lt;/caption&gt;\\n  &lt;thead&gt;\\n    &lt;tr&gt;&lt;th&gt;Oy&lt;/th&gt;&lt;th&gt;Savdo&lt;/th&gt;&lt;/tr&gt;\\n  &lt;/thead&gt;\\n  &lt;tbody&gt;\\n    &lt;tr&gt;&lt;td&gt;Yanvar&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;/tr&gt;\\n    &lt;tr&gt;&lt;td&gt;Fevral&lt;/td&gt;&lt;td&gt;140&lt;/td&gt;&lt;/tr&gt;\\n    &lt;tr&gt;&lt;td&gt;Mart&lt;/td&gt;&lt;td&gt;160&lt;/td&gt;&lt;/tr&gt;\\n  &lt;/tbody&gt;\\n  &lt;tfoot&gt;\\n    &lt;tr&gt;&lt;th&gt;Jami&lt;/th&gt;&lt;td&gt;420&lt;/td&gt;&lt;/tr&gt;\\n  &lt;/tfoot&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 230, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Kataklarni birlashtirish</h2>\n<ul><li><code>colspan=\"2\"</code> — katak <strong>ikki ustunni</strong> egallaydi (gorizontal);</li><li><code>rowspan=\"2\"</code> — katak <strong>ikki qatorni</strong> egallaydi (vertikal).</li></ul>\n<p>Birlashtirilgan katak egallagan joyga boshqa katak yozilmaydi — keyingi qatorda kataklar bittaga kam bo'ladi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th colspan=\\&quot;3\\&quot;&gt;Dushanba&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;th&gt;Vaqt&lt;/th&gt;&lt;th&gt;Fan&lt;/th&gt;&lt;th&gt;Xona&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td rowspan=\\&quot;2\\&quot;&gt;09:00–11:00&lt;/td&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;102&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 220, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p>Uchinchi qatordagi <code>rowspan=\"2\"</code> katagi to'rtinchi qatorga ham cho'zilgan, shuning uchun to'rtinchi qatorda faqat 2 ta katak bor.</p>\n<h2>scope — sarlavha qaysi kataklarga tegishli</h2>\n<pre class=\"code-html\"><span class=\"k\">&lt;th</span> <span class=\"t\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Narx<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- butun ustun sarlavhasi --&gt;</span>\n<span class=\"k\">&lt;th</span> <span class=\"t\">scope</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>Olma<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- butun qator sarlavhasi --&gt;</span></pre>\n<p>Oddiy jadvalda brauzer buni o'zi taxmin qiladi, murakkab jadvalda esa <code>scope</code> ekran o'quvchiga aniq yo'l ko'rsatadi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Jadvalni sodda saqlang</div><p>Juda murakkab birlashtirilgan jadvallar telefon ekranida ham, ekran o'quvchida ham qiyin o'qiladi. Imkon bo'lsa, katta jadvalni bir nechta oddiyroq jadvalga bo'ling.</p></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Jadval qismlari</p><div class=\"task-q\"><p>Birinchi qatorni <code>&lt;thead&gt;</code> ga, qolgan ikkitasini <code>&lt;tbody&gt;</code> ga o'rang.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th&gt;Ism&lt;/th&gt;&lt;th&gt;Yosh&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Vali&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;thead th&quot;, &quot;@soni&quot;, &quot;2&quot;], [&quot;tbody tr&quot;, &quot;@soni&quot;, &quot;2&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;thead&gt;\\n    &lt;tr&gt;&lt;th&gt;Ism&lt;/th&gt;&lt;th&gt;Yosh&lt;/th&gt;&lt;/tr&gt;\\n  &lt;/thead&gt;\\n  &lt;tbody&gt;\\n    &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;\\n    &lt;tr&gt;&lt;td&gt;Vali&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;/tr&gt;\\n  &lt;/tbody&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Birlashgan sarlavha</p><div class=\"task-q\"><p>Birinchi qatordagi \"Natijalar\" katagi ikkala ustunni egallasin (<code>colspan=\"2\"</code>), ortiqcha bo'sh katakni o'chiring.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th&gt;Natijalar&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Matematika&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;tr:first-child th&quot;, &quot;@attr:colspan&quot;, &quot;=2&quot;], [&quot;tr:first-child th&quot;, &quot;@soni&quot;, &quot;1&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;tr&gt;&lt;th colspan=\\&quot;2\\&quot;&gt;Natijalar&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Matematika&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Do&#x27;kon hisoboti</p><div class=\"task-q\"><p>Oylik hisobot jadvalini to'liq tuzilma bilan yasaymiz.</p><ol class=\"steps\"><li><p>Sarlavha qatorini <code>&lt;thead&gt;</code>, mahsulot qatorlarini <code>&lt;tbody&gt;</code>, \"Jami\" qatorini <code>&lt;tfoot&gt;</code> ga o'rang.</p></li><li><p>\"Jami\" katagi ikki ustunni egallasin (<code>colspan=\"2\"</code>).</p></li><li><p>Sarlavha kataklariga <code>scope=\"col\"</code> bering.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Dekabr hisoboti&lt;/caption&gt;\\n  &lt;tr&gt;&lt;th&gt;Mahsulot&lt;/th&gt;&lt;th&gt;Soni&lt;/th&gt;&lt;th&gt;Summa&lt;/th&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Daftar&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;250 000&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Ruchka&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;td&gt;200 000&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Jami&lt;/td&gt;&lt;td&gt;450 000&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;thead tr&quot;, &quot;@soni&quot;, &quot;1&quot;], [&quot;tbody tr&quot;, &quot;@soni&quot;, &quot;2&quot;], [&quot;tfoot tr&quot;, &quot;@soni&quot;, &quot;1&quot;]], [[&quot;tfoot td[colspan=\\&quot;2\\&quot;]&quot;, &quot;@matn&quot;, &quot;=Jami&quot;]], [[&quot;thead th[scope=\\&quot;col\\&quot;]&quot;, &quot;@soni&quot;, &quot;3&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;table border=\\&quot;1\\&quot;&gt;\\n  &lt;caption&gt;Dekabr hisoboti&lt;/caption&gt;\\n  &lt;thead&gt;\\n    &lt;tr&gt;&lt;th scope=\\&quot;col\\&quot;&gt;Mahsulot&lt;/th&gt;&lt;th scope=\\&quot;col\\&quot;&gt;Soni&lt;/th&gt;&lt;th scope=\\&quot;col\\&quot;&gt;Summa&lt;/th&gt;&lt;/tr&gt;\\n  &lt;/thead&gt;\\n  &lt;tbody&gt;\\n    &lt;tr&gt;&lt;td&gt;Daftar&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;250 000&lt;/td&gt;&lt;/tr&gt;\\n    &lt;tr&gt;&lt;td&gt;Ruchka&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;td&gt;200 000&lt;/td&gt;&lt;/tr&gt;\\n  &lt;/tbody&gt;\\n  &lt;tfoot&gt;\\n    &lt;tr&gt;&lt;td colspan=\\&quot;2\\&quot;&gt;Jami&lt;/td&gt;&lt;td&gt;450 000&lt;/td&gt;&lt;/tr&gt;\\n  &lt;/tfoot&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Table_accessibility\" target=\"_blank\" rel=\"noopener\">Table accessibility</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/thead\" target=\"_blank\" rel=\"noopener\">thead</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/td\" target=\"_blank\" rel=\"noopener\">td</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/th\" target=\"_blank\" rel=\"noopener\">th</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Jadvalning yakuniy (jami) qatori qaysi qismga yoziladi?</p>",
+   "options": [
+    "<code>&lt;tfoot&gt;</code>",
+    "<code>&lt;tbody&gt;</code>",
+    "<code>&lt;caption&gt;</code>",
+    "<code>&lt;thead&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>colspan=\"3\"</code> nima qiladi?</p>",
+   "options": [
+    "Ustun enini 3 baravar qiladi",
+    "Uchta katak yaratadi",
+    "Katak uchta qatorni egallaydi",
+    "Katak uchta ustunni egallaydi"
+   ]
+  },
+  {
+   "q": "<p>Katakni vertikal (pastga) cho'zish uchun qaysi atribut?</p>",
+   "options": [
+    "<code>scope</code>",
+    "<code>rowspan</code>",
+    "<code>height</code>",
+    "<code>colspan</code>"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;th scope=\"row\"&gt;</code> nimani bildiradi?</p>",
+   "options": [
+    "Bu qator yashirin",
+    "Bu katak butun ustunning sarlavhasi",
+    "Bu katak birlashtirilgan",
+    "Bu katak butun qatorning sarlavhasi"
+   ]
+  },
+  {
+   "q": "<p><code>rowspan=\"2\"</code> bo'lgan katakdan keyingi qatorda nima o'zgaradi?</p>",
+   "options": [
+    "Hech narsa",
+    "Qator yashirinadi",
+    "O'sha ustun uchun katak yozilmaydi",
+    "Qo'shimcha bo'sh katak qo'shish kerak"
+   ]
+  }
+ ],
+ "source": "13-jadvallar-kengaytma"
+}

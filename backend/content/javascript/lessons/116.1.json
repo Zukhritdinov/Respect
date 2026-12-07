@@ -1,0 +1,65 @@
+{
+ "id": "116.1",
+ "topic": 116,
+ "title": "Yuklanish hodisalari",
+ "html": "<p>Sahifa bir zumda paydo bo'lmaydi: avval HTML o'qiladi, keyin rasmlar, stillar yuklanadi. JavaScript qaysi bosqichda ishlashini bilish kerak — element hali <b>yo'q</b> bo'lsa, uni topib bo'lmaydi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Restoran ochilishi: avval stol-stullar qo'yiladi (DOM tayyor), keyin taomlar keladi (rasmlar). Mijozni o'tqazish uchun stollar yetarli — taomni kutish shart emas.</div>\n<table><thead><tr><th>Hodisa</th><th>Qachon</th></tr></thead><tbody><tr><td><code>DOMContentLoaded</code> (document)</td><td>HTML o'qib bo'lindi, DOM tayyor. Rasmlar hali bo'lmasligi mumkin</td></tr><tr><td><code>load</code> (window)</td><td>Rasm va stillar bilan hammasi yuklandi</td></tr><tr><td><code>beforeunload</code> (window)</td><td>Chiqib ketmoqda — saqlanmaganini so'rash mumkin</td></tr><tr><td><code>visibilitychange</code> (document)</td><td>Boshqa oynaga o'tdi yoki qaytdi</td></tr></tbody></table>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;salom&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"skript:\"</span>, <span class=\"t\">document</span>.readyState, <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"p\"</span>).length);\n\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"readystatechange\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"holat:\"</span>, <span class=\"t\">document</span>.readyState));\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"DOMContentLoaded\"</span>));\n<span class=\"t\">window</span>.addEventListener(<span class=\"s\">\"load\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"load\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"skript:\"</span>, <span class=\"t\">document</span>.readyState, <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"p\"</span>).length);</code></td><td>Skript ishlayotganda holat <code>loading</code> — HTML hali to'liq o'qilmagan. <code>&lt;p&gt;</code> esa skriptdan yuqorida turgani uchun topildi.</td></tr><tr><td>3</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"readystatechange\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"holat:\"</span>, <span class=\"t\">document</span>.readyState));</code></td><td><code>readyState</code> uch xil: <code>loading</code> → <code>interactive</code> (DOM tayyor) → <code>complete</code> (hammasi).</td></tr><tr><td>4</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"DOMContentLoaded\"</span>));</code></td><td>Amalda eng ko'p kerak bo'ladigani shu: DOM tayyor, endi elementlarni topsa bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">skript: loading 1\nholat: interactive\nDOMContentLoaded\nholat: complete\nload</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;salom&lt;/p&gt;&quot;, &quot;js&quot;: &quot;console.log(\\&quot;skript:\\&quot;, document.readyState, document.querySelectorAll(\\&quot;p\\&quot;).length);\\n\\ndocument.addEventListener(\\&quot;readystatechange\\&quot;, () =&gt; console.log(\\&quot;holat:\\&quot;, document.readyState));\\ndocument.addEventListener(\\&quot;DOMContentLoaded\\&quot;, () =&gt; console.log(\\&quot;DOMContentLoaded\\&quot;));\\nwindow.addEventListener(\\&quot;load\\&quot;, () =&gt; console.log(\\&quot;load\\&quot;));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Skript kechikib kelsa</h2>\n<p>Skript <code>DOMContentLoaded</code> dan <b>keyin</b> ishga tushsa, hodisani kutish foydasiz — u o'tib ketgan. Universal yordamchi:</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> tayyorBolganda(f) {\n  <span class=\"k\">if</span> (<span class=\"t\">document</span>.readyState === <span class=\"s\">\"loading\"</span>) <span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, f);\n  <span class=\"k\">else</span> f();\n}\n\ntayyorBolganda(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"1: holat\"</span>, <span class=\"t\">document</span>.readyState));\n<span class=\"t\">window</span>.addEventListener(<span class=\"s\">\"load\"</span>, () =&gt; {\n  tayyorBolganda(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"2: holat\"</span>, <span class=\"t\">document</span>.readyState));\n});</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> (<span class=\"t\">document</span>.readyState === <span class=\"s\">\"loading\"</span>) <span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, f);</code></td><td>Hali yuklanyapti — kutamiz.</td></tr><tr><td>3</td><td><code><span class=\"k\">else</span> f();</code></td><td>Allaqachon tayyor — darrov bajaramiz. Busiz ikkinchi funksiya hech qachon ishlamasdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1: holat interactive\n2: holat complete</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;function tayyorBolganda(f) {\\n  if (document.readyState === \\&quot;loading\\&quot;) document.addEventListener(\\&quot;DOMContentLoaded\\&quot;, f);\\n  else f();\\n}\\n\\ntayyorBolganda(() =&gt; console.log(\\&quot;1: holat\\&quot;, document.readyState));\\nwindow.addEventListener(\\&quot;load\\&quot;, () =&gt; {\\n  tayyorBolganda(() =&gt; console.log(\\&quot;2: holat\\&quot;, document.readyState));\\n});&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Chiqishdan oldin va ko'rinmay qolganda</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> saqlanmagan = <span class=\"k\">true</span>;\n\n<span class=\"t\">window</span>.addEventListener(<span class=\"s\">\"beforeunload\"</span>, (e) =&gt; {\n  <span class=\"k\">if</span> (saqlanmagan) e.preventDefault();\n});\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"visibilitychange\"</span>, () =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"ko'rinish:\"</span>, <span class=\"t\">document</span>.visibilityState);\n  <span class=\"k\">if</span> (<span class=\"t\">document</span>.hidden) <span class=\"t\">navigator</span>.sendBeacon(<span class=\"s\">\"/api/aks\"</span>, <span class=\"s\">\"vaqt=42\"</span>);\n});\n\n<span class=\"k\">const</span> h = <span class=\"k\">new</span> <span class=\"t\">Event</span>(<span class=\"s\">\"beforeunload\"</span>, { cancelable: <span class=\"k\">true</span> });\n<span class=\"t\">window</span>.dispatchEvent(h);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"so'raladimi:\"</span>, h.defaultPrevented, <span class=\"s\">\"| hozir:\"</span>, <span class=\"t\">document</span>.visibilityState);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">if</span> (saqlanmagan) e.preventDefault();</code></td><td>Brauzer \"Saytdan chiqasizmi?\" deb so'raydi. Matnni o'zgartirib bo'lmaydi — firibgarlikdan himoya.</td></tr><tr><td>8</td><td><code><span class=\"k\">if</span> (<span class=\"t\">document</span>.hidden) <span class=\"t\">navigator</span>.sendBeacon(<span class=\"s\">\"/api/aks\"</span>, <span class=\"s\">\"vaqt=42\"</span>);</code></td><td><code>sendBeacon</code> — sahifa yopilayotganda ham yetib boradigan so'rov. Statistikani <code>beforeunload</code> da emas, aynan shu yerda yuborish ishonchli: telefonda ilova shunchaki yopib qo'yiladi.</td></tr><tr><td>11</td><td><code><span class=\"k\">const</span> h = <span class=\"k\">new</span> <span class=\"t\">Event</span>(<span class=\"s\">\"beforeunload\"</span>, { cancelable: <span class=\"k\">true</span> });</code></td><td>Hodisani taqlid qilib tekshiramiz: standart harakat bekor qilindi, demak oyna chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">so'raladimi: true | hozir: visible</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>DOMContentLoaded</code> — DOM tayyor; <code>load</code> — hammasi yuklandi.</li><li><code>readyState</code>: loading, interactive, complete.</li><li>Kechikkan skript uchun <code>readyState</code> ni tekshiring.</li><li><code>beforeunload</code> — saqlanmagan ma'lumot; <code>visibilitychange</code> + <code>sendBeacon</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "DOM tayyor bo'lganda chiqadigan hodisa?"
+  },
+  {
+   "q": "Yuklanish holati qaysi xossada?"
+  },
+  {
+   "q": "Sahifa yopilayotganda ham yetib boradigan so'rov metodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rasmlarni ham kutadigan hodisa?",
+   "options": [
+    "DOMContentLoaded",
+    "ready",
+    "beforeunload",
+    "load"
+   ]
+  },
+  {
+   "q": "<code>readyState</code> <code>interactive</code>?",
+   "options": [
+    "Yopilyapti",
+    "Hali yuklanyapti",
+    "DOM tayyor",
+    "Rasmlar tayyor"
+   ]
+  },
+  {
+   "q": "DOMContentLoaded'dan keyin qo'shilgan ishlovchi?",
+   "options": [
+    "Darrov ishlaydi",
+    "Ikki marta",
+    "Ishlamaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>beforeunload</code> matnini o'zgartirish?",
+   "options": [
+    "returnValue bilan",
+    "Mumkin emas",
+    "alert bilan",
+    "CSS bilan"
+   ]
+  },
+  {
+   "q": "Boshqa oynaga o'tganini bilish?",
+   "options": [
+    "unload",
+    "blur",
+    "scroll",
+    "visibilitychange"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "128.1",
+ "topic": 128,
+ "title": "CSS bilan jonlantirish",
+ "html": "<p>Oddiy harakat uchun JavaScript kerak emas: CSS'ga \"o'zgarsang, <b>silliq</b> o'zgar\" deymiz, JavaScript esa faqat klassni almashtiradi. Brauzer buni alohida oqimda, qotmasdan bajaradi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Chiroq kaliti: siz faqat bosasiz. Chiroq sekin yonishini lampaning o'zi biladi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  #quti { width: 80px; height: 80px; background: teal; transition: opacity 0.2s, transform 0.3s ease-out; }\n  #quti.yashirin { opacity: 0; transform: translateX(100px); }\n&lt;/style&gt;\n&lt;div id=\"quti\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#quti\"</span>);\n\nquti.addEventListener(<span class=\"s\">\"transitionend\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"tugadi:\"</span>, e.propertyName, e.elapsedTime, <span class=\"s\">\"s\"</span>);\n});\n\n<span class=\"t\">console</span>.log(getComputedStyle(quti).opacity);\nquti.classList.add(<span class=\"s\">\"yashirin\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"klass qo'shildi, hozircha:\"</span>, getComputedStyle(quti).opacity);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>quti.addEventListener(<span class=\"s\">\"transitionend\"</span>, (e) =&gt; {</code></td><td>Har xossa tugaganda bittadan hodisa: shaffoflik va siljish — ikkita.</td></tr><tr><td>8</td><td><code>quti.classList.add(<span class=\"s\">\"yashirin\"</span>);</code></td><td>JavaScript faqat <b>holatni</b> almashtiradi, qanday o'zgarishini CSS biladi.</td></tr><tr><td>9</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"klass qo'shildi, hozircha:\"</span>, getComputedStyle(quti).opacity);</code></td><td>Klass qo'shilgan zahoti qiymat hali eski: o'zgarish endi boshlanyapti.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\nklass qo'shildi, hozircha: 1\ntugadi: opacity 0.2 s\ntugadi: transform 0.3 s</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  #quti { width: 80px; height: 80px; background: teal; transition: opacity 0.2s, transform 0.3s ease-out; }\\n  #quti.yashirin { opacity: 0; transform: translateX(100px); }\\n&lt;/style&gt;\\n&lt;div id=\\&quot;quti\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const quti = document.querySelector(\\&quot;#quti\\&quot;);\\n\\nquti.addEventListener(\\&quot;transitionend\\&quot;, (e) =&gt; {\\n  console.log(\\&quot;tugadi:\\&quot;, e.propertyName, e.elapsedTime, \\&quot;s\\&quot;);\\n});\\n\\nconsole.log(getComputedStyle(quti).opacity);\\nquti.classList.add(\\&quot;yashirin\\&quot;);\\nconsole.log(\\&quot;klass qo&#x27;shildi, hozircha:\\&quot;, getComputedStyle(quti).opacity);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>left</code>, <code>top</code>, <code>width</code>, <code>height</code> o'zgarsa, brauzer sahifani <b>qayta hisoblaydi</b> — qotadi. <code>transform</code> va <code>opacity</code> esa videokartada bajariladi. Iloji boricha faqat shu ikkitasini jonlantiring.</div>\n<h2>Nega klass birdan qo'shilsa, animatsiya bo'lmaydi?</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  .xabar { opacity: 0; transition: opacity 0.2s; }\n  .xabar.korin { opacity: 1; }\n&lt;/style&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> qosh(majburla) {\n  <span class=\"k\">const</span> d = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\n  d.className = <span class=\"s\">\"xabar\"</span>;\n  <span class=\"t\">document</span>.body.append(d);\n  <span class=\"k\">if</span> (majburla) <span class=\"k\">void</span> d.offsetWidth;\n  d.classList.add(<span class=\"s\">\"korin\"</span>);\n  <span class=\"k\">return</span> d.getAnimations().length;\n}\n<span class=\"t\">console</span>.log(<span class=\"s\">\"to'g'ridan:\"</span>, qosh(<span class=\"k\">false</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"majburlab:\"</span>, qosh(<span class=\"k\">true</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">if</span> (majburla) <span class=\"k\">void</span> d.offsetWidth;</code></td><td>Element endigina qo'shildi. Brauzer boshlang'ich holatini hisoblamagan bo'lsa, <b>nimadan</b> o'tishni bilmaydi. <code>offsetWidth</code> ni o'qish hisoblashga majbur qiladi.</td></tr><tr><td>7</td><td><code><span class=\"k\">return</span> d.getAnimations().length;</code></td><td>Nechta animatsiya ketyapti: birinchisida yo'q, ikkinchisida bor.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">to'g'ridan: 0\nmajburlab: 1</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;style&gt;\\n  .xabar { opacity: 0; transition: opacity 0.2s; }\\n  .xabar.korin { opacity: 1; }\\n&lt;/style&gt;&quot;, &quot;js&quot;: &quot;function qosh(majburla) {\\n  const d = document.createElement(\\&quot;div\\&quot;);\\n  d.className = \\&quot;xabar\\&quot;;\\n  document.body.append(d);\\n  if (majburla) void d.offsetWidth;\\n  d.classList.add(\\&quot;korin\\&quot;);\\n  return d.getAnimations().length;\\n}\\nconsole.log(\\&quot;to&#x27;g&#x27;ridan:\\&quot;, qosh(false));\\nconsole.log(\\&quot;majburlab:\\&quot;, qosh(true));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Zamonaviy CSS'da buning uchun <code>@starting-style</code> bor; element qo'shilganda boshlang'ich holatni CSS'ning o'zida yozasiz.</div>\n<h2>Web Animations API</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div style=\"width:50px;height:50px;background:orange\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"div\"</span>);\n\n<span class=\"k\">const</span> anim = el.animate(\n  [{ transform: <span class=\"s\">\"scale(1)\"</span> }, { transform: <span class=\"s\">\"scale(1.5)\"</span> }, { transform: <span class=\"s\">\"scale(1)\"</span> }],\n  { duration: 200, iterations: 2, easing: <span class=\"s\">\"ease-in-out\"</span> },\n);\n<span class=\"t\">console</span>.log(anim.playState, el.getAnimations().length);\n\nanim.finished.then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tugadi:\"</span>, anim.playState));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> anim = el.animate(</code></td><td>CSS'siz, koddan: kadrlar va sozlamalar.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(anim.playState, el.getAnimations().length);</code></td><td><code>anim.pause()</code>, <code>play()</code>, <code>reverse()</code>, <code>cancel()</code> — boshqarish mumkin.</td></tr><tr><td>9</td><td><code>anim.finished.then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tugadi:\"</span>, anim.playState));</code></td><td><code>finished</code> — promis: <code>await</code> bilan ketma-ket animatsiya qilish oson.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">running 1\ntugadi: finished</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div style=\\&quot;width:50px;height:50px;background:orange\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const el = document.querySelector(\\&quot;div\\&quot;);\\n\\nconst anim = el.animate(\\n  [{ transform: \\&quot;scale(1)\\&quot; }, { transform: \\&quot;scale(1.5)\\&quot; }, { transform: \\&quot;scale(1)\\&quot; }],\\n  { duration: 200, iterations: 2, easing: \\&quot;ease-in-out\\&quot; },\\n);\\nconsole.log(anim.playState, el.getAnimations().length);\\n\\nanim.finished.then(() =&gt; console.log(\\&quot;tugadi:\\&quot;, anim.playState));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Harakatdan bezovta bo'ladiganlar</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> kam = matchMedia(<span class=\"s\">\"(prefers-reduced-motion: reduce)\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"harakatni kamaytirish so'ralganmi:\"</span>, kam.matches);\n\n<span class=\"k\">function</span> davomiylik(ms) {\n  <span class=\"k\">return</span> kam.matches ? 0 : ms;\n}\n<span class=\"t\">console</span>.log(davomiylik(300));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> kam = matchMedia(<span class=\"s\">\"(prefers-reduced-motion: reduce)\"</span>);</code></td><td>Ba'zi odamlarning katta harakatdan boshi aylanadi va tizim sozlamasida buni belgilaydi. Hurmat qiling.</td></tr><tr><td>5</td><td><code><span class=\"k\">return</span> kam.matches ? 0 : ms;</code></td><td>Bunday foydalanuvchiga natijani darrov ko'rsatamiz. CSS'da ham xuddi shu <code>@media</code> bor.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">harakatni kamaytirish so'ralganmi: false\n300</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;const kam = matchMedia(\\&quot;(prefers-reduced-motion: reduce)\\&quot;);\\nconsole.log(\\&quot;harakatni kamaytirish so&#x27;ralganmi:\\&quot;, kam.matches);\\n\\nfunction davomiylik(ms) {\\n  return kam.matches ? 0 : ms;\\n}\\nconsole.log(davomiylik(300));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Holatni JS (klass), ko'rinishni CSS (<code>transition</code>) boshqaradi.</li><li><code>transform</code> va <code>opacity</code> — eng tez.</li><li>Yangi element: avval hisoblatish (<code>offsetWidth</code>) yoki <code>@starting-style</code>.</li><li><code>el.animate()</code> + <code>finished</code>; <code>prefers-reduced-motion</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "O'tish tugaganda chiqadigan hodisa?"
+  },
+  {
+   "q": "Koddan animatsiya qiluvchi metod?"
+  },
+  {
+   "q": "Eng tez jonlanadigan ikki xossa: opacity va ____"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>transform</code>, <code>left</code> emas?",
+   "options": [
+    "Qayta hisoblash yo'q",
+    "Qisqa",
+    "Chiroyli",
+    "left ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>transitionend</code> necha marta?",
+   "options": [
+    "Har xossaga",
+    "Ikki marta doim",
+    "Hech qachon",
+    "Bir marta"
+   ]
+  },
+  {
+   "q": "<code>anim.finished</code>?",
+   "options": [
+    "Hodisa",
+    "Promis",
+    "Funksiya",
+    "true/false"
+   ]
+  },
+  {
+   "q": "Yangi elementda o'tish bo'lmasligi sababi?",
+   "options": [
+    "Sekin internet",
+    "Xato CSS",
+    "Boshlang'ich holat hisoblanmagan",
+    "Kesh"
+   ]
+  },
+  {
+   "q": "<code>prefers-reduced-motion</code>?",
+   "options": [
+    "Sekin kompyuter",
+    "Batareya",
+    "Til",
+    "Harakatni kamaytirish istagi"
+   ]
+  },
+  {
+   "q": "Oddiy harakatga nima kerak?",
+   "options": [
+    "CSS transition",
+    "setInterval",
+    "Canvas",
+    "Worker"
+   ]
+  }
+ ]
+}

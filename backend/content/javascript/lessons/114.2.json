@@ -1,0 +1,65 @@
+{
+ "id": "114.2",
+ "topic": 114,
+ "title": "input, change va debounce",
+ "html": "<table><thead><tr><th>Hodisa</th><th>Qachon</th></tr></thead><tbody><tr><td><code>input</code></td><td>Har o'zgarishda: yozish, qo'yish, ovoz</td></tr><tr><td><code>change</code></td><td>O'zgarish <b>tugagach</b>: matnda fokus ketganda, katak/tanlovda darrov</td></tr><tr><td><code>cut</code>, <code>copy</code>, <code>paste</code></td><td>Bufer bilan ishlaganda</td></tr></tbody></table>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;input&gt;\n&lt;select&gt;&lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;/select&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> m = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"input\"</span>);\n<span class=\"k\">const</span> s = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"select\"</span>);\nm.addEventListener(<span class=\"s\">\"input\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"input:\"</span>, m.value));\nm.addEventListener(<span class=\"s\">\"change\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"change:\"</span>, m.value));\ns.addEventListener(<span class=\"s\">\"change\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tanlandi:\"</span>, s.value));\n\nm.focus();\n<span class=\"t\">document</span>.execCommand(<span class=\"s\">\"insertText\"</span>, <span class=\"k\">false</span>, <span class=\"s\">\"a\"</span>);\n<span class=\"t\">document</span>.execCommand(<span class=\"s\">\"insertText\"</span>, <span class=\"k\">false</span>, <span class=\"s\">\"b\"</span>);\nm.blur();\ns.value = <span class=\"s\">\"2\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"s\">\"koddan o'zgartirdik — hodisa chiqmadi\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>m.addEventListener(<span class=\"s\">\"input\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"input:\"</span>, m.value));</code></td><td>Har belgida ishladi: \"a\", keyin \"ab\".</td></tr><tr><td>4</td><td><code>m.addEventListener(<span class=\"s\">\"change\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"change:\"</span>, m.value));</code></td><td>Faqat fokus ketganda, bir marta.</td></tr><tr><td>8</td><td><code><span class=\"t\">document</span>.execCommand(<span class=\"s\">\"insertText\"</span>, <span class=\"k\">false</span>, <span class=\"s\">\"a\"</span>);</code></td><td>Sinov uchun klaviaturadan yozishni taqlid qilamiz.</td></tr><tr><td>11</td><td><code>s.value = <span class=\"s\">\"2\"</span>;</code></td><td>Koddan <code>value</code> o'zgartirilsa, <code>input</code>/<code>change</code> <b>chiqmaydi</b>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">input: a\ninput: ab\nchange: ab\nkoddan o'zgartirdik — hodisa chiqmadi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input&gt;\\n&lt;select&gt;&lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;/select&gt;&quot;, &quot;js&quot;: &quot;const m = document.querySelector(\\&quot;input\\&quot;);\\nconst s = document.querySelector(\\&quot;select\\&quot;);\\nm.addEventListener(\\&quot;input\\&quot;, () =&gt; console.log(\\&quot;input:\\&quot;, m.value));\\nm.addEventListener(\\&quot;change\\&quot;, () =&gt; console.log(\\&quot;change:\\&quot;, m.value));\\ns.addEventListener(\\&quot;change\\&quot;, () =&gt; console.log(\\&quot;tanlandi:\\&quot;, s.value));\\n\\nm.focus();\\ndocument.execCommand(\\&quot;insertText\\&quot;, false, \\&quot;a\\&quot;);\\ndocument.execCommand(\\&quot;insertText\\&quot;, false, \\&quot;b\\&quot;);\\nm.blur();\\ns.value = \\&quot;2\\&quot;;\\nconsole.log(\\&quot;koddan o&#x27;zgartirdik — hodisa chiqmadi\\&quot;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Debounce — tinchigach bajarish</h2>\n<p>Qidiruvda har harfda serverga so'rov yuborish shart emas. Foydalanuvchi yozishdan <b>to'xtagach</b> yuboramiz:</p>\n<pre><span class=\"k\">function</span> tinchigach(f, ms) {\n  <span class=\"k\">let</span> taymer;\n  <span class=\"k\">return</span> (...a) =&gt; {\n    <span class=\"t\">clearTimeout</span>(taymer);\n    taymer = <span class=\"t\">setTimeout</span>(() =&gt; f(...a), ms);\n  };\n}\n\n<span class=\"k\">const</span> qidir = tinchigach((s) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"so'rov:\"</span>, s), 50);\n<span class=\"k\">for</span> (<span class=\"k\">const</span> s <span class=\"k\">of</span> [<span class=\"s\">\"n\"</span>, <span class=\"s\">\"no\"</span>, <span class=\"s\">\"non\"</span>]) qidir(s);\n<span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r, 100));\nqidir(<span class=\"s\">\"sut\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">clearTimeout</span>(taymer);</code></td><td>Yangi harf keldi — oldingi reja bekor.</td></tr><tr><td>9</td><td><code><span class=\"k\">const</span> qidir = tinchigach((s) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"so'rov:\"</span>, s), 50);</code></td><td>Uch harfga bitta so'rov: oxirgisi.</td></tr><tr><td>12</td><td><code>qidir(<span class=\"s\">\"sut\"</span>);</code></td><td>50 ms dan keyin ikkinchi so'rov ketdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">so'rov: non\nso'rov: sut</pre></details>\n<h2>Qo'yilgan matnni tozalash</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;input inputmode=\"numeric\"&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> karta = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"input\"</span>);\n\nkarta.addEventListener(<span class=\"s\">\"input\"</span>, () =&gt; {\n  <span class=\"k\">const</span> raqamlar = karta.value.replace(<span class=\"s\">/\\D/g</span>, <span class=\"s\">\"\"</span>).slice(0, 16);\n  karta.value = raqamlar.replace(<span class=\"s\">/(\\d{4})(?=\\d)/g</span>, <span class=\"s\">\"$1 \"</span>);\n});\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> matn <span class=\"k\">of</span> [<span class=\"s\">\"8600abc1234\"</span>, <span class=\"s\">\"8600-1234-5678-9012-99\"</span>]) {\n  karta.value = matn;\n  karta.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">Event</span>(<span class=\"s\">\"input\"</span>));\n  <span class=\"t\">console</span>.log(karta.value);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> raqamlar = karta.value.replace(<span class=\"s\">/\\D/g</span>, <span class=\"s\">\"\"</span>).slice(0, 16);</code></td><td>Raqam bo'lmaganlarni olib tashlaymiz (regex — 136-mavzu).</td></tr><tr><td>5</td><td><code>karta.value = raqamlar.replace(<span class=\"s\">/(\\d{4})(?=\\d)/g</span>, <span class=\"s\">\"$1 \"</span>);</code></td><td>Har to'rtta raqamdan keyin bo'sh joy.</td></tr><tr><td>10</td><td><code>karta.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">Event</span>(<span class=\"s\">\"input\"</span>));</code></td><td>Qo'yish (paste) ham <code>input</code> chiqaradi — alohida <code>paste</code> ishlovchisi kerak bo'lmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8600 1234\n8600 1234 5678 9012</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input inputmode=\\&quot;numeric\\&quot;&gt;&quot;, &quot;js&quot;: &quot;const karta = document.querySelector(\\&quot;input\\&quot;);\\n\\nkarta.addEventListener(\\&quot;input\\&quot;, () =&gt; {\\n  const raqamlar = karta.value.replace(/\\\\D/g, \\&quot;\\&quot;).slice(0, 16);\\n  karta.value = raqamlar.replace(/(\\\\d{4})(?=\\\\d)/g, \\&quot;$1 \\&quot;);\\n});\\n\\nfor (const matn of [\\&quot;8600abc1234\\&quot;, \\&quot;8600-1234-5678-9012-99\\&quot;]) {\\n  karta.value = matn;\\n  karta.dispatchEvent(new Event(\\&quot;input\\&quot;));\\n  console.log(karta.value);\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>input</code> — har o'zgarish, <code>change</code> — tugagach.</li><li>Koddan o'zgartirish hodisa chiqarmaydi.</li><li>Debounce — tinchigach bir marta.</li><li>Tozalashni <code>input</code> da qiling.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Har o'zgarishda chiqadigan hodisa?"
+  },
+  {
+   "q": "Tinchigach bajarish usulining inglizcha nomi?"
+  },
+  {
+   "q": "Oldingi taymerni bekor qiluvchi funksiya?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Matn maydonida <code>change</code>?",
+   "options": [
+    "Yuklanganda",
+    "Fokus ketganda",
+    "Har harfda",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>el.value = \"x\"</code> input chiqaradimi?",
+   "options": [
+    "Ba'zan",
+    "change chiqadi",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Debounce 3 harf, tez yozildi?",
+   "options": [
+    "0",
+    "2",
+    "3 so'rov",
+    "1 so'rov"
+   ]
+  },
+  {
+   "q": "Qo'yilgan matn qaysi hodisada ham keladi?",
+   "options": [
+    "input",
+    "keydown",
+    "click",
+    "blur"
+   ]
+  },
+  {
+   "q": "Qidiruvda qaysi biri?",
+   "options": [
+    "Throttle",
+    "Debounce",
+    "setInterval",
+    "Ikkalasi ham emas"
+   ]
+  }
+ ]
+}

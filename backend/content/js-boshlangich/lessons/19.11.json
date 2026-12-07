@@ -1,0 +1,56 @@
+{
+ "id": "19.11",
+ "topic": 19,
+ "title": "Oyning oxirgi kunini topish",
+ "html": "<div class=\"theory\"><p>Usul: keyingi oyning <b>0-kuni</b> — bu joriy oyning oxirgi kuni: <code>new Date(yil, oy + 1, 0).getDate()</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Fevral necha kun?</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"k\">new</span> Date(<span class=\"n\">2024</span>, <span class=\"n\">2</span>, <span class=\"n\">0</span>).getDate());   <span class=\"c\">// 29 — 2024 kabisa</span>\nconsole.log(<span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">2</span>, <span class=\"n\">0</span>).getDate());   <span class=\"c\">// 28</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(new Date(2024, 2, 0).getDate());   // 29 — 2024 kabisa\\nconsole.log(new Date(2025, 2, 0).getDate());   // 28&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Joriy oyda necha kun borligini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\nconsole.log(<span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth() + <span class=\"n\">1</span>, <span class=\"n\">0</span>).getDate());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nconsole.log(new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate());&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Oyning oxirgi kunini topish usuli?",
+   "options": [
+    "<code>new Date(yil, oy + 1, 0).getDate()</code>",
+    "<code>new Date(yil, oy, 31)</code>",
+    "<code>getDate() - 1</code>",
+    "<code>date.lastDay()</code>"
+   ]
+  },
+  {
+   "q": "<code>new Date(2024, 2, 0).getDate()</code>?",
+   "options": [
+    "29",
+    "30",
+    "28",
+    "31"
+   ]
+  },
+  {
+   "q": "<code>new Date(2025, 2, 0).getDate()</code>?",
+   "options": [
+    "29",
+    "28",
+    "0",
+    "31"
+   ]
+  },
+  {
+   "q": "<code>new Date(2025, 1, 0).getDate()</code> (yanvar oxiri)?",
+   "options": [
+    "30",
+    "31",
+    "1",
+    "28"
+   ]
+  },
+  {
+   "q": "Bu usulning afzalligi?",
+   "options": [
+    "Har oy uchun kunlarni yodlash shart emas",
+    "Xato bermaydi",
+    "Tezroq",
+    "Faqat fevralda ishlaydi"
+   ]
+  }
+ ],
+ "source_n": 323
+}

@@ -1,0 +1,56 @@
+{
+ "id": "3.16",
+ "topic": 3,
+ "title": "delete operatori",
+ "html": "<div class=\"theory\"><p><code>delete obj.key</code> obyektdan elementni <b>butunlay</b> o'chiradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Elementni o'chirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>};\ndelete obj.b;\nconsole.log(obj);          <span class=\"c\">// {\"a\":1,\"c\":3}</span>\nconsole.log(<span class=\"s\">'b'</span> <span class=\"k\">in</span> obj);   <span class=\"c\">// false</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3};\\ndelete obj.b;\\nconsole.log(obj);          // {\\&quot;a\\&quot;:1,\\&quot;c\\&quot;:3}\\nconsole.log(&#x27;b&#x27; in obj);   // false&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>delete obj.b</code> nima qiladi?",
+   "options": [
+    "b ga undefined yozadi xolos",
+    "Xato beradi",
+    "Obyektni o'chiradi",
+    "b elementini obyektdan butunlay o'chiradi"
+   ]
+  },
+  {
+   "q": "<code>let o = {a: 1, b: 2}; delete o.b; 'b' in o</code> natijasi?",
+   "options": [
+    "2",
+    "false",
+    "true",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Yuqoridagi koddan keyin o?",
+   "options": [
+    "{}",
+    "{a: 1, b: undefined}",
+    "{a: 1}",
+    "{b: 2}"
+   ]
+  },
+  {
+   "q": "<code>let o = {x: 1}; delete o.x; Object.keys(o).length</code> natijasi?",
+   "options": [
+    "Xato",
+    "undefined",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "q": "Massivdan farqli, obyektda delete qanday ishlaydi?",
+   "options": [
+    "Hamma elementni o'chiradi",
+    "Elementni to'liq o'chiradi, bo'sh joy muammosi yo'q",
+    "Xuddi massivdagidek teshik qoldiradi",
+    "Ishlamaydi"
+   ]
+  }
+ ],
+ "source_n": 94
+}

@@ -1,0 +1,56 @@
+{
+ "id": "21.7",
+ "topic": 21,
+ "title": "data-atributlarga metodlar orqali murojaat",
+ "html": "<div class=\"theory\">\n<p>data-atributlarni <code>getAttribute</code>, <code>setAttribute</code> kabi metodlar bilan ham o'qish va yozish mumkin. Bu holda atribut nomi <b>to'liq</b> yoziladi: <code>data-</code> qo'shimchasi bilan va defislar bilan (camelCase emas).</p>\n<table class=\"tbl\">\n  <tr><th>dataset orqali</th><th>metod orqali</th></tr>\n  <tr><td><code>elem.dataset.num</code></td><td><code>elem.getAttribute('data-num')</code></td></tr>\n  <tr><td><code>elem.dataset.myNum</code></td><td><code>elem.getAttribute('data-my-num')</code></td></tr>\n</table></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. getAttribute bilan data-atributni o'qish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">data-num</span>=<span class=\"s\">\"1000\"</span> <span class=\"t\">data-my-num</span>=<span class=\"s\">\"2000\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nconsole.log(elem.getAttribute(<span class=\"s\">'data-num'</span>));    <span class=\"c\">// '1000'</span>\nconsole.log(elem.getAttribute(<span class=\"s\">'data-my-num'</span>)); <span class=\"c\">// '2000' — to'liq nom, defis bilan</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; data-num=\\&quot;1000\\&quot; data-my-num=\\&quot;2000\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nconsole.log(elem.getAttribute(&#x27;data-num&#x27;));    // &#x27;1000&#x27;\\nconsole.log(elem.getAttribute(&#x27;data-my-num&#x27;)); // &#x27;2000&#x27; — to&#x27;liq nom, defis bilan&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Abzatslar berilgan. Ularni sikl bilan aylanib chiqib, har birining <code>data-num</code> atributiga tartib raqamini yozing. <code>setAttribute</code> metodidan foydalaning.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>bir<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>ikki<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>uch<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.querySelectorAll(<span class=\"s\">'p'</span>);\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; elems.length; i++) {\n  elems[i].setAttribute(<span class=\"s\">'data-num'</span>, i + <span class=\"n\">1</span>); <span class=\"c\">// to'liq nom: 'data-num'</span>\n  console.log(elems[i].outerHTML);          <span class=\"c\">// tekshiramiz: &lt;p data-num=\"1\"&gt;bir&lt;/p&gt; ...</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;bir&lt;/p&gt;\\n&lt;p&gt;ikki&lt;/p&gt;\\n&lt;p&gt;uch&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elems = document.querySelectorAll(&#x27;p&#x27;);\\n\\nfor (let i = 0; i &lt; elems.length; i++) {\\n  elems[i].setAttribute(&#x27;data-num&#x27;, i + 1); // to&#x27;liq nom: &#x27;data-num&#x27;\\n  console.log(elems[i].outerHTML);          // tekshiramiz: &lt;p data-num=\\&quot;1\\&quot;&gt;bir&lt;/p&gt; ...\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "data-atributni getAttribute bilan o'qish?",
+   "options": [
+    "<code>elem.getAttribute('dataset.num')</code>",
+    "<code>elem.getAttribute('num')</code>",
+    "<code>elem.getAttribute('data-num')</code>",
+    "Iloji yo'q"
+   ]
+  },
+  {
+   "q": "<code>data-my-num</code> getAttribute bilan?",
+   "options": [
+    "<code>getAttribute('data-my-num')</code>",
+    "<code>getAttribute('data-myNum')</code>",
+    "<code>getAttribute('myNum')</code>",
+    "<code>getAttribute('my-num')</code>"
+   ]
+  },
+  {
+   "q": "dataset va getAttribute natijasi bir xilmi?",
+   "options": [
+    "getAttribute obyekt beradi",
+    "dataset son beradi",
+    "Yo'q",
+    "Ha, bir xil satr"
+   ]
+  },
+  {
+   "q": "data-atributga setAttribute bilan yozish?",
+   "options": [
+    "<code>elem.setAttribute('num', 5)</code>",
+    "<code>elem.dataset('num', 5)</code>",
+    "Iloji yo'q",
+    "<code>elem.setAttribute('data-num', 5)</code>"
+   ]
+  },
+  {
+   "q": "Metodlarda camelCase ishlatiladimi?",
+   "options": [
+    "Faqat setAttribute da",
+    "Faqat getAttribute da",
+    "Yo'q, HTML dagi nom",
+    "Ha"
+   ]
+  }
+ ],
+ "source_n": 373
+}

@@ -1,0 +1,86 @@
+{
+ "id": "3.4",
+ "topic": 3,
+ "title": "in, is, bitwise va ustuvorlik",
+ "html": "<h2>in va not in — \"ichida bormi?\"</h2>\n<pre>gap = <span class=\"s\">\"Python juda qiziq\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"juda\"</span> <span class=\"k\">in</span> gap)\n<span class=\"t\">print</span>(<span class=\"s\">\"Java\"</span> <span class=\"k\">in</span> gap)\n<span class=\"t\">print</span>(<span class=\"s\">\"x\"</span> <span class=\"k\">not</span> <span class=\"k\">in</span> gap)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"juda\"</span> <span class=\"k\">in</span> gap)</code></td><td>\"juda\" degan bo'lak shu matn ichida bormi? Ha.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"x\"</span> <span class=\"k\">not</span> <span class=\"k\">in</span> gap)</code></td><td><code>not in</code> — teskari savol: \"ichida yo'qmi?\". \"x\" harfi yo'q, demak <code>True</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse\nTrue</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>in</code> ro'yxatlar, lug'atlar va boshqa to'plamlarda ham ishlaydi — keyingi mavzularda tez-tez ishlatamiz.</div>\n<h2>is va == farqi</h2>\n<p><code>==</code> — <b>qiymatlar</b> tengmi? <code>is</code> — bu <b>aynan bitta obyekt</b>mi? 2.1-darsdagi modelni eslang: nomlar obyektlarni ko'rsatadi. Ikki nom bir xil qiymatli ikki <b>alohida</b> obyektni ko'rsatishi ham, <b>bitta</b> obyektni ko'rsatishi ham mumkin.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Ikki bir xil telefon — <code>==</code> (bir xil), lekin ular ikki alohida telefon. Bitta telefonning o'zi — <code>is</code>.</div>\n<pre>a = [1, 2, 3]\nb = [1, 2, 3]\nc = a\n<span class=\"t\">print</span>(a == b)\n<span class=\"t\">print</span>(a <span class=\"k\">is</span> b)\n<span class=\"t\">print</span>(a <span class=\"k\">is</span> c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = [1, 2, 3]</code></td><td><code>[1, 2, 3]</code> — ro'yxat (8-mavzuda batafsil). Bu yerda u alohida obyekt yaratilishini ko'rsatish uchun.</td></tr><tr><td>2</td><td><code>b = [1, 2, 3]</code></td><td>Xuddi shunday qiymatli, lekin <b>yangi</b>, alohida yaratilgan ro'yxat.</td></tr><tr><td>3</td><td><code>c = a</code></td><td><code>c</code> yangi ro'yxat emas — <code>a</code> ko'rsatayotgan obyektning ikkinchi nomi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(a <span class=\"k\">is</span> b)</code></td><td>Qiymatlari teng, lekin ular ikki alohida obyekt — <code>False</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse\nTrue</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Sonlar va matnlarni <code>is</code> bilan solishtirmang. Python tejamkorlik uchun kichik sonlar va ba'zi matnlarni xotirada <b>qayta ishlatadi</b>, shuning uchun <code>is</code> ba'zan <code>True</code>, ba'zan <code>False</code> beradi — natija Python'ning ichki qaroriga bog'liq. Qiymatlarni doim <code>==</code> bilan solishtiring, <code>is</code> ni esa deyarli faqat <code>None</code> uchun ishlating: <code>if x is None:</code>.</div>\n<pre>javob = <span class=\"k\">None</span>\n<span class=\"t\">print</span>(javob <span class=\"k\">is</span> <span class=\"k\">None</span>)\n<span class=\"t\">print</span>(javob <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(javob <span class=\"k\">is</span> <span class=\"k\">None</span>)</code></td><td><code>None</code> — butun dasturda yagona obyekt, shuning uchun uni <code>is</code> bilan tekshirish to'g'ri va ishonchli.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(javob <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>)</code></td><td>Teskari savol — <code>is not</code>: \"bu None emasmi?\". Javob bor-yo'qligini tekshirishda ko'p ishlatiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse</pre></details>\n<h2>Bitwise operatorlar (qisqacha)</h2>\n<p>Bu operatorlar sonlarning <b>ikkilik (bit)</b> ko'rinishi ustida ishlaydi. Boshlang'ich dasturlarda kam kerak bo'ladi, lekin ularni uchratganda tanib olishingiz uchun qisqacha ko'rib chiqamiz. <code>bin()</code> sonning ikkilik ko'rinishini ko'rsatadi: <code>bin(5)</code> → <code>'0b101'</code>.</p>\n<table><thead><tr><th>Operator</th><th>Nomi</th><th>Misol (5 = 101, 3 = 011)</th><th>Natija</th></tr></thead><tbody><tr><td><code>&amp;</code></td><td>VA (AND)</td><td><code>5 &amp; 3</code></td><td><code>1</code> (001)</td></tr><tr><td><code>|</code></td><td>YOKI (OR)</td><td><code>5 | 3</code></td><td><code>7</code> (111)</td></tr><tr><td><code>^</code></td><td>Istisno YOKI (XOR)</td><td><code>5 ^ 3</code></td><td><code>6</code> (110)</td></tr><tr><td><code>~</code></td><td>Inkor (NOT)</td><td><code>~5</code></td><td><code>-6</code></td></tr><tr><td><code>&lt;&lt;</code></td><td>Chapga surish</td><td><code>5 &lt;&lt; 1</code></td><td><code>10</code></td></tr><tr><td><code>&gt;&gt;</code></td><td>O'ngga surish</td><td><code>5 &gt;&gt; 1</code></td><td><code>2</code></td></tr></tbody></table>\n<pre><span class=\"t\">print</span>(5 &amp; 3, 5 | 3, 5 ^ 3)\n<span class=\"t\">print</span>(~5)\n<span class=\"t\">print</span>(5 &lt;&lt; 1, 5 &gt;&gt; 1)\n<span class=\"t\">print</span>(<span class=\"t\">bin</span>(5))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(~5)</code></td><td><code>~x</code> har doim <code>-(x + 1)</code> ga teng — buni yodlab qo'yish oson.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(5 &lt;&lt; 1, 5 &gt;&gt; 1)</code></td><td>Chapga 1 bit surish — 2 ga ko'paytirish, o'ngga 1 bit — 2 ga butun bo'lish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 7 6\n-6\n10 2\n0b101</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>and</code> va <code>&amp;</code> ni adashtirmang. Shartlarni birlashtirishda doim <code>and</code>/<code>or</code> yozing: <code>yosh &gt; 12 and boy &gt; 140</code>.</div>\n<h2>Ustuvorlik — qaysi amal birinchi bajariladi?</h2>\n<p>Matematikadagidek: ko'paytirish qo'shishdan oldin bajariladi. Python'ning to'liq tartibi (yuqoridagisi — birinchi):</p>\n<table><thead><tr><th>Daraja</th><th>Operatorlar</th></tr></thead><tbody><tr><td>1</td><td><code>()</code> qavslar</td></tr><tr><td>2</td><td><code>**</code></td></tr><tr><td>3</td><td><code>-x</code> (unar minus), <code>~x</code></td></tr><tr><td>4</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td></tr><tr><td>5</td><td><code>+</code>, <code>-</code></td></tr><tr><td>6</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr><tr><td>7</td><td><code>&amp;</code></td></tr><tr><td>8</td><td><code>^</code></td></tr><tr><td>9</td><td><code>|</code></td></tr><tr><td>10</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>in</code>, <code>not in</code>, <code>is</code>, <code>is not</code></td></tr><tr><td>11</td><td><code>not</code></td></tr><tr><td>12</td><td><code>and</code></td></tr><tr><td>13</td><td><code>or</code></td></tr></tbody></table>\n<pre><span class=\"t\">print</span>(2 + 3 * 4)\n<span class=\"t\">print</span>((2 + 3) * 4)\n<span class=\"t\">print</span>(10 - 4 - 3)\n<span class=\"t\">print</span>(<span class=\"k\">True</span> <span class=\"k\">or</span> <span class=\"k\">False</span> <span class=\"k\">and</span> <span class=\"k\">False</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(2 + 3 * 4)</code></td><td>Avval <code>3 * 4 = 12</code>, keyin <code>2 + 12 = 14</code>.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>((2 + 3) * 4)</code></td><td>Qavs ichidagi birinchi: <code>5 * 4 = 20</code>.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(10 - 4 - 3)</code></td><td>Bir xil darajadagi operatorlar chapdan o'ngga bajariladi: <code>(10 − 4) − 3 = 3</code>. Faqat <code>**</code> bundan mustasno — u o'ngdan chapga.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"k\">True</span> <span class=\"k\">or</span> <span class=\"k\">False</span> <span class=\"k\">and</span> <span class=\"k\">False</span>)</code></td><td><code>and</code> <code>or</code> dan oldin: avval <code>False and False</code> = <code>False</code>, keyin <code>True or False</code> = <code>True</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">14\n20\n3\nTrue</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Jadvalni yodlash shart emas. Shubha bo'lsa — <b>qavs qo'ying</b>. Qavs kodni o'qiydigan odamga ham niyatingizni aniq ko'rsatadi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>in</code> / <code>not in</code> — ichida bor-yo'qligini tekshiradi.</li><li><code>==</code> — qiymat tengligi, <code>is</code> — aynan bitta obyekt; <code>is</code> ni deyarli faqat <code>None</code> uchun ishlating.</li><li>Python kichik sonlar va matnlarni qayta ishlatgani uchun ular bilan <code>is</code> ishonchsiz.</li><li>Bitwise: <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> — sonlarning bitlari ustida.</li><li>Ustuvorlik: <code>**</code> → <code>*</code> <code>/</code> → <code>+</code> <code>-</code> → taqqoslash → <code>not</code> → <code>and</code> → <code>or</code>; shubha bo'lsa — qavs.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"ol\" in \"olma\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(2 + 2 * 2)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(6 &amp; 3)</code>"
+  },
+  {
+   "q": "<code>x</code> ning <code>None</code> ekanini tekshiradigan ifodani yozing:"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"py\" in \"python\"</code> natijasi?",
+   "options": [
+    "py",
+    "False",
+    "True",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>x</code> None ekanini tekshirishning tavsiya etilgan usuli?",
+   "options": [
+    "<code>x is None</code>",
+    "<code>x = None</code>",
+    "<code>None in x</code>",
+    "<code>x == \"None\"</code>"
+   ]
+  },
+  {
+   "q": "<code>a = [1]; b = [1]</code>. <code>a is b</code> natijasi?",
+   "options": [
+    "Xato",
+    "False",
+    "[1]",
+    "True"
+   ]
+  },
+  {
+   "q": "Nima uchun sonlarni <code>is</code> bilan solishtirmaslik kerak?",
+   "options": [
+    "<code>is</code> faqat matnlar uchun",
+    "<code>is</code> sekin ishlaydi",
+    "Sintaksis xato",
+    "Python ba'zi sonlarni qayta ishlatadi, natija ishonchsiz"
+   ]
+  },
+  {
+   "q": "<code>3 + 2 * 5</code> natijasi?",
+   "options": [
+    "13",
+    "30",
+    "25",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>not True or True</code> natijasi?",
+   "options": [
+    "None",
+    "True",
+    "Xato",
+    "False"
+   ]
+  },
+  {
+   "q": "Shartlarni birlashtirish uchun qaysi biri to'g'ri?",
+   "options": [
+    "<code>and</code>",
+    "<code>+</code>",
+    "<code>&amp;</code>",
+    "<code>&amp;&amp;</code>"
+   ]
+  }
+ ]
+}

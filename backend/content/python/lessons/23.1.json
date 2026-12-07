@@ -1,0 +1,74 @@
+{
+ "id": "23.1",
+ "topic": 23,
+ "title": "Polimorfizm va duck typing",
+ "html": "<p><b>Polimorfizm</b> — \"bir nom, ko'p shakl\": bir xil chaqiruv turli obyektlarda turlicha ishlaydi. Siz buni biladigansiz: <code>len(\"salom\")</code> va <code>len([1, 2])</code>, <code>2 + 3</code> va <code>\"a\" + \"b\"</code>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> \"Ovoz chiqar\" deyilsa, it vovullaydi, mushuk miyovlaydi. Buyruq bitta, har kim o'zicha bajaradi.</div>\n<pre><span class=\"k\">class</span> Email:\n    <span class=\"k\">def</span> __init__(self, manzil):\n        self.manzil = manzil\n\n    <span class=\"k\">def</span> yubor(self, matn):\n        <span class=\"k\">return</span> <span class=\"s\">f\"email -&gt; {self.manzil}: {matn}\"</span>\n\n\n<span class=\"k\">class</span> Telegram:\n    <span class=\"k\">def</span> __init__(self, chat):\n        self.chat = chat\n\n    <span class=\"k\">def</span> yubor(self, matn):\n        <span class=\"k\">return</span> <span class=\"s\">f\"telegram -&gt; {self.chat}: {matn[:10]}\"</span>\n\n\n<span class=\"k\">def</span> xabar_ber(kanallar, matn):\n    <span class=\"k\">return</span> [k.yubor(matn) <span class=\"k\">for</span> k <span class=\"k\">in</span> kanallar]\n\n\n<span class=\"k\">for</span> natija <span class=\"k\">in</span> xabar_ber([Email(<span class=\"s\">\"a@b.uz\"</span>), Telegram(777)], <span class=\"s\">\"Darsingiz boshlandi\"</span>):\n    <span class=\"t\">print</span>(natija)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>17</td><td><code><span class=\"k\">def</span> xabar_ber(kanallar, matn):</code></td><td>Bu funksiya kanal turini <b>bilmaydi</b>. Unga faqat <code>yubor</code> metodi bo'lsa bas.</td></tr><tr><td>18</td><td><code><span class=\"k\">return</span> [k.yubor(matn) <span class=\"k\">for</span> k <span class=\"k\">in</span> kanallar]</code></td><td>Har obyekt o'zicha bajardi. <code>if isinstance(...)</code> zanjiri yo'q.</td></tr><tr><td>21</td><td><code><span class=\"k\">for</span> natija <span class=\"k\">in</span> xabar_ber([Email(<span class=\"s\">\"a@b.uz\"</span>), Telegram(777)], <span class=\"s\">\"Darsingiz boshlandi\"</span>):</code></td><td>Ertaga <code>Sms</code> klassi qo'shilsa, <code>xabar_ber</code> o'zgarmaydi — polimorfizmning kuchi shu.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">email -&gt; a@b.uz: Darsingiz boshlandi\ntelegram -&gt; 777: Darsingiz </pre></details>\n<h2>Duck typing</h2>\n<p>Klasslarning umumiy otasi ham yo'q edi! Python <b>turiga emas, qobiliyatiga</b> qaraydi: \"o'rdakdek yursa va g'ag'alasa — o'rdak\".</p>\n<pre><span class=\"k\">class</span> SoxtaFayl:\n    <span class=\"k\">def</span> __init__(self):\n        self.matn = <span class=\"s\">\"\"</span>\n\n    <span class=\"k\">def</span> write(self, s):\n        self.matn += s\n\n\nf = SoxtaFayl()\n<span class=\"t\">print</span>(<span class=\"s\">\"Salom\"</span>, 5, file=f)\n<span class=\"t\">print</span>(<span class=\"t\">repr</span>(f.matn))\n<span class=\"k\">for</span> x <span class=\"k\">in</span> [<span class=\"s\">\"ab\"</span>, [1, 2, 3], {<span class=\"s\">\"a\"</span>: 1}, <span class=\"t\">range</span>(7)]:\n    <span class=\"t\">print</span>(<span class=\"t\">type</span>(x).<span class=\"t\">__name__</span>, <span class=\"t\">len</span>(x), end=<span class=\"s\">\"; \"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">def</span> write(self, s):</code></td><td><code>write</code> metodi bor — demak \"fayl\" vazifasini bajara oladi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Salom\"</span>, 5, file=f)</code></td><td><code>print</code> haqiqiy fayl ekanini tekshirmadi.</td></tr><tr><td>12</td><td><code><span class=\"k\">for</span> x <span class=\"k\">in</span> [<span class=\"s\">\"ab\"</span>, [1, 2, 3], {<span class=\"s\">\"a\"</span>: 1}, <span class=\"t\">range</span>(7)]:</code></td><td>To'rt xil tur, bitta amal.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">'Salom 5\\n'\nstr 2; list 3; dict 1; range 7; </pre></details>\n<p class=\"ex-title\">🧪 Qobiliyati bo'lmasa</p>\n<pre><span class=\"k\">def</span> xabar_ber(kanal):\n    <span class=\"k\">return</span> kanal.yubor(<span class=\"s\">\"salom\"</span>)\n\n\n<span class=\"t\">print</span>(xabar_ber(<span class=\"s\">\"oddiy matn\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"t\">print</span>(xabar_ber(<span class=\"s\">\"oddiy matn\"</span>))</code></td><td>Xato faqat chaqirilganda chiqadi. Oldindan kafolat kerak bo'lsa — abstrakt klass yoki Protocol (24-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nAttributeError: 'str' object has no attribute 'yubor'</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Polimorfizm — bir chaqiruv, turlicha bajarilish.</li><li>Duck typing — tur emas, qobiliyat muhim.</li><li>Yangi klass qo'shilganda eski kod o'zgarmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> f(self): <span class=\"k\">return</span> 1\n<span class=\"k\">class</span> B:\n    <span class=\"k\">def</span> f(self): <span class=\"k\">return</span> 2\n<span class=\"t\">print</span>([x.f() <span class=\"k\">for</span> x <span class=\"k\">in</span> (A(), B())])</pre>"
+  },
+  {
+   "q": "\"O'rdakdek yursa — o'rdak\" yondashuvi nomi (inglizcha)?"
+  },
+  {
+   "q": "Natija nima? <code>print(len(\"ab\") + len([1, 2, 3]))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Polimorfizm nima?",
+   "options": [
+    "Bir chaqiruv, turli bajarilish",
+    "Yashirish",
+    "Nusxalash",
+    "Ko'p meros"
+   ]
+  },
+  {
+   "q": "Duck typing uchun umumiy ota shartmi?",
+   "options": [
+    "Faqat object emas",
+    "Faqat abc",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>print(..., file=f)</code> uchun <code>f</code> da nima bo'lishi kerak?",
+   "options": [
+    "open",
+    "path",
+    "name",
+    "write metodi"
+   ]
+  },
+  {
+   "q": "Polimorfizm nimani kamaytiradi?",
+   "options": [
+    "isinstance zanjirlarini",
+    "Klasslarni",
+    "Modullarni",
+    "Metodlarni"
+   ]
+  },
+  {
+   "q": "Metodi yo'q obyekt berilsa?",
+   "options": [
+    "Jim",
+    "TypeError doim",
+    "None",
+    "AttributeError"
+   ]
+  },
+  {
+   "q": "Yangi kanal qo'shilsa <code>xabar_ber</code>?",
+   "options": [
+    "O'chiriladi",
+    "Xato beradi",
+    "O'zgarmaydi",
+    "Qayta yoziladi"
+   ]
+  }
+ ]
+}

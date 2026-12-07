@@ -1,0 +1,56 @@
+{
+ "id": "19.19",
+ "topic": 19,
+ "title": "Kun boshi",
+ "html": "<div class=\"theory\"><p>Kun boshi — soat 00:00:00. Uni soat parametrini bermasdan yaratamiz: <code>new Date(y, m, d)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bugun 00:00</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> start = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), now.getDate());\nconsole.log(start.getHours(), start.getMinutes());   <span class=\"c\">// 0 0</span>\nconsole.log(Math.floor((now - start) / <span class=\"n\">1000</span>) + <span class=\"s\">' soniya o\\'tdi'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet start = new Date(now.getFullYear(), now.getMonth(), now.getDate());\\nconsole.log(start.getHours(), start.getMinutes());   // 0 0\\nconsole.log(Math.floor((now - start) / 1000) + &#x27; soniya o\\\\&#x27;tdi&#x27;);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kun boshidan necha soat o'tganini (kasr bilan, 2 xonagacha) toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> start = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), now.getDate());\nconsole.log(((now - start) / <span class=\"n\">3600000</span>).toFixed(<span class=\"n\">2</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet start = new Date(now.getFullYear(), now.getMonth(), now.getDate());\\nconsole.log(((now - start) / 3600000).toFixed(2));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Kun boshi qaysi vaqt?",
+   "options": [
+    "23:59:59",
+    "00:00:00",
+    "12:00:00",
+    "06:00:00"
+   ]
+  },
+  {
+   "q": "Kun boshini yaratish?",
+   "options": [
+    "<code>new Date()</code>",
+    "<code>new Date(y, m, d)</code> soatsiz",
+    "<code>Date.now()</code>",
+    "<code>new Date(0)</code>"
+   ]
+  },
+  {
+   "q": "Kun boshidan o'tgan soatlar?",
+   "options": [
+    "<code>(now - start) / 60000</code>",
+    "<code>(now - start) / 3600000</code>",
+    "<code>now.getHours()</code> faqat butun",
+    "<code>now / 24</code>"
+   ]
+  },
+  {
+   "q": "<code>start.getHours()</code> kun boshi uchun?",
+   "options": [
+    "12",
+    "1",
+    "0",
+    "24"
+   ]
+  },
+  {
+   "q": "<code>(1.5).toFixed(2)</code>?",
+   "options": [
+    "1.5",
+    "2",
+    "<code>'1.5'</code>",
+    "<code>'1.50'</code>"
+   ]
+  }
+ ],
+ "source_n": 331
+}

@@ -1,0 +1,56 @@
+{
+ "id": "30.4",
+ "topic": 30,
+ "title": "Siklda ishlovchi ulash",
+ "html": "<div class=\"theory\"><p>Sikl ichida yaratilgan har bir elementga ishlovchi ham ulash mumkin. <code>let</code> tufayli har iteratsiyaning o'z <code>i</code>si bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har biri o'z raqamini aytadi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> parent = document.querySelector(<span class=\"s\">'#parent'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  <span class=\"k\">let</span> btn = document.createElement(<span class=\"s\">'button'</span>);\n  btn.textContent = i;\n  btn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    console.log(<span class=\"s\">'tugma '</span> + i);\n  });\n  parent.appendChild(btn);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let parent = document.querySelector(&#x27;#parent&#x27;);\\nfor (let i = 1; i &lt;= 5; i++) {\\n  let btn = document.createElement(&#x27;button&#x27;);\\n  btn.textContent = i;\\n  btn.addEventListener(&#x27;click&#x27;, function() {\\n    console.log(&#x27;tugma &#x27; + i);\\n  });\\n  parent.appendChild(btn);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">5 ta input yarating; har biri fokusni yo'qotganda qiymatining kvadratini o'ziga yozsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> parent = document.querySelector(<span class=\"s\">'#parent'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  <span class=\"k\">let</span> inp = document.createElement(<span class=\"s\">'input'</span>);\n  inp.value = i;\n  inp.addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">this</span>.value = <span class=\"k\">this</span>.value ** <span class=\"n\">2</span>;\n  });\n  parent.appendChild(inp);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let parent = document.querySelector(&#x27;#parent&#x27;);\\nfor (let i = 1; i &lt;= 5; i++) {\\n  let inp = document.createElement(&#x27;input&#x27;);\\n  inp.value = i;\\n  inp.addEventListener(&#x27;blur&#x27;, function() {\\n    this.value = this.value ** 2;\\n  });\\n  parent.appendChild(inp);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Siklda <code>let i</code> bilan yaratilgan tugmalar bosilganda?",
+   "options": [
+    "Hammasi 0 ni",
+    "Hammasi oxirgi i ni",
+    "Har biri o'z i sini chiqaradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>var i</code> ishlatilsa (5 ta tugma, i&lt;=5)?",
+   "options": [
+    "Hammasi 0",
+    "1..5",
+    "Hammasi 5",
+    "Hammasi 6 ni chiqaradi"
+   ]
+  },
+  {
+   "q": "Muammoni hal qiladigan narsa?",
+   "options": [
+    "var",
+    "global o'zgaruvchi",
+    "let",
+    "const tashqarida"
+   ]
+  },
+  {
+   "q": "Siklda har bir elementga ishlovchi ulash mumkinmi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat birinchisiga",
+    "Faqat oxirgisiga"
+   ]
+  },
+  {
+   "q": "Muqobil usul (har biriga ulamasdan)?",
+   "options": [
+    "cloneNode",
+    "Delegatsiya — otaga bitta ishlovchi",
+    "Iloji yo'q",
+    "setInterval"
+   ]
+  }
+ ],
+ "source_n": 458
+}

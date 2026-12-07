@@ -1,0 +1,56 @@
+{
+ "id": "1.39",
+ "topic": 1,
+ "title": "Konsol (console.log)",
+ "html": "<div class=\"theory\">\n<p><code>alert</code> har safar oynani yopishni talab qiladi, bu noqulay. Dasturchilar natijani <b>konsolga</b> chiqaradi: <code>console.log(qiymat)</code>.</p>\n<p>Haqiqiy brauzerda konsol <b>F12</b> (dasturchi asboblari) → <b>Console</b> yorlig'ida ko'rinadi. Bu darslikda konsol har bir misolning o'ng tomonida turadi.</p>\n<div class=\"tip\">Bundan buyon misollarda asosan <code>console.log</code> ishlatiladi.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. console.log</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>;\nconsole.log(a);          <span class=\"c\">// 5</span>\nconsole.log(<span class=\"s\">'salom'</span>);    <span class=\"c\">// salom</span>\nconsole.log(a, <span class=\"s\">'va'</span>, <span class=\"n\">10</span>);<span class=\"c\">// bir nechta qiymatni vergul bilan chiqarish mumkin</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5;\\nconsole.log(a);          // 5\\nconsole.log(&#x27;salom&#x27;);    // salom\\nconsole.log(a, &#x27;va&#x27;, 10);// bir nechta qiymatni vergul bilan chiqarish mumkin&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">O'zgaruvchi berilgan. Uning qiymatini konsolga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">123</span>;\nconsole.log(a);   <span class=\"c\">// 123</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 123;\\nconsole.log(a);   // 123&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Uchta o'zgaruvchi berilgan. Ularning qiymatlarini konsolga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">1</span>, b = <span class=\"n\">2</span>, c = <span class=\"n\">3</span>;\nconsole.log(a);   <span class=\"c\">// har birini alohida</span>\nconsole.log(b);\nconsole.log(c);\nconsole.log(a, b, c);  <span class=\"c\">// yoki bitta qatorda</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 1, b = 2, c = 3;\\nconsole.log(a);   // har birini alohida\\nconsole.log(b);\\nconsole.log(c);\\nconsole.log(a, b, c);  // yoki bitta qatorda&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Siz bilgan barcha ma'lumot tiplarini konsolga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"n\">123</span>);        <span class=\"c\">// son</span>\nconsole.log(<span class=\"s\">'abc'</span>);      <span class=\"c\">// satr</span>\nconsole.log(<span class=\"k\">true</span>);       <span class=\"c\">// mantiqiy</span>\nconsole.log(<span class=\"k\">undefined</span>);  <span class=\"c\">// undefined</span>\nconsole.log(<span class=\"k\">null</span>);       <span class=\"c\">// null</span>\nconsole.log(NaN);        <span class=\"c\">// NaN</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(123);        // son\\nconsole.log(&#x27;abc&#x27;);      // satr\\nconsole.log(true);       // mantiqiy\\nconsole.log(undefined);  // undefined\\nconsole.log(null);       // null\\nconsole.log(NaN);        // NaN&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Kodda ataylab xato qiling va xato konsolda chiqqanini tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"s\">'bu ishlaydi'</span>);\nconsole.log(abc);         <span class=\"c\">// XATO: abc o'zgaruvchisi yo'q — konsolda qizil xabar</span>\nconsole.log(<span class=\"s\">'bu qator bajarilmaydi'</span>); <span class=\"c\">// xatodan keyin kod to'xtaydi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(&#x27;bu ishlaydi&#x27;);\\nconsole.log(abc);         // XATO: abc o&#x27;zgaruvchisi yo&#x27;q — konsolda qizil xabar\\nconsole.log(&#x27;bu qator bajarilmaydi&#x27;); // xatodan keyin kod to&#x27;xtaydi&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Konsolga qiymat chiqarish funksiyasi?",
+   "options": [
+    "<code>print()</code>",
+    "<code>console.write()</code>",
+    "<code>log.console()</code>",
+    "<code>console.log()</code>"
+   ]
+  },
+  {
+   "q": "Brauzerda konsolni ochish tugmasi?",
+   "options": [
+    "Esc",
+    "F1",
+    "F5",
+    "F12"
+   ]
+  },
+  {
+   "q": "console.log ning alertdan qulayligi?",
+   "options": [
+    "Oyna kattaroq",
+    "Sahifani yangilaydi",
+    "Har safar oyna yopish shart emas",
+    "Faqat sonlarni chiqaradi"
+   ]
+  },
+  {
+   "q": "<code>console.log(a, 'va', 10)</code> (a = 5) nima chiqaradi?",
+   "options": [
+    "5 va 10",
+    "Xato",
+    "a va 10",
+    "5va10"
+   ]
+  },
+  {
+   "q": "console.log natijasi oddiy foydalanuvchiga sahifada ko'rinadimi?",
+   "options": [
+    "Ha, alert oynasida",
+    "Ha, sahifa tepasida",
+    "Yo'q, faqat konsolda",
+    "Ha, sarlavhada"
+   ]
+  }
+ ],
+ "source_n": 38
+}

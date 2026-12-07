@@ -1,0 +1,56 @@
+{
+ "id": "29.9",
+ "topic": 29,
+ "title": "Amaliyot: taymerlar va DOM",
+ "html": "<div class=\"theory\"><p>Taymerlar va DOM bo'yicha amaliy masalalar.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Soat</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"clock\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"font-size:24px;font-family:monospace\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> clock = document.querySelector(<span class=\"s\">'#clock'</span>);\n<span class=\"k\">function</span> addZero(num) {\n  <span class=\"k\">return</span> num &lt;= <span class=\"n\">9</span> ? <span class=\"s\">'0'</span> + num : num;\n}\n<span class=\"k\">function</span> show() {\n  <span class=\"k\">let</span> d = <span class=\"k\">new</span> Date();\n  clock.textContent = addZero(d.getHours()) + <span class=\"s\">':'</span> + addZero(d.getMinutes()) + <span class=\"s\">':'</span> + addZero(d.getSeconds());\n}\nshow();\nsetInterval(show, <span class=\"n\">1000</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;clock\\&quot; style=\\&quot;font-size:24px;font-family:monospace\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let clock = document.querySelector(&#x27;#clock&#x27;);\\nfunction addZero(num) {\\n  return num &lt;= 9 ? &#x27;0&#x27; + num : num;\\n}\\nfunction show() {\\n  let d = new Date();\\n  clock.textContent = addZero(d.getHours()) + &#x27;:&#x27; + addZero(d.getMinutes()) + &#x27;:&#x27; + addZero(d.getSeconds());\\n}\\nshow();\\nsetInterval(show, 1000);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Tugma bosilganda paragrafdagi son har soniyada 1 ga kamaysin, 0 da to'xtasin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"p\"</span><span class=\"k\">&gt;</span>10<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Start<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> p = document.querySelector(<span class=\"s\">'#p'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> timerId = setInterval(<span class=\"k\">function</span>() {\n    p.textContent = Number(p.textContent) - <span class=\"n\">1</span>;\n    <span class=\"k\">if</span> (Number(p.textContent) === <span class=\"n\">0</span>) clearInterval(timerId);\n  }, <span class=\"n\">1000</span>);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;p\\&quot;&gt;10&lt;/p&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Start&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let p = document.querySelector(&#x27;#p&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let timerId = setInterval(function() {\\n    p.textContent = Number(p.textContent) - 1;\\n    if (Number(p.textContent) === 0) clearInterval(timerId);\\n  }, 1000);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Inputga son kiritib, fokus ketganda pastdagi paragrafda shu sondan teskari sanoq boshlansin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"number\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"5\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> out = document.querySelector(<span class=\"s\">'#out'</span>);\ndocument.querySelector(<span class=\"s\">'#inp'</span>).addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> n = Number(<span class=\"k\">this</span>.value);\n  out.textContent = n;\n  <span class=\"k\">let</span> timerId = setInterval(<span class=\"k\">function</span>() {\n    n--;\n    out.textContent = n;\n    <span class=\"k\">if</span> (n &lt;= <span class=\"n\">0</span>) clearInterval(timerId);\n  }, <span class=\"n\">1000</span>);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;inp\\&quot; type=\\&quot;number\\&quot; value=\\&quot;5\\&quot;&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let out = document.querySelector(&#x27;#out&#x27;);\\ndocument.querySelector(&#x27;#inp&#x27;).addEventListener(&#x27;blur&#x27;, function() {\\n  let n = Number(this.value);\\n  out.textContent = n;\\n  let timerId = setInterval(function() {\\n    n--;\\n    out.textContent = n;\\n    if (n &lt;= 0) clearInterval(timerId);\\n  }, 1000);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Paragraf har soniyada rangini qizildan yashilga va aksincha almashtirsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"p\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"color:red\"</span><span class=\"k\">&gt;</span>Rangli matn<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> p = document.querySelector(<span class=\"s\">'#p'</span>);\nsetInterval(<span class=\"k\">function</span>() {\n  p.style.color = p.style.color === <span class=\"s\">'red'</span> ? <span class=\"s\">'green'</span> : <span class=\"s\">'red'</span>;\n}, <span class=\"n\">1000</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;p\\&quot; style=\\&quot;color:red\\&quot;&gt;Rangli matn&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let p = document.querySelector(&#x27;#p&#x27;);\\nsetInterval(function() {\\n  p.style.color = p.style.color === &#x27;red&#x27; ? &#x27;green&#x27; : &#x27;red&#x27;;\\n}, 1000);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Ikki tugma: birinchisi paragrafda 1 dan cheksiz sanoqni boshlasin, ikkinchisi to'xtatsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"p\"</span><span class=\"k\">&gt;</span>0<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"go\"</span><span class=\"k\">&gt;</span>Start<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"stop\"</span><span class=\"k\">&gt;</span>Stop<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> p = document.querySelector(<span class=\"s\">'#p'</span>);\n<span class=\"k\">let</span> timerId;\ndocument.querySelector(<span class=\"s\">'#go'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  clearInterval(timerId);\n  timerId = setInterval(() =&gt; p.textContent = Number(p.textContent) + <span class=\"n\">1</span>, <span class=\"n\">1000</span>);\n});\ndocument.querySelector(<span class=\"s\">'#stop'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; clearInterval(timerId));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;p\\&quot;&gt;0&lt;/p&gt;\\n&lt;button id=\\&quot;go\\&quot;&gt;Start&lt;/button&gt;\\n&lt;button id=\\&quot;stop\\&quot;&gt;Stop&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let p = document.querySelector(&#x27;#p&#x27;);\\nlet timerId;\\ndocument.querySelector(&#x27;#go&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  clearInterval(timerId);\\n  timerId = setInterval(() =&gt; p.textContent = Number(p.textContent) + 1, 1000);\\n});\\ndocument.querySelector(&#x27;#stop&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; clearInterval(timerId));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Soatda <code>addZero(5)</code>?",
+   "options": [
+    "<code>'05'</code>",
+    "5",
+    "<code>'005'</code>",
+    "<code>'50'</code>"
+   ]
+  },
+  {
+   "q": "<code>addZero(12)</code>?",
+   "options": [
+    "<code>'12'</code>",
+    "<code>'012'</code>",
+    "12",
+    "<code>'0'</code>"
+   ]
+  },
+  {
+   "q": "Soatni har soniyada yangilash uchun?",
+   "options": [
+    "<code>clearInterval(show)</code>",
+    "<code>setInterval(show, 1000)</code>",
+    "<code>setTimeout(show, 1000)</code> bir marta",
+    "<code>show()</code> bir marta"
+   ]
+  },
+  {
+   "q": "Sahifa ochilganda soat darhol ko'rinishi uchun?",
+   "options": [
+    "ms ni 0 qilish",
+    "show() ni bir marta darhol chaqirish",
+    "clearInterval",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "Joriy soatni olish?",
+   "options": [
+    "<code>new Date().getHours()</code>",
+    "<code>getTime().hours</code>",
+    "<code>Date.hours()</code>",
+    "<code>new Date().hour</code>"
+   ]
+  }
+ ],
+ "source_n": 452
+}

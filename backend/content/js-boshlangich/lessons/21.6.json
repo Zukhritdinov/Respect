@@ -1,0 +1,56 @@
+{
+ "id": "21.6",
+ "topic": 21,
+ "title": "Defisli atribut nomlari (camelCase)",
+ "html": "<div class=\"theory\">\n<p>data-atribut nomida defis bo'lishi mumkin: <code>data-my-test</code>. JS da esa nuqtadan keyin defis yozib bo'lmaydi (<code>dataset.my-test</code> ayirish amali bo'lib qoladi).</p>\n<p>Shuning uchun <code>dataset</code> da bunday nomlar <b>camelCase</b> uslubida yoziladi: defis olib tashlanadi, undan keyingi harf <b>katta</b> qilinadi.</p>\n<table class=\"tbl\">\n  <tr><th>HTML</th><th>JavaScript</th></tr>\n  <tr><td><code>data-my-test</code></td><td><code>elem.dataset.myTest</code></td></tr>\n  <tr><td><code>data-product-price</code></td><td><code>elem.dataset.productPrice</code></td></tr>\n</table></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. data-my-test → dataset.myTest</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">data-my-test</span>=<span class=\"s\">\"1000\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nconsole.log(elem.dataset.myTest); <span class=\"c\">// '1000' — defis o'rniga katta harf</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; data-my-test=\\&quot;1000\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nconsole.log(elem.dataset.myTest); // &#x27;1000&#x27; — defis o&#x27;rniga katta harf&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>&lt;div id=\"elem\" data-product-price=\"1000\" data-product-amount=\"5\"&gt; mahsulot: olma &lt;/div&gt;</code> berilgan. Div bosilganda uning matni oxiriga xarid narxi (narx × miqdor) qo'shilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">data-product-price</span>=<span class=\"s\">\"1000\"</span> <span class=\"t\">data-product-amount</span>=<span class=\"s\">\"5\"</span><span class=\"k\">&gt;</span>mahsulot: olma<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">#elem</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; <span class=\"t\">padding</span>: 6px; <span class=\"t\">background</span>: #fef3c7; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nelem.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> price = Number(<span class=\"k\">this</span>.dataset.productPrice);   <span class=\"c\">// data-product-price</span>\n  <span class=\"k\">let</span> amount = Number(<span class=\"k\">this</span>.dataset.productAmount); <span class=\"c\">// data-product-amount</span>\n  <span class=\"k\">this</span>.textContent += <span class=\"s\">' — jami: '</span> + price * amount; <span class=\"c\">// 5000</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; data-product-price=\\&quot;1000\\&quot; data-product-amount=\\&quot;5\\&quot;&gt;mahsulot: olma&lt;/div&gt;&quot;, &quot;css&quot;: &quot;#elem { cursor: pointer; padding: 6px; background: #fef3c7; }&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nelem.addEventListener(&#x27;click&#x27;, function() {\\n  let price = Number(this.dataset.productPrice);   // data-product-price\\n  let amount = Number(this.dataset.productAmount); // data-product-amount\\n  this.textContent += &#x27; — jami: &#x27; + price * amount; // 5000\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>data-my-test</code> ga dataset orqali murojaat?",
+   "options": [
+    "<code>elem.dataset.mytest</code>",
+    "<code>elem.dataset.myTest</code>",
+    "<code>elem.dataset.my-test</code>",
+    "<code>elem.dataset['my_test']</code>"
+   ]
+  },
+  {
+   "q": "Nega <code>dataset.my-test</code> ishlamaydi?",
+   "options": [
+    "data- yo'q",
+    "Juda uzun",
+    "Defis ayirish amali bo'lib qoladi",
+    "Xato yo'q"
+   ]
+  },
+  {
+   "q": "<code>data-user-first-name</code> → dataset?",
+   "options": [
+    "<code>userFirstName</code>",
+    "<code>user-first-name</code>",
+    "<code>userfirstname</code>",
+    "<code>UserFirstName</code>"
+   ]
+  },
+  {
+   "q": "camelCase qoidasi?",
+   "options": [
+    "Defis pastki chiziqqa aylanadi",
+    "Defis olib tashlanadi, keyingi harf katta bo'ladi",
+    "Hech narsa",
+    "Hamma harf katta"
+   ]
+  },
+  {
+   "q": "<code>elem.dataset.fooBar = 1</code> HTML da qanday atribut yaratadi?",
+   "options": [
+    "<code>data-foobar=\"1\"</code>",
+    "<code>data-fooBar=\"1\"</code>",
+    "<code>data-foo-bar=\"1\"</code>",
+    "<code>fooBar=\"1\"</code>"
+   ]
+  }
+ ],
+ "source_n": 372
+}

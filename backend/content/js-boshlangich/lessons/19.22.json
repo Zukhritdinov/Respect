@@ -1,0 +1,56 @@
+{
+ "id": "19.22",
+ "topic": 19,
+ "title": "Amaliyot: momentlarni olish",
+ "html": "<div class=\"theory\"><p>Momentlar bilan amaliy masalalar.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Oyning birinchi dushanbasi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> d = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), <span class=\"n\">1</span>);\n<span class=\"k\">while</span> (d.getDay() !== <span class=\"n\">1</span>) {\n  d.setDate(d.getDate() + <span class=\"n\">1</span>);\n}\nconsole.log(d.getDate());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet d = new Date(now.getFullYear(), now.getMonth(), 1);\\nwhile (d.getDay() !== 1) {\\n  d.setDate(d.getDate() + 1);\\n}\\nconsole.log(d.getDate());&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Joriy oydagi dam olish kunlari (shanba va yakshanba) sonini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> y = now.getFullYear(), m = now.getMonth();\n<span class=\"k\">let</span> last = <span class=\"k\">new</span> Date(y, m + <span class=\"n\">1</span>, <span class=\"n\">0</span>).getDate();\n<span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> day = <span class=\"n\">1</span>; day &lt;= last; day++) {\n  <span class=\"k\">let</span> wd = <span class=\"k\">new</span> Date(y, m, day).getDay();\n  <span class=\"k\">if</span> (wd === <span class=\"n\">0</span> || wd === <span class=\"n\">6</span>) count++;\n}\nconsole.log(count);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet y = now.getFullYear(), m = now.getMonth();\\nlet last = new Date(y, m + 1, 0).getDate();\\nlet count = 0;\\nfor (let day = 1; day &lt;= last; day++) {\\n  let wd = new Date(y, m, day).getDay();\\n  if (wd === 0 || wd === 6) count++;\\n}\\nconsole.log(count);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Keyingi juma necha kundan keyin ekanini toping (bugun juma bo'lsa — 7).</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> day = <span class=\"k\">new</span> Date().getDay();\n<span class=\"k\">let</span> left = (<span class=\"n\">5</span> - day + <span class=\"n\">7</span>) % <span class=\"n\">7</span> || <span class=\"n\">7</span>;\nconsole.log(left);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let day = new Date().getDay();\\nlet left = (5 - day + 7) % 7 || 7;\\nconsole.log(left);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Oyning birinchi dushanbasini topish usuli?",
+   "options": [
+    "Iloji yo'q",
+    "1-sanadan boshlab getDay() 1 bo'lguncha kun qo'shish",
+    "<code>new Date(y, m, 1)</code> doim dushanba",
+    "<code>getDay(1)</code>"
+   ]
+  },
+  {
+   "q": "Dam olish kunlarini sanash uchun oyning oxirgi kuni?",
+   "options": [
+    "30",
+    "<code>new Date(y, m + 1, 0).getDate()</code>",
+    "Doim 31",
+    "<code>getDay()</code>"
+   ]
+  },
+  {
+   "q": "Bugun juma (5) bo'lsa, <code>(5 - day + 7) % 7 || 7</code>?",
+   "options": [
+    "7",
+    "0",
+    "2",
+    "5"
+   ]
+  },
+  {
+   "q": "Bugun dushanba (1) bo'lsa keyingi jumagacha?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>0 || 7</code> ifodasi?",
+   "options": [
+    "<code>false</code>",
+    "0",
+    "7",
+    "<code>true</code>"
+   ]
+  }
+ ],
+ "source_n": 334
+}

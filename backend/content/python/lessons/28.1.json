@@ -1,0 +1,74 @@
+{
+ "id": "28.1",
+ "topic": 28,
+ "title": "Turlarni to'g'ri yozish",
+ "html": "<p>2.5 va 13.4-darslarda tur izohlari bilan tanishdik. Ular ikki narsaga kerak: <b>odamga</b> (nima berish kerak, nima qaytadi) va <b>vositalarga</b> (muharrir, mypy, FastAPI).</p>\n<table><thead><tr><th>Yozilishi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>list[int]</code>, <code>set[str]</code></td><td>Ichidagi tur</td></tr><tr><td><code>dict[str, float]</code></td><td>Kalit va qiymat</td></tr><tr><td><code>tuple[int, str]</code>, <code>tuple[int, ...]</code></td><td>Aniq shakl / istalgan uzunlik</td></tr><tr><td><code>int | str</code></td><td>Yoki</td></tr><tr><td><code>str | None</code></td><td>Bo'lmasligi mumkin</td></tr><tr><td><code>Callable[[int, int], int]</code></td><td>Funksiya: ikki int → int</td></tr><tr><td><code>Iterable[int]</code>, <code>Sequence[str]</code></td><td>\"Yurib chiqsa bo'ladi\", \"indeksi bor\"</td></tr><tr><td><code>Literal[\"oq\", \"qora\"]</code></td><td>Faqat shu qiymatlar</td></tr></tbody></table>\n<pre><span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> Callable, Iterable\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Literal\n\n\n<span class=\"k\">def</span> qolla(sonlar: Iterable[<span class=\"t\">int</span>], amal: Callable[[<span class=\"t\">int</span>], <span class=\"t\">int</span>]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">int</span>]:\n    <span class=\"k\">return</span> [amal(x) <span class=\"k\">for</span> x <span class=\"k\">in</span> sonlar]\n\n\n<span class=\"k\">def</span> tartibla(r: <span class=\"t\">list</span>[<span class=\"t\">int</span>], yonalish: Literal[<span class=\"s\">\"osish\"</span>, <span class=\"s\">\"kamayish\"</span>] = <span class=\"s\">\"osish\"</span>) -&gt; <span class=\"t\">list</span>[<span class=\"t\">int</span>]:\n    <span class=\"k\">return</span> <span class=\"t\">sorted</span>(r, reverse=yonalish == <span class=\"s\">\"kamayish\"</span>)\n\n\n<span class=\"k\">def</span> topish(baza: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>], nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">int</span> | <span class=\"k\">None</span>:\n    <span class=\"k\">return</span> baza.get(nom)\n\n\n<span class=\"t\">print</span>(qolla(<span class=\"t\">range</span>(4), <span class=\"k\">lambda</span> x: x * x), qolla({1}, <span class=\"t\">abs</span>))\n<span class=\"t\">print</span>(tartibla([2, 9, 4], <span class=\"s\">\"kamayish\"</span>))\nnarx = topish({<span class=\"s\">\"non\"</span>: 4000}, <span class=\"s\">\"sut\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"yo'q\"</span> <span class=\"k\">if</span> narx <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> narx * 2)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">def</span> qolla(sonlar: Iterable[<span class=\"t\">int</span>], amal: Callable[[<span class=\"t\">int</span>], <span class=\"t\">int</span>]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">int</span>]:</code></td><td>Parametrga <b>kengroq</b> tur yozing: <code>Iterable</code> — ro'yxat, to'plam, generator ham bo'laveradi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> tartibla(r: <span class=\"t\">list</span>[<span class=\"t\">int</span>], yonalish: Literal[<span class=\"s\">\"osish\"</span>, <span class=\"s\">\"kamayish\"</span>] = <span class=\"s\">\"osish\"</span>) -&gt; <span class=\"t\">list</span>[<span class=\"t\">int</span>]:</code></td><td>Faqat ikki so'z ruxsat etilgan. Xato yozsangiz, mypy aytadi.</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"yo'q\"</span> <span class=\"k\">if</span> narx <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> narx * 2)</code></td><td><code>None</code> bo'lishi mumkin — avval tekshiramiz. Tekshirilmasa, mypy ogohlantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 1, 4, 9] [1]\n[9, 4, 2]\nyo'q</pre></details>\n<h2>Tuzilmalar: TypedDict va type</h2>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> NotRequired, TypedDict\n\n\n<span class=\"k\">class</span> Talaba(TypedDict):\n    ism: <span class=\"t\">str</span>\n    ball: <span class=\"t\">int</span>\n    guruh: NotRequired[<span class=\"t\">str</span>]\n\n\n<span class=\"t\">type</span> Jurnal = <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">list</span>[Talaba]]\n\n\n<span class=\"k\">def</span> eng_yaxshi(r: <span class=\"t\">list</span>[Talaba]) -&gt; Talaba:\n    <span class=\"k\">return</span> <span class=\"t\">max</span>(r, key=<span class=\"k\">lambda</span> t: t[<span class=\"s\">\"ball\"</span>])\n\n\nj: Jurnal = {<span class=\"s\">\"A\"</span>: [{<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"ball\"</span>: 85}, {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"ball\"</span>: 92, <span class=\"s\">\"guruh\"</span>: <span class=\"s\">\"A\"</span>}]}\n<span class=\"t\">print</span>(eng_yaxshi(j[<span class=\"s\">\"A\"</span>])[<span class=\"s\">\"ism\"</span>], <span class=\"t\">type</span>(j[<span class=\"s\">\"A\"</span>][0]).<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">class</span> Talaba(TypedDict):</code></td><td>Oddiy lug'at, lekin kalitlari va turlari ma'lum — JSON ma'lumot uchun qulay. Ishlash paytida u <b>oddiy <code>dict</code></b>.</td></tr><tr><td>7</td><td><code>guruh: NotRequired[<span class=\"t\">str</span>]</code></td><td>Bu kalit bo'lmasligi ham mumkin.</td></tr><tr><td>10</td><td><code><span class=\"t\">type</span> Jurnal = <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">list</span>[Talaba]]</code></td><td>Uzun turga qisqa nom berish (3.12+).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Lola dict</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>list[int]</code>, <code>dict[str, int]</code>, <code>X | None</code>, <code>Callable</code>, <code>Literal</code>.</li><li>Parametrga keng (<code>Iterable</code>), natijaga aniq tur.</li><li><code>TypedDict</code> — kalitlari ma'lum lug'at; <code>type Nom = ...</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Matnlar ro'yxati yoki None: tipini yozing."
+  },
+  {
+   "q": "Faqat belgilangan qiymatlarni bildiruvchi tip nomi?"
+  },
+  {
+   "q": "Ikki int olib bool qaytaradigan funksiya turi: <code>Callable[____, bool]</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>tuple[int, ...]</code>?",
+   "options": [
+    "Uch nuqta matni",
+    "Aynan bitta",
+    "Xato",
+    "Istalgan sondagi int"
+   ]
+  },
+  {
+   "q": "Parametrga <code>Iterable[int]</code> yozish foydasi?",
+   "options": [
+    "Tekshiradi",
+    "Tezroq",
+    "Ro'yxat, set, generator ham mos",
+    "Faqat ro'yxat"
+   ]
+  },
+  {
+   "q": "TypedDict ishlash paytida?",
+   "options": [
+    "Xato",
+    "Klass obyekti",
+    "Pydantic",
+    "Oddiy dict"
+   ]
+  },
+  {
+   "q": "Python izohlarni tekshiradimi?",
+   "options": [
+    "Faqat Literal",
+    "Yo'q",
+    "Faqat -O bilan",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>x: int = \"a\"</code>?",
+   "options": [
+    "TypeError",
+    "0",
+    "SyntaxError",
+    "Ishlaydi, mypy xato deydi"
+   ]
+  },
+  {
+   "q": "<code>str | None</code> qiymatni ishlatishdan oldin?",
+   "options": [
+    "Hech narsa",
+    "None tekshiruvi",
+    "str() ga aylantirish",
+    "print"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "2.6",
+ "topic": 2,
+ "title": "FastAPI funksiyangizni qayerda bajaradi?",
+ "html": "<p><code>async def</code> — <b>event loop</b>da (asosiy oqimda). Oddiy <code>def</code> esa <b>oqimlar hovuzi</b>da (threadpool). Bog'liqliklar (30-mavzu) uchun ham qoida shu. Oqim nomini chiqarib, o'z ko'zimiz bilan ko'ramiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> threading\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> oqim() -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> threading.current_thread().name\n\n\n<span class=\"k\">def</span> def_dep() -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> oqim()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> async_dep() -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> oqim()\n\n\n@app.get(<span class=\"s\">\"/async\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> async_endpoint(d=Depends(def_dep), a=Depends(async_dep)):\n    <span class=\"k\">return</span> {<span class=\"s\">\"endpoint\"</span>: oqim(), <span class=\"s\">\"def bog'liqlik\"</span>: d, <span class=\"s\">\"async bog'liqlik\"</span>: a}\n\n\n@app.get(<span class=\"s\">\"/def\"</span>)\n<span class=\"k\">def</span> def_endpoint():\n    <span class=\"k\">return</span> {<span class=\"s\">\"endpoint\"</span>: oqim()}\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:\n        <span class=\"t\">print</span>((<span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/async\"</span>)).json())\n        <span class=\"t\">print</span>((<span class=\"k\">await</span> mijoz.get(<span class=\"s\">\"/def\"</span>)).json())\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"k\">def</span> def_dep() -&gt; <span class=\"t\">str</span>:</code></td><td>Oddiy <code>def</code> bog'liqlik — FastAPI uni oqimga yuboradi.</td></tr><tr><td>24</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"endpoint\"</span>: oqim(), <span class=\"s\">\"def bog'liqlik\"</span>: d, <span class=\"s\">\"async bog'liqlik\"</span>: a}</code></td><td><code>async</code> endpoint asosiy oqimda (<code>MainThread</code>), ya'ni event loop'da. Uning ichida <b>o'zimiz</b> chaqirgan <code>oqim()</code> ham o'sha yerda — FastAPI yordamchi funksiyalarga aralashmaydi.</td></tr><tr><td>29</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"endpoint\"</span>: oqim()}</code></td><td><code>def</code> endpoint — <code>AnyIO worker thread</code>: alohida oqim.</td></tr><tr><td>33</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:</code></td><td>Haqiqiy server o'rniga ilovani to'g'ridan-to'g'ri chaqiramiz (77-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'endpoint': 'MainThread', \"def bog'liqlik\": 'AnyIO worker thread', \"async bog'liqlik\": 'MainThread'}\n{'endpoint': 'AnyIO worker thread'}</pre></details>\n<h3>Hovuzda nechta oqim bor?</h3>\n<p>Standart holatda <b>40 ta</b>. 100 ta <code>def</code> so'rov bir vaqtda kelsa, qirqtasi ishlaydi, qolgani navbat kutadi:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> threading\n<span class=\"k\">import</span> time\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\nqulf = threading.Lock()\nhozir = eng_kop = 0\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> sekin():\n    <span class=\"k\">global</span> hozir, eng_kop\n    <span class=\"k\">with</span> qulf:\n        hozir += 1\n        eng_kop = <span class=\"t\">max</span>(eng_kop, hozir)\n    time.sleep(0.1)\n    <span class=\"k\">with</span> qulf:\n        hozir -= 1\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:\n        <span class=\"k\">await</span> asyncio.gather(*(mijoz.get(<span class=\"s\">\"/\"</span>) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(100)))\n    <span class=\"t\">print</span>(<span class=\"s\">\"bir vaqtda eng ko'pi:\"</span>, eng_kop)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>qulf = threading.Lock()</code></td><td>Oqimlar bir o'zgaruvchiga birga yozmasin uchun qulf.</td></tr><tr><td>19</td><td><code>time.sleep(0.1)</code></td><td>Har so'rov 0.1 soniya oqimni band qiladi.</td></tr><tr><td>27</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bir vaqtda eng ko'pi:\"</span>, eng_kop)</code></td><td>100 ta so'rovdan ko'pi bilan 40 tasi birga ishladi. Sekin <code>def</code> endpoint'lar hovuzni to'ldirib qo'yishi mumkin — shu sabab ham sekin ishni async kutubxona bilan qilgan yaxshi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bir vaqtda eng ko'pi: 40</pre></details>\n<table><thead><tr><th>Nima</th><th>Qayerda bajariladi</th></tr></thead><tbody><tr><td><code>async def</code> endpoint yoki bog'liqlik</td><td>Event loop</td></tr><tr><td><code>def</code> endpoint yoki bog'liqlik</td><td>Oqimlar hovuzi (40)</td></tr><tr><td>Siz chaqirgan oddiy funksiya</td><td>Chaqirgan joyingizda</td></tr><tr><td>Siz chaqirgan <code>async</code> funksiya</td><td><code>await</code> qilgan joyingizda</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.6\"><div class=\"card\"><b>🎬 Funksiya turi → qayerda bajariladi?</b> <button class=\"b\" onclick=\"tp()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"row\" style=\"margin-top:10px\"><div><b>async def</b><div class=\"flow\" id=\"tp1\"><div class=\"st\">So'rov</div><span class=\"ar\">→</span><div class=\"st\">Event loop<br><small>to'g'ridan-to'g'ri chaqiriladi</small></div></div></div>\n<div><b>oddiy def</b><div class=\"flow\" id=\"tp2\"><div class=\"st\">So'rov</div><span class=\"ar\">→</span><div class=\"st\">Threadpool 🧵<br><small>alohida oqimda, <code>await</code> qilinadi</small></div></div></div></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>async def</code> — event loop, <code>def</code> — oqimlar hovuzi.</li><li>Bog'liqliklar uchun ham shu qoida.</li><li>Hovuz standart holatda 40 oqim.</li><li>Keyingi dars: eng ko'p uchraydigan tuzoq.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "FastAPI oqimlar hovuzida standart nechta oqim bor?"
+  },
+  {
+   "q": "<code>def</code> endpoint qayerda bajariladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>async def</code> endpoint qayerda?",
+   "options": [
+    "Event loop'da",
+    "Oqimda",
+    "Jarayonda",
+    "Bazada"
+   ]
+  },
+  {
+   "q": "<code>async def</code> ichida chaqirilgan oddiy funksiya?",
+   "options": [
+    "O'sha joyda (event loop)",
+    "Oqimda",
+    "Jarayonda",
+    "Bajarilmaydi"
+   ]
+  },
+  {
+   "q": "<code>def</code> bog'liqlik, <code>async def</code> endpoint?",
+   "options": [
+    "Ikkalasi oqimda",
+    "Ikkalasi event loop'da",
+    "Bog'liqlik oqimda",
+    "Xato"
+   ]
+  },
+  {
+   "q": "100 ta sekin <code>def</code> so'rov bir vaqtda?",
+   "options": [
+    "1 tasi",
+    "40 tasi ishlaydi, qolgani navbatda",
+    "Hammasi birga",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Hovuz to'lib qolsa nima yordam beradi?",
+   "options": [
+    "Katta RAM",
+    "time.sleep",
+    "Ko'proq print",
+    "Async kutubxona"
+   ]
+  }
+ ]
+}

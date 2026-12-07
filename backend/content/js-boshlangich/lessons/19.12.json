@@ -1,0 +1,56 @@
+{
+ "id": "19.12",
+ "topic": 19,
+ "title": "Kabisa yilini aniqlash",
+ "html": "<div class=\"theory\"><p>Avtomatik to'g'rilashdan foydalanib: fevralda 29-kun mavjud bo'lsa — yil kabisa. <code>new Date(yil, 1, 29).getDate() === 29</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Date orqali tekshirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> isLeap(year) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> Date(year, <span class=\"n\">1</span>, <span class=\"n\">29</span>).getDate() === <span class=\"n\">29</span>;\n}\nconsole.log(isLeap(<span class=\"n\">2024</span>), isLeap(<span class=\"n\">2025</span>), isLeap(<span class=\"n\">2000</span>), isLeap(<span class=\"n\">1900</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function isLeap(year) {\\n  return new Date(year, 1, 29).getDate() === 29;\\n}\\nconsole.log(isLeap(2024), isLeap(2025), isLeap(2000), isLeap(1900));&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">2000 dan 2030 gacha bo'lgan kabisa yillarini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> isLeap(year) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> Date(year, <span class=\"n\">1</span>, <span class=\"n\">29</span>).getDate() === <span class=\"n\">29</span>;\n}\n<span class=\"k\">for</span> (<span class=\"k\">let</span> y = <span class=\"n\">2000</span>; y &lt;= <span class=\"n\">2030</span>; y++) {\n  <span class=\"k\">if</span> (isLeap(y)) console.log(y);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function isLeap(year) {\\n  return new Date(year, 1, 29).getDate() === 29;\\n}\\nfor (let y = 2000; y &lt;= 2030; y++) {\\n  if (isLeap(y)) console.log(y);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Darsdagi kabisa tekshiruvi?",
+   "options": [
+    "<code>new Date(yil, 2, 29)</code>",
+    "<code>new Date(yil, 1, 29).getDate() === 29</code>",
+    "<code>yil % 100 === 0</code>",
+    "<code>yil % 4 === 0</code> yetarli"
+   ]
+  },
+  {
+   "q": "<code>isLeap(2024)</code>?",
+   "options": [
+    "<code>false</code>",
+    "<code>true</code>",
+    "29",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>isLeap(1900)</code>?",
+   "options": [
+    "<code>false</code>",
+    "28",
+    "<code>true</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>isLeap(2000)</code>?",
+   "options": [
+    "Xato",
+    "<code>true</code>",
+    "<code>false</code>",
+    "29"
+   ]
+  },
+  {
+   "q": "Kabisa bo'lmagan yilda <code>new Date(yil, 1, 29)</code> qaysi sana bo'ladi?",
+   "options": [
+    "29-fevral",
+    "28-fevral",
+    "1-mart",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 324
+}

@@ -1,0 +1,56 @@
+{
+ "id": "21.8",
+ "topic": 21,
+ "title": "CSS klasslar massivi (classList)",
+ "html": "<div class=\"theory\">\n<p><code>className</code> barcha klasslarni bitta satr qilib beradi (<code>'www ggg zzz'</code>). Bitta klassni qo'shish yoki olib tashlash uchun bu noqulay.</p>\n<p>Buning uchun <code>classList</code> xossasi bor. U elementning klasslarini <b>massivga o'xshash</b> ro'yxat qilib saqlaydi:</p>\n<ul>\n  <li><code>elem.classList.length</code> — klasslar soni;</li>\n  <li><code>elem.classList[0]</code> — birinchi klass;</li>\n  <li><code>for (let cls of elem.classList)</code> — sikl bilan aylanib chiqish.</li>\n</ul>\n<p>Keyingi darslarda uning metodlari o'tiladi: <code>add</code>, <code>remove</code>, <code>contains</code>, <code>toggle</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. classList bilan tanishuv</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"www ggg zzz\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nconsole.log(elem.className);        <span class=\"c\">// 'www ggg zzz' — oddiy satr</span>\nconsole.log(elem.classList.length); <span class=\"c\">// 3 — klasslar soni</span>\nconsole.log(elem.classList[<span class=\"n\">0</span>]);     <span class=\"c\">// 'www' — indeks bo'yicha</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot; class=\\&quot;www ggg zzz\\&quot;&gt;text&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nconsole.log(elem.className);        // &#x27;www ggg zzz&#x27; — oddiy satr\\nconsole.log(elem.classList.length); // 3 — klasslar soni\\nconsole.log(elem.classList[0]);     // &#x27;www&#x27; — indeks bo&#x27;yicha&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>&lt;p id=\"elem\" class=\"www ggg zzz\"&gt;&lt;/p&gt;</code> elementi berilgan. Uning klasslari sonini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"www ggg zzz\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nconsole.log(elem.classList.length); <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot; class=\\&quot;www ggg zzz\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nconsole.log(elem.classList.length); // 3&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Shu element klasslarini sikl bilan aylanib chiqing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"www ggg zzz\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> cls <span class=\"k\">of</span> elem.classList) { <span class=\"c\">// har bir klass navbat bilan</span>\n  console.log(cls);               <span class=\"c\">// 'www', 'ggg', 'zzz'</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot; class=\\&quot;www ggg zzz\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nfor (let cls of elem.classList) { // har bir klass navbat bilan\\n  console.log(cls);               // &#x27;www&#x27;, &#x27;ggg&#x27;, &#x27;zzz&#x27;\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "classList nima?",
+   "options": [
+    "Funksiya",
+    "Elementning klasslar ro'yxati",
+    "CSS fayl",
+    "Barcha klasslar satri"
+   ]
+  },
+  {
+   "q": "<code>class=\"www ggg zzz\"</code> uchun <code>classList.length</code>?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "11"
+   ]
+  },
+  {
+   "q": "<code>classList[0]</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>'www'</code>",
+    "<code>'www ggg zzz'</code>",
+    "<code>'zzz'</code>"
+   ]
+  },
+  {
+   "q": "className va classList farqi?",
+   "options": [
+    "className — satr, classList — ro'yxat va metodlar",
+    "Farqi yo'q",
+    "classList satr",
+    "className metod"
+   ]
+  },
+  {
+   "q": "Nega className bilan bitta klassni o'chirish noqulay?",
+   "options": [
+    "Satrni qismlarga bo'lib, qayta yig'ish kerak",
+    "Tez",
+    "Xato beradi",
+    "Imkonsiz"
+   ]
+  }
+ ],
+ "source_n": 374
+}

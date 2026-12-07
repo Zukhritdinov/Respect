@@ -1,0 +1,71 @@
+{
+ "id": "21.2",
+ "topic": 21,
+ "title": "Status kod guruhlari va mavzu xulosasi",
+ "html": "<p>Status kodning birinchi raqami uning guruhini bildiradi. Kodni yodlash shart emas — guruhni bilsangiz, ma'nosini taxmin qila olasiz:</p>\n<table><thead><tr><th>Guruh</th><th>Ma'nosi</th><th>Eng ko'p uchraydiganlari</th></tr></thead><tbody><tr><td>1xx</td><td>Ma'lumot (jarayon davom etmoqda)</td><td><code>101 Switching Protocols</code> (WebSocket, 71-mavzu)</td></tr><tr><td>2xx</td><td>Muvaffaqiyat</td><td><code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td></tr><tr><td>3xx</td><td>Yo'naltirish</td><td><code>307 Temporary Redirect</code> (3.4-dars), <code>304 Not Modified</code></td></tr><tr><td>4xx</td><td><b>Mijoz</b> xatosi</td><td><code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>405</code>, <code>409</code>, <code>422</code>, <code>429</code></td></tr><tr><td>5xx</td><td><b>Server</b> xatosi</td><td><code>500 Internal Server Error</code>, <code>503 Service Unavailable</code></td></tr></tbody></table>\n<p>4xx kodlari orasidagi farqlar ayniqsa muhim — ular mijozga <b>nima qilish kerakligini</b> aytadi:</p>\n<table><thead><tr><th>Kod</th><th>Ma'nosi</th><th>Misol holat</th></tr></thead><tbody><tr><td><code>400 Bad Request</code></td><td>So'rov mantiqan noto'g'ri</td><td>Chegirma kodi muddati o'tgan</td></tr><tr><td><code>401 Unauthorized</code></td><td>Kimligingiz noma'lum — tizimga kiring</td><td>Token yo'q yoki yaroqsiz</td></tr><tr><td><code>403 Forbidden</code></td><td>Kimligingiz ma'lum, lekin ruxsat yo'q</td><td>Oddiy foydalanuvchi admin sahifasida</td></tr><tr><td><code>404 Not Found</code></td><td>Resurs topilmadi</td><td><code>/kitoblar/999</code></td></tr><tr><td><code>409 Conflict</code></td><td>Holat to'qnashuvi</td><td>Bunday login allaqachon band</td></tr><tr><td><code>422 Unprocessable Entity</code></td><td>Ma'lumot tekshiruvdan o'tmadi</td><td>FastAPI avtomatik qaytaradi</td></tr><tr><td><code>429 Too Many Requests</code></td><td>Juda ko'p so'rov</td><td>Daqiqasiga 100 tadan ortiq</td></tr></tbody></table>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> status\n\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> [<span class=\"s\">\"HTTP_200_OK\"</span>, <span class=\"s\">\"HTTP_401_UNAUTHORIZED\"</span>, <span class=\"s\">\"HTTP_403_FORBIDDEN\"</span>, <span class=\"s\">\"HTTP_409_CONFLICT\"</span>]:\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"=\"</span>, <span class=\"t\">getattr</span>(status, nom))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">for</span> nom <span class=\"k\">in</span> [<span class=\"s\">\"HTTP_200_OK\"</span>, <span class=\"s\">\"HTTP_401_UNAUTHORIZED\"</span>, <span class=\"s\">\"HTTP_403_FORBIDDEN\"</span>, <span class=\"s\">\"HTTP_409_CONFLICT\"</span>]:</code></td><td>Konstanta nomlari bir xil qolipda: <code>HTTP_</code> + raqam + inglizcha nom.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(nom, <span class=\"s\">\"=\"</span>, <span class=\"t\">getattr</span>(status, nom))</code></td><td><code>getattr(obyekt, nom)</code> — atributni nomi (matn) bo'yicha olish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">HTTP_200_OK = 200\nHTTP_401_UNAUTHORIZED = 401\nHTTP_403_FORBIDDEN = 403\nHTTP_409_CONFLICT = 409</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> 401 va 403 ni chalkashtirmang: 401 — \"siz kimsiz?\" (kirish kerak), 403 — \"sizni bilaman, lekin mumkin emas\". Xavfsizlik mavzularida (36–39) ikkalasini ham ishlatamiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"21.2\"><div class=\"card\"><b>🧪 Simulyator — vaziyatni tanlang.</b> <select id=\"stc_s\" onchange=\"stcA()\"><option value=\"0\">Yangi foydalanuvchi yaratildi</option><option value=\"1\">Ro'yxat qaytarildi</option><option value=\"2\">Kitob o'chirildi</option><option value=\"3\">Parol noto'g'ri / token yo'q</option><option value=\"4\">Admin bo'lmagan odam admin sahifasida</option><option value=\"5\">Mahsulot topilmadi</option><option value=\"6\">Login allaqachon band</option><option value=\"7\">Body'da narx matn</option><option value=\"8\">Baza ishlamay qoldi</option></select>\n<pre id=\"stc_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Birinchi raqam — guruh: 2xx muvaffaqiyat, 4xx mijoz xatosi, 5xx server xatosi.</li><li>401 — kirish kerak, 403 — ruxsat yo'q, 404 — topilmadi, 409 — to'qnashuv, 422 — ma'lumot noto'g'ri.</li><li>Keyingi mavzularda forma va fayllarni qabul qilamiz, 26-mavzuda esa xato kodlarini o'zimiz qaytaramiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "\"Kimligingiz ma'lum, lekin ruxsat yo'q\" holati uchun kod?"
+  },
+  {
+   "q": "\"Bunday login allaqachon band\" holati uchun eng mos kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "5xx guruhi kimning xatosi?",
+   "options": [
+    "Brauzerning",
+    "DNS'ning",
+    "Mijozning",
+    "Serverning"
+   ]
+  },
+  {
+   "q": "Token yo'q — kod?",
+   "options": [
+    "404",
+    "400",
+    "401",
+    "403"
+   ]
+  },
+  {
+   "q": "Oddiy foydalanuvchi admin sahifasini so'radi — kod?",
+   "options": [
+    "500",
+    "404",
+    "401",
+    "403"
+   ]
+  },
+  {
+   "q": "Daqiqasiga juda ko'p so'rov — kod?",
+   "options": [
+    "429",
+    "400",
+    "409",
+    "503"
+   ]
+  },
+  {
+   "q": "307 qaysi guruh?",
+   "options": [
+    "Mijoz xatosi",
+    "Yo'naltirish (3xx)",
+    "Muvaffaqiyat",
+    "Server xatosi"
+   ]
+  },
+  {
+   "q": "422 ni odatda kim qaytaradi?",
+   "options": [
+    "Nginx",
+    "FastAPI avtomatik, tekshiruvdan o'tmaganda",
+    "Brauzer",
+    "Faqat biz qo'lda"
+   ]
+  }
+ ]
+}

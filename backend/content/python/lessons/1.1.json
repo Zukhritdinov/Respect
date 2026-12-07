@@ -1,0 +1,74 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Dastur nima va Python uni qanday bajaradi?",
+ "html": "<p>Keling, eng boshidan boshlaymiz: dasturlash aslida nima?</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oshpaz retsept bo'yicha ovqat pishiradi: \"piyozni to'g'ra\", \"yog'ni qizdir\", \"10 daqiqa qovur\". U har bir qadamni tartib bilan bajaradi. Retseptni yozgan odam oshxonada bo'lmasa ham, ovqat tayyor bo'ladi. <b>Dastur</b> ham aynan shunday retsept — faqat oshpaz o'rnida kompyuter turadi.</div>\n<p>Demak, dastur — bu kompyuter tartib bilan bajaradigan <b>buyruqlar ketma-ketligi</b>. Dasturlash esa shu buyruqlarni yozish.</p>\n<h2>Nega maxsus til kerak?</h2>\n<p>Kompyuterning \"miyasi\" — protsessor — faqat juda oddiy, raqamlar bilan ifodalangan buyruqlarni tushunadi. Odam uchun bunday buyruqlarni yozish nihoyatda qiyin. Shuning uchun odamga yaqin so'zlardan iborat <b>dasturlash tillari</b> o'ylab topilgan. Python — shulardan biri. Siz <code>print(\"Salom\")</code> deb yozasiz, qolgan \"tarjima\" ishini Python o'zi bajaradi.</p>\n<h2>Python kodingizni qanday bajaradi?</h2>\n<p>Python o'rnatilganda kompyuteringizda <b>interpretator</b> degan dastur paydo bo'ladi. Uning vazifasi — siz yozgan dasturni o'qib, bajarish. U buni ikki bosqichda qiladi:</p>\n<ol><li><b>Kompilyatsiya.</b> Avval butun faylingizni ko'rib chiqadi: hamma narsa to'g'ri yozilganmi? To'g'ri bo'lsa, kodni o'zi tez bajara oladigan oraliq ko'rinishga — <b>baytkodga</b> — o'giradi.</li><li><b>Bajarish.</b> Keyin baytkodni <b>Python virtual mashinasi</b> (PVM) degan qism buyruqma-buyruq bajaradi — yuqoridan pastga, tartib bilan.</li></ol>\n<div class=\"flow\"><div class=\"st\">Siz yozgan kod<br><code>salom.py</code></div><div class=\"ar\">→</div><div class=\"st\">1. Tekshirish va baytkodga o'girish</div><div class=\"ar\">→</div><div class=\"st hot\">2. PVM bajaradi</div><div class=\"ar\">→</div><div class=\"st\">Natija ekranda</div></div>\n<p>Bu bosqichlar sizdan yashirin va bir zumda o'tadi — siz shunchaki dasturni ishga tushirasiz. Lekin bitta muhim natijasini hozirdan bilib qo'ying: agar faylning <b>istalgan joyida</b> yozuv xatosi bo'lsa (masalan, qavs yopilmagan), Python birinchi bosqichdayoq to'xtaydi va <b>birorta qator ham bajarilmaydi</b>. Buni 1.3-darsda o'z ko'zingiz bilan ko'rasiz.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Python faylingiz yonida <code>__pycache__</code> papkasi paydo bo'lsa, xavotir olmang — Python baytkodni keyingi safar tezroq ishga tushirish uchun shu yerda saqlaydi. Uni o'chirsangiz ham hech narsa buzilmaydi.</div>\n<h2>Birinchi dastur</h2>\n<p>Mana eng kichik Python dasturi. U ekranga bitta gap chiqaradi:</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"Salom, dunyo!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Salom, dunyo!\"</span>)</code></td><td><code>print</code> — inglizcha \"chop et\" degani. U qavs ichida berilgan narsani ekranga chiqaradi. Matn qo'shtirnoq ichida yoziladi — shunda Python uni buyruq emas, oddiy matn ekanini biladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, dunyo!</pre></details>\n<p>Ko'p tillarda xuddi shu ish uchun bir necha qator \"tayyorgarlik\" kodi kerak. Python'da esa bitta qator yetadi. Python'ning asosiy kuchi ham shunda — <b>sodda va o'qishga oson</b>.</p>\n<h2>Python nima uchun bunchalik mashhur?</h2>\n<ul><li><b>O'qish oson.</b> Kod deyarli oddiy ingliz tilidagi gaplarga o'xshaydi, shuning uchun uni yozish ham, keyin tushunish ham oson.</li><li><b>Ko'p sohada ishlatiladi.</b> Veb-saytlarning server qismi (FastAPI, Django), Telegram botlar (aiogram), ma'lumotlar tahlili, sun'iy intellekt, zerikarli ishlarni avtomatlashtirish.</li><li><b>Tayyor kutubxonalar juda ko'p.</b> Ko'p ishni noldan yozish shart emas — kimdir allaqachon yozib, bepul ulashgan.</li><li><b>Bepul</b> va Windows, macOS, Linux'da bir xil ishlaydi.</li></ul>\n<p>Kamchiligi ham bor, uni halol aytish kerak: Python dasturlari C yoki C++ da yozilgan dasturlarga qaraganda odatda <b>sekinroq</b> ishlaydi — chunki ular protsessorda to'g'ridan-to'g'ri emas, PVM orqali bajariladi. Lekin ko'pchilik vazifalarda bu farq sezilmaydi, yozish tezligi esa ancha katta afzallik.</p>\n<h2>Python 2 va Python 3</h2>\n<p>Hozir faqat <b>Python 3</b> ishlatiladi (3.12, 3.13, 3.14 kabi versiyalar). Eski <b>Python 2</b> ni qo'llab-quvvatlash 2020-yilda butunlay to'xtatilgan. Internetda <code>print \"Salom\"</code> (qavssiz) ko'rinishidagi kodni uchratsangiz, bu Python 2 kodi — u Python 3 da ishlamaydi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu kursdagi barcha misollar Python 3.12 va undan yangi versiyalar uchun yozilgan va haqiqatan ishga tushirib tekshirilgan.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Python katta va kichik harflarni farqlaydi: <code>print</code> — to'g'ri, <code>Print</code> yoki <code>PRINT</code> — xato. Bu qoida butun kurs davomida amal qiladi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Dastur — kompyuter tartib bilan bajaradigan buyruqlar ketma-ketligi.</li><li>Python avval butun faylni tekshirib baytkodga o'giradi, keyin PVM uni yuqoridan pastga bajaradi.</li><li>Faylda yozuv xatosi bo'lsa, birorta qator ham bajarilmaydi.</li><li><code>print(...)</code> qavs ichidagini ekranga chiqaradi; matn qo'shtirnoqda yoziladi.</li><li>Faqat Python 3 ni o'rganamiz; katta-kichik harf muhim.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ekranga matn chiqaradigan funksiya nomini yozing: ____"
+  },
+  {
+   "q": "Python kodini o'qib bajaradigan dastur nima deb ataladi? (bir so'z)"
+  },
+  {
+   "q": "Python kodni bajarishdan oldin qanday oraliq ko'rinishga o'giradi? (bir so'z)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Dastur nima?",
+   "options": [
+    "Kompyuter tartib bilan bajaradigan buyruqlar ketma-ketligi",
+    "Internet sahifasi",
+    "Faqat o'yinlar",
+    "Kompyuterning ekrani"
+   ]
+  },
+  {
+   "q": "Python faylni ishga tushirganda birinchi navbatda nima qiladi?",
+   "options": [
+    "Butun faylni tekshirib, baytkodga o'giradi",
+    "Faylni internetga yuboradi",
+    "Birinchi qatorni darhol bajaradi",
+    "Faylni nusxalaydi"
+   ]
+  },
+  {
+   "q": "Faylning 10-qatorida qavs yopilmagan bo'lsa, 1–9-qatorlar bajariladimi?",
+   "options": [
+    "Faqat birinchi qator bajariladi",
+    "Ha, xato qatori o'tkazib yuboriladi",
+    "Ha, 9-qatorgacha bajariladi",
+    "Yo'q, birorta qator bajarilmaydi"
+   ]
+  },
+  {
+   "q": "<code>print(\"Salom\")</code> nima qiladi?",
+   "options": [
+    "Printerdan qog'oz chiqaradi",
+    "Hech narsa qilmaydi",
+    "Faylni o'chiradi",
+    "Ekranga Salom chiqaradi"
+   ]
+  },
+  {
+   "q": "Qaysi yozuv Python 3 da to'g'ri?",
+   "options": [
+    "<code>print \"Salom\"</code>",
+    "<code>PRINT(\"Salom\")</code>",
+    "<code>Print(\"Salom\")</code>",
+    "<code>print(\"Salom\")</code>"
+   ]
+  },
+  {
+   "q": "Python'ning halol tan olinadigan kamchiligi?",
+   "options": [
+    "O'qish qiyinligi",
+    "Faqat Windows'da ishlashi",
+    "C/C++ ga nisbatan sekinroq ishlashi",
+    "Bepul emasligi"
+   ]
+  }
+ ]
+}

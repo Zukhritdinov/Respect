@@ -1,0 +1,65 @@
+{
+ "id": "11.2",
+ "topic": 11,
+ "title": "Hujjat uchun: description, examples, title",
+ "html": "<p><code>Field</code> ham <code>Query</code> kabi hujjat ma'lumotlarini oladi. Ular tekshiruvga ta'sir qilmaydi, lekin <code>/docs</code> dagi <b>Schemas</b> bo'limida va namunaviy JSON'da paydo bo'ladi. Frontend dasturchi har bir maydon nimani anglatishini, qanday chegaralari borligini va qanday qiymat yozish kerakligini o'sha yerdan ko'radi.</p>\n<pre><span class=\"k\">import</span> json\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span> = Field(min_length=2, description=<span class=\"s\">\"Mahsulotning do'kondagi nomi\"</span>, examples=[<span class=\"s\">\"Qizil olma\"</span>])\n    narx: <span class=\"t\">float</span> = Field(gt=0, title=<span class=\"s\">\"Narx (so'm)\"</span>, examples=[12000])\n    chegirma: <span class=\"t\">int</span> = Field(0, ge=0, le=90, description=<span class=\"s\">\"Foizda\"</span>)\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(mahsulot: Mahsulot):\n    <span class=\"k\">return</span> mahsulot\n\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>][<span class=\"s\">\"Mahsulot\"</span>]\n<span class=\"k\">for</span> nom, xususiyat <span class=\"k\">in</span> sxema[<span class=\"s\">\"properties\"</span>].items():\n    <span class=\"t\">print</span>(nom, json.dumps(xususiyat, ensure_ascii=<span class=\"k\">False</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"majburiy:\"</span>, sxema[<span class=\"s\">\"required\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>nom: <span class=\"t\">str</span> = Field(min_length=2, description=<span class=\"s\">\"Mahsulotning do'kondagi nomi\"</span>, examples=[<span class=\"s\">\"Qizil olma\"</span>])</code></td><td><code>description</code> — maydon tavsifi; <code>examples</code> — namunaviy qiymatlar <b>ro'yxati</b>. <code>/docs</code> dagi \"Try it out\" tugmasi aynan shu misollar bilan to'ldiriladi.</td></tr><tr><td>12</td><td><code>narx: <span class=\"t\">float</span> = Field(gt=0, title=<span class=\"s\">\"Narx (so'm)\"</span>, examples=[12000])</code></td><td><code>title</code> — sarlavha. Berilmasa, Pydantic maydon nomidan yasaydi (<code>chegirma</code> → <code>Chegirma</code>).</td></tr><tr><td>13</td><td><code>chegirma: <span class=\"t\">int</span> = Field(0, ge=0, le=90, description=<span class=\"s\">\"Foizda\"</span>)</code></td><td>Birinchi pozitsion argument — standart qiymat: <code>Field(0, ...)</code> va <code>Field(default=0, ...)</code> bir xil.</td></tr><tr><td>20</td><td><code></code></td><td>OpenAPI sxemasidagi <code>Mahsulot</code> modelini o'qiymiz — <code>/docs</code> ko'rsatadigan ma'lumotning aynan o'zi.</td></tr><tr><td>23</td><td><code><span class=\"t\">print</span>(nom, json.dumps(xususiyat, ensure_ascii=<span class=\"k\">False</span>))</code></td><td>Majburiy maydonlar ro'yxati: standart qiymati borlari (<code>chegirma</code>) unga kirmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">nom {\"type\": \"string\", \"minLength\": 2, \"title\": \"Nom\", \"description\": \"Mahsulotning do'kondagi nomi\", \"examples\": [\"Qizil olma\"]}\nnarx {\"type\": \"number\", \"exclusiveMinimum\": 0.0, \"title\": \"Narx (so'm)\", \"examples\": [12000]}\nchegirma {\"type\": \"integer\", \"maximum\": 90.0, \"minimum\": 0.0, \"title\": \"Chegirma\", \"description\": \"Foizda\", \"default\": 0}\nmajburiy: ['nom', 'narx']</pre></details>\n<p>Chiqishga qarang: bizning qoidalarimiz JSON Schema tiliga o'girilgan. <code>gt=0</code> → <code>exclusiveMinimum: 0</code>, <code>ge=0</code> → <code>minimum: 0</code>, <code>min_length=2</code> → <code>minLength: 2</code>. Frontend'dagi forma kutubxonalari ham, kod generatorlari ham (81-mavzu) shu sxemani o'qib, xuddi shu qoidalarni o'zida takrorlay oladi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eski darsliklarda <code>Field(example=\"...\")</code> (birlik, ro'yxatsiz) yoki <code>class Config: schema_extra = {...}</code> uchraydi. Bular Pydantic v1 usullari. Hozirgi to'g'ri yozuv — <code>Field(examples=[...])</code> (ko'plik, ro'yxat) va <code>model_config = {\"json_schema_extra\": {...}}</code>. Butun model uchun misol berishni 13-mavzuda ko'ramiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"11.4\"><div class=\"card\"><b>🧪 JSON Schema'ga qanday tushadi?</b><br>\n<pre style=\"margin:6px 0\">price: float = Field(gt=0, description=\"The price must be greater than zero\", json_schema_extra={\"<input id=\"jk\" value=\"note\" size=\"8\" oninput=\"jsx()\">\": \"<input id=\"jv\" value=\"custom\" size=\"10\" oninput=\"jsx()\">\"})</pre>\n<pre id=\"jo\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>description</code>, <code>title</code>, <code>examples=[...]</code> — faqat hujjat uchun, tekshiruvga ta'sir qilmaydi.</li><li>Qoidalar JSON Schema'ga o'giriladi: <code>gt</code> → <code>exclusiveMinimum</code>, <code>ge</code> → <code>minimum</code>, <code>min_length</code> → <code>minLength</code>.</li><li><code>Field(0, ...)</code> — birinchi argument standart qiymat.</li><li>Eski <code>example=</code> va <code>class Config</code> o'rniga <code>examples=[...]</code> va <code>model_config</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Maydon uchun namunaviy qiymatlar <code>Field</code> ning qaysi argumentiga ro'yxat bo'lib beriladi?"
+  },
+  {
+   "q": "<code>ge=0</code> JSON Schema'da qaysi kalitga aylanadi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n<span class=\"k\">class</span> M(BaseModel):\n    x: <span class=\"t\">int</span> = Field(5, le=10)\n<span class=\"t\">print</span>(M().x)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>description</code> tekshiruvga ta'sir qiladimi?",
+   "options": [
+    "Faqat matnlar uchun",
+    "Faqat body'da",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>gt=0</code> JSON Schema'da?",
+   "options": [
+    "exclusiveMinimum: 0",
+    "maximum: 0",
+    "minLength: 0",
+    "minimum: 0"
+   ]
+  },
+  {
+   "q": "Pydantic v2 da misol berishning to'g'ri usuli?",
+   "options": [
+    "<code>Field(examples=[...])</code>",
+    "<code>class Config: schema_extra</code>",
+    "<code>Field(example=...)</code>",
+    "<code>Field(sample=...)</code>"
+   ]
+  },
+  {
+   "q": "<code>title</code> berilmasa?",
+   "options": [
+    "Maydon nomidan yasaladi",
+    "Bo'sh qoladi",
+    "Xato beradi",
+    "Model nomi qo'yiladi"
+   ]
+  },
+  {
+   "q": "Standart qiymatli maydon <code>required</code> ro'yxatiga kiradimi?",
+   "options": [
+    "Yo'q",
+    "Faqat int bo'lsa",
+    "Ha",
+    "Faqat Field bilan"
+   ]
+  }
+ ]
+}

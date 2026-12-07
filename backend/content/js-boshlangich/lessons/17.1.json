@@ -1,0 +1,56 @@
+{
+ "id": "17.1",
+ "topic": 17,
+ "title": "Rest operatori",
+ "html": "<div class=\"theory\"><p><b>Rest</b> — spread'ning teskarisi: funksiya parametrlarida <code>...args</code> qolgan barcha argumentlarni <b>massivga yig'adi</b>. U faqat oxirgi parametr bo'lishi mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Istalgancha argument</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func(a, ...rest) {\n  console.log(a);      <span class=\"c\">// birinchi argument</span>\n  console.log(rest);   <span class=\"c\">// qolganlari massivda</span>\n}\nfunc(<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func(a, ...rest) {\\n  console.log(a);      // birinchi argument\\n  console.log(rest);   // qolganlari massivda\\n}\\nfunc(1, 2, 3, 4);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Istalgan sondagi argumentlar yig'indisini qaytaradigan funksiya yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> sum(...nums) {\n  <span class=\"k\">return</span> nums.reduce((acc, n) =&gt; acc + n, <span class=\"n\">0</span>);\n}\nconsole.log(sum(<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>), sum(<span class=\"n\">10</span>, <span class=\"n\">20</span>, <span class=\"n\">30</span>, <span class=\"n\">40</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function sum(...nums) {\\n  return nums.reduce((acc, n) =&gt; acc + n, 0);\\n}\\nconsole.log(sum(1, 2, 3), sum(10, 20, 30, 40));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Rest operatori nima qiladi?",
+   "options": [
+    "Massivni yoyadi",
+    "Argumentlarni o'chiradi",
+    "Funksiyani to'xtatadi",
+    "Qolgan argumentlarni massivga yig'adi"
+   ]
+  },
+  {
+   "q": "Rest parametr qayerda bo'lishi mumkin?",
+   "options": [
+    "Faqat oxirgi parametr",
+    "Istalgan joyda",
+    "Faqat birinchi",
+    "Faqat o'rtada"
+   ]
+  },
+  {
+   "q": "<code>function f(a, ...rest) { return rest; } f(1, 2, 3, 4)</code>?",
+   "options": [
+    "<code>[1, 2, 3, 4]</code>",
+    "<code>[1]</code>",
+    "<code>[2, 3, 4]</code>",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>function sum(...n) { return n.reduce((a, x) =&gt; a + x, 0); } sum(10, 20, 30, 40)</code>?",
+   "options": [
+    "40",
+    "100",
+    "<code>[10, 20, 30, 40]</code>",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>function f(...args) { return args.length; } f()</code>?",
+   "options": [
+    "0",
+    "Xato",
+    "1",
+    "<code>undefined</code>"
+   ]
+  }
+ ],
+ "source_n": 294
+}

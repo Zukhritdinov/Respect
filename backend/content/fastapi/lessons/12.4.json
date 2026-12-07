@@ -1,0 +1,65 @@
+{
+ "id": "12.4",
+ "topic": 12,
+ "title": "Sof ro'yxat va lug'at body, mavzu xulosasi",
+ "html": "<p>Body har doim ham obyekt (<code>{...}</code>) bo'lishi shart emas. Bir nechta yozuvni birdaniga qo'shishda body'ning o'zi <b>ro'yxat</b> bo'ladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Talaba(BaseModel):\n    ism: <span class=\"t\">str</span>\n    guruh: <span class=\"t\">str</span>\n\n\n@app.post(<span class=\"s\">\"/talabalar/toplab\"</span>)\n<span class=\"k\">def</span> toplab(talabalar: <span class=\"t\">list</span>[Talaba]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"qoshildi\"</span>: <span class=\"t\">len</span>(talabalar), <span class=\"s\">\"ismlar\"</span>: [t.ism <span class=\"k\">for</span> t <span class=\"k\">in</span> talabalar]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">def</span> toplab(talabalar: <span class=\"t\">list</span>[Talaba]):</code></td><td>Parametr turi — <code>list[Talaba]</code>. Bu yagona body parametri bo'lgani uchun JSON'ning o'zi ro'yxat: <code>[{...}, {...}]</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /talabalar/toplab\n  body: [{\"ism\": \"Aziz\", \"guruh\": \"IT-21\"}, {\"ism\": \"Malika\", \"guruh\": \"IT-22\"}]\n← 200\n{\"qoshildi\": 2, \"ismlar\": [\"Aziz\", \"Malika\"]}</pre></details>\n<h2>Lug'at body: kalitlari oldindan noma'lum</h2>\n<p>Ba'zan kalitlar oldindan ma'lum emas: masalan, mahsulot id'si → yangi narx. Model yozib bo'lmaydi (maydon nomlari noma'lum), lekin <code>dict</code> ishlatish mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/narxlar\"</span>)\n<span class=\"k\">def</span> narxlar(yangi: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, <span class=\"t\">float</span>]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"ozgardi\"</span>: <span class=\"t\">len</span>(yangi), <span class=\"s\">\"eng_qimmat_id\"</span>: <span class=\"t\">max</span>(yangi, key=yangi.get)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> narxlar(yangi: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, <span class=\"t\">float</span>]):</code></td><td><code>dict[int, float]</code> — kalitlari butun son, qiymatlari kasr son. JSON'da kalitlar doim matn (<code>\"3\"</code>), lekin Pydantic ularni <code>int</code> ga o'giradi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"ozgardi\"</span>: <span class=\"t\">len</span>(yangi), <span class=\"s\">\"eng_qimmat_id\"</span>: <span class=\"t\">max</span>(yangi, key=yangi.get)}</code></td><td><code>max(yangi, key=yangi.get)</code> — qiymati eng katta bo'lgan kalit. Javobda <code>7</code> son bo'lib qaytdi — kalit haqiqatan <code>int</code> ga aylangan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /narxlar\n  body: {\"3\": 12000, \"7\": \"45000\", \"12\": 8500}\n← 200\n{\"ozgardi\": 3, \"eng_qimmat_id\": 7}\n\n→ POST /narxlar\n  body: {\"olma\": 12000}\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"body\", \"olma\", \"[key]\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"olma\"}]}</pre></details>\n<p>Kalitdagi xatoda <code>loc</code> oxirida <code>\"[key]\"</code> turadi: \"muammo <code>olma</code> qiymatida emas, <b>kalitning o'zida</b>\".</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Tuzilma</th><th>Tur izohi</th><th>JSON</th></tr></thead><tbody><tr><td>Oddiy ro'yxat</td><td><code>teglar: list[str]</code></td><td><code>\"teglar\": [\"a\", \"b\"]</code></td></tr><tr><td>Takrorsiz to'plam</td><td><code>teglar: set[str]</code></td><td><code>\"teglar\": [\"a\", \"b\"]</code></td></tr><tr><td>Ichki model</td><td><code>muallif: Muallif</code></td><td><code>\"muallif\": {...}</code></td></tr><tr><td>Modellar ro'yxati</td><td><code>rasmlar: list[Rasm]</code></td><td><code>\"rasmlar\": [{...}, {...}]</code></td></tr><tr><td>Sof ro'yxat body</td><td><code>def f(t: list[Talaba])</code></td><td><code>[{...}, {...}]</code></td></tr><tr><td>Lug'at body</td><td><code>def f(d: dict[int, float])</code></td><td><code>{\"3\": 1.5}</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"12.5\"><div class=\"card\"><b>🧪 <code>dict[int, float]</code> simulyatori:</b><br>\n<textarea id=\"dwb\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"dw()\"></textarea>\n<div class=\"chips\"><span onclick=\"$('#dwb').value='{\\n  &quot;1&quot;: 2.5,\\n  &quot;2&quot;: &quot;3.5&quot;,\\n  &quot;10&quot;: 7\\n}';dw()\">to'g'ri</span><span onclick=\"$('#dwb').value='{\\n  &quot;a&quot;: 1.5\\n}';dw()\">kalit son emas</span><span onclick=\"$('#dwb').value='{\\n  &quot;1&quot;: &quot;x&quot;\\n}';dw()\">qiymat son emas</span></div>\n<pre id=\"dwo\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Body ro'yxat bo'lishi mumkin: <code>def f(t: list[Model])</code>.</li><li>Kalitlari noma'lum ma'lumot uchun <code>dict[K, V]</code>; JSON kalitlari matndan <code>K</code> turiga o'giriladi.</li><li>Kalit xatosida <code>loc</code> oxirida <code>\"[key]\"</code>.</li><li>Keyingi mavzuda <code>/docs</code> uchun butun modelga misol ma'lumot berishni o'rganamiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Kalitlari son, qiymatlari matn bo'lgan lug'at uchun tur izohi?"
+  },
+  {
+   "q": "Lug'at kalitidagi xatoda <code>loc</code> oxirida qaysi belgi turadi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.post(<span class=\"s\">\"/d\"</span>)\n<span class=\"k\">def</span> f(d: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>]): <span class=\"k\">return</span> <span class=\"t\">sum</span>(d.values())\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/d\"</span>, json={<span class=\"s\">\"a\"</span>: 1, <span class=\"s\">\"b\"</span>: <span class=\"s\">\"2\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(t: list[Talaba])</code> — JSON body?",
+   "options": [
+    "<code>{\"t\": [...]}</code>",
+    "Matn",
+    "<code>{...}</code>",
+    "<code>[{...}, {...}]</code>"
+   ]
+  },
+  {
+   "q": "JSON obyektining kalitlari qaysi turda keladi?",
+   "options": [
+    "Faqat int",
+    "Doim matn",
+    "Doim son",
+    "Istalgan"
+   ]
+  },
+  {
+   "q": "<code>dict[int, float]</code> ga <code>{\"olma\": 1}</code>?",
+   "options": [
+    "422, loc oxirida \"olma\"",
+    "olma=0",
+    "422, loc oxirida \"[key]\"",
+    "200"
+   ]
+  },
+  {
+   "q": "Qachon <code>dict</code> ishlatiladi, model emas?",
+   "options": [
+    "Hech qachon",
+    "Faqat GET da",
+    "Kalitlar oldindan noma'lum bo'lganda",
+    "Doim"
+   ]
+  },
+  {
+   "q": "Bir nechta yozuvni birdaniga qo'shish uchun qulay body?",
+   "options": [
+    "Modellar ro'yxati",
+    "Bitta matn",
+    "Query parametr",
+    "Header"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "19.8",
+ "topic": 19,
+ "title": "Timestamp'lar farqi",
+ "html": "<div class=\"theory\"><p>Ikki timestamp ayirmasini kerakli birlikka o'tkazish: soniya — <code>/1000</code>, daqiqa — <code>/(1000*60)</code>, soat — <code>/(1000*60*60)</code>, kun — <code>/(1000*60*60*24)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Yangi yilgacha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> ny = <span class=\"k\">new</span> Date(now.getFullYear() + <span class=\"n\">1</span>, <span class=\"n\">0</span>, <span class=\"n\">1</span>);\n<span class=\"k\">let</span> diff = ny.getTime() - now.getTime();\nconsole.log(Math.floor(diff / (<span class=\"n\">1000</span> * <span class=\"n\">60</span> * <span class=\"n\">60</span> * <span class=\"n\">24</span>)) + <span class=\"s\">' kun qoldi'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet ny = new Date(now.getFullYear() + 1, 0, 1);\\nlet diff = ny.getTime() - now.getTime();\\nconsole.log(Math.floor(diff / (1000 * 60 * 60 * 24)) + &#x27; kun qoldi&#x27;);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kun boshidan hozirgacha necha daqiqa o'tganini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> start = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), now.getDate());   <span class=\"c\">// bugun 00:00</span>\nconsole.log(Math.floor((now - start) / (<span class=\"n\">1000</span> * <span class=\"n\">60</span>)));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet start = new Date(now.getFullYear(), now.getMonth(), now.getDate());   // bugun 00:00\\nconsole.log(Math.floor((now - start) / (1000 * 60)));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Millisekundni soniyaga o'tkazish?",
+   "options": [
+    "<code>/ 3600</code>",
+    "<code>* 1000</code>",
+    "<code>/ 60</code>",
+    "<code>/ 1000</code>"
+   ]
+  },
+  {
+   "q": "Millisekundni soatga?",
+   "options": [
+    "<code>/ (1000 * 60)</code>",
+    "<code>/ 3600</code>",
+    "<code>* 3600</code>",
+    "<code>/ (1000 * 60 * 60)</code>"
+   ]
+  },
+  {
+   "q": "Yangi yilgacha qolgan kunlarda nega <code>Math.floor</code>?",
+   "options": [
+    "Sonni oshirish uchun",
+    "To'liq kunlar sonini olish uchun",
+    "Kerak emas",
+    "Xato bermaslik uchun"
+   ]
+  },
+  {
+   "q": "Bugun 00:00 ni yaratish?",
+   "options": [
+    "<code>new Date()</code>",
+    "<code>new Date(0)</code>",
+    "<code>Date.now()</code>",
+    "<code>new Date(y, m, d)</code> (soatsiz)"
+   ]
+  },
+  {
+   "q": "120 000 ms necha daqiqa?",
+   "options": [
+    "2",
+    "120",
+    "12",
+    "20"
+   ]
+  }
+ ],
+ "source_n": 320
+}

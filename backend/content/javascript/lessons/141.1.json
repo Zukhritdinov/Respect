@@ -1,0 +1,74 @@
+{
+ "id": "141.1",
+ "topic": 141,
+ "title": "Test yozish",
+ "html": "<p>Test — kodni tekshiruvchi kod. Foydasi bugun emas, <b>ertaga</b> bilinadi: biror narsani o'zgartirganda qolgani buzilmaganini bir soniyada bilasiz. Node'da tayyor vosita bor: <code>node:test</code>, o'rnatish shart emas.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Uchuvchi har parvoz oldidan ro'yxat bo'yicha tekshiradi — kecha uchgan bo'lsa ham.</div>\n<p class=\"ex-title\">📄 narx.mjs</p><pre class=\"out\">export function chegirma(narx, foiz) {\n  if (!Number.isFinite(narx) || narx &lt; 0) throw new RangeError(\"narx noto'g'ri\");\n  if (foiz &lt; 0 || foiz &gt; 100) throw new RangeError(\"foiz 0–100 oralig'ida\");\n  return Math.round(narx * (1 - foiz / 100));\n}\n\nexport async function kursOl(valyuta, olish = fetch) {\n  const j = await olish(\"/kurs/\" + valyuta);\n  if (!j.ok) throw new Error(\"kurs yo'q\");\n  return (await j.json()).kurs;\n}</pre>\n<p class=\"ex-title\">📄 narx.test.mjs</p><pre class=\"out\">import { test, describe, mock } from \"node:test\";\nimport assert from \"node:assert/strict\";\nimport { chegirma, kursOl } from \"./narx.mjs\";\n\ndescribe(\"chegirma\", () =&gt; {\n  for (const [narx, foiz, kutilgan] of [[100, 10, 90], [99, 50, 50], [5, 100, 0], [0, 10, 0]]) {\n    test(`${narx} dan ${foiz}%`, () =&gt; assert.equal(chegirma(narx, foiz), kutilgan));\n  }\n  test(\"noto'g'ri foiz\", () =&gt; assert.throws(() =&gt; chegirma(1, 101), RangeError));\n  test(\"ataylab yiqiladigan\", () =&gt; assert.equal(chegirma(100, 10), 91));\n});\n\ntest(\"kurs olinadi\", async () =&gt; {\n  const soxta = mock.fn(async () =&gt; ({ ok: true, json: async () =&gt; ({ kurs: 12500 }) }));\n  assert.equal(await kursOl(\"USD\", soxta), 12500);\n  assert.equal(soxta.mock.callCount(), 1);\n  assert.deepEqual(soxta.mock.calls[0].arguments, [\"/kurs/USD\"]);\n});\n\ntest(\"server xatosi\", async () =&gt; {\n  await assert.rejects(kursOl(\"USD\", async () =&gt; ({ ok: false })), /kurs yo'q/);\n});</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { run } <span class=\"k\">from</span> <span class=\"s\">\"node:test\"</span>;\n<span class=\"k\">import</span> { resolve } <span class=\"k\">from</span> <span class=\"s\">\"node:path\"</span>;\n\n<span class=\"k\">const</span> natija = { otdi: 0, yiqildi: 0 };\n<span class=\"k\">for</span> <span class=\"k\">await</span> (<span class=\"k\">const</span> { type, data } <span class=\"k\">of</span> run({ files: [resolve(<span class=\"s\">\"narx.test.mjs\"</span>)] })) {\n  <span class=\"k\">if</span> (data?.details?.type === <span class=\"s\">\"suite\"</span> || data?.name?.endsWith(<span class=\"s\">\".mjs\"</span>)) <span class=\"k\">continue</span>;\n  <span class=\"k\">if</span> (type === <span class=\"s\">\"test:pass\"</span>) natija.otdi++, <span class=\"t\">console</span>.log(<span class=\"s\">\"✔\"</span>, data.name);\n  <span class=\"k\">if</span> (type === <span class=\"s\">\"test:fail\"</span>) {\n    natija.yiqildi++;\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"✖\"</span>, data.name, <span class=\"s\">\"|\"</span>, data.details.error.cause?.message.split(<span class=\"s\">\"\\n\"</span>)[0]);\n  }\n}\n<span class=\"t\">console</span>.log(natija);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">for</span> <span class=\"k\">await</span> (<span class=\"k\">const</span> { type, data } <span class=\"k\">of</span> run({ files: [resolve(<span class=\"s\">\"narx.test.mjs\"</span>)] })) {</code></td><td>Odatda shunchaki <code>node --test</code> deyiladi — hamma <code>*.test.mjs</code> topiladi. Bu yerda natijani qisqa chiqarish uchun koddan ishga tushirdik.</td></tr><tr><td>10</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"✖\"</span>, data.name, <span class=\"s\">\"|\"</span>, data.details.error.cause?.message.split(<span class=\"s\">\"\\n\"</span>)[0]);</code></td><td>Yiqilgan testning sababi: nima kutilgan edi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">✔ 100 dan 10%\n✔ 99 dan 50%\n✔ 5 dan 100%\n✔ 0 dan 10%\n✔ noto'g'ri foiz\n✖ ataylab yiqiladigan | Expected values to be strictly equal:\n✔ kurs olinadi\n✔ server xatosi\n{ otdi: 7, yiqildi: 1 }</pre></details>\n<ul><li><b>AAA</b>: tayyorla (Arrange) → bajar (Act) → tekshir (Assert).</li><li>Chegaralarni sinang: 0, 100, 101, bo'sh, manfiy.</li><li><code>assert/strict</code> — <code>===</code> va chuqur taqqoslash (<code>deepEqual</code>).</li><li>Tarmoqqa <b>bog'lanmang</b>: <code>fetch</code> o'rniga soxta funksiya bering (dependency injection).</li></ul>\n<h2>Vaqtni boshqarish</h2>\n<pre><span class=\"k\">import</span> { mock } <span class=\"k\">from</span> <span class=\"s\">\"node:test\"</span>;\n\n<span class=\"k\">function</span> tinchigach(f, ms) {\n  <span class=\"k\">let</span> t;\n  <span class=\"k\">return</span> (...a) =&gt; {\n    <span class=\"t\">clearTimeout</span>(t);\n    t = <span class=\"t\">setTimeout</span>(() =&gt; f(...a), ms);\n  };\n}\n\nmock.timers.enable({ apis: [<span class=\"s\">\"setTimeout\"</span>] });\n<span class=\"k\">const</span> f = mock.fn();\n<span class=\"k\">const</span> d = tinchigach(f, 300);\n\nd(<span class=\"s\">\"n\"</span>);\nmock.timers.tick(200);\nd(<span class=\"s\">\"no\"</span>);\nmock.timers.tick(299);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"chaqirildi:\"</span>, f.mock.callCount());\nmock.timers.tick(1);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"chaqirildi:\"</span>, f.mock.callCount(), f.mock.calls[0].arguments);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>mock.timers.enable({ apis: [<span class=\"s\">\"setTimeout\"</span>] });</code></td><td>Soxta soat: <code>setTimeout</code> haqiqiy vaqtni kutmaydi.</td></tr><tr><td>16</td><td><code>mock.timers.tick(200);</code></td><td>Vaqtni 200 ms <b>oldinga surdik</b> — test darrov tugaydi.</td></tr><tr><td>19</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"chaqirildi:\"</span>, f.mock.callCount());</code></td><td>299 ms — hali erta. Chegarani aniq sinadik.</td></tr><tr><td>21</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"chaqirildi:\"</span>, f.mock.callCount(), f.mock.calls[0].arguments);</code></td><td>Roppa-rosa 300 ms da, oxirgi matn bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">chaqirildi: 0\nchaqirildi: 1 [ 'no' ]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> \"Test o'tdi\" — \"xato yo'q\" degani emas: test <b>tekshirgan narsasi</b> to'g'ri degani. Yangi testni bir marta ataylab yiqitib ko'ring — u umuman yiqila oladimi?</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>test</code>, <code>describe</code>, <code>assert/strict</code>; <code>node --test</code>.</li><li><code>assert.throws</code>, <code>assert.rejects</code>, jadvalli testlar.</li><li><code>mock.fn</code> — soxta funksiya; <code>mock.timers</code> — soxta vaqt.</li><li>Testni bir marta yiqitib ko'ring.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Testlarni ishga tushirish: <code>node ____</code>"
+  },
+  {
+   "q": "Promis rad etilishini tekshirish: <code>assert.____</code>"
+  },
+  {
+   "q": "Soxta funksiya: <code>mock.____()</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "AAA?",
+   "options": [
+    "Avtomatik",
+    "Uch test",
+    "Asinxron",
+    "Tayyorla, bajar, tekshir"
+   ]
+  },
+  {
+   "q": "Obyektlarni taqqoslash?",
+   "options": [
+    "==",
+    "ok",
+    "equal",
+    "deepEqual"
+   ]
+  },
+  {
+   "q": "Tarmoqli funksiyani test qilish?",
+   "options": [
+    "alert",
+    "Test qilmaslik",
+    "Haqiqiy server",
+    "Soxta fetch berish"
+   ]
+  },
+  {
+   "q": "Debounce testi?",
+   "options": [
+    "Soxta taymer",
+    "Qo'lda",
+    "sleep 5s",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Yangi testni nega yiqitish?",
+   "options": [
+    "Tezlik",
+    "Qiziq",
+    "Yiqila olishini bilish",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Chegara testi?",
+   "options": [
+    "0, 100, 101",
+    "Tasodifiy",
+    "50",
+    "Faqat 10"
+   ]
+  }
+ ]
+}

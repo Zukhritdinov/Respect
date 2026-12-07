@@ -1,0 +1,56 @@
+{
+ "id": "12.5",
+ "topic": 12,
+ "title": "Yopilmalardagi hisoblagich",
+ "html": "<div class=\"theory\"><p>Klassik misol: har chaqirilganda keyingi sonni qaytaradigan hisoblagich. Har bir <code>makeCounter()</code> chaqiruvi <b>mustaqil</b> hisoblagich yaratadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki mustaqil hisoblagich</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    count++;\n    <span class=\"k\">return</span> count;\n  };\n}\n<span class=\"k\">let</span> c1 = makeCounter();\n<span class=\"k\">let</span> c2 = makeCounter();\nconsole.log(c1(), c1(), c1());   <span class=\"c\">// 1 2 3</span>\nconsole.log(c2());               <span class=\"c\">// 1 — alohida</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeCounter() {\\n  let count = 0;\\n  return function() {\\n    count++;\\n    return count;\\n  };\\n}\\nlet c1 = makeCounter();\\nlet c2 = makeCounter();\\nconsole.log(c1(), c1(), c1());   // 1 2 3\\nconsole.log(c2());               // 1 — alohida&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har chaqiruvda 10 dan boshlab bittadan kamayadigan, 0 ga yetganda to'xtaydigan (0 qaytaraveradigan) hisoblagich yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> makeCountdown() {\n  <span class=\"k\">let</span> n = <span class=\"n\">10</span>;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    <span class=\"k\">if</span> (n &gt; <span class=\"n\">0</span>) n--;\n    <span class=\"k\">return</span> n;\n  };\n}\n<span class=\"k\">let</span> c = makeCountdown();\nconsole.log(c(), c(), c());  <span class=\"c\">// 9 8 7</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function makeCountdown() {\\n  let n = 10;\\n  return function() {\\n    if (n &gt; 0) n--;\\n    return n;\\n  };\\n}\\nlet c = makeCountdown();\\nconsole.log(c(), c(), c());  // 9 8 7&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let c1 = makeCounter(); c1(); c1(); c1();</code> uchinchi natija?",
+   "options": [
+    "0",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "q": "Shundan keyin <code>let c2 = makeCounter(); c2();</code>?",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "q": "Nega c1 va c2 mustaqil?",
+   "options": [
+    "Har makeCounter chaqiruvi yangi <code>count</code> yaratadi",
+    "Ular bitta funksiya",
+    "Tasodifan",
+    "count global"
+   ]
+  },
+  {
+   "q": "10 dan kamayuvchi hisoblagich: birinchi chaqiruv?",
+   "options": [
+    "1",
+    "10",
+    "9",
+    "0"
+   ]
+  },
+  {
+   "q": "Shu hisoblagich 0 ga yetgach yana chaqirilsa?",
+   "options": [
+    "-1",
+    "0",
+    "10",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 262
+}

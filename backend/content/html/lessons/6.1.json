@@ -1,0 +1,56 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "Forma asoslari: form, label, input, button",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Forma qanday ishlashini tushunish: form (action, method), input va uning name atributi, label bilan bog'lash, button turlari.</p>\n<div class=\"theory\"><p>Forma — foydalanuvchidan ma'lumot olish usuli: ro'yxatdan o'tish, qidiruv, ariza, izoh. HTML formani <strong>chizadi</strong> va ma'lumotni <strong>yuboradi</strong>; uni qabul qilib, saqlash esa server (masalan, FastAPI) ishi.</p>\n<h2>form elementi</h2>\n<pre class=\"code-html\"><span class=\"k\">&lt;form</span> <span class=\"t\">action</span>=<span class=\"s\">\"/ariza\"</span> <span class=\"t\">method</span>=<span class=\"s\">\"post\"</span><span class=\"k\">&gt;</span>\n  ...maydonlar...\n<span class=\"k\">&lt;/form</span><span class=\"k\">&gt;</span></pre>\n<ul><li><code>action</code> — ma'lumot qaysi manzilga yuboriladi;</li><li><code>method</code> — qanday: <code>get</code> (ma'lumot manzil satriga qo'shiladi: <code>?q=html</code> — qidiruv uchun) yoki <code>post</code> (so'rov tanasida — parol, shaxsiy ma'lumot uchun).</li></ul>\n<h2>input va name</h2>\n<p><code>&lt;input&gt;</code> — eng ko'p ishlatiladigan maydon (bo'sh element). Eng muhim atributi — <code>name</code>: serverga ma'lumot <code>name=qiymat</code> juftligi bo'lib boradi. <code>name</code> siz maydon qiymati umuman <strong>yuborilmaydi</strong>.</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"text\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"ism\"</span><span class=\"k\">&gt;</span></pre>\n<p>Foydalanuvchi \"Ali\" yozsa, server <code>ism=Ali</code> ni oladi.</p>\n<h2>label — maydon nomi</h2>\n<p>Har maydonning ko'rinadigan nomi <code>&lt;label&gt;</code> bo'lishi kerak. Ikki usulda bog'lanadi:</p>\n<pre class=\"code-html\"><span class=\"c\">&lt;!-- 1) for va id orqali --&gt;</span>\n<span class=\"k\">&lt;label</span> <span class=\"t\">for</span>=<span class=\"s\">\"tel\"</span><span class=\"k\">&gt;</span>Telefon<span class=\"k\">&lt;/label</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"tel\"</span> <span class=\"t\">id</span>=<span class=\"s\">\"tel\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"telefon\"</span><span class=\"k\">&gt;</span>\n\n<span class=\"c\">&lt;!-- 2) maydonni label ichiga olish --&gt;</span>\n<span class=\"k\">&lt;label</span><span class=\"k\">&gt;</span>Ism <span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"text\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"ism\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/label</span><span class=\"k\">&gt;</span></pre>\n<p>Bog'langan label'ni bossangiz, maydonga fokus o'tadi (checkbox'da — belgilanadi). Ekran o'quvchi maydon nomini label'dan o'qiydi. <code>placeholder</code> label o'rnini bosa olmaydi — yozishni boshlaganda u yo'qoladi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;form&gt;\\n  &lt;p&gt;\\n    &lt;label for=\\&quot;ism\\&quot;&gt;Ismingiz&lt;/label&gt;&lt;br&gt;\\n    &lt;input type=\\&quot;text\\&quot; id=\\&quot;ism\\&quot; name=\\&quot;ism\\&quot; placeholder=\\&quot;masalan, Ali\\&quot;&gt;\\n  &lt;/p&gt;\\n  &lt;p&gt;\\n    &lt;label&gt;Telefon &lt;input type=\\&quot;tel\\&quot; name=\\&quot;telefon\\&quot;&gt;&lt;/label&gt;\\n  &lt;/p&gt;\\n  &lt;button type=\\&quot;submit\\&quot;&gt;Yuborish&lt;/button&gt;\\n  &lt;button type=\\&quot;reset\\&quot;&gt;Tozalash&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 240, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p>\"Ismingiz\" so'zini bosing — kursor maydonga o'tadi.</p>\n<h2>button turlari</h2>\n<div class=\"table-wrap\"><table><thead><tr><th><code>type</code></th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>submit</code></td><td>formani yuboradi (forma ichida standart tur shu)</td></tr><tr><td><code>reset</code></td><td>maydonlarni boshlang'ich holatga qaytaradi</td></tr><tr><td><code>button</code></td><td>hech narsa qilmaydi — JavaScript uchun</td></tr></tbody></table></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">type ni unutmang</div><p>Forma ichidagi <code>&lt;button&gt;</code> ga <code>type</code> yozilmasa, u <strong>submit</strong> bo'ladi. JavaScript uchun mo'ljallangan tugmaga <code>type=\"button\"</code> yozing, aks holda u formani yuborib yuboradi.</p></div>\n<h2>value — boshlang'ich qiymat</h2>\n<p><code>value=\"...\"</code> — maydonda oldindan turadigan qiymat. <code>placeholder</code> dan farqi: <code>value</code> haqiqiy qiymat, u yuboriladi.</p></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Qidiruv formasi</p><div class=\"task-q\"><p>Formaga <code>action=\"/qidiruv\"</code> va <code>method=\"get\"</code> bering; maydonga <code>name=\"q\"</code> qo'shing.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;form&gt;\\n  &lt;input type=\\&quot;search\\&quot;&gt;\\n  &lt;button type=\\&quot;submit\\&quot;&gt;Qidirish&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;form&quot;, &quot;@attr:action&quot;, &quot;=/qidiruv&quot;], [&quot;form&quot;, &quot;@attr:method&quot;, &quot;=get&quot;], [&quot;input&quot;, &quot;@attr:name&quot;, &quot;=q&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;form action=\\&quot;/qidiruv\\&quot; method=\\&quot;get\\&quot;&gt;\\n  &lt;input type=\\&quot;search\\&quot; name=\\&quot;q\\&quot;&gt;\\n  &lt;button type=\\&quot;submit\\&quot;&gt;Qidirish&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Label bog&#x27;lash</p><div class=\"task-q\"><p>Label'ni maydonga <code>for</code>/<code>id</code> orqali bog'lang: label'ga <code>for=\"email\"</code>, maydonga <code>id=\"email\"</code>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;label&gt;Email&lt;/label&gt;\\n&lt;input type=\\&quot;email\\&quot; name=\\&quot;email\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;label&quot;, &quot;@attr:for&quot;, &quot;=email&quot;], [&quot;input#email&quot;, &quot;@attr:name&quot;, &quot;=email&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;label for=\\&quot;email\\&quot;&gt;Email&lt;/label&gt;\\n&lt;input type=\\&quot;email\\&quot; id=\\&quot;email\\&quot; name=\\&quot;email\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Ariza formasi</p><div class=\"task-q\"><p>O'quv markaziga ariza formasini yasaymiz.</p><ol class=\"steps\"><li><p><code>&lt;form action=\"/ariza\" method=\"post\"&gt;</code> yarating.</p></li><li><p>Formaga ikkita maydon qo'shing: <code>name=\"ism\"</code> (text) va <code>name=\"telefon\"</code> (tel). Har biriga <code>&lt;label&gt;</code> bog'lang (<code>for</code>/<code>id</code>).</p></li><li><p>Yuborish tugmasi qo'shing: <code>&lt;button type=\"submit\"&gt;</code>.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h2&gt;Kursga yozilish&lt;/h2&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;form&quot;, &quot;@attr:action&quot;, &quot;=/ariza&quot;], [&quot;form&quot;, &quot;@attr:method&quot;, &quot;=post&quot;]], [[&quot;form input[name=\\&quot;ism\\&quot;]&quot;, &quot;@attr:id&quot;, &quot;!yo&#x27;q&quot;], [&quot;form input[name=\\&quot;telefon\\&quot;]&quot;, &quot;@attr:type&quot;, &quot;=tel&quot;], [&quot;form label[for]&quot;, &quot;@soni&quot;, &quot;2&quot;]], [[&quot;form button[type=\\&quot;submit\\&quot;]&quot;, &quot;@bor&quot;, &quot;ha&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h2&gt;Kursga yozilish&lt;/h2&gt;\\n&lt;form action=\\&quot;/ariza\\&quot; method=\\&quot;post\\&quot;&gt;\\n  &lt;p&gt;&lt;label for=\\&quot;ism\\&quot;&gt;Ism&lt;/label&gt;&lt;br&gt;&lt;input type=\\&quot;text\\&quot; id=\\&quot;ism\\&quot; name=\\&quot;ism\\&quot;&gt;&lt;/p&gt;\\n  &lt;p&gt;&lt;label for=\\&quot;tel\\&quot;&gt;Telefon&lt;/label&gt;&lt;br&gt;&lt;input type=\\&quot;tel\\&quot; id=\\&quot;tel\\&quot; name=\\&quot;telefon\\&quot;&gt;&lt;/p&gt;\\n  &lt;button type=\\&quot;submit\\&quot;&gt;Yuborish&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Forms/Your_first_form\" target=\"_blank\" rel=\"noopener\">Your first form</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/form\" target=\"_blank\" rel=\"noopener\">form</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/input\" target=\"_blank\" rel=\"noopener\">input</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/label\" target=\"_blank\" rel=\"noopener\">label</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/button\" target=\"_blank\" rel=\"noopener\">button</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Forma ma'lumoti qayerga yuborilishini qaysi atribut belgilaydi?</p>",
+   "options": [
+    "<code>target</code>",
+    "<code>method</code>",
+    "<code>href</code>",
+    "<code>action</code>"
+   ]
+  },
+  {
+   "q": "<p>Parol kabi maxfiy ma'lumot uchun qaysi method mos?</p>",
+   "options": [
+    "<code>put</code>",
+    "<code>send</code>",
+    "<code>get</code>",
+    "<code>post</code>"
+   ]
+  },
+  {
+   "q": "<p><code>name</code> atributi bo'lmagan maydon qiymati yuboriladimi?</p>",
+   "options": [
+    "Faqat post da",
+    "Yo'q",
+    "Faqat matn maydonlarida",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;label for=\"x\"&gt;</code> qaysi maydonga bog'lanadi?</p>",
+   "options": [
+    "Keyingi maydonga avtomatik",
+    "<code>class=\"x\"</code> bo'lgan maydonga",
+    "<code>name=\"x\"</code> bo'lgan maydonga",
+    "<code>id=\"x\"</code> bo'lgan maydonga"
+   ]
+  },
+  {
+   "q": "<p>Forma ichidagi <code>type</code> siz <code>&lt;button&gt;</code> qanday ishlaydi?</p>",
+   "options": [
+    "Formani yuboradi (submit)",
+    "Hech narsa qilmaydi",
+    "Formani tozalaydi",
+    "Xato beradi"
+   ]
+  }
+ ],
+ "source": "14-forma-asoslari"
+}

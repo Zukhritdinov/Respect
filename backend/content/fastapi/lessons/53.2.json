@@ -1,0 +1,62 @@
+{
+ "id": "53.2",
+ "topic": 53,
+ "title": "Fayldan bo'laklab o'qish, FileResponse va mavzu xulosasi",
+ "html": "<p>Katta faylni (masalan, 2 GB video) <code>open(...).read()</code> bilan to'liq o'qib yuborish serverni xotirasiz qoldiradi. To'g'ri yo'l — faylni <b>bo'laklab</b> o'qib, oqim sifatida berish. Diskdagi tayyor fayl uchun esa <code>FileResponse</code> qulayroq: u bo'laklab o'qishni, hajm va turni o'zi bajaradi:</p>\n<p class=\"ex-title\">📄 video.bin</p><pre class=\"out\">012345678901234567890123456789</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> FileResponse, StreamingResponse\n\napp = FastAPI()\nBOLAK = 8\n\n\n<span class=\"k\">def</span> bolaklab(yol: <span class=\"t\">str</span>):\n    <span class=\"k\">with</span> <span class=\"t\">open</span>(yol, <span class=\"s\">\"rb\"</span>) <span class=\"k\">as</span> f:\n        <span class=\"k\">while</span> bolak := f.read(BOLAK):\n            <span class=\"t\">print</span>(<span class=\"s\">\"bo'lak:\"</span>, <span class=\"t\">len</span>(bolak), <span class=\"s\">\"bayt\"</span>)\n            <span class=\"k\">yield</span> bolak\n\n\n@app.get(<span class=\"s\">\"/oqim\"</span>)\n<span class=\"k\">def</span> oqim():\n    <span class=\"k\">return</span> StreamingResponse(bolaklab(<span class=\"s\">\"video.bin\"</span>), media_type=<span class=\"s\">\"application/octet-stream\"</span>)\n\n\n@app.get(<span class=\"s\">\"/fayl\"</span>)\n<span class=\"k\">def</span> fayl():\n    <span class=\"k\">return</span> FileResponse(<span class=\"s\">\"video.bin\"</span>, media_type=<span class=\"s\">\"application/octet-stream\"</span>, filename=<span class=\"s\">\"dars.bin\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>BOLAK = 8</code></td><td>Bo'lak hajmi misolda 8 bayt; haqiqiy loyihada odatda 64 KB – 1 MB.</td></tr><tr><td>9</td><td><code><span class=\"k\">with</span> <span class=\"t\">open</span>(yol, <span class=\"s\">\"rb\"</span>) <span class=\"k\">as</span> f:</code></td><td><code>with</code> — oqim tugagach (yoki uzilsa) fayl albatta yopiladi.</td></tr><tr><td>10</td><td><code><span class=\"k\">while</span> bolak := f.read(BOLAK):</code></td><td><code>f.read(BOLAK)</code> bo'sh bayt qaytarganda (fayl oxiri) sikl to'xtaydi. <code>:=</code> — o'qib, darhol tekshirish.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> oqim():</code></td><td>Oqim hajmi oldindan noma'lum, shuning uchun <code>content-length</code> yo'q — javob bo'laklab (chunked) yuboriladi.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> fayl():</code></td><td><code>FileResponse</code> — diskdagi fayl uchun tayyor yechim: hajmni (<code>content-length</code>) biladi, <code>filename</code> berilsa <code>Content-Disposition</code> ni o'zi qo'shadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bo'lak: 8 bayt\nbo'lak: 8 bayt\nbo'lak: 8 bayt\nbo'lak: 6 bayt\n→ GET /oqim\n← 200\n012345678901234567890123456789\n\n→ GET /fayl\n← 200\n  content-length: 30\n  content-disposition: attachment; filename=\"dars.bin\"\n012345678901234567890123456789</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Faylni brauzerda <b>ochish</b> kerak bo'lsa (PDF, rasm), <code>FileResponse(..., content_disposition_type=\"inline\")</code> ishlating; standart holatda <code>filename</code> berilsa yuklab olinadi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Vaziyat</th><th>Yechim</th></tr></thead><tbody><tr><td>Generatsiya qilinadigan matn/bayt (CSV, log)</td><td><code>StreamingResponse(gen(), media_type=...)</code></td></tr><tr><td>Diskdagi tayyor fayl</td><td><code>FileResponse(yol, filename=...)</code></td></tr><tr><td>Katta faylni o'z mantiqingiz bilan</td><td>bo'laklab o'qiydigan generator + <code>StreamingResponse</code></td></tr><tr><td>Tuzilmali ma'lumot oqimi</td><td><code>yield</code> + <code>Iterable[Model]</code> (44)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"53.2\"><div class=\"card\"><b>🧪 Simulyator — yorliq bor/yo'q:</b> <select id=\"stm_c\" onchange=\"stm2()\"><option value=\"plain\">response_class=StreamingResponse</option><option value=\"png\">response_class=PNGStreamingResponse</option></select>\n<pre id=\"stm2_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Katta faylni to'liq o'qimang — bo'laklab <code>yield</code> qiling.</li><li>Oqimda <code>content-length</code> yo'q; <code>FileResponse</code> esa hajmni biladi.</li><li><code>FileResponse(..., filename=...)</code> — yuklab olish nomi bilan.</li><li>Keyingi mavzu: endpoint'ning ilg'or OpenAPI sozlamalari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Diskdagi faylni javob sifatida qaytaradigan klass?"
+  },
+  {
+   "q": "Faylni brauzerda ochish uchun <code>content_disposition_type</code> qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "2 GB faylni <code>read()</code> bilan to'liq o'qish?",
+   "options": [
+    "Tezroq",
+    "Normal",
+    "Xotirani to'ldiradi — bo'laklab o'qish kerak",
+    "Xavfsizroq"
+   ]
+  },
+  {
+   "q": "StreamingResponse'da content-length?",
+   "options": [
+    "Xato",
+    "Odatda yo'q",
+    "Har doim bor",
+    "Faqat CSV'da"
+   ]
+  },
+  {
+   "q": "<code>FileResponse(filename=...)</code> qo'shadigan header?",
+   "options": [
+    "Set-Cookie",
+    "Location",
+    "Content-Disposition",
+    "ETag faqat"
+   ]
+  },
+  {
+   "q": "Fayl yopilishini kafolatlash?",
+   "options": [
+    "Kerak emas",
+    "with open(...)",
+    "del f",
+    "f.close() oxirida"
+   ]
+  },
+  {
+   "q": "<code>while bolak := f.read(n):</code> qachon to'xtaydi?",
+   "options": [
+    "Xatoda",
+    "Hech qachon",
+    "Fayl oxirida bo'sh bayt kelganda",
+    "Birinchi bo'lakda"
+   ]
+  }
+ ]
+}

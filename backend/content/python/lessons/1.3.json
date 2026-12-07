@@ -1,0 +1,86 @@
+{
+ "id": "1.3",
+ "topic": 1,
+ "title": "print(), izohlar va kod tuzilishi",
+ "html": "<p><code>print()</code> bilan tanishdik. Endi uning imkoniyatlarini to'liqroq ko'ramiz — bu funksiyani deyarli har bir dasturda ishlatasiz.</p>\n<h2>Bir nechta qiymatni chiqarish</h2>\n<p><code>print</code> ga vergul bilan bir nechta qiymat berish mumkin. U ularni orasiga <b>bitta bo'sh joy</b> qo'yib, bitta qatorga chiqaradi:</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"Ism:\"</span>, <span class=\"s\">\"Ali\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Yosh:\"</span>, 15)\n<span class=\"t\">print</span>(10, 20, 30)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Yosh:\"</span>, 15)</code></td><td>Matn va son birga chiqishi mumkin. Son qo'shtirnoqsiz yoziladi — shunda Python uni matn emas, son deb tushunadi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(10, 20, 30)</code></td><td>Qiymatlar nechta bo'lsa ham, orasiga bittadan bo'sh joy qo'yiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ism: Ali\nYosh: 15\n10 20 30</pre></details>\n<h2>sep va end — chiqarishni sozlash</h2>\n<p><code>print</code> ning ikkita foydali sozlamasi bor. <code>sep</code> (separator — ajratuvchi) qiymatlar <b>orasiga</b> nima qo'yilishini, <code>end</code> esa eng <b>oxiriga</b> nima qo'yilishini belgilaydi. Agar ularni yozmasangiz, <code>sep</code> — bo'sh joy, <code>end</code> — yangi qatorga o'tish belgisi bo'ladi. Aynan shu sababli har bir <code>print</code> yangi qatordan boshlanadi.</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"2026\"</span>, <span class=\"s\">\"11\"</span>, <span class=\"s\">\"07\"</span>, sep=<span class=\"s\">\"-\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Yuklanmoqda\"</span>, end=<span class=\"s\">\"...\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"tayyor!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"2026\"</span>, <span class=\"s\">\"11\"</span>, <span class=\"s\">\"07\"</span>, sep=<span class=\"s\">\"-\"</span>)</code></td><td><code>sep=\"-\"</code> — qiymatlar orasiga bo'sh joy o'rniga chiziqcha qo'yiladi, natijada sana ko'rinishi hosil bo'ladi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Yuklanmoqda\"</span>, end=<span class=\"s\">\"...\"</span>)</code></td><td><code>end=\"...\"</code> — oxirida yangi qatorga o'tish o'rniga uch nuqta qo'yiladi, ya'ni keyingi chiqish shu qatorda davom etadi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"tayyor!\"</span>)</code></td><td>Shuning uchun bu so'z oldingi qatorning davomiga yozildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2026-11-07\nYuklanmoqda...tayyor!</pre></details>\n<h2>Maxsus belgilar: \\n va \\t</h2>\n<p>Matn ichida teskari chiziq <code>\\</code> bilan boshlanadigan maxsus belgilar bor. Eng ko'p ishlatiladiganlari ikkita: <code>\\n</code> — yangi qatorga o'tish, <code>\\t</code> — tabulyatsiya (katta bo'sh joy):</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"1-qator\\n2-qator\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Ism:\\tAli\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Yosh:\\t15\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"1-qator\\n2-qator\"</span>)</code></td><td>Bitta <code>print</code>, lekin <code>\\n</code> dan keyingi qism yangi qatordan boshlanadi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Ism:\\tAli\"</span>)</code></td><td><code>\\t</code> keyingi matnni ma'lum ustunga suradi — bir nechta qatorni ustun-ustun tekislashda qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-qator\n2-qator\nIsm:\tAli\nYosh:\t15</pre></details>\n<h2>Izohlar</h2>\n<p>Kodga o'zingiz yoki boshqalar uchun tushuntirish yozish mumkin. <code>#</code> belgisidan keyin qator oxirigacha yozilgan hamma narsa <b>izoh</b> deyiladi — Python uni butunlay e'tiborsiz qoldiradi:</p>\n<pre><span class=\"c\"># Bu dastur foydalanuvchini kutib oladi</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"Xush kelibsiz!\"</span>)  <span class=\"c\"># ekranga salom</span>\n<span class=\"c\"># print(\"Bu qator ishlamaydi\")</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"c\"># Bu dastur foydalanuvchini kutib oladi</span></code></td><td>Butun qator — izoh. U faqat kodni o'qiydigan odam uchun.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Xush kelibsiz!\"</span>)  <span class=\"c\"># ekranga salom</span></code></td><td>Avval buyruq, keyin izoh — Python <code>#</code> gacha bo'lgan qismni bajaradi, qolganini o'tkazib yuboradi.</td></tr><tr><td>3</td><td><code><span class=\"c\"># print(\"Bu qator ishlamaydi\")</span></code></td><td>Kod oldiga <code>#</code> qo'yib, uni vaqtincha \"o'chirib\" qo'yish mumkin. Dasturchilar buni tez-tez qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Xush kelibsiz!</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Yaxshi izoh kod <b>nima uchun</b> shunday yozilganini tushuntiradi. <code>x = 5  # x ga 5 beramiz</code> kabi kodning o'zidan ko'rinib turgan narsani takrorlash shart emas.</div>\n<h2>Qator boshidagi bo'sh joy muhim</h2>\n<p>Ko'p tillarda qator boshidagi bo'sh joy hech narsani anglatmaydi. Python'da esa u <b>ma'noga ega</b>: keyingi mavzularda (<code>if</code>, <code>for</code>) bo'sh joy yordamida kod bloklarini ajratamiz. Hozircha qoida oddiy — oddiy buyruqlar qator boshidan, bo'sh joysiz yoziladi. Sababsiz bo'sh joy qo'ysangiz, Python xato beradi:</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"Birinchi\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"Ikkinchi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Ikkinchi\"</span>)</code></td><td>Bu qator sababsiz surilgan. E'tibor bering: xato 2-qatorda, lekin 1-qator ham bajarilmadi. 1.1-darsda aytganimizdek, Python avval butun faylni tekshiradi va xato topsa, hech narsani bajarmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">  File \"salom.py\", line 2\n    print(\"Ikkinchi\")\nIndentationError: unexpected indent</pre></details>\n<h2>Xato xabarini o'qishni o'rganing</h2>\n<p>Xato xabarlari qo'rqinchli ko'rinadi, aslida ular sizga yordam beradi. Mana qo'shtirnoq yopilmay qolgan misol:</p>\n<pre>print(\"Salom)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>print(\"Salom)</code></td><td>Matn ochilgan, lekin yopilmagan. Python qaysi fayl, qaysi qator ekanini aytadi va <code>^</code> belgisi bilan muammo boshlangan joyni ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">  File \"salom.py\", line 1\n    print(\"Salom)\n          ^\nSyntaxError: unterminated string literal</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Xato xabarini <b>pastdan yuqoriga</b> o'qing. Eng oxirgi qatorda xato turi (<code>SyntaxError</code>) va qisqacha sababi yoziladi; undan yuqorida — qaysi fayl va qaysi qator. <code>unterminated string literal</code> — \"matn yopilmagan\" degani.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>print(a, b)</code> qiymatlarni bo'sh joy bilan, bitta qatorga chiqaradi.</li><li><code>sep</code> — qiymatlar orasiga, <code>end</code> — oxiriga qo'yiladigan narsa.</li><li><code>\\n</code> — yangi qator, <code>\\t</code> — tabulyatsiya.</li><li><code>#</code> — izoh; Python uni bajarmaydi.</li><li>Sababsiz bo'sh joy — <code>IndentationError</code>; har qanday yozuv xatosida butun dastur bajarilmaydi.</li><li>Xato xabarini pastdan o'qing: oxirgi qatorda turi va sababi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"a\", \"b\", \"c\", sep=\"\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(1, 2, sep=\"+\")</code>"
+  },
+  {
+   "q": "Izoh qaysi belgi bilan boshlanadi?"
+  },
+  {
+   "q": "Matn ichida yangi qatorga o'tish uchun qaysi belgilar ishlatiladi? (2 belgi)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>print(\"A\", \"B\")</code> natijasi?",
+   "options": [
+    "AB",
+    "A,B",
+    "A B",
+    "A va B alohida qatorlarda"
+   ]
+  },
+  {
+   "q": "<code>print(\"x\", end=\"!\")</code> dan keyin nima bo'ladi?",
+   "options": [
+    "<code>x!</code> chiqadi va keyingi chiqish shu qatorda davom etadi",
+    "<code>!x</code> chiqadi",
+    "<code>x</code> va yangi qator",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Python izohni qanday bajaradi?",
+   "options": [
+    "Xato beradi",
+    "Ekranga chiqaradi",
+    "Umuman bajarmaydi",
+    "Faqat bir marta bajaradi"
+   ]
+  },
+  {
+   "q": "Faylning 2-qatorida <code>IndentationError</code> bor. 1-qatordagi <code>print</code> bajariladimi?",
+   "options": [
+    "Yo'q, dastur umuman bajarilmaydi",
+    "Ha, 1-qator bajariladi",
+    "Faqat 2-qator bajarilmaydi",
+    "Ikki marta bajariladi"
+   ]
+  },
+  {
+   "q": "<code>print(\"a\\tb\")</code> da <code>\\t</code> nima?",
+   "options": [
+    "Izoh",
+    "t harfi",
+    "Tabulyatsiya (katta bo'sh joy)",
+    "Yangi qator"
+   ]
+  },
+  {
+   "q": "Xato xabarining qaysi qismida xato turi yoziladi?",
+   "options": [
+    "Hech qayerda",
+    "Eng oxirgi qatorida",
+    "Birinchi qatorida",
+    "Faqat fayl nomida"
+   ]
+  },
+  {
+   "q": "<code>print(\"2026\", \"11\", sep=\"/\")</code> natijasi?",
+   "options": [
+    "2026/ 11",
+    "2026/11",
+    "202611",
+    "2026 11"
+   ]
+  }
+ ]
+}

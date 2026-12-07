@@ -1,0 +1,62 @@
+{
+ "id": "69.2",
+ "topic": 69,
+ "title": "Yo'l prefiksi va root_path, mavzu xulosasi",
+ "html": "<p>Proksi ko'pincha ilovani yo'l ostida beradi: tashqaridan <code>https://respect.uz/api/kurslar</code>, proksi esa <code>/api</code> ni olib tashlab, ilovaga <code>/kurslar</code> ni uzatadi. Ilova o'zi buni bilmaydi va ikki muammo chiqadi: o'zi yasagan havolalar (<code>url_for</code>) va <code>/docs</code> sahifasi <code>/api</code> siz manzilga so'rov yuboradi. Yechim — ilovaga prefiksni aytish: <code>root_path</code>:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(root_path=<span class=\"s\">\"/api\"</span>)\n\n\n@app.get(<span class=\"s\">\"/kurslar/{kid}\"</span>)\n<span class=\"k\">def</span> kurs(kid: <span class=\"t\">int</span>, request: Request):\n    <span class=\"k\">return</span> {\n        <span class=\"s\">\"ilova_kordi\"</span>: request.url.path,\n        <span class=\"s\">\"tashqi_havola\"</span>: <span class=\"t\">str</span>(request.url_for(<span class=\"s\">\"kurs\"</span>, kid=kid)),\n    }\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/kurslar/7\"</span>).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"servers\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>app = FastAPI(root_path=<span class=\"s\">\"/api\"</span>)</code></td><td><code>root_path=\"/api\"</code> — \"tashqaridan meni <code>/api</code> ostida ko'rishadi\". Serverda buni Uvicorn'ga ham berish mumkin: <code>--root-path /api</code>.</td></tr><tr><td>11</td><td><code><span class=\"s\">\"tashqi_havola\"</span>: <span class=\"t\">str</span>(request.url_for(<span class=\"s\">\"kurs\"</span>, kid=kid)),</code></td><td><code>url_for</code> havolani prefiks bilan yasaydi — mijoz uni to'g'ridan-to'g'ri ocha oladi.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"servers\"</span>])</code></td><td>Hujjatdagi <code>servers</code> — <code>/docs</code> sahifasi so'rovlarni <code>/api/...</code> ga yuboradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'ilova_kordi': '/kurslar/7', 'tashqi_havola': 'http://testserver/api/kurslar/7'}\n[{'url': '/api'}]</pre></details>\n<p>Ilova ichida yo'llar o'zgarmaydi (<code>/kurslar/7</code>), faqat tashqi ko'rinish prefiks bilan. Nginx'da bunday sozlama taxminan shunday ko'rinadi:</p>\n<pre class=\"shell\">location /api/ {\n    proxy_pass http://127.0.0.1:8000/;          # oxiridagi / — /api prefiksini olib tashlaydi\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n    proxy_set_header Host $host;\n}</pre>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Muammo</th><th>Yechim</th></tr></thead><tbody><tr><td>Haqiqiy IP va https</td><td>Proksi: <code>X-Forwarded-*</code>; Uvicorn: <code>--forwarded-allow-ips=\"proksi IP\"</code></td></tr><tr><td>Soxta header'lar</td><td>Faqat ishonchli manzillardan qabul qilish</td></tr><tr><td>Proksi yo'l prefiksini olib tashlaydi</td><td><code>FastAPI(root_path=\"/api\")</code> yoki <code>--root-path /api</code></td></tr><tr><td>https → http yo'naltirish halqasi</td><td><code>HTTPSRedirectMiddleware</code> ni o'chirish, <code>X-Forwarded-Proto</code> ga ishonish (67)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"69.2\"><div class=\"card\"><b>🧪 Simulyator — prefiks va root_path.</b> Proksi prefiksi <input id=\"rp_p\" value=\"/api/v1\" size=\"8\" oninput=\"rpA()\"> <label><input type=\"checkbox\" id=\"rp_s\" checked onchange=\"rpA()\"> proksi prefiksni kesadi</label> <label><input type=\"checkbox\" id=\"rp_r\" checked onchange=\"rpA()\"> --root-path berilgan</label> <label><input type=\"checkbox\" id=\"rp_v\" onchange=\"rpA()\"> servers=[staging, prod]</label> <label><input type=\"checkbox\" id=\"rp_n\" onchange=\"rpA()\"> root_path_in_servers=False</label>\n<pre id=\"rp_o\" style=\"min-height:280px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Proksi prefiksni olib tashlasa — <code>root_path</code>; <code>url_for</code> va <code>/docs</code> to'g'ri manzil yasaydi.</li><li>Ilova ichidagi yo'llar o'zgarmaydi.</li><li>Keyingi mavzu: Jinja2 shablonlari bilan HTML sahifalar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Proksi ostidagi yo'l prefiksini ilovaga aytadigan <code>FastAPI(...)</code> parametri?"
+  },
+  {
+   "q": "Endpoint nomi bo'yicha to'liq havola yasaydigan <code>Request</code> metodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>root_path</code> ilova ichidagi yo'llarni o'zgartiradimi?",
+   "options": [
+    "Faqat docs",
+    "Ha",
+    "Faqat GET",
+    "Yo'q, faqat tashqi havolalar va hujjat"
+   ]
+  },
+  {
+   "q": "<code>root_path</code> bilan openapi <code>servers</code>?",
+   "options": [
+    "Xato",
+    "Bo'sh",
+    "Prefiks qo'shiladi",
+    "O'chadi"
+   ]
+  },
+  {
+   "q": "Nginx'dagi <code>proxy_pass http://...:8000/;</code> oxiridagi <code>/</code>?",
+   "options": [
+    "Prefiksni olib tashlaydi",
+    "HTTPS yoqadi",
+    "Xato",
+    "Ahamiyatsiz"
+   ]
+  },
+  {
+   "q": "Uvicorn'da root_path berish?",
+   "options": [
+    "Mumkin emas",
+    "--prefix /api",
+    "--path /api",
+    "--root-path /api"
+   ]
+  },
+  {
+   "q": "<code>url_for(\"kurs\", kid=7)</code> natijasi (root_path=\"/api\")?",
+   "options": [
+    "http://.../api/kurslar/7",
+    "/kurslar/7",
+    "kurs",
+    "Xato"
+   ]
+  }
+ ]
+}

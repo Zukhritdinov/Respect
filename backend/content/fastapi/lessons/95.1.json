@@ -1,0 +1,74 @@
+{
+ "id": "95.1",
+ "topic": 95,
+ "title": "Nomlar, xatti-harakat va tartib",
+ "html": "<p>Internetdagi ko'p FastAPI maqolalari Pydantic <b>v1</b> davrida yozilgan. Hozirgi FastAPI faqat <b>v2</b> bilan ishlaydi. v1 modelini berib ko'rsak:</p>\n<pre><span class=\"k\">import</span> warnings\n\nwarnings.simplefilter(<span class=\"s\">\"ignore\"</span>)\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic.v1 <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> yarat(kitob: Kitob):\n    <span class=\"k\">return</span> kitob</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">from</span> pydantic.v1 <span class=\"k\">import</span> BaseModel</code></td><td><code>pydantic.v1</code> — v2 ichida qolgan eski nusxa. Uning o'zi hali import bo'ladi (Python 3.14 da ogohlantirish bilan).</td></tr><tr><td>15</td><td><code>@app.post(<span class=\"s\">\"/kitoblar\"</span>)</code></td><td>Endpoint e'lon qilinishi bilan xato: ilova umuman ishga tushmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nPydanticV1NotSupportedError: pydantic.v1 models are no longer supported by FastAPI. Please update the response model &lt;class '__main__.Kitob'&gt;.</pre></details>\n<h3>Nomlar jadvali</h3>\n<table><thead><tr><th>v1 (eski)</th><th>v2 (hozirgi)</th></tr></thead><tbody><tr><td><code>m.dict()</code></td><td><code>m.model_dump()</code></td></tr><tr><td><code>m.json()</code></td><td><code>m.model_dump_json()</code></td></tr><tr><td><code>M.parse_obj(d)</code></td><td><code>M.model_validate(d)</code></td></tr><tr><td><code>M.parse_raw(s)</code></td><td><code>M.model_validate_json(s)</code></td></tr><tr><td><code>m.copy(update=...)</code></td><td><code>m.model_copy(update=...)</code></td></tr><tr><td><code>class Config:</code></td><td><code>model_config = {...}</code></td></tr><tr><td><code>orm_mode = True</code></td><td><code>from_attributes = True</code></td></tr><tr><td><code>@validator</code></td><td><code>@field_validator</code></td></tr><tr><td><code>@root_validator</code></td><td><code>@model_validator</code></td></tr><tr><td><code>Field(regex=...)</code></td><td><code>Field(pattern=...)</code></td></tr><tr><td><code>BaseSettings</code> (pydantic)</td><td><code>BaseSettings</code> (pydantic-settings)</td></tr></tbody></table>\n<h3>Xavfliroq qism: xatti-harakat o'zgargan</h3>\n<p>Nom o'zgargan bo'lsa, xato darhol chiqadi. Lekin ba'zi narsalar bir xil yozilib, <b>boshqacha ishlaydi</b>:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Optional\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, ValidationError\n\n\n<span class=\"k\">class</span> A(BaseModel):\n    izoh: Optional[<span class=\"t\">str</span>]\n\n\n<span class=\"k\">class</span> B(BaseModel):\n    matn: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> C(BaseModel):\n    son: <span class=\"t\">int</span>\n\n\n<span class=\"k\">for</span> model, malumot <span class=\"k\">in</span> [(A, {}), (B, {<span class=\"s\">\"matn\"</span>: 5}), (C, {<span class=\"s\">\"son\"</span>: <span class=\"s\">\"5\"</span>}), (C, {<span class=\"s\">\"son\"</span>: 5.0}), (C, {<span class=\"s\">\"son\"</span>: 5.5})]:\n    <span class=\"k\">try</span>:\n        <span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, malumot, <span class=\"s\">\"-&gt;\"</span>, model(**malumot))\n    <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, malumot, <span class=\"s\">\"-&gt; XATO\"</span>, e.errors()[0][<span class=\"s\">\"type\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>izoh: Optional[<span class=\"t\">str</span>]</code></td><td>v1 da <code>Optional[str]</code> avtomatik <code>None</code> standart olardi. v2 da maydon <b>majburiy</b> (82.1). To'g'risi: <code>izoh: str | None = None</code>.</td></tr><tr><td>11</td><td><code>matn: <span class=\"t\">str</span></code></td><td>v1 sonni jimgina matnga aylantirardi (<code>\"5\"</code>). v2 — xato.</td></tr><tr><td>15</td><td><code>son: <span class=\"t\">int</span></code></td><td>Matndagi son hali ham qabul qilinadi, kasr qismi nol bo'lsa <code>5.0</code> ham. <code>5.5</code> esa endi kesilmaydi — xato (v1 da <code>5</code> bo'lardi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">A {} -&gt; XATO missing\nB {'matn': 5} -&gt; XATO string_type\nC {'son': '5'} -&gt; son=5\nC {'son': 5.0} -&gt; son=5\nC {'son': 5.5} -&gt; XATO int_from_float</pre></details>\n<p>Eskirgan metodlar v2 da hali <b>ishlaydi</b>, faqat ogohlantiradi. Ularni topish uchun ogohlantirishlarni yig'amiz (88-mavzudagi usul):</p>\n<pre><span class=\"k\">import</span> warnings\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\nk = Kitob(nom=<span class=\"s\">\"Sarob\"</span>)\n<span class=\"k\">with</span> warnings.catch_warnings(record=<span class=\"k\">True</span>) <span class=\"k\">as</span> topilgan:\n    warnings.simplefilter(<span class=\"s\">\"always\"</span>)\n    k.<span class=\"t\">dict</span>()\n    k.json()\n    Kitob.parse_obj({<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Ufq\"</span>})\n\n<span class=\"k\">for</span> w <span class=\"k\">in</span> topilgan:\n    <span class=\"t\">print</span>(<span class=\"t\">str</span>(w.message).split(<span class=\"s\">\";\"</span>)[0])\n    <span class=\"t\">print</span>(<span class=\"s\">\"   \"</span>, <span class=\"t\">str</span>(w.message).split(<span class=\"s\">\";\"</span>)[1].split(<span class=\"s\">\".\"</span>)[0].strip())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>k.<span class=\"t\">dict</span>()</code></td><td>Ishlaydi — lekin Pydantic v3 da o'chiriladi.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"   \"</span>, <span class=\"t\">str</span>(w.message).split(<span class=\"s\">\";\"</span>)[1].split(<span class=\"s\">\".\"</span>)[0].strip())</code></td><td>Xabarning o'zi yangi nomni aytadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">The `dict` method is deprecated\n    use `model_dump` instead\nThe `json` method is deprecated\n    use `model_dump_json` instead\nThe `parse_obj` method is deprecated\n    use `model_validate` instead</pre></details>\n<h3>Ko'chish tartibi</h3>\n<ol><li>Testlar yozing (50-mavzu) va git'da alohida tarmoq oching.</li><li><code>pip install bump-pydantic</code> va <code>bump-pydantic papka_nomi</code> — nomlarning ko'pini avtomatik almashtiradi (Pydantic jamoasining vositasi).</li><li>Testlarni <code>pytest -W error::DeprecationWarning</code> bilan yurgizing.</li><li>Xatti-harakat o'zgarishlarini qo'lda tekshiring: <code>Optional</code>, matn/son, <code>5.5</code>.</li></ol>\n<table><thead><tr><th>FastAPI</th><th>Pydantic</th></tr></thead><tbody><tr><td>0.100 dan</td><td>v1 yoki v2</td></tr><tr><td>0.126 dan</td><td>faqat v2 (<code>pydantic.v1</code> modellari vaqtincha)</td></tr><tr><td>0.128 dan</td><td>faqat v2, <code>pydantic.v1</code> modellari ham yo'q</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Versiyalar jadvali FastAPI hujjatidan; <code>bump-pydantic</code> bu yerda ishga tushirilmagan. Yuqoridagi barcha kod natijalari FastAPI 0.162 va Pydantic 2.14 da tekshirilgan.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"95.1\"><div class=\"card\"><b>🧪 Simulyator — mening versiyam ishlaydimi?</b> FastAPI: <input id=\"pv_f\" value=\"0.125.0\" size=\"8\" oninput=\"pvA()\"> model importi: <select id=\"pv_i\" onchange=\"pvA()\"><option value=\"v2\">from pydantic import BaseModel</option><option value=\"v1\">from pydantic.v1 import BaseModel</option></select>\n<pre id=\"pv_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Hozirgi FastAPI v1 modellarini qabul qilmaydi (<code>PydanticV1NotSupportedError</code>).</li><li>Nomlar: <code>dict</code> → <code>model_dump</code>, <code>validator</code> → <code>field_validator</code>, <code>Config</code> → <code>model_config</code>...</li><li>Jimgina o'zgargan: <code>Optional</code> majburiy, son → matn xato, <code>5.5</code> → int xato.</li><li>Eskirgan metodlarni ogohlantirishlar orqali toping.</li><li>Keyingi mavzu: GraphQL.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "v1 dagi <code>.dict()</code> ning v2 nomi?"
+  },
+  {
+   "q": "v1 dagi <code>orm_mode</code> ning v2 nomi?"
+  },
+  {
+   "q": "Kodni v2 ga avtomatik o'tkazishga yordam beradigan vosita?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FastAPI 0.162 ga v1 model berilsa?",
+   "options": [
+    "422",
+    "Ilova ishga tushmaydi (xato)",
+    "Ogohlantirish",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "v2 da <code>izoh: Optional[str]</code> (standartsiz)?",
+   "options": [
+    "Majburiy",
+    "Xato kod",
+    "Ixtiyoriy",
+    "None"
+   ]
+  },
+  {
+   "q": "v2: <code>matn: str</code> ga <code>5</code> berilsa?",
+   "options": [
+    "\"5\"",
+    "5",
+    "None",
+    "string_type xatosi"
+   ]
+  },
+  {
+   "q": "v2: <code>son: int</code> ga <code>5.5</code>?",
+   "options": [
+    "Xato",
+    "5",
+    "5.5",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>@validator</code> o'rniga?",
+   "options": [
+    "@validate",
+    "@field_validator",
+    "@model_dump",
+    "@check"
+   ]
+  },
+  {
+   "q": "<code>.dict()</code> v2 da?",
+   "options": [
+    "Xato",
+    "O'chirilgan",
+    "Tavsiya etiladi",
+    "Ishlaydi, ogohlantiradi"
+   ]
+  }
+ ]
+}

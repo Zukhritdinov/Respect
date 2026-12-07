@@ -1,0 +1,62 @@
+{
+ "id": "55.1",
+ "topic": 55,
+ "title": "Upsert: 200 yoki 201 — JSONResponse bilan",
+ "html": "<p><code>status_code=201</code> dekoratorda bitta kodni belgilaydi. Lekin ba'zi endpoint'lar holatga qarab turli kod qaytarishi kerak. Klassik misol — <b>upsert</b> (\"update or insert\"): <code>PUT /kitoblar/{id}</code> yozuv bor bo'lsa uni yangilaydi (200), yo'q bo'lsa yaratadi (201). Buning bir yo'li — <code>JSONResponse</code> ni o'zimiz qaytarish:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, status\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\nBAZA = {<span class=\"s\">\"k1\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"narx\"</span>: 70000}}\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\n@app.put(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> upsert(kid: <span class=\"t\">str</span>, kitob: Kitob):\n    yangi = kid <span class=\"k\">not</span> <span class=\"k\">in</span> BAZA\n    BAZA[kid] = kitob.model_dump()\n    <span class=\"k\">if</span> yangi:\n        <span class=\"k\">return</span> JSONResponse(status_code=status.HTTP_201_CREATED, content={<span class=\"s\">\"id\"</span>: kid, **BAZA[kid]})\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid, **BAZA[kid]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code>yangi = kid <span class=\"k\">not</span> <span class=\"k\">in</span> BAZA</code></td><td>Yozuv oldin bor edimi — saqlashdan <b>oldin</b> tekshiramiz.</td></tr><tr><td>19</td><td><code><span class=\"k\">return</span> JSONResponse(status_code=status.HTTP_201_CREATED, content={<span class=\"s\">\"id\"</span>: kid, **BAZA[kid]})</code></td><td><code>JSONResponse(status_code=..., content=...)</code> — javobni o'zimiz yasaymiz: FastAPI uni o'zgartirmasdan yuboradi.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid, **BAZA[kid]}</code></td><td>Oddiy <code>return</code> — standart status (200).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /kitoblar/k1\n  body: {\"nom\": \"Sarob\", \"narx\": 75000}\n← 200\n{\"id\": \"k1\", \"nom\": \"Sarob\", \"narx\": 75000}\n\n→ PUT /kitoblar/k2\n  body: {\"nom\": \"Ufq\", \"narx\": 55000}\n← 201\n{\"id\": \"k2\", \"nom\": \"Ufq\", \"narx\": 55000}</pre></details>\n<p>Ishlaydi. Lekin <code>JSONResponse</code> ni qo'lda qaytarishning <b>narxi</b> bor: FastAPI bu javobga tegmaydi. <code>response_model</code> filtri va tekshiruvi ishlamaydi, <code>content</code> JSON'ga mos bo'lishi kerak (<code>datetime</code> bo'lsa — 28-mavzudagi <code>jsonable_encoder</code>), va qo'shimcha 201 javobi hujjatda (<code>/docs</code>) ko'rinmaydi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Ommaviy(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n@app.put(<span class=\"s\">\"/x\"</span>, response_model=Ommaviy)\n<span class=\"k\">def</span> x(yangi: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n    malumot = {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"maxfiy\"</span>: <span class=\"s\">\"tannarx=42000\"</span>}\n    <span class=\"k\">if</span> yangi:\n        <span class=\"k\">return</span> JSONResponse(status_code=201, content=malumot)\n    <span class=\"k\">return</span> malumot\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.put(<span class=\"s\">\"/x\"</span>).json())\n<span class=\"t\">print</span>(mijoz.put(<span class=\"s\">\"/x?yangi=true\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/x\"</span>][<span class=\"s\">\"put\"</span>][<span class=\"s\">\"responses\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>@app.put(<span class=\"s\">\"/x\"</span>, response_model=Ommaviy)</code></td><td><code>response_model=Ommaviy</code> — javobda faqat <code>nom</code> bo'lishi kerak.</td></tr><tr><td>17</td><td><code><span class=\"k\">return</span> JSONResponse(status_code=201, content=malumot)</code></td><td><code>JSONResponse</code> filtrdan o'tmaydi — <code>maxfiy</code> maydoni mijozga chiqib ketdi!</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/x\"</span>][<span class=\"s\">\"put\"</span>][<span class=\"s\">\"responses\"</span>]))</code></td><td>Hujjatda faqat 200 va 422 — qo'lda qaytarilgan 201 haqida hech narsa yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'nom': 'Sarob'}\n{'nom': 'Sarob', 'maxfiy': 'tannarx=42000'}\n['200', '422']</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Qo'lda <code>JSONResponse</code> qaytarganda maxfiy maydonlarni o'zingiz olib tashlang (masalan, <code>Ommaviy.model_validate(malumot).model_dump()</code>), qo'shimcha javobni esa hujjatga <code>responses={201: ...}</code> bilan yozing (58-mavzu).</div>\n<h3>Muqobil: Response parametri</h3>\n<p>Faqat status kodni o'zgartirish kerak bo'lsa, toza yo'l bor: endpoint <code>Response</code> parametrini olib, <code>response.status_code</code> ni o'zgartiradi. Bunda <code>response_model</code> filtri saqlanadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Response, status\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\nBAZA = {}\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n@app.put(<span class=\"s\">\"/kitoblar/{kid}\"</span>, response_model=Kitob)\n<span class=\"k\">def</span> upsert(kid: <span class=\"t\">str</span>, kitob: Kitob, response: Response):\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> BAZA:\n        response.status_code = status.HTTP_201_CREATED\n    BAZA[kid] = {<span class=\"s\">\"nom\"</span>: kitob.nom, <span class=\"s\">\"maxfiy\"</span>: <span class=\"s\">\"ichki\"</span>}\n    <span class=\"k\">return</span> BAZA[kid]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">def</span> upsert(kid: <span class=\"t\">str</span>, kitob: Kitob, response: Response):</code></td><td><code>response: Response</code> — FastAPI vaqtinchalik javob obyektini beradi; unga status, header, cookie qo'yish mumkin (59–61-mavzular).</td></tr><tr><td>15</td><td><code>response.status_code = status.HTTP_201_CREATED</code></td><td>Faqat status o'zgaradi; qaytarilgan qiymat odatdagidek <code>response_model</code> orqali o'tadi — <code>maxfiy</code> chiqmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /kitoblar/k1\n  body: {\"nom\": \"Sarob\"}\n← 201\n{\"nom\": \"Sarob\"}\n\n→ PUT /kitoblar/k1\n  body: {\"nom\": \"Sarob 2\"}\n← 200\n{\"nom\": \"Sarob 2\"}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"55.1\"><div class=\"card\"><b>🧪 Simulyator — upsert.</b> Bazada: <code>foo</code>, <code>bar</code>.<br>\nitem_id <select id=\"sc_i\" onchange=\"$('#sc_h').textContent=''\"><option>foo</option><option>bar</option><option>baz</option><option>new1</option></select> name <input id=\"sc_n\" value=\"Rockets\" size=\"10\"> size <input id=\"sc_s\" value=\"9\" size=\"3\">\n<button class=\"b\" onclick=\"scU()\">PUT yuborish</button> <button class=\"b\" onclick=\"scU(1)\">↺ bazani tiklash</button>\n<pre id=\"sc_o\" style=\"min-height:130px\"></pre><div id=\"sc_h\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Turli status kod: <code>return JSONResponse(status_code=..., content=...)</code> — lekin filtr, tekshiruv va hujjat yo'q.</li><li>Afzal yo'l: <code>response: Response</code> parametri va <code>response.status_code = ...</code> — <code>response_model</code> saqlanadi.</li><li>Qo'shimcha javoblarni hujjatga <code>responses={...}</code> bilan yozing (58).</li><li>Keyingi mavzu: <code>Response</code> ni to'g'ridan-to'g'ri qaytarish (XML va boshqalar).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Status kodni endpoint ichida o'zgartirish uchun parametr turi?"
+  },
+  {
+   "q": "Yangi yozuv yaratilganda qaytariladigan status kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Upsert nima?",
+   "options": [
+    "Faqat o'chirish",
+    "Bor bo'lsa yangilash, yo'q bo'lsa yaratish",
+    "Nusxalash",
+    "Faqat o'qish"
+   ]
+  },
+  {
+   "q": "<code>JSONResponse</code> qaytarilsa response_model?",
+   "options": [
+    "Xato",
+    "Faqat 200 da",
+    "Qo'llanadi",
+    "Qo'llanmaydi — filtr yo'q"
+   ]
+  },
+  {
+   "q": "Qo'lda 201 hujjatda ko'rinadimi?",
+   "options": [
+    "Yo'q, responses bilan yozish kerak",
+    "Faqat ReDoc'da",
+    "Faqat deprecated bo'lsa",
+    "Ha, avtomatik"
+   ]
+  },
+  {
+   "q": "<code>response.status_code = 201</code> dan keyin response_model?",
+   "options": [
+    "Ishlaydi",
+    "Faqat 200 da",
+    "Ishlamaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>JSONResponse</code> content'ida datetime?",
+   "options": [
+    "Avtomatik",
+    "jsonable_encoder bilan aylantirish kerak",
+    "Mumkin emas",
+    "str() yetarli har doim"
+   ]
+  }
+ ]
+}

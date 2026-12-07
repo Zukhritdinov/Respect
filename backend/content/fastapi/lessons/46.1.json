@@ -1,0 +1,71 @@
+{
+ "id": "46.1",
+ "topic": 46,
+ "title": "BackgroundTasks: javobdan keyin bajariladigan ishlar",
+ "html": "<p>Foydalanuvchi ro'yxatdan o'tdi — unga xush kelibsiz xati yuborish kerak. Xat yuborish 2–3 soniya olishi mumkin, lekin foydalanuvchi buni kutishi shart emas: \"ro'yxatdan o'tdingiz\" javobi darhol ketsin, xat esa keyin yuborilsin. FastAPI'da buning uchun <code>BackgroundTasks</code> parametri bor:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> BackgroundTasks, Depends, FastAPI\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> xat_yubor(email: <span class=\"t\">str</span>, mavzu: <span class=\"t\">str</span>):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"[fon] {email} ga xat yuborildi: {mavzu}\"</span>)\n\n\n<span class=\"k\">def</span> jurnalga_yoz(xabar: <span class=\"t\">str</span>):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"[fon] jurnal: {xabar}\"</span>)\n\n\n<span class=\"k\">def</span> sorov_jurnali(fon: BackgroundTasks, x_kim: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    fon.add_task(jurnalga_yoz, <span class=\"s\">f\"so'rov: {x_kim or 'mehmon'}\"</span>)\n\n\n@app.post(<span class=\"s\">\"/royxat\"</span>)\n<span class=\"k\">def</span> royxat(email: <span class=\"t\">str</span>, fon: BackgroundTasks, _: Annotated[<span class=\"k\">None</span>, Depends(sorov_jurnali)]):\n    fon.add_task(xat_yubor, email, mavzu=<span class=\"s\">\"Xush kelibsiz!\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"endpoint: javob qaytaryapti\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"Ro'yxatdan o'tdingiz, xat yuboriladi\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> xat_yubor(email: <span class=\"t\">str</span>, mavzu: <span class=\"t\">str</span>):</code></td><td>Fon vazifasi — oddiy funksiya (<code>def</code> yoki <code>async def</code>). U endpoint'dan alohida, javobdan keyin chaqiriladi.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> sorov_jurnali(fon: BackgroundTasks, x_kim: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td>Bog'liqlik ham <code>BackgroundTasks</code> olishi mumkin — FastAPI endpoint va bog'liqliklarga <b>bitta</b> umumiy obyektni beradi.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> royxat(email: <span class=\"t\">str</span>, fon: BackgroundTasks, _: Annotated[<span class=\"k\">None</span>, Depends(sorov_jurnali)]):</code></td><td>Parametr turi <code>BackgroundTasks</code> — FastAPI uni o'zi yaratib beradi (<code>Depends</code> shart emas).</td></tr><tr><td>22</td><td><code>fon.add_task(xat_yubor, email, mavzu=<span class=\"s\">\"Xush kelibsiz!\"</span>)</code></td><td><code>add_task(funksiya, *argumentlar, **kalitli)</code> — funksiyani navbatga qo'yadi. Hozir chaqirilmaydi!</td></tr><tr><td>24</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"Ro'yxatdan o'tdingiz, xat yuboriladi\"</span>}</code></td><td>Endpoint javobni qaytaradi; navbatdagi vazifalar faqat shundan keyin, qo'shilgan tartibda bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">endpoint: javob qaytaryapti\n[fon] jurnal: so'rov: mehmon\n[fon] aziz@misol.uz ga xat yuborildi: Xush kelibsiz!\n→ POST /royxat?email=aziz@misol.uz\n← 200\n{\"xabar\": \"Ro'yxatdan o'tdingiz, xat yuboriladi\"}</pre></details>\n<p>Chop etilgan tartibni ko'ring: avval endpoint javob qaytardi, keyin bog'liqlik qo'shgan jurnal vazifasi, oxirida xat. Vazifalar qo'shilish tartibida bajarildi — bog'liqlik endpoint'dan oldin ishlagani uchun uning vazifasi birinchi.</p>\n<h3>Qachon BackgroundTasks yetmaydi?</h3>\n<p>Fon vazifalari <b>o'sha server jarayonida</b> bajariladi. Bu kichik ishlar uchun qulay, lekin cheklovlari bor:</p>\n<table><thead><tr><th>Vaziyat</th><th>BackgroundTasks</th><th>Navbat tizimi (Celery, RQ, arq)</th></tr></thead><tbody><tr><td>Xat, bildirishnoma, log</td><td>Mos</td><td>Ortiqcha</td></tr><tr><td>Bir necha daqiqalik og'ir hisob</td><td>Server resursini band qiladi</td><td>Mos — alohida ishchilarda</td></tr><tr><td>Server qayta ishga tushsa</td><td>Bajarilmagan vazifalar yo'qoladi</td><td>Navbatda saqlanadi</td></tr><tr><td>Xatoda qayta urinish</td><td>Yo'q (o'zingiz yozasiz)</td><td>Bor</td></tr><tr><td>Natijani keyin so'rash</td><td>Yo'q</td><td>Bor (vazifa holati)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Fon vazifasiga so'rovdagi baza sessiyasini (<code>SessiyaDep</code>) uzatmang: vazifa ishlaganda sessiya allaqachon yopilgan bo'lishi mumkin. Vazifa ichida yangi sessiya oching: <code>with Session(engine) as s: ...</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"46.1\"><div class=\"card\"><b>⏱️ Simulyator — vaqt chizig'i:</b> task davomiyligi <input id=\"k1t\" type=\"range\" min=\"1\" max=\"10\" value=\"4\" oninput=\"bkA()\"> <b id=\"k1l\"></b> s &nbsp; <label><input type=\"checkbox\" id=\"k1b\" checked onchange=\"bkA()\"> BackgroundTasks ishlatilsin</label>\n<div id=\"k1v\" style=\"margin:10px 0\"></div><pre id=\"k1o\" style=\"min-height:100px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>fon: BackgroundTasks</code> parametri + <code>fon.add_task(f, *args, **kwargs)</code>.</li><li>Vazifalar javob yuborilgandan keyin, qo'shilgan tartibda bajariladi.</li><li>Bog'liqliklar ham xuddi shu obyektga vazifa qo'sha oladi.</li><li>Og'ir, uzoq yoki ishonchli bajarilishi shart bo'lgan ishlar — navbat tizimi (Celery va h.k.).</li><li>Keyingi mavzu: API hujjatini sozlash (metama'lumotlar va hujjat manzillari).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Fon vazifasini navbatga qo'yadigan metod? (<code>fon....(funksiya, ...)</code>)"
+  },
+  {
+   "q": "Fon vazifalari javob yuborilishidan oldin bajariladimi yoki keyinmi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>add_task</code> chaqirilganda funksiya?",
+   "options": [
+    "Hech qachon",
+    "Alohida serverda",
+    "Navbatga qo'yiladi, javobdan keyin bajariladi",
+    "Darhol bajariladi"
+   ]
+  },
+  {
+   "q": "Bir nechta vazifa qaysi tartibda?",
+   "options": [
+    "Alifbo bo'yicha",
+    "Qo'shilgan tartibda",
+    "Parallel tasodifiy",
+    "Teskari"
+   ]
+  },
+  {
+   "q": "Bog'liqlik va endpoint'dagi BackgroundTasks?",
+   "options": [
+    "Ikki xil obyekt",
+    "Xato",
+    "Bitta umumiy obyekt",
+    "Bog'liqlikda ishlamaydi"
+   ]
+  },
+  {
+   "q": "Server qayta ishga tushsa bajarilmagan fon vazifalari?",
+   "options": [
+    "Saqlanadi",
+    "Yo'qoladi",
+    "Bazaga yoziladi",
+    "Qayta bajariladi"
+   ]
+  },
+  {
+   "q": "10 daqiqalik video qayta ishlash uchun?",
+   "options": [
+    "Middleware",
+    "Endpoint ichida",
+    "BackgroundTasks",
+    "Navbat tizimi (Celery)"
+   ]
+  },
+  {
+   "q": "Fon vazifasiga so'rov sessiyasini uzatish?",
+   "options": [
+    "Ha, tavsiya etiladi",
+    "Farqi yo'q",
+    "Yo'q — vazifada yangi sessiya oching",
+    "Majburiy"
+   ]
+  }
+ ]
+}

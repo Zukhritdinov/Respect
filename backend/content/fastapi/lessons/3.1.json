@@ -1,0 +1,74 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Birinchi ilova va server",
+ "html": "<p><b>FastAPI</b> — Python'da veb <b>API</b> yozish uchun framework. API — bu boshqa dasturlar (sayt, mobil ilova, Telegram bot) murojaat qilib, ma'lumot oladigan yoki yuboradigan \"eshik\". Masalan, mobil ilova <code>GET /products</code> deb so'rasa, server mahsulotlar ro'yxatini JSON ko'rinishida qaytaradi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Restoran: mijoz (mobil ilova) ofitsiantga (API) buyurtma beradi, ofitsiant oshxonaga (server kodi, baza) yetkazadi va tayyor ovqatni (JSON javob) olib keladi. Mijoz oshxonaga kirmaydi — faqat menyudagi narsalarni so'raydi.</div>\n<h2>Nega aynan FastAPI?</h2>\n<ul><li><b>Tez</b>: Starlette (veb qism) va Pydantic (ma'lumot tekshiruvi) ustiga qurilgan — Python frameworklari orasida eng tezlaridan biri.</li><li><b>Tur izohlari asosida ishlaydi</b>: parametr turini bir marta yozasiz — FastAPI ma'lumotni o'zi tekshiradi, o'giradi va hujjatlashtiradi (1-mavzu).</li><li><b>Avtomatik hujjat</b>: kod yozishingiz bilan brauzerda interaktiv hujjat paydo bo'ladi (3.2-dars).</li><li><b>async qo'llab-quvvatlash</b>: ko'p so'rovlarni kutishsiz qayta ishlay oladi (2-mavzu).</li></ul>\n<h2>1-qadam. O'rnatish</h2>\n<p>Har bir loyiha uchun alohida virtual muhit yarating (Python kursi, 18.3-dars). So'ng FastAPI'ni \"standart\" qo'shimchalari bilan o'rnating — unga server (Uvicorn) va <code>fastapi</code> buyrug'i ham kiradi:</p>\n<pre class=\"shell\">PS&gt; python -m venv .venv\nPS&gt; .venv\\Scripts\\Activate.ps1\n(.venv) PS&gt; pip install \"fastapi[standard]\"</pre>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> PowerShell'da qo'shtirnoqlarni unutmang: <code>\"fastapi[standard]\"</code>. Ba'zi terminallar kvadrat qavslarni maxsus belgi deb tushunadi.</div>\n<h2>2-qadam. Eng kichik ilova</h2>\n<p><code>main.py</code> faylini yarating:</p>\n<p class=\"ex-title\">🧪 main.py</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> bosh_sahifa():\n    <span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"Salom, dunyo!\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI</code></td><td><code>FastAPI</code> klassini import qilamiz — butun ilova shu klassdan yaratiladi.</td></tr><tr><td>3</td><td><code>app = FastAPI()</code></td><td><code>app</code> — ilovaning o'zi. Server aynan shu nom orqali ilovani topadi, shuning uchun nomini eslab qoling.</td></tr><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/\"</span>)</code></td><td>Dekorator: \"<code>/</code> manziliga <b>GET</b> so'rov kelsa, pastdagi funksiyani chaqir\" degani. Bu haqda 3.3-darsda batafsil.</td></tr><tr><td>7</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> bosh_sahifa():</code></td><td>So'rovni qayta ishlovchi funksiya. <code>async def</code> — asinxron funksiya (2-mavzu); oddiy <code>def</code> ham ishlaydi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"xabar\"</span>: <span class=\"s\">\"Salom, dunyo!\"</span>}</code></td><td>Python lug'atini qaytaramiz — FastAPI uni avtomatik <b>JSON</b> ga aylantirib, mijozga yuboradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /\n← 200\n{\"xabar\": \"Salom, dunyo!\"}</pre></details>\n<p>Darsdagi \"Natija\" bloklarida <code>→</code> — mijoz yuborgan so'rov, <code>←</code> — server javobining <b>status kodi</b> (200 — \"hammasi joyida\"), keyingi qator — javob tanasi. Bu natijalar haqiqiy ilovani ishga tushirib olingan.</p>\n<h2>3-qadam. Serverni ishga tushirish</h2>\n<pre class=\"shell\">(.venv) PS&gt; fastapi dev main.py\n\n   Serving at: http://127.0.0.1:8000\n   API docs:   http://127.0.0.1:8000/docs\n   ...\n   Application startup complete.</pre>\n<p>Endi brauzerda <b>http://127.0.0.1:8000</b> ni oching — <code>{\"xabar\":\"Salom, dunyo!\"}</code> ko'rinadi. <code>fastapi dev</code> — rivojlantirish rejimi: faylni saqlashingiz bilan server o'zi qayta yuklanadi. Serverni to'xtatish — <b>Ctrl + C</b>.</p>\n<table><thead><tr><th>Buyruq</th><th>Qachon</th></tr></thead><tbody><tr><td><code>fastapi dev main.py</code></td><td>Rivojlantirish: avtomatik qayta yuklash, faqat o'z kompyuteringizdan kirish mumkin</td></tr><tr><td><code>fastapi run main.py</code></td><td>Ishlab chiqarish (production): qayta yuklashsiz, tarmoqdan kirish mumkin</td></tr><tr><td><code>uvicorn main:app --reload</code></td><td>Eski darsliklarda uchraydigan usul — natija <code>fastapi dev</code> bilan bir xil</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>uvicorn main:app</code> dagi <code>main</code> — fayl nomi (<code>main.py</code>, kengaytmasiz), <code>app</code> — fayl ichidagi o'zgaruvchi. Fayl yoki o'zgaruvchi boshqacha nomlansa, buyruq ham o'zgaradi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"3.1\"><div class=\"card\"><b>🎬 Serverni ishga tushiramiz</b> <button class=\"b\" onclick=\"term()\" style=\"margin-left:8px\">▶ Boshlash</button>\n<pre id=\"tm\" style=\"min-height:190px;font-size:13px\"></pre></div>\n<div class=\"card\"><b>🧩 Kodni qadamma-qadam yig'amiz</b> (hujjatdagi \"Recap, step by step\")\n<div class=\"flow\" id=\"sc-b\" style=\"margin-top:8px\"></div><pre id=\"sc\" style=\"min-height:130px\"></pre><div id=\"sct\" class=\"tip\"></div></div></div>\n<div data-sim=\"3.6\"><div class=\"card\"><b>🧪 Entrypoint yasagich:</b> fayl yo'li: <input id=\"ep\" value=\"backend/main.py\" size=\"20\" oninput=\"epf()\"> app nomi: <input id=\"ea\" value=\"app\" size=\"8\" oninput=\"epf()\"><pre id=\"eo\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>API — boshqa dasturlar murojaat qiladigan \"eshik\"; FastAPI uni Python'da yozish uchun.</li><li>O'rnatish: virtual muhitda <code>pip install \"fastapi[standard]\"</code>.</li><li><code>app = FastAPI()</code> — ilova; <code>@app.get(\"/\")</code> — manzil va metod; funksiya qaytargan lug'at JSON bo'lib ketadi.</li><li><code>fastapi dev main.py</code> — rivojlantirish serveri (http://127.0.0.1:8000), to'xtatish — Ctrl + C.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "FastAPI'ni standart qo'shimchalari bilan o'rnatish buyrug'ini yozing:"
+  },
+  {
+   "q": "Rivojlantirish serverini ishga tushirish buyrug'i: <code>fastapi ____ main.py</code>"
+  },
+  {
+   "q": "<code>uvicorn main:app</code> da <code>app</code> nima? (bir so'z: fayl yoki o'zgaruvchi)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FastAPI funksiyasi <code>{\"a\": 1}</code> lug'atini qaytarsa, mijozga nima boradi?",
+   "options": [
+    "Hech narsa",
+    "Python kodi",
+    "HTML sahifa",
+    "JSON: <code>{\"a\": 1}</code>"
+   ]
+  },
+  {
+   "q": "<code>fastapi dev</code> va <code>fastapi run</code> farqi?",
+   "options": [
+    "Farqi yo'q",
+    "dev faqat Linux'da",
+    "run tezroq yoziladi",
+    "dev — avtomatik qayta yuklaydigan rivojlantirish rejimi, run — production"
+   ]
+  },
+  {
+   "q": "Serverni to'xtatish uchun?",
+   "options": [
+    "exit()",
+    "Ctrl + C",
+    "Brauzerni yopish",
+    "Ctrl + Z"
+   ]
+  },
+  {
+   "q": "<code>uvicorn api:server</code> buyrug'i qaysi faylni va qaysi o'zgaruvchini ishga tushiradi?",
+   "options": [
+    "Xato buyruq",
+    "<code>api.py</code> fayldagi <code>server</code> o'zgaruvchisi",
+    "<code>api</code> papkasini",
+    "<code>server.py</code> dagi <code>api</code>"
+   ]
+  },
+  {
+   "q": "Status kodi 200 nimani bildiradi?",
+   "options": [
+    "Sahifa topilmadi",
+    "Server xatosi",
+    "So'rov muvaffaqiyatli bajarildi",
+    "Ruxsat yo'q"
+   ]
+  },
+  {
+   "q": "FastAPI qaysi ikki kutubxona ustiga qurilgan?",
+   "options": [
+    "Starlette va Pydantic",
+    "React va Node",
+    "Django va Flask",
+    "NumPy va Pandas"
+   ]
+  }
+ ]
+}

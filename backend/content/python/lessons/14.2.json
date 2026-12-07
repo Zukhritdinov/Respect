@@ -1,0 +1,83 @@
+{
+ "id": "14.2",
+ "topic": 14,
+ "title": "Ichki funksiyalar va closure",
+ "html": "<h2>Funksiya ichida funksiya</h2>\n<pre><span class=\"k\">def</span> hisobot(ballar):\n    <span class=\"k\">def</span> ortacha():\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar)\n\n    <span class=\"k\">return</span> <span class=\"s\">f\"O'rtacha: {ortacha():.1f}, eng yuqori: {max(ballar)}\"</span>\n\n\n<span class=\"t\">print</span>(hisobot([5, 4, 5, 3]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">def</span> ortacha():</code></td><td>Ichki funksiya faqat <code>hisobot</code> ichida ko'rinadi — yordamchi.</td></tr><tr><td>3</td><td><code><span class=\"k\">return</span> <span class=\"t\">sum</span>(ballar) / <span class=\"t\">len</span>(ballar)</code></td><td>U tashqi funksiyaning <code>ballar</code> ini ko'radi: LEGB dagi <b>E</b>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">O'rtacha: 4.2, eng yuqori: 5</pre></details>\n<h2>Closure — eslab qoladigan funksiya</h2>\n<p>Tashqi funksiya ichkisini <b>qaytarsa</b>, ichki funksiya tashqi o'zgaruvchilarni u tugagandan <b>keyin ham</b> eslab qoladi. Bu <b>closure</b> deyiladi:</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Usta shogirdiga \"doim 2 ga ko'paytir\" deb ta'lim berdi va ketdi. Usta yo'q, lekin shogird eslab qolgan. Boshqa shogirdga \"3 ga\" degan edi — u o'zinikini eslaydi.</div>\n<pre><span class=\"k\">def</span> kopaytiruvchi(n):\n    <span class=\"k\">def</span> kopaytir(x):\n        <span class=\"k\">return</span> x * n\n\n    <span class=\"k\">return</span> kopaytir\n\n\nikki = kopaytiruvchi(2)\nuch = kopaytiruvchi(3)\n<span class=\"t\">print</span>(ikki(10), uch(10), kopaytiruvchi(5)(4))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">return</span> kopaytir</code></td><td>Qavssiz: funksiyaning <b>o'zini</b> qaytaryapmiz, chaqirmayapmiz.</td></tr><tr><td>8</td><td><code>ikki = kopaytiruvchi(2)</code></td><td><code>kopaytiruvchi(2)</code> tugadi, lekin <code>ikki</code> o'zining <code>n = 2</code> sini saqlaydi.</td></tr><tr><td>9</td><td><code>uch = kopaytiruvchi(3)</code></td><td><code>uch</code> da alohida <code>n = 3</code>: har chaqiruv o'z xotirasini yaratadi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(ikki(10), uch(10), kopaytiruvchi(5)(4))</code></td><td>Birinchi qavs — funksiya yasaydi, ikkinchisi — uni darrov chaqiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">20 30 20</pre></details>\n<h2>nonlocal — tashqisini o'zgartirish</h2>\n<pre><span class=\"k\">def</span> hisoblagich(boshi=0):\n    son = boshi\n\n    <span class=\"k\">def</span> keyingi():\n        <span class=\"k\">nonlocal</span> son\n        son += 1\n        <span class=\"k\">return</span> son\n\n    <span class=\"k\">return</span> keyingi\n\n\nnavbat = hisoblagich()\nkassa = hisoblagich(100)\n<span class=\"t\">print</span>(navbat(), navbat(), kassa(), navbat())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">nonlocal</span> son</code></td><td><code>nonlocal</code> — \"<code>son</code> tashqi <b>funksiyadan</b>\". Busiz 14.1 dagi <code>UnboundLocalError</code> chiqardi. (<code>global</code> esa faylnikini olardi.)</td></tr><tr><td>13</td><td><code>kassa = hisoblagich(100)</code></td><td>Ikki mustaqil hisoblagich: birining o'zgarishi ikkinchisiga ta'sir qilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 2 101 3</pre></details>\n<h2>Tuzoq: sikldagi closure</h2>\n<pre>xato = []\n<span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    <span class=\"k\">def</span> f():\n        <span class=\"k\">return</span> i\n    xato.append(f)\n<span class=\"t\">print</span>([f() <span class=\"k\">for</span> f <span class=\"k\">in</span> xato])\n\ntogri = []\n<span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    <span class=\"k\">def</span> g(i=i):\n        <span class=\"k\">return</span> i\n    togri.append(g)\n<span class=\"t\">print</span>([g() <span class=\"k\">for</span> g <span class=\"k\">in</span> togri])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">return</span> i</code></td><td>Closure qiymatni emas, <b>nomni</b> eslaydi. Chaqirilganda <code>i</code> allaqachon 2.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>([f() <span class=\"k\">for</span> f <span class=\"k\">in</span> xato])</code></td><td>Uchalasi ham 2! Ko'pchilik 0, 1, 2 kutadi.</td></tr><tr><td>10</td><td><code><span class=\"k\">def</span> g(i=i):</code></td><td>Yechim: standart qiymat funksiya <b>yaratilganda</b> hisoblanadi (13.2) — har biri o'z <code>i</code> sini saqladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[2, 2, 2]\n[0, 1, 2]</pre></details>\n<h2>Qayerda kerak?</h2>\n<pre><span class=\"k\">def</span> chegirma(foiz):\n    <span class=\"k\">return</span> <span class=\"k\">lambda</span> narx: narx * (100 - foiz) // 100\n\n\nnarxlar = {<span class=\"s\">\"non\"</span>: 4000, <span class=\"s\">\"sut\"</span>: 12000}\ntalaba = chegirma(10)\n<span class=\"t\">print</span>({nom: talaba(n) <span class=\"k\">for</span> nom, n <span class=\"k\">in</span> narxlar.items()})\n\n\n<span class=\"k\">def</span> cheklangan(limit):\n    qolgan = limit\n\n    <span class=\"k\">def</span> yubor(matn):\n        <span class=\"k\">nonlocal</span> qolgan\n        <span class=\"k\">if</span> qolgan == 0:\n            <span class=\"k\">return</span> <span class=\"s\">\"limit tugadi\"</span>\n        qolgan -= 1\n        <span class=\"k\">return</span> <span class=\"s\">f\"yuborildi: {matn}\"</span>\n\n    <span class=\"k\">return</span> yubor\n\n\nsms = cheklangan(2)\n<span class=\"t\">print</span>(sms(<span class=\"s\">\"a\"</span>), <span class=\"s\">\"|\"</span>, sms(<span class=\"s\">\"b\"</span>), <span class=\"s\">\"|\"</span>, sms(<span class=\"s\">\"c\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">return</span> <span class=\"k\">lambda</span> narx: narx * (100 - foiz) // 100</code></td><td><code>lambda</code> — bir qatorli funksiya (15-mavzu). U <code>foiz</code> ni eslab qoladi.</td></tr><tr><td>11</td><td><code>qolgan = limit</code></td><td>Holat — qolgan urinishlar soni. Uni tashqaridan buzib bo'lmaydi.</td></tr><tr><td>23</td><td><code>sms = cheklangan(2)</code></td><td>Sozlangan, tayyor funksiya. Global o'zgaruvchi kerak bo'lmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'non': 3600, 'sut': 10800}\nyuborildi: a | yuborildi: b | limit tugadi</pre></details>\n<table><thead><tr><th>Holatni saqlash usuli</th><th>Qachon</th></tr></thead><tbody><tr><td>Global o'zgaruvchi</td><td>Deyarli hech qachon</td></tr><tr><td>Closure</td><td>Bitta kichik holat, bitta amal</td></tr><tr><td>Klass (20-mavzu)</td><td>Bir nechta maydon va amal</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ichki funksiya tashqi funksiyaning nomlarini ko'radi.</li><li>Closure — ularni tashqisi tugagach ham eslaydi; har chaqiruvda alohida.</li><li><code>nonlocal</code> — tashqi funksiya o'zgaruvchisini o'zgartirish.</li><li>Siklda closure nomni eslaydi — <code>i=i</code> bilan qiymatni saqlang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a):\n    <span class=\"k\">def</span> g(b):\n        <span class=\"k\">return</span> a + b\n    <span class=\"k\">return</span> g\n<span class=\"t\">print</span>(f(10)(5))</pre>"
+  },
+  {
+   "q": "Tashqi funksiya o'zgaruvchisini o'zgartirish uchun kalit so'z?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">fs = [<span class=\"k\">lambda</span>: i <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\n<span class=\"t\">print</span>(fs[0]())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Closure nima?",
+   "options": [
+    "Yopiq fayl",
+    "Xato turi",
+    "Sikl",
+    "Tashqi o'zgaruvchini eslaydigan ichki funksiya"
+   ]
+  },
+  {
+   "q": "<code>return kopaytir</code> va <code>return kopaytir()</code> farqi?",
+   "options": [
+    "Birinchisi funksiyani, ikkinchisi natijani qaytaradi",
+    "Birinchisi xato",
+    "Ikkinchisi tez",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Ikki closure (<code>a = f(1)</code>, <code>b = f(2)</code>) xotirasi?",
+   "options": [
+    "Alohida",
+    "Global",
+    "Umumiy",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>nonlocal</code> siz <code>son += 1</code>?",
+   "options": [
+    "None",
+    "Ishlaydi",
+    "0",
+    "UnboundLocalError"
+   ]
+  },
+  {
+   "q": "Sikldagi closure nimani eslaydi?",
+   "options": [
+    "O'sha paytdagi qiymatni",
+    "Nomni",
+    "Hech narsani",
+    "Indeksni"
+   ]
+  },
+  {
+   "q": "Yechim?",
+   "options": [
+    "nonlocal i",
+    "global i",
+    "def g(i=i)",
+    "return i"
+   ]
+  },
+  {
+   "q": "Ko'p maydonli holat uchun?",
+   "options": [
+    "Tuple",
+    "Closure majburiy",
+    "Global",
+    "Klass"
+   ]
+  }
+ ]
+}

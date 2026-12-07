@@ -1,0 +1,65 @@
+{
+ "id": "51.1",
+ "topic": 51,
+ "title": "uvicorn.run, __name__ va to'xtash nuqtalari",
+ "html": "<p>Muharrirda (VS Code, PyCharm) dasturni <b>qadamma-qadam</b> bajarib, o'zgaruvchilarni ko'rish — xatoni topishning eng tez yo'li. Buning uchun ilovani oddiy Python fayli kabi ishga tushirish qulay: <code>python main.py</code>. Faylning oxiriga shunday blok qo'shiladi:</p>\n<pre><span class=\"k\">import</span> uvicorn\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> bosh():\n    natija = {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"dunyo\"</span>}\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"modul nomi:\"</span>, <span class=\"t\">__name__</span>)\n\n<span class=\"k\">if</span> <span class=\"t\">__name__</span> == <span class=\"s\">\"__main__\"</span>:\n    uvicorn.run(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=8000)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"modul nomi:\"</span>, <span class=\"t\">__name__</span>)</code></td><td><code>__name__</code> — joriy modul nomi. Fayl to'g'ridan-to'g'ri ishga tushirilsa — <code>\"__main__\"</code>, boshqa joydan import qilinsa — fayl nomi.</td></tr><tr><td>15</td><td><code><span class=\"k\">if</span> <span class=\"t\">__name__</span> == <span class=\"s\">\"__main__\"</span>:</code></td><td>Faqat <code>python main.py</code> bilan ishga tushirilganda server yonadi. <code>fastapi dev</code>, <code>uvicorn main:app</code> yoki testlar faylni <b>import</b> qiladi — bu blok ishlamaydi.</td></tr><tr><td>16</td><td><code>uvicorn.run(app, host=<span class=\"s\">\"127.0.0.1\"</span>, port=8000)</code></td><td><code>uvicorn.run(app, ...)</code> — serverni kod ichidan ishga tushirish. Muharrirning debug rejimi aynan shu yo'l bilan ilovani boshqaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">modul nomi: misol\n→ GET /\n← 200\n{\"salom\": \"dunyo\"}</pre></details>\n<p>Natijada <code>modul nomi: misol</code> chiqdi — kurs yig'uvchisi faylni modul sifatida <b>import</b> qildi (xuddi testlar kabi), shuning uchun <code>uvicorn.run</code> ishlamadi va so'rov oddiy bajarildi. Shu blok tufayli bitta fayl ham serverni yoqish, ham test qilish uchun yaraydi.</p>\n<h3>To'xtash nuqtalari</h3>\n<ul><li><b>Muharrirda</b>: qator raqami yonini bosib qizil nuqta (breakpoint) qo'ying va faylni Debug rejimida ishga tushiring. So'rov kelganda dastur shu qatorda to'xtaydi, o'zgaruvchilarni ko'rish mumkin.</li><li><b>Kodda</b>: <code>breakpoint()</code> qatorini yozing — terminalda <code>pdb</code> ochiladi: <code>p natija</code> (qiymatni ko'rish), <code>n</code> (keyingi qator), <code>c</code> (davom etish).</li><li>Ish tugagach <code>breakpoint()</code> ni olib tashlang — aks holda server so'rovda to'xtab qoladi.</li></ul>\n<h3>print o'rniga logging</h3>\n<p><code>print</code> tez, lekin serverda uni o'chirib-yoqish, darajaga ajratish yoki faylga yozish qiyin. <code>logging</code> moduli buning uchun:</p>\n<pre><span class=\"k\">import</span> logging\n<span class=\"k\">import</span> sys\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\nlogging.basicConfig(level=logging.INFO, <span class=\"t\">format</span>=<span class=\"s\">\"%(levelname)s %(name)s: %(message)s\"</span>, stream=sys.stdout, force=<span class=\"k\">True</span>)\nlog = logging.getLogger(<span class=\"s\">\"dokon\"</span>)\nlogging.getLogger(<span class=\"s\">\"httpx\"</span>).setLevel(logging.WARNING)\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitob/{kid}\"</span>)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>):\n    log.debug(<span class=\"s\">\"bu ko'rinmaydi — daraja INFO dan past\"</span>)\n    log.info(<span class=\"s\">\"kitob so'raldi: %s\"</span>, kid)\n    <span class=\"k\">if</span> kid &gt; 100:\n        log.warning(<span class=\"s\">\"katta raqam: %s\"</span>, kid)\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>logging.basicConfig(level=logging.INFO, <span class=\"t\">format</span>=<span class=\"s\">\"%(levelname)s %(name)s: %(message)s\"</span>, stream=sys.stdout, force=<span class=\"k\">True</span>)</code></td><td>Umumiy sozlama: qaysi darajadan boshlab, qanday formatda va qayerga (<code>stream</code>) chiqarish. Standart holatda log <code>stderr</code> ga yoziladi; misolda natijada ko'rinishi uchun <code>stdout</code>. Serverda darajani <code>WARNING</code> ga ko'tarib, ortiqcha xabarlarni o'chirish mumkin.</td></tr><tr><td>7</td><td><code>log = logging.getLogger(<span class=\"s\">\"dokon\"</span>)</code></td><td>Har modul o'z nomli logger'iga ega — log'da xabar qayerdan kelgani ko'rinadi.</td></tr><tr><td>8</td><td><code>logging.getLogger(<span class=\"s\">\"httpx\"</span>).setLevel(logging.WARNING)</code></td><td>Kutubxonalar ham o'z logger'iga yozadi. <code>TestClient</code> ishlatadigan <code>httpx</code> har so'rovni INFO darajasida yozadi — uning darajasini ko'tarib, shovqinni o'chiramiz.</td></tr><tr><td>15</td><td><code>log.debug(<span class=\"s\">\"bu ko'rinmaydi — daraja INFO dan past\"</span>)</code></td><td><code>debug</code> — eng past daraja; <code>INFO</code> sozlamasida ko'rinmaydi.</td></tr><tr><td>16</td><td><code>log.info(<span class=\"s\">\"kitob so'raldi: %s\"</span>, kid)</code></td><td>Qiymatni <code>%s</code> bilan bering (f-string emas) — daraja o'chiq bo'lsa, matn umuman yasalmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">INFO dokon: kitob so'raldi: 5\nINFO dokon: kitob so'raldi: 500\nWARNING dokon: katta raqam: 500\n→ GET /kitob/5\n← 200\n{\"kid\": 5}\n\n→ GET /kitob/500\n← 200\n{\"kid\": 500}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"51.1\"><div class=\"card\"><b>🧪 Simulyator — qanday ishga tushirdingiz?</b> <select id=\"dbg_m\" onchange=\"dbg1()\"><option value=\"run\">python myapp.py</option><option value=\"imp\">boshqa fayl: from myapp import app</option><option value=\"uv\">uvicorn myapp:app (buyruq qatori)</option></select>\n<pre id=\"dbg_o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🧪 Debug seansi:</b><div id=\"st511\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>if __name__ == \"__main__\": uvicorn.run(app)</code> — <code>python main.py</code> va muharrir debug rejimi uchun; import qilinganda ishlamaydi.</li><li>To'xtash nuqtasi: muharrirda qizil nuqta yoki kodda <code>breakpoint()</code>.</li><li><code>print</code> o'rniga <code>logging</code>: darajalar (DEBUG, INFO, WARNING, ERROR), nomli logger'lar.</li><li>Keyingi mavzu: ilg'or qo'llanmaga kirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Fayl to'g'ridan-to'g'ri ishga tushirilganda <code>__name__</code> qiymati?"
+  },
+  {
+   "q": "Kodda dasturni to'xtatib, pdb ochadigan o'rnatilgan funksiya?"
+  },
+  {
+   "q": "<code>logging</code> da <code>INFO</code> dan yuqori, ogohlantirish darajasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>uvicorn main:app</code> bilan ishga tushirilganda <code>if __name__ == \"__main__\":</code> bloki?",
+   "options": [
+    "Xato beradi",
+    "Ishlaydi",
+    "Ikki marta ishlaydi",
+    "Ishlamaydi — fayl import qilinadi"
+   ]
+  },
+  {
+   "q": "<code>breakpoint()</code> qoldirilsa serverda?",
+   "options": [
+    "So'rov shu yerda to'xtab qoladi",
+    "Server qayta yonadi",
+    "Faqat log",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<code>log.debug</code> (<code>level=INFO</code>)?",
+   "options": [
+    "Ko'rinmaydi",
+    "Ko'rinadi",
+    "Xato",
+    "Faylga yoziladi"
+   ]
+  },
+  {
+   "q": "Nega <code>log.info(\"%s\", x)</code> f-string'dan yaxshi?",
+   "options": [
+    "Tezroq yoziladi",
+    "Daraja o'chiq bo'lsa matn yasalmaydi",
+    "Chiroyliroq",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "pdb'da qiymatni ko'rish buyrug'i?",
+   "options": [
+    "show",
+    "p o'zgaruvchi",
+    "echo",
+    "print!"
+   ]
+  }
+ ]
+}

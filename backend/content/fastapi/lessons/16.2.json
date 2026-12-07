@@ -1,0 +1,62 @@
+{
+ "id": "16.2",
+ "topic": 16,
+ "title": "convert_underscores va takroriy sarlavhalar",
+ "html": "<p>Kamdan-kam hollarda sarlavha nomida haqiqatan <b>pastki chiziq</b> bo'ladi (ba'zi eski tizimlar shunday yuboradi). Avtomatik o'girishni o'chirish uchun <code>convert_underscores=False</code> ishlatiladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/eski-tizim\"</span>)\n<span class=\"k\">def</span> eski(x_til: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header(convert_underscores=<span class=\"k\">False</span>)] = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"x_til\"</span>: x_til}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> eski(x_til: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header(convert_underscores=<span class=\"k\">False</span>)] = <span class=\"k\">None</span>):</code></td><td>Endi parametr aynan <code>x_til</code> (pastki chiziq bilan) sarlavhasini qidiradi. Chiziqchali <code>X-Til</code> unga mos kelmaydi — birinchi so'rov shuni ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /eski-tizim\n  X-Til: en\n← 200\n{\"x_til\": null}\n\n→ GET /eski-tizim\n  x_til: en\n← 200\n{\"x_til\": \"en\"}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ko'p proksi-serverlar (masalan, Nginx standart sozlamada) nomida pastki chiziq bo'lgan sarlavhalarni <b>jimgina tashlab yuboradi</b>. Shuning uchun o'z API'ingizda faqat chiziqchali nomlardan foydalaning; <code>convert_underscores=False</code> faqat eski tizimlar bilan ishlash uchun.</div>\n<h2>Bir sarlavha bir necha marta</h2>\n<p>HTTP'da bitta sarlavha so'rovda bir necha marta kelishi mumkin. Barcha qiymatlarni olish uchun tur — ro'yxat (query'dagi <code>?teg=a&amp;teg=b</code> ga o'xshash, 7.3-dars):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/teglar\"</span>)\n<span class=\"k\">def</span> teglar(x_teg: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>] | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"teglar\"</span>: x_teg}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> teglar(x_teg: Annotated[<span class=\"t\">list</span>[<span class=\"t\">str</span>] | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>):</code></td><td><code>list[str]</code> — takroriy sarlavhaning barcha qiymatlari ro'yxatga yig'iladi. Header uchun <code>Header()</code> belgisi bilan ro'yxat to'g'ri ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /teglar\n  X-Teg: python\n  X-Teg: api\n← 200\n{\"teglar\": [\"python\", \"api\"]}\n\n→ GET /teglar\n← 200\n{\"teglar\": null}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"16.2\"><div class=\"card\"><b>🧪 Konvertatsiya laboratoriyasi</b><br>\nPython parametr nomi: <input id=\"h2n\" value=\"strange_header\" size=\"16\" oninput=\"hd('h2')\"> &nbsp; <label><input type=\"checkbox\" id=\"h2c\" checked onchange=\"hd('h2')\"> convert_underscores (default: True)</label>\n<input type=\"hidden\" id=\"h2t\" value=\"s\">\n<textarea id=\"h2h\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h2')\">strange-header: salom\nStrange_Header: ostidan\nAccept: */*</textarea>\n<pre id=\"h2o\" style=\"min-height:90px\"></pre></div></div>\n<div data-sim=\"16.3\"><div class=\"card\"><b>🧪 Simulyator:</b> tur: <select id=\"h3t\" onchange=\"hd('h3')\"><option value=\"l\">list[str] | None</option><option value=\"s\">str | None</option></select><input type=\"hidden\" id=\"h3n\" value=\"x_token\">\n<textarea id=\"h3h\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h3')\">X-Token: foo\nX-Token: bar\nAccept: */*</textarea>\n<pre id=\"h3o\" style=\"min-height:80px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Header(convert_underscores=False)</code> — nomdagi <code>_</code> ni saqlab qolish (faqat eski tizimlar uchun).</li><li>Pastki chiziqli sarlavhalar ko'p proksilarda tashlab yuboriladi — o'z API'ingizda chiziqcha ishlating.</li><li>Takroriy sarlavha: <code>Annotated[list[str] | None, Header()] = None</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Sarlavha nomidagi <code>_</code> ning <code>-</code> ga o'girilishini o'chiradigan <code>Header</code> argumenti?"
+  },
+  {
+   "q": "Takroriy sarlavhaning barcha qiymatlarini olish uchun tur izohi? (matnlar)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>convert_underscores=False</code> bilan <code>x_til</code> parametri <code>X-Til</code> sarlavhasini o'qiydimi?",
+   "options": [
+    "422",
+    "Ha",
+    "Yo'q",
+    "Faqat kichik harfda"
+   ]
+  },
+  {
+   "q": "Nginx pastki chiziqli sarlavhalar bilan standart holatda nima qiladi?",
+   "options": [
+    "Tashlab yuboradi",
+    "O'zgartirmaydi",
+    "Xato qaytaradi",
+    "Chiziqchaga aylantiradi"
+   ]
+  },
+  {
+   "q": "Takroriy <code>X-Teg: a</code>, <code>X-Teg: b</code> va <code>x_teg: list[str]</code>?",
+   "options": [
+    "\"a, b\"",
+    "[\"a\", \"b\"]",
+    "\"b\"",
+    "422"
+   ]
+  },
+  {
+   "q": "O'z API'ingizda sarlavha nomlari qanday bo'lishi kerak?",
+   "options": [
+    "Bo'shliq bilan",
+    "Chiziqcha bilan (X-Api-Kalit)",
+    "Pastki chiziq bilan",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Takroriy sarlavha yuborilmasa (<code>= None</code>)?",
+   "options": [
+    "422",
+    "[]",
+    "\"\"",
+    "None"
+   ]
+  }
+ ]
+}

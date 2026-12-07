@@ -1,0 +1,62 @@
+{
+ "id": "2.7",
+ "topic": 2,
+ "title": "Bloklovchi kod tuzog'i",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bankda bitta kassir. Mijoz hujjatini ko'chirgani ketganda, yaxshi kassir keyingisini chaqiradi (<code>await</code>). Yomoni esa ko'zini yumib <b>uxlab</b> qoladi (<code>time.sleep</code>) — butun navbat turadi. Event loop — o'sha yagona kassir.</div>\n<p>Uch xil yozuvga bir vaqtda 5 tadan so'rov yuborib, o'lchaymiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n<span class=\"k\">import</span> httpx\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\nKUTISH = 0.2\n\n\n@app.get(<span class=\"s\">\"/yomon\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> yomon():\n    time.sleep(KUTISH)\n\n\n@app.get(<span class=\"s\">\"/yaxshi-async\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> yaxshi_async():\n    <span class=\"k\">await</span> asyncio.sleep(KUTISH)\n\n\n@app.get(<span class=\"s\">\"/yaxshi-def\"</span>)\n<span class=\"k\">def</span> yaxshi_def():\n    time.sleep(KUTISH)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    <span class=\"k\">async</span> <span class=\"k\">with</span> httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=<span class=\"s\">\"http://test\"</span>) <span class=\"k\">as</span> mijoz:\n        <span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/yomon\"</span>, <span class=\"s\">\"/yaxshi-async\"</span>, <span class=\"s\">\"/yaxshi-def\"</span>]:\n            boshi = time.perf_counter()\n            <span class=\"k\">await</span> asyncio.gather(*(mijoz.get(yol) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5)))\n            sekund = time.perf_counter() - boshi\n            <span class=\"t\">print</span>(yol, <span class=\"s\">\"-&gt;\"</span>, <span class=\"s\">\"birga (tez)\"</span> <span class=\"k\">if</span> sekund &lt; 3 * KUTISH <span class=\"k\">else</span> <span class=\"s\">\"navbat bilan (sekin)\"</span>)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>time.sleep(KUTISH)</code></td><td>Event loop shu yerda <b>uxlaydi</b>: 5 ta so'rov 5 × 0.2 = 1 soniya. Boshqa endpoint'lar ham, WebSocket ham, hamma kutadi.</td></tr><tr><td>18</td><td><code><span class=\"k\">await</span> asyncio.sleep(KUTISH)</code></td><td>Kutish paytida loop bo'sh — hammasi ~0.2 soniyada.</td></tr><tr><td>23</td><td><code>time.sleep(KUTISH)</code></td><td>Xuddi o'sha <code>time.sleep</code>, lekin <code>def</code> da: har biri o'z oqimida. Muammo yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/yomon -&gt; navbat bilan (sekin)\n/yaxshi-async -&gt; birga (tez)\n/yaxshi-def -&gt; birga (tez)</pre></details>\n<h3>Baribir chaqirish kerak bo'lsa</h3>\n<p><code>async def</code> ichida bloklovchi funksiya kerak bo'lib qolsa, uni oqimga yuboring — <code>run_in_threadpool</code> yoki <code>asyncio.to_thread</code>:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> threading\n<span class=\"k\">import</span> time\n\n<span class=\"k\">from</span> fastapi.concurrency <span class=\"k\">import</span> run_in_threadpool\n\n\n<span class=\"k\">def</span> eski_kutubxona(nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    time.sleep(0.15)\n    <span class=\"k\">return</span> <span class=\"s\">f\"{nom}: {'asosiy' if threading.current_thread() is threading.main_thread() else 'alohida'} oqim\"</span>\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    <span class=\"t\">print</span>(eski_kutubxona(<span class=\"s\">\"to'g'ridan\"</span>))\n    boshi = time.perf_counter()\n    <span class=\"t\">print</span>(<span class=\"k\">await</span> asyncio.gather(\n        asyncio.to_thread(eski_kutubxona, <span class=\"s\">\"to_thread\"</span>),\n        run_in_threadpool(eski_kutubxona, <span class=\"s\">\"run_in_threadpool\"</span>),\n    ))\n    <span class=\"t\">print</span>(<span class=\"s\">\"ikkalasi birga:\"</span>, time.perf_counter() - boshi &lt; 0.28)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"t\">print</span>(eski_kutubxona(<span class=\"s\">\"to'g'ridan\"</span>))</code></td><td>To'g'ridan chaqiruv — asosiy oqimda, loop bloklandi.</td></tr><tr><td>17</td><td><code>asyncio.to_thread(eski_kutubxona, <span class=\"s\">\"to_thread\"</span>),</code></td><td>Funksiyaning <b>o'zi</b> va argumentlari beriladi (qavssiz!): <code>to_thread(f, x)</code>.</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"ikkalasi birga:\"</span>, time.perf_counter() - boshi &lt; 0.28)</code></td><td>Ikkalasi birga ishladi, loop esa bo'sh qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">to'g'ridan: asosiy oqim\n['to_thread: alohida oqim', 'run_in_threadpool: alohida oqim']\nikkalasi birga: True</pre></details>\n<table><thead><tr><th>Bloklovchi (<code>async def</code> da ❌)</th><th>O'rniga</th></tr></thead><tbody><tr><td><code>time.sleep(1)</code></td><td><code>await asyncio.sleep(1)</code></td></tr><tr><td><code>requests.get(...)</code></td><td><code>await httpx.AsyncClient().get(...)</code></td></tr><tr><td>Oddiy SQLAlchemy/SQLModel sessiyasi</td><td><code>def</code> endpoint yoki <code>AsyncSession</code> (109.1)</td></tr><tr><td><code>open(...).read()</code> (katta fayl)</td><td><code>def</code> endpoint yoki <code>anyio.open_file</code></td></tr><tr><td>Parol xeshlash, rasm, hisob</td><td><code>run_in_threadpool</code> yoki alohida jarayon</td></tr></tbody></table>\n<h3>Uni qanday topish mumkin?</h3>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> logging\n<span class=\"k\">import</span> time\n\nxabarlar = []\ntutqich = logging.Handler()\ntutqich.emit = <span class=\"k\">lambda</span> r: xabarlar.append(r.getMessage())\nlogging.getLogger(<span class=\"s\">\"asyncio\"</span>).addHandler(tutqich)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> gunohkor():\n    time.sleep(0.15)\n\n\nasyncio.run(gunohkor(), debug=<span class=\"k\">True</span>)\ntopildi = [x <span class=\"k\">for</span> x <span class=\"k\">in</span> xabarlar <span class=\"k\">if</span> <span class=\"s\">\"gunohkor\"</span> <span class=\"k\">in</span> x]\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(topildi), <span class=\"s\">\"gunohkor()\"</span> <span class=\"k\">in</span> topildi[0], <span class=\"s\">\"seconds\"</span> <span class=\"k\">in</span> topildi[0])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>asyncio.run(gunohkor(), debug=<span class=\"k\">True</span>)</code></td><td>asyncio'ning <b>debug</b> rejimi 0.1 soniyadan uzoq bloklagan korutinani logga yozadi: kim va necha soniya. Serverda: <code>PYTHONASYNCIODEBUG=1</code> muhit o'zgaruvchisi (faqat sinovda).</td></tr><tr><td>16</td><td><code>topildi = [x <span class=\"k\">for</span> x <span class=\"k\">in</span> xabarlar <span class=\"k\">if</span> <span class=\"s\">\"gunohkor\"</span> <span class=\"k\">in</span> x]</code></td><td>Logda aynan bizning funksiya nomi chiqdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 True True</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu xato <b>sinovda ko'rinmaydi</b>: bitta odam ishlatganda hammasi tez. Foydalanuvchilar ko'paygach, sayt sababsiz \"qotadi\". Shubha bo'lsa — <code>def</code> yozing.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.7\"><div class=\"card\"><b>🧪 Simulyator — 5 ta bir vaqtdagi so'rov, har biri 1 soniya \"kutadi\".</b> Yozuv: <select id=\"bl_m\" onchange=\"blkA()\"><option value=\"bad\">1) async def + time.sleep ❌</option><option value=\"ga\">2) async def + await asyncio.sleep ✔</option><option value=\"gs\">3) def + time.sleep (threadpool) ✔</option></select> So'rovlar soni: <input id=\"bl_n\" type=\"number\" value=\"5\" min=\"1\" max=\"12\" style=\"width:55px\" oninput=\"blkA()\">\n<pre id=\"bl_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>async def</code> da bloklovchi kod butun serverni to'xtatadi.</li><li><code>def</code> da esa o'sha kod xavfsiz — alohida oqim.</li><li>Majbur bo'lsangiz: <code>run_in_threadpool</code> / <code>asyncio.to_thread</code>.</li><li>asyncio debug rejimi aybdorni topadi.</li><li>Keyingi dars: 10 vaziyat.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>time.sleep</code> ning async muqobili?"
+  },
+  {
+   "q": "Bloklovchi funksiyani oqimga yuboruvchi <code>asyncio</code> funksiyasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>async def</code> ichida <code>time.sleep(5)</code>?",
+   "options": [
+    "Butun server 5 soniya to'xtaydi",
+    "Hech narsa",
+    "Faqat shu so'rov",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>def</code> ichida <code>time.sleep(5)</code>?",
+   "options": [
+    "Faqat shu so'rov kutadi",
+    "Bajarilmaydi",
+    "Xato",
+    "Butun server to'xtaydi"
+   ]
+  },
+  {
+   "q": "<code>asyncio.to_thread(f, x)</code> da nega qavssiz <code>f</code>?",
+   "options": [
+    "Tezlik",
+    "Farqi yo'q",
+    "Xato bo'lgani uchun",
+    "Funksiyani o'zi beriladi, oqim chaqiradi"
+   ]
+  },
+  {
+   "q": "Bu xato nega sinovda ko'rinmaydi?",
+   "options": [
+    "Testda o'chiriladi",
+    "Yashirin",
+    "Log yo'q",
+    "Bitta foydalanuvchida tez"
+   ]
+  },
+  {
+   "q": "Aybdorni topish usuli?",
+   "options": [
+    "print yo'q",
+    "asyncio debug rejimi",
+    "Docker",
+    "CORS"
+   ]
+  }
+ ]
+}

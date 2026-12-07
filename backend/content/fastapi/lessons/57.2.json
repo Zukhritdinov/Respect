@@ -1,0 +1,65 @@
+{
+ "id": "57.2",
+ "topic": 57,
+ "title": "Yo'naltirish, o'z klassingiz, default_response_class va mavzu xulosasi",
+ "html": "<p><code>RedirectResponse</code> mijozni boshqa manzilga yo'naltiradi. Status kodga e'tibor bering: standart <b>307</b> — \"vaqtincha, metod saqlanadi\". Doimiy ko'chish uchun 301, forma yuborilgandan keyin sahifaga qaytarish uchun 303 ishlatiladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> RedirectResponse\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/eski-kurslar\"</span>)\n<span class=\"k\">def</span> eski():\n    <span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/kurslar\"</span>, status_code=301)\n\n\n@app.get(<span class=\"s\">\"/docs-ga\"</span>)\n<span class=\"k\">def</span> docs_ga():\n    <span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/docs\"</span>)\n\n\n@app.post(<span class=\"s\">\"/izoh\"</span>)\n<span class=\"k\">def</span> izoh(matn: <span class=\"t\">str</span> = Form()):\n    <span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/izohlar\"</span>, status_code=303)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/kurslar\"</span>, status_code=301)</code></td><td>301 — doimiy ko'chish: brauzer va qidiruv tizimlari yangi manzilni eslab qoladi.</td></tr><tr><td>14</td><td><code><span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/docs\"</span>)</code></td><td>Standart 307 — vaqtincha; mijoz xuddi shu metod bilan yangi manzilga boradi.</td></tr><tr><td>19</td><td><code><span class=\"k\">return</span> RedirectResponse(<span class=\"s\">\"/izohlar\"</span>, status_code=303)</code></td><td>303 — \"POST/Redirect/GET\" andozasi: forma yuborilgach brauzer yangi sahifani <code>GET</code> bilan ochadi va sahifa yangilanganda forma qayta yuborilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /eski-kurslar\n← 301\n  location: /kurslar\n\n→ GET /docs-ga\n← 307\n  location: /docs\n\n→ POST /izoh\n  forma: matn=Zo'r dars!\n← 303\n  location: /izohlar</pre></details>\n<h3>O'z javob klassingiz va default_response_class</h3>\n<p>Javob klassi — <code>Response</code> avlodi, unda <code>media_type</code> va <code>render()</code> metodi bor. Shuning uchun o'z formatingizni yasash oson. <code>FastAPI(default_response_class=...)</code> esa barcha endpoint'lar uchun standart klassni almashtiradi:</p>\n<pre><span class=\"k\">import</span> json\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> JSONResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">class</span> ChiroyliJSON(JSONResponse):\n    <span class=\"k\">def</span> render(self, content) -&gt; <span class=\"t\">bytes</span>:\n        <span class=\"k\">return</span> json.dumps(content, ensure_ascii=<span class=\"k\">False</span>, indent=2).encode(<span class=\"s\">\"utf-8\"</span>)\n\n\napp = FastAPI(default_response_class=ChiroyliJSON)\n\n\n@app.get(<span class=\"s\">\"/kurs\"</span>)\n<span class=\"k\">def</span> kurs():\n    <span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"FastAPI\"</span>, <span class=\"s\">\"til\"</span>: <span class=\"s\">\"o'zbek\"</span>}\n\n\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/kurs\"</span>).text)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">class</span> ChiroyliJSON(JSONResponse):</code></td><td>Mavjud <code>JSONResponse</code> dan meros olamiz — <code>media_type</code> (<code>application/json</code>) o'sha-o'sha qoladi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> render(self, content) -&gt; <span class=\"t\">bytes</span>:</code></td><td><code>render</code> — qiymatni baytlarga aylantiradi. Bu yerda chiroyli (<code>indent=2</code>) va o'zbekcha harflarni o'zgartirmasdan.</td></tr><tr><td>13</td><td><code>app = FastAPI(default_response_class=ChiroyliJSON)</code></td><td><code>default_response_class</code> — klass ilovadagi barcha endpoint'larga qo'llanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\n  \"nom\": \"FastAPI\",\n  \"til\": \"o'zbek\"\n}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Eski maqolalarda tezlik uchun <code>ORJSONResponse</code> yoki <code>UJSONResponse</code> tavsiya qilinadi. FastAPI 0.162 da ikkalasi <b>eskirgan</b> (deprecated): endpoint'da return turi yoki <code>response_model</code> bo'lsa, FastAPI ma'lumotni Pydantic orqali to'g'ridan-to'g'ri JSON baytlarga aylantiradi — bu tezroq va qo'shimcha kutubxona talab qilmaydi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Klass</th><th>Content-Type / status</th><th>Qachon</th></tr></thead><tbody><tr><td><code>JSONResponse</code></td><td><code>application/json</code></td><td>Standart</td></tr><tr><td><code>HTMLResponse</code></td><td><code>text/html</code></td><td>HTML sahifa</td></tr><tr><td><code>PlainTextResponse</code></td><td><code>text/plain</code></td><td>Oddiy matn</td></tr><tr><td><code>RedirectResponse</code></td><td>307 (301, 302, 303)</td><td>Yo'naltirish</td></tr><tr><td><code>StreamingResponse</code></td><td>o'zingiz</td><td>Oqim (53)</td></tr><tr><td><code>FileResponse</code></td><td>fayldan</td><td>Fayl (53)</td></tr><tr><td><code>EventSourceResponse</code></td><td><code>text/event-stream</code></td><td>SSE (45)</td></tr><tr><td><code>Response</code></td><td>o'zingiz</td><td>Istalgan format (56)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"57.2\"><div class=\"card\"><b>🧪 Simulyator — redirect:</b> <select id=\"rc2_m\" onchange=\"rcB()\"><option value=\"a\">return RedirectResponse(url)</option><option value=\"b\">response_class=RedirectResponse, return \"url\"</option><option value=\"c\">response_class + status_code=302</option></select>\n<pre id=\"rc2_o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>RedirectResponse</code>: 307 standart; 301 — doimiy, 303 — formadan keyin.</li><li>O'z klassingiz: <code>Response</code> avlodi + <code>render()</code>; <code>default_response_class</code> — hamma uchun.</li><li><code>ORJSONResponse</code>/<code>UJSONResponse</code> eskirgan — return turi yoki <code>response_model</code> yetarli.</li><li>Keyingi mavzu: qo'shimcha javoblarni hujjatga yozish (<code>responses=</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>RedirectResponse</code> ning standart status kodi?"
+  },
+  {
+   "q": "Forma yuborilgandan keyin sahifaga yo'naltirish uchun status kod?"
+  },
+  {
+   "q": "Barcha endpoint'lar uchun javob klassini beruvchi <code>FastAPI(...)</code> parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Doimiy ko'chish status kodi?",
+   "options": [
+    "307",
+    "200",
+    "303",
+    "301"
+   ]
+  },
+  {
+   "q": "307 da metod?",
+   "options": [
+    "O'chadi",
+    "Saqlanadi",
+    "GET ga o'zgaradi",
+    "POST ga o'zgaradi"
+   ]
+  },
+  {
+   "q": "POST/Redirect/GET uchun?",
+   "options": [
+    "303",
+    "307",
+    "301",
+    "404"
+   ]
+  },
+  {
+   "q": "O'z javob klassida qaysi metod qayta yoziladi?",
+   "options": [
+    "__call__",
+    "send",
+    "dumps",
+    "render"
+   ]
+  },
+  {
+   "q": "ORJSONResponse FastAPI 0.162 da?",
+   "options": [
+    "Yangi",
+    "Tavsiya etiladi",
+    "Majburiy",
+    "Eskirgan"
+   ]
+  }
+ ]
+}

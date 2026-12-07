@@ -1,0 +1,56 @@
+{
+ "id": "3.5",
+ "topic": 3,
+ "title": "Kalitlarga cheklovlar",
+ "html": "<div class=\"theory\"><p>Nuqta orqali faqat <b>to'g'ri nom</b> (o'zgaruvchi nomi kabi) bo'lgan kalitlarga murojaat qilinadi. Raqam bilan boshlangan yoki defisli kalitlar uchun faqat <code>obj['…']</code> ishlaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qachon nuqta ishlamaydi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {<span class=\"n\">1</span>: <span class=\"s\">'a'</span>, <span class=\"s\">'my-key'</span>: <span class=\"s\">'b'</span>};\nconsole.log(obj[<span class=\"n\">1</span>]);          <span class=\"c\">// 'a'  (obj.1 — xato bo'lardi)</span>\nconsole.log(obj[<span class=\"s\">'my-key'</span>]);   <span class=\"c\">// 'b'  (obj.my-key — ayirish bo'lib qolardi)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {1: &#x27;a&#x27;, &#x27;my-key&#x27;: &#x27;b&#x27;};\\nconsole.log(obj[1]);          // &#x27;a&#x27;  (obj.1 — xato bo&#x27;lardi)\\nconsole.log(obj[&#x27;my-key&#x27;]);   // &#x27;b&#x27;  (obj.my-key — ayirish bo&#x27;lib qolardi)&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let obj = {1: 'a'};</code> da 1-kalitga qanday murojaat qilinadi?",
+   "options": [
+    "<code>obj[1]</code>",
+    "<code>obj(1)</code>",
+    "<code>obj.1</code>",
+    "<code>obj-&gt;1</code>"
+   ]
+  },
+  {
+   "q": "<code>obj.my-key</code> nima bo'lib qoladi?",
+   "options": [
+    "<code>obj.my</code> dan <code>key</code> ni ayirish",
+    "Xato emas, to'g'ri yozuv",
+    "my-key xossasi",
+    "my va key xossalari"
+   ]
+  },
+  {
+   "q": "Nuqta orqali qanday kalitlarga murojaat qilsa bo'ladi?",
+   "options": [
+    "Faqat defisli kalitlarga",
+    "Har qanday kalitga",
+    "Faqat sonli kalitlarga",
+    "To'g'ri nomli (o'zgaruvchi nomi kabi) kalitlarga"
+   ]
+  },
+  {
+   "q": "<code>let o = {'my-key': 'b'}; o['my-key']</code> natijasi?",
+   "options": [
+    "undefined",
+    "'b'",
+    "Xato",
+    "NaN"
+   ]
+  },
+  {
+   "q": "Qaysi yozuv har qanday kalit uchun ishlaydi?",
+   "options": [
+    "Ikkalasi ham doim",
+    "Hech biri",
+    "<code>obj['kalit']</code>",
+    "<code>obj.kalit</code>"
+   ]
+  }
+ ],
+ "source_n": 83
+}

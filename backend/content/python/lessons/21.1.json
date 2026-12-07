@@ -1,0 +1,74 @@
+{
+ "id": "21.1",
+ "topic": 21,
+ "title": "Meros va super()",
+ "html": "<p>Talaba ham, o'qituvchi ham — odam: ikkalasining ismi va yoshi bor. Bir xil kodni ikki klassga yozmaslik uchun umumiysini <b>ota klass</b>ga chiqaramiz, bolalar esa uni <b>meros</b> oladi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Farzand ota-onasidan familiya va ko'z rangini oladi, lekin o'z kasbi ham bor.</div>\n<pre><span class=\"k\">class</span> Odam:\n    <span class=\"k\">def</span> __init__(self, ism, yosh):\n        self.ism = ism\n        self.yosh = yosh\n\n    <span class=\"k\">def</span> tanishtir(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{self.ism}, {self.yosh} yosh\"</span>\n\n\n<span class=\"k\">class</span> Talaba(Odam):\n    <span class=\"k\">def</span> __init__(self, ism, yosh, kurs):\n        <span class=\"t\">super</span>().__init__(ism, yosh)\n        self.kurs = kurs\n\n    <span class=\"k\">def</span> keyingi_kurs(self):\n        self.kurs += 1\n        <span class=\"k\">return</span> self.kurs\n\n\n<span class=\"k\">class</span> Qorovul(Odam):\n    <span class=\"k\">pass</span>\n\n\nt = Talaba(<span class=\"s\">\"Ali\"</span>, 19, 2)\n<span class=\"t\">print</span>(t.tanishtir(), <span class=\"s\">\"|\"</span>, t.keyingi_kurs())\n<span class=\"t\">print</span>(Qorovul(<span class=\"s\">\"Vali aka\"</span>, 55).tanishtir())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">class</span> Talaba(Odam):</code></td><td>Qavsda — ota klass. <code>Talaba</code> hamma metodlarni oldi.</td></tr><tr><td>12</td><td><code><span class=\"t\">super</span>().__init__(ism, yosh)</code></td><td><code>super()</code> — \"otam\". Umumiy qismni ota sozlasin, biz faqat o'zimiznikini qo'shamiz.</td></tr><tr><td>20</td><td><code><span class=\"k\">class</span> Qorovul(Odam):</code></td><td>O'z <code>__init__</code> i yo'q — otaniki ishlaydi.</td></tr><tr><td>25</td><td><code><span class=\"t\">print</span>(t.tanishtir(), <span class=\"s\">\"|\"</span>, t.keyingi_kurs())</code></td><td><code>tanishtir</code> <code>Talaba</code> da yo'q, Python uni otasidan topdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali, 19 yosh | 3\nVali aka, 55 yosh</pre></details>\n<p class=\"ex-title\">🧪 super() unutilsa</p>\n<pre><span class=\"k\">class</span> Odam:\n    <span class=\"k\">def</span> __init__(self, ism):\n        self.ism = ism\n\n\n<span class=\"k\">class</span> Talaba(Odam):\n    <span class=\"k\">def</span> __init__(self, ism, kurs):\n        self.kurs = kurs\n\n\n<span class=\"t\">print</span>(Talaba(<span class=\"s\">\"Ali\"</span>, 2).ism)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> __init__(self, ism, kurs):</code></td><td>Bola o'z <code>__init__</code> ini yozdi — otaniki endi <b>o'zi chaqirilmaydi</b>. <code>ism</code> o'rnatilmay qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nAttributeError: 'Talaba' object has no attribute 'ism'</pre></details>\n<h2>Meros yoki tarkib?</h2>\n<p>Savol bering: \"<b>X — bu Y mi?</b>\" Talaba — odam ✅ meros. \"<b>X da Y bormi?</b>\" Mashinada dvigatel bor ✅ <b>tarkib</b> (ichida saqlash). Mashina — dvigatel emas!</p>\n<pre><span class=\"k\">class</span> Dvigatel:\n    <span class=\"k\">def</span> yoq(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"dvigatel yondi\"</span>\n\n\n<span class=\"k\">class</span> Mashina:\n    <span class=\"k\">def</span> __init__(self, nom):\n        self.nom = nom\n        self.dvigatel = Dvigatel()\n\n    <span class=\"k\">def</span> yur(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{self.nom}: {self.dvigatel.yoq()}, yurdik\"</span>\n\n\n<span class=\"t\">print</span>(Mashina(<span class=\"s\">\"Cobalt\"</span>).yur())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>self.dvigatel = Dvigatel()</code></td><td>Meros olmadik — ichiga qo'ydik. Dvigatelni boshqasiga almashtirish ham oson.</td></tr><tr><td>12</td><td><code><span class=\"k\">return</span> <span class=\"s\">f\"{self.nom}: {self.dvigatel.yoq()}, yurdik\"</span></code></td><td>Ishni ichidagi obyektga topshiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Cobalt: dvigatel yondi, yurdik</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>class Bola(Ota)</code> — hamma metodlarni oladi.</li><li><code>super().__init__(...)</code> — ota qismini sozlash; unutmang.</li><li>\"X — bu Y\" → meros; \"X da Y bor\" → tarkib.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> f(self): <span class=\"k\">return</span> 1\n<span class=\"k\">class</span> B(A): <span class=\"k\">pass</span>\n<span class=\"t\">print</span>(B().f())</pre>"
+  },
+  {
+   "q": "Ota klass metodiga murojaat funksiyasi?"
+  },
+  {
+   "q": "<code>Talaba</code> klassi <code>Odam</code> dan meros olsin: <code>class Talaba____:</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Meros nima beradi?",
+   "options": [
+    "Nusxa obyekt",
+    "Xavfsizlik",
+    "Ota metod va atributlarini",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Bolada <code>__init__</code> bo'lsa, otaniki?",
+   "options": [
+    "O'zi chaqiriladi",
+    "O'zi chaqirilmaydi",
+    "Ikki marta",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Bolada <code>__init__</code> bo'lmasa?",
+   "options": [
+    "None",
+    "Otaniki ishlaydi",
+    "Xato",
+    "Bo'sh"
+   ]
+  },
+  {
+   "q": "Mashina va dvigatel?",
+   "options": [
+    "Ikkalasi ham emas",
+    "Tarkib",
+    "Ko'p meros",
+    "Meros"
+   ]
+  },
+  {
+   "q": "Metod qayerdan qidiriladi?",
+   "options": [
+    "Tasodifiy",
+    "Avval ota",
+    "Avval bola, keyin ota",
+    "Faqat bola"
+   ]
+  },
+  {
+   "q": "<code>super()</code> nima?",
+   "options": [
+    "Xato",
+    "Yangi obyekt",
+    "Ota klassga murojaat",
+    "Global"
+   ]
+  }
+ ]
+}

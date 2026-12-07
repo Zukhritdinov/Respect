@@ -1,0 +1,56 @@
+{
+ "id": "3.11",
+ "topic": 3,
+ "title": "Kalitni o'zgaruvchidan olish",
+ "html": "<div class=\"theory\"><p>Kalit o'zgaruvchida bo'lsa, faqat kvadrat qavs ishlaydi: <code>obj[key]</code>. <code>obj.key</code> esa aynan <code>'key'</code> nomli xossani qidiradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. obj[key] va obj.key</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, key: <span class=\"s\">'kutilmagan'</span>};\n<span class=\"k\">let</span> key = <span class=\"s\">'b'</span>;\nconsole.log(obj[key]);  <span class=\"c\">// 2 — key o'zgaruvchisining qiymati ('b') ishlatildi</span>\nconsole.log(obj.key);   <span class=\"c\">// 'kutilmagan' — aynan \"key\" nomli xossa</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, key: &#x27;kutilmagan&#x27;};\\nlet key = &#x27;b&#x27;;\\nconsole.log(obj[key]);  // 2 — key o&#x27;zgaruvchisining qiymati (&#x27;b&#x27;) ishlatildi\\nconsole.log(obj.key);   // &#x27;kutilmagan&#x27; — aynan \\&quot;key\\&quot; nomli xossa&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>obj = {x: 1, y: 2, z: 3}</code>, <code>key = 'y'</code>. <code>key</code> orqali elementni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {x: <span class=\"n\">1</span>, y: <span class=\"n\">2</span>, z: <span class=\"n\">3</span>};\n<span class=\"k\">let</span> key = <span class=\"s\">'y'</span>;\nconsole.log(obj[key]);  <span class=\"c\">// 2</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {x: 1, y: 2, z: 3};\\nlet key = &#x27;y&#x27;;\\nconsole.log(obj[key]);  // 2&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Kalit o'zgaruvchida bo'lsa qanday murojaat qilinadi?",
+   "options": [
+    "<code>obj.key</code>",
+    "<code>obj['key']</code>",
+    "<code>obj[key]</code>",
+    "<code>obj{key}</code>"
+   ]
+  },
+  {
+   "q": "<code>let obj = {b: 2}; let key = 'b'; obj[key]</code> natijasi?",
+   "options": [
+    "Xato",
+    "2",
+    "undefined",
+    "'b'"
+   ]
+  },
+  {
+   "q": "<code>obj.key</code> nimani qidiradi?",
+   "options": [
+    "Hamma kalitlarni",
+    "Aynan 'key' nomli xossani",
+    "key o'zgaruvchisidagi kalitni",
+    "Birinchi kalitni"
+   ]
+  },
+  {
+   "q": "<code>let o = {x: 1, key: 'K'}; let key = 'x'; o.key</code> natijasi?",
+   "options": [
+    "'K'",
+    "1",
+    "undefined",
+    "'x'"
+   ]
+  },
+  {
+   "q": "Yuqoridagi obyektda <code>o[key]</code> natijasi?",
+   "options": [
+    "'K'",
+    "undefined",
+    "'x'",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 89
+}

@@ -1,0 +1,65 @@
+{
+ "id": "53.1",
+ "topic": 53,
+ "title": "StreamingResponse: generator va media_type",
+ "html": "<p>44–45-mavzularda FastAPI'ning o'zi elementlarni JSON Lines yoki SSE formatiga aylantirdi. Ba'zan esa yuboriladigan narsa JSON emas: CSV jadval, matnli log, video, arxiv. Bunday <b>ixtiyoriy</b> baytlar oqimi uchun <code>StreamingResponse</code> bor — unga baytlar yoki matn bo'laklarini beradigan generator va javob turi (<code>media_type</code>) beriladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> StreamingResponse\n\napp = FastAPI()\n\nBUYURTMALAR = [(1, <span class=\"s\">\"Aziz\"</span>, 150000), (2, <span class=\"s\">\"Malika\"</span>, 89000), (3, <span class=\"s\">\"Olim\"</span>, 240000)]\n\n\n<span class=\"k\">def</span> csv_qatorlar():\n    <span class=\"k\">yield</span> <span class=\"s\">\"id,mijoz,summa\\n\"</span>\n    <span class=\"k\">for</span> bid, mijoz, summa <span class=\"k\">in</span> BUYURTMALAR:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{bid}-qator yuborildi\"</span>)\n        <span class=\"k\">yield</span> <span class=\"s\">f\"{bid},{mijoz},{summa}\\n\"</span>\n\n\n@app.get(<span class=\"s\">\"/hisobot.csv\"</span>)\n<span class=\"k\">def</span> hisobot():\n    <span class=\"k\">return</span> StreamingResponse(\n        csv_qatorlar(),\n        media_type=<span class=\"s\">\"text/csv\"</span>,\n        headers={<span class=\"s\">\"Content-Disposition\"</span>: <span class=\"s\">'attachment; filename=\"buyurtmalar.csv\"'</span>},\n    )</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> csv_qatorlar():</code></td><td>Generator bo'laklarni bittadan beradi — butun hisobot xotirada yig'ilmaydi. Matn (<code>str</code>) ham, bayt (<code>bytes</code>) ham bo'lishi mumkin.</td></tr><tr><td>18</td><td><code>return StreamingResponse(</code></td><td><code>StreamingResponse</code> — har <code>yield</code> bo'lagini kelishi bilan mijozga yuboradi.</td></tr><tr><td>20</td><td><code>media_type=<span class=\"s\">\"text/csv\"</span>,</code></td><td><code>media_type</code> — <code>Content-Type</code>. FastAPI baytlar ichiga qaramaydi, shuning uchun turini o'zingiz aytasiz.</td></tr><tr><td>21</td><td><code>headers={<span class=\"s\">\"Content-Disposition\"</span>: <span class=\"s\">'attachment; filename=\"buyurtmalar.csv\"'</span>},</code></td><td><code>Content-Disposition: attachment</code> — brauzer faylni ko'rsatmasdan <b>yuklab oladi</b>, <code>filename</code> — saqlanadigan nom.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-qator yuborildi\n2-qator yuborildi\n3-qator yuborildi\n→ GET /hisobot.csv\n← 200\n  content-type: text/csv; charset=utf-8\n  content-disposition: attachment; filename=\"buyurtmalar.csv\"\nid,mijoz,summa\n1,Aziz,150000\n2,Malika,89000\n3,Olim,240000</pre></details>\n<table><thead><tr><th>Vosita</th><th>Element nima</th><th>Format</th><th>Qachon</th></tr></thead><tbody><tr><td><code>yield</code> + <code>Iterable[Model]</code> (44)</td><td>Pydantic modeli / qiymat</td><td>JSON Lines</td><td>Dastur uchun ma'lumot oqimi</td></tr><tr><td><code>EventSourceResponse</code> (45)</td><td>Model / <code>ServerSentEvent</code></td><td>SSE</td><td>Brauzerga jonli xabarlar</td></tr><tr><td><code>StreamingResponse</code> (53)</td><td><code>bytes</code> yoki <code>str</code></td><td>Siz belgilaysiz</td><td>CSV, log, video, arxiv</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>StreamingResponse</code> ichidagi ma'lumot <code>response_model</code> orqali tekshirilmaydi va hujjatga ham yozilmaydi — u xom baytlar. Tuzilmali ma'lumot uchun 44-mavzudagi usul afzal.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"53.1\"><div class=\"card\"><b>🧪 Simulyator — to'liq javob vs oqim.</b> Bo'laklar orasidagi kechikish: <input id=\"stm_d\" type=\"range\" min=\"100\" max=\"900\" value=\"400\" oninput=\"$('#stm_dl').textContent=this.value\"> <b id=\"stm_dl\">400</b> ms<br>\n<button class=\"b\" onclick=\"stm1('list')\">📦 Hammasini yig'ib yuborish</button> <button class=\"b\" onclick=\"stm1('yield')\">🚰 yield bilan oqim</button>\n<pre id=\"stm_o\" style=\"min-height:180px\"></pre><div id=\"stm_b\" style=\"height:10px;border-radius:6px;background:rgba(100,116,139,.3)\"><div id=\"stm_f\" style=\"height:10px;width:0;border-radius:6px;background:#22c55e;transition:width .3s\"></div></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>StreamingResponse(generator, media_type=...)</code> — ixtiyoriy bayt/matn oqimi.</li><li>Generator bo'laklarni bittadan beradi — server xotirasi tejaladi.</li><li><code>Content-Disposition: attachment; filename=...</code> — yuklab olish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ixtiyoriy baytlar oqimini yuboradigan javob klassi?"
+  },
+  {
+   "q": "Brauzer faylni yuklab olishi uchun qaysi javob header'i ishlatiladi?"
+  },
+  {
+   "q": "CSV uchun <code>media_type</code> qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "StreamingResponse'ga nima beriladi?",
+   "options": [
+    "Lug'at",
+    "Bayt yoki matn beruvchi generator",
+    "Pydantic modeli",
+    "Fayl nomi"
+   ]
+  },
+  {
+   "q": "<code>media_type</code> kim belgilaydi?",
+   "options": [
+    "FastAPI avtomatik",
+    "Brauzer",
+    "Dasturchi",
+    "Pydantic"
+   ]
+  },
+  {
+   "q": "<code>attachment</code> nima qiladi?",
+   "options": [
+    "Shifrlaydi",
+    "Siqadi",
+    "Faylni yuklab oldiradi",
+    "Sahifada ko'rsatadi"
+   ]
+  },
+  {
+   "q": "StreamingResponse ma'lumoti response_model bilan tekshiriladimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Faqat CSV",
+    "Faqat JSON"
+   ]
+  },
+  {
+   "q": "Tuzilmali JSON oqimi uchun afzalroq?",
+   "options": [
+    "HTMLResponse",
+    "FileResponse",
+    "yield + Iterable[Model] (JSON Lines)",
+    "StreamingResponse"
+   ]
+  }
+ ]
+}

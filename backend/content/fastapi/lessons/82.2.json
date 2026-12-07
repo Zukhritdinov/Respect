@@ -1,0 +1,62 @@
+{
+ "id": "82.2",
+ "topic": 82,
+ "title": "Discriminated union va generic modellar",
+ "html": "<p>To'lov karta yoki naqd bo'lishi mumkin, har birining maydonlari boshqa. Oddiy <code>Karta | Naqd</code> ishlaydi, lekin xato bo'lganda Pydantic <b>hamma</b> variantning xatolarini qaytaradi — mijoz qaysi birini tuzatishni bilmaydi. <code>discriminator</code> qaysi maydonga qarab variant tanlanishini aytadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\n\n<span class=\"k\">class</span> Karta(BaseModel):\n    tur: Literal[<span class=\"s\">\"karta\"</span>]\n    raqam: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Naqd(BaseModel):\n    tur: Literal[<span class=\"s\">\"naqd\"</span>]\n    qaytim: <span class=\"t\">int</span> = 0\n\n\n<span class=\"k\">class</span> Oddiy(BaseModel):\n    tolov: Karta | Naqd\n\n\n<span class=\"k\">class</span> Aniq(BaseModel):\n    tolov: Annotated[Karta | Naqd, Field(discriminator=<span class=\"s\">\"tur\"</span>)]\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/oddiy\"</span>)\n<span class=\"k\">def</span> oddiy(b: Oddiy):\n    <span class=\"k\">return</span> <span class=\"t\">type</span>(b.tolov).<span class=\"t\">__name__</span>\n\n\n@app.post(<span class=\"s\">\"/aniq\"</span>)\n<span class=\"k\">def</span> aniq(b: Aniq):\n    <span class=\"k\">return</span> <span class=\"t\">type</span>(b.tolov).<span class=\"t\">__name__</span>\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.post(<span class=\"s\">\"/aniq\"</span>, json={<span class=\"s\">\"tolov\"</span>: {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"naqd\"</span>}}).json())\n<span class=\"k\">for</span> yol, tolov <span class=\"k\">in</span> [(<span class=\"s\">\"/oddiy\"</span>, {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"karta\"</span>}), (<span class=\"s\">\"/aniq\"</span>, {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"karta\"</span>}), (<span class=\"s\">\"/aniq\"</span>, {<span class=\"s\">\"tur\"</span>: <span class=\"s\">\"crypto\"</span>})]:\n    xatolar = mijoz.post(yol, json={<span class=\"s\">\"tolov\"</span>: tolov}).json()[<span class=\"s\">\"detail\"</span>]\n    <span class=\"t\">print</span>(yol, tolov, <span class=\"s\">\"-&gt;\"</span>, [(x[<span class=\"s\">\"type\"</span>], x[<span class=\"s\">\"loc\"</span>]) <span class=\"k\">for</span> x <span class=\"k\">in</span> xatolar])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>tur: Literal[<span class=\"s\">\"karta\"</span>]</code></td><td>Har variantda bir xil nomli maydon, lekin boshqa <code>Literal</code> qiymat — \"yorliq\".</td></tr><tr><td>19</td><td><code>tolov: Karta | Naqd</code></td><td>Oddiy union: Pydantic mos variantni izlab hammasini sinaydi.</td></tr><tr><td>23</td><td><code>tolov: Annotated[Karta | Naqd, Field(discriminator=<span class=\"s\">\"tur\"</span>)]</code></td><td><code>discriminator=\"tur\"</code> — avval yorliqqa qaraladi va faqat <b>bitta</b> mos variant tekshiriladi.</td></tr><tr><td>43</td><td><code><span class=\"t\">print</span>(yol, tolov, <span class=\"s\">\"-&gt;\"</span>, [(x[<span class=\"s\">\"type\"</span>], x[<span class=\"s\">\"loc\"</span>]) <span class=\"k\">for</span> x <span class=\"k\">in</span> xatolar])</code></td><td>Oddiy union'da keraksiz ikkinchi xato ham chiqdi (<code>Naqd</code> varianti haqida). Discriminator bilan — faqat kerakli xato; noma'lum yorliqqa esa alohida <code>union_tag_invalid</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Naqd\n/oddiy {'tur': 'karta'} -&gt; [('missing', ['body', 'tolov', 'Karta', 'raqam']), ('literal_error', ['body', 'tolov', 'Naqd', 'tur'])]\n/aniq {'tur': 'karta'} -&gt; [('missing', ['body', 'tolov', 'karta', 'raqam'])]\n/aniq {'tur': 'crypto'} -&gt; [('union_tag_invalid', ['body', 'tolov'])]</pre></details>\n<h3>Generic modellar: bitta qolip, turli ichki tur</h3>\n<p>Sahifalangan javob har ro'yxatda bir xil: jami soni va elementlar. Har tur uchun alohida <code>KitoblarSahifasi</code>, <code>MualliflarSahifasi</code> yozmaslik uchun <b>generic</b> model — ichki turi keyin beriladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Sahifa[T](BaseModel):\n    jami: <span class=\"t\">int</span>\n    elementlar: <span class=\"t\">list</span>[T]\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Muallif(BaseModel):\n    ism: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar() -&gt; Sahifa[Kitob]:\n    <span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: 1, <span class=\"s\">\"elementlar\"</span>: [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"tannarx\"</span>: 42000}]}\n\n\n@app.get(<span class=\"s\">\"/mualliflar\"</span>)\n<span class=\"k\">def</span> mualliflar() -&gt; Sahifa[Muallif]:\n    <span class=\"k\">return</span> Sahifa[Muallif](jami=1, elementlar=[Muallif(ism=<span class=\"s\">\"Abdulla Qahhor\"</span>)])\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/kitoblar\"</span>).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/mualliflar\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(n <span class=\"k\">for</span> n <span class=\"k\">in</span> mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>] <span class=\"k\">if</span> n.startswith(<span class=\"s\">\"Sahifa\"</span>)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">class</span> Sahifa[T](BaseModel):</code></td><td><code>class Sahifa[T]</code> — Python 3.12+ yozuvi. Eski versiyalarda: <code>T = TypeVar(\"T\")</code> va <code>class Sahifa(BaseModel, Generic[T])</code>.</td></tr><tr><td>10</td><td><code>elementlar: <span class=\"t\">list</span>[T]</code></td><td><code>T</code> o'rniga keyin aniq tur qo'yiladi.</td></tr><tr><td>22</td><td><code><span class=\"k\">def</span> kitoblar() -&gt; Sahifa[Kitob]:</code></td><td><code>Sahifa[Kitob]</code> — ichki elementlar ham tekshiriladi va filtrlanadi: <code>tannarx</code> javobga chiqmadi (19-mavzu).</td></tr><tr><td>34</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(n <span class=\"k\">for</span> n <span class=\"k\">in</span> mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>] <span class=\"k\">if</span> n.startswith(<span class=\"s\">\"Sahifa\"</span>)))</code></td><td>Hujjatda har bir aniq variant alohida sxema bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'jami': 1, 'elementlar': [{'nom': 'Sarob'}]}\n{'jami': 1, 'elementlar': [{'ism': 'Abdulla Qahhor'}]}\n['Sahifa_Kitob_', 'Sahifa_Muallif_']</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Annotated[A | B, Field(discriminator=\"maydon\")]</code> — bitta variant tekshiriladi, xatolar aniq.</li><li>Yorliq maydoni har variantda boshqa <code>Literal</code> bo'lsin.</li><li>Generic model: <code>class Sahifa[T](BaseModel)</code> → <code>Sahifa[Kitob]</code>.</li><li>Keyingi mavzu: JSON ichida baytlar (Base64).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Union variantini qaysi maydonga qarab tanlashni belgilovchi <code>Field</code> argumenti?"
+  },
+  {
+   "q": "Python 3.12+ da generic model e'loni: <code>class Sahifa...(BaseModel)</code> — nuqtalar o'rnida?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Discriminator'siz union xatosi?",
+   "options": [
+    "Faqat kerakli xato",
+    "Barcha variantlarning xatolari",
+    "Xato yo'q",
+    "500"
+   ]
+  },
+  {
+   "q": "Noma'lum yorliq (discriminator bilan)?",
+   "options": [
+    "200",
+    "missing",
+    "union_tag_invalid",
+    "literal_error"
+   ]
+  },
+  {
+   "q": "Yorliq maydoni turi?",
+   "options": [
+    "int",
+    "str",
+    "Literal",
+    "Enum majburiy"
+   ]
+  },
+  {
+   "q": "<code>Sahifa[Kitob]</code> elementlari filtrlanadimi?",
+   "options": [
+    "Faqat jami",
+    "Faqat hujjatda",
+    "Yo'q",
+    "Ha, Kitob bo'yicha"
+   ]
+  },
+  {
+   "q": "Generic model foydasi?",
+   "options": [
+    "Tezlik",
+    "Bitta qolip, turli ichki tur",
+    "Xavfsizlik",
+    "Kesh"
+   ]
+  }
+ ]
+}

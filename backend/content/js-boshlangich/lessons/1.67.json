@@ -1,0 +1,56 @@
+{
+ "id": "1.67",
+ "topic": 1,
+ "title": "Formulalar amaliyoti",
+ "html": "<div class=\"theory\"><p>Matematik formulalarni JavaScript da yozish. Formuladagi har bir harf o'zgaruvchi bo'ladi.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Aylana yuzi: <code>S = π·r²</code>. <code>r = 3</code> uchun hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">const</span> PI = <span class=\"n\">3.14</span>;\n<span class=\"k\">let</span> r = <span class=\"n\">3</span>;\nconsole.log(PI * r ** <span class=\"n\">2</span>);  <span class=\"c\">// 28.26</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const PI = 3.14;\\nlet r = 3;\\nconsole.log(PI * r ** 2);  // 28.26&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Kub hajmi: <code>V = a³</code>. <code>a = 4</code> uchun hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">4</span>;\nconsole.log(a ** <span class=\"n\">3</span>);  <span class=\"c\">// 64</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 4;\\nconsole.log(a ** 3);  // 64&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Selsiydan Farengeytga: <code>F = C·9/5 + 32</code>. <code>C = 25</code> uchun hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> C = <span class=\"n\">25</span>;\n<span class=\"k\">let</span> F = C * <span class=\"n\">9</span> / <span class=\"n\">5</span> + <span class=\"n\">32</span>;\nconsole.log(F);  <span class=\"c\">// 77</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let C = 25;\\nlet F = C * 9 / 5 + 32;\\nconsole.log(F);  // 77&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Tezlik: <code>v = s / t</code>. <code>s = 120</code> km, <code>t = 2</code> soat.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> s = <span class=\"n\">120</span>, t = <span class=\"n\">2</span>;\nconsole.log(s / t + <span class=\"s\">' km/soat'</span>);  <span class=\"c\">// 60 km/soat</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let s = 120, t = 2;\\nconsole.log(s / t + &#x27; km/soat&#x27;);  // 60 km/soat&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">5-mashq</p>\n<div class=\"task-q\">Pifagor teoremasi: <code>c = √(a² + b²)</code>. <code>a = 3</code>, <code>b = 4</code>.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">3</span>, b = <span class=\"n\">4</span>;\n<span class=\"k\">let</span> c = Math.sqrt(a ** <span class=\"n\">2</span> + b ** <span class=\"n\">2</span>);  <span class=\"c\">// Math.sqrt — kvadrat ildiz</span>\nconsole.log(c);  <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 3, b = 4;\\nlet c = Math.sqrt(a ** 2 + b ** 2);  // Math.sqrt — kvadrat ildiz\\nconsole.log(c);  // 5&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Aylana yuzi S = π·r² ni JS da qanday yozamiz (PI va r bor)?",
+   "options": [
+    "<code>PI * r ** 2</code>",
+    "<code>(PI * r) ** 2</code>",
+    "<code>PI ** r * 2</code>",
+    "<code>PI * r * 2</code>"
+   ]
+  },
+  {
+   "q": "Kub hajmi (a = 4) <code>a ** 3</code> natijasi?",
+   "options": [
+    "7",
+    "12",
+    "16",
+    "64"
+   ]
+  },
+  {
+   "q": "C = 25 bo'lsa, <code>C * 9 / 5 + 32</code> natijasi?",
+   "options": [
+    "45",
+    "77",
+    "57",
+    "13"
+   ]
+  },
+  {
+   "q": "Kvadrat ildiz qaysi funksiya bilan olinadi?",
+   "options": [
+    "<code>Math.pow2</code>",
+    "<code>Math.sqrt</code>",
+    "<code>sqrt</code> (Math siz)",
+    "<code>Math.root</code>"
+   ]
+  },
+  {
+   "q": "a = 3, b = 4 bo'lsa, <code>Math.sqrt(a <b> 2 + b </b> 2)</code> natijasi?",
+   "options": [
+    "7",
+    "5",
+    "12",
+    "25"
+   ]
+  }
+ ],
+ "source_n": 66
+}

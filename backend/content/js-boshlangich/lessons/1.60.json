@@ -1,0 +1,56 @@
+{
+ "id": "1.60",
+ "topic": 1,
+ "title": "Prefiks va postfiks shakllar",
+ "html": "<div class=\"theory\">\n<p><code>++</code> o'zgaruvchidan oldin ham (<code>++a</code>, prefiks), keyin ham (<code>a++</code>, postfiks) yozilishi mumkin. Alohida qatorda ikkalasi bir xil ishlaydi.</p>\n<p>Farq ifoda ichida ko'rinadi: <code>++a</code> avval oshiradi, keyin <b>yangi</b> qiymatni qaytaradi. <code>a++</code> esa avval <b>eski</b> qiymatni qaytaradi, keyin oshiradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Farqi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">1</span>;\nconsole.log(a++);  <span class=\"c\">// 1 — eski qiymat chiqdi, keyin a = 2 bo'ldi</span>\nconsole.log(a);    <span class=\"c\">// 2</span>\n\n<span class=\"k\">let</span> b = <span class=\"n\">1</span>;\nconsole.log(++b);  <span class=\"c\">// 2 — avval oshdi, keyin chiqdi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 1;\\nconsole.log(a++);  // 1 — eski qiymat chiqdi, keyin a = 2 bo&#x27;ldi\\nconsole.log(a);    // 2\\n\\nlet b = 1;\\nconsole.log(++b);  // 2 — avval oshdi, keyin chiqdi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan aniqlang: <code>let num = 1; let res = num++ + ++num;</code></div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1</span>;\n<span class=\"k\">let</span> res = num++ + ++num;  <span class=\"c\">// num++ -&gt; 1 (num=2), ++num -&gt; 3 (num=3); 1 + 3</span>\nconsole.log(res);         <span class=\"c\">// 4</span>\nconsole.log(num);         <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1;\\nlet res = num++ + ++num;  // num++ -&gt; 1 (num=2), ++num -&gt; 3 (num=3); 1 + 3\\nconsole.log(res);         // 4\\nconsole.log(num);         // 3&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let a = 1; console.log(a++);</code> nima chiqaradi?",
+   "options": [
+    "0",
+    "undefined",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "q": "Yuqoridagi koddan keyin a nechaga teng?",
+   "options": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>let b = 1; console.log(++b);</code> nima chiqaradi?",
+   "options": [
+    "2",
+    "0",
+    "1",
+    "11"
+   ]
+  },
+  {
+   "q": "Alohida qatorda yozilgan <code>a++;</code> va <code>++a;</code> farqi?",
+   "options": [
+    "Farqi yo'q: ikkalasi ham 1 ga oshiradi",
+    "++a kamaytiradi",
+    "a++ xato",
+    "a++ 2 ga oshiradi"
+   ]
+  },
+  {
+   "q": "<code>let a = 5; let b = a++ + 1;</code> b nechaga teng?",
+   "options": [
+    "5",
+    "1",
+    "6",
+    "7"
+   ]
+  }
+ ],
+ "source_n": 59
+}

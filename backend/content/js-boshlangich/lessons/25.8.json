@@ -1,0 +1,56 @@
+{
+ "id": "25.8",
+ "topic": 25,
+ "title": "focus va blur metodlari",
+ "html": "<div class=\"theory\"><p><code>elem.focus()</code> — elementga fokus beradi (kursor shu yerda bo'ladi), <code>elem.blur()</code> — fokusni olib tashlaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Fokus berish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Fokus<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  document.querySelector(<span class=\"s\">'#inp'</span>).focus();\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;inp\\&quot;&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Fokus&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  document.querySelector(&#x27;#inp&#x27;).focus();\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki input: birinchisiga 2 ta belgi kiritilgach fokus ikkinchisiga o'tsin, unga ham 2 ta kiritilgach fokus olib tashlansin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"a\"</span> <span class=\"t\">maxlength</span>=<span class=\"s\">\"2\"</span> <span class=\"t\">size</span>=<span class=\"s\">\"2\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span> <span class=\"t\">maxlength</span>=<span class=\"s\">\"2\"</span> <span class=\"t\">size</span>=<span class=\"s\">\"2\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = document.querySelector(<span class=\"s\">'#a'</span>);\n<span class=\"k\">let</span> b = document.querySelector(<span class=\"s\">'#b'</span>);\na.addEventListener(<span class=\"s\">'input'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">if</span> (<span class=\"k\">this</span>.value.length === <span class=\"n\">2</span>) b.focus();\n});\nb.addEventListener(<span class=\"s\">'input'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">if</span> (<span class=\"k\">this</span>.value.length === <span class=\"n\">2</span>) <span class=\"k\">this</span>.blur();\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;a\\&quot; maxlength=\\&quot;2\\&quot; size=\\&quot;2\\&quot;&gt;\\n&lt;input id=\\&quot;b\\&quot; maxlength=\\&quot;2\\&quot; size=\\&quot;2\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = document.querySelector(&#x27;#a&#x27;);\\nlet b = document.querySelector(&#x27;#b&#x27;);\\na.addEventListener(&#x27;input&#x27;, function() {\\n  if (this.value.length === 2) b.focus();\\n});\\nb.addEventListener(&#x27;input&#x27;, function() {\\n  if (this.value.length === 2) this.blur();\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>elem.focus()</code> nima qiladi?",
+   "options": [
+    "Elementni yashiradi",
+    "Xato",
+    "Elementga fokus beradi",
+    "focus hodisasini bog'laydi"
+   ]
+  },
+  {
+   "q": "<code>elem.blur()</code> nima qiladi?",
+   "options": [
+    "Bloklaydi",
+    "O'chiradi",
+    "Fokusni olib tashlaydi",
+    "Elementni xira qiladi"
+   ]
+  },
+  {
+   "q": "<code>focus</code> hodisasi va <code>focus()</code> metodi farqi?",
+   "options": [
+    "Farqi yo'q",
+    "Metod kuzatadi",
+    "Hodisa — kuzatish, metod — fokus berish",
+    "Ikkalasi hodisa"
+   ]
+  },
+  {
+   "q": "Tugma bosilganda inputga fokus berish?",
+   "options": [
+    "<code>inp.value = focus</code>",
+    "<code>inp.addEventListener('focus')</code>",
+    "Ishlovchida <code>inp.focus()</code>",
+    "Iloji yo'q"
+   ]
+  },
+  {
+   "q": "<code>inp.focus()</code> chaqirilsa inputning focus hodisasi ishlaydimi?",
+   "options": [
+    "Faqat sichqoncha bilan",
+    "Ha",
+    "Xato",
+    "Yo'q"
+   ]
+  }
+ ],
+ "source_n": 405
+}

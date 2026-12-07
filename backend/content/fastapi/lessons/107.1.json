@@ -1,0 +1,62 @@
+{
+ "id": "107.1",
+ "topic": 107,
+ "title": "Reja: kim nimani qila oladi?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Mehmonxonada resepshn hujjatingizni tekshiradi (<b>kimsiz?</b> — autentifikatsiya), kalit karta esa faqat o'z xonangizni ochadi (<b>nimaga ruxsat?</b> — avtorizatsiya). Qo'shni xonaga kirib bo'lmaydi.</div>\n<p>Kod yozishdan oldin ruxsatlar jadvalini tuzamiz. Bu jadval keyin <b>testlar ro'yxatiga</b> aylanadi:</p>\n<table><thead><tr><th>Amal</th><th>Mehmon</th><th>Kirgan odam</th><th>Post muallifi</th></tr></thead><tbody><tr><td>Chop etilgan postni o'qish</td><td>200</td><td>200</td><td>200</td></tr><tr><td>Post yozish</td><td>401</td><td>201</td><td>201</td></tr><tr><td>Chop etilgan postni tahrirlash</td><td>401</td><td>403</td><td>200</td></tr><tr><td><b>Qoralama</b>ni ochish yoki tahrirlash</td><td>404 / 401</td><td><b>404</b></td><td>tahrir — 200</td></tr><tr><td>Izoh yozish</td><td>401</td><td>201</td><td>201</td></tr></tbody></table>\n<p>Eng nozik qator — qoralama. Boshqaning qoralamasiga 403 (\"sizniki emas\") qaytarsak, hujumchi raqamlarni birma-bir sinab, <b>qaysi qoralamalar borligini</b> bilib oladi. Solishtiramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\npostlar = {1: {<span class=\"s\">\"muallif\"</span>: <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"chop\"</span>: <span class=\"k\">True</span>}, 2: {<span class=\"s\">\"muallif\"</span>: <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"chop\"</span>: <span class=\"k\">False</span>}}\napp = FastAPI()\n\n\n@app.patch(<span class=\"s\">\"/sodda/{pid}\"</span>)\n<span class=\"k\">def</span> sodda(pid: <span class=\"t\">int</span>, kim: <span class=\"t\">str</span>):\n    post = postlar.get(pid)\n    <span class=\"k\">if</span> post <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=404)\n    <span class=\"k\">if</span> post[<span class=\"s\">\"muallif\"</span>] != kim:\n        <span class=\"k\">raise</span> HTTPException(status_code=403)\n\n\n@app.patch(<span class=\"s\">\"/togri/{pid}\"</span>)\n<span class=\"k\">def</span> togri(pid: <span class=\"t\">int</span>, kim: <span class=\"t\">str</span>):\n    post = postlar.get(pid)\n    <span class=\"k\">if</span> post <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> (post[<span class=\"s\">\"muallif\"</span>] != kim <span class=\"k\">and</span> <span class=\"k\">not</span> post[<span class=\"s\">\"chop\"</span>]):\n        <span class=\"k\">raise</span> HTTPException(status_code=404)\n    <span class=\"k\">if</span> post[<span class=\"s\">\"muallif\"</span>] != kim:\n        <span class=\"k\">raise</span> HTTPException(status_code=403)\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"sodda\"</span>, <span class=\"s\">\"togri\"</span>]:\n    <span class=\"t\">print</span>(yol, {<span class=\"s\">f\"post {pid}\"</span>: mijoz.patch(<span class=\"s\">f\"/{yol}/{pid}\"</span>, params={<span class=\"s\">\"kim\"</span>: <span class=\"s\">\"vali\"</span>}).status_code <span class=\"k\">for</span> pid <span class=\"k\">in</span> [1, 2, 3]})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">if</span> post[<span class=\"s\">\"muallif\"</span>] != kim:</code></td><td>2-post qoralama: 403 — \"bor, lekin sizniki emas\" degan ma'lumot sizdi. 3-post esa 404. Hujumchi farqni ko'radi.</td></tr><tr><td>20</td><td><code><span class=\"k\">if</span> post <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> (post[<span class=\"s\">\"muallif\"</span>] != kim <span class=\"k\">and</span> <span class=\"k\">not</span> post[<span class=\"s\">\"chop\"</span>]):</code></td><td>Ko'rishga ham haqqi yo'q odam uchun post <b>umuman yo'q</b>: 404.</td></tr><tr><td>28</td><td><code><span class=\"t\">print</span>(yol, {<span class=\"s\">f\"post {pid}\"</span>: mijoz.patch(<span class=\"s\">f\"/{yol}/{pid}\"</span>, params={<span class=\"s\">\"kim\"</span>: <span class=\"s\">\"vali\"</span>}).status_code <span class=\"k\">for</span> pid <span class=\"k\">in</span> [1, 2, 3]})</code></td><td>Endi qoralama (2) va yo'q post (3) bir xil ko'rinadi. Bu misolda kimligi oddiy parametr; loyihada u tokendan olinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sodda {'post 1': 403, 'post 2': 403, 'post 3': 404}\ntogri {'post 1': 403, 'post 2': 404, 'post 3': 404}</pre></details>\n<table><thead><tr><th>Kod</th><th>Qachon</th></tr></thead><tbody><tr><td>401</td><td>Kim ekani noma'lum: token yo'q, eskirgan, soxta</td></tr><tr><td>403</td><td>Kimligi ma'lum, resursni <b>ko'ra oladi</b>, lekin bu amalga haqqi yo'q</td></tr><tr><td>404</td><td>Resurs yo'q yoki uning borligini bilishga ham haqqi yo'q</td></tr><tr><td>409</td><td>So'rov to'g'ri, lekin holat bilan to'qnashdi: nom band</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"107.1\"><div class=\"card\"><b>🧪 Rolni tanlang:</b> <select id=\"rl_s\" onchange=\"rlA()\"><option value=\"0\">Mehmon (token yo'q)</option><option value=\"1\">Boshqa foydalanuvchi</option><option value=\"2\">Post muallifi</option></select><pre id=\"rl_o\" style=\"min-height:150px\"></pre></div></div>\n<div data-sim=\"107.2\"><div class=\"card\"><b>🧪 Vaziyatni tanlang — qaysi status?</b> <select id=\"ac_s\" onchange=\"acA()\"><option value=\"0\">Token yo'q</option><option value=\"1\">Boshqaning postini tahrirlash</option><option value=\"2\">Mavjud bo'lmagan post</option><option value=\"3\">Boshqaning qoralamasini ko'rish</option><option value=\"4\">Muddati o'tgan token</option><option value=\"5\">Username band</option></select><pre id=\"ac_o\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Avval ruxsatlar jadvali, keyin kod; jadval — testlar ro'yxati.</li><li>Autentifikatsiya — kimsiz, avtorizatsiya — nimaga ruxsat.</li><li>Yashirin resurs — 404, ko'rinadigan, lekin begona — 403.</li><li>Keyingi dars: ro'yxatdan o'tish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Boshqaning qoralamasini so'raganda qaysi kod qaytadi?"
+  },
+  {
+   "q": "Foydalanuvchi nomi band bo'lsa?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Avtorizatsiya savoli?",
+   "options": [
+    "Nimaga ruxsat?",
+    "Qayerdan?",
+    "Kimsiz?",
+    "Qachon?"
+   ]
+  },
+  {
+   "q": "Qoralamaga 403 berish xavfi?",
+   "options": [
+    "Sekin",
+    "Borligini bildirib qo'yadi",
+    "CORS",
+    "Xavf yo'q"
+   ]
+  },
+  {
+   "q": "Muddati o'tgan token?",
+   "options": [
+    "403",
+    "404",
+    "409",
+    "401"
+   ]
+  },
+  {
+   "q": "Chop etilgan begona postni tahrirlash?",
+   "options": [
+    "403",
+    "200",
+    "401",
+    "422"
+   ]
+  },
+  {
+   "q": "Ruxsatlar jadvali nimaga aylanadi?",
+   "options": [
+    "README'ga",
+    "Logga",
+    "Bazaga",
+    "Testlarga"
+   ]
+  }
+ ]
+}

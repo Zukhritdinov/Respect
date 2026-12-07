@@ -1,0 +1,56 @@
+{
+ "id": "2.8",
+ "topic": 2,
+ "title": "Siyrak massivlar",
+ "html": "<div class=\"theory\"><p>Indekslar ketma-ket bo'lmasa (masalan, faqat 0 va 5 to'ldirilgan bo'lsa), oradagi joylar <b>bo'sh</b> qoladi. Bunday massiv <b>siyrak</b> deyiladi. Uning <code>length</code> qiymati eng katta indeks + 1 ga teng bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Teshikli massiv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [];\narr[<span class=\"n\">0</span>] = <span class=\"s\">'a'</span>;\narr[<span class=\"n\">5</span>] = <span class=\"s\">'b'</span>;            <span class=\"c\">// 1..4 bo'sh qoldi</span>\nconsole.log(arr.length); <span class=\"c\">// 6</span>\nconsole.log(arr[<span class=\"n\">3</span>]);     <span class=\"c\">// undefined</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [];\\narr[0] = &#x27;a&#x27;;\\narr[5] = &#x27;b&#x27;;            // 1..4 bo&#x27;sh qoldi\\nconsole.log(arr.length); // 6\\nconsole.log(arr[3]);     // undefined&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Siyrak massiv nima?",
+   "options": [
+    "Bitta elementli massiv",
+    "Bo'sh massiv",
+    "Indekslari ketma-ket bo'lmagan, oralig'ida bo'sh joyi bor massiv",
+    "Faqat sonlardan iborat massiv"
+   ]
+  },
+  {
+   "q": "<code>let arr = []; arr[0] = 'a'; arr[5] = 'b';</code> dan keyin <code>arr.length</code>?",
+   "options": [
+    "1",
+    "5",
+    "6",
+    "2"
+   ]
+  },
+  {
+   "q": "Yuqoridagi massivda <code>arr[3]</code> nima?",
+   "options": [
+    "'b'",
+    "null",
+    "'a'",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Siyrak massivning length qiymati nimaga teng?",
+   "options": [
+    "Eng kichik indeksga",
+    "To'ldirilgan elementlar soniga",
+    "Eng katta indeks + 1",
+    "Doim 0 ga"
+   ]
+  },
+  {
+   "q": "<code>let arr = ['x']; arr[3] = 'y';</code> dan keyin arr.length?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ]
+  }
+ ],
+ "source_n": 74
+}

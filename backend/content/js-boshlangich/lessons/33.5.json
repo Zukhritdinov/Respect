@@ -1,0 +1,56 @@
+{
+ "id": "33.5",
+ "topic": 33,
+ "title": "Ota elementni uzatish",
+ "html": "<div class=\"theory\"><p>Modul o'zi ishlaydigan <b>ota elementni</b> parametr sifatida olsa, uni sahifaning istalgan joyida (va bir necha marta) qo'llash mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bir modul — ikki joy</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"a\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>0<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>0<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> counter(parent) {\n  <span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n  <span class=\"k\">let</span> btn = parent.querySelector(<span class=\"s\">'button'</span>);\n  btn.addEventListener(<span class=\"s\">'click'</span>, () =&gt; btn.textContent = ++count);\n}\ncounter(document.querySelector(<span class=\"s\">'#a'</span>));\ncounter(document.querySelector(<span class=\"s\">'#b'</span>));    <span class=\"c\">// mustaqil hisoblagich</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;a\\&quot;&gt;&lt;button&gt;0&lt;/button&gt;&lt;/div&gt;\\n&lt;div id=\\&quot;b\\&quot;&gt;&lt;button&gt;0&lt;/button&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function counter(parent) {\\n  let count = 0;\\n  let btn = parent.querySelector(&#x27;button&#x27;);\\n  btn.addEventListener(&#x27;click&#x27;, () =&gt; btn.textContent = ++count);\\n}\\ncounter(document.querySelector(&#x27;#a&#x27;));\\ncounter(document.querySelector(&#x27;#b&#x27;));    // mustaqil hisoblagich&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ota element ichidagi barcha paragraflarni bosilganda belgilovchi modul yozing va uni ikki xil blokda ishlating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box1\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box2\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>4<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.on</span><span class=\"k\"> </span>{ <span class=\"t\">background</span>: gold; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> marker(parent) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> p <span class=\"k\">of</span> parent.querySelectorAll(<span class=\"s\">'p'</span>)) {\n    p.addEventListener(<span class=\"s\">'click'</span>, () =&gt; p.classList.toggle(<span class=\"s\">'on'</span>));\n  }\n}\nmarker(document.querySelector(<span class=\"s\">'#box1'</span>));\nmarker(document.querySelector(<span class=\"s\">'#box2'</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box1\\&quot;&gt;&lt;p&gt;1&lt;/p&gt;&lt;p&gt;2&lt;/p&gt;&lt;/div&gt;\\n&lt;div id=\\&quot;box2\\&quot;&gt;&lt;p&gt;3&lt;/p&gt;&lt;p&gt;4&lt;/p&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.on { background: gold; }&quot;, &quot;js&quot;: &quot;function marker(parent) {\\n  for (let p of parent.querySelectorAll(&#x27;p&#x27;)) {\\n    p.addEventListener(&#x27;click&#x27;, () =&gt; p.classList.toggle(&#x27;on&#x27;));\\n  }\\n}\\nmarker(document.querySelector(&#x27;#box1&#x27;));\\nmarker(document.querySelector(&#x27;#box2&#x27;));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Modul ota elementni parametr sifatida olsa?",
+   "options": [
+    "Xato",
+    "Hech narsa o'zgarmaydi",
+    "Sahifaning istalgan joyida qayta ishlatish mumkin",
+    "Faqat bir marta ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>parent.querySelector('button')</code> nimani qidiradi?",
+   "options": [
+    "Barcha tugmalarni",
+    "Butun sahifadagi tugmani",
+    "Faqat parent ichidagi tugmani",
+    "parent ning o'zini"
+   ]
+  },
+  {
+   "q": "<code>counter(a); counter(b);</code> — har biri o'z count iga egami?",
+   "options": [
+    "Ha",
+    "Faqat birinchisi",
+    "Xato",
+    "Yo'q, umumiy"
+   ]
+  },
+  {
+   "q": "Nega document.querySelector emas, parent.querySelector?",
+   "options": [
+    "Farqi yo'q",
+    "Tezroq faqat",
+    "document ishlamaydi",
+    "Har modul faqat o'z tugmasini topishi uchun"
+   ]
+  },
+  {
+   "q": "Bu yerda counter IIFE mi?",
+   "options": [
+    "Yo'q, oddiy funksiya, istalgancha chaqiriladi",
+    "Taymer",
+    "Klass",
+    "Ha"
+   ]
+  }
+ ],
+ "source_n": 500
+}

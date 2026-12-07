@@ -1,0 +1,56 @@
+{
+ "id": "4.26",
+ "topic": 4,
+ "title": "switch-case konstruksiyasi",
+ "html": "<div class=\"theory\">\n<p><code>switch</code> bitta qiymatni bir nechta variant bilan solishtirishda <code>else if</code> zanjiridan qulayroq.</p>\n<p>Har bir <code>case</code> oxirida <code>break</code> qo'yiladi; hech biri mos kelmasa <code>default</code> ishlaydi. Taqqoslash <b>qat'iy</b> (<code>===</code>).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Til bo'yicha salom</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> lang = <span class=\"s\">'ru'</span>;\n<span class=\"k\">switch</span> (lang) {\n  <span class=\"k\">case</span> <span class=\"s\">'uz'</span>:\n    console.log(<span class=\"s\">'Salom'</span>);\n    <span class=\"k\">break</span>;               <span class=\"c\">// switch dan chiqish</span>\n  <span class=\"k\">case</span> <span class=\"s\">'ru'</span>:\n    console.log(<span class=\"s\">'Привет'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    console.log(<span class=\"s\">'Hello'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let lang = &#x27;ru&#x27;;\\nswitch (lang) {\\n  case &#x27;uz&#x27;:\\n    console.log(&#x27;Salom&#x27;);\\n    break;               // switch dan chiqish\\n  case &#x27;ru&#x27;:\\n    console.log(&#x27;Привет&#x27;);\\n    break;\\n  default:\\n    console.log(&#x27;Hello&#x27;);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>num</code> 1, 2 yoki 3 bo'lishi mumkin. <code>switch</code> yordamida uning so'zdagi nomini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">2</span>;\n<span class=\"k\">switch</span> (num) {\n  <span class=\"k\">case</span> <span class=\"n\">1</span>:\n    console.log(<span class=\"s\">'bir'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"n\">2</span>:\n    console.log(<span class=\"s\">'ikki'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"n\">3</span>:\n    console.log(<span class=\"s\">'uch'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    console.log(<span class=\"s\">\"noto'g'ri qiymat\"</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 2;\\nswitch (num) {\\n  case 1:\\n    console.log(&#x27;bir&#x27;);\\n    break;\\n  case 2:\\n    console.log(&#x27;ikki&#x27;);\\n    break;\\n  case 3:\\n    console.log(&#x27;uch&#x27;);\\n    break;\\n  default:\\n    console.log(\\&quot;noto&#x27;g&#x27;ri qiymat\\&quot;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "switch qachon qulay?",
+   "options": [
+    "Sikl uchun",
+    "Funksiya yozishda",
+    "Diapazonlarni tekshirishda",
+    "Bitta qiymatni ko'p variant bilan solishtirishda"
+   ]
+  },
+  {
+   "q": "Hech bir case mos kelmasa nima ishlaydi?",
+   "options": [
+    "Oxirgi case",
+    "default",
+    "Xato",
+    "Birinchi case"
+   ]
+  },
+  {
+   "q": "switch taqqoslashni qanday bajaradi?",
+   "options": [
+    "Yumshoq (==)",
+    "Qat'iy (===)",
+    "Satr uzunligi bo'yicha",
+    "Faqat sonlar uchun"
+   ]
+  },
+  {
+   "q": "<code>let lang = 'ru'; switch (lang) { case 'uz': ...; break; case 'ru': out='Привет'; break; default: out='Hello' }</code> out?",
+   "options": [
+    "'Hello'",
+    "Xato",
+    "'Привет'",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>let n = '2'; switch (n) { case 2: x='son'; break; default: x='boshqa' }</code> x?",
+   "options": [
+    "'son'",
+    "'boshqa'",
+    "undefined",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 128
+}

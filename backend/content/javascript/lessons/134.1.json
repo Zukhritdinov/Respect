@@ -1,0 +1,74 @@
+{
+ "id": "134.1",
+ "topic": 134,
+ "title": "To'plam va miqdor",
+ "html": "<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"Ali, Oli, Eli, Uli\"</span>.match(<span class=\"s\">/[AO]li/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"A3 b7 #f0 zz\"</span>.match(<span class=\"s\">/[a-f0-9]+/gi</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"1-a, 2_b\"</span>.match(<span class=\"s\">/[^\\d\\s,]/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"a.b-c\"</span>.match(<span class=\"s\">/[.-]/g</span>), <span class=\"s\">/[\\p{Lu}]/u</span>.test(<span class=\"s\">\"Ш\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"Ali, Oli, Eli, Uli\"</span>.match(<span class=\"s\">/[AO]li/g</span>));</code></td><td><code>[AO]</code> — <b>bittasi</b>: A yoki O.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"A3 b7 #f0 zz\"</span>.match(<span class=\"s\">/[a-f0-9]+/gi</span>));</code></td><td>Oraliq: a dan f gacha yoki raqam.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"1-a, 2_b\"</span>.match(<span class=\"s\">/[^\\d\\s,]/g</span>));</code></td><td><code>[^...]</code> — ichidagilardan <b>boshqa</b> belgi. Boshida turgandagina inkor.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"a.b-c\"</span>.match(<span class=\"s\">/[.-]/g</span>), <span class=\"s\">/[\\p{Lu}]/u</span>.test(<span class=\"s\">\"Ш\"</span>));</code></td><td>To'plam ichida nuqta — oddiy nuqta. Chiziqcha chetda tursa — oddiy chiziqcha. <code>\\p{Lu}</code> — katta harf.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'Ali', 'Oli' ]\n[ 'A3', 'b7', 'f0' ]\n[ '-', 'a', '_', 'b' ]\n[ '.', '-' ] true</pre></details>\n<table><thead><tr><th>Miqdor</th><th>Necha marta</th></tr></thead><tbody><tr><td><code>{3}</code></td><td>Aynan 3</td></tr><tr><td><code>{2,4}</code></td><td>2 dan 4 gacha</td></tr><tr><td><code>{2,}</code></td><td>2 va undan ko'p</td></tr><tr><td><code>+</code></td><td>1 va ko'p</td></tr><tr><td><code>*</code></td><td>0 va ko'p</td></tr><tr><td><code>?</code></td><td>0 yoki 1</td></tr></tbody></table>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"+998901234567 va 998 90\"</span>.match(<span class=\"s\">/\\+?\\d{12}/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"rang rangg ran\"</span>.match(<span class=\"s\">/rang?g?/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"0 5 -3 2.50 .5\"</span>.match(<span class=\"s\">/-?\\d+(?:\\.\\d+)?/g</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">/^[a-z][\\w-]{2,15}$/i</span>.test(<span class=\"s\">\"ali-99\"</span>), <span class=\"s\">/^[a-z][\\w-]{2,15}$/i</span>.test(<span class=\"s\">\"9ali\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"+998901234567 va 998 90\"</span>.match(<span class=\"s\">/\\+?\\d{12}/g</span>));</code></td><td>Plyus bo'lishi ham, bo'lmasligi ham mumkin, keyin 12 raqam.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"0 5 -3 2.50 .5\"</span>.match(<span class=\"s\">/-?\\d+(?:\\.\\d+)?/g</span>));</code></td><td>Son: ixtiyoriy minus, raqamlar, ixtiyoriy kasr qism. \".5\" dan faqat 5 olindi — qolip shunday.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">/^[a-z][\\w-]{2,15}$/i</span>.test(<span class=\"s\">\"ali-99\"</span>), <span class=\"s\">/^[a-z][\\w-]{2,15}$/i</span>.test(<span class=\"s\">\"9ali\"</span>));</code></td><td>Login: harf bilan boshlanadi, jami 3–16 belgi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ '+998901234567' ]\n[ 'rang', 'rangg', 'ran' ]\n[ '0', '5', '-3', '2.50', '5' ]\ntrue false</pre></details>\n<h2>Ochko'z va dangasa</h2>\n<pre><span class=\"k\">const</span> s = <span class=\"s\">'&lt;b&gt;bir&lt;/b&gt; va &lt;b&gt;ikki&lt;/b&gt;'</span>;\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;.*&lt;\\/b&gt;/g</span>));\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;.*?&lt;\\/b&gt;/g</span>));\n<span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;[^&lt;]*&lt;\\/b&gt;/g</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;.*&lt;\\/b&gt;/g</span>));</code></td><td>Miqdorlar <b>ochko'z</b>: imkon boricha ko'p oladi, keyin kerak bo'lsa qaytaradi. Birinchi <code>&lt;b&gt;</code> dan oxirgi <code>&lt;/b&gt;</code> gacha oldi.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;.*?&lt;\\/b&gt;/g</span>));</code></td><td><code>*?</code> — <b>dangasa</b>: imkon boricha kam.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(s.match(<span class=\"s\">/&lt;b&gt;[^&lt;]*&lt;\\/b&gt;/g</span>));</code></td><td>Yoki aniqroq: \"<code>&lt;</code> bo'lmagan belgilar\". Ko'pincha tezroq ham.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ '&lt;b&gt;bir&lt;/b&gt; va &lt;b&gt;ikki&lt;/b&gt;' ]\n[ '&lt;b&gt;bir&lt;/b&gt;', '&lt;b&gt;ikki&lt;/b&gt;' ]\n[ '&lt;b&gt;bir&lt;/b&gt;', '&lt;b&gt;ikki&lt;/b&gt;' ]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> HTML'ni regex bilan <b>to'liq</b> tahlil qilib bo'lmaydi (ichma-ich teglar, izohlar). Brauzerda <code>DOMParser</code> ishlating.</div>\n<h2>Halokatli ortga qaytish</h2>\n<pre><span class=\"k\">const</span> yomon = <span class=\"s\">/^(\\d+)+$/</span>;\n<span class=\"k\">const</span> yaxshi = <span class=\"s\">/^\\d+$/</span>;\n\n<span class=\"k\">function</span> vaqt(r, s) {\n  <span class=\"k\">const</span> b = performance.now();\n  r.test(s);\n  <span class=\"k\">return</span> performance.now() - b;\n}\n<span class=\"k\">const</span> n = [16, 18, 20].map((k) =&gt; <span class=\"s\">\"1\"</span>.repeat(k) + <span class=\"s\">\"!\"</span>);\n<span class=\"k\">const</span> v = n.map((s) =&gt; vaqt(yomon, s));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2 ta belgi qo'shilsa, kamida 2 baravar sekinmi:\"</span>, v[2] &gt; v[1] * 2);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"yaxshi qolip tezmi:\"</span>, vaqt(yaxshi, <span class=\"s\">\"1\"</span>.repeat(50_000) + <span class=\"s\">\"!\"</span>) &lt; 50);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> yomon = <span class=\"s\">/^(\\d+)+$/</span>;</code></td><td>Miqdor ichida miqdor: raqamlarni guruhlarga bo'lishning <b>milliardlab</b> yo'li bor va mos kelmasa, hammasini sinab chiqadi.</td></tr><tr><td>2</td><td><code><span class=\"k\">const</span> yaxshi = <span class=\"s\">/^\\d+$/</span>;</code></td><td>Xuddi shu ma'no, muammosiz.</td></tr><tr><td>11</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"2 ta belgi qo'shilsa, kamida 2 baravar sekinmi:\"</span>, v[2] &gt; v[1] * 2);</code></td><td>Har belgi ishni ikki baravar oshiradi: 30 ta belgida sahifa <b>qotib qoladi</b>. Yomon niyatli odam shuni formaga yozib serverni ham to'xtatishi mumkin (ReDoS).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 ta belgi qo'shilsa, kamida 2 baravar sekinmi: true\nyaxshi qolip tezmi: true</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>[abc]</code>, <code>[a-z]</code>, <code>[^...]</code> — bitta belgi.</li><li><code>{n,m} + * ?</code> — miqdor.</li><li>Ochko'z <code>.*</code>, dangasa <code>.*?</code>, aniq <code>[^&lt;]*</code>.</li><li>Ichma-ich miqdor <code>(a+)+</code> — halokat.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "0 yoki 1 marta miqdori?"
+  },
+  {
+   "q": "Aynan 3 marta: <code>\\d____</code>"
+  },
+  {
+   "q": "Dangasa qilish uchun miqdordan keyin qo'yiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>[^a]</code>?",
+   "options": [
+    "a bilan boshlangan",
+    "a va ^",
+    "a dan boshqa belgi",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Miqdorlar standart holatda?",
+   "options": [
+    "Dangasa",
+    "Aniq",
+    "Ochko'z",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "<code>(\\d+)+$</code> muammosi?",
+   "options": [
+    "Hech narsa topmaydi",
+    "Juda sekin bo'lishi mumkin",
+    "Xato",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "HTML tahlili?",
+   "options": [
+    "Regex",
+    "eval",
+    "split",
+    "DOMParser"
+   ]
+  },
+  {
+   "q": "<code>[.]</code> nima?",
+   "options": [
+    "Istalgan belgi",
+    "Bo'sh",
+    "Xato",
+    "Oddiy nuqta"
+   ]
+  },
+  {
+   "q": "<code>{2,}</code>?",
+   "options": [
+    "2 va ko'p",
+    "Aynan 2",
+    "0–2",
+    "2 gacha"
+   ]
+  }
+ ]
+}

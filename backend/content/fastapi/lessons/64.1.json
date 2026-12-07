@@ -1,0 +1,65 @@
+{
+ "id": "64.1",
+ "topic": 64,
+ "title": "HTTPBasic va compare_digest",
+ "html": "<p>HTTP Basic — eng oddiy autentifikatsiya: mijoz <b>har bir</b> so'rovda <code>Authorization: Basic &lt;login:parol base64'da&gt;</code> header'ini yuboradi. Token, <code>/token</code> endpoint'i, JWT — hech biri yo'q. Brauzer bunday javobni ko'rsa, o'zi login-parol oynasini chiqaradi. Ichki admin panel, monitoring sahifasi yoki tezkor prototip uchun qulay:</p>\n<pre><span class=\"k\">import</span> secrets\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, status\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> HTTPBasic, HTTPBasicCredentials\n\napp = FastAPI()\nbasic = HTTPBasic()\n\nADMIN_LOGIN = <span class=\"s\">b\"admin\"</span>\nADMIN_PAROL = <span class=\"s\">b\"juda-uzun-va-maxfiy-parol\"</span>\n\n\n<span class=\"k\">def</span> admin(kirish: Annotated[HTTPBasicCredentials, Depends(basic)]) -&gt; <span class=\"t\">str</span>:\n    login_togri = secrets.compare_digest(kirish.username.encode(<span class=\"s\">\"utf8\"</span>), ADMIN_LOGIN)\n    parol_togri = secrets.compare_digest(kirish.password.encode(<span class=\"s\">\"utf8\"</span>), ADMIN_PAROL)\n    <span class=\"k\">if</span> <span class=\"k\">not</span> (login_togri <span class=\"k\">and</span> parol_togri):\n        <span class=\"k\">raise</span> HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=<span class=\"s\">\"Login yoki parol noto'g'ri\"</span>,\n            headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Basic\"</span>},\n        )\n    <span class=\"k\">return</span> kirish.username\n\n\n@app.get(<span class=\"s\">\"/admin/statistika\"</span>)\n<span class=\"k\">def</span> statistika(login: Annotated[<span class=\"t\">str</span>, Depends(admin)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kim\"</span>: login, <span class=\"s\">\"foydalanuvchilar\"</span>: 1250}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>basic = HTTPBasic()</code></td><td><code>HTTPBasic()</code> — <code>Authorization: Basic ...</code> header'ini o'qib, base64'dan ochib, <code>username</code> va <code>password</code> ga ajratadi. Header yo'q bo'lsa — 401.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> admin(kirish: Annotated[HTTPBasicCredentials, Depends(basic)]) -&gt; <span class=\"t\">str</span>:</code></td><td><code>HTTPBasicCredentials</code> — <code>username</code> va <code>password</code> maydonli obyekt. Ular hali <b>tekshirilmagan</b>.</td></tr><tr><td>15</td><td><code>login_togri = secrets.compare_digest(kirish.username.encode(<span class=\"s\">\"utf8\"</span>), ADMIN_LOGIN)</code></td><td><code>secrets.compare_digest</code> — solishtirish vaqti mos kelgan belgilar soniga bog'liq emas. Oddiy <code>==</code> birinchi farqda to'xtaydi va javob vaqtidan parolni harfma-harf taxmin qilish mumkin bo'ladi.</td></tr><tr><td>17</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> (login_togri <span class=\"k\">and</span> parol_togri):</code></td><td>Ikkalasini tekshirib, keyin qaror qilamiz — login xato bo'lsa ham parol solishtiriladi, vaqt farqi qolmaydi.</td></tr><tr><td>21</td><td><code>headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Basic\"</span>},</code></td><td><code>WWW-Authenticate: Basic</code> — brauzer shu header'ni ko'rib login-parol oynasini chiqaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /admin/statistika\n← 401\n  www-authenticate: Basic\n{\"detail\": \"Not authenticated\"}\n\n→ GET /admin/statistika\n  Authorization: Basic YWRtaW46eGF0bw==\n← 401\n{\"detail\": \"Login yoki parol noto'g'ri\"}\n\n→ GET /admin/statistika\n  Authorization: Basic YWRtaW46anVkYS11enVuLXZhLW1heGZpeS1wYXJvbA==\n← 200\n{\"kim\": \"admin\", \"foydalanuvchilar\": 1250}</pre></details>\n<p>Ikkinchi va uchinchi so'rovdagi header'lar — <code>admin:xato</code> va <code>admin:juda-uzun-va-maxfiy-parol</code> ning base64 ko'rinishi. Base64 shifrlash <b>emas</b>: <code>base64.b64decode(\"YWRtaW46eGF0bw==\")</code> darhol <code>admin:xato</code> beradi. Ya'ni parol har so'rovda ochiq holda yuboriladi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> HTTP Basic faqat <b>HTTPS</b> orqali ishlatiladi. Parol har so'rovda yuboriladi, \"chiqish\" tugmasi yo'q (brauzer parolni eslab qoladi) va parolni almashtirmasdan kirishni bekor qilib bo'lmaydi. Oddiy foydalanuvchilar uchun 36–39-mavzulardagi token tizimi to'g'ri tanlov. Haqiqiy loyihada parolni kodda emas, muhit o'zgaruvchisida saqlang.</div>\n<table><thead><tr><th></th><th>HTTP Basic</th><th>Token (OAuth2 + JWT)</th></tr></thead><tbody><tr><td>Har so'rovda</td><td>Login va parol</td><td>Token</td></tr><tr><td>Muddati</td><td>Yo'q</td><td><code>exp</code></td></tr><tr><td>Chiqish</td><td>Yo'q (brauzer eslab qoladi)</td><td>Tokenni o'chirish / bekor qilish</td></tr><tr><td>Qachon</td><td>Ichki vosita, monitoring, prototip</td><td>Foydalanuvchilar, mobil/frontend ilovalar</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"64.1\"><div class=\"card\"><b>🧪 Simulyator — timing hujumi.</b> To'g'ri username <code>stanleyjobson</code>. Taxminingiz: <input id=\"ba_g\" value=\"stanleyjobsox\" oninput=\"baA()\">\n<pre id=\"ba_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>HTTPBasic()</code> + <code>HTTPBasicCredentials</code> — login va parolni header'dan olish.</li><li>Solishtirish — <code>secrets.compare_digest</code> (baytlarda), ikkalasini ham tekshirib.</li><li>401 javobida <code>WWW-Authenticate: Basic</code> — brauzer oynasi.</li><li>Faqat HTTPS; foydalanuvchilar uchun token tizimi afzal.</li><li>Keyingi mavzu: <code>Request</code> obyekti bilan to'g'ridan-to'g'ri ishlash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Basic autentifikatsiya login va parolni qaysi kodlashda yuboradi?"
+  },
+  {
+   "q": "Vaqtga chidamli solishtirish funksiyasi? (<code>secrets....</code>)"
+  },
+  {
+   "q": "Brauzer login oynasini chiqarishi uchun 401 javobidagi header qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Base64 shifrlashmi?",
+   "options": [
+    "Faqat parol uchun",
+    "Yo'q, oddiy kodlash",
+    "HTTPS bilan bir xil",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Nega <code>==</code> emas, <code>compare_digest</code>?",
+   "options": [
+    "Majburiy",
+    "Tezroq",
+    "Qisqaroq",
+    "== vaqtidan parolni taxmin qilish mumkin"
+   ]
+  },
+  {
+   "q": "HTTP Basic'da chiqish?",
+   "options": [
+    "Yo'q — brauzer parolni eslab qoladi",
+    "Cookie o'chirish",
+    "Token o'chirish",
+    "/logout"
+   ]
+  },
+  {
+   "q": "HTTP Basic qachon mos?",
+   "options": [
+    "Ommaviy sayt",
+    "Ichki vosita, monitoring",
+    "Mobil ilova foydalanuvchilari",
+    "To'lov tizimi"
+   ]
+  },
+  {
+   "q": "Header yo'q bo'lsa HTTPBasic?",
+   "options": [
+    "403",
+    "401",
+    "200",
+    "422"
+   ]
+  }
+ ]
+}

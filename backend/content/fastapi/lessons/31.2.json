@@ -1,0 +1,62 @@
+{
+ "id": "31.2",
+ "topic": 31,
+ "title": "Sozlanadigan bog'liqlik (__call__) va mavzu xulosasi",
+ "html": "<p>Ba'zan bir xil tekshiruv turli qiymat bilan kerak bo'ladi: bir endpoint'da <code>limit</code> ko'pi bilan 10, boshqasida 100. Har biri uchun alohida funksiya yozmaslik uchun <b>obyekt</b>ning o'zini bog'liqlik qilish mumkin. Obyekt <code>__call__</code> metodiga ega bo'lsa, uni funksiya kabi chaqirish mumkin — FastAPI aynan <code>__call__</code> parametrlarini o'qiydi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> LimitTekshir:\n    <span class=\"k\">def</span> __init__(self, eng_kop: <span class=\"t\">int</span>):\n        self.eng_kop = eng_kop\n\n    <span class=\"k\">def</span> __call__(self, limit: <span class=\"t\">int</span> = 10) -&gt; <span class=\"t\">int</span>:\n        <span class=\"k\">if</span> limit &gt; self.eng_kop:\n            <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">f\"limit {self.eng_kop} dan oshmasin\"</span>)\n        <span class=\"k\">return</span> limit\n\n\nkichik = LimitTekshir(eng_kop=10)\nkatta = LimitTekshir(eng_kop=100)\n\n\n@app.get(<span class=\"s\">\"/izohlar\"</span>)\n<span class=\"k\">def</span> izohlar(limit: Annotated[<span class=\"t\">int</span>, Depends(kichik)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"limit\"</span>: limit}\n\n\n@app.get(<span class=\"s\">\"/hisobot\"</span>)\n<span class=\"k\">def</span> hisobot(limit: Annotated[<span class=\"t\">int</span>, Depends(katta)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"limit\"</span>: limit}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> __init__(self, eng_kop: <span class=\"t\">int</span>):</code></td><td><code>__init__</code> — sozlash: obyekt bir marta, ilova yuklanganda yaratiladi. Uning parametrlari so'rovdan <b>o'qilmaydi</b>.</td></tr><tr><td>12</td><td><code><span class=\"k\">def</span> __call__(self, limit: <span class=\"t\">int</span> = 10) -&gt; <span class=\"t\">int</span>:</code></td><td><code>__call__</code> — har so'rovda chaqiriladi. FastAPI so'rovdan aynan shu metodning parametrlarini (<code>limit</code>) o'qiydi.</td></tr><tr><td>18</td><td><code>kichik = LimitTekshir(eng_kop=10)</code></td><td>Ikki xil sozlangan obyekt — bitta klassdan. Bu yerda <code>Depends</code> ga klass emas, <b>obyekt</b> beriladi.</td></tr><tr><td>23</td><td><code><span class=\"k\">def</span> izohlar(limit: Annotated[<span class=\"t\">int</span>, Depends(kichik)]):</code></td><td><code>/izohlar</code> uchun chegara 10, <code>/hisobot</code> uchun 100 — bir xil <code>limit=50</code> turlicha natija beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /izohlar?limit=50\n← 400\n{\"detail\": \"limit 10 dan oshmasin\"}\n\n→ GET /hisobot?limit=50\n← 200\n{\"limit\": 50}</pre></details>\n<p>Bu usul FastAPI'ning o'zida keng ishlatiladi: xavfsizlik vositalari (36-mavzudagi <code>OAuth2PasswordBearer(tokenUrl=\"token\")</code>) aynan shunday sozlanadigan obyektlar.</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Bog'liqlik turi</th><th>So'rovdan o'qiladigan parametrlar</th><th>Natija</th></tr></thead><tbody><tr><td>Funksiya <code>f</code></td><td><code>f</code> ning parametrlari</td><td><code>f</code> qaytargan qiymat</td></tr><tr><td>Klass <code>K</code></td><td><code>K.__init__</code> parametrlari</td><td>Yangi <code>K</code> obyekti</td></tr><tr><td>Obyekt <code>k</code> (<code>__call__</code> li)</td><td><code>k.__call__</code> parametrlari</td><td><code>__call__</code> qaytargan qiymat</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Obyektni bog'liqlik qilish: <code>__init__</code> — sozlash (bir marta), <code>__call__</code> — har so'rovda.</li><li>Bitta klassdan turli sozlangan bog'liqliklar yasash mumkin.</li><li>Keyingi mavzu: bog'liqliklarning bir-biriga tayanishi (ichma-ich bog'liqliklar).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Obyektni funksiya kabi chaqirish uchun klassda qaysi metod bo'lishi kerak?"
+  },
+  {
+   "q": "<code>Depends(kichik)</code> da <code>kichik</code> obyekti uchun so'rovdan qaysi metodning parametrlari o'qiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Depends(obyekt)</code> da <code>__init__</code> parametrlari so'rovdan o'qiladimi?",
+   "options": [
+    "Ha",
+    "Hech biri",
+    "Ikkalasi ham",
+    "Yo'q, faqat <code>__call__</code> niki"
+   ]
+  },
+  {
+   "q": "Sozlanadigan bog'liqlik foydasi?",
+   "options": [
+    "Tezlik",
+    "Xotira tejash",
+    "Bitta klassdan turli sozlamali bog'liqliklar",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>kichik = LimitTekshir(10)</code> qachon bajariladi?",
+   "options": [
+    "Hech qachon",
+    "Har so'rovda",
+    "Javobdan keyin",
+    "Ilova yuklanganda, bir marta"
+   ]
+  },
+  {
+   "q": "FastAPI'dagi qaysi vosita shu usulda yasalgan?",
+   "options": [
+    "FastAPI()",
+    "TestClient",
+    "OAuth2PasswordBearer",
+    "BaseModel"
+   ]
+  },
+  {
+   "q": "<code>Depends(Sahifa)</code> va <code>Depends(kichik)</code> farqi?",
+   "options": [
+    "Ikkinchisi xato",
+    "Birinchisi xato",
+    "Klass har so'rovda yangi obyekt yaratadi, obyektning esa <code>__call__</code> i chaqiriladi",
+    "Farqi yo'q"
+   ]
+  }
+ ]
+}

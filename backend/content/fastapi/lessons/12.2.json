@@ -1,0 +1,65 @@
+{
+ "id": "12.2",
+ "topic": 12,
+ "title": "Model ichidagi model",
+ "html": "<p>Pydantic modelini boshqa modelning maydon turi sifatida ishlatish mumkin. Masalan, kitobning muallifi — o'zining ismi va tug'ilgan yili bor alohida \"narsa\":</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, HttpUrl\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Muallif(BaseModel):\n    ism: <span class=\"t\">str</span>\n    tugilgan_yil: <span class=\"t\">int</span> = Field(ge=1000, le=2025)\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    muallif: Muallif\n    sahifa: HttpUrl | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> yarat(kitob: Kitob):\n    <span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: kitob.nom, <span class=\"s\">\"muallif\"</span>: kitob.muallif.ism, <span class=\"s\">\"sahifa\"</span>: kitob.sahifa}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">class</span> Muallif(BaseModel):</code></td><td>Ichki model — oddiy model. Uni alohida ham ishlatish mumkin.</td></tr><tr><td>14</td><td><code>muallif: Muallif</code></td><td>Maydon turi — boshqa model. JSON'da bu maydon ichki obyekt bo'lib keladi: <code>\"muallif\": {\"ism\": ..., \"tugilgan_yil\": ...}</code>.</td></tr><tr><td>15</td><td><code>sahifa: HttpUrl | <span class=\"k\">None</span> = <span class=\"k\">None</span></code></td><td><code>HttpUrl</code> — Pydantic'ning tayyor turi: qiymat to'g'ri URL bo'lishini tekshiradi va uni standart ko'rinishga keltiradi.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"nom\"</span>: kitob.nom, <span class=\"s\">\"muallif\"</span>: kitob.muallif.ism, <span class=\"s\">\"sahifa\"</span>: kitob.sahifa}</code></td><td>Ichki model maydoniga nuqtalar zanjiri orqali murojaat: <code>kitob.muallif.ism</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"muallif\": {\"ism\": \"Abdulla Qahhor\", \"tugilgan_yil\": 1907}, \"sahifa\": \"https://kitob.uz\"}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"sahifa\": \"https://kitob.uz/\"}\n\n→ POST /kitoblar\n  body: {\"nom\": \"Sarob\", \"muallif\": {\"ism\": \"Abdulla Qahhor\", \"tugilgan_yil\": 3000}, \"sahifa\": \"kitob.uz\"}\n← 422\n{\"detail\": [{\"type\": \"less_than_equal\", \"loc\": [\"body\", \"muallif\", \"tugilgan_yil\"], \"msg\": \"Input should be less than or equal to 2025\", \"input\": 3000, \"ctx\": {\"le\": 2025}}, {\"type\": \"url_parsing\", \"loc\": [\"body\", \"sahifa\"], \"msg\": \"Input should be a valid URL, relative URL without a base\", \"input\": \"kitob.uz\", \"ctx\": {\"error\": \"relative URL without a base\"}}]}</pre></details>\n<p>Ikki narsaga e'tibor bering. Birinchisi: <code>https://kitob.uz</code> javobda <code>https://kitob.uz/</code> bo'lib qaytdi — <code>HttpUrl</code> URL'ni <b>normallashtiradi</b> (oxiriga <code>/</code> qo'shdi). Ikkinchisi: xato ichki modelda bo'lsa, <code>loc</code> butun yo'lni ko'rsatadi: <code>[\"body\", \"muallif\", \"tugilgan_yil\"]</code> — xuddi papkalar ichidagi fayl manzili kabi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>HttpUrl</code> faqat <code>http</code> va <code>https</code> sxemalarini qabul qiladi. <code>kitob.uz</code> (sxemasiz) — \"relative URL\", ya'ni nisbiy manzil sifatida rad etiladi. Pydantic'da boshqa tayyor turlar ham bor: <code>EmailStr</code>, <code>IPvAnyAddress</code>, <code>UUID</code> va boshqalar (14-mavzu).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"12.3\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT /items/1</code> — <code>Item</code> (<code>tags: set[str]</code>, <code>image: Image | None</code>, <code>url: HttpUrl</code>)\n<textarea id=\"nb\" rows=\"12\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"nst()\"></textarea>\n<div class=\"chips\"><span onclick=\"nset(0)\">to'g'ri</span><span onclick=\"nset(1)\">url xato</span><span onclick=\"nset(2)\">image'siz</span><span onclick=\"nset(3)\">tags xato</span></div>\n<pre id=\"no\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Model boshqa modelning maydon turi bo'lishi mumkin; JSON'da u ichki obyekt.</li><li>Murojaat: <code>kitob.muallif.ism</code>.</li><li>Ichki xatoning <code>loc</code> i to'liq yo'lni ko'rsatadi.</li><li><code>HttpUrl</code> — URL tekshiruvi va normallashtirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "To'g'ri URL bo'lishini tekshiradigan Pydantic turi nomi?"
+  },
+  {
+   "q": "<code>kitob</code> ichidagi <code>muallif</code> modelining <code>ism</code> maydoniga murojaat qanday yoziladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> Ichki(BaseModel):\n    x: <span class=\"t\">int</span>\n<span class=\"k\">class</span> Tashqi(BaseModel):\n    i: Ichki\nt = Tashqi(i={<span class=\"s\">\"x\"</span>: <span class=\"s\">\"7\"</span>})\n<span class=\"t\">print</span>(t.i.x + 1)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>muallif: Muallif</code> maydoni JSON'da qanday keladi?",
+   "options": [
+    "Son",
+    "Ro'yxat",
+    "Ichki obyekt <code>{...}</code>",
+    "Matn"
+   ]
+  },
+  {
+   "q": "Ichki modeldagi xato <code>loc</code>i?",
+   "options": [
+    "[\"body\", \"muallif\", \"tugilgan_yil\"]",
+    "[\"muallif\"]",
+    "[\"body\"]",
+    "[\"body\", \"tugilgan_yil\"]"
+   ]
+  },
+  {
+   "q": "<code>HttpUrl</code> ga <code>\"https://kitob.uz\"</code> — javobda?",
+   "options": [
+    "\"kitob.uz\"",
+    "\"https://kitob.uz/\"",
+    "\"https://kitob.uz\"",
+    "422"
+   ]
+  },
+  {
+   "q": "<code>HttpUrl</code> ga <code>\"kitob.uz\"</code>?",
+   "options": [
+    "422 url_parsing",
+    "None",
+    "200",
+    "Avtomatik https qo'shiladi"
+   ]
+  },
+  {
+   "q": "Ichki modelni alohida endpoint'da ishlatish mumkinmi?",
+   "options": [
+    "Ha, u oddiy model",
+    "Yo'q",
+    "Faqat ichida",
+    "Faqat GET da"
+   ]
+  }
+ ]
+}

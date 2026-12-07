@@ -1,0 +1,74 @@
+{
+ "id": "140.1",
+ "topic": 140,
+ "title": "Server",
+ "html": "<p>Express va FastAPI ostida nima bor? Oddiy HTTP server: so'rov keladi → yo'l va metodga qaraymiz → javob yozamiz. Uni bir marta <b>o'zimiz</b> yozsak, freymvorklar sehr bo'lmay qoladi.</p>\n<pre><span class=\"k\">import</span> { createServer } <span class=\"k\">from</span> <span class=\"s\">\"node:http\"</span>;\n\n<span class=\"k\">const</span> server = createServer((sorov, javob) =&gt; {\n  <span class=\"t\">console</span>.log(sorov.method, sorov.url);\n  javob.writeHead(200, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"text/plain; charset=utf-8\"</span> });\n  javob.end(<span class=\"s\">\"Salom!\"</span>);\n});\nserver.listen(0, <span class=\"k\">async</span> () =&gt; {\n  <span class=\"k\">const</span> { port } = server.address();\n  <span class=\"k\">const</span> j = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">`http://127.0.0.1:${port}/a?b=1`</span>);\n  <span class=\"t\">console</span>.log(j.status, <span class=\"k\">await</span> j.text());\n  server.close();\n});</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> server = createServer((sorov, javob) =&gt; {</code></td><td>Har so'rovda chaqiriladi: <code>sorov</code> — kelgan, <code>javob</code> — yozadigan.</td></tr><tr><td>6</td><td><code>javob.end(<span class=\"s\">\"Salom!\"</span>);</code></td><td><code>end</code> chaqirilmasa, brauzer <b>abadiy</b> kutadi.</td></tr><tr><td>8</td><td><code>server.listen(0, <span class=\"k\">async</span> () =&gt; {</code></td><td>0-port — bo'sh portni tizim tanlaydi (sinov uchun qulay). Haqiqatda 3000 kabi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">GET /a?b=1\n200 Salom!</pre></details>\n<h2>Mini freymvork: marshrut, JSON, xatolar</h2>\n<p class=\"ex-title\">📄 mini.mjs</p><pre class=\"out\">import { createServer } from \"node:http\";\n\nexport class HttpXato extends Error {\n  constructor(holat, matn) {\n    super(matn);\n    this.holat = holat;\n  }\n}\n\nasync function tanaOqi(sorov, chegara = 100_000) {\n  let hajm = 0;\n  const bolaklar = [];\n  for await (const b of sorov) {\n    hajm += b.length;\n    if (hajm &lt;= chegara) bolaklar.push(b); // ortig'i tashlab yuboriladi\n  }\n  if (hajm &gt; chegara) throw new HttpXato(413, \"Tana juda katta\");\n  if (!hajm) return undefined;\n  try {\n    return JSON.parse(Buffer.concat(bolaklar).toString(\"utf8\"));\n  } catch {\n    throw new HttpXato(400, \"JSON buzuq\");\n  }\n}\n\nexport function ilova() {\n  const marshrutlar = [];\n  const qosh = (metod) =&gt; (yol, f) =&gt; {\n    const qolip = new RegExp(\"^\" + yol.replace(/:(\\w+)/g, \"(?&lt;$1&gt;[^/]+)\") + \"$\");\n    marshrutlar.push({ metod, qolip, f });\n  };\n\n  async function bajar(sorov) {\n    const url = new URL(sorov.url, \"http://x\");\n    const mos = marshrutlar.filter((m) =&gt; m.qolip.test(url.pathname));\n    if (!mos.length) throw new HttpXato(404, \"Yo'l topilmadi\");\n    const m = mos.find((m) =&gt; m.metod === sorov.method);\n    if (!m) throw new HttpXato(405, \"Bu metod yo'q\");\n    const p = { ...url.pathname.match(m.qolip).groups };\n    const tana = [\"POST\", \"PUT\", \"PATCH\"].includes(sorov.method) ? await tanaOqi(sorov) : undefined;\n    const r = await m.f({ p, tana, q: url.searchParams });\n    return Array.isArray(r) &amp;&amp; typeof r[0] === \"number\" ? r : [200, r];\n  }\n\n  const server = createServer(async (sorov, javob) =&gt; {\n    let holat, natija;\n    try {\n      [holat, natija] = await bajar(sorov);\n    } catch (x) {\n      if (!(x instanceof HttpXato)) console.log(\"[jurnal]\", x.message);\n      holat = x.holat ?? 500;\n      natija = { xato: x.holat ? x.message : \"Ichki xato\" };\n    }\n    javob.writeHead(holat, { \"Content-Type\": \"application/json; charset=utf-8\" });\n    javob.end(JSON.stringify(natija));\n  });\n\n  return {\n    get: qosh(\"GET\"),\n    post: qosh(\"POST\"),\n    delete: qosh(\"DELETE\"),\n    tingla: (port) =&gt; new Promise((hal) =&gt; server.listen(port, () =&gt; hal({ port: server.address().port, yop: () =&gt; server.close() }))),\n  };\n}</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { ilova, HttpXato } <span class=\"k\">from</span> <span class=\"s\">\"./mini.mjs\"</span>;\n\n<span class=\"k\">const</span> app = ilova();\n<span class=\"k\">const</span> kitoblar = <span class=\"k\">new</span> <span class=\"t\">Map</span>([[1, { id: 1, nom: <span class=\"s\">\"Sarob\"</span> }]]);\n\napp.<span class=\"k\">get</span>(<span class=\"s\">\"/kitoblar\"</span>, () =&gt; [...kitoblar.values()]);\napp.<span class=\"k\">get</span>(<span class=\"s\">\"/kitoblar/:id\"</span>, ({ p }) =&gt; {\n  <span class=\"k\">const</span> k = kitoblar.<span class=\"k\">get</span>(<span class=\"t\">Number</span>(p.id));\n  <span class=\"k\">if</span> (!k) <span class=\"k\">throw</span> <span class=\"k\">new</span> HttpXato(404, <span class=\"s\">\"Kitob topilmadi\"</span>);\n  <span class=\"k\">return</span> k;\n});\napp.post(<span class=\"s\">\"/kitoblar\"</span>, ({ tana }) =&gt; {\n  <span class=\"k\">const</span> nom = <span class=\"k\">typeof</span> tana?.nom === <span class=\"s\">\"string\"</span> ? tana.nom.trim() : <span class=\"s\">\"\"</span>;\n  <span class=\"k\">if</span> (!nom || nom.length &gt; 100) <span class=\"k\">throw</span> <span class=\"k\">new</span> HttpXato(422, <span class=\"s\">\"nom: 1–100 belgi\"</span>);\n  <span class=\"k\">const</span> k = { id: kitoblar.size + 1, nom };\n  kitoblar.<span class=\"k\">set</span>(k.id, k);\n  <span class=\"k\">return</span> [201, k];\n});\napp.<span class=\"k\">get</span>(<span class=\"s\">\"/qulash\"</span>, () =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"baza paroli: 12345\"</span>);\n});\n\n<span class=\"k\">const</span> { port, yop } = <span class=\"k\">await</span> app.tingla(0);\n<span class=\"k\">async</span> <span class=\"k\">function</span> sina(yol, tana, xom) {\n  <span class=\"k\">const</span> j = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">`http://127.0.0.1:${port}${yol}`</span>, tana !== <span class=\"k\">undefined</span> ? { method: <span class=\"s\">\"POST\"</span>, body: xom ? tana : <span class=\"t\">JSON</span>.stringify(tana) } : {});\n  <span class=\"t\">console</span>.log(j.status, <span class=\"k\">await</span> j.text());\n}\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>, { nom: <span class=\"s\">\" Kecha va kunduz \"</span> });\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>, { nom: 5 });\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>, <span class=\"s\">\"{buzuq\"</span>, <span class=\"k\">true</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>, <span class=\"s\">\"x\"</span>.repeat(200_000), <span class=\"k\">true</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar/2\"</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar/99\"</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/yoq\"</span>);\n<span class=\"k\">await</span> sina(<span class=\"s\">\"/qulash\"</span>);\nyop();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> { ilova, HttpXato } <span class=\"k\">from</span> <span class=\"s\">\"./mini.mjs\"</span>;</code></td><td><code>mini.mjs</code> — quyidagi fayl. Express'dagi <code>app.get</code> kabi ishlaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">if</span> (!k) <span class=\"k\">throw</span> <span class=\"k\">new</span> HttpXato(404, <span class=\"s\">\"Kitob topilmadi\"</span>);</code></td><td>Kutilgan xato — o'z klassimiz bilan.</td></tr><tr><td>13</td><td><code><span class=\"k\">const</span> nom = <span class=\"k\">typeof</span> tana?.nom === <span class=\"s\">\"string\"</span> ? tana.nom.trim() : <span class=\"s\">\"\"</span>;</code></td><td>Kelgan ma'lumotga <b>ishonmaymiz</b>: turi ham, uzunligi ham tekshiriladi.</td></tr><tr><td>32</td><td><code><span class=\"k\">await</span> sina(<span class=\"s\">\"/kitoblar\"</span>, <span class=\"s\">\"x\"</span>.repeat(200_000), <span class=\"k\">true</span>);</code></td><td>Juda katta tana — 413: xotirani to'ldirishga yo'l yo'q.</td></tr><tr><td>36</td><td><code><span class=\"k\">await</span> sina(<span class=\"s\">\"/qulash\"</span>);</code></td><td>Kutilmagan xato: foydalanuvchiga tafsilot <b>chiqmadi</b> (parol sizib ketmadi), jurnalga yozildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 [{\"id\":1,\"nom\":\"Sarob\"}]\n201 {\"id\":2,\"nom\":\"Kecha va kunduz\"}\n422 {\"xato\":\"nom: 1–100 belgi\"}\n400 {\"xato\":\"JSON buzuq\"}\n413 {\"xato\":\"Tana juda katta\"}\n200 {\"id\":2,\"nom\":\"Kecha va kunduz\"}\n404 {\"xato\":\"Kitob topilmadi\"}\n404 {\"xato\":\"Yo'l topilmadi\"}\n[jurnal] baza paroli: 12345\n500 {\"xato\":\"Ichki xato\"}</pre></details>\n<table><thead><tr><th>Ish</th><th>Bizda</th><th>Express</th><th>FastAPI</th></tr></thead><tbody><tr><td>Marshrut</td><td><code>app.get(yol, f)</code></td><td><code>app.get(yol, (req, res))</code></td><td><code>@app.get(yol)</code></td></tr><tr><td>JSON tana</td><td><code>tanaOqi</code></td><td><code>express.json()</code></td><td>Pydantic model</td></tr><tr><td>Tekshiruv</td><td>qo'lda</td><td>zod/joi</td><td>avtomatik (422)</td></tr><tr><td>Hujjat</td><td>yo'q</td><td>qo'shimcha</td><td>avtomatik <code>/docs</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Express o'rnatish: <code>npm install express</code>. Kitobdagi MongoDB misollari uchun alohida MongoDB server kerak; bu kursda baza FastAPI qismida (SQLite/PostgreSQL) o'rganiladi. Express va MongoDB bu darsda <b>bajarib tekshirilmagan</b> — faqat taqqoslash uchun.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>createServer((sorov, javob) =&gt; ...)</code>; <code>javob.end</code> shart.</li><li>Marshrut — regex + metod; tana — oqim, hajmi cheklangan.</li><li>Kutilgan xato 4xx, kutilmagani 500 tafsilotsiz.</li><li>Freymvork shu ishlarni tayyor beradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Server yaratuvchi funksiya (node:http)?"
+  },
+  {
+   "q": "Javobni tugatuvchi metod?"
+  },
+  {
+   "q": "Tana juda katta bo'lsa holat kodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>end()</code> chaqirilmasa?",
+   "options": [
+    "Mijoz kutib qoladi",
+    "Bo'sh javob",
+    "Xato",
+    "Server yopiladi"
+   ]
+  },
+  {
+   "q": "500 da nima yuboriladi?",
+   "options": [
+    "Parol",
+    "To'liq xato",
+    "Stack trace",
+    "Umumiy xabar"
+   ]
+  },
+  {
+   "q": "Yo'l bor, metod yo'q?",
+   "options": [
+    "500",
+    "404",
+    "405",
+    "400"
+   ]
+  },
+  {
+   "q": "Tana qanday keladi?",
+   "options": [
+    "Oqim bo'laklarida",
+    "Cookie'da",
+    "Faylda",
+    "Bir satrda"
+   ]
+  },
+  {
+   "q": "Hajm chegarasi nega?",
+   "options": [
+    "Tezlik",
+    "Xotira to'lmasin",
+    "Majburiy",
+    "Chiroyli"
+   ]
+  },
+  {
+   "q": "Port 0?",
+   "options": [
+    "Yopiq",
+    "Bo'sh portni tizim tanlaydi",
+    "80",
+    "Xato"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "7.15",
+ "topic": 7,
+ "title": "Obyekt kalitlari: Object.keys",
+ "html": "<div class=\"theory\"><p><code>Object.keys(obj)</code> — kalitlar massivi, <code>Object.values(obj)</code> — qiymatlar massivi. Obyektdagi elementlar sonini bilish: <code>Object.keys(obj).length</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kalitlar va qiymatlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>};\nconsole.log(Object.keys(obj));          <span class=\"c\">// ['a', 'b', 'c']</span>\nconsole.log(Object.values(obj));        <span class=\"c\">// [1, 2, 3]</span>\nconsole.log(Object.keys(obj).length);   <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3};\\nconsole.log(Object.keys(obj));          // [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]\\nconsole.log(Object.values(obj));        // [1, 2, 3]\\nconsole.log(Object.keys(obj).length);   // 3&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>{a: 1, b: 2, c: 3}</code> obyektining kalitlarini massiv sifatida oling va ularni <code>'-'</code> bilan birlashtiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>};\nconsole.log(Object.keys(obj).join(<span class=\"s\">'-'</span>));  <span class=\"c\">// 'a-b-c'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3};\\nconsole.log(Object.keys(obj).join(&#x27;-&#x27;));  // &#x27;a-b-c&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>Object.keys({a: 1, b: 2})</code>?",
+   "options": [
+    "<code>[1, 2]</code>",
+    "<code>{a, b}</code>",
+    "<code>'ab'</code>",
+    "<code>['a', 'b']</code>"
+   ]
+  },
+  {
+   "q": "<code>Object.values({a: 1, b: 2})</code>?",
+   "options": [
+    "<code>[1, 2]</code>",
+    "<code>{1, 2}</code>",
+    "<code>['a', 'b']</code>",
+    "3"
+   ]
+  },
+  {
+   "q": "Obyektdagi elementlar sonini bilish?",
+   "options": [
+    "<code>Object.length(obj)</code>",
+    "<code>Object.keys(obj).length</code>",
+    "<code>obj.length</code>",
+    "<code>obj.size</code>"
+   ]
+  },
+  {
+   "q": "<code>Object.keys({a: 1, b: 2, c: 3}).join('-')</code>?",
+   "options": [
+    "<code>'1-2-3'</code>",
+    "<code>'abc'</code>",
+    "<code>'a-b-c'</code>",
+    "<code>['a-b-c']</code>"
+   ]
+  },
+  {
+   "q": "<code>({a: 1}).length</code>?",
+   "options": [
+    "Xato",
+    "<code>undefined</code>",
+    "0",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 199
+}

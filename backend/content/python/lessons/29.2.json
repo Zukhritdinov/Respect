@@ -1,0 +1,74 @@
+{
+ "id": "29.2",
+ "topic": 29,
+ "title": "Vaqt mintaqalari, regulyar ifodalar va sqlite3",
+ "html": "<h2>Vaqt va mintaqa</h2>\n<p>18.1 da sana bilan ishladik. Turli mamlakatdagi odamlar uchun qoida: <b>saqlash — UTC'da, ko'rsatish — mahalliy vaqtda</b>.</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timedelta, timezone\n\nutc = datetime(2026, 1, 5, 9, 30, tzinfo=timezone.utc)\ntoshkent = timezone(timedelta(hours=5), <span class=\"s\">\"Toshkent\"</span>)\nmahalliy = utc.astimezone(toshkent)\n<span class=\"t\">print</span>(utc.isoformat(), <span class=\"s\">\"|\"</span>, mahalliy.strftime(<span class=\"s\">\"%d.%m.%Y %H:%M %Z\"</span>))\n<span class=\"t\">print</span>(utc == mahalliy, datetime.fromisoformat(<span class=\"s\">\"2026-01-05T14:30:00+05:00\"</span>) == utc)\n<span class=\"k\">try</span>:\n    datetime(2026, 1, 5) &lt; utc\n<span class=\"k\">except</span> <span class=\"t\">TypeError</span> <span class=\"k\">as</span> x:\n    <span class=\"t\">print</span>(x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>utc = datetime(2026, 1, 5, 9, 30, tzinfo=timezone.utc)</code></td><td>Mintaqali vaqt. Hozirgisi: <code>datetime.now(timezone.utc)</code>.</td></tr><tr><td>4</td><td><code>toshkent = timezone(timedelta(hours=5), <span class=\"s\">\"Toshkent\"</span>)</code></td><td>O'zbekiston UTC+5. Yozgi vaqti bor mamlakatlar uchun <code>zoneinfo.ZoneInfo(\"Europe/London\")</code>.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(utc == mahalliy, datetime.fromisoformat(<span class=\"s\">\"2026-01-05T14:30:00+05:00\"</span>) == utc)</code></td><td>Bitta lahza, ikki ko'rinish — teng.</td></tr><tr><td>9</td><td><code>datetime(2026, 1, 5) &lt; utc</code></td><td>Mintaqasiz va mintaqali vaqtni solishtirib bo'lmaydi: Python taxmin qilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2026-01-05T09:30:00+00:00 | 05.01.2026 14:30 Toshkent\nTrue True\ncan't compare offset-naive and offset-aware datetimes</pre></details>\n<h2>Regulyar ifodalar — re</h2>\n<p>Matndan <b>qolip</b> bo'yicha qidirish: telefon, email, sana. Qolip satrini <code>r\"...\"</code> bilan yozing (<code>\\d</code> buzilmasin).</p>\n<table><thead><tr><th>Belgi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>\\d</code>, <code>\\w</code>, <code>\\s</code></td><td>Raqam; harf/raqam/_; bo'sh joy</td></tr><tr><td><code>.</code></td><td>Istalgan bitta belgi</td></tr><tr><td><code>+</code>, <code>*</code>, <code>?</code>, <code>{2,4}</code></td><td>1+; 0+; 0 yoki 1; 2 dan 4 gacha</td></tr><tr><td><code>[a-z]</code>, <code>[^0-9]</code></td><td>Shulardan biri; shulardan boshqa</td></tr><tr><td><code>^</code>, <code>$</code>, <code>\\b</code></td><td>Boshi, oxiri, so'z chegarasi</td></tr><tr><td><code>( )</code>, <code>(?P&lt;nom&gt; )</code></td><td>Guruh, nomli guruh</td></tr><tr><td><code>a|b</code></td><td>Yoki</td></tr></tbody></table>\n<pre><span class=\"k\">import</span> re\n\nmatn = <span class=\"s\">\"Ali: +998 90 123-45-67, Lola: +998 93 765-43-21. Sana 05.01.2026\"</span>\n<span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"\\+998 \\d{2} [\\d-]{9}\"</span>, matn))\nm = re.search(<span class=\"s\">r\"(?P&lt;kun&gt;\\d{2})\\.(?P&lt;oy&gt;\\d{2})\\.(?P&lt;yil&gt;\\d{4})\"</span>, matn)\n<span class=\"t\">print</span>(m[<span class=\"s\">\"yil\"</span>], m.groups(), m.start() &gt; 0)\n<span class=\"t\">print</span>(re.sub(<span class=\"s\">r\"\\d{3}-\\d{2}-\\d{2}\"</span>, <span class=\"s\">\"***-**-**\"</span>, matn)[:30])\n<span class=\"t\">print</span>(re.split(<span class=\"s\">r\"[,;\\s]+\"</span>, <span class=\"s\">\"olma, nok;uzum  anor\"</span>))\n<span class=\"t\">print</span>([<span class=\"t\">bool</span>(re.fullmatch(<span class=\"s\">r\"[a-z_]\\w{2,15}\"</span>, s)) <span class=\"k\">for</span> s <span class=\"k\">in</span> [<span class=\"s\">\"ali_99\"</span>, <span class=\"s\">\"9ali\"</span>, <span class=\"s\">\"al\"</span>]])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"\\+998 \\d{2} [\\d-]{9}\"</span>, matn))</code></td><td><code>findall</code> — hamma mos bo'laklar. <code>\\+</code> — haqiqiy plyus belgisi.</td></tr><tr><td>5</td><td><code>m = re.search(<span class=\"s\">r\"(?P&lt;kun&gt;\\d{2})\\.(?P&lt;oy&gt;\\d{2})\\.(?P&lt;yil&gt;\\d{4})\"</span>, matn)</code></td><td><code>search</code> — birinchisi (yoki <code>None</code>). Guruhlarga nom berdik.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(re.sub(<span class=\"s\">r\"\\d{3}-\\d{2}-\\d{2}\"</span>, <span class=\"s\">\"***-**-**\"</span>, matn)[:30])</code></td><td><code>sub</code> — almashtirish: raqamlarni yashirish.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(re.split(<span class=\"s\">r\"[,;\\s]+\"</span>, <span class=\"s\">\"olma, nok;uzum  anor\"</span>))</code></td><td>Bir nechta ajratuvchi bilan bo'lish — <code>str.split</code> qila olmaydi.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>([<span class=\"t\">bool</span>(re.fullmatch(<span class=\"s\">r\"[a-z_]\\w{2,15}\"</span>, s)) <span class=\"k\">for</span> s <span class=\"k\">in</span> [<span class=\"s\">\"ali_99\"</span>, <span class=\"s\">\"9ali\"</span>, <span class=\"s\">\"al\"</span>]])</code></td><td><code>fullmatch</code> — <b>butun</b> matn qolipga mosmi: tekshiruv uchun shuni ishlating.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['+998 90 123-45-67', '+998 93 765-43-21']\n2026 ('05', '01', '2026') True\nAli: +998 90 ***-**-**, Lola: \n['olma', 'nok', 'uzum', 'anor']\n[True, False, False]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ikki nuqta: <code>.*</code> <b>ochko'z</b> — iloji boricha ko'p oladi; <code>.*?</code> — kam oladi. Va email/HTML'ni regulyar ifoda bilan to'liq tekshirib bo'lmaydi — oddiy qolip + tasdiqlash xati yetadi.</div>\n<pre><span class=\"k\">import</span> re\n\nhtml = <span class=\"s\">\"&lt;b&gt;bir&lt;/b&gt; va &lt;b&gt;ikki&lt;/b&gt;\"</span>\n<span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"&lt;b&gt;(.*)&lt;/b&gt;\"</span>, html))\n<span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"&lt;b&gt;(.*?)&lt;/b&gt;\"</span>, html))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"&lt;b&gt;(.*)&lt;/b&gt;\"</span>, html))</code></td><td>Ochko'z: birinchi <code>&lt;b&gt;</code> dan <b>oxirgi</b> <code>&lt;/b&gt;</code> gacha oldi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"&lt;b&gt;(.*?)&lt;/b&gt;\"</span>, html))</code></td><td><code>?</code> bilan — eng qisqa mos kelgani.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['bir&lt;/b&gt; va &lt;b&gt;ikki']\n['bir', 'ikki']</pre></details>\n<h2>sqlite3 — baza bitta faylda</h2>\n<pre><span class=\"k\">import</span> sqlite3\n<span class=\"k\">from</span> contextlib <span class=\"k\">import</span> closing\n\n<span class=\"k\">with</span> closing(sqlite3.connect(<span class=\"s\">\":memory:\"</span>)) <span class=\"k\">as</span> baza, baza:\n    baza.execute(<span class=\"s\">\"CREATE TABLE kitob (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, narx INTEGER)\"</span>)\n    baza.executemany(<span class=\"s\">\"INSERT INTO kitob (nom, narx) VALUES (?, ?)\"</span>, [(<span class=\"s\">\"Sarob\"</span>, 45000), (<span class=\"s\">\"Kecha va kunduz\"</span>, 60000)])\n    izlash = <span class=\"s\">\"' OR 1=1 --\"</span>\n    <span class=\"t\">print</span>(baza.execute(<span class=\"s\">\"SELECT * FROM kitob WHERE nom = ?\"</span>, (izlash,)).fetchall())\n    <span class=\"k\">for</span> nom, narx <span class=\"k\">in</span> baza.execute(<span class=\"s\">\"SELECT nom, narx FROM kitob WHERE narx &gt; ? ORDER BY narx\"</span>, (50000,)):\n        <span class=\"t\">print</span>(nom, narx)\n    <span class=\"t\">print</span>(baza.execute(<span class=\"s\">\"SELECT COUNT(*), AVG(narx) FROM kitob\"</span>).fetchone())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">with</span> closing(sqlite3.connect(<span class=\"s\">\":memory:\"</span>)) <span class=\"k\">as</span> baza, baza:</code></td><td><code>:memory:</code> — xotirada; fayl nomi yozsangiz, diskda saqlanadi. <code>closing</code> yopadi, ikkinchi <code>baza</code> — tranzaksiya.</td></tr><tr><td>6</td><td><code>baza.executemany(<span class=\"s\">\"INSERT INTO kitob (nom, narx) VALUES (?, ?)\"</span>, [(<span class=\"s\">\"Sarob\"</span>, 45000), (<span class=\"s\">\"Kecha va kunduz\"</span>, 60000)])</code></td><td>Qiymatlar <b><code>?</code></b> orqali beriladi. f-string bilan <b>hech qachon</b> yozmang!</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(baza.execute(<span class=\"s\">\"SELECT * FROM kitob WHERE nom = ?\"</span>, (izlash,)).fetchall())</code></td><td>Hujum urinishi oddiy matn deb qabul qilindi — SQL in'eksiyasidan himoya.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[]\nKecha va kunduz 60000\n(2, 52500.0)</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Vaqtni UTC'da saqlang, mahalliyda ko'rsating.</li><li><code>re</code>: <code>search</code>, <code>findall</code>, <code>sub</code>, <code>split</code>, <code>fullmatch</code>; <code>r\"\"</code>; <code>.*?</code> — kam oladi.</li><li><code>sqlite3</code> — baza bitta faylda; qiymatlar faqat <code>?</code> bilan.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> re\n<span class=\"t\">print</span>(re.findall(<span class=\"s\">r\"\\d+\"</span>, <span class=\"s\">\"a1b22\"</span>))</pre>"
+  },
+  {
+   "q": "Butun matnni qolipga tekshiruvchi <code>re</code> funksiyasi?"
+  },
+  {
+   "q": "SQL'da qiymat o'rniga qo'yiladigan belgi (sqlite3)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Vaqtni bazada qanday saqlash kerak?",
+   "options": [
+    "UTC'da",
+    "Matn bilan",
+    "Mahalliy",
+    "Mintaqasiz"
+   ]
+  },
+  {
+   "q": "<code>re.search</code> topa olmasa?",
+   "options": [
+    "Xato",
+    "[]",
+    "\"\"",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>.*</code> va <code>.*?</code> farqi?",
+   "options": [
+    "Ochko'z va kam oluvchi",
+    "Birinchisi tez",
+    "Farqi yo'q",
+    "Ikkinchisi xato"
+   ]
+  },
+  {
+   "q": "Nega <code>r\"\\d\"</code>?",
+   "options": [
+    "Teskari chiziq buzilmasin",
+    "Regex majburiy",
+    "Rang uchun",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "SQL'ga foydalanuvchi matni?",
+   "options": [
+    "? parametri bilan",
+    "+ bilan",
+    "format()",
+    "f-string"
+   ]
+  },
+  {
+   "q": "Mintaqali va mintaqasiz vaqtni solishtirish?",
+   "options": [
+    "True",
+    "0",
+    "False",
+    "TypeError"
+   ]
+  }
+ ]
+}

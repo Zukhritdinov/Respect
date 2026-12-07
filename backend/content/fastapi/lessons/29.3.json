@@ -1,0 +1,62 @@
+{
+ "id": "29.3",
+ "topic": 29,
+ "title": "Birlashtirilgan natijani qayta tekshirish va mavzu xulosasi",
+ "html": "<p><code>model_copy(update=...)</code> da yashirin tuzoq bor: u <b>tekshiruv o'tkazmaydi</b>. Lug'atda nima bo'lsa, shuni modelga yozib qo'yadi. Yangilash modelida maydon <code>None</code> ga ruxsat bergani uchun, mijoz majburiy maydonga <code>null</code> yuborsa, yozuv buzilib qoladi:</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, ValidationError\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> KitobYangilash(BaseModel):\n    nom: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\neski = Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000)\nozgarish = KitobYangilash.model_validate({<span class=\"s\">\"nom\"</span>: <span class=\"k\">None</span>})\n\nbuzuq = eski.model_copy(update=ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))\n<span class=\"t\">print</span>(buzuq)\n\n<span class=\"k\">try</span>:\n    Kitob.model_validate(eski.model_dump() | ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e.errors()[0][<span class=\"s\">\"type\"</span>], e.errors()[0][<span class=\"s\">\"loc\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>nom: <span class=\"t\">str</span></code></td><td>Asosiy modelda <code>nom</code> — majburiy matn, <code>None</code> bo'lishi mumkin emas.</td></tr><tr><td>15</td><td><code>ozgarish = KitobYangilash.model_validate({<span class=\"s\">\"nom\"</span>: <span class=\"k\">None</span>})</code></td><td>Mijoz <code>nom</code> ga <code>null</code> yubordi. Yangilash modeli buni qabul qiladi, chunki u yerda <code>nom: str | None</code>.</td></tr><tr><td>17</td><td><code>buzuq = eski.model_copy(update=ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>model_copy</code> tekshirmaydi — <code>nom=None</code> bo'lgan \"imkonsiz\" kitob paydo bo'ldi.</td></tr><tr><td>21</td><td><code>Kitob.model_validate(eski.model_dump() | ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td>To'g'ri yo'l: eski lug'atni yangilari bilan birlashtirib (<code>|</code>), natijani <b>asosiy model</b> orqali qayta tekshirish. Endi xato ushlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">nom=None narx=70000\nstring_type ('nom',)</pre></details>\n<p>Endpoint'da buni 422 sifatida qaytarish qulay: birlashtirilgan natija asosiy modelga mos kelmasa, mijozga nima noto'g'ri ekanini aytamiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, ValidationError\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> KitobYangilash(BaseModel):\n    nom: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\nbaza = {<span class=\"s\">\"k1\"</span>: Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000)}\n\n\n@app.patch(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> yangila(kid: <span class=\"t\">str</span>, ozgarish: KitobYangilash):\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> baza:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    birlashgan = baza[kid].model_dump() | ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>)\n    <span class=\"k\">try</span>:\n        baza[kid] = Kitob.model_validate(birlashgan)\n    <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n        <span class=\"k\">raise</span> HTTPException(status_code=422, detail=e.errors(include_url=<span class=\"k\">False</span>))\n    <span class=\"k\">return</span> baza[kid]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>24</td><td><code>birlashgan = baza[kid].model_dump() | ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>)</code></td><td>Eski qiymatlar ustiga yuborilganlarini yozamiz: <code>|</code> operatori lug'atlarni birlashtiradi, o'ngdagisi ustun.</td></tr><tr><td>26</td><td><code>baza[kid] = Kitob.model_validate(birlashgan)</code></td><td>Natija asosiy model orqali o'tadi — barcha qoidalar (majburiylik, <code>Field</code> cheklovlari) qayta tekshiriladi.</td></tr><tr><td>28</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=422, detail=e.errors(include_url=<span class=\"k\">False</span>))</code></td><td>Xato bo'lsa — 422 va Pydantic xatolari ro'yxati. <code>include_url=False</code> hujjat havolalarini olib tashlaydi. <code>loc</code> da <code>body</code> yo'q: bu xatoni FastAPI emas, o'zimiz tekshirib topdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PATCH /kitoblar/k1\n  body: {\"narx\": 65000}\n← 200\n{\"nom\": \"Sarob\", \"narx\": 65000}\n\n→ PATCH /kitoblar/k1\n  body: {\"nom\": null}\n← 422\n{\"detail\": [{\"type\": \"string_type\", \"loc\": [\"nom\"], \"msg\": \"Input should be a valid string\", \"input\": null}]}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ma'lumotlar bazasi bilan ishlaganda (42-mavzu, SQLModel) xuddi shu g'oya ishlatiladi: <code>ozgarish.model_dump(exclude_unset=True)</code> ni olib, bazadagi obyektga <code>sqlmodel_update()</code> bilan yoziladi.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Vazifa</th><th>Yozilishi</th></tr></thead><tbody><tr><td>To'liq almashtirish</td><td><code>@app.put(...)</code>, asosiy model</td></tr><tr><td>Qisman yangilash modeli</td><td>barcha maydonlar <code>X | None = None</code></td></tr><tr><td>Faqat yuborilganlar</td><td><code>ozgarish.model_dump(exclude_unset=True)</code></td></tr><tr><td>Tez birlashtirish (tekshiruvsiz)</td><td><code>eski.model_copy(update=...)</code></td></tr><tr><td>Xavfsiz birlashtirish</td><td><code>Model.model_validate(eski.model_dump() | yangi)</code></td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>model_copy(update=...)</code> tekshiruv o'tkazmaydi — buzuq yozuv paydo bo'lishi mumkin.</li><li>Xavfsiz yo'l: lug'atlarni birlashtirib, asosiy model bilan <code>model_validate</code> qilish.</li><li>Keyingi mavzu: bog'liqliklar (<code>Depends</code>) — takrorlanuvchi kodni bir joyga yig'ish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>model_copy(update=...)</code> qiymatlarni tekshiradimi? (ha/yo'q)"
+  },
+  {
+   "q": "Ikki lug'atni birlashtiradigan operator (Python 3.9+)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>model_copy(update={\"nom\": None})</code> majburiy <code>nom: str</code> bo'lgan modelda?",
+   "options": [
+    "ValidationError",
+    "Xatosiz bajariladi, model buziladi",
+    "nom o'zgarmaydi",
+    "422"
+   ]
+  },
+  {
+   "q": "Birlashtirilgan natijani tekshirishning to'g'ri usuli?",
+   "options": [
+    "<code>Model.model_validate(eski | yangi)</code>",
+    "<code>exclude_none</code>",
+    "<code>model_copy</code>",
+    "Tekshirish shart emas"
+   ]
+  },
+  {
+   "q": "<code>{\"a\": 1, \"b\": 2} | {\"b\": 3}</code> natijasi?",
+   "options": [
+    "{'b': 3}",
+    "{'a': 1, 'b': 2}",
+    "Xato",
+    "{'a': 1, 'b': 3}"
+   ]
+  },
+  {
+   "q": "<code>e.errors(include_url=False)</code> nima qiladi?",
+   "options": [
+    "URL'ni tekshiradi",
+    "Faqat birinchisini",
+    "Xatolardan hujjat havolasini olib tashlaydi",
+    "Xatolarni yashiradi"
+   ]
+  },
+  {
+   "q": "Nega yangilash modelida <code>nom: str | None</code>?",
+   "options": [
+    "Tezlik uchun",
+    "Pydantic talabi",
+    "Mijoz nomni yubormasligi mumkin",
+    "Nom har doim None"
+   ]
+  }
+ ]
+}

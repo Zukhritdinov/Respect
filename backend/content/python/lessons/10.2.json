@@ -1,0 +1,86 @@
+{
+ "id": "10.2",
+ "topic": 10,
+ "title": "Set amallari va frozenset",
+ "html": "<p>Set'lar matematikadagi to'plamlar kabi. Ikki to'garakni solishtiramiz:</p>\n<table><thead><tr><th>Amal</th><th>Belgi</th><th>Metod</th><th>Ma'nosi</th></tr></thead><tbody><tr><td>Birlashma</td><td><code>a | b</code></td><td><code>a.union(b)</code></td><td>Birida bo'lsa ham</td></tr><tr><td>Kesishma</td><td><code>a &amp; b</code></td><td><code>a.intersection(b)</code></td><td>Ikkalasida ham</td></tr><tr><td>Ayirma</td><td><code>a - b</code></td><td><code>a.difference(b)</code></td><td><code>a</code> da bor, <code>b</code> da yo'q</td></tr><tr><td>Simmetrik ayirma</td><td><code>a ^ b</code></td><td><code>a.symmetric_difference(b)</code></td><td>Faqat bittasida</td></tr></tbody></table>\n<pre>futbol = {<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Bek\"</span>, <span class=\"s\">\"Lola\"</span>}\nshaxmat = {<span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"Zara\"</span>}\n<span class=\"t\">print</span>(<span class=\"s\">\"hammasi:\"</span>, <span class=\"t\">sorted</span>(futbol | shaxmat))\n<span class=\"t\">print</span>(<span class=\"s\">\"ikkalasiga ham:\"</span>, futbol &amp; shaxmat)\n<span class=\"t\">print</span>(<span class=\"s\">\"faqat futbolga:\"</span>, <span class=\"t\">sorted</span>(futbol - shaxmat))\n<span class=\"t\">print</span>(<span class=\"s\">\"faqat bittasiga:\"</span>, <span class=\"t\">sorted</span>(futbol ^ shaxmat))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(futbol.union([<span class=\"s\">\"Umid\"</span>])), <span class=\"t\">len</span>(futbol))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"hammasi:\"</span>, <span class=\"t\">sorted</span>(futbol | shaxmat))</code></td><td>Lola ikkalasida ham bor, lekin natijada bir marta.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"faqat futbolga:\"</span>, <span class=\"t\">sorted</span>(futbol - shaxmat))</code></td><td>Ayirmada tartib muhim: <code>shaxmat - futbol</code> boshqa natija beradi.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(futbol.union([<span class=\"s\">\"Umid\"</span>])), <span class=\"t\">len</span>(futbol))</code></td><td><b>Metod</b> ro'yxatni ham qabul qiladi; <code>futbol | [\"Umid\"]</code> esa xato bergan bo'lardi. Amallar yangi to'plam qaytaradi, <code>futbol</code> o'zgarmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hammasi: ['Ali', 'Bek', 'Lola', 'Zara']\nikkalasiga ham: {'Lola'}\nfaqat futbolga: ['Ali', 'Bek']\nfaqat bittasiga: ['Ali', 'Bek', 'Zara']\n['Ali', 'Bek', 'Lola', 'Umid'] 3</pre></details>\n<h2>Joyida o'zgartirish va solishtirish</h2>\n<pre>bilimlar = {<span class=\"s\">\"python\"</span>, <span class=\"s\">\"git\"</span>}\nbilimlar |= {<span class=\"s\">\"sql\"</span>}\nbilimlar -= {<span class=\"s\">\"git\"</span>}\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(bilimlar))\nkerakli = {<span class=\"s\">\"python\"</span>, <span class=\"s\">\"sql\"</span>}\n<span class=\"t\">print</span>(kerakli &lt;= bilimlar, kerakli &lt; bilimlar, bilimlar &gt;= {<span class=\"s\">\"sql\"</span>})\n<span class=\"t\">print</span>({<span class=\"s\">\"java\"</span>}.isdisjoint(bilimlar), {1, 2} == {2, 1})\nyetishmaydi = {<span class=\"s\">\"python\"</span>, <span class=\"s\">\"docker\"</span>, <span class=\"s\">\"git\"</span>} - bilimlar\n<span class=\"t\">print</span>(<span class=\"s\">\"o'rganish kerak:\"</span>, <span class=\"t\">sorted</span>(yetishmaydi))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>bilimlar |= {<span class=\"s\">\"sql\"</span>}</code></td><td><code>|=</code> — joyida qo'shish, <code>-=</code> — joyida ayirish.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(kerakli &lt;= bilimlar, kerakli &lt; bilimlar, bilimlar &gt;= {<span class=\"s\">\"sql\"</span>})</code></td><td><code>&lt;=</code> — qism to'plammi (hammasi bormi)? <code>&lt;</code> — <b>qat'iy</b> qism to'plam: teng bo'lsa <code>False</code>.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>({<span class=\"s\">\"java\"</span>}.isdisjoint(bilimlar), {1, 2} == {2, 1})</code></td><td><code>isdisjoint</code> — umumiy elementi yo'qmi? Tenglikda tartib ahamiyatsiz.</td></tr><tr><td>8</td><td><code>yetishmaydi = {<span class=\"s\">\"python\"</span>, <span class=\"s\">\"docker\"</span>, <span class=\"s\">\"git\"</span>} - bilimlar</code></td><td>Vakansiyaga nima yetishmaydi? Bitta ayirish bilan javob.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['python', 'sql']\nTrue False True\nTrue True\no'rganish kerak: ['docker', 'git']</pre></details>\n<h2>Set'ga nimani solsa bo'ladi?</h2>\n<p>Faqat <b>o'zgarmas</b> (xeshlanadigan) qiymatlarni: son, matn, tuple. Ro'yxat yoki boshqa set'ni solib bo'lmaydi:</p>\n<pre>nuqtalar = {(0, 0), (1, 2), (0, 0)}\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(nuqtalar))\nguruhlar = {<span class=\"t\">frozenset</span>({1, 2}), <span class=\"t\">frozenset</span>({2, 1})}\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(guruhlar))\n<span class=\"t\">print</span>({[1, 2]})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>nuqtalar = {(0, 0), (1, 2), (0, 0)}</code></td><td>Tuple o'zgarmas — bemalol.</td></tr><tr><td>3</td><td><code>guruhlar = {<span class=\"t\">frozenset</span>({1, 2}), <span class=\"t\">frozenset</span>({2, 1})}</code></td><td><code>frozenset</code> — o'zgarmas set. Ikkalasi teng bo'lgani uchun bittasi qoldi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>({[1, 2]})</code></td><td>Ro'yxat o'zgaruvchan: u set ichida turganda o'zgarib qolsa, to'plam buzilardi. Shuning uchun <code>TypeError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n1\nTraceback (most recent call last):\n  ...\nTypeError: cannot use 'list' as a set element (unhashable type: 'list')</pre></details>\n<h2>frozenset</h2>\n<pre>dam_kunlari = <span class=\"t\">frozenset</span>({6, 7})\n<span class=\"t\">print</span>(7 <span class=\"k\">in</span> dam_kunlari, <span class=\"t\">sorted</span>(dam_kunlari | {1}))\ndam_kunlari.add(5)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>dam_kunlari = <span class=\"t\">frozenset</span>({6, 7})</code></td><td>list ↔ tuple qanday bo'lsa, set ↔ frozenset ham shunday.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(7 <span class=\"k\">in</span> dam_kunlari, <span class=\"t\">sorted</span>(dam_kunlari | {1}))</code></td><td>Tekshirish va amallar ishlaydi — ular yangi to'plam beradi.</td></tr><tr><td>3</td><td><code>dam_kunlari.add(5)</code></td><td>O'zgartiruvchi metodlar esa yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True [1, 6, 7]\nTraceback (most recent call last):\n  ...\nAttributeError: 'frozenset' object has no attribute 'add'</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>|</code> birlashma, <code>&amp;</code> kesishma, <code>-</code> ayirma, <code>^</code> faqat bittasida.</li><li><code>&lt;=</code> — qism to'plam; <code>isdisjoint</code> — umumiysi yo'q.</li><li>Elementlar o'zgarmas bo'lishi shart.</li><li><code>frozenset</code> — o'zgarmas set.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print({1, 2, 3} &amp; {2, 3, 4})</code>"
+  },
+  {
+   "q": "Natija nima? <code>print({1, 2, 3} - {2, 3, 4})</code>"
+  },
+  {
+   "q": "Natija nima? <code>print({1, 2} &lt;= {1, 2, 3})</code>"
+  },
+  {
+   "q": "O'zgarmas to'plam turi nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{1, 2} ^ {2, 3}</code>?",
+   "options": [
+    "{2}",
+    "{1, 3}",
+    "{1, 2, 3}",
+    "{}"
+   ]
+  },
+  {
+   "q": "<code>{1, 2} | [3]</code>?",
+   "options": [
+    "TypeError",
+    "{3}",
+    "[1, 2, 3]",
+    "{1, 2, 3}"
+   ]
+  },
+  {
+   "q": "<code>{1, 2} &lt; {1, 2}</code>?",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Set elementi bo'la olmaydi?",
+   "options": [
+    "Tuple",
+    "Son",
+    "Matn",
+    "Ro'yxat"
+   ]
+  },
+  {
+   "q": "<code>a - b</code> va <code>b - a</code>?",
+   "options": [
+    "Doim teng",
+    "Xato",
+    "Odatda har xil",
+    "Bo'sh"
+   ]
+  },
+  {
+   "q": "<code>isdisjoint</code> qachon True?",
+   "options": [
+    "Umumiy element yo'q",
+    "Bo'sh emas",
+    "Qism to'plam",
+    "Teng"
+   ]
+  },
+  {
+   "q": "frozenset nimaga kerak?",
+   "options": [
+    "Saralashga",
+    "Set elementi yoki lug'at kaliti bo'lishga",
+    "Tartibga",
+    "Tezlikka"
+   ]
+  }
+ ]
+}

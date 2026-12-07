@@ -1,0 +1,65 @@
+{
+ "id": "93.1",
+ "topic": 93,
+ "title": "Dockerfile va qatlamlar keshi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> \"Menda ishlaydi-ku!\" — eng mashhur bahona. Konteyner — ilova, Python va kutubxonalar bitta qutida: qayerda ochilsa ham ichi bir xil.</div>\n<p><b>Imij</b> (image) — muhrlangan quti, retsept bo'yicha yig'iladi. <b>Konteyner</b> — imijdan ochilgan ishlayotgan nusxa. Retsept — <code>Dockerfile</code>:</p>\n<pre class=\"shell\"># Dockerfile\nFROM python:3.14-slim\nWORKDIR /code\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY app ./app\n\nRUN useradd --create-home ilova\nUSER ilova\n\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]</pre>\n<table><thead><tr><th>Qator</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>FROM python:3.14-slim</code></td><td>Tayyor Python o'rnatilgan asos (slim — kichik)</td></tr><tr><td><code>WORKDIR /code</code></td><td>Ichkaridagi ish papkasi</td></tr><tr><td><code>COPY requirements.txt</code> + <code>RUN pip install</code></td><td>Avval faqat kutubxonalar (kesh uchun — pastda)</td></tr><tr><td><code>COPY app ./app</code></td><td>Keyin kod</td></tr><tr><td><code>USER ilova</code></td><td>Ilova <code>root</code> emas, oddiy foydalanuvchi nomidan ishlasin</td></tr><tr><td><code>CMD [...]</code></td><td>Konteyner ochilganda bajariladigan buyruq; <code>0.0.0.0</code> shart — aks holda tashqaridan kirib bo'lmaydi</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Docker kurs tayyorlangan kompyuterda o'rnatilmagan, shuning uchun bu mavzudagi Dockerfile, Compose va <code>docker</code> buyruqlari ishga tushirib tekshirilmagan. Python misollari tekshirilgan.</div>\n<h3>Nega avval requirements, keyin kod?</h3>\n<p>Docker har qatorni <b>qatlam</b> sifatida keshlaydi. Qatlam o'zgarsa, u va <b>undan keyingi hammasi</b> qaytadan bajariladi. Kutubxonalar kam, kod esa tez-tez o'zgaradi. Kesh mantig'ini kichik model bilan ko'ramiz:</p>\n<pre><span class=\"k\">import</span> hashlib\n\nKESH: <span class=\"t\">set</span>[<span class=\"t\">str</span>] = <span class=\"t\">set</span>()\n\n\n<span class=\"k\">def</span> yig(dockerfile: <span class=\"t\">list</span>[<span class=\"t\">tuple</span>[<span class=\"t\">str</span>, <span class=\"t\">str</span>]], fayllar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">str</span>]) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    ota, bajarildi = <span class=\"s\">\"\"</span>, []\n    <span class=\"k\">for</span> buyruq, fayl <span class=\"k\">in</span> dockerfile:\n        kalit = hashlib.sha256(<span class=\"s\">f\"{ota}|{buyruq}|{fayllar.get(fayl, '')}\"</span>.encode()).hexdigest()\n        <span class=\"k\">if</span> kalit <span class=\"k\">not</span> <span class=\"k\">in</span> KESH:\n            bajarildi.append(buyruq)\n            KESH.add(kalit)\n        ota = kalit\n    <span class=\"k\">return</span> bajarildi\n\n\nyaxshi = [(<span class=\"s\">\"COPY requirements.txt\"</span>, <span class=\"s\">\"requirements.txt\"</span>), (<span class=\"s\">\"RUN pip install\"</span>, <span class=\"s\">\"\"</span>), (<span class=\"s\">\"COPY app\"</span>, <span class=\"s\">\"app\"</span>)]\nyomon = [(<span class=\"s\">\"COPY . .\"</span>, <span class=\"s\">\"app\"</span>), (<span class=\"s\">\"RUN pip install\"</span>, <span class=\"s\">\"\"</span>)]\n\n<span class=\"k\">for</span> nom, d <span class=\"k\">in</span> [(<span class=\"s\">\"yaxshi\"</span>, yaxshi), (<span class=\"s\">\"yomon\"</span>, yomon)]:\n    KESH.clear()\n    yig(d, {<span class=\"s\">\"requirements.txt\"</span>: <span class=\"s\">\"fastapi\"</span>, <span class=\"s\">\"app\"</span>: <span class=\"s\">\"v1\"</span>})\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"| kod o'zgardi -&gt;\"</span>, yig(d, {<span class=\"s\">\"requirements.txt\"</span>: <span class=\"s\">\"fastapi\"</span>, <span class=\"s\">\"app\"</span>: <span class=\"s\">\"v2\"</span>}))\nKESH.clear()\nyig(yaxshi, {<span class=\"s\">\"requirements.txt\"</span>: <span class=\"s\">\"fastapi\"</span>, <span class=\"s\">\"app\"</span>: <span class=\"s\">\"v1\"</span>})\n<span class=\"t\">print</span>(<span class=\"s\">\"yaxshi | kutubxona qo'shildi -&gt;\"</span>, yig(yaxshi, {<span class=\"s\">\"requirements.txt\"</span>: <span class=\"s\">\"fastapi httpx\"</span>, <span class=\"s\">\"app\"</span>: <span class=\"s\">\"v1\"</span>}))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>kalit = hashlib.sha256(<span class=\"s\">f\"{ota}|{buyruq}|{fayllar.get(fayl, '')}\"</span>.encode()).hexdigest()</code></td><td>Qatlam kaliti: oldingi qatlam + buyruq + nusxalanadigan fayl mazmuni. Biri o'zgarsa — kalit ham o'zgaradi va zanjir davomi ham.</td></tr><tr><td>17</td><td><code>yaxshi = [(<span class=\"s\">\"COPY requirements.txt\"</span>, <span class=\"s\">\"requirements.txt\"</span>), (<span class=\"s\">\"RUN pip install\"</span>, <span class=\"s\">\"\"</span>), (<span class=\"s\">\"COPY app\"</span>, <span class=\"s\">\"app\"</span>)]</code></td><td>To'g'ri tartib: kam o'zgaradigan narsa yuqorida.</td></tr><tr><td>18</td><td><code>yomon = [(<span class=\"s\">\"COPY . .\"</span>, <span class=\"s\">\"app\"</span>), (<span class=\"s\">\"RUN pip install\"</span>, <span class=\"s\">\"\"</span>)]</code></td><td>Noto'g'ri: kod avval nusxalanadi — bitta harf o'zgarsa ham og'ir <code>pip install</code> qaytadan bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">yaxshi | kod o'zgardi -&gt; ['COPY app']\nyomon | kod o'zgardi -&gt; ['COPY . .', 'RUN pip install']\nyaxshi | kutubxona qo'shildi -&gt; ['COPY requirements.txt', 'RUN pip install', 'COPY app']</pre></details>\n<h3>Yig'ish va ishga tushirish</h3>\n<pre class=\"shell\">docker build -t respect-api .\ndocker run -d --name respect -p 8000:8000 --env-file .env --restart unless-stopped respect-api\ndocker logs -f respect</pre>\n<table><thead><tr><th>Qism</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>-t respect-api</code></td><td>Imij nomi</td></tr><tr><td><code>-p 8000:8000</code></td><td>Kompyuter porti : konteyner porti</td></tr><tr><td><code>--env-file .env</code></td><td>Sozlamalar tashqaridan beriladi, imij ichida emas</td></tr><tr><td><code>--restart unless-stopped</code></td><td>Yiqilsa va kompyuter yonsa — qayta ko'tarish (91)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"93.1\"><div class=\"card\"><b>🧪 Simulyator — Docker kesh qatlamlari.</b> Nima o'zgardi? <select id=\"dk_c\" onchange=\"dkA()\"><option value=\"code\">Faqat kod (app/main.py)</option><option value=\"req\">requirements.txt</option><option value=\"none\">Hech narsa</option></select> &nbsp; <label><input type=\"checkbox\" id=\"dk_w\" onchange=\"dkA()\"> noto'g'ri tartib (avval COPY ./app, keyin pip install)</label>\n<pre id=\"dk_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Imij — quti, konteyner — ishlayotgan nusxa.</li><li>Avval <code>requirements.txt</code> + <code>pip install</code>, keyin kod — kesh uchun.</li><li><code>--host 0.0.0.0</code>, <code>USER</code> oddiy foydalanuvchi.</li><li>Sozlamalar <code>--env-file</code> bilan tashqaridan.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Imij retsepti yoziladigan fayl nomi?"
+  },
+  {
+   "q": "Dockerfile'da qaysi biri yuqorida turishi kerak: <code>COPY app</code> yoki <code>RUN pip install</code>?"
+  },
+  {
+   "q": "Konteyner ichida Uvicorn qaysi host'da tinglashi kerak?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Imij va konteyner?",
+   "options": [
+    "Bir xil",
+    "Imij — server",
+    "Imij — retseptdan yig'ilgan quti, konteyner — ishlayotgan nusxa",
+    "Konteyner — fayl"
+   ]
+  },
+  {
+   "q": "Faqat kod o'zgarsa (to'g'ri tartib)?",
+   "options": [
+    "Hech narsa",
+    "Faqat COPY app qatlami qaytadan",
+    "Hammasi",
+    "Faqat pip install"
+   ]
+  },
+  {
+   "q": "Nega <code>--host 0.0.0.0</code>?",
+   "options": [
+    "Majburiy emas",
+    "127.0.0.1 da tashqaridan kirib bo'lmaydi",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "<code>-p 8080:8000</code>?",
+   "options": [
+    "Ikkalasi 8080",
+    "Kompyuterning 8080 → konteynerning 8000",
+    "Xato",
+    "Teskari"
+   ]
+  },
+  {
+   "q": "<code>.env</code> imij ichiga qo'yilsa?",
+   "options": [
+    "Tezroq",
+    "Xavfsiz",
+    "Sirlar imij bilan tarqaladi",
+    "Majburiy"
+   ]
+  }
+ ]
+}

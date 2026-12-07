@@ -1,0 +1,74 @@
+{
+ "id": "107.1",
+ "topic": 107,
+ "title": "Hodisa yo'li",
+ "html": "<p>Tugma <code>&lt;div&gt;</code> ichida turibdi. Tugma bosilsa, <code>&lt;div&gt;</code> ham \"bosilgan\" hisoblanadimi? <b>Ha.</b> Hodisa ichki elementda boshlanib, ota-onalariga <b>ko'tariladi</b> (bubbling) — suvdagi pufakcha kabi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sinfda ukangiz yiqildi. Avval yonidagi do'sti, keyin o'qituvchi, keyin direktor bilib oldi. Xabar pastdan yuqoriga ko'tarildi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div&gt;\n  &lt;p&gt;\n    &lt;button&gt;Bos&lt;/button&gt;\n  &lt;/p&gt;\n&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">for</span> (<span class=\"k\">const</span> el <span class=\"k\">of</span> <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"div, p, button\"</span>)) {\n  el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; {\n    <span class=\"t\">console</span>.log(e.currentTarget.tagName, <span class=\"s\">\"| target:\"</span>, e.target.tagName);\n  });\n}\n<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>).click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">console</span>.log(e.currentTarget.tagName, <span class=\"s\">\"| target:\"</span>, e.target.tagName);</code></td><td><code>target</code> — hodisa <b>boshlangan</b> element (tugma), u yo'l bo'yi o'zgarmaydi. <code>currentTarget</code> — hozir ishlovchisi ishlayotgan element.</td></tr><tr><td>6</td><td><code><span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>).click();</code></td><td>Tugma bosildi: avval BUTTON, keyin P, keyin DIV ishlovchisi ishladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">BUTTON | target: BUTTON\nP | target: BUTTON\nDIV | target: BUTTON</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div&gt;\\n  &lt;p&gt;\\n    &lt;button&gt;Bos&lt;/button&gt;\\n  &lt;/p&gt;\\n&lt;/div&gt;&quot;, &quot;js&quot;: &quot;for (const el of document.querySelectorAll(\\&quot;div, p, button\\&quot;)) {\\n  el.addEventListener(\\&quot;click\\&quot;, (e) =&gt; {\\n    console.log(e.currentTarget.tagName, \\&quot;| target:\\&quot;, e.target.tagName);\\n  });\\n}\\ndocument.querySelector(\\&quot;button\\&quot;).click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>To'xtatish: stopPropagation</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"tashqi\"&gt;\n  &lt;div id=\"ichki\"&gt;matn&lt;/div&gt;\n  &lt;button&gt;Bos&lt;/button&gt;\n&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> tashqi = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#tashqi\"</span>);\n<span class=\"k\">const</span> ichki = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#ichki\"</span>);\n<span class=\"k\">const</span> b = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>);\n\ntashqi.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tashqi\"</span>));\nichki.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"ichki\"</span>);\n  e.stopPropagation();\n});\nb.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tugma 1\"</span>));\nb.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; e.stopImmediatePropagation());\nb.addEventListener(<span class=\"s\">\"click\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tugma 2\"</span>));\n\nichki.click();\nb.click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>e.stopPropagation();</code></td><td>Yuqoriga ko'tarilish to'xtadi: <code>tashqi</code> bilmay qoldi. Shu elementdagi boshqa ishlovchilar esa ishlayveradi.</td></tr><tr><td>11</td><td><code>b.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; e.stopImmediatePropagation());</code></td><td><code>stopImmediatePropagation</code> — shu elementning <b>qolgan</b> ishlovchilarini ham to'xtatadi: \"tugma 2\" chiqmadi.</td></tr><tr><td>14</td><td><code>ichki.click();</code></td><td>Faqat \"ichki\" chiqdi: hodisa tashqi qutiga yetib bormadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ichki\ntugma 1</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;tashqi\\&quot;&gt;\\n  &lt;div id=\\&quot;ichki\\&quot;&gt;matn&lt;/div&gt;\\n  &lt;button&gt;Bos&lt;/button&gt;\\n&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const tashqi = document.querySelector(\\&quot;#tashqi\\&quot;);\\nconst ichki = document.querySelector(\\&quot;#ichki\\&quot;);\\nconst b = document.querySelector(\\&quot;button\\&quot;);\\n\\ntashqi.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;tashqi\\&quot;));\\nichki.addEventListener(\\&quot;click\\&quot;, (e) =&gt; {\\n  console.log(\\&quot;ichki\\&quot;);\\n  e.stopPropagation();\\n});\\nb.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;tugma 1\\&quot;));\\nb.addEventListener(\\&quot;click\\&quot;, (e) =&gt; e.stopImmediatePropagation());\\nb.addEventListener(\\&quot;click\\&quot;, () =&gt; console.log(\\&quot;tugma 2\\&quot;));\\n\\nichki.click();\\nb.click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>stopPropagation</code> ni shoshib yozmang. Masalan, butun hujjatda bosishlarni sanaydigan analitika o'sha joyni <b>ko'rmay</b> qoladi. Ko'pincha o'rniga <code>e.target</code> ni tekshirish yoki <code>e.defaultPrevented</code> (109-mavzu) yetadi.</div>\n<h2>Uch bosqich: tutish, nishon, ko'tarilish</h2>\n<p>Aslida hodisa avval yuqoridan <b>pastga tushadi</b> (capturing), nishonga yetadi, keyin <b>ko'tariladi</b>. Tushish bosqichida ushlash uchun <code>{capture: true}</code> yoziladi:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;main&gt;\n  &lt;section&gt;\n    &lt;button&gt;Bos&lt;/button&gt;\n  &lt;/section&gt;\n&lt;/main&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">for</span> (<span class=\"k\">const</span> el <span class=\"k\">of</span> <span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"main, section, button\"</span>)) {\n  el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"pastga:\"</span>, el.tagName, e.eventPhase), { capture: <span class=\"k\">true</span> });\n  el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yuqoriga:\"</span>, el.tagName, e.eventPhase));\n}\n<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>).click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"pastga:\"</span>, el.tagName, e.eventPhase), { capture: <span class=\"k\">true</span> });</code></td><td>Tushish bosqichi: <code>eventPhase</code> 1. Kam ishlatiladi — masalan, hammadan <b>oldin</b> tekshirish uchun.</td></tr><tr><td>3</td><td><code>el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yuqoriga:\"</span>, el.tagName, e.eventPhase));</code></td><td>Ko'tarilish bosqichi: 3. Nishonning o'zida — 2.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">pastga: MAIN 1\npastga: SECTION 1\npastga: BUTTON 2\nyuqoriga: BUTTON 2\nyuqoriga: SECTION 3\nyuqoriga: MAIN 3</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;main&gt;\\n  &lt;section&gt;\\n    &lt;button&gt;Bos&lt;/button&gt;\\n  &lt;/section&gt;\\n&lt;/main&gt;&quot;, &quot;js&quot;: &quot;for (const el of document.querySelectorAll(\\&quot;main, section, button\\&quot;)) {\\n  el.addEventListener(\\&quot;click\\&quot;, (e) =&gt; console.log(\\&quot;pastga:\\&quot;, el.tagName, e.eventPhase), { capture: true });\\n  el.addEventListener(\\&quot;click\\&quot;, (e) =&gt; console.log(\\&quot;yuqoriga:\\&quot;, el.tagName, e.eventPhase));\\n}\\ndocument.querySelector(\\&quot;button\\&quot;).click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Ko'tarilmaydiganlar</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"quti\"&gt;&lt;input&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#quti\"</span>);\n<span class=\"k\">const</span> maydon = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"input\"</span>);\n\nquti.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focus ko'tarilmaydi\"</span>));\nquti.addEventListener(<span class=\"s\">\"focusin\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focusin ko'tarildi\"</span>));\nquti.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focus tutildi\"</span>), { capture: <span class=\"k\">true</span> });\n\nmaydon.dispatchEvent(<span class=\"k\">new</span> FocusEvent(<span class=\"s\">\"focus\"</span>));\nmaydon.dispatchEvent(<span class=\"k\">new</span> FocusEvent(<span class=\"s\">\"focusin\"</span>, { bubbles: <span class=\"k\">true</span> }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>quti.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focus ko'tarilmaydi\"</span>));</code></td><td><code>focus</code>, <code>blur</code>, <code>load</code> ko'tarilmaydi — bu ishlovchi ishlamadi.</td></tr><tr><td>5</td><td><code>quti.addEventListener(<span class=\"s\">\"focusin\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focusin ko'tarildi\"</span>));</code></td><td>Ularning ko'tariladigan \"egizaklari\" bor: <code>focusin</code>, <code>focusout</code>.</td></tr><tr><td>6</td><td><code>quti.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"focus tutildi\"</span>), { capture: <span class=\"k\">true</span> });</code></td><td>Yoki tushish bosqichida ushlash mumkin: tushish har doim bor.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">focus tutildi\nfocusin ko'tarildi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;quti\\&quot;&gt;&lt;input&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const quti = document.querySelector(\\&quot;#quti\\&quot;);\\nconst maydon = document.querySelector(\\&quot;input\\&quot;);\\n\\nquti.addEventListener(\\&quot;focus\\&quot;, () =&gt; console.log(\\&quot;focus ko&#x27;tarilmaydi\\&quot;));\\nquti.addEventListener(\\&quot;focusin\\&quot;, () =&gt; console.log(\\&quot;focusin ko&#x27;tarildi\\&quot;));\\nquti.addEventListener(\\&quot;focus\\&quot;, () =&gt; console.log(\\&quot;focus tutildi\\&quot;), { capture: true });\\n\\nmaydon.dispatchEvent(new FocusEvent(\\&quot;focus\\&quot;));\\nmaydon.dispatchEvent(new FocusEvent(\\&quot;focusin\\&quot;, { bubbles: true }));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Hodisa avval pastga tushadi, nishonga yetadi, keyin ko'tariladi.</li><li><code>target</code> — boshlangan joy, <code>currentTarget</code> — hozirgi ishlovchi elementi.</li><li><code>stopPropagation</code> — ko'tarilishni to'xtatadi; kam ishlating.</li><li><code>focus</code>/<code>blur</code> ko'tarilmaydi, <code>focusin</code>/<code>focusout</code> ko'tariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hodisa boshlangan elementni beruvchi xossa?"
+  },
+  {
+   "q": "Ko'tarilishni to'xtatuvchi metod?"
+  },
+  {
+   "q": "Tushish bosqichida ushlash sozlamasi: <code>{____: true}</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ko'tarilish yo'nalishi?",
+   "options": [
+    "Tasodifiy",
+    "Tashqaridan ichkariga",
+    "Ichkaridan tashqariga",
+    "Yonga"
+   ]
+  },
+  {
+   "q": "<code>target</code> yo'l davomida?",
+   "options": [
+    "document",
+    "Har elementda o'zgaradi",
+    "null",
+    "O'zgarmaydi"
+   ]
+  },
+  {
+   "q": "<code>currentTarget</code>?",
+   "options": [
+    "Hodisa turi",
+    "Doim body",
+    "Hozirgi ishlovchi turgan element",
+    "Boshlangan element"
+   ]
+  },
+  {
+   "q": "<code>stopImmediatePropagation</code> farqi?",
+   "options": [
+    "Shu elementdagi qolganlarini ham to'xtatadi",
+    "Sekinroq",
+    "Faqat capture",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>focus</code> ko'tariladimi?",
+   "options": [
+    "Faqat input'da",
+    "Ha",
+    "Yo'q",
+    "Ba'zan"
+   ]
+  },
+  {
+   "q": "Birinchi bosqich?",
+   "options": [
+    "Standart harakat",
+    "Nishon",
+    "Ko'tarilish",
+    "Tushish (capture)"
+   ]
+  }
+ ]
+}

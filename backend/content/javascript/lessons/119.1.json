@@ -1,0 +1,74 @@
+{
+ "id": "119.1",
+ "topic": 119,
+ "title": "URL obyektlari",
+ "html": "<p>Manzilni satr sifatida qirqib-ulash xatoga olib boradi: bo'sh joy, <code>&amp;</code>, kirill harflar buziladi. <code>URL</code> klassi hammasini to'g'ri qiladi.</p>\n<pre><span class=\"k\">const</span> u = <span class=\"k\">new</span> <span class=\"t\">URL</span>(<span class=\"s\">\"https://dars.uz:8080/kitoblar/5?til=uz&amp;bet=2#sharh\"</span>);\n<span class=\"t\">console</span>.log(u.protocol, u.host, u.hostname, u.port);\n<span class=\"t\">console</span>.log(u.pathname, u.search, u.hash, u.origin);\n\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">URL</span>(<span class=\"s\">\"../mualliflar\"</span>, u).href);\n<span class=\"t\">console</span>.log(<span class=\"t\">URL</span>.canParse(<span class=\"s\">\"salom dunyo\"</span>), <span class=\"t\">URL</span>.canParse(<span class=\"s\">\"/a\"</span>, <span class=\"s\">\"https://x.uz\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(u.protocol, u.host, u.hostname, u.port);</code></td><td>Manzilning har bo'lagi alohida. <code>host</code> — port bilan, <code>hostname</code> — portsiz.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(u.pathname, u.search, u.hash, u.origin);</code></td><td><code>origin</code> — protokol + host: CORS (123) aynan shuni solishtiradi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">URL</span>(<span class=\"s\">\"../mualliflar\"</span>, u).href);</code></td><td>Nisbiy manzil asosga qarab hisoblandi.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">URL</span>.canParse(<span class=\"s\">\"salom dunyo\"</span>), <span class=\"t\">URL</span>.canParse(<span class=\"s\">\"/a\"</span>, <span class=\"s\">\"https://x.uz\"</span>));</code></td><td>Buzuq manzilda <code>new URL</code> xato beradi; <code>canParse</code> — oldindan tekshiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">https: dars.uz:8080 dars.uz 8080\n/kitoblar/5 ?til=uz&amp;bet=2 #sharh https://dars.uz:8080\nhttps://dars.uz:8080/mualliflar\nfalse true</pre></details>\n<h2>Qidiruv parametrlari</h2>\n<pre><span class=\"k\">const</span> u = <span class=\"k\">new</span> <span class=\"t\">URL</span>(<span class=\"s\">\"https://dars.uz/qidir\"</span>);\nu.searchParams.<span class=\"k\">set</span>(<span class=\"s\">\"q\"</span>, <span class=\"s\">\"olma &amp; anor\"</span>);\nu.searchParams.append(<span class=\"s\">\"teg\"</span>, <span class=\"s\">\"meva\"</span>);\nu.searchParams.append(<span class=\"s\">\"teg\"</span>, <span class=\"s\">\"shirin\"</span>);\n<span class=\"t\">console</span>.log(u.href);\n\n<span class=\"k\">const</span> p = <span class=\"k\">new</span> <span class=\"t\">URLSearchParams</span>(<span class=\"s\">\"?q=olma+%26+anor&amp;teg=meva&amp;teg=shirin\"</span>);\n<span class=\"t\">console</span>.log(p.<span class=\"k\">get</span>(<span class=\"s\">\"q\"</span>), p.getAll(<span class=\"s\">\"teg\"</span>), p.<span class=\"k\">get</span>(<span class=\"s\">\"yoq\"</span>), p.has(<span class=\"s\">\"teg\"</span>, <span class=\"s\">\"nordon\"</span>));\n\np.<span class=\"k\">delete</span>(<span class=\"s\">\"teg\"</span>);\np.<span class=\"k\">set</span>(<span class=\"s\">\"bet\"</span>, 3);\n<span class=\"t\">console</span>.log(p.toString(), <span class=\"t\">Object</span>.fromEntries(p));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>u.searchParams.<span class=\"k\">set</span>(<span class=\"s\">\"q\"</span>, <span class=\"s\">\"olma &amp; anor\"</span>);</code></td><td><code>&amp;</code> va bo'sh joy <b>o'zi kodlanadi</b>. Qo'lda <code>\"?q=\" + matn</code> yozilsa, <code>&amp; anor</code> alohida parametr bo'lib qolardi.</td></tr><tr><td>3</td><td><code>u.searchParams.append(<span class=\"s\">\"teg\"</span>, <span class=\"s\">\"meva\"</span>);</code></td><td><code>append</code> — takror nom, <code>set</code> — almashtirish.</td></tr><tr><td>8</td><td><code><span class=\"t\">console</span>.log(p.<span class=\"k\">get</span>(<span class=\"s\">\"q\"</span>), p.getAll(<span class=\"s\">\"teg\"</span>), p.<span class=\"k\">get</span>(<span class=\"s\">\"yoq\"</span>), p.has(<span class=\"s\">\"teg\"</span>, <span class=\"s\">\"nordon\"</span>));</code></td><td>Yo'q parametr — <code>null</code>, xato emas. <code>has</code> qiymatni ham tekshiradi.</td></tr><tr><td>12</td><td><code><span class=\"t\">console</span>.log(p.toString(), <span class=\"t\">Object</span>.fromEntries(p));</code></td><td><code>?</code> siz satr va oddiy obyekt.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">https://dars.uz/qidir?q=olma+%26+anor&amp;teg=meva&amp;teg=shirin\nolma &amp; anor [ 'meva', 'shirin' ] null false\nq=olma+%26+anor&amp;bet=3 { q: 'olma &amp; anor', bet: '3' }</pre></details>\n<pre><span class=\"t\">console</span>.log(encodeURIComponent(<span class=\"s\">\"salom dunyo/100%?\"</span>));\n<span class=\"t\">console</span>.log(encodeURI(<span class=\"s\">\"https://dars.uz/salom dunyo?a=1\"</span>));\n<span class=\"t\">console</span>.log(decodeURIComponent(<span class=\"s\">\"o%CA%BBzbek\"</span>));\n<span class=\"k\">try</span> {\n  decodeURIComponent(<span class=\"s\">\"%E0%A4\"</span>);\n} <span class=\"k\">catch</span> (x) {\n  <span class=\"t\">console</span>.log(x.name);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(encodeURIComponent(<span class=\"s\">\"salom dunyo/100%?\"</span>));</code></td><td>Bir <b>bo'lak</b> uchun: <code>/</code>, <code>?</code>, <code>%</code> ham kodlanadi.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(encodeURI(<span class=\"s\">\"https://dars.uz/salom dunyo?a=1\"</span>));</code></td><td>Butun manzil uchun: tuzilishi (<code>:</code>, <code>/</code>, <code>?</code>) saqlanadi.</td></tr><tr><td>5</td><td><code>decodeURIComponent(<span class=\"s\">\"%E0%A4\"</span>);</code></td><td>Buzuq kodlash — <code>URIError</code>: foydalanuvchi kiritganini ushlang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">salom%20dunyo%2F100%25%3F\nhttps://dars.uz/salom%20dunyo?a=1\noʻzbek\nURIError</pre></details>\n<h2>History API: manzil o'zgaradi, sahifa yangilanmaydi</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre>addEventListener(<span class=\"s\">\"popstate\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"orqaga:\"</span>, <span class=\"t\">location</span>.search, e.state));\n\nhistory.replaceState({ bet: 1 }, <span class=\"s\">\"\"</span>, <span class=\"s\">\"?bet=1\"</span>);\nhistory.pushState({ bet: 2 }, <span class=\"s\">\"\"</span>, <span class=\"s\">\"?bet=2\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"t\">location</span>.search, history.state);\nhistory.back();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>history.replaceState({ bet: 1 }, <span class=\"s\">\"\"</span>, <span class=\"s\">\"?bet=1\"</span>);</code></td><td>Joriy yozuvni almashtirish.</td></tr><tr><td>4</td><td><code>history.pushState({ bet: 2 }, <span class=\"s\">\"\"</span>, <span class=\"s\">\"?bet=2\"</span>);</code></td><td>Tarixga yangi yozuv: manzil o'zgardi, sahifa <b>yangilanmadi</b>. Filtr, sahifalash, tab uchun — havolani do'stga yuborsa bo'ladi.</td></tr><tr><td>6</td><td><code>history.back();</code></td><td>\"Orqaga\" tugmasi — <code>popstate</code> chiqadi, ko'rinishni o'zimiz tiklaymiz. Bir sahifali ilovalar (SPA) shunday ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">?bet=2 {bet: 2}\norqaga: ?bet=1 {bet: 1}</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>new URL(manzil, asos)</code> — bo'laklar va to'g'ri kodlash.</li><li><code>searchParams</code>: get, getAll, set, append, delete.</li><li><code>encodeURIComponent</code> — bo'lak, <code>encodeURI</code> — butun manzil.</li><li><code>history.pushState</code> + <code>popstate</code> — SPA.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Manzilning qidiruv parametrlari xossasi (URL'da)?"
+  },
+  {
+   "q": "Bo'lakni kodlovchi funksiya?"
+  },
+  {
+   "q": "Orqaga bosilganda chiqadigan hodisa?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>origin</code> nima?",
+   "options": [
+    "Butun manzil",
+    "Yo'l",
+    "Protokol + host (port bilan)",
+    "Faqat host"
+   ]
+  },
+  {
+   "q": "Takror parametrlarni olish?",
+   "options": [
+    "list",
+    "entries yo'q",
+    "get",
+    "getAll"
+   ]
+  },
+  {
+   "q": "Yo'q parametr <code>get</code>?",
+   "options": [
+    "undefined",
+    "Xato",
+    "\"\"",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>pushState</code> sahifani yangilaydimi?",
+   "options": [
+    "Faqat Firefox",
+    "Ba'zan",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>&amp;</code> li matnni qo'lda ulash?",
+   "options": [
+    "Zarari yo'q",
+    "Parametr buziladi",
+    "Xato beradi",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "<code>canParse</code>?",
+   "options": [
+    "Ochadi",
+    "Yaroqli manzilmi",
+    "O'qiydi",
+    "Kodlaydi"
+   ]
+  }
+ ]
+}

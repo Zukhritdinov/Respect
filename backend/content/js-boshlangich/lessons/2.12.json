@@ -1,0 +1,56 @@
+{
+ "id": "2.12",
+ "topic": 2,
+ "title": "Massivlar bilan xatolarni topish",
+ "html": "<div class=\"theory\"><p>Quyidagi kodlarda xato bor. Toping va tuzating.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod massivning oxirgi elementini chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr[arr.length]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr[arr.length]);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr[arr.length - <span class=\"n\">1</span>]);  <span class=\"c\">// XATO edi: oxirgi indeks length - 1</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr[arr.length - 1]);  // XATO edi: oxirgi indeks length - 1&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Kod massiv elementlari yig'indisini topishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr[<span class=\"n\">1</span>] + arr[<span class=\"n\">2</span>] + arr[<span class=\"n\">3</span>] + arr[<span class=\"n\">4</span>] + arr[<span class=\"n\">5</span>]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr[1] + arr[2] + arr[3] + arr[4] + arr[5]);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr[<span class=\"n\">0</span>] + arr[<span class=\"n\">1</span>] + arr[<span class=\"n\">2</span>] + arr[<span class=\"n\">3</span>] + arr[<span class=\"n\">4</span>]);  <span class=\"c\">// XATO edi: indekslar 0 dan boshlanadi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr[0] + arr[1] + arr[2] + arr[3] + arr[4]);  // XATO edi: indekslar 0 dan boshlanadi&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Kod massiv uzunligini chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = {<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>};\nconsole.log(arr.length]);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = {1, 2, 3, 4, 5};\\nconsole.log(arr.length]);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];   <span class=\"c\">// XATO 1: massiv [] qavsda, {} emas</span>\nconsole.log(arr.length);     <span class=\"c\">// XATO 2: ortiqcha ] qavs</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];   // XATO 1: massiv [] qavsda, {} emas\\nconsole.log(arr.length);     // XATO 2: ortiqcha ] qavs&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Kod massiv uzunligini chiqarishi kerak.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.lenght);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.lenght);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.length);  <span class=\"c\">// XATO edi: lenght — imlo xatosi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.length);  // XATO edi: lenght — imlo xatosi&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Oxirgi elementni chiqarish uchun <code>arr[arr.length]</code> yozilgan. Xato nima?",
+   "options": [
+    "length noto'g'ri",
+    "Qavs noto'g'ri",
+    "Xato yo'q",
+    "To'g'risi <code>arr[arr.length - 1]</code>"
+   ]
+  },
+  {
+   "q": "5 elementli massiv yig'indisi uchun <code>arr[1] + ... + arr[5]</code> yozilgan. Xato nima?",
+   "options": [
+    "Qo'shish noto'g'ri",
+    "Indekslar 0 dan boshlanadi: 0..4",
+    "Xato yo'q",
+    "Massiv qisqa"
+   ]
+  },
+  {
+   "q": "<code>let arr = {1, 2, 3};</code> — xato nima?",
+   "options": [
+    "Massiv kvadrat qavsda yoziladi",
+    "let o'rniga const kerak",
+    "Sonlar qo'shtirnoqda bo'lishi kerak",
+    "Vergul ortiqcha"
+   ]
+  },
+  {
+   "q": "<code>console.log(arr.length]);</code> — xato nima?",
+   "options": [
+    "length noto'g'ri",
+    "Nuqta ortiqcha",
+    "Xato yo'q",
+    "Ortiqcha <code>]</code> qavs"
+   ]
+  },
+  {
+   "q": "<code>let arr = [1, 2, 3]; arr[1] + arr[2] + arr[3]</code> natijasi?",
+   "options": [
+    "5",
+    "Xato",
+    "6",
+    "NaN"
+   ]
+  }
+ ],
+ "source_n": 78
+}

@@ -1,0 +1,83 @@
+{
+ "id": "17.1",
+ "topic": 17,
+ "title": "Xato turlari va try/except",
+ "html": "<p>Dasturda ikki xil xato bo'ladi. <b>Sintaksis xatosi</b> — kod noto'g'ri yozilgan, dastur ishga ham tushmaydi. <b>Istisno</b> (exception) — kod to'g'ri, lekin ishlash paytida nimadir noto'g'ri ketdi: fayl yo'q, nolga bo'lindi, son o'rniga matn keldi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Haydovchi yo'lda g'ildirak teshilishini oldindan biladi va zaxira g'ildirak olib yuradi. <code>try/except</code> — zaxira g'ildirak: muammo bo'lsa, dastur yo'lda qolib ketmaydi.</div>\n<table><thead><tr><th>Xato</th><th>Qachon</th><th>Misol</th></tr></thead><tbody><tr><td><code>ValueError</code></td><td>Turi to'g'ri, qiymati yaramaydi</td><td><code>int(\"abc\")</code></td></tr><tr><td><code>TypeError</code></td><td>Turi yaramaydi</td><td><code>\"a\" + 1</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td>Nolga bo'lish</td><td><code>5 / 0</code></td></tr><tr><td><code>IndexError</code>, <code>KeyError</code></td><td>O'rin yoki kalit yo'q</td><td><code>[1][5]</code>, <code>{}[\"a\"]</code></td></tr><tr><td><code>NameError</code>, <code>AttributeError</code></td><td>Nom yoki metod yo'q</td><td><code>x_yoq</code>, <code>\"a\".push()</code></td></tr><tr><td><code>FileNotFoundError</code></td><td>Fayl yo'q</td><td><code>open(\"yoq.txt\")</code></td></tr></tbody></table>\n<pre><span class=\"k\">def</span> bolish(a, b):\n    <span class=\"k\">try</span>:\n        natija = <span class=\"t\">int</span>(a) / <span class=\"t\">int</span>(b)\n        <span class=\"t\">print</span>(<span class=\"s\">\"Hisoblandi\"</span>)\n    <span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n        <span class=\"k\">return</span> <span class=\"s\">\"nolga bo'lib bo'lmaydi\"</span>\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"t\">print</span>(bolish(<span class=\"s\">\"10\"</span>, <span class=\"s\">\"4\"</span>))\n<span class=\"t\">print</span>(bolish(<span class=\"s\">\"10\"</span>, <span class=\"s\">\"0\"</span>))\n<span class=\"t\">print</span>(bolish(<span class=\"s\">\"o'n\"</span>, <span class=\"s\">\"2\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">try</span>:</code></td><td><code>try</code> — \"urinib ko'r\". Xato chiqishi mumkin bo'lgan kod shu yerda.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Hisoblandi\"</span>)</code></td><td>Yuqoridagi qatorda xato chiqsa, bu qator bajarilmaydi: boshqaruv darrov <code>except</code> ga o'tadi.</td></tr><tr><td>5</td><td><code><span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:</code></td><td>Faqat <b>shu turdagi</b> xatoni ushlaydi.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(bolish(<span class=\"s\">\"o'n\"</span>, <span class=\"s\">\"2\"</span>))</code></td><td>Bu — <code>ValueError</code>. Biz uni ushlamadik, shuning uchun dastur to'xtadi. Kutilmagan xatoni yashirmaslik — to'g'ri.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Hisoblandi\n2.5\nnolga bo'lib bo'lmaydi\nTraceback (most recent call last):\n  ...\nValueError: invalid literal for int() with base 10: \"o'n\"</pre></details>\n<h2>Xato haqida ma'lumot: as</h2>\n<pre><span class=\"k\">for</span> qiymat <span class=\"k\">in</span> [<span class=\"s\">\"12\"</span>, <span class=\"s\">\"olma\"</span>, <span class=\"k\">None</span>]:\n    <span class=\"k\">try</span>:\n        <span class=\"t\">print</span>(<span class=\"t\">int</span>(qiymat))\n    <span class=\"k\">except</span> (<span class=\"t\">ValueError</span>, <span class=\"t\">TypeError</span>) <span class=\"k\">as</span> xato:\n        <span class=\"t\">print</span>(<span class=\"t\">type</span>(xato).<span class=\"t\">__name__</span>, <span class=\"s\">\"|\"</span>, xato)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">except</span> (<span class=\"t\">ValueError</span>, <span class=\"t\">TypeError</span>) <span class=\"k\">as</span> xato:</code></td><td>Qavsda bir nechta tur. <code>as xato</code> — xatoning o'zini nomga oladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(xato).<span class=\"t\">__name__</span>, <span class=\"s\">\"|\"</span>, xato)</code></td><td>Xato ham obyekt: turi va matni bor.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12\nValueError | invalid literal for int() with base 10: 'olma'\nTypeError | int() argument must be a string, a bytes-like object or a real number, not 'NoneType'</pre></details>\n<h2>To'g'ri son kiritilguncha</h2>\n<pre><span class=\"k\">while</span> <span class=\"k\">True</span>:\n    <span class=\"k\">try</span>:\n        yosh = <span class=\"t\">int</span>(<span class=\"t\">input</span>(<span class=\"s\">\"Yosh: \"</span>))\n        <span class=\"k\">break</span>\n    <span class=\"k\">except</span> <span class=\"t\">ValueError</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Faqat son kiriting\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Rahmat,\"</span>, yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">break</span></code></td><td>Xato bo'lmasa shu yerga yetamiz va sikldan chiqamiz.</td></tr><tr><td>5</td><td><code><span class=\"k\">except</span> <span class=\"t\">ValueError</span>:</code></td><td>Xato bo'lsa <code>break</code> bajarilmay, sikl yana so'raydi. Bu usul <code>isdigit</code> dan ishonchliroq: <code>-5</code> ni ham tushunadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Yosh: o'n\nFaqat son kiriting\nYosh: 15\nRahmat, 15</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>o&#x27;n</code>, <code>15</code></p>\n<h2>Xato xabarini o'qish</h2>\n<p>Xato matnini <b>pastdan yuqoriga</b> o'qing: eng oxirgi qator — xato turi va sababi; uning ustida — fayl va qator raqami; yana yuqorida — kim kimni chaqirgani (traceback). O'z faylingiz nomini qidiring — xato odatda o'sha qatorda.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Istisno — ishlash paytidagi xato; <code>try/except</code> uni ushlaydi.</li><li>Aniq turni ushlang: <code>except ValueError</code>.</li><li><code>except (A, B) as xato</code> — bir nechta tur va xatoning o'zi.</li><li>Xato matnini pastdan yuqoriga o'qing.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>int(\"abc\")</code> qaysi xatoni beradi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">try</span>:\n    <span class=\"t\">print</span>(1 / 0)\n<span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"xato\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">try</span>:\n    [][0]\n<span class=\"k\">except</span> <span class=\"t\">Exception</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"t\">type</span>(e).<span class=\"t\">__name__</span>)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{}[\"a\"]</code> qaysi xato?",
+   "options": [
+    "NameError",
+    "KeyError",
+    "ValueError",
+    "IndexError"
+   ]
+  },
+  {
+   "q": "<code>\"a\" + 1</code>?",
+   "options": [
+    "a1",
+    "TypeError",
+    "ValueError",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "Xato chiqqan qatordan keyingi <code>try</code> qatorlari?",
+   "options": [
+    "Ikki marta",
+    "Xato",
+    "Bajarilmaydi",
+    "Bajariladi"
+   ]
+  },
+  {
+   "q": "Mos <code>except</code> topilmasa?",
+   "options": [
+    "None",
+    "Qaytadan urinadi",
+    "Dastur to'xtaydi",
+    "Jim davom etadi"
+   ]
+  },
+  {
+   "q": "<code>as xato</code> nima uchun?",
+   "options": [
+    "Tezlik",
+    "Xatoni o'chirish",
+    "Nom berish shart",
+    "Xato ma'lumotini olish"
+   ]
+  },
+  {
+   "q": "Sintaksis xatosini <code>try</code> ushlaydimi (shu faylda)?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Ba'zan",
+    "Faqat Windows'da"
+   ]
+  },
+  {
+   "q": "Traceback'ni qayerdan o'qish kerak?",
+   "options": [
+    "O'rtadan",
+    "Yuqoridan",
+    "Pastdan",
+    "Farqi yo'q"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "60.1",
+ "topic": 60,
+ "title": "response.headers, bog'liqlikdan header va expose_headers",
+ "html": "<p>Cookie'dagi kabi, header'lar ham <code>Response</code> parametri orqali qo'shiladi: <code>response.headers[\"Nom\"] = \"qiymat\"</code>. Sahifalashda jami yozuvlar soni, so'rovlar chegarasi, keshlash qoidasi — bularning hammasi header'larda yuboriladi. <code>Response</code> parametrini <b>bog'liqlik</b> ham olishi mumkin — shunda header bir joyda qo'shiladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Response\n<span class=\"k\">from</span> fastapi.middleware.cors <span class=\"k\">import</span> CORSMiddleware\n\napp = FastAPI()\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[<span class=\"s\">\"https://respect.uz\"</span>],\n    expose_headers=[<span class=\"s\">\"X-Jami-Soni\"</span>, <span class=\"s\">\"X-Chegara-Qoldi\"</span>],\n)\n\nKITOBLAR = [<span class=\"s\">f\"Kitob {i}\"</span> <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 8)]\n\n\n<span class=\"k\">def</span> chegara(response: Response):\n    response.headers[<span class=\"s\">\"X-Chegara-Qoldi\"</span>] = <span class=\"s\">\"59\"</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>, dependencies=[Depends(chegara)])\n<span class=\"k\">def</span> kitoblar(response: Response, skip: <span class=\"t\">int</span> = 0, limit: <span class=\"t\">int</span> = 3):\n    response.headers[<span class=\"s\">\"X-Jami-Soni\"</span>] = <span class=\"t\">str</span>(<span class=\"t\">len</span>(KITOBLAR))\n    response.headers[<span class=\"s\">\"Cache-Control\"</span>] = <span class=\"s\">\"public, max-age=60\"</span>\n    <span class=\"k\">return</span> KITOBLAR[skip : skip + limit]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>expose_headers=[<span class=\"s\">\"X-Jami-Soni\"</span>, <span class=\"s\">\"X-Chegara-Qoldi\"</span>],</code></td><td><code>expose_headers</code> — brauzerdagi JavaScript qaysi maxsus header'larni o'qiy olishini belgilaydi. Usiz boshqa origin'dagi <code>fetch</code> faqat oddiy header'larni (<code>Content-Type</code> va h.k.) ko'radi.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> chegara(response: Response):</code></td><td>Bog'liqlik ham <code>Response</code> oladi — FastAPI endpoint va bog'liqliklarga <b>bitta</b> vaqtinchalik javobni beradi.</td></tr><tr><td>22</td><td><code>response.headers[<span class=\"s\">\"X-Jami-Soni\"</span>] = <span class=\"t\">str</span>(<span class=\"t\">len</span>(KITOBLAR))</code></td><td>Header qiymati doim <b>matn</b> — sonni <code>str()</code> bilan aylantiring.</td></tr><tr><td>23</td><td><code>response.headers[<span class=\"s\">\"Cache-Control\"</span>] = <span class=\"s\">\"public, max-age=60\"</span></code></td><td><code>Cache-Control</code> — brauzer va proksilarga javobni 60 soniya keshlashga ruxsat. Ommaviy, tez-tez o'zgarmaydigan ro'yxatlar uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n  Origin: https://respect.uz\n← 200\n  x-jami-soni: 7\n  x-chegara-qoldi: 59\n  cache-control: public, max-age=60\n  access-control-expose-headers: X-Jami-Soni, X-Chegara-Qoldi\n[\"Kitob 1\", \"Kitob 2\", \"Kitob 3\"]</pre></details>\n<p>To'g'ridan-to'g'ri qaytarilgan javobda (56–57) header'lar <code>headers=</code> argumenti bilan beriladi: <code>JSONResponse(content=..., headers={\"X-Manba\": \"kesh\"})</code>. Xuddi cookie'dagidek, bunday holda <code>Response</code> parametriga qo'yilgan header'lar yo'qoladi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Maxsus header nomlarida <code>X-</code> prefiksi an'anaviy, lekin standart buni endi talab qilmaydi. Muhimi — nom tushunarli va loyiha bo'yicha bir xil bo'lsin. Header nomlari katta-kichik harfga sezgir emas.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"60.1\"><div class=\"card\"><b>🧪 Simulyator — brauzer JS qaysi headerlarni ko'radi?</b> Server <code>X-Cat-Dog</code>ni qo'ydi. Boshqa-origin'dan <code>fetch</code> qilinmoqda:<br>\n<label><input type=\"checkbox\" id=\"hx_e\" onchange=\"hxA()\"> CORS: expose_headers=[\"X-Cat-Dog\"]</label> <label><input type=\"checkbox\" id=\"hx_x\" checked onchange=\"hxA()\"> server headerni qo'shdi</label>\n<pre id=\"hx_o\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>response.headers[\"Nom\"] = \"qiymat\"</code> — endpoint yoki bog'liqlikda.</li><li>Qiymat doim matn.</li><li>To'g'ridan-to'g'ri javobda — <code>headers={...}</code> argumenti.</li><li>Boshqa origin'dagi JavaScript ko'rishi uchun — <code>CORSMiddleware(expose_headers=[...])</code>.</li><li>Keyingi mavzu: status kodni endpoint ichida o'zgartirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Brauzer JavaScript'iga maxsus header'larni ko'rsatish uchun <code>CORSMiddleware</code> parametri?"
+  },
+  {
+   "q": "Header qiymati qaysi turda bo'lishi kerak? (int/str)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik <code>Response</code> olishi mumkinmi?",
+   "options": [
+    "Faqat klass",
+    "Yo'q",
+    "Ha — endpoint bilan bir xil obyekt",
+    "Faqat async"
+   ]
+  },
+  {
+   "q": "<code>expose_headers</code> siz boshqa origin JavaScript'i X-Jami-Soni ni?",
+   "options": [
+    "Faqat GET da",
+    "Xato",
+    "Ko'rmaydi",
+    "Ko'radi"
+   ]
+  },
+  {
+   "q": "<code>response.headers[\"X\"] = 5</code>?",
+   "options": [
+    "Matn kerak — str(5)",
+    "422",
+    "Avtomatik aylanadi",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "Header nomlari katta-kichik harfga sezgirmi?",
+   "options": [
+    "Yo'q",
+    "Faqat X- lar",
+    "Ha",
+    "Faqat HTTP/2 da"
+   ]
+  },
+  {
+   "q": "JSONResponse qaytarilsa header?",
+   "options": [
+    "headers= argumenti bilan",
+    "Mumkin emas",
+    "Faqat middleware",
+    "Response parametri bilan"
+   ]
+  }
+ ]
+}

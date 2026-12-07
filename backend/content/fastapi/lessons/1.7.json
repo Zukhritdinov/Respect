@@ -1,0 +1,71 @@
+{
+ "id": "1.7",
+ "topic": 1,
+ "title": "Pydantic: tekshiruvchi va o'giruvchi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Chegara posti: kelgan hujjatni qolip bilan solishtiradi, mayda narsani to'g'rilaydi, noto'g'risini <b>qaytarib yuboradi</b> va sababini aytadi.</div>\n<p><b>Pydantic</b> — tip ko'rsatmalariga qarab ma'lumotni haqiqatan <b>tekshiradigan</b> kutubxona. FastAPI butunlay shunga tayanadi. Klass <code>BaseModel</code> dan meros oladi:</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Foydalanuvchi(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    ism: <span class=\"t\">str</span> = <span class=\"s\">\"Mehmon\"</span>\n    kelgan: datetime | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    dostlar: <span class=\"t\">list</span>[<span class=\"t\">int</span>] = []\n\n\nkelgan_malumot = {<span class=\"s\">\"id\"</span>: <span class=\"s\">\"123\"</span>, <span class=\"s\">\"kelgan\"</span>: <span class=\"s\">\"2026-01-05 12:22\"</span>, <span class=\"s\">\"dostlar\"</span>: [1, <span class=\"s\">\"2\"</span>], <span class=\"s\">\"yashirin\"</span>: <span class=\"s\">\"x\"</span>}\nf = Foydalanuvchi(**kelgan_malumot)\n<span class=\"t\">print</span>(f)\n<span class=\"t\">print</span>(f.<span class=\"t\">id</span> + 1, f.kelgan.year, f.model_dump())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"t\">id</span>: <span class=\"t\">int</span></code></td><td>Standart qiymati yo'q — <b>majburiy</b> maydon.</td></tr><tr><td>10</td><td><code>dostlar: <span class=\"t\">list</span>[<span class=\"t\">int</span>] = []</code></td><td>Pydantic'da <code>= []</code> xavfsiz: har obyektga yangi ro'yxat beriladi (dataclass'dan farqi).</td></tr><tr><td>14</td><td><code>f = Foydalanuvchi(**kelgan_malumot)</code></td><td><code>**</code> lug'at kalitlarini argumentlarga yoyadi: <code>id=\"123\", kelgan=...</code>.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(f)</code></td><td>Matnlar kerakli turga <b>o'girildi</b>: <code>\"123\"</code> → <code>123</code>, sana matni → <code>datetime</code>, <code>\"2\"</code> → <code>2</code>. Noma'lum <code>yashirin</code> tashlab yuborildi.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(f.<span class=\"t\">id</span> + 1, f.kelgan.year, f.model_dump())</code></td><td>Endi bemalol hisoblasa bo'ladi. <code>model_dump()</code> — obyektni lug'atga aylantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">id=123 ism='Mehmon' kelgan=datetime.datetime(2026, 1, 5, 12, 22) dostlar=[1, 2]\n124 2026 {'id': 123, 'ism': 'Mehmon', 'kelgan': datetime.datetime(2026, 1, 5, 12, 22), 'dostlar': [1, 2]}</pre></details>\n<h3>Nima o'giriladi, nima rad etiladi?</h3>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, ValidationError\n\n\n<span class=\"k\">class</span> M(BaseModel):\n    son: <span class=\"t\">int</span> = 0\n    matn: <span class=\"t\">str</span> = <span class=\"s\">\"\"</span>\n    ha: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n    royxat: <span class=\"t\">list</span>[<span class=\"t\">int</span>] = []\n\n\n<span class=\"k\">def</span> sina(**kw):\n    (nom, qiymat), = kw.items()\n    <span class=\"k\">try</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{nom} = {qiymat!r} -&gt; {getattr(M(**kw), nom)!r}\"</span>)\n    <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{nom} = {qiymat!r} -&gt; RAD: {e.errors()[0]['type']}\"</span>)\n\n\n<span class=\"k\">for</span> q <span class=\"k\">in</span> [<span class=\"s\">\"12\"</span>, <span class=\"s\">\"12.0\"</span>, 12.0, 12.5, <span class=\"s\">\"12.5\"</span>, <span class=\"s\">\"abc\"</span>, <span class=\"k\">True</span>, <span class=\"k\">None</span>]:\n    sina(son=q)\nsina(matn=5)\n<span class=\"k\">for</span> q <span class=\"k\">in</span> [<span class=\"s\">\"yes\"</span>, 1, 2]:\n    sina(ha=q)\n<span class=\"k\">for</span> q <span class=\"k\">in</span> [(1, <span class=\"s\">\"2\"</span>), <span class=\"s\">\"123\"</span>, [1, <span class=\"s\">\"x\"</span>]]:\n    sina(royxat=q)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>(nom, qiymat), = kw.items()</code></td><td>Bitta argumentni nomi va qiymatiga ajratamiz.</td></tr><tr><td>19</td><td><code><span class=\"k\">for</span> q <span class=\"k\">in</span> [<span class=\"s\">\"12\"</span>, <span class=\"s\">\"12.0\"</span>, 12.0, 12.5, <span class=\"s\">\"12.5\"</span>, <span class=\"s\">\"abc\"</span>, <span class=\"k\">True</span>, <span class=\"k\">None</span>]:</code></td><td>Aniq o'girsa bo'ladigani o'giriladi: <code>\"12.0\"</code> → 12. Lekin 12.5 <b>yaxlitlanmaydi</b> — ma'lumot yo'qolardi. <code>True</code> esa 1 bo'ldi (1.3).</td></tr><tr><td>21</td><td><code>sina(matn=5)</code></td><td>Teskarisi ishlamaydi: son matnga o'girilmaydi.</td></tr><tr><td>22</td><td><code><span class=\"k\">for</span> q <span class=\"k\">in</span> [<span class=\"s\">\"yes\"</span>, 1, 2]:</code></td><td><code>bool</code> uchun <code>yes</code>, <code>1</code>, <code>on</code>, <code>true</code> ... qabul qilinadi; 2 esa yo'q.</td></tr><tr><td>24</td><td><code><span class=\"k\">for</span> q <span class=\"k\">in</span> [(1, <span class=\"s\">\"2\"</span>), <span class=\"s\">\"123\"</span>, [1, <span class=\"s\">\"x\"</span>]]:</code></td><td>Kortej ro'yxatga o'tadi, matn esa ro'yxat emas. Ro'yxat ichidagi har element ham tekshiriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">son = '12' -&gt; 12\nson = '12.0' -&gt; 12\nson = 12.0 -&gt; 12\nson = 12.5 -&gt; RAD: int_from_float\nson = '12.5' -&gt; RAD: int_parsing\nson = 'abc' -&gt; RAD: int_parsing\nson = True -&gt; 1\nson = None -&gt; RAD: int_type\nmatn = 5 -&gt; RAD: string_type\nha = 'yes' -&gt; True\nha = 1 -&gt; True\nha = 2 -&gt; RAD: bool_parsing\nroyxat = (1, '2') -&gt; [1, 2]\nroyxat = '123' -&gt; RAD: list_type\nroyxat = [1, 'x'] -&gt; RAD: int_parsing</pre></details>\n<h3>Xatoni o'qish</h3>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, ValidationError\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narxlar: <span class=\"t\">list</span>[<span class=\"t\">int</span>]\n\n\n<span class=\"k\">try</span>:\n    Kitob(narxlar=[100, <span class=\"s\">\"qimmat\"</span>, 300])\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e.error_count(), <span class=\"s\">\"ta xato\"</span>)\n    <span class=\"k\">for</span> x <span class=\"k\">in</span> e.errors():\n        <span class=\"t\">print</span>(x[<span class=\"s\">\"loc\"</span>], <span class=\"s\">\"|\"</span>, x[<span class=\"s\">\"type\"</span>], <span class=\"s\">\"|\"</span>, x[<span class=\"s\">\"msg\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"t\">print</span>(e.error_count(), <span class=\"s\">\"ta xato\"</span>)</code></td><td>Hamma xato <b>birdan</b> aytiladi, birinchisida to'xtamaydi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(x[<span class=\"s\">\"loc\"</span>], <span class=\"s\">\"|\"</span>, x[<span class=\"s\">\"type\"</span>], <span class=\"s\">\"|\"</span>, x[<span class=\"s\">\"msg\"</span>])</code></td><td><code>loc</code> — joyi: <code>narxlar</code> ning 1-elementi (0 dan sanaladi). FastAPI aynan shu ro'yxatni mijozga <b>422</b> javobida yuboradi (6.4).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 ta xato\n('nom',) | missing | Field required\n('narxlar', 1) | int_parsing | Input should be a valid integer, unable to parse string as an integer</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.7\"><div class=\"card\"><b>🧪 Interaktiv: validatsiya</b><br>\n<code>id</code> maydoniga tashqaridan kelgan qiymatni yozing: <input id=\"pi\" value=\"123\" size=\"8\"> \n<button class=\"b\" onclick=\"pyd()\">Tekshirish</button>\n<div class=\"flow\" id=\"pf\"><div class=\"st\">Tashqi ma'lumot</div><span class=\"ar\">→</span><div class=\"st\">Pydantic User</div><span class=\"ar\">→</span><div class=\"st\">Natija</div></div>\n<pre id=\"po\" style=\"min-height:60px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>BaseModel</code> — ko'rsatmalar bo'yicha tekshiradi va o'giradi.</li><li>Yo'qotishsiz o'giradi; 12.5 → int yoki son → matn — rad.</li><li><code>ValidationError.errors()</code> — hamma xato, joyi bilan.</li><li>Keyingi dars: Annotated.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic modeli qaysi klassdan meros oladi?"
+  },
+  {
+   "q": "Modelni lug'atga aylantiruvchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>id: int</code> ga <code>\"123\"</code> berilsa?",
+   "options": [
+    "Xato",
+    "Matn qoladi",
+    "123 ga o'giriladi",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>son: int</code> ga 12.5?",
+   "options": [
+    "13",
+    "12",
+    "Rad etiladi",
+    "12.5"
+   ]
+  },
+  {
+   "q": "<code>matn: str</code> ga 5?",
+   "options": [
+    "5",
+    "\"5\"",
+    "Bo'sh",
+    "Rad etiladi"
+   ]
+  },
+  {
+   "q": "Uchta maydonda xato bo'lsa?",
+   "options": [
+    "Uchalasi birdan aytiladi",
+    "Faqat birinchisi",
+    "Hech biri",
+    "Oxirgisi"
+   ]
+  },
+  {
+   "q": "Pydantic'da <code>dostlar: list[int] = []</code>?",
+   "options": [
+    "Umumiy ro'yxat",
+    "Xavfsiz, har obyektga yangi",
+    "None",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Modelda yo'q maydon kelsa (standart holat)?",
+   "options": [
+    "Xato",
+    "Tashlab yuboriladi",
+    "None",
+    "Qo'shiladi"
+   ]
+  }
+ ]
+}

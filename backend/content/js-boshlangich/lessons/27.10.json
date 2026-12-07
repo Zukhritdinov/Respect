@@ -1,0 +1,56 @@
+{
+ "id": "27.10",
+ "topic": 27,
+ "title": "Ko'tarilishni to'xtatish",
+ "html": "<div class=\"theory\"><p><code>event.stopPropagation()</code> hodisaning yuqoriga ko'tarilishini to'xtatadi — ota elementlar ishlovchilari ishlamaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. stopPropagation</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding:15px;background:#fdd\"</span><span class=\"k\">&gt;</span>div\n  <span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>tugma<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#parent'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; console.log(<span class=\"s\">'div'</span>));\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  event.stopPropagation();       <span class=\"c\">// div gacha yetib bormaydi</span>\n  console.log(<span class=\"s\">'tugma'</span>);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot; style=\\&quot;padding:15px;background:#fdd\\&quot;&gt;div\\n  &lt;button id=\\&quot;btn\\&quot;&gt;tugma&lt;/button&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#parent&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; console.log(&#x27;div&#x27;));\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  event.stopPropagation();       // div gacha yetib bormaydi\\n  console.log(&#x27;tugma&#x27;);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Modal oyna: fon bosilganda oyna yopilsin, lekin oyna ichi bosilganda yopilmasin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"bg\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"background:rgba(0,0,0,.4);padding:30px\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"modal\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"background:#fff;padding:20px\"</span><span class=\"k\">&gt;</span>Oyna ichi<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> bg = document.querySelector(<span class=\"s\">'#bg'</span>);\nbg.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">this</span>.style.display = <span class=\"s\">'none'</span>;\n});\ndocument.querySelector(<span class=\"s\">'#modal'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(event) {\n  event.stopPropagation();\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;bg\\&quot; style=\\&quot;background:rgba(0,0,0,.4);padding:30px\\&quot;&gt;\\n  &lt;div id=\\&quot;modal\\&quot; style=\\&quot;background:#fff;padding:20px\\&quot;&gt;Oyna ichi&lt;/div&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let bg = document.querySelector(&#x27;#bg&#x27;);\\nbg.addEventListener(&#x27;click&#x27;, function() {\\n  this.style.display = &#x27;none&#x27;;\\n});\\ndocument.querySelector(&#x27;#modal&#x27;).addEventListener(&#x27;click&#x27;, function(event) {\\n  event.stopPropagation();\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>event.stopPropagation()</code> nima qiladi?",
+   "options": [
+    "Ishlovchini uzadi",
+    "Sahifani to'xtatadi",
+    "Hodisaning yuqoriga ko'tarilishini to'xtatadi",
+    "Standart amalni bekor qiladi"
+   ]
+  },
+  {
+   "q": "Tugmada stopPropagation; ota div ishlovchisi?",
+   "options": [
+    "Ishlaydi",
+    "Xato",
+    "Ikki marta",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "stopPropagation va preventDefault farqi?",
+   "options": [
+    "Ikkalasi standart amalni",
+    "Farqi yo'q",
+    "Ikkalasi ko'tarilishni",
+    "Biri ko'tarilishni, biri brauzer amalini to'xtatadi"
+   ]
+  },
+  {
+   "q": "Havolada faqat stopPropagation — o'tish bo'ladimi?",
+   "options": [
+    "Ha",
+    "Ba'zan",
+    "Xato",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Ko'tarilishni to'xtatishni ko'p ishlatish yaxshimi?",
+   "options": [
+    "Majburiy",
+    "Farqi yo'q",
+    "Yo'q, boshqa kodga (delegatsiyaga) xalal berishi mumkin",
+    "Ha, doim"
+   ]
+  }
+ ],
+ "source_n": 425
+}

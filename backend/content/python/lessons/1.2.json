@@ -1,0 +1,74 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "Python'ni o'rnatish va ishga tushirish",
+ "html": "<p>Python'da kod yozish uchun avval uni kompyuterga o'rnatish kerak. Quyida Windows uchun qadamlar — har birini shoshmasdan bajaring.</p>\n<h2>1-qadam. O'rnatish</h2>\n<ol><li><b>python.org/downloads</b> saytiga kiring va eng so'nggi Python 3 ni yuklab oling.</li><li>Yuklangan faylni oching. Agar oynada <b>Add python.exe to PATH</b> degan katakcha bo'lsa — uni belgilang.</li><li><b>Install Now</b> tugmasini bosing va o'rnatish tugashini kuting.</li></ol>\n<p><b>PATH</b> nima degani? Bu — terminal buyruqlarni qidiradigan papkalar ro'yxati. Python shu ro'yxatga qo'shilsa, terminalda istalgan papkadan <code>python</code> deb yozib uni chaqira olasiz.</p>\n<h2>2-qadam. O'rnatilganini tekshirish</h2>\n<p><b>PowerShell</b> ni oching (Start menyusida \"PowerShell\" deb qidiring) va quyidagini yozib, Enter bosing:</p>\n<pre class=\"shell\">PS&gt; py --version\nPython 3.14.0</pre>\n<p>Versiya raqami chiqsa — hammasi joyida (raqam sizda boshqacha bo'lishi mumkin, muhimi 3 bilan boshlansin). <code>py</code> — Windows uchun maxsus ishga tushirgich, u python.org'dan o'rnatilgan Python bilan birga keladi va PATH sozlanmagan bo'lsa ham ishlaydi. Shuning uchun Windows'da <code>py</code> buyrug'i eng ishonchli tanlov. <code>python --version</code> ham ishlasa — yanada yaxshi, ikkalasidan foydalanish mumkin.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Agar <code>python</code> yozganingizda Microsoft Store ochilsa, bu Windows'ning \"o'rnatib qo'yaymi?\" degan taklifi. Uni yoping va <code>py</code> dan foydalaning — u python.org'dan o'rnatgan Python'ingizni ishga tushiradi.</div>\n<h2>3-qadam. Interaktiv rejim (REPL)</h2>\n<p>Terminalda faqat <code>py</code> deb yozsangiz, <code>&gt;&gt;&gt;</code> belgisi chiqadi. Bu <b>REPL</b> (o'qi–bajar–chiqar sikli): siz bitta buyruq yozasiz, Python uni darhol bajarib, natijani ko'rsatadi. Biror narsani tez sinab ko'rish uchun juda qulay:</p>\n<pre class=\"shell\">&gt;&gt;&gt; 2 + 3\n5\n&gt;&gt;&gt; print(\"Salom\")\nSalom</pre>\n<p>REPL'dan chiqish uchun <code>exit()</code> yozing yoki <b>Ctrl + Z</b>, keyin <b>Enter</b> bosing (macOS va Linux'da — Ctrl + D).</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> E'tibor bering: REPL'da <code>2 + 3</code> yozishning o'zi yetarli — natija avtomatik ko'rinadi. Faylda esa natijani ko'rish uchun <code>print()</code> kerak. Buning sababini 4-qadamda ko'ramiz.</div>\n<h2>4-qadam. Dastur faylini yozish</h2>\n<p>REPL'da yozilgan narsa oyna yopilishi bilan yo'qoladi. Haqiqiy dasturlar <code>.py</code> kengaytmali faylga yoziladi — ularni saqlash, tahrirlash va xohlagancha qayta ishga tushirish mumkin. Kod yozish uchun qulay muharrir — bepul <b>VS Code</b>; unga <b>Python</b> kengaytmasini o'rnating.</p>\n<ol><li>Yangi papka oching, masalan <code>D:\\python-darslar</code>.</li><li>Unda <code>salom.py</code> faylini yarating va ichiga quyidagi kodni yozing.</li><li>Terminalda shu papkaga o'ting va faylni ishga tushiring.</li></ol>\n<p class=\"ex-title\">🧪 salom.py</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"Salom!\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Bu mening birinchi dasturim.\"</span>)\n2 + 3</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Salom!\"</span>)</code></td><td>Birinchi <code>print</code> — birinchi qatorni chiqaradi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Bu mening birinchi dasturim.\"</span>)</code></td><td>Python fayldagi buyruqlarni yuqoridan pastga bajaradi, shuning uchun bu gap ikkinchi bo'lib, yangi qatordan chiqadi.</td></tr><tr><td>3</td><td><code>2 + 3</code></td><td>Bu ifoda hisoblanadi (natija 5), lekin faylda natijalar o'z-o'zidan ekranga chiqmaydi. Ko'rish uchun <code>print(2 + 3)</code> yozish kerak edi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom!\nBu mening birinchi dasturim.</pre></details>\n<pre class=\"shell\">PS&gt; cd D:\\python-darslar\nPS&gt; py salom.py\nSalom!\nBu mening birinchi dasturim.</pre>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>py salom.py</code> — terminal buyrug'i. Uni <code>&gt;&gt;&gt;</code> belgisidan keyin (REPL ichida) yozsangiz, Python uni tushunmaydi va xato beradi. Avval REPL'dan chiqing.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Python'ni python.org'dan o'rnating; Windows'da <code>py --version</code> bilan tekshiring.</li><li><code>py</code> — Windows'da Python'ni ishga tushirishning eng ishonchli usuli.</li><li><code>&gt;&gt;&gt;</code> — REPL: buyruqlar darhol bajariladi; chiqish — <code>exit()</code> yoki Ctrl+Z, Enter.</li><li>Dasturlar <code>.py</code> faylga yoziladi va <code>py fayl.py</code> bilan ishga tushiriladi.</li><li>Faylda natijani ko'rish uchun <code>print()</code> kerak.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Windows'da Python versiyasini ko'rish buyrug'ini yozing: <code>py ____</code>"
+  },
+  {
+   "q": "Python dastur fayllari qaysi kengaytma bilan tugaydi? (nuqta bilan)"
+  },
+  {
+   "q": "REPL'dan chiqish uchun nima yoziladi? (qavslari bilan)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Windows'da Python'ni ishga tushirishning eng ishonchli buyrug'i?",
+   "options": [
+    "<code>py</code>",
+    "<code>python.exe --run</code>",
+    "<code>start python</code>",
+    "<code>run</code>"
+   ]
+  },
+  {
+   "q": "<code>&gt;&gt;&gt;</code> belgisi nimani bildiradi?",
+   "options": [
+    "Python REPL'i buyruq kutyapti",
+    "Xato yuz berdi",
+    "Fayl saqlandi",
+    "Internet uzildi"
+   ]
+  },
+  {
+   "q": "<code>salom.py</code> faylini qanday ishga tushiramiz?",
+   "options": [
+    "<code>run salom</code>",
+    "<code>open salom.py</code>",
+    "<code>salom.exe</code>",
+    "<code>py salom.py</code>"
+   ]
+  },
+  {
+   "q": "REPL'da <code>2 + 3</code> yozsak nima chiqadi?",
+   "options": [
+    "2 + 3",
+    "Xato",
+    "5",
+    "23"
+   ]
+  },
+  {
+   "q": "<code>.py</code> faylda faqat <code>2 + 3</code> deb yozib ishga tushirsak ekranga nima chiqadi?",
+   "options": [
+    "2 + 3",
+    "5",
+    "Hech narsa",
+    "Xato"
+   ]
+  },
+  {
+   "q": "PATH nima?",
+   "options": [
+    "Python'ning yangi versiyasi",
+    "Fayl kengaytmasi",
+    "Terminal buyruqlarni qidiradigan papkalar ro'yxati",
+    "Xato turi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "2.5",
+ "topic": 2,
+ "title": "async, await va korutina",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Oshxonadan <b>chek</b> oldingiz. Chek — osh emas; osh tayyor bo'lganda uni chek bilan olasiz. <code>async def</code> funksiyani chaqirish — chek olish, <code>await</code> — oshni olish.</div>\n<p><code>async def</code> funksiya chaqirilganda ichidagi kod <b>hali bajarilmaydi</b>: u <b>korutina</b> (coroutine) obyektini — \"chek\"ni qaytaradi:</p>\n<pre><span class=\"k\">import</span> asyncio\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> osh(porsiya: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"pishirilyapti...\"</span>)\n    <span class=\"k\">await</span> asyncio.sleep(0.01)\n    <span class=\"k\">return</span> <span class=\"s\">f\"{porsiya} porsiya osh\"</span>\n\n\nchek = osh(2)\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(chek).<span class=\"t\">__name__</span>)\n<span class=\"t\">print</span>(asyncio.run(chek))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>chek = osh(2)</code></td><td>Chaqirdik, lekin \"pishirilyapti\" chiqmadi — kod boshlanmadi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(chek).<span class=\"t\">__name__</span>)</code></td><td>Qo'limizda korutina obyekti bor, matn emas.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(asyncio.run(chek))</code></td><td><code>asyncio.run</code> (yoki boshqa korutina ichida <code>await</code>) uni haqiqatan bajaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">coroutine\npishirilyapti...\n2 porsiya osh</pre></details>\n<h3>await ni unutsangiz</h3>\n<p>Yangi boshlovchilarning birinchi xatosi. FastAPI'da u qanday ko'rinadi:</p>\n<pre><span class=\"k\">import</span> warnings\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nwarnings.simplefilter(<span class=\"s\">\"ignore\"</span>)\napp = FastAPI()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> bazadan() -&gt; <span class=\"t\">dict</span>:\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob\"</span>: <span class=\"s\">\"Sarob\"</span>}\n\n\n@app.get(<span class=\"s\">\"/xato\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> xato():\n    <span class=\"k\">return</span> bazadan()\n\n\n@app.get(<span class=\"s\">\"/togri\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> togri():\n    <span class=\"k\">return</span> <span class=\"k\">await</span> bazadan()\n\n\nmijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"/xato\"</span>, mijoz.get(<span class=\"s\">\"/xato\"</span>).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"/togri\"</span>, mijoz.get(<span class=\"s\">\"/togri\"</span>).json())\n<span class=\"k\">try</span>:\n    TestClient(app).get(<span class=\"s\">\"/xato\"</span>)\n<span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"serverda:\"</span>, <span class=\"t\">str</span>(e)[:50])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>warnings.simplefilter(<span class=\"s\">\"ignore\"</span>)</code></td><td>Odatda Python <code>coroutine ... was never awaited</code> ogohlantirishini chiqaradi — uni ko'rsangiz, <code>await</code> qidiring. Bu yerda natija toza chiqsin deb o'chirdik.</td></tr><tr><td>16</td><td><code><span class=\"k\">return</span> bazadan()</code></td><td><code>await</code> yo'q: natija o'rniga \"chek\" qaytdi. FastAPI uni JSON'ga aylantira olmadi — 500.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"serverda:\"</span>, <span class=\"t\">str</span>(e)[:50])</code></td><td>Server xatosi aynan shuni aytadi: <code>coroutine</code> obyekti.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/xato 500\n/togri {'kitob': 'Sarob'}\nserverda: [TypeError(\"'coroutine' object is not iterable\"), </pre></details>\n<h3>Bir nechta ishni birga kutish</h3>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> sorov(nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">await</span> asyncio.sleep(0.15)\n    <span class=\"k\">return</span> nom.upper()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    boshi = time.perf_counter()\n    a = <span class=\"k\">await</span> sorov(<span class=\"s\">\"ob-havo\"</span>)\n    b = <span class=\"k\">await</span> sorov(<span class=\"s\">\"valyuta\"</span>)\n    ketma_ket = time.perf_counter() - boshi\n\n    boshi = time.perf_counter()\n    c, d = <span class=\"k\">await</span> asyncio.gather(sorov(<span class=\"s\">\"ob-havo\"</span>), sorov(<span class=\"s\">\"valyuta\"</span>))\n    gather = time.perf_counter() - boshi\n\n    boshi = time.perf_counter()\n    <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.TaskGroup() <span class=\"k\">as</span> guruh:\n        v1 = guruh.create_task(sorov(<span class=\"s\">\"ob-havo\"</span>))\n        v2 = guruh.create_task(sorov(<span class=\"s\">\"valyuta\"</span>))\n    <span class=\"t\">print</span>(a, b, <span class=\"s\">\"|\"</span>, c, d, <span class=\"s\">\"|\"</span>, v1.result(), v2.result())\n    <span class=\"t\">print</span>(<span class=\"s\">\"gather tezroq:\"</span>, gather &lt; 0.8 * ketma_ket, <span class=\"s\">\"| TaskGroup tezroq:\"</span>, time.perf_counter() - boshi &lt; 0.8 * ketma_ket)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>a = <span class=\"k\">await</span> sorov(<span class=\"s\">\"ob-havo\"</span>)</code></td><td>Ikkinchisi birinchisi tugagach boshlanadi: 0.15 + 0.15 soniya.</td></tr><tr><td>17</td><td><code>c, d = <span class=\"k\">await</span> asyncio.gather(sorov(<span class=\"s\">\"ob-havo\"</span>), sorov(<span class=\"s\">\"valyuta\"</span>))</code></td><td>Birga: ~0.15. Natijalar yozilgan tartibda qaytadi.</td></tr><tr><td>21</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.TaskGroup() <span class=\"k\">as</span> guruh:</code></td><td><code>TaskGroup</code> (Python 3.11+) — zamonaviyroq: bitta vazifa xato bersa, qolganlari <b>bekor qilinadi</b>. Yangi kodda shuni tanlang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OB-HAVO VALYUTA | OB-HAVO VALYUTA | OB-HAVO VALYUTA\ngather tezroq: True | TaskGroup tezroq: True</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Kim birinchi <code>async</code> funksiyani chaqiradi? FastAPI'da bu haqda o'ylamaysiz: endpoint'ingizni server o'zi <code>await</code> qiladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.5\"><div class=\"card\"><b>🧪 Qoida tekshiruvchi:</b> funksiya turini tanlang va <code>await</code> ishlatsa bo'ladimi?<br>\n<button class=\"b\" onclick=\"aw(1)\">async def ichida</button> <button class=\"b\" onclick=\"aw(0)\" style=\"background:var(--acc2)\">oddiy def ichida</button><div class=\"fb\" id=\"awr\" style=\"margin-top:8px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>async def</code> chaqirilsa — korutina (chek), natija emas.</li><li><code>await</code> natijani oladi; unutilsa — 500 va ogohlantirish.</li><li>Birga kutish: <code>gather</code> yoki <code>TaskGroup</code>.</li><li>Keyingi dars: FastAPI funksiyangizni qayerda bajaradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>async def</code> funksiya chaqirilganda qaytadigan obyekt nomi?"
+  },
+  {
+   "q": "Korutinani eng tashqarida ishga tushiruvchi funksiya? (<code>asyncio....</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>x = osh(2)</code> (async def osh) dan keyin <code>x</code>?",
+   "options": [
+    "Xato",
+    "None",
+    "Korutina obyekti",
+    "Natija"
+   ]
+  },
+  {
+   "q": "Endpoint'da <code>await</code> unutilsa (<code>return bazadan()</code>)?",
+   "options": [
+    "404",
+    "422",
+    "500",
+    "200 to'g'ri javob"
+   ]
+  },
+  {
+   "q": "<code>was never awaited</code> ogohlantirishi?",
+   "options": [
+    "Baza o'chiq",
+    "Parol xato",
+    "Sekin kod",
+    "await unutilgan"
+   ]
+  },
+  {
+   "q": "<code>TaskGroup</code> da bitta vazifa xato bersa?",
+   "options": [
+    "Qolganlari bekor qilinadi",
+    "Jim qoladi",
+    "Davom etadi",
+    "Qayta urinadi"
+   ]
+  },
+  {
+   "q": "<code>gather</code> natijalari tartibi?",
+   "options": [
+    "Alifbo",
+    "Tugash tartibida",
+    "Yozilgan tartibda",
+    "Tasodifiy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "30.3",
+ "topic": 30,
+ "title": "Siklda elementlar yaratish",
+ "html": "<div class=\"theory\"><p>Siklda har iteratsiyada yangi element yaratib qo'shamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 10 ta li</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> list = document.querySelector(<span class=\"s\">'#list'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">10</span>; i++) {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = i;\n  list.appendChild(li);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let list = document.querySelector(&#x27;#list&#x27;);\\nfor (let i = 1; i &lt;= 10; i++) {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = i;\\n  list.appendChild(li);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ro'yxatga 1 dan 10 gacha sonlarning kvadratlarini <code>li</code> qilib qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> list = document.querySelector(<span class=\"s\">'#list'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">10</span>; i++) {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = i * i;\n  list.appendChild(li);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let list = document.querySelector(&#x27;#list&#x27;);\\nfor (let i = 1; i &lt;= 10; i++) {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = i * i;\\n  list.appendChild(li);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "1..10 siklida har safar li yaratilsa, nechta li qo'shiladi?",
+   "options": [
+    "1",
+    "11",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "q": "li ni sikldan tashqarida bir marta yaratib, siklda append qilsak?",
+   "options": [
+    "Faqat bitta li bo'ladi (ko'chib yuradi)",
+    "Xato",
+    "10 ta li",
+    "0 ta"
+   ]
+  },
+  {
+   "q": "<code>li.textContent = i</code> da i soni?",
+   "options": [
+    "Yozilmaydi",
+    "Xato",
+    "NaN",
+    "Matnga aylanib yoziladi"
+   ]
+  },
+  {
+   "q": "Siklda yaratish qachon kerak?",
+   "options": [
+    "Hech qachon",
+    "Faqat bitta element uchun",
+    "Faqat jadvalda",
+    "Ko'p bir xil element kerak bo'lganda"
+   ]
+  },
+  {
+   "q": "for (let i = 1; i &lt;= 10; i++) da oxirgi li matni?",
+   "options": [
+    "10",
+    "1",
+    "9",
+    "11"
+   ]
+  }
+ ],
+ "source_n": 457
+}

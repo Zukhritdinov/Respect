@@ -1,0 +1,74 @@
+{
+ "id": "24.1",
+ "topic": 24,
+ "title": "Abstrakt klass va abstrakt metod",
+ "html": "<p><b>Abstraksiya</b> — \"<b>nima</b> qilishi\" ni belgilab, \"<b>qanday</b> qilishi\" ni yashirish yoki keyinga qoldirish.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Mashina haydayotganda rul va pedallarni bilasiz, dvigatel ichini emas. Har mashinada rul <b>bo'lishi shart</b> — bu shartnoma. Dvigatel benzinlimi, elektrlimi — har zavodning ishi.</div>\n<h2>Muammo: shartnoma buzilsa</h2>\n<p class=\"ex-title\">🧪 Xato juda kech bilindi</p>\n<pre><span class=\"k\">class</span> Shakl:\n    <span class=\"k\">def</span> yuza(self):\n        <span class=\"k\">raise</span> <span class=\"t\">NotImplementedError</span>\n\n\n<span class=\"k\">class</span> Doira(Shakl):\n    <span class=\"k\">def</span> yuzaa(self):\n        <span class=\"k\">return</span> 3.14\n\n\nd = Doira()\n<span class=\"t\">print</span>(<span class=\"s\">\"obyekt yaratildi\"</span>)\nd.yuza()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">raise</span> <span class=\"t\">NotImplementedError</span></code></td><td>Eski usul: \"bolalar yozsin\".</td></tr><tr><td>7</td><td><code><span class=\"k\">def</span> yuzaa(self):</code></td><td>Dasturchi nomni xato yozdi: <code>yuzaa</code>.</td></tr><tr><td>11</td><td><code>d = Doira()</code></td><td>Obyekt bemalol yaratildi! Xato faqat metod <b>chaqirilganda</b> chiqdi — balki bir oydan keyin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">obyekt yaratildi\nTraceback (most recent call last):\n  ...\nNotImplementedError: </pre></details>\n<h2>abc moduli</h2>\n<pre><span class=\"k\">from</span> abc <span class=\"k\">import</span> ABC, abstractmethod\n\n\n<span class=\"k\">class</span> Shakl(ABC):\n    <span class=\"k\">def</span> __init__(self, nom):\n        self.nom = nom\n\n    @abstractmethod\n    <span class=\"k\">def</span> yuza(self):\n        <span class=\"s\">\"\"\"Yuzani qaytaradi.\"\"\"</span>\n\n    @<span class=\"t\">property</span>\n    @abstractmethod\n    <span class=\"k\">def</span> burchaklar(self): ...\n\n    <span class=\"k\">def</span> tasvir(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{self.nom}: yuza {self.yuza()}, {self.burchaklar} burchak\"</span>\n\n\n<span class=\"k\">class</span> Kvadrat(Shakl):\n    burchaklar = 4\n\n    <span class=\"k\">def</span> __init__(self, a):\n        <span class=\"t\">super</span>().__init__(<span class=\"s\">\"Kvadrat\"</span>)\n        self.a = a\n\n    <span class=\"k\">def</span> yuza(self):\n        <span class=\"k\">return</span> self.a ** 2\n\n\n<span class=\"t\">print</span>(Kvadrat(5).tasvir())\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(Shakl.__abstractmethods__))\nShakl(<span class=\"s\">\"oddiy\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">class</span> Shakl(ABC):</code></td><td><code>ABC</code> dan meros — abstrakt klass.</td></tr><tr><td>8</td><td><code>@abstractmethod</code></td><td>Bolalar <b>albatta</b> yozishi kerak bo'lgan metod.</td></tr><tr><td>12</td><td><code>@<span class=\"t\">property</span></code></td><td>Abstrakt atribut (property) ham bo'ladi.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> tasvir(self):</code></td><td>Oddiy metod ham bo'lishi mumkin: u hali yozilmagan <code>yuza</code> ga tayanadi — qolip metod.</td></tr><tr><td>21</td><td><code>burchaklar = 4</code></td><td>Abstrakt property'ni oddiy klass atributi bilan ham yopsa bo'ladi.</td></tr><tr><td>33</td><td><code>Shakl(<span class=\"s\">\"oddiy\"</span>)</code></td><td>Abstrakt klassdan obyekt yasab bo'lmaydi: \"umuman shakl\" degan narsa yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Kvadrat: yuza 25, 4 burchak\n['burchaklar', 'yuza']\nTraceback (most recent call last):\n  ...\nTypeError: Can't instantiate abstract class Shakl without an implementation for abstract methods 'burchaklar', 'yuza'</pre></details>\n<p class=\"ex-title\">🧪 Endi xato darrov bilinadi</p>\n<pre><span class=\"k\">from</span> abc <span class=\"k\">import</span> ABC, abstractmethod\n\n\n<span class=\"k\">class</span> Shakl(ABC):\n    @abstractmethod\n    <span class=\"k\">def</span> yuza(self): ...\n\n\n<span class=\"k\">class</span> Doira(Shakl):\n    <span class=\"k\">def</span> yuzaa(self):\n        <span class=\"k\">return</span> 3.14\n\n\nDoira()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code></code></td><td>Obyekt yaratishning o'zi to'xtatildi va qaysi metod yo'qligi aytildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: Can't instantiate abstract class Doira without an implementation for abstract method 'yuza'</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Abstrakt metodning <b>tanasi</b> ham bo'lishi mumkin: umumiy qismni yozib qo'ysangiz, bola <code>super().yuza()</code> bilan ishlatadi. Lekin bola baribir o'zinikini yozishi shart.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Abstraksiya — nima qilishini belgilash, qandayligini yashirish.</li><li><code>class X(ABC)</code> + <code>@abstractmethod</code> — bolalar yozishi shart.</li><li>Abstrakt klassdan (va to'liq bo'lmagan boladan) obyekt yasab bo'lmaydi.</li><li>Oddiy metodlar abstraktlarga tayanishi mumkin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Abstrakt klass qaysi klassdan meros oladi? (<code>abc</code> dan)"
+  },
+  {
+   "q": "Majburiy metod dekoratori?"
+  },
+  {
+   "q": "To'liq bo'lmagan abstrakt klassdan obyekt yasalsa qaysi xato?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Abstrakt klassdan obyekt?",
+   "options": [
+    "Bo'sh yaratiladi",
+    "Ogohlantirish",
+    "Yaratib bo'lmaydi",
+    "Yaratiladi"
+   ]
+  },
+  {
+   "q": "Bola abstrakt metodni yozmasa?",
+   "options": [
+    "None qaytadi",
+    "Undan ham obyekt bo'lmaydi",
+    "Otaniki ishlaydi",
+    "Ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>NotImplementedError</code> usulining kamchiligi?",
+   "options": [
+    "Sekin",
+    "Yo'q",
+    "Ishlamaydi",
+    "Xato faqat chaqirilganda"
+   ]
+  },
+  {
+   "q": "Abstrakt klassda oddiy metod?",
+   "options": [
+    "Bo'lishi mumkin",
+    "Faqat bitta",
+    "Faqat __init__",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Abstraksiya maqsadi?",
+   "options": [
+    "Nusxalash",
+    "Tezlik",
+    "Xotira",
+    "Nima qilishini belgilash"
+   ]
+  },
+  {
+   "q": "Abstrakt property?",
+   "options": [
+    "Faqat int",
+    "Mumkin",
+    "Faqat setter",
+    "Mumkin emas"
+   ]
+  }
+ ]
+}

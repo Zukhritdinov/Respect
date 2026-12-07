@@ -1,0 +1,62 @@
+{
+ "id": "62.1",
+ "topic": 62,
+ "title": "Parametrli bog'liqlik: obyekt va fabrika, kesh kaliti",
+ "html": "<p>31.2-darsda <code>__call__</code> li obyekt bilan sozlanadigan bog'liqlik yasadik: <code>LimitTekshir(10)</code>. Xuddi shu vazifani oddiy <b>fabrika funksiya</b> ham bajaradi — u sozlamani olib, ichki funksiyani qaytaradi (yopilish, closure). Ikkala usulda ham bitta muhim nozik joy bor — <b>kesh</b> (32.2):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\nchaqiruvlar = []\n\n\n<span class=\"k\">class</span> SozTaqiq:\n    <span class=\"k\">def</span> __init__(self, soz: <span class=\"t\">str</span>):\n        self.soz = soz\n\n    <span class=\"k\">def</span> __call__(self, q: <span class=\"t\">str</span> = <span class=\"s\">\"\"</span>) -&gt; <span class=\"t\">str</span>:\n        chaqiruvlar.append(<span class=\"s\">f\"taqiq:{self.soz}\"</span>)\n        <span class=\"k\">if</span> self.soz <span class=\"k\">in</span> q.lower():\n            <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">f\"'{self.soz}' so'zi taqiqlangan\"</span>)\n        <span class=\"k\">return</span> q\n\n\n<span class=\"k\">def</span> rol_kerak(rol: <span class=\"t\">str</span>):\n    <span class=\"k\">def</span> tekshir(x_rol: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"mehmon\"</span>) -&gt; <span class=\"t\">str</span>:\n        chaqiruvlar.append(<span class=\"s\">f\"rol:{rol}\"</span>)\n        <span class=\"k\">if</span> x_rol != rol:\n            <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">f\"{rol} roli kerak\"</span>)\n        <span class=\"k\">return</span> x_rol\n    <span class=\"k\">return</span> tekshir\n\n\nreklama = SozTaqiq(<span class=\"s\">\"reklama\"</span>)\n\n\n@app.get(<span class=\"s\">\"/qidiruv\"</span>)\n<span class=\"k\">def</span> qidiruv(\n    q1: Annotated[<span class=\"t\">str</span>, Depends(reklama)],\n    q2: Annotated[<span class=\"t\">str</span>, Depends(reklama)],\n    q3: Annotated[<span class=\"t\">str</span>, Depends(SozTaqiq(<span class=\"s\">\"reklama\"</span>))],\n    _: Annotated[<span class=\"t\">str</span>, Depends(rol_kerak(<span class=\"s\">\"admin\"</span>))],\n):\n    <span class=\"k\">return</span> {<span class=\"s\">\"q\"</span>: q1, <span class=\"s\">\"chaqiruvlar\"</span>: chaqiruvlar}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">class</span> SozTaqiq:</code></td><td>Obyekt usuli: sozlama <code>__init__</code> da, har so'rovdagi ish <code>__call__</code> da (31.2).</td></tr><tr><td>20</td><td><code><span class=\"k\">def</span> rol_kerak(rol: <span class=\"t\">str</span>):</code></td><td>Fabrika usuli: tashqi funksiya sozlamani oladi va <b>ichki</b> funksiyani qaytaradi. Ichki funksiya <code>rol</code> ni eslab qoladi.</td></tr><tr><td>29</td><td><code>reklama = SozTaqiq(<span class=\"s\">\"reklama\"</span>)</code></td><td>Bitta obyekt — bir marta yaratilgan. Uni ishlatgan barcha joylar <b>bitta</b> kesh kalitini bo'lishadi.</td></tr><tr><td>34</td><td><code>q1: Annotated[<span class=\"t\">str</span>, Depends(reklama)],</code></td><td><code>q1</code> va <code>q2</code> bitta <code>reklama</code> obyektiga tayanadi — so'rov ichida u faqat <b>bir marta</b> chaqiriladi.</td></tr><tr><td>36</td><td><code>q3: Annotated[<span class=\"t\">str</span>, Depends(SozTaqiq(<span class=\"s\">\"reklama\"</span>))],</code></td><td><code>SozTaqiq(\"reklama\")</code> — sozlamasi bir xil, lekin <b>yangi</b> obyekt. FastAPI uchun bu boshqa bog'liqlik — u alohida chaqiriladi.</td></tr><tr><td>37</td><td><code>_: Annotated[<span class=\"t\">str</span>, Depends(rol_kerak(<span class=\"s\">\"admin\"</span>))],</code></td><td>Fabrika har chaqirilganda yangi ichki funksiya yasaydi; bu ham alohida bog'liqlik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /qidiruv?q=python\n  X-Rol: admin\n← 200\n{\"q\": \"python\", \"chaqiruvlar\": [\"taqiq:reklama\", \"taqiq:reklama\", \"rol:admin\"]}\n\n→ GET /qidiruv?q=Reklama+bor\n  X-Rol: admin\n← 400\n{\"detail\": \"'reklama' so'zi taqiqlangan\"}\n\n→ GET /qidiruv?q=python\n← 403\n{\"detail\": \"admin roli kerak\"}</pre></details>\n<p>Birinchi javobdagi <code>chaqiruvlar</code> ga qarang: <code>taqiq:reklama</code> ikki marta (bir marta <code>reklama</code> obyekti uchun, bir marta yangi obyekt uchun), <code>rol:admin</code> bir marta. Kesh kaliti — bog'liqlik <b>obyektining o'zi</b>, uning sozlamasi emas. Ikkinchi so'rovda taqiqlangan so'z topildi (400), uchinchisida esa <code>X-Rol</code> yo'q — rol tekshiruvi 403 berdi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'p ishlatiladigan sozlamali bog'liqliklarni <b>bir marta</b> yaratib, nom bilan saqlang (<code>reklama = SozTaqiq(\"reklama\")</code>, <code>AdminKerak = Depends(rol_kerak(\"admin\"))</code>). Shunda kesh to'g'ri ishlaydi va kod ham o'qilishi oson bo'ladi.</div>\n<table><thead><tr><th>Usul</th><th>Yozilishi</th><th>Afzalligi</th></tr></thead><tbody><tr><td><code>__call__</code> li obyekt</td><td><code>class X: __init__(sozlama); __call__(so'rov parametrlari)</code></td><td>Holat va bir nechta metod saqlash mumkin</td></tr><tr><td>Fabrika funksiya</td><td><code>def f(sozlama): def ichki(...): ...; return ichki</code></td><td>Qisqa, oddiy holatlar uchun</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"62.1\"><div class=\"card\"><b>🧪 Simulyator — ikkita nusxa.</b> <code>checker_bar = FixedContentQueryChecker(\"bar\")</code>, <code>checker_foo = FixedContentQueryChecker(\"foo\")</code><br>\nq = <input id=\"dc_q\" value=\"foobar\" oninput=\"dpC()\"> <pre id=\"dc_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Parametrli bog'liqlik: <code>__call__</code> li obyekt yoki fabrika funksiya.</li><li>Kesh kaliti — bog'liqlik obyekti; sozlamasi bir xil bo'lsa ham yangi obyekt alohida chaqiriladi.</li><li>Sozlangan bog'liqlikni bir marta yaratib, qayta ishlating.</li><li>Keyingi mavzu: OAuth2 scope'lari — tokendagi ruxsatlar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Sozlamani olib, ichki funksiyani qaytaradigan funksiya qanday ataladi? (fabrika / dekorator)"
+  },
+  {
+   "q": "Bitta so'rovda bir xil obyektga tayangan ikki parametr — bog'liqlik necha marta chaqiriladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Depends(SozTaqiq(\"x\"))</code> ikki joyda yozilsa?",
+   "options": [
+    "Bir marta",
+    "Hech qachon",
+    "Ikki marta chaqiriladi — ikki xil obyekt",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Fabrika funksiyaning ichki funksiyasi sozlamani qanday biladi?",
+   "options": [
+    "Yopilish (closure) orqali",
+    "Global o'zgaruvchidan",
+    "Bilmaydi",
+    "Header'dan"
+   ]
+  },
+  {
+   "q": "Kesh to'g'ri ishlashi uchun?",
+   "options": [
+    "Sozlangan bog'liqlikni bir marta yaratib, qayta ishlatish",
+    "Har safar yangi",
+    "use_cache=False",
+    "Global bog'liqlik"
+   ]
+  },
+  {
+   "q": "<code>__call__</code> li obyektning fabrikadan afzalligi?",
+   "options": [
+    "Kesh yo'q",
+    "Tezroq",
+    "Holat va bir nechta metod",
+    "Qisqaroq"
+   ]
+  },
+  {
+   "q": "So'rovdan o'qiladigan parametrlar qayerda?",
+   "options": [
+    "Hech qayerda",
+    "Fabrika parametrlarida",
+    "<code>__init__</code> da",
+    "<code>__call__</code> / ichki funksiya parametrlarida"
+   ]
+  }
+ ]
+}

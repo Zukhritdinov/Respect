@@ -1,0 +1,62 @@
+{
+ "id": "30.1",
+ "topic": 30,
+ "title": "Depends: takrorlanuvchi kodni bir joyga yig'ish",
+ "html": "<p>Tasavvur qiling: o'nta endpoint ro'yxat qaytaradi va har birida bir xil <code>q</code>, <code>skip</code>, <code>limit</code> parametrlari bor. Ularni har safar qayta yozish — zerikarli, va bitta qoidani (masalan <code>limit</code> ning chegarasini) o'zgartirganda o'n joyni tuzatish kerak bo'ladi. FastAPI'da buning yechimi — <b>bog'liqlik</b> (dependency):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Query\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> sahifalash(q: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, skip: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(le=100)] = 10):\n    <span class=\"k\">return</span> {<span class=\"s\">\"q\"</span>: q, <span class=\"s\">\"skip\"</span>: skip, <span class=\"s\">\"limit\"</span>: limit}\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(p: Annotated[<span class=\"t\">dict</span>, Depends(sahifalash)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"manba\"</span>: <span class=\"s\">\"kitoblar\"</span>, **p}\n\n\n@app.get(<span class=\"s\">\"/mualliflar\"</span>)\n<span class=\"k\">def</span> mualliflar(p: Annotated[<span class=\"t\">dict</span>, Depends(sahifalash)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"manba\"</span>: <span class=\"s\">\"mualliflar\"</span>, **p}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> sahifalash(q: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, skip: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(le=100)] = 10):</code></td><td>Bog'liqlik — oddiy funksiya. Parametrlari endpoint parametrlari kabi o'qiladi va tekshiriladi: query, <code>Query()</code> cheklovlari, standart qiymatlar.</td></tr><tr><td>13</td><td><code><span class=\"k\">def</span> kitoblar(p: Annotated[<span class=\"t\">dict</span>, Depends(sahifalash)]):</code></td><td><code>Depends(sahifalash)</code> — \"bu qiymatni o'zim hisoblamayman, FastAPI <code>sahifalash</code> ni chaqirib, natijasini bersin\". Funksiyani chaqirmaymiz (qavssiz!), faqat uzatamiz.</td></tr><tr><td>14</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"manba\"</span>: <span class=\"s\">\"kitoblar\"</span>, **p}</code></td><td><code>p</code> — <code>sahifalash</code> qaytargan lug'at. Endpoint ichida u tayyor qiymat sifatida keladi.</td></tr><tr><td>18</td><td><code><span class=\"k\">def</span> mualliflar(p: Annotated[<span class=\"t\">dict</span>, Depends(sahifalash)]):</code></td><td>Ikkinchi endpoint xuddi shu bog'liqlikdan foydalanadi — parametrlar va ularning qoidalari bir joyda.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar?q=sarob&amp;limit=5\n← 200\n{\"manba\": \"kitoblar\", \"q\": \"sarob\", \"skip\": 0, \"limit\": 5}\n\n→ GET /mualliflar?skip=20\n← 200\n{\"manba\": \"mualliflar\", \"q\": null, \"skip\": 20, \"limit\": 10}\n\n→ GET /mualliflar?limit=500\n← 422\n{\"detail\": [{\"type\": \"less_than_equal\", \"loc\": [\"query\", \"limit\"], \"msg\": \"Input should be less than or equal to 100\", \"input\": \"500\", \"ctx\": {\"le\": 100}}]}</pre></details>\n<p>Uchinchi so'rovda <code>limit=500</code> rad etildi — garchi <code>le=100</code> qoidasi endpoint'da emas, bog'liqlik ichida yozilgan bo'lsa ham. FastAPI so'rov kelganda shunday ishlaydi:</p>\n<ol><li>Endpoint parametrlarida <code>Depends(...)</code> ni ko'radi.</li><li>Bog'liqlik funksiyasining parametrlarini so'rovdan o'qiydi va tekshiradi (xato bo'lsa — 422, endpoint chaqirilmaydi).</li><li>Bog'liqlikni chaqiradi va natijani endpoint parametriga beradi.</li><li>Endpoint'ni chaqiradi.</li></ol>\n<p>Bu usul <b>Dependency Injection</b> (bog'liqlikni kiritish) deyiladi: kod o'ziga kerak narsani o'zi yaratmaydi, uni tashqaridan \"kiritishadi\". Keyingi mavzularda shu mexanizm bilan ma'lumotlar bazasi sessiyasi (42), joriy foydalanuvchi (37) va ruxsatlar tekshiriladi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"30.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>/items/</code> yoki <code>/users/</code> ni chaqiring — ikkalasi bir xil dependency'dan foydalanadi\n<select id=\"d1e\" onchange=\"dp1()\"><option>/items/</option><option>/users/</option></select> q=<input id=\"d1q\" style=\"width:70px\" oninput=\"dp1()\"> skip=<input id=\"d1s\" value=\"0\" style=\"width:50px\" oninput=\"dp1()\"> limit=<input id=\"d1l\" value=\"100\" style=\"width:50px\" oninput=\"dp1()\">\n<pre id=\"d1o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bog'liqlik — oddiy funksiya; parametrlari so'rovdan o'qiladi va tekshiriladi.</li><li><code>Annotated[tur, Depends(funksiya)]</code> — funksiya qavssiz uzatiladi, FastAPI o'zi chaqiradi.</li><li>Bitta bog'liqlik ko'p endpoint'da: qoidalar bir joyda o'zgartiriladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bog'liqlikni e'lon qiladigan FastAPI funksiyasi?"
+  },
+  {
+   "q": "<code>Depends(sahifalash())</code> — qavs bilan yozish to'g'rimi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik funksiyasining parametrlari qayerdan o'qiladi?",
+   "options": [
+    "Faqat body'dan",
+    "Faqat header'dan",
+    "Hech qayerdan",
+    "So'rovdan, endpoint parametrlari kabi"
+   ]
+  },
+  {
+   "q": "Bog'liqlikdagi <code>Query(le=100)</code> buzilsa?",
+   "options": [
+    "Endpoint chaqiriladi",
+    "422, endpoint chaqirilmaydi",
+    "Qoida e'tiborsiz",
+    "500"
+   ]
+  },
+  {
+   "q": "<code>Depends(f)</code> da <code>f</code> ni kim chaqiradi?",
+   "options": [
+    "Pydantic",
+    "Dasturchi",
+    "FastAPI",
+    "Uvicorn"
+   ]
+  },
+  {
+   "q": "Bog'liqliklarning asosiy foydasi?",
+   "options": [
+    "Faqat xavfsizlik",
+    "Tezlik",
+    "Kamroq xotira",
+    "Takrorlanuvchi kodni bir joyga yig'ish"
+   ]
+  },
+  {
+   "q": "Dependency Injection ma'nosi?",
+   "options": [
+    "Fayl yuklash",
+    "Bazaga ulanish",
+    "Kodni shifrlash",
+    "Kerakli narsani tashqaridan kiritish"
+   ]
+  }
+ ]
+}

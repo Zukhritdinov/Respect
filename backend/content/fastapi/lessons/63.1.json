@@ -1,0 +1,65 @@
+{
+ "id": "63.1",
+ "topic": 63,
+ "title": "scopes, Security va SecurityScopes",
+ "html": "<p>39-mavzudagi JWT faqat \"kim\" ekanini aytadi. Ko'pincha \"nima qila oladi\" ham kerak: bitta foydalanuvchi faqat o'qiy oladi, boshqasi yoza ham oladi; tashqi ilovaga esa faqat bir qism ruxsat beriladi (\"bu ilova kitoblaringizni ko'radi, lekin o'zgartirmaydi\"). OAuth2'da bu <b>scope</b> deyiladi — tokendagi ruxsatlar ro'yxati, odatda <code>resurs:amal</code> ko'rinishida. FastAPI'da uchta qism ishlaydi:</p>\n<ul><li><code>OAuth2PasswordBearer(scopes={...})</code> — mavjud scope'lar va tavsifi (hujjatdagi Authorize oynasida belgilash uchun).</li><li><code>Security(bog'liqlik, scopes=[...])</code> — <code>Depends</code> ning o'zi, lekin endpoint qaysi scope'larni talab qilishini qo'shadi.</li><li><code>SecurityScopes</code> — bog'liqlik ichida shu so'rov uchun talab qilingan <b>barcha</b> scope'lar ro'yxati.</li></ul>\n<p>Quyidagi <code>ilova.py</code> — 39-mavzudagi tizim scope'lar bilan. Fayl misolda yaratiladi va ishlatiladi:</p>\n<p class=\"ex-title\">📄 ilova.py</p><pre class=\"\"><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timedelta, timezone\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">import</span> jwt\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, Security, status\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer, OAuth2PasswordRequestForm, SecurityScopes\n\nKALIT = <span class=\"s\">\"misol-kaliti-haqiqiy-loyihada-muhit-ozgaruvchisidan-olinadi\"</span>\noauth2 = OAuth2PasswordBearer(\n    tokenUrl=<span class=\"s\">\"token\"</span>,\n    scopes={<span class=\"s\">\"kitob:oqish\"</span>: <span class=\"s\">\"Kitoblarni ko'rish\"</span>, <span class=\"s\">\"kitob:yozish\"</span>: <span class=\"s\">\"Kitob qo'shish va o'zgartirish\"</span>},\n)\napp = FastAPI()\nRUXSATLAR = {<span class=\"s\">\"aziz\"</span>: {<span class=\"s\">\"kitob:oqish\"</span>}, <span class=\"s\">\"malika\"</span>: {<span class=\"s\">\"kitob:oqish\"</span>, <span class=\"s\">\"kitob:yozish\"</span>}}\n\n\n@app.post(<span class=\"s\">\"/token\"</span>)\n<span class=\"k\">def</span> token(forma: Annotated[OAuth2PasswordRequestForm, Depends()]):\n    <span class=\"k\">if</span> forma.username <span class=\"k\">not</span> <span class=\"k\">in</span> RUXSATLAR <span class=\"k\">or</span> forma.password != <span class=\"s\">\"maxfiy123\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Login yoki parol noto'g'ri\"</span>)\n    berilgan = [s <span class=\"k\">for</span> s <span class=\"k\">in</span> forma.scopes <span class=\"k\">if</span> s <span class=\"k\">in</span> RUXSATLAR[forma.username]]\n    yuk = {<span class=\"s\">\"sub\"</span>: forma.username, <span class=\"s\">\"scope\"</span>: <span class=\"s\">\" \"</span>.join(berilgan), <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) + timedelta(minutes=30)}\n    <span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: jwt.encode(yuk, KALIT, algorithm=<span class=\"s\">\"HS256\"</span>), <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}\n\n\n<span class=\"k\">def</span> joriy_foydalanuvchi(kerakli: SecurityScopes, token: Annotated[<span class=\"t\">str</span>, Depends(oauth2)]) -&gt; <span class=\"t\">str</span>:\n    sarlavha = <span class=\"s\">f'Bearer scope=\"{kerakli.scope_str}\"'</span> <span class=\"k\">if</span> kerakli.scopes <span class=\"k\">else</span> <span class=\"s\">\"Bearer\"</span>\n    <span class=\"k\">try</span>:\n        yuk = jwt.decode(token, KALIT, algorithms=[<span class=\"s\">\"HS256\"</span>], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"exp\"</span>, <span class=\"s\">\"sub\"</span>]})\n    <span class=\"k\">except</span> jwt.InvalidTokenError:\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Token yaroqsiz\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: sarlavha})\n    tokendagi = <span class=\"t\">set</span>(yuk.get(<span class=\"s\">\"scope\"</span>, <span class=\"s\">\"\"</span>).split())\n    <span class=\"k\">for</span> s <span class=\"k\">in</span> kerakli.scopes:\n        <span class=\"k\">if</span> s <span class=\"k\">not</span> <span class=\"k\">in</span> tokendagi:\n            <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">f\"Ruxsat yetarli emas: {s}\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: sarlavha})\n    <span class=\"k\">return</span> yuk[<span class=\"s\">\"sub\"</span>]\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(login: Annotated[<span class=\"t\">str</span>, Security(joriy_foydalanuvchi, scopes=[<span class=\"s\">\"kitob:oqish\"</span>])]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kim\"</span>: login, <span class=\"s\">\"kitoblar\"</span>: [<span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"Ufq\"</span>]}\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitob_qosh(login: Annotated[<span class=\"t\">str</span>, Security(joriy_foydalanuvchi, scopes=[<span class=\"s\">\"kitob:yozish\"</span>])]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kim\"</span>: login, <span class=\"s\">\"qoshildi\"</span>: <span class=\"k\">True</span>}</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n<span class=\"k\">from</span> ilova <span class=\"k\">import</span> app\n\nmijoz = TestClient(app)\n\n\n<span class=\"k\">def</span> token_ol(login: <span class=\"t\">str</span>, scope: <span class=\"t\">str</span>) -&gt; <span class=\"t\">dict</span>:\n    t = mijoz.post(<span class=\"s\">\"/token\"</span>, data={<span class=\"s\">\"username\"</span>: login, <span class=\"s\">\"password\"</span>: <span class=\"s\">\"maxfiy123\"</span>, <span class=\"s\">\"scope\"</span>: scope}).json()[<span class=\"s\">\"access_token\"</span>]\n    <span class=\"k\">return</span> {<span class=\"s\">\"Authorization\"</span>: <span class=\"s\">f\"Bearer {t}\"</span>}\n\n\naziz = token_ol(<span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"kitob:oqish kitob:yozish\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"aziz GET:\"</span>, mijoz.get(<span class=\"s\">\"/kitoblar\"</span>, headers=aziz).status_code)\nr = mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers=aziz)\n<span class=\"t\">print</span>(<span class=\"s\">\"aziz POST:\"</span>, r.status_code, r.json(), r.headers[<span class=\"s\">\"www-authenticate\"</span>])\n\nmalika = token_ol(<span class=\"s\">\"malika\"</span>, <span class=\"s\">\"kitob:oqish kitob:yozish\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"malika POST:\"</span>, mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers=malika).json())\n\nmalika_faqat_oqish = token_ol(<span class=\"s\">\"malika\"</span>, <span class=\"s\">\"kitob:oqish\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"malika (faqat oqish) POST:\"</span>, mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers=malika_faqat_oqish).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>t = mijoz.post(<span class=\"s\">\"/token\"</span>, data={<span class=\"s\">\"username\"</span>: login, <span class=\"s\">\"password\"</span>: <span class=\"s\">\"maxfiy123\"</span>, <span class=\"s\">\"scope\"</span>: scope}).json()[<span class=\"s\">\"access_token\"</span>]</code></td><td>OAuth2 standarti bo'yicha scope'lar <code>/token</code> ga <code>scope</code> forma maydonida, bo'shliq bilan ajratib yuboriladi.</td></tr><tr><td>13</td><td><code>aziz = token_ol(<span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"kitob:oqish kitob:yozish\"</span>)</code></td><td>Aziz ikkala scope'ni so'radi, lekin <code>/token</code> faqat unga ruxsat etilganini (<code>kitob:oqish</code>) tokenga yozadi.</td></tr><tr><td>15</td><td><code>r = mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers=aziz)</code></td><td><code>POST</code> uchun <code>kitob:yozish</code> kerak — tokenda yo'q, 401. <code>WWW-Authenticate</code> da qaysi scope kerakligi yoziladi.</td></tr><tr><td>18</td><td><code>malika = token_ol(<span class=\"s\">\"malika\"</span>, <span class=\"s\">\"kitob:oqish kitob:yozish\"</span>)</code></td><td>Malikada ikkala ruxsat bor va ikkalasini so'radi — yoza oladi.</td></tr><tr><td>21</td><td><code>malika_faqat_oqish = token_ol(<span class=\"s\">\"malika\"</span>, <span class=\"s\">\"kitob:oqish\"</span>)</code></td><td>Malika o'zi faqat o'qishni so'radi — token cheklangan, <code>POST</code> rad etiladi. Tashqi ilovalarga \"minimal ruxsat\" shunday beriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">aziz GET: 200\naziz POST: 401 {'detail': 'Ruxsat yetarli emas: kitob:yozish'} Bearer scope=\"kitob:yozish\"\nmalika POST: {'kim': 'malika', 'qoshildi': True}\nmalika (faqat oqish) POST: 401</pre></details>\n<p><code>ilova.py</code> ning asosiy qatorlari: <code>/token</code> da so'ralgan va foydalanuvchiga ruxsat etilgan scope'larning <b>kesishmasi</b> tokenga yoziladi (<code>berilgan = [...]</code>). <code>joriy_foydalanuvchi</code> esa <code>kerakli: SecurityScopes</code> orqali endpoint talab qilgan scope'larni oladi va tokendagilar bilan solishtiradi. Endpoint'lar faqat <code>Security(joriy_foydalanuvchi, scopes=[...])</code> yozadi — tekshiruv mantiqi bir joyda.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Misol FastAPI hujjatidagidek yetishmayotgan scope uchun 401 qaytaradi. Bearer token standarti (RFC 6750) bu holat uchun aniqroq javobni tavsiya qiladi: <b>403</b> va <code>WWW-Authenticate: Bearer error=\"insufficient_scope\", scope=\"...\"</code> — chunki foydalanuvchi kimligi ma'lum, faqat ruxsati yetmaydi (21-mavzudagi 401/403 farqi).</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Tokendagi scope'larni <b>server</b> belgilaydi. Mijoz so'ragan scope'larni tekshirmasdan tokenga yozish — har kim o'ziga <code>admin</code> ruxsatini berishi degani.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"63.1\"><div class=\"card\"><b>🧪 Simulyator — login oynasi.</b> Foydalanuvchi qaysi scope'larni so'raydi?<br>\n<label><input type=\"checkbox\" id=\"sl_me\" checked onchange=\"scL()\"> me — Read information about the current user.</label><br>\n<label><input type=\"checkbox\" id=\"sl_it\" onchange=\"scL()\"> items — Read items.</label> <label><input type=\"checkbox\" id=\"sl_ad\" onchange=\"scL()\"> admin (e'lon qilinmagan!)</label>\n<pre id=\"sl_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Scope — tokendagi ruxsat (<code>resurs:amal</code>).</li><li><code>Security(dep, scopes=[...])</code> — endpoint talab qiladigan scope'lar; <code>SecurityScopes</code> — bog'liqlik ichida ular ro'yxati.</li><li>Tokenga faqat so'ralgan <b>va</b> ruxsat etilgan scope'lar yoziladi.</li><li>Yetishmayotgan scope — 401 va <code>WWW-Authenticate: Bearer scope=\"...\"</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Endpoint talab qiladigan scope'larni ko'rsatish uchun <code>Depends</code> o'rniga nima ishlatiladi?"
+  },
+  {
+   "q": "Bog'liqlik ichida talab qilingan scope'larni beradigan klass?"
+  },
+  {
+   "q": "Scope'lar <code>/token</code> ga qaysi forma maydonida yuboriladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Scope nima?",
+   "options": [
+    "Tokendagi ruxsat",
+    "Token muddati",
+    "Parol xeshi",
+    "Foydalanuvchi nomi"
+   ]
+  },
+  {
+   "q": "<code>Security</code> va <code>Depends</code> farqi?",
+   "options": [
+    "Farqi yo'q",
+    "Security tezroq",
+    "Depends xavfsizroq",
+    "Security scope'larni ham qo'shadi"
+   ]
+  },
+  {
+   "q": "Tokendagi scope'larni kim belgilaydi?",
+   "options": [
+    "Brauzer",
+    "JWT kutubxonasi",
+    "Server, ruxsatlarga qarab",
+    "Mijoz"
+   ]
+  },
+  {
+   "q": "Scope yetishmasa (misoldagidek)?",
+   "options": [
+    "401 va WWW-Authenticate scope",
+    "200",
+    "404",
+    "500"
+   ]
+  },
+  {
+   "q": "Tashqi ilovaga minimal ruxsat?",
+   "options": [
+    "Parolni berish",
+    "Admin token",
+    "Scope'siz token",
+    "Faqat kerakli scope'larni so'rash"
+   ]
+  }
+ ]
+}

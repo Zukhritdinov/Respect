@@ -1,0 +1,86 @@
+{
+ "id": "10.1",
+ "topic": 10,
+ "title": "set — takrorlanmas qiymatlar to'plami",
+ "html": "<p><b>set</b> (to'plam) ro'yxatga o'xshaydi, lekin uchta farqi bor: takrorlanish <b>yo'q</b>, tartib <b>yo'q</b>, \"bormi?\" degan savolga javob <b>juda tez</b>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Sinfdagilardan qaysi shaharga borganini so'radingiz: Toshkent, Samarqand, Toshkent, Buxoro, Samarqand... Sizga har shahar <b>bir marta</b> kerak — kim nechanchi bo'lib aytgani muhim emas.</div>\n<pre>shaharlar = {<span class=\"s\">\"Toshkent\"</span>, <span class=\"s\">\"Samarqand\"</span>, <span class=\"s\">\"Toshkent\"</span>, <span class=\"s\">\"Buxoro\"</span>}\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(shaharlar), <span class=\"t\">sorted</span>(shaharlar))\nharflar = <span class=\"t\">set</span>(<span class=\"s\">\"banan\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(harflar))\n<span class=\"t\">print</span>(<span class=\"t\">type</span>({}).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(<span class=\"t\">set</span>()).<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>shaharlar = {<span class=\"s\">\"Toshkent\"</span>, <span class=\"s\">\"Samarqand\"</span>, <span class=\"s\">\"Toshkent\"</span>, <span class=\"s\">\"Buxoro\"</span>}</code></td><td>Jingalak qavs. Toshkent ikki marta yozildi, lekin bittasi qoldi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(shaharlar), <span class=\"t\">sorted</span>(shaharlar))</code></td><td>Set'ni chiqarsak, tartibi har safar boshqacha bo'lishi mumkin. Shuning uchun <code>sorted</code> bilan ro'yxatga aylantirdik.</td></tr><tr><td>3</td><td><code>harflar = <span class=\"t\">set</span>(<span class=\"s\">\"banan\"</span>)</code></td><td><code>set()</code> istalgan ketma-ketlikdan to'plam yasaydi: matndan — takrorlanmas harflar.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>({}).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(<span class=\"t\">set</span>()).<span class=\"t\">__name__</span>)</code></td><td>Tuzoq: <code>{}</code> — bo'sh <b>lug'at</b> (11-mavzu). Bo'sh to'plam faqat <code>set()</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3 ['Buxoro', 'Samarqand', 'Toshkent']\n['a', 'b', 'n']\ndict set</pre></details>\n<p class=\"ex-title\">🧪 Indeks yo'q</p>\n<pre>s = {1, 2, 3}\n<span class=\"t\">print</span>(s[0])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(s[0])</code></td><td>Tartib bo'lmagani uchun \"birinchi element\" degan tushuncha ham yo'q. Elementlarni <code>for</code> bilan ko'rib chiqsa bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: 'set' object is not subscriptable</pre></details>\n<h2>Qo'shish va o'chirish</h2>\n<pre>teglar = {<span class=\"s\">\"python\"</span>}\nteglar.add(<span class=\"s\">\"sql\"</span>)\nteglar.add(<span class=\"s\">\"python\"</span>)\nteglar.update([<span class=\"s\">\"git\"</span>, <span class=\"s\">\"html\"</span>])\nteglar.discard(<span class=\"s\">\"java\"</span>)\nteglar.remove(<span class=\"s\">\"html\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(teglar))\nxato = <span class=\"t\">set</span>()\nxato.update(<span class=\"s\">\"ab\"</span>)\nxato.add(<span class=\"s\">\"cd\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(xato))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>teglar.add(<span class=\"s\">\"python\"</span>)</code></td><td>Allaqachon bor — hech narsa o'zgarmaydi, xato ham yo'q.</td></tr><tr><td>4</td><td><code>teglar.update([<span class=\"s\">\"git\"</span>, <span class=\"s\">\"html\"</span>])</code></td><td><code>update</code> — bir nechta elementni birdan qo'shadi.</td></tr><tr><td>5</td><td><code>teglar.discard(<span class=\"s\">\"java\"</span>)</code></td><td><code>discard</code> — bo'lsa o'chiradi, bo'lmasa <b>jim</b> turadi.</td></tr><tr><td>6</td><td><code>teglar.remove(<span class=\"s\">\"html\"</span>)</code></td><td><code>remove</code> — bo'lmasa <code>KeyError</code> beradi.</td></tr><tr><td>9</td><td><code>xato.update(<span class=\"s\">\"ab\"</span>)</code></td><td>Tuzoq: <code>update</code> ga matn bersangiz, u <b>harflarga</b> ajraladi.</td></tr><tr><td>10</td><td><code>xato.add(<span class=\"s\">\"cd\"</span>)</code></td><td><code>add</code> esa matnni bitta element qilib qo'shadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['git', 'python', 'sql']\n['a', 'b', 'cd']</pre></details>\n<h2>Eng katta kuchi: tez tekshirish</h2>\n<p><code>x in royxat</code> ro'yxatni boshidan oxirigacha ko'radi. <code>x in toplam</code> esa hajmidan qat'i nazar deyarli bir zumda javob beradi. Millionta elementda o'lchaymiz:</p>\n<pre><span class=\"k\">import</span> time\n\nroyxat = <span class=\"t\">list</span>(<span class=\"t\">range</span>(1_000_000))\ntoplam = <span class=\"t\">set</span>(royxat)\n\n\n<span class=\"k\">def</span> vaqt(qayerda):\n    boshi = time.perf_counter()\n    <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(20):\n        999_999 <span class=\"k\">in</span> qayerda\n    <span class=\"k\">return</span> time.perf_counter() - boshi\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"set kamida 100 baravar tez:\"</span>, vaqt(royxat) &gt; 100 * vaqt(toplam))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> vaqt(qayerda):</code></td><td>Kichik funksiya: berilgan to'plamda 20 marta qidirib, vaqtini o'lchaydi (funksiyalar — 13-mavzu).</td></tr><tr><td>10</td><td><code>999_999 <span class=\"k\">in</span> qayerda</code></td><td>Eng oxirgi element: ro'yxat uchun eng yomon holat — hammasini ko'rib chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">set kamida 100 baravar tez: True</pre></details>\n<h2>Takrorlarni olib tashlash</h2>\n<pre>ballar = [5, 3, 5, 4, 3, 5]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"t\">set</span>(ballar)), <span class=\"t\">len</span>(<span class=\"t\">set</span>(ballar)), <span class=\"s\">\"xil baho\"</span>)\ntartibli = []\nkorildi = <span class=\"t\">set</span>()\n<span class=\"k\">for</span> b <span class=\"k\">in</span> ballar:\n    <span class=\"k\">if</span> b <span class=\"k\">not</span> <span class=\"k\">in</span> korildi:\n        korildi.add(b)\n        tartibli.append(b)\n<span class=\"t\">print</span>(tartibli)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"t\">set</span>(ballar)), <span class=\"t\">len</span>(<span class=\"t\">set</span>(ballar)), <span class=\"s\">\"xil baho\"</span>)</code></td><td>Eng qisqa yo'l, lekin asl tartib yo'qoladi.</td></tr><tr><td>4</td><td><code>korildi = <span class=\"t\">set</span>()</code></td><td>Tartib kerak bo'lsa: \"ko'rilganlar\" to'plami — tez tekshirish uchun.</td></tr><tr><td>8</td><td><code>tartibli.append(b)</code></td><td>Birinchi marta uchraganini qo'shamiz — tartib saqlandi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[3, 4, 5] 3 xil baho\n[5, 3, 4]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>{1, 2}</code> yoki <code>set(...)</code>; bo'sh to'plam — <code>set()</code>.</li><li>Takror yo'q, tartib yo'q, indeks yo'q.</li><li><code>add</code> — bitta, <code>update</code> — bir nechta; <code>discard</code> jim, <code>remove</code> — <code>KeyError</code>.</li><li><code>in</code> ro'yxatdagidan ancha tez.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(len({1, 2, 2, 3, 3, 3}))</code>"
+  },
+  {
+   "q": "Bo'sh to'plamni qanday yaratamiz?"
+  },
+  {
+   "q": "Natija nima? <code>print(sorted(set(\"salom\")))</code>"
+  },
+  {
+   "q": "Element bo'lmasa ham xato bermaydigan o'chirish metodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>type({})</code>?",
+   "options": [
+    "tuple",
+    "list",
+    "dict",
+    "set"
+   ]
+  },
+  {
+   "q": "<code>s = {1, 2}; s.add(2)</code>?",
+   "options": [
+    "Hech narsa o'zgarmaydi",
+    "{2}",
+    "{1, 2, 2}",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>s.update(\"ab\")</code> nima qo'shadi?",
+   "options": [
+    "Hech narsa",
+    "'a' va 'b'",
+    "Xato",
+    "'ab'"
+   ]
+  },
+  {
+   "q": "<code>s[0]</code>?",
+   "options": [
+    "Birinchi element",
+    "TypeError",
+    "0",
+    "None"
+   ]
+  },
+  {
+   "q": "Millionta elementda \"bormi?\" tekshiruvi uchun?",
+   "options": [
+    "str",
+    "list",
+    "set",
+    "tuple"
+   ]
+  },
+  {
+   "q": "<code>remove</code> yo'q elementga?",
+   "options": [
+    "None",
+    "Jim",
+    "ValueError",
+    "KeyError"
+   ]
+  },
+  {
+   "q": "Set'ni chiqarganda tartib?",
+   "options": [
+    "Alifbo",
+    "Qo'shilgan tartib",
+    "Teskari",
+    "Kafolatlanmagan"
+   ]
+  }
+ ]
+}

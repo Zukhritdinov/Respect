@@ -1,0 +1,86 @@
+{
+ "id": "11.2",
+ "topic": 11,
+ "title": "Lug'at metodlari va sikllar",
+ "html": "<h2>keys(), values(), items()</h2>\n<pre>narxlar = {<span class=\"s\">\"non\"</span>: 4000, <span class=\"s\">\"sut\"</span>: 12000, <span class=\"s\">\"choy\"</span>: 25000}\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> narxlar:\n    <span class=\"t\">print</span>(nom, end=<span class=\"s\">\" \"</span>)\n<span class=\"t\">print</span>()\n<span class=\"k\">for</span> nom, narx <span class=\"k\">in</span> narxlar.items():\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{nom:&lt;5}{narx:&gt;7,}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Jami:\"</span>, <span class=\"t\">sum</span>(narxlar.values()), <span class=\"s\">\"| eng qimmati:\"</span>, <span class=\"t\">max</span>(narxlar, key=narxlar.get))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> nom <span class=\"k\">in</span> narxlar:</code></td><td>Lug'at bo'ylab oddiy sikl <b>kalitlarni</b> beradi.</td></tr><tr><td>5</td><td><code><span class=\"k\">for</span> nom, narx <span class=\"k\">in</span> narxlar.items():</code></td><td><code>items()</code> — kalit va qiymat juftliklari, ularni darrov ochamiz (9.2).</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{nom:&lt;5}{narx:&gt;7,}\"</span>)</code></td><td><code>,</code> — minglarni ajratadi (5.5).</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Jami:\"</span>, <span class=\"t\">sum</span>(narxlar.values()), <span class=\"s\">\"| eng qimmati:\"</span>, <span class=\"t\">max</span>(narxlar, key=narxlar.get))</code></td><td><code>key=narxlar.get</code> — kalitlarni <b>qiymati</b> bo'yicha solishtir.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">non sut choy \nnon    4,000\nsut   12,000\nchoy  25,000\nJami: 41000 | eng qimmati: choy</pre></details>\n<h2>Ko'rinishlar jonli</h2>\n<p><code>keys()</code>, <code>values()</code>, <code>items()</code> ro'yxat emas, <b>ko'rinish</b> (view) qaytaradi: lug'at o'zgarsa, ular ham o'zgaradi. Kalitlar esa to'plam kabi solishtiriladi:</p>\n<pre>ombor = {<span class=\"s\">\"non\"</span>: 5, <span class=\"s\">\"sut\"</span>: 0}\nkalitlar = ombor.keys()\nombor[<span class=\"s\">\"choy\"</span>] = 8\n<span class=\"t\">print</span>(kalitlar, <span class=\"t\">list</span>(kalitlar)[0])\nyangi = {<span class=\"s\">\"choy\"</span>: 1, <span class=\"s\">\"tuz\"</span>: 2}\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ombor.keys() &amp; yangi.keys()), <span class=\"t\">sorted</span>(yangi.keys() - ombor.keys()))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>kalitlar = ombor.keys()</code></td><td>Nusxa olinmadi — derazadan qarayapmiz.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(kalitlar, <span class=\"t\">list</span>(kalitlar)[0])</code></td><td>Yangi kalit ko'rinib turibdi. Indeks kerak bo'lsa, avval <code>list</code> ga aylantiriladi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(ombor.keys() &amp; yangi.keys()), <span class=\"t\">sorted</span>(yangi.keys() - ombor.keys()))</code></td><td>Ikki lug'atning umumiy kalitlari va faqat ikkinchisida bori — 10.2 dagi amallar.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">dict_keys(['non', 'sut', 'choy']) non\n['choy'] ['tuz']</pre></details>\n<h2>Foydali metodlar</h2>\n<pre>s = {<span class=\"s\">\"til\"</span>: <span class=\"s\">\"uz\"</span>, <span class=\"s\">\"tema\"</span>: <span class=\"s\">\"oq\"</span>}\ns.update({<span class=\"s\">\"tema\"</span>: <span class=\"s\">\"qora\"</span>, <span class=\"s\">\"shrift\"</span>: 16})\n<span class=\"t\">print</span>(s)\n<span class=\"t\">print</span>(s.pop(<span class=\"s\">\"til\"</span>), s.pop(<span class=\"s\">\"yoq\"</span>, <span class=\"s\">\"topilmadi\"</span>), s.popitem())\n<span class=\"t\">print</span>(s)\nnusxa = s.copy()\nnusxa[<span class=\"s\">\"tema\"</span>] = <span class=\"s\">\"kulrang\"</span>\n<span class=\"t\">print</span>(s[<span class=\"s\">\"tema\"</span>], nusxa == {<span class=\"s\">\"tema\"</span>: <span class=\"s\">\"kulrang\"</span>})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>s.update({<span class=\"s\">\"tema\"</span>: <span class=\"s\">\"qora\"</span>, <span class=\"s\">\"shrift\"</span>: 16})</code></td><td><code>update</code> — bir nechta juftlikni qo'shadi yoki almashtiradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(s.pop(<span class=\"s\">\"til\"</span>), s.pop(<span class=\"s\">\"yoq\"</span>, <span class=\"s\">\"topilmadi\"</span>), s.popitem())</code></td><td><code>pop</code> olib tashlab, qiymatini qaytaradi; ikkinchi argument — yo'q bo'lgandagi javob. <code>popitem</code> — oxirgi qo'shilgan juftlik.</td></tr><tr><td>6</td><td><code>nusxa = s.copy()</code></td><td><code>copy</code> — sayoz nusxa (8.4). <code>=</code> esa ikkinchi nom bo'lardi.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(s[<span class=\"s\">\"tema\"</span>], nusxa == {<span class=\"s\">\"tema\"</span>: <span class=\"s\">\"kulrang\"</span>})</code></td><td>Lug'atlar kalit va qiymatlari teng bo'lsa teng, tartib ahamiyatsiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'til': 'uz', 'tema': 'qora', 'shrift': 16}\nuz topilmadi ('shrift', 16)\n{'tema': 'qora'}\nqora True</pre></details>\n<h2>Qiymat bo'yicha saralash</h2>\n<pre>ballar = {<span class=\"s\">\"Ali\"</span>: 85, <span class=\"s\">\"Lola\"</span>: 92, <span class=\"s\">\"Jasur\"</span>: 78}\n<span class=\"k\">for</span> orin, ism <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(<span class=\"t\">sorted</span>(ballar, key=ballar.get, reverse=<span class=\"k\">True</span>), start=1):\n    <span class=\"t\">print</span>(orin, ism, ballar[ism])\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(<span class=\"t\">sorted</span>(ballar.items())))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> orin, ism <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(<span class=\"t\">sorted</span>(ballar, key=ballar.get, reverse=<span class=\"k\">True</span>), start=1):</code></td><td><code>sorted(ballar)</code> kalitlarni oladi, <code>key=ballar.get</code> ularni qiymati bo'yicha solishtiradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">dict</span>(<span class=\"t\">sorted</span>(ballar.items())))</code></td><td>Juftliklarni alifbo bo'yicha saralab, qayta lug'at yasadik — tartib saqlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 Lola 92\n2 Ali 85\n3 Jasur 78\n{'Ali': 85, 'Jasur': 78, 'Lola': 92}</pre></details>\n<h2>Tuzoq: sikl paytida o'chirish</h2>\n<pre>ombor = {<span class=\"s\">\"non\"</span>: 0, <span class=\"s\">\"sut\"</span>: 4, <span class=\"s\">\"choy\"</span>: 0}\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> <span class=\"t\">list</span>(ombor):\n    <span class=\"k\">if</span> ombor[nom] == 0:\n        <span class=\"k\">del</span> ombor[nom]\n<span class=\"t\">print</span>(ombor)\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> ombor:\n    ombor[<span class=\"s\">\"yangi\"</span>] = 1</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> nom <span class=\"k\">in</span> <span class=\"t\">list</span>(ombor):</code></td><td><code>list(ombor)</code> — kalitlarning nusxasi. Nusxa bo'ylab yurib, aslidan o'chirish xavfsiz.</td></tr><tr><td>7</td><td><code>ombor[<span class=\"s\">\"yangi\"</span>] = 1</code></td><td>Lug'atning o'zi bo'ylab yurayotib kalit qo'shdik — Python xato berdi. (Qiymatni almashtirish mumkin.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'sut': 4}\nTraceback (most recent call last):\n  ...\nRuntimeError: dictionary changed size during iteration</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sikl kalitlarni beradi; <code>items()</code> — juftliklar.</li><li>Ko'rinishlar jonli; <code>keys()</code> da <code>&amp;</code>, <code>-</code> ishlaydi.</li><li><code>update</code>, <code>pop(k, standart)</code>, <code>copy</code>, <code>sorted(d, key=d.get)</code>.</li><li>Sikl paytida kalit qo'shmang/o'chirmang — <code>list(d)</code> bo'ylab yuring.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {<span class=\"s\">\"a\"</span>: 1, <span class=\"s\">\"b\"</span>: 2}\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(d.values()))</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print(list({\"x\": 1, \"y\": 2}))</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">d = {<span class=\"s\">\"a\"</span>: 5}\n<span class=\"t\">print</span>(d.pop(<span class=\"s\">\"a\"</span>), <span class=\"t\">len</span>(d))</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print(max({\"a\": 3, \"b\": 1}, key={\"a\": 3, \"b\": 1}.get))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>for x in d:</code> da <code>x</code>?",
+   "options": [
+    "Qiymat",
+    "Kalit",
+    "Indeks",
+    "Juftlik"
+   ]
+  },
+  {
+   "q": "<code>d.items()</code> nima beradi?",
+   "options": [
+    "Ro'yxat",
+    "Son",
+    "Faqat qiymatlar",
+    "(kalit, qiymat) juftliklari"
+   ]
+  },
+  {
+   "q": "<code>k = d.keys()</code>, keyin kalit qo'shildi. <code>k</code>?",
+   "options": [
+    "Yangisini ham ko'rsatadi",
+    "Bo'sh",
+    "Xato",
+    "Eskicha"
+   ]
+  },
+  {
+   "q": "<code>d.pop(\"yoq\", 0)</code>?",
+   "options": [
+    "None",
+    "KeyError",
+    "{}",
+    "0"
+   ]
+  },
+  {
+   "q": "Sikl paytida kalit o'chirish?",
+   "options": [
+    "KeyError",
+    "RuntimeError",
+    "Jim",
+    "Xavfsiz"
+   ]
+  },
+  {
+   "q": "<code>sorted(d, key=d.get)</code>?",
+   "options": [
+    "Qiymatlar",
+    "Kalitlar, qiymati bo'yicha",
+    "Xato",
+    "Juftliklar"
+   ]
+  },
+  {
+   "q": "<code>{\"a\": 1, \"b\": 2} == {\"b\": 2, \"a\": 1}</code>?",
+   "options": [
+    "True",
+    "Xato",
+    "None",
+    "False"
+   ]
+  }
+ ]
+}

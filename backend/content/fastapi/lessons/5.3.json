@@ -1,0 +1,62 @@
+{
+ "id": "5.3",
+ "topic": 5,
+ "title": "Path va query birga",
+ "html": "<p>Haqiqiy API'larda path va query parametrlari ko'pincha bitta endpoint'da birga keladi: path <b>kimning</b> ma'lumoti kerakligini aytadi, query esa uni <b>qanday</b> ko'rsatishni.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\nBAHOLAR = {\n    <span class=\"s\">\"aziz\"</span>: [5, 4, 5, 3],\n    <span class=\"s\">\"malika\"</span>: [5, 5, 4],\n}\n\n\n@app.get(<span class=\"s\">\"/oquvchilar/{ism}/baholar\"</span>)\n<span class=\"k\">def</span> baholar(ism: <span class=\"t\">str</span>, eng_yaxshi: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, ortacha: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n    royxat = <span class=\"t\">sorted</span>(BAHOLAR.get(ism, []), reverse=<span class=\"k\">True</span>)\n    <span class=\"k\">if</span> eng_yaxshi <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        royxat = royxat[:eng_yaxshi]\n    <span class=\"k\">if</span> ortacha:\n        <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: ism, <span class=\"s\">\"ortacha\"</span>: <span class=\"t\">round</span>(<span class=\"t\">sum</span>(royxat) / <span class=\"t\">len</span>(royxat), 2)}\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: ism, <span class=\"s\">\"baholar\"</span>: royxat}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>@app.get(<span class=\"s\">\"/oquvchilar/{ism}/baholar\"</span>)</code></td><td>Path'da <code>{ism}</code> bor — u path parametri. Qolgan ikkitasi path'da yo'q — ular query parametrlari.</td></tr><tr><td>12</td><td><code><span class=\"k\">def</span> baholar(ism: <span class=\"t\">str</span>, eng_yaxshi: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, ortacha: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):</code></td><td>Path parametri funksiya parametrlari orasida qayerda turishi ahamiyatsiz — FastAPI uni nomi bo'yicha topadi.</td></tr><tr><td>13</td><td><code>royxat = <span class=\"t\">sorted</span>(BAHOLAR.get(ism, []), reverse=<span class=\"k\">True</span>)</code></td><td>Baholar kamayish tartibida. Ism lug'atda bo'lmasa <code>.get</code> bo'sh ro'yxat qaytaradi.</td></tr><tr><td>15</td><td><code>royxat = royxat[:eng_yaxshi]</code></td><td><code>eng_yaxshi</code> berilgan bo'lsa, faqat shuncha eng yuqori bahoni qoldiramiz.</td></tr><tr><td>17</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: ism, <span class=\"s\">\"ortacha\"</span>: <span class=\"t\">round</span>(<span class=\"t\">sum</span>(royxat) / <span class=\"t\">len</span>(royxat), 2)}</code></td><td>O'rtacha 2 xonagacha yaxlitlanadi: aziz uchun 17 / 4 = 4.25.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /oquvchilar/aziz/baholar\n← 200\n{\"ism\": \"aziz\", \"baholar\": [5, 5, 4, 3]}\n\n→ GET /oquvchilar/aziz/baholar?eng_yaxshi=2\n← 200\n{\"ism\": \"aziz\", \"baholar\": [5, 5]}\n\n→ GET /oquvchilar/aziz/baholar?ortacha=true\n← 200\n{\"ism\": \"aziz\", \"ortacha\": 4.25}\n\n→ GET /oquvchilar/malika/baholar?eng_yaxshi=2&amp;ortacha=1\n← 200\n{\"ism\": \"malika\", \"ortacha\": 5.0}\n\n→ GET /oquvchilar/aziz/baholar?saralash=yoq\n← 200\n{\"ism\": \"aziz\", \"baholar\": [5, 5, 4, 3]}</pre></details>\n<p>Oxirgi so'rovga e'tibor bering: <code>saralash</code> degan parametr funksiyada yo'q, lekin FastAPI xato bermadi — <b>noma'lum query parametrlari shunchaki e'tiborsiz qoldiriladi</b>. Shuning uchun parametr nomidagi xato (<code>?ortach=true</code>) jim qolib ketadi: natija xuddi parametr berilmagandek bo'ladi.</p>\n<h2>FastAPI parametr qayerdan kelishini qanday biladi?</h2>\n<table><thead><tr><th>Parametr</th><th>Manba</th><th>Misol</th></tr></thead><tbody><tr><td>Nomi path'da <code>{...}</code> ichida bor</td><td><b>Path</b></td><td><code>ism</code></td></tr><tr><td>Oddiy tur (<code>int</code>, <code>str</code>, <code>bool</code>, ...), path'da yo'q</td><td><b>Query</b></td><td><code>eng_yaxshi</code>, <code>ortacha</code></td></tr><tr><td>Pydantic modeli (<code>BaseModel</code>)</td><td><b>Body</b> (so'rov tanasi)</td><td>6-mavzuda</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>/oquvchilar/bobur/baholar?ortacha=true</code> so'rovini sinab ko'ring: ro'yxat bo'sh, <code>len(royxat)</code> nolga teng va <code>ZeroDivisionError</code> sababli server <b>500</b> qaytaradi (3.4-darsdagi kabi). To'g'ri javob \"bunday o'quvchi yo'q\" — 404. Buni 26-mavzuda <code>HTTPException</code> bilan tuzatamiz.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"5.5\"><div class=\"card\"><b>🎬 Qaysi qismi qaysi parametr?</b> URL'ni yozing, FastAPI uni ranglab ajratadi:<br>\n<input id=\"q5r\" value=\"/users/7/items/foo?q=salom&short=1\" size=\"40\" oninput=\"q5c()\"><div id=\"q5d\" style=\"font:15px ui-monospace,monospace;margin:8px 0\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"q5e\" value=\"f\"><br>\n<code>GET </code><input id=\"q5u\" value=\"/users/7/items/foo?q=salom&short=1\" size=\"38\" oninput=\"qlab('q5');q5c()\">\n<div class=\"chips\"><span onclick=\"$('#q5u').value='/users/7/items/foo?q=salom&short=1';qlab('q5')\">to'g'ri</span><span onclick=\"$('#q5u').value='/users/abc/items/foo';qlab('q5')\">user_id=abc</span><span onclick=\"$('#q5u').value='/users/7/items/foo?short=0';qlab('q5')\">short=0</span></div>\n<pre id=\"q5o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Path va query bitta endpoint'da erkin birlashadi; funksiyadagi parametrlar tartibi ahamiyatsiz.</li><li>Path'da bor — path; oddiy tur va path'da yo'q — query; Pydantic modeli — body.</li><li>Funksiyada yo'q query parametri xatosiz e'tiborsiz qoldiriladi — nomlarni diqqat bilan yozing.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Funksiyada e'lon qilinmagan query parametri yuborilsa, FastAPI qaysi status kodini qaytaradi? (endpoint o'zi to'g'ri ishlasa)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/u/{uid}\"</span>)\n<span class=\"k\">def</span> f(uid: <span class=\"t\">int</span>, kopaytir: <span class=\"t\">int</span> = 1): <span class=\"k\">return</span> uid * kopaytir\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/u/4?kopaytir=5\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@app.get(\"/u/{uid}\")</code>, <code>def f(uid: int, q: str | None = None)</code> — <code>q</code> qayerdan olinadi?",
+   "options": [
+    "Body'dan",
+    "Query satridan",
+    "Path'dan",
+    "Header'dan"
+   ]
+  },
+  {
+   "q": "Funksiyada path parametri birinchi turishi shartmi?",
+   "options": [
+    "Faqat GET da",
+    "Yo'q, nom bo'yicha topiladi",
+    "Faqat <code>int</code> bo'lsa",
+    "Ha, majburiy"
+   ]
+  },
+  {
+   "q": "<code>?ortach=true</code> (nomda xato) yuborildi, funksiyada <code>ortacha: bool = False</code>. Natija?",
+   "options": [
+    "404",
+    "<code>ortacha=True</code>",
+    "200, <code>ortacha=False</code> — xato jim qoladi",
+    "422"
+   ]
+  },
+  {
+   "q": "Pydantic modeli turidagi parametr qayerdan olinadi?",
+   "options": [
+    "Path'dan",
+    "Query satridan",
+    "So'rov tanasidan (body)",
+    "Cookie'dan"
+   ]
+  },
+  {
+   "q": "Bo'sh ro'yxat uchun o'rtacha hisoblanganda server nima qaytaradi?",
+   "options": [
+    "500 (ZeroDivisionError)",
+    "200 va 0",
+    "404",
+    "422"
+   ]
+  }
+ ]
+}

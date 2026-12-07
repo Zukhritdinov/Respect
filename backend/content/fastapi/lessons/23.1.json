@@ -1,0 +1,62 @@
+{
+ "id": "23.1",
+ "topic": 23,
+ "title": "Formani modelga yig'ish",
+ "html": "<p>Ko'p maydonli formada har bir maydonni alohida <code>Form()</code> parametri qilish noqulay. Query, cookie va header'dagi kabi, forma maydonlarini ham bitta modelga yig'ish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Royxat(BaseModel):\n    login: <span class=\"t\">str</span> = Field(min_length=3, pattern=<span class=\"s\">r\"^[a-z0-9_]+$\"</span>)\n    parol: <span class=\"t\">str</span> = Field(min_length=8)\n    eslab_qol: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n\n\n@app.post(<span class=\"s\">\"/royxat\"</span>)\n<span class=\"k\">def</span> royxat(f: Annotated[Royxat, Form()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: f.login, <span class=\"s\">\"eslab_qol\"</span>: f.eslab_qol}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>login: <span class=\"t\">str</span> = Field(min_length=3, pattern=<span class=\"s\">r\"^[a-z0-9_]+$\"</span>)</code></td><td>Model maydonlari — forma maydonlari nomlari. 11-mavzudagi <code>Field</code> qoidalari to'liq ishlaydi.</td></tr><tr><td>12</td><td><code>eslab_qol: <span class=\"t\">bool</span> = <span class=\"k\">False</span></code></td><td>Checkbox uchun standart <code>False</code> (22.2-dars).</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> royxat(f: Annotated[Royxat, Form()]):</code></td><td>Tur — model, belgi — <code>Form()</code>. Usiz model JSON body deb kutilardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /royxat\n  forma: login=aziz_99, parol=maxfiy123, eslab_qol=on\n← 200\n{\"login\": \"aziz_99\", \"eslab_qol\": true}\n\n→ POST /royxat\n  forma: login=Az, parol=123\n← 422\n{\"detail\": [{\"type\": \"string_too_short\", \"loc\": [\"body\", \"login\"], \"msg\": \"String should have at least 3 characters\", \"input\": \"Az\", \"ctx\": {\"min_length\": 3}}, {\"type\": \"string_too_short\", \"loc\": [\"body\", \"parol\"], \"msg\": \"String should have at least 8 characters\", \"input\": \"123\", \"ctx\": {\"min_length\": 8}}]}</pre></details>\n<p>Ikkinchi so'rovni diqqat bilan ko'ring: <code>Az</code> ikkita qoidani buzadi (juda qisqa <b>va</b> katta harf andozaga mos emas), lekin javobda <code>login</code> uchun faqat <b>bitta</b> xato bor. Pydantic bitta maydonning qoidalarini ketma-ket tekshiradi va birinchi buzilgan qoidada to'xtaydi. Mijoz uzunlikni tuzatib qayta yuborsa, keyingi so'rovda andoza xatosini ko'radi. Turli maydonlarning xatolari esa (<code>login</code> va <code>parol</code>) birga qaytadi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"23.1\"><div class=\"card\"><b>🧪 Simulyator:</b> forma maydonlari (har qatorda <code>kalit=qiymat</code>)\n<textarea id=\"m1b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fm3('m1')\">username=ali\npassword=secret</textarea>\n<input type=\"hidden\" id=\"m1f\" value=\"0\">\n<div class=\"chips\"><span onclick=\"$('#m1b').value='username=ali';fm3('m1')\">password yo'q</span><span onclick=\"$('#m1b').value='password=secret';fm3('m1')\">username yo'q</span></div>\n<pre id=\"m1o\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"23.4\"><div class=\"card\"><b>🧪 Taqqoslash:</b> <button class=\"b\" onclick=\"fbx(0)\">Form() parametrlar</button> <button class=\"b\" onclick=\"fbx(1)\">Form modeli</button> <button class=\"b\" onclick=\"fbx(2)\">JSON Body</button>\n<pre id=\"fbo\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Forma modeli: <code>f: Annotated[Model, Form()]</code> (FastAPI 0.113+).</li><li><code>Field</code> qoidalari, standart qiymatlar va checkbox qoidasi model ichida ham ishlaydi.</li><li>Bitta maydonda faqat birinchi buzilgan qoida ko'rsatiladi; turli maydonlar xatolari birga qaytadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic modeli forma maydonlaridan o'qilishi uchun <code>Annotated</code> ichidagi belgi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> F(BaseModel):\n    a: <span class=\"t\">str</span>\n    b: <span class=\"t\">str</span> = <span class=\"s\">\"!\"</span>\napp = FastAPI()\n@app.post(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(m: Annotated[F, Form()]): <span class=\"k\">return</span> m.a + m.b\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/x\"</span>, data={<span class=\"s\">\"a\"</span>: <span class=\"s\">\"salom\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(m: Royxat)</code> (<code>Form()</code> siz) — <code>m</code> qayerdan?",
+   "options": [
+    "Cookie",
+    "Query",
+    "Forma",
+    "JSON body"
+   ]
+  },
+  {
+   "q": "Forma modelida <code>Field(min_length=3)</code> ishlaydimi?",
+   "options": [
+    "Faqat query'da",
+    "Faqat JSON da",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Bitta maydonda ikki qoida buzilsa (<code>min_length</code> va <code>pattern</code>)?",
+   "options": [
+    "Faqat birinchi buzilgan qoida xatosi",
+    "500",
+    "Faqat oxirgisi",
+    "Ikkala xato ham"
+   ]
+  },
+  {
+   "q": "Forma modellari FastAPI'ning qaysi versiyasidan?",
+   "options": [
+    "0.162",
+    "0.113",
+    "1.0",
+    "0.50"
+   ]
+  },
+  {
+   "q": "Forma modelida checkbox maydoni uchun?",
+   "options": [
+    "<code>bool = False</code>",
+    "<code>str</code>",
+    "<code>bool</code> (standart qiymatsiz)",
+    "<code>int</code>"
+   ]
+  }
+ ]
+}

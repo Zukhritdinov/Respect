@@ -1,0 +1,74 @@
+{
+ "id": "18.2",
+ "topic": 18,
+ "title": "O'z modulingiz, __name__ va paketlar",
+ "html": "<p>Har bir <code>.py</code> fayl — tayyor modul. Dastur kattalashgach, uni mazmuni bo'yicha fayllarga bo'lamiz:</p>\n<p class=\"ex-title\">📄 hisob.py</p><pre class=\"\">SOLIQ = 12\n<span class=\"t\">print</span>(<span class=\"s\">\"hisob moduli yuklandi\"</span>)\n\n\n<span class=\"k\">def</span> soliq_bilan(narx):\n    <span class=\"k\">return</span> narx * (100 + SOLIQ) // 100\n\n\n<span class=\"k\">if</span> <span class=\"t\">__name__</span> == <span class=\"s\">\"__main__\"</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Sinov:\"</span>, soliq_bilan(1000))</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> hisob\n<span class=\"k\">import</span> hisob <span class=\"k\">as</span> h\n<span class=\"k\">from</span> hisob <span class=\"k\">import</span> soliq_bilan\n\n<span class=\"t\">print</span>(hisob.SOLIQ, soliq_bilan(1000), h <span class=\"k\">is</span> hisob)\n<span class=\"t\">print</span>(hisob.<span class=\"t\">__name__</span>, <span class=\"t\">__name__</span> != <span class=\"s\">\"hisob\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> hisob</code></td><td><code>.py</code> siz, fayl nomi yoziladi. Birinchi import fayldagi kodni <b>bajaradi</b>.</td></tr><tr><td>2</td><td><code><span class=\"k\">import</span> hisob <span class=\"k\">as</span> h</code></td><td>Ikkinchi va uchinchi importda fayl qayta bajarilmadi — bir marta yuklanadi va xotirada qoladi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(hisob.<span class=\"t\">__name__</span>, <span class=\"t\">__name__</span> != <span class=\"s\">\"hisob\"</span>)</code></td><td>Import qilinganda <code>__name__</code> — modul nomi. Shuning uchun <code>hisob.py</code> dagi \"Sinov\" qatori chiqmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hisob moduli yuklandi\n12 1120 True\nhisob True</pre></details>\n<p><code>if __name__ == \"__main__\":</code> — \"bu fayl <b>to'g'ridan-to'g'ri</b> ishga tushirilgan bo'lsa\". Faylni ham modul, ham dastur qilib ishlatish imkonini beradi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Faylingizni standart modul nomi bilan atamang: <code>random.py</code>, <code>math.py</code>, <code>json.py</code>. <code>import random</code> sizning faylingizni topib oladi va g'alati xatolar boshlanadi.</div>\n<h2>Paket — modullar papkasi</h2>\n<p class=\"ex-title\">📄 dokon/__init__.py</p><pre class=\"\"><span class=\"k\">from</span> .narx <span class=\"k\">import</span> chegirma</pre>\n<p class=\"ex-title\">📄 dokon/narx.py</p><pre class=\"\"><span class=\"k\">from</span> .sozlama <span class=\"k\">import</span> FOIZ\n\n\n<span class=\"k\">def</span> chegirma(narx):\n    <span class=\"k\">return</span> narx * (100 - FOIZ) // 100</pre>\n<p class=\"ex-title\">📄 dokon/sozlama.py</p><pre class=\"\">FOIZ = 20</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> dokon\n<span class=\"k\">from</span> dokon <span class=\"k\">import</span> sozlama\n<span class=\"k\">from</span> dokon.narx <span class=\"k\">import</span> chegirma\n\n<span class=\"t\">print</span>(dokon.chegirma(1000), chegirma(500), sozlama.FOIZ)\n<span class=\"t\">print</span>(dokon.<span class=\"t\">__name__</span>, dokon.narx.<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> dokon</code></td><td>Papka — paket. <code>__init__.py</code> paket import qilinganda bajariladi; bu yerda u <code>chegirma</code> ni \"old eshikka\" chiqarib qo'ydi.</td></tr><tr><td>3</td><td><code><span class=\"k\">from</span> dokon.narx <span class=\"k\">import</span> chegirma</code></td><td>Nuqta bilan ichiga kiramiz. Paket <b>ichida</b> esa <code>from .sozlama import</code> — nuqta \"shu papkadan\" degani.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">800 400 20\ndokon dokon.narx</pre></details>\n<h2>Python modulni qayerdan qidiradi?</h2>\n<pre><span class=\"k\">import</span> sys\n\n<span class=\"t\">print</span>(<span class=\"s\">\"sys\"</span> <span class=\"k\">in</span> sys.modules, <span class=\"t\">isinstance</span>(sys.path, <span class=\"t\">list</span>))\n<span class=\"k\">try</span>:\n    <span class=\"k\">import</span> yoq_modul\n<span class=\"k\">except</span> <span class=\"t\">ModuleNotFoundError</span> <span class=\"k\">as</span> x:\n    <span class=\"t\">print</span>(x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"sys\"</span> <span class=\"k\">in</span> sys.modules, <span class=\"t\">isinstance</span>(sys.path, <span class=\"t\">list</span>))</code></td><td><code>sys.modules</code> — yuklanganlar; <code>sys.path</code> — qidiriladigan papkalar: avval dastur turgan papka, keyin standart kutubxona va o'rnatilgan paketlar.</td></tr><tr><td>5</td><td><code><span class=\"k\">import</span> yoq_modul</code></td><td>Hech qayerda topilmadi. Odatda sabab: paket o'rnatilmagan (18.3) yoki nom xato.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True True\nNo module named 'yoq_modul'</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b>Doiraviy import:</b> <code>a.py</code> <code>b</code> ni, <code>b.py</code> esa <code>a</code> ni import qilsa, biri hali to'liq yuklanmagan bo'ladi va <code>ImportError</code> chiqadi. Yechim — umumiy qismni uchinchi faylga chiqarish.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har <code>.py</code> fayl — modul; bir marta bajariladi.</li><li><code>if __name__ == \"__main__\":</code> — faqat to'g'ridan ishga tushganda.</li><li>Papka — paket; <code>__init__.py</code>, ichida nisbiy <code>from .x import</code>.</li><li>Standart modul nomini faylga bermang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>hisob.py</code> ni import qilish buyrug'i?"
+  },
+  {
+   "q": "To'g'ridan ishga tushgan faylda <code>__name__</code> nimaga teng?"
+  },
+  {
+   "q": "Paket papkasidagi maxsus fayl nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Modul ikki marta import qilinsa, kodi?",
+   "options": [
+    "Bajarilmaydi",
+    "Bir marta bajariladi",
+    "Ikki marta",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>if __name__ == \"__main__\"</code> nima uchun?",
+   "options": [
+    "Majburiy",
+    "Tezlik",
+    "Import qilinganda bajarilmasin",
+    "Xato ushlash"
+   ]
+  },
+  {
+   "q": "Faylni <code>random.py</code> deb atash?",
+   "options": [
+    "Yaxshi",
+    "import random buziladi",
+    "Farqi yo'q",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "<code>from .narx import x</code> dagi nuqta?",
+   "options": [
+    "Xato",
+    "Shu paketdan",
+    "Yuqori papka",
+    "Ixtiyoriy"
+   ]
+  },
+  {
+   "q": "ModuleNotFoundError odatiy sababi?",
+   "options": [
+    "Xotira kam",
+    "Paket o'rnatilmagan",
+    "Python eski",
+    "Disk to'la"
+   ]
+  },
+  {
+   "q": "a ↔ b import muammosi?",
+   "options": [
+    "Doiraviy import",
+    "Tez import",
+    "Laqab",
+    "Paket"
+   ]
+  }
+ ]
+}

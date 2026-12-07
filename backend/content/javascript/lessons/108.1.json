@@ -1,0 +1,74 @@
+{
+ "id": "108.1",
+ "topic": 108,
+ "title": "Bitta ishlovchi — ko'p element",
+ "html": "<p>100 qatorli ro'yxatning har tugmasiga alohida ishlovchi qo'yish shart emas. Hodisa ko'tariladi (107) — demak <b>otaga bitta</b> ishlovchi qo'yib, <code>target</code> ga qarab kim bosilganini bilamiz. Bu <b>delegatsiya</b>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Katta uyda har xonaga alohida qo'ng'iroq o'rnatilmaydi. Bitta qorovul kim kelganini ko'rib, kerakli xonaga xabar beradi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;ul&gt;\n  &lt;li data-id=\"1\"&gt;Non &lt;button data-amal=\"tanla\"&gt;&lt;b&gt;✓&lt;/b&gt;&lt;/button&gt;&lt;/li&gt;\n  &lt;li data-id=\"2\"&gt;Sut &lt;button data-amal=\"ochir\"&gt;x&lt;/button&gt;&lt;/li&gt;\n&lt;/ul&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> royxat = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"ul\"</span>);\n\nroyxat.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; {\n  <span class=\"k\">const</span> tugma = e.target.closest(<span class=\"s\">\"button\"</span>);\n  <span class=\"k\">if</span> (!tugma) <span class=\"k\">return</span>;\n  <span class=\"k\">const</span> li = tugma.closest(<span class=\"s\">\"li\"</span>);\n  <span class=\"t\">console</span>.log(tugma.dataset.amal, li.dataset.id);\n  <span class=\"k\">if</span> (tugma.dataset.amal === <span class=\"s\">\"ochir\"</span>) li.remove();\n});\n\nroyxat.querySelector(<span class=\"s\">'[data-id=\"1\"] b'</span>).click();\nroyxat.insertAdjacentHTML(<span class=\"s\">\"beforeend\"</span>, <span class=\"s\">'&lt;li data-id=\"3\"&gt;Choy &lt;button data-amal=\"ochir\"&gt;x&lt;/button&gt;&lt;/li&gt;'</span>);\nroyxat.querySelector(<span class=\"s\">'[data-id=\"3\"] button'</span>).click();\nroyxat.querySelector(<span class=\"s\">\"li\"</span>).click();\n<span class=\"t\">console</span>.log(royxat.children.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> tugma = e.target.closest(<span class=\"s\">\"button\"</span>);</code></td><td><code>target</code> tugmaning <b>ichidagi</b> <code>&lt;b&gt;</code> bo'lishi mumkin. <code>closest</code> yuqoriga qarab birinchi mosini topadi.</td></tr><tr><td>5</td><td><code><span class=\"k\">if</span> (!tugma) <span class=\"k\">return</span>;</code></td><td>Tugmadan boshqa joy bosilgan — chiqib ketamiz.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(tugma.dataset.amal, li.dataset.id);</code></td><td><code>data-amal</code> va <code>data-id</code> — HTML'dagi ma'lumot (100-mavzu), <code>dataset</code> orqali o'qiladi.</td></tr><tr><td>12</td><td><code>royxat.insertAdjacentHTML(<span class=\"s\">\"beforeend\"</span>, <span class=\"s\">'&lt;li data-id=\"3\"&gt;Choy &lt;button data-amal=\"ochir\"&gt;x&lt;/button&gt;&lt;/li&gt;'</span>);</code></td><td>Keyin qo'shilgan elementga ishlovchi qo'yish <b>shart emas</b> — ota tinglab turibdi.</td></tr><tr><td>14</td><td><code>royxat.querySelector(<span class=\"s\">\"li\"</span>).click();</code></td><td>Matnning o'zi bosildi: tugma emas, hech narsa bo'lmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tanla 1\nochir 3\n2</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li data-id=\\&quot;1\\&quot;&gt;Non &lt;button data-amal=\\&quot;tanla\\&quot;&gt;&lt;b&gt;✓&lt;/b&gt;&lt;/button&gt;&lt;/li&gt;\\n  &lt;li data-id=\\&quot;2\\&quot;&gt;Sut &lt;button data-amal=\\&quot;ochir\\&quot;&gt;x&lt;/button&gt;&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;js&quot;: &quot;const royxat = document.querySelector(\\&quot;ul\\&quot;);\\n\\nroyxat.addEventListener(\\&quot;click\\&quot;, (e) =&gt; {\\n  const tugma = e.target.closest(\\&quot;button\\&quot;);\\n  if (!tugma) return;\\n  const li = tugma.closest(\\&quot;li\\&quot;);\\n  console.log(tugma.dataset.amal, li.dataset.id);\\n  if (tugma.dataset.amal === \\&quot;ochir\\&quot;) li.remove();\\n});\\n\\nroyxat.querySelector(&#x27;[data-id=\\&quot;1\\&quot;] b&#x27;).click();\\nroyxat.insertAdjacentHTML(\\&quot;beforeend\\&quot;, &#x27;&lt;li data-id=\\&quot;3\\&quot;&gt;Choy &lt;button data-amal=\\&quot;ochir\\&quot;&gt;x&lt;/button&gt;&lt;/li&gt;&#x27;);\\nroyxat.querySelector(&#x27;[data-id=\\&quot;3\\&quot;] button&#x27;).click();\\nroyxat.querySelector(\\&quot;li\\&quot;).click();\\nconsole.log(royxat.children.length);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Harakatlar menyusi: data-* bilan</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"menyu\"&gt;\n  &lt;button data-amal=\"saqla\"&gt;Saqla&lt;/button&gt;\n  &lt;button data-amal=\"yukla\"&gt;Yukla&lt;/button&gt;\n  &lt;button data-amal=\"constructor\"&gt;?&lt;/button&gt;\n&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> Menyu {\n  constructor(el) {\n    el.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; {\n      <span class=\"k\">const</span> amal = e.target.closest(<span class=\"s\">\"[data-amal]\"</span>)?.dataset.amal;\n      <span class=\"k\">if</span> (amal &amp;&amp; Menyu.AMALLAR.has(amal)) <span class=\"k\">this</span>[amal]();\n    });\n  }\n\n  <span class=\"k\">static</span> AMALLAR = <span class=\"k\">new</span> <span class=\"t\">Set</span>([<span class=\"s\">\"saqla\"</span>, <span class=\"s\">\"yukla\"</span>]);\n\n  saqla() {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"saqlandi\"</span>);\n  }\n\n  yukla() {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"yuklandi\"</span>);\n  }\n}\n\n<span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#menyu\"</span>);\n<span class=\"k\">new</span> Menyu(el);\n<span class=\"k\">for</span> (<span class=\"k\">const</span> t <span class=\"k\">of</span> el.children) t.click();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> amal = e.target.closest(<span class=\"s\">\"[data-amal]\"</span>)?.dataset.amal;</code></td><td><code>?.</code> — bosilgan joyda <code>data-amal</code> bo'lmasa, <code>undefined</code>.</td></tr><tr><td>5</td><td><code><span class=\"k\">if</span> (amal &amp;&amp; Menyu.AMALLAR.has(amal)) <span class=\"k\">this</span>[amal]();</code></td><td>Ruxsat etilganlar ro'yxati: busiz kimdir <code>data-amal=\"constructor\"</code> yozsa, kutilmagan metod chaqirilardi.</td></tr><tr><td>22</td><td><code><span class=\"k\">for</span> (<span class=\"k\">const</span> t <span class=\"k\">of</span> el.children) t.click();</code></td><td>Uchinchi tugma ro'yxatda yo'q — e'tiborsiz qoldi. Yangi tugma qo'shish uchun JS yozish shart emas: faqat metod va HTML.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">saqlandi\nyuklandi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;menyu\\&quot;&gt;\\n  &lt;button data-amal=\\&quot;saqla\\&quot;&gt;Saqla&lt;/button&gt;\\n  &lt;button data-amal=\\&quot;yukla\\&quot;&gt;Yukla&lt;/button&gt;\\n  &lt;button data-amal=\\&quot;constructor\\&quot;&gt;?&lt;/button&gt;\\n&lt;/div&gt;&quot;, &quot;js&quot;: &quot;class Menyu {\\n  constructor(el) {\\n    el.addEventListener(\\&quot;click\\&quot;, (e) =&gt; {\\n      const amal = e.target.closest(\\&quot;[data-amal]\\&quot;)?.dataset.amal;\\n      if (amal &amp;&amp; Menyu.AMALLAR.has(amal)) this[amal]();\\n    });\\n  }\\n\\n  static AMALLAR = new Set([\\&quot;saqla\\&quot;, \\&quot;yukla\\&quot;]);\\n\\n  saqla() {\\n    console.log(\\&quot;saqlandi\\&quot;);\\n  }\\n\\n  yukla() {\\n    console.log(\\&quot;yuklandi\\&quot;);\\n  }\\n}\\n\\nconst el = document.querySelector(\\&quot;#menyu\\&quot;);\\nnew Menyu(el);\\nfor (const t of el.children) t.click();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<table><thead><tr><th>Foydasi</th><th>Kamchiligi</th></tr></thead><tbody><tr><td>Kam xotira, kam kod</td><td>Hodisa ko'tarilishi shart</td></tr><tr><td>Keyin qo'shilgan elementlar ham ishlaydi</td><td>Ichkarida <code>stopPropagation</code> bo'lsa ishlamaydi</td></tr><tr><td>HTML'ni <code>innerHTML</code> bilan yangilash oson</td><td>Har bosishda qo'shimcha tekshiruv (sezilmaydi)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Otaga bitta ishlovchi; kim bosilgani — <code>e.target.closest(selektor)</code>.</li><li>Keyin qo'shilgan elementlar ham ishlaydi.</li><li><code>data-*</code> + metodlar — HTML boshqaradigan harakatlar.</li><li>Ruxsat etilgan harakatlar ro'yxatini tekshiring.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Yuqoriga qarab mos elementni topuvchi metod?"
+  },
+  {
+   "q": "<code>data-id</code> atributini JS'da o'qish: <code>el.____.id</code>"
+  },
+  {
+   "q": "Ko'p elementga bitta ishlovchi usulining nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega <code>target</code> emas, <code>closest</code>?",
+   "options": [
+    "target yo'q",
+    "Tugma ichidagi element bosilishi mumkin",
+    "Majburiy",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "Keyin qo'shilgan tugma?",
+   "options": [
+    "O'zi ishlaydi",
+    "Xato",
+    "Ishlamaydi",
+    "Ishlovchi kerak"
+   ]
+  },
+  {
+   "q": "<code>closest</code> topa olmasa?",
+   "options": [
+    "document",
+    "null",
+    "Xato",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Harakatlar ro'yxati (Set) nega?",
+   "options": [
+    "Tartib",
+    "Kutilmagan metod chaqirilmasin",
+    "Tezlik",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Delegatsiya nimaga tayanadi?",
+   "options": [
+    "Capture'ga",
+    "CSS'ga",
+    "Timer'ga",
+    "Ko'tarilishga"
+   ]
+  },
+  {
+   "q": "<code>li.remove()</code>?",
+   "options": [
+    "Yashiradi",
+    "Matnni o'chiradi",
+    "Elementni o'chiradi",
+    "Xato"
+   ]
+  }
+ ]
+}

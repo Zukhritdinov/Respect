@@ -1,0 +1,56 @@
+{
+ "id": "29.1",
+ "topic": 29,
+ "title": "Taymerni ishga tushirish",
+ "html": "<div class=\"theory\"><p><code>setInterval(func, ms)</code> — <code>func</code> ni har <code>ms</code> millisekundda takroran chaqiradi (1000 ms = 1 soniya).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har soniyada</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">0</span>;\nsetInterval(<span class=\"k\">function</span>() {\n  console.log(++i);\n}, <span class=\"n\">1000</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 0;\\nsetInterval(function() {\\n  console.log(++i);\\n}, 1000);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har 3 soniyada konsolga biror narsa chiqaradigan taymer ishga tushiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">setInterval(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n}, <span class=\"n\">3000</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;setInterval(function() {\\n  console.log(&#x27;!&#x27;);\\n}, 3000);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>setInterval(func, ms)</code> nima qiladi?",
+   "options": [
+    "func ni darhol to'xtatadi",
+    "Sahifani ms dan keyin yangilaydi",
+    "func ni har ms da takroran chaqiradi",
+    "func ni bir marta chaqiradi"
+   ]
+  },
+  {
+   "q": "1 soniya necha millisekund?",
+   "options": [
+    "10",
+    "1000",
+    "60",
+    "100"
+   ]
+  },
+  {
+   "q": "<code>setInterval(f, 500)</code> — f 1 soniyada taxminan necha marta chaqiriladi?",
+   "options": [
+    "2",
+    "5",
+    "500",
+    "1"
+   ]
+  },
+  {
+   "q": "setInterval ning birinchi argumenti nima?",
+   "options": [
+    "Funksiya",
+    "Element",
+    "Satr nomi",
+    "Millisekund"
+   ]
+  },
+  {
+   "q": "<code>setInterval(f, 1000)</code> da f birinchi marta qachon ishlaydi?",
+   "options": [
+    "Darhol",
+    "1 soniyadan keyin",
+    "Hech qachon",
+    "2 soniyadan keyin"
+   ]
+  }
+ ],
+ "source_n": 444
+}

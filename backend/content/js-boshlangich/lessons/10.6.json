@@ -1,0 +1,56 @@
+{
+ "id": "10.6",
+ "topic": 10,
+ "title": "E'lon qilish turlari",
+ "html": "<div class=\"theory\">\n<p>Ikki asosiy usul:</p>\n<ul><li><b>Function Declaration</b>: <code>function func() {}</code> — alohida buyruq sifatida;</li>\n<li><b>Function Expression</b>: <code>let func = function() {};</code> — ifoda ichida.</li></ul></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ikki usul</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func1() {              <span class=\"c\">// Function Declaration</span>\n  <span class=\"k\">return</span> <span class=\"n\">1</span>;\n}\n<span class=\"k\">let</span> func2 = <span class=\"k\">function</span>() {         <span class=\"c\">// Function Expression</span>\n  <span class=\"k\">return</span> <span class=\"n\">2</span>;\n};\nconsole.log(func1(), func2());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func1() {              // Function Declaration\\n  return 1;\\n}\\nlet func2 = function() {         // Function Expression\\n  return 2;\\n};\\nconsole.log(func1(), func2());&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kvadratni hisoblovchi funksiyani ikkala usulda yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> square1(n) {\n  <span class=\"k\">return</span> n * n;\n}\n<span class=\"k\">let</span> square2 = <span class=\"k\">function</span>(n) {\n  <span class=\"k\">return</span> n * n;\n};\nconsole.log(square1(<span class=\"n\">3</span>), square2(<span class=\"n\">3</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function square1(n) {\\n  return n * n;\\n}\\nlet square2 = function(n) {\\n  return n * n;\\n};\\nconsole.log(square1(3), square2(3));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>function f() {}</code> qanday e'lon turi?",
+   "options": [
+    "IIFE",
+    "Function Expression",
+    "Function Declaration",
+    "Arrow function"
+   ]
+  },
+  {
+   "q": "<code>let f = function() {};</code> qanday e'lon turi?",
+   "options": [
+    "Metod",
+    "Function Expression",
+    "Konstruktor",
+    "Function Declaration"
+   ]
+  },
+  {
+   "q": "Ikkala usulda yozilgan funksiya qanday chaqiriladi?",
+   "options": [
+    "Bir xil: <code>nom()</code>",
+    "Har xil sintaksis",
+    "Declaration — <code>nom[]</code>",
+    "Expression — <code>call nom</code>"
+   ]
+  },
+  {
+   "q": "Function Expression qayerda paydo bo'ladi?",
+   "options": [
+    "Faqat obyektda",
+    "Faqat global",
+    "Faqat sikl ichida",
+    "Ifoda ichida (masalan tayinlashda)"
+   ]
+  },
+  {
+   "q": "<code>square1(3)</code> va <code>square2(3)</code> (ikkala usulda kvadrat)?",
+   "options": [
+    "6 va 9",
+    "9 va 6",
+    "9 va 9",
+    "3 va 3"
+   ]
+  }
+ ],
+ "source_n": 229
+}

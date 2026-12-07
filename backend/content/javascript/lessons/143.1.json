@@ -1,0 +1,65 @@
+{
+ "id": "143.1",
+ "topic": 143,
+ "title": "Doska",
+ "html": "<p>Ustunlar (\"Reja\", \"Jarayonda\", \"Tayyor\") orasida kartalar sudraladi. Bu yerda 107 (ko'tarilish), 108 (delegatsiya), 112 (pointer) va 105 (koordinata) <b>birga</b> ishlaydi.</p>\n<ol><li><code>pointerdown</code>: kartani eslab qolish va <b>asl joyini</b> saqlash (bekor qilish uchun).</li><li><code>pointermove</code>: kursor ostidagi ustunni topish va qaysi karta <b>oldiga</b> qo'yishni hisoblash.</li><li><code>pointerup</code>: saqlash; <code>Escape</code>/<code>pointercancel</code>: asl joyiga qaytarish.</li></ol>\n<p class=\"ex-title\">📄 doska.mjs</p><pre class=\"out\">export function doska(ildiz, { saqla = () =&gt; {} } = {}) {\n  let faol = null;\n\n  const ustunlar = () =&gt; [...ildiz.querySelectorAll(\"[data-ustun]\")];\n  const holat = () =&gt; Object.fromEntries(ustunlar().map((u) =&gt; [u.dataset.ustun, [...u.querySelectorAll(\".karta\")].map((k) =&gt; k.dataset.id)]));\n\n  function joy(ustun, y) {\n    return [...ustun.querySelectorAll(\".karta:not(.sudralyapti)\")].find((k) =&gt; {\n      const r = k.getBoundingClientRect();\n      return y &lt; r.top + r.height / 2;\n    }) ?? null;\n  }\n\n  ildiz.addEventListener(\"pointerdown\", (e) =&gt; {\n    const karta = e.target.closest(\".karta\");\n    if (!karta || e.button !== 0) return;\n    e.preventDefault();\n    faol = { karta, ota: karta.parentElement, keyingi: karta.nextElementSibling };\n    karta.classList.add(\"sudralyapti\");\n    if (e.isTrusted) ildiz.setPointerCapture(e.pointerId);\n  });\n\n  ildiz.addEventListener(\"pointermove\", (e) =&gt; {\n    if (!faol) return;\n    const ustun = document.elementFromPoint(e.clientX, e.clientY)?.closest(\"[data-ustun]\");\n    if (ustun) ustun.insertBefore(faol.karta, joy(ustun, e.clientY));\n  });\n\n  function tugat(bekor) {\n    if (!faol) return;\n    const { karta, ota, keyingi } = faol;\n    faol = null;\n    karta.classList.remove(\"sudralyapti\");\n    if (bekor) ota.insertBefore(karta, keyingi);\n    else saqla(holat());\n  }\n  ildiz.addEventListener(\"pointerup\", () =&gt; tugat(false));\n  ildiz.addEventListener(\"pointercancel\", () =&gt; tugat(true));\n  document.addEventListener(\"keydown\", (e) =&gt; {\n    if (e.key === \"Escape\") return tugat(true);\n    const karta = e.target.closest?.(\".karta\");\n    if (!karta || !e.altKey) return;\n    const u = ustunlar();\n    const yangi = u[u.indexOf(karta.closest(\"[data-ustun]\")) + { ArrowLeft: -1, ArrowRight: 1 }[e.key]];\n    if (!yangi) return;\n    e.preventDefault();\n    yangi.append(karta);\n    karta.focus();\n    saqla(holat());\n  });\n\n  return { holat };\n}</pre>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;style&gt;\n  #doska { display: flex; gap: 10px; touch-action: none; user-select: none; }\n  [data-ustun] { width: 150px; min-height: 200px; background: #eef; padding: 8px; }\n  .karta { background: white; border: 1px solid #99a; padding: 10px; margin: 6px 0; cursor: grab; }\n  .sudralyapti { opacity: 0.5; pointer-events: none; }\n&lt;/style&gt;\n&lt;div id=\"doska\"&gt;\n  &lt;section data-ustun=\"reja\"&gt;&lt;div class=\"karta\" tabindex=\"0\" data-id=\"a\"&gt;A&lt;/div&gt;&lt;div class=\"karta\" tabindex=\"0\" data-id=\"b\"&gt;B&lt;/div&gt;&lt;/section&gt;\n  &lt;section data-ustun=\"jarayon\"&gt;&lt;div class=\"karta\" tabindex=\"0\" data-id=\"c\"&gt;C&lt;/div&gt;&lt;/section&gt;\n  &lt;section data-ustun=\"tayyor\"&gt;&lt;/section&gt;\n&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { doska } <span class=\"k\">from</span> <span class=\"s\">\"./doska.mjs\"</span>;\n\n<span class=\"k\">const</span> $ = (s) =&gt; <span class=\"t\">document</span>.querySelector(s);\n<span class=\"k\">const</span> jurnal = [];\n<span class=\"k\">const</span> d = doska($(<span class=\"s\">\"#doska\"</span>), { saqla: (h) =&gt; jurnal.push(h) });\n\n<span class=\"k\">function</span> pointer(el, tur, x, y) {\n  el.dispatchEvent(<span class=\"k\">new</span> PointerEvent(tur, { bubbles: <span class=\"k\">true</span>, cancelable: <span class=\"k\">true</span>, clientX: x, clientY: y, button: 0 }));\n}\n<span class=\"k\">const</span> markaz = (el) =&gt; {\n  <span class=\"k\">const</span> r = el.getBoundingClientRect();\n  <span class=\"k\">return</span> [r.left + r.width / 2, r.top + r.height / 2];\n};\n<span class=\"k\">const</span> tugma = (el, key, alt) =&gt; el.dispatchEvent(<span class=\"k\">new</span> KeyboardEvent(<span class=\"s\">\"keydown\"</span>, { bubbles: <span class=\"k\">true</span>, cancelable: <span class=\"k\">true</span>, key, altKey: alt }));\n\n<span class=\"k\">const</span> a = $(<span class=\"s\">'[data-id=\"a\"]'</span>);\n<span class=\"k\">const</span> c = $(<span class=\"s\">'[data-id=\"c\"]'</span>);\npointer(a, <span class=\"s\">\"pointerdown\"</span>, ...markaz(a));\n<span class=\"k\">const</span> [x, y] = markaz(c);\npointer(a, <span class=\"s\">\"pointermove\"</span>, x, y - 5);\npointer(a, <span class=\"s\">\"pointerup\"</span>, x, y - 5);\n<span class=\"t\">console</span>.log(d.holat());\n\npointer(a, <span class=\"s\">\"pointerdown\"</span>, ...markaz(a));\npointer(a, <span class=\"s\">\"pointermove\"</span>, ...markaz($(<span class=\"s\">'[data-ustun=\"tayyor\"]'</span>)));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"sudralyapti:\"</span>, d.holat().tayyor);\ntugma(<span class=\"t\">document</span>.body, <span class=\"s\">\"Escape\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"bekor:\"</span>, d.holat());\n\na.focus();\ntugma(a, <span class=\"s\">\"ArrowRight\"</span>, <span class=\"k\">true</span>);\ntugma(a, <span class=\"s\">\"ArrowRight\"</span>, <span class=\"k\">true</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"klaviatura:\"</span>, d.holat(), <span class=\"t\">document</span>.activeElement === a);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"saqlandi:\"</span>, jurnal.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">const</span> d = doska($(<span class=\"s\">\"#doska\"</span>), { saqla: (h) =&gt; jurnal.push(h) });</code></td><td>Doska saqlash usulini bilmaydi — funksiya beriladi (localStorage yoki server).</td></tr><tr><td>20</td><td><code>pointer(a, <span class=\"s\">\"pointermove\"</span>, x, y - 5);</code></td><td>\"c\" kartasining <b>yuqori</b> yarmiga olib keldik: \"a\" uning oldiga tushishi kerak.</td></tr><tr><td>27</td><td><code>tugma(<span class=\"t\">document</span>.body, <span class=\"s\">\"Escape\"</span>);</code></td><td>Escape — hech narsa o'zgarmagandek, saqlash ham chaqirilmadi.</td></tr><tr><td>31</td><td><code>tugma(a, <span class=\"s\">\"ArrowRight\"</span>, <span class=\"k\">true</span>);</code></td><td>Alt + o'q: sichqonchasiz. Ikkinchi marta ustun tugadi — hech narsa bo'lmadi.</td></tr><tr><td>34</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"saqlandi:\"</span>, jurnal.length);</code></td><td>Faqat tugallangan ikki ko'chirish saqlandi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{reja: [\"b\"], jarayon: [\"a\", \"c\"], tayyor: []}\nsudralyapti: [\"a\"]\nbekor: {reja: [\"b\"], jarayon: [\"a\", \"c\"], tayyor: []}\nklaviatura: {reja: [\"b\"], jarayon: [\"c\"], tayyor: [\"a\"]} true\nsaqlandi: 2</pre></details>\n<p>Nozik joylar: sudralayotgan kartaga <code>pointer-events: none</code> — aks holda <code>elementFromPoint</code> doim uning o'zini topardi; <code>joy()</code> kartaning <b>o'rtasidan</b> yuqori-pastligiga qarab hal qiladi; <code>user-select: none</code> — matn belgilanib ketmaydi.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Asl joyni saqlab, bekor qilish imkonini bering.</li><li><code>elementFromPoint</code> + <code>pointer-events: none</code>.</li><li>Kartaning o'rtasi — oldiga yoki keyin.</li><li>Klaviatura muqobili shart; saqlash — tashqi funksiya.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kursor ostidagi elementni topuvchi metod?"
+  },
+  {
+   "q": "Sudralayotgan kartaga beriladigan CSS: <code>pointer-events: ____</code>"
+  },
+  {
+   "q": "Bekor qilish tugmasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega asl joy saqlanadi?",
+   "options": [
+    "Tezlik",
+    "Animatsiya",
+    "Testga",
+    "Bekor qilish uchun"
+   ]
+  },
+  {
+   "q": "<code>pointer-events: none</code> nega?",
+   "options": [
+    "Ostidagi element topilsin",
+    "Xato",
+    "Bosilmasin",
+    "Rang"
+   ]
+  },
+  {
+   "q": "Qayerga tushishini nima hal qiladi?",
+   "options": [
+    "Karta o'rtasi",
+    "Tartib raqami",
+    "Tasodif",
+    "Chap chet"
+   ]
+  },
+  {
+   "q": "Klaviatura nega shart?",
+   "options": [
+    "Tezlik",
+    "Test",
+    "Sichqonchasizlar uchun",
+    "Majburiy qonun"
+   ]
+  },
+  {
+   "q": "<code>saqla</code> nega parametr?",
+   "options": [
+    "Qisqa",
+    "Xavfsiz",
+    "Tezroq",
+    "Doska saqlash usulini bilmasin"
+   ]
+  }
+ ]
+}

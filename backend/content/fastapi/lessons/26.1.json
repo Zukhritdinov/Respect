@@ -1,0 +1,65 @@
+{
+ "id": "26.1",
+ "topic": 26,
+ "title": "HTTPException: to'g'ri xato kodi",
+ "html": "<p>4.4-darsda kitob topilmaganda <code>{\"nom\": \"topilmadi\"}</code> qaytargan edik — va status <b>200 OK</b> edi. Bu yolg'on: \"muvaffaqiyat\" deb, aslida hech narsa topilmadi. Frontend 200 ni ko'rib, \"topilmadi\" degan kitobni ekranga chiqarib qo'yadi. To'g'ri javob — <b>404</b>. Buning uchun <code>HTTPException</code> <b>ko'tariladi</b> (<code>raise</code>):</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException, status\n\napp = FastAPI()\n\nKITOBLAR = {1: <span class=\"s\">\"O'tkan kunlar\"</span>, 2: <span class=\"s\">\"Sarob\"</span>}\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> KITOBLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid, <span class=\"s\">\"nom\"</span>: KITOBLAR[kid]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> KITOBLAR:</code></td><td>Avval \"yomon\" holatni tekshiramiz — bu \"erta chiqish\" (guard clause) uslubi: asosiy kod pastda chalkashmasdan qoladi.</td></tr><tr><td>11</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)</code></td><td><code>raise</code> — <code>return</code> emas! Istisno funksiyani shu zahoti to'xtatadi, FastAPI uni ushlab, ko'rsatilgan status kodi va <code>{\"detail\": ...}</code> javobiga aylantiradi.</td></tr><tr><td>12</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid, <span class=\"s\">\"nom\"</span>: KITOBLAR[kid]}</code></td><td>Bu qatorga faqat kitob topilganda yetib kelinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/2\n← 200\n{\"id\": 2, \"nom\": \"Sarob\"}\n\n→ GET /kitoblar/9\n← 404\n{\"detail\": \"Kitob topilmadi\"}</pre></details>\n<p>Nega <code>return</code> emas, <code>raise</code>? Chunki xato chuqur ichki funksiyada chiqishi mumkin (masalan, bazadan o'qiydigan yordamchi funksiyada). <code>raise</code> qilingan istisno barcha chaqiruvlar zanjiri bo'ylab yuqoriga ko'tariladi va FastAPI'gacha yetib boradi — har bir qavatda \"xato bo'ldimi?\" deb tekshirish shart emas.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n\napp = FastAPI()\n\nKITOBLAR = {1: <span class=\"s\">\"O'tkan kunlar\"</span>}\n\n\n<span class=\"k\">def</span> kitobni_ol(kid: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> KITOBLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">return</span> KITOBLAR[kid]\n\n\n@app.post(<span class=\"s\">\"/kitoblar/{kid}/sharh\"</span>)\n<span class=\"k\">def</span> sharh(kid: <span class=\"t\">int</span>, matn: <span class=\"t\">str</span>):\n    nom = kitobni_ol(kid)\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob\"</span>: nom, <span class=\"s\">\"sharh\"</span>: matn}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> kitobni_ol(kid: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Yordamchi funksiya — endpoint emas, oddiy Python funksiyasi.</td></tr><tr><td>10</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)</code></td><td>Xato shu yerda ko'tariladi va <code>sharh</code> funksiyasini ham to'xtatadi.</td></tr><tr><td>16</td><td><code>nom = kitobni_ol(kid)</code></td><td>Endpoint'da hech qanday tekshiruv yo'q — kod toza qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar/1/sharh?matn=ajoyib\n← 200\n{\"kitob\": \"O'tkan kunlar\", \"sharh\": \"ajoyib\"}\n\n→ POST /kitoblar/7/sharh?matn=ajoyib\n← 404\n{\"detail\": \"Kitob topilmadi\"}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"26.1\"><div class=\"card\"><b>🧪 Simulyator:</b> GET /items/<input id=\"x1i\" value=\"bar\" style=\"width:80px\" oninput=\"er1()\"> &nbsp;<label><input type=\"checkbox\" id=\"x1h\" onchange=\"er1()\"> maxsus header</label> <label><input type=\"checkbox\" id=\"x1d\" onchange=\"er1()\"> detail = dict</label>\n<pre id=\"x1o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Xato holatida <code>raise HTTPException(status_code=..., detail=...)</code>.</li><li>Javob: tegishli status kodi va <code>{\"detail\": ...}</code>.</li><li><code>raise</code> ichki funksiyalardan ham ishlaydi — endpoint toza qoladi.</li><li>\"Topilmadi\" uchun 200 qaytarish — xato amaliyot.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Xato javobini qaytarish uchun FastAPI istisno klassi nomi?"
+  },
+  {
+   "q": "HTTPException qanday qo'llanadi: <code>return</code> yoki <code>raise</code>?"
+  },
+  {
+   "q": "Natija nima? (status kod)<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(): <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Yo'q\"</span>)\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>).status_code)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Topilmagan resurs uchun <code>{\"xato\": \"yo'q\"}</code> va 200 qaytarish to'g'rimi?",
+   "options": [
+    "Faqat GET da",
+    "Yo'q, 404 qaytarish kerak",
+    "Ha",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>HTTPException(404, detail=\"X\")</code> javob tanasi?",
+   "options": [
+    "{\"detail\": \"X\"}",
+    "\"X\"",
+    "Bo'sh",
+    "{\"error\": \"X\"}"
+   ]
+  },
+  {
+   "q": "Nega <code>raise</code>, <code>return</code> emas?",
+   "options": [
+    "Tezroq",
+    "Majburiy sintaksis",
+    "Farqi yo'q",
+    "Ichki funksiyalardan ham yuqoriga ko'tariladi"
+   ]
+  },
+  {
+   "q": "<code>raise</code> dan keyingi qatorlar bajariladimi?",
+   "options": [
+    "Faqat async",
+    "Ha",
+    "Faqat return",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Guard clause nima?",
+   "options": [
+    "Dekorator",
+    "Middleware",
+    "Xavfsizlik devori",
+    "Yomon holatni boshida tekshirib chiqib ketish"
+   ]
+  }
+ ]
+}

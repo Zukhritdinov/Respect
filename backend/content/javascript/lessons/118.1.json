@@ -1,0 +1,74 @@
+{
+ "id": "118.1",
+ "topic": 118,
+ "title": "Navbatlar",
+ "html": "<p>JavaScript bir vaqtda <b>bitta</b> ish qiladi. Qolganlari navbatda turadi. <b>Voqealar sikli</b> — cheksiz aylanish: navbatdan vazifa ol → bajar → mikrovazifalarni tugat → kerak bo'lsa ekranni chiz → qaytadan.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bitta oshpaz: buyurtma (makrovazifa) tayyorlaydi; oraliqda \"tuz ber\" degan mayda ishlarni (mikrovazifa) <b>darrov</b> bajaradi; keyin stolga tortadi (chizish); so'ng keyingi buyurtma.</div>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"1: sinxron\"</span>);\n<span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"5: makrovazifa\"</span>));\n<span class=\"t\">Promise</span>.resolve()\n  .then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"3: mikro\"</span>))\n  .then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"4: yana mikro\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2: sinxron\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"5: makrovazifa\"</span>));</code></td><td>Taymer — makrovazifa: navbatga qo'yildi, 0 ms bo'lsa ham.</td></tr><tr><td>4</td><td><code>.then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"3: mikro\"</span>))</code></td><td><code>.then</code> — mikrovazifa. Joriy kod tugagach <b>darrov</b>, keyingi makrovazifadan oldin.</td></tr><tr><td>5</td><td><code>.then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"4: yana mikro\"</span>));</code></td><td>Mikrovazifa ichida tug'ilgan mikrovazifa ham navbatini kutib o'tirmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1: sinxron\n2: sinxron\n3: mikro\n4: yana mikro\n5: makrovazifa</pre></details>\n<h2>Og'ir ish ekranni qotiradi</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> el = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>);\n<span class=\"k\">let</span> kadrlar = 0;\n<span class=\"k\">let</span> tugadi = <span class=\"k\">false</span>;\n(<span class=\"k\">function</span> kadr() {\n  kadrlar++;\n  <span class=\"k\">if</span> (!tugadi) <span class=\"t\">requestAnimationFrame</span>(kadr);\n})();\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> ogir(n) {\n  <span class=\"k\">let</span> s = 0;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; n; i++) {\n    s += i;\n    <span class=\"k\">if</span> (i % 500_000 === 0) {\n      el.textContent = <span class=\"t\">Math</span>.round((i / n) * 100) + <span class=\"s\">\"%\"</span>;\n      <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r));\n    }\n  }\n  <span class=\"k\">return</span> s;\n}\n\nogir(10_000_000).then((s) =&gt; {\n  tugadi = <span class=\"k\">true</span>;\n  <span class=\"t\">console</span>.log(s, <span class=\"s\">\"| ish paytida ekran chizildi:\"</span>, kadrlar &gt; 2);\n});</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">if</span> (i % 500_000 === 0) {</code></td><td>Har yarim millionda to'xtab, brauzerga navbat beramiz.</td></tr><tr><td>15</td><td><code><span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r));</code></td><td><code>setTimeout</code> — makrovazifa: orada brauzer chizadi va bosishlarga javob beradi. Bu yerda <code>await Promise.resolve()</code> <b>yaramaydi</b> — mikrovazifalar orasida chizilmaydi.</td></tr><tr><td>22</td><td><code>tugadi = <span class=\"k\">true</span>;</code></td><td>Uzluksiz siklda bo'lganda foiz ekranda ko'rinmas, faqat oxirida 100% chiqardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">49999995000000 | ish paytida ekran chizildi: true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;&lt;/p&gt;&quot;, &quot;js&quot;: &quot;const el = document.querySelector(\\&quot;p\\&quot;);\\nlet kadrlar = 0;\\nlet tugadi = false;\\n(function kadr() {\\n  kadrlar++;\\n  if (!tugadi) requestAnimationFrame(kadr);\\n})();\\n\\nasync function ogir(n) {\\n  let s = 0;\\n  for (let i = 0; i &lt; n; i++) {\\n    s += i;\\n    if (i % 500_000 === 0) {\\n      el.textContent = Math.round((i / n) * 100) + \\&quot;%\\&quot;;\\n      await new Promise((r) =&gt; setTimeout(r));\\n    }\\n  }\\n  return s;\\n}\\n\\nogir(10_000_000).then((s) =&gt; {\\n  tugadi = true;\\n  console.log(s, \\&quot;| ish paytida ekran chizildi:\\&quot;, kadrlar &gt; 2);\\n});&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Web Worker — alohida oqim</h2>\n<p>Haqiqatan og'ir hisob uchun <b>Worker</b>: alohida oqimda ishlaydi, sahifaga tegmaydi. Aloqa — xabar orqali.</p>\n<p class=\"ex-title\">📄 ishchi.js</p><pre class=\"out\">const fib = (n) =&gt; (n &lt; 2 ? n : fib(n - 1) + fib(n - 2));\n\nonmessage = (e) =&gt; postMessage(fib(e.data.n));</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> ishchi = <span class=\"k\">new</span> Worker(<span class=\"s\">\"ishchi.js\"</span>);\n\nishchi.onmessage = (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"natija:\"</span>, e.data);\n  ishchi.terminate();\n};\nishchi.onerror = (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"ishchida xato:\"</span>, e.message);\nishchi.postMessage({ n: 30 });\n<span class=\"t\">console</span>.log(<span class=\"s\">\"sahifa band emas\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> ishchi = <span class=\"k\">new</span> Worker(<span class=\"s\">\"ishchi.js\"</span>);</code></td><td>Worker — alohida fayl. Unda <code>document</code> va DOM <b>yo'q</b>.</td></tr><tr><td>3</td><td><code>ishchi.onmessage = (e) =&gt; {</code></td><td>Javob xabar bo'lib keladi. Ma'lumot nusxalanadi (structured clone).</td></tr><tr><td>5</td><td><code>ishchi.terminate();</code></td><td>Kerak bo'lmasa, to'xtatamiz — aks holda xotirada turaveradi.</td></tr><tr><td>9</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"sahifa band emas\"</span>);</code></td><td>Hisob ketayotganda ham sahifa ishlayveradi: bu qator birinchi chiqdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sahifa band emas\nnatija: 832040</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sikl: makrovazifa → hamma mikrovazifa → chizish → keyingisi.</li><li>Mikro: <code>.then</code>, <code>await</code>, <code>queueMicrotask</code>, MutationObserver. Makro: taymer, hodisa.</li><li>Og'ir ishni <code>setTimeout</code> bilan bo'lib qiling.</li><li>Juda og'iri — Worker (DOM'siz).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Alohida oqimda ishlovchi klass?"
+  },
+  {
+   "q": "Mikrovazifa qo'yuvchi funksiya?"
+  },
+  {
+   "q": "Worker'ga xabar yuboruvchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaysi biri oldin: setTimeout 0 yoki .then?",
+   "options": [
+    "Tasodifiy",
+    "Teng",
+    "setTimeout",
+    ".then"
+   ]
+  },
+  {
+   "q": "Chizish qachon?",
+   "options": [
+    "Sinxron kod ichida",
+    "Faqat yuklanganda",
+    "Mikrovazifalar tugagach",
+    "Har qatorda"
+   ]
+  },
+  {
+   "q": "<code>await Promise.resolve()</code> chizishga imkon beradimi?",
+   "options": [
+    "Ba'zan",
+    "Ha",
+    "Faqat Chrome",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Worker'da DOM?",
+   "options": [
+    "iframe orqali",
+    "Yo'q",
+    "Faqat o'qish",
+    "Bor"
+   ]
+  },
+  {
+   "q": "<code>setTimeout(f)</code> nima?",
+   "options": [
+    "Mikrovazifa",
+    "Sinxron",
+    "Chizish",
+    "Makrovazifa"
+   ]
+  },
+  {
+   "q": "<code>terminate()</code>?",
+   "options": [
+    "Sahifani yopadi",
+    "Kutadi",
+    "Worker'ni to'xtatadi",
+    "Xabar yuboradi"
+   ]
+  }
+ ]
+}

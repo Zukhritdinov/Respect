@@ -1,0 +1,62 @@
+{
+ "id": "30.2",
+ "topic": 30,
+ "title": "Taxallus, bog'liqlikdan xato qaytarish va mavzu xulosasi",
+ "html": "<p><code>Annotated[dict, Depends(sahifalash)]</code> uzun yozuv va har endpoint'da takrorlanadi. Uni bir marta <b>taxallus</b> (o'zgaruvchi) sifatida saqlash mumkin — <code>Annotated</code> oddiy Python turi bo'lgani uchun bu to'liq ishlaydi. Bundan tashqari, bog'liqlik <code>HTTPException</code> ko'tarib, so'rovni endpoint'gacha to'xtatishi mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\nTILLAR = {<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"ru\"</span>, <span class=\"s\">\"en\"</span>}\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> til_olish(accept_language: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>) -&gt; <span class=\"t\">str</span>:\n    til = accept_language.split(<span class=\"s\">\",\"</span>)[0].strip()[:2].lower()\n    <span class=\"k\">if</span> til <span class=\"k\">not</span> <span class=\"k\">in</span> TILLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=406, detail=<span class=\"s\">f\"Til qo'llab-quvvatlanmaydi: {til}\"</span>)\n    <span class=\"k\">return</span> til\n\n\nTil = Annotated[<span class=\"t\">str</span>, Depends(til_olish)]\n\nSALOM = {<span class=\"s\">\"uz\"</span>: <span class=\"s\">\"Assalomu alaykum\"</span>, <span class=\"s\">\"ru\"</span>: <span class=\"s\">\"Здравствуйте\"</span>, <span class=\"s\">\"en\"</span>: <span class=\"s\">\"Hello\"</span>}\n\n\n@app.get(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> salom(til: Til):\n    <span class=\"k\">return</span> {<span class=\"s\">\"til\"</span>: til, <span class=\"s\">\"matn\"</span>: SALOM[til]}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> til_olish(accept_language: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Bog'liqlik <code>async def</code> ham, oddiy <code>def</code> ham bo'lishi mumkin — FastAPI ikkalasini to'g'ri chaqiradi. Endpoint'ning o'zi <code>def</code> bo'lsa ham farqi yo'q.</td></tr><tr><td>11</td><td><code>til = accept_language.split(<span class=\"s\">\",\"</span>)[0].strip()[:2].lower()</code></td><td>Brauzer <code>ru-RU,ru;q=0.9</code> kabi uzun qiymat yuboradi — birinchi tilning ikki harfini olamiz.</td></tr><tr><td>13</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=406, detail=<span class=\"s\">f\"Til qo'llab-quvvatlanmaydi: {til}\"</span>)</code></td><td>Bog'liqlikdan <code>HTTPException</code> — so'rov shu yerda to'xtaydi, endpoint umuman chaqirilmaydi.</td></tr><tr><td>17</td><td><code>Til = Annotated[<span class=\"t\">str</span>, Depends(til_olish)]</code></td><td>Taxallus: <code>Til</code> endi butun turi bilan birga qayta ishlatiladigan nom. Endpoint'da faqat <code>til: Til</code> yoziladi.</td></tr><tr><td>23</td><td><code><span class=\"k\">def</span> salom(til: Til):</code></td><td>Endpoint'ga tekshirilgan, tozalangan til keladi — ichida qo'shimcha tekshiruv shart emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /salom\n← 200\n{\"til\": \"uz\", \"matn\": \"Assalomu alaykum\"}\n\n→ GET /salom\n  Accept-Language: ru-RU,ru;q=0.9\n← 200\n{\"til\": \"ru\", \"matn\": \"Здравствуйте\"}\n\n→ GET /salom\n  Accept-Language: de\n← 406\n{\"detail\": \"Til qo'llab-quvvatlanmaydi: de\"}</pre></details>\n<p>Bog'liqlikning parametrlari OpenAPI hujjatiga ham avtomatik tushadi: <code>/docs</code> sahifasida <code>/salom</code> uchun <code>accept-language</code> header'i ko'rinadi, garchi u endpoint'da emas, bog'liqlikda e'lon qilingan bo'lsa ham:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> sahifalash(skip: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(le=100)] = 10):\n    <span class=\"k\">return</span> {<span class=\"s\">\"skip\"</span>: skip, <span class=\"s\">\"limit\"</span>: limit}\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(p: Annotated[<span class=\"t\">dict</span>, Depends(sahifalash)]):\n    <span class=\"k\">return</span> p\n\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"k\">for</span> prm <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"parameters\"</span>]:\n    <span class=\"t\">print</span>(prm[<span class=\"s\">\"name\"</span>], prm[<span class=\"s\">\"in\"</span>], prm[<span class=\"s\">\"schema\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code>sxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()</code></td><td>OpenAPI sxemasini o'qiymiz — <code>/docs</code> sahifasi aynan shu ma'lumotdan chiziladi.</td></tr><tr><td>19</td><td><code><span class=\"k\">for</span> prm <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"parameters\"</span>]:</code></td><td>Endpoint'da faqat <code>p</code> bor, lekin sxemada bog'liqlikning parametrlari — <code>skip</code> va <code>limit</code> qoidalari bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">skip query {'type': 'integer', 'default': 0, 'title': 'Skip'}\nlimit query {'type': 'integer', 'maximum': 100, 'default': 10, 'title': 'Limit'}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Bog'liqlik</td><td>oddiy <code>def</code> yoki <code>async def</code> funksiya</td></tr><tr><td>Ulash</td><td><code>p: Annotated[tur, Depends(funksiya)]</code></td></tr><tr><td>Qayta ishlatiladigan taxallus</td><td><code>Til = Annotated[str, Depends(til_olish)]</code></td></tr><tr><td>So'rovni to'xtatish</td><td>bog'liqlik ichida <code>raise HTTPException(...)</code></td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Taxallus (<code>X = Annotated[..., Depends(...)]</code>) takrorlanishni yo'qotadi.</li><li>Bog'liqlik <code>HTTPException</code> ko'tarsa, endpoint chaqirilmaydi.</li><li>Bog'liqlik parametrlari <code>/docs</code> hujjatida avtomatik ko'rinadi.</li><li>Keyingi mavzu: klassni bog'liqlik sifatida ishlatish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Bog'liqlik ichida so'rovni 401 bilan to'xtatish uchun nima ko'tariladi? (<code>raise ...(status_code=401)</code>)"
+  },
+  {
+   "q": "Bog'liqlik <code>async def</code> bo'lishi mumkinmi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik <code>HTTPException</code> ko'tarsa, endpoint?",
+   "options": [
+    "500 qaytaradi",
+    "Chaqirilmaydi",
+    "Ikki marta chaqiriladi",
+    "Baribir chaqiriladi"
+   ]
+  },
+  {
+   "q": "<code>Til = Annotated[str, Depends(til_olish)]</code> nima?",
+   "options": [
+    "Qayta ishlatiladigan tur taxallusi",
+    "Funksiya chaqiruvi",
+    "Yangi klass",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>def</code> endpoint <code>async def</code> bog'liqlikdan foydalana oladimi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat await bilan",
+    "Faqat klassda"
+   ]
+  },
+  {
+   "q": "Bog'liqlik parametrlari /docs da ko'rinadimi?",
+   "options": [
+    "Ha, avtomatik",
+    "Faqat description bilan",
+    "Faqat tags bilan",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Brauzerning <code>Accept-Language</code> header'ini o'qish uchun parametr nomi?",
+   "options": [
+    "acceptLanguage",
+    "accept-language",
+    "accept_language",
+    "AcceptLanguage"
+   ]
+  }
+ ]
+}

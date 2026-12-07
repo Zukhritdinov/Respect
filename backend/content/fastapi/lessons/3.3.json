@@ -1,0 +1,83 @@
+{
+ "id": "3.3",
+ "topic": 3,
+ "title": "Path, HTTP metodlar va dekorator",
+ "html": "<p>Har bir so'rov ikki narsadan iborat: <b>qayerga</b> (path — manzil) va <b>nima qilish</b> (HTTP metod). FastAPI'da ular bitta dekoratorda yoziladi.</p>\n<h2>Path — manzil</h2>\n<p><code>https://shop.uz/products/15</code> manzilida domendan keyingi qism — <code>/products/15</code> — <b>path</b> (yo'l) deyiladi. Ba'zan uni *endpoint* yoki *route* (marshrut) ham deyishadi.</p>\n<h2>HTTP metodlar — nima qilish</h2>\n<table><thead><tr><th>Metod</th><th>Ma'nosi</th><th>Hayotiy misol</th></tr></thead><tbody><tr><td><code>GET</code></td><td>Ma'lumotni <b>olish</b></td><td>Mahsulotlar ro'yxatini ko'rish</td></tr><tr><td><code>POST</code></td><td>Yangi ma'lumot <b>yaratish</b></td><td>Yangi buyurtma berish</td></tr><tr><td><code>PUT</code></td><td>Mavjud ma'lumotni <b>yangilash</b> (to'liq)</td><td>Profilni tahrirlash</td></tr><tr><td><code>PATCH</code></td><td>Qisman yangilash</td><td>Faqat telefon raqamini o'zgartirish</td></tr><tr><td><code>DELETE</code></td><td><b>O'chirish</b></td><td>Buyurtmani bekor qilish</td></tr></tbody></table>\n<p>FastAPI'da metodlarni <b>operatsiya</b> deb ham ataydi, <code>@app.get(...)</code> esa \"path operatsiya dekoratori\". Bitta path'ga bir nechta metod berish mumkin — har biri o'z funksiyasiga tushadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\nvazifalar = [<span class=\"s\">\"Dars tayyorlash\"</span>]\n\n\n@app.get(<span class=\"s\">\"/vazifalar\"</span>)\n<span class=\"k\">def</span> royxat():\n    <span class=\"k\">return</span> vazifalar\n\n\n@app.post(<span class=\"s\">\"/vazifalar\"</span>)\n<span class=\"k\">def</span> qoshish():\n    vazifalar.append(<span class=\"s\">\"Yangi vazifa\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: <span class=\"t\">len</span>(vazifalar)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>vazifalar = [<span class=\"s\">\"Dars tayyorlash\"</span>]</code></td><td>Hozircha ma'lumotni oddiy ro'yxatda saqlaymiz. Server qayta ishga tushsa, u tozalanadi — haqiqiy bazani 42-mavzuda ulaymiz.</td></tr><tr><td>7</td><td><code>@app.get(<span class=\"s\">\"/vazifalar\"</span>)</code></td><td>Bir xil path, GET metodi — ro'yxatni qaytaradi.</td></tr><tr><td>12</td><td><code>@app.post(<span class=\"s\">\"/vazifalar\"</span>)</code></td><td>Xuddi shu path, lekin POST — boshqa funksiya ishlaydi va yangi element qo'shadi.</td></tr><tr><td>14</td><td><code>vazifalar.append(<span class=\"s\">\"Yangi vazifa\"</span>)</code></td><td>Javob sifatida qo'shilgandan keyingi umumiy sonni qaytaramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /vazifalar\n← 200\n[\"Dars tayyorlash\"]\n\n→ POST /vazifalar\n← 200\n{\"jami\": 2}\n\n→ GET /vazifalar\n← 200\n[\"Dars tayyorlash\", \"Yangi vazifa\"]\n\n→ DELETE /vazifalar\n← 405\n{\"detail\": \"Method Not Allowed\"}</pre></details>\n<p>Natijaga diqqat qiling: oxirgi so'rov — <code>DELETE</code> — uchun funksiya yozilmagan, shuning uchun FastAPI o'zi <b>405 Method Not Allowed</b> (\"bu metodga ruxsat yo'q\") javobini qaytardi. Path umuman bo'lmasa — <b>404 Not Found</b> bo'ladi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Brauzerning manzil qatoriga yozilgan har qanday so'rov — <code>GET</code>. <code>POST</code>, <code>PUT</code>, <code>DELETE</code> so'rovlarni sinash uchun <code>/docs</code> sahifasi, Postman yoki <code>curl</code> kerak.</div>\n<h2>Funksiya nima qaytara oladi?</h2>\n<p>Lug'at va ro'yxatdan tashqari matn, son, <code>None</code>, Pydantic modeli (6-mavzu) va ular aralashmasini qaytarish mumkin — FastAPI hammasini JSON ga aylantiradi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/matn\"</span>)\n<span class=\"k\">def</span> matn():\n    <span class=\"k\">return</span> <span class=\"s\">\"Salom\"</span>\n\n\n@app.get(<span class=\"s\">\"/son\"</span>)\n<span class=\"k\">def</span> son():\n    <span class=\"k\">return</span> 42</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">return</span> <span class=\"s\">\"Salom\"</span></code></td><td>Matn ham JSON qiymat bo'lib ketadi — shuning uchun javobda qo'shtirnoq bilan ko'rinadi.</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> 42</code></td><td>Son JSON'da ham son bo'lib qoladi — qo'shtirnoqsiz, shuning uchun mijoz uni darhol hisoblashda ishlata oladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /matn\n← 200\n\"Salom\"\n\n→ GET /son\n← 200\n42</pre></details>\n<h2>def yoki async def?</h2>\n<p>Ikkalasi ham ishlaydi. Qoidani 2-mavzuda batafsil ko'rdik: funksiya ichida <code>await</code> bilan chaqiriladigan kutubxona ishlatsangiz — <code>async def</code>; oddiy (bloklovchi) kutubxonalar, masalan oddiy fayl o'qish yoki sinxron baza drayveri bo'lsa — oddiy <code>def</code>. Shubha bo'lsa — <code>def</code> xavfsizroq: FastAPI uni alohida oqimda bajaradi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"3.4\"><div class=\"card\"><b>🧪 Path ajratgich:</b> URL yozing: <input id=\"pu\" size=\"34\" value=\"https://example.com/items/foo\" oninput=\"pth()\"><div class=\"fb good\" id=\"pr\"></div></div>\n<div class=\"card\"><b>🎬 CRUD:</b> metodni bosing\n<div class=\"chips\"><span onclick=\"msel(0)\">POST</span><span onclick=\"msel(1)\">GET</span><span onclick=\"msel(2)\">PUT</span><span onclick=\"msel(3)\">DELETE</span></div>\n<div class=\"tip\" id=\"mr\" style=\"min-height:60px;margin-top:8px\">👆 Metodni tanlang</div></div></div>\n<div data-sim=\"3.5\"><div class=\"card\"><b>🧪 Dekorator yasang:</b> metod: <select id=\"bm\" onchange=\"bld()\"><option>get</option><option>post</option><option>put</option><option>delete</option><option>patch</option></select> path: <input id=\"bp\" value=\"/items\" size=\"14\" oninput=\"bld()\">\n<pre id=\"bo\"></pre><div class=\"tip\" id=\"bt\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Path — domendan keyingi manzil (<code>/vazifalar</code>); HTTP metod — nima qilish (GET, POST, PUT, PATCH, DELETE).</li><li><code>@app.get(\"/yol\")</code> — path operatsiya dekoratori; bitta path'ga har xil metodlar alohida funksiyalar bilan.</li><li>Path bor, metod yo'q — 405; path umuman yo'q — 404.</li><li>Funksiya lug'at, ro'yxat, matn, son yoki model qaytarishi mumkin — hammasi JSON bo'ladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Yangi ma'lumot yaratish uchun odatda qaysi HTTP metod ishlatiladi?"
+  },
+  {
+   "q": "Path mavjud, lekin metod uchun funksiya yo'q bo'lsa, qaysi status kod qaytadi?"
+  },
+  {
+   "q": "Natija nima? (status kodni yozing)<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/yoq\"</span>).status_code)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>https://shop.uz/products/15</code> manzilining path qismi?",
+   "options": [
+    "<code>shop.uz</code>",
+    "<code>/products/15</code>",
+    "<code>https</code>",
+    "<code>15</code>"
+   ]
+  },
+  {
+   "q": "Ma'lumotni o'chirish uchun qaysi metod?",
+   "options": [
+    "GET",
+    "DELETE",
+    "PUT",
+    "POST"
+   ]
+  },
+  {
+   "q": "Brauzer manzil qatoridan qaysi so'rov yuboriladi?",
+   "options": [
+    "DELETE",
+    "GET",
+    "PUT",
+    "POST"
+   ]
+  },
+  {
+   "q": "Bir path'ga GET va POST yozilgan, DELETE yozilmagan. DELETE so'rovi nima qaytaradi?",
+   "options": [
+    "405 Method Not Allowed",
+    "404 Not Found",
+    "500",
+    "200"
+   ]
+  },
+  {
+   "q": "<code>@app.post(\"/x\")</code> nima?",
+   "options": [
+    "Path operatsiya dekoratori",
+    "Klass",
+    "Oddiy izoh",
+    "Import"
+   ]
+  },
+  {
+   "q": "Funksiya <code>\"Salom\"</code> qaytarsa, JSON javob qanday ko'rinadi?",
+   "options": [
+    "<code>\"Salom\"</code> (qo'shtirnoq bilan)",
+    "<code>{\"Salom\"}</code>",
+    "<code>Salom</code>",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Mavjud ma'lumotni qisman (bitta maydonini) yangilash uchun odatiy metod?",
+   "options": [
+    "POST",
+    "PUT",
+    "GET",
+    "PATCH"
+   ]
+  }
+ ]
+}

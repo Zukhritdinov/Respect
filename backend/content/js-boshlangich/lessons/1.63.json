@@ -1,0 +1,56 @@
+{
+ "id": "1.63",
+ "topic": 1,
+ "title": "prompt dagi tiplar muammosi",
+ "html": "<div class=\"theory\">\n<p><code>prompt</code> doim <b>satr</b> qaytaradi, foydalanuvchi son kiritgan bo'lsa ham. Shuning uchun natijani qo'shishdan oldin <code>Number()</code> yoki <code>+</code> bilan songa aylantirish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Xato va to'g'ri</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = prompt(<span class=\"s\">'1-son'</span>);   <span class=\"c\">// masalan 2</span>\n<span class=\"k\">let</span> b = prompt(<span class=\"s\">'2-son'</span>);   <span class=\"c\">// masalan 3</span>\nconsole.log(a + b);        <span class=\"c\">// '23' — satrlar yopishdi!</span>\nconsole.log(+a + +b);      <span class=\"c\">// 5   — to'g'ri</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = prompt(&#x27;1-son&#x27;);   // masalan 2\\nlet b = prompt(&#x27;2-son&#x27;);   // masalan 3\\nconsole.log(a + b);        // &#x27;23&#x27; — satrlar yopishdi!\\nconsole.log(+a + +b);      // 5   — to&#x27;g&#x27;ri&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Foydalanuvchidan ikkita son so'rang va ularning yig'indisini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = Number(prompt(<span class=\"s\">'Birinchi son'</span>));  <span class=\"c\">// darhol songa aylantiramiz</span>\n<span class=\"k\">let</span> b = Number(prompt(<span class=\"s\">'Ikkinchi son'</span>));\nconsole.log(a + b);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = Number(prompt(&#x27;Birinchi son&#x27;));  // darhol songa aylantiramiz\\nlet b = Number(prompt(&#x27;Ikkinchi son&#x27;));\\nconsole.log(a + b);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "prompt qaysi tipda qiymat qaytaradi?",
+   "options": [
+    "Doim satr (yoki bekor qilinsa null)",
+    "Boolean",
+    "Kiritilganiga qarab son yoki satr",
+    "Doim son"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi 2 va 3 kiritdi. <code>a + b</code> natijasi?",
+   "options": [
+    "5",
+    "NaN",
+    "6",
+    "'23'"
+   ]
+  },
+  {
+   "q": "To'g'ri yig'indini olish uchun nima qilish kerak?",
+   "options": [
+    "<code>a - -b</code> faqat",
+    "<code>a + b + 0</code>",
+    "<code>+a + +b</code> yoki <code>Number(a) + Number(b)</code>",
+    "<code>String(a + b)</code>"
+   ]
+  },
+  {
+   "q": "<code>let a = +prompt('son');</code> dagi + nima qiladi?",
+   "options": [
+    "Xato chiqaradi",
+    "Qiymatni ikki baravar qiladi",
+    "Satr boshiga + qo'shadi",
+    "Kiritilgan satrni songa aylantiradi"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi 4 kiritdi. <code>prompt(...) * 2</code> natijasi?",
+   "options": [
+    "'8'",
+    "NaN",
+    "8",
+    "'44'"
+   ]
+  }
+ ],
+ "source_n": 62
+}

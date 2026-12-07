@@ -1,0 +1,65 @@
+{
+ "id": "16.1",
+ "topic": 16,
+ "title": "Header() va nomlarning avtomatik o'girilishi",
+ "html": "<p>Har bir HTTP so'rov, URL va body'dan tashqari, <b>sarlavhalar</b> (headers) bilan keladi: brauzer turi (<code>User-Agent</code>), qaysi tilni afzal ko'rishi (<code>Accept-Language</code>), kimligini tasdiqlovchi token (<code>Authorization</code>) va hokazo. Ular <code>Nom: qiymat</code> ko'rinishidagi qatorlar.</p>\n<p>Sarlavha nomlarida odatda chiziqcha bo'ladi (<code>User-Agent</code>), Python o'zgaruvchilarida esa chiziqcha bo'lishi mumkin emas. FastAPI buni o'zi hal qiladi: <code>Header()</code> bilan belgilangan parametr nomidagi <code>_</code> ni <code>-</code> ga almashtiradi va katta-kichik harfga e'tibor bermaydi.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kim\"</span>)\n<span class=\"k\">def</span> kim(user_agent: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>, x_til: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"brauzer\"</span>: user_agent, <span class=\"s\">\"til\"</span>: x_til}\n\n\n@app.get(<span class=\"s\">\"/maxfiy\"</span>)\n<span class=\"k\">def</span> maxfiy(x_api_kalit: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kalit_uzunligi\"</span>: <span class=\"t\">len</span>(x_api_kalit)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kim(user_agent: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>, x_til: Annotated[<span class=\"t\">str</span>, Header()] = <span class=\"s\">\"uz\"</span>):</code></td><td><code>user_agent</code> → <code>user-agent</code> sarlavhasi; <code>x_til</code> → <code>x-til</code>. Harf katta-kichikligi muhim emas: <code>User-Agent</code> ham, <code>user-agent</code> ham bir xil.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> maxfiy(x_api_kalit: Annotated[<span class=\"t\">str</span>, Header()]):</code></td><td>Standart qiymatsiz sarlavha — majburiy. Xatodagi <code>loc</code> da sarlavhaning <b>haqiqiy</b> nomi: <code>x-api-kalit</code> (chiziqcha bilan).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kim\n← 200\n{\"brauzer\": \"testclient\", \"til\": \"uz\"}\n\n→ GET /kim\n  User-Agent: Mozilla/5.0\n  X-Til: en\n← 200\n{\"brauzer\": \"Mozilla/5.0\", \"til\": \"en\"}\n\n→ GET /maxfiy\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"header\", \"x-api-kalit\"], \"msg\": \"Field required\", \"input\": null}]}\n\n→ GET /maxfiy\n  x-api-kalit: k-12345\n← 200\n{\"kalit_uzunligi\": 7}</pre></details>\n<p>Birinchi so'rovga qarang: biz <code>User-Agent</code> yubormadik, lekin <code>testclient</code> keldi — har bir HTTP mijoz bu sarlavhani o'zi qo'shadi (brauzer — o'z nomini, <code>curl</code> — <code>curl/8.x</code>). To'rtinchi so'rovda sarlavha kichik harflar bilan yozildi va baribir topildi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>X-</code> bilan boshlanadigan nomlar (<code>X-Til</code>, <code>X-Api-Kalit</code>) — an'anaviy ravishda \"standartdan tashqari, ilovaning o'z sarlavhasi\" degani. Hozirgi tavsiyalarda <code>X-</code> prefiksi majburiy emas, lekin amalda hali ham keng ishlatiladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"16.1\"><div class=\"card\"><b>🧪 Simulyator:</b> so'rov headerlari (har qatorda bittadan)\n<textarea id=\"h1h\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hd('h1')\">Host: 127.0.0.1:8000\nUser-Agent: Mozilla/5.0\nAccept: */*</textarea>\n<input type=\"hidden\" id=\"h1n\" value=\"user_agent\"><input type=\"hidden\" id=\"h1t\" value=\"s\">\n<pre id=\"h1o\" style=\"min-height:70px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sarlavha o'qish: <code>Annotated[str | None, Header()] = None</code>.</li><li>Parametr nomidagi <code>_</code> avtomatik <code>-</code> ga o'giriladi: <code>user_agent</code> → <code>user-agent</code>.</li><li>Sarlavha nomlari katta-kichik harfga sezgir emas.</li><li>Majburiy sarlavha yo'q bo'lsa — 422, <code>loc: [\"header\", \"haqiqiy-nom\"]</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>accept_language</code> parametri qaysi sarlavhaga mos keladi? (kichik harflar bilan)"
+  },
+  {
+   "q": "Sarlavha nomlari katta-kichik harfga sezgirmi? (ha/yo'q)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(x_son: Annotated[<span class=\"t\">int</span>, Header()] = 0): <span class=\"k\">return</span> x_son * 2\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>, headers={<span class=\"s\">\"X-SON\"</span>: <span class=\"s\">\"21\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>user_agent: Annotated[str, Header()]</code> qaysi sarlavhani o'qiydi?",
+   "options": [
+    "UserAgent",
+    "Agent",
+    "User-Agent",
+    "user_agent"
+   ]
+  },
+  {
+   "q": "<code>X-Til: en</code> va <code>x-til: en</code> — farqi?",
+   "options": [
+    "Ha, biri ishlamaydi",
+    "Yo'q, nomlar katta-kichik harfga sezgir emas",
+    "Ikkinchisi 422",
+    "Faqat HTTPS da farq"
+   ]
+  },
+  {
+   "q": "Majburiy <code>x_api_kalit</code> sarlavhasi bo'lmasa, <code>loc</code>?",
+   "options": [
+    "[\"header\", \"x_api_kalit\"]",
+    "[\"header\", \"x-api-kalit\"]",
+    "[\"query\", \"x_api_kalit\"]",
+    "[\"body\"]"
+   ]
+  },
+  {
+   "q": "<code>User-Agent</code> yubormasangiz ham nega qiymat keladi?",
+   "options": [
+    "Server qo'shadi",
+    "HTTP mijoz uni o'zi qo'shadi",
+    "Kelmaydi",
+    "FastAPI o'ylab topadi"
+   ]
+  },
+  {
+   "q": "Sarlavha qiymati <code>int</code> turiga o'giriladimi?",
+   "options": [
+    "Yo'q, doim matn",
+    "Ha, tur izohi bo'yicha",
+    "Faqat body'da",
+    "Faqat Query'da"
+   ]
+  }
+ ]
+}

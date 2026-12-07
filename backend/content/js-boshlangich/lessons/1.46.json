@@ -1,0 +1,56 @@
+{
+ "id": "1.46",
+ "topic": 1,
+ "title": "Noto'g'ri sonlarni aylantirish",
+ "html": "<div class=\"theory\">\n<p>Satr to'g'ri son bo'lmasa (masalan <code>'12px'</code>), <code>Number</code> va <code>+</code> <code>NaN</code> qaytaradi. Bo'sh satr va bo'sh joylar esa <code>0</code> ga aylanadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Number ning cheklovi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(Number(<span class=\"s\">'12px'</span>));  <span class=\"c\">// NaN</span>\nconsole.log(Number(<span class=\"s\">''</span>));      <span class=\"c\">// 0</span>\nconsole.log(Number(<span class=\"s\">' 12 '</span>));  <span class=\"c\">// 12 — chetdagi bo'sh joylar e'tiborsiz</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(Number(&#x27;12px&#x27;));  // NaN\\nconsole.log(Number(&#x27;&#x27;));      // 0\\nconsole.log(Number(&#x27; 12 &#x27;));  // 12 — chetdagi bo&#x27;sh joylar e&#x27;tiborsiz&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>Number('12px')</code> natijasi?",
+   "options": [
+    "12",
+    "NaN",
+    "0",
+    "'12'"
+   ]
+  },
+  {
+   "q": "<code>Number('')</code> natijasi?",
+   "options": [
+    "0",
+    "''",
+    "undefined",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>Number(' 12 ')</code> natijasi?",
+   "options": [
+    "NaN",
+    "' 12 '",
+    "12",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>+'12px'</code> natijasi?",
+   "options": [
+    "'12px'",
+    "12",
+    "NaN",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>Number('1 2')</code> natijasi?",
+   "options": [
+    "12",
+    "1",
+    "NaN",
+    "3"
+   ]
+  }
+ ],
+ "source_n": 45
+}

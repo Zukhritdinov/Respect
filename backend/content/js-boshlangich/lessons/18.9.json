@@ -1,0 +1,56 @@
+{
+ "id": "18.9",
+ "topic": 18,
+ "title": "Obyektlarni destrukturizatsiya qilish",
+ "html": "<div class=\"theory\"><p>Obyekt xususiyatlarini o'zgaruvchilarga yozish: <code>let {color, width} = obj;</code>. O'zgaruvchi nomi <b>kalit nomi</b> bilan bir xil bo'ladi, tartib ahamiyatsiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kalitlar bo'yicha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> user = {name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">20</span>};\n<span class=\"k\">let</span> {age, name} = user;     <span class=\"c\">// tartib muhim emas</span>\nconsole.log(name, age);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let user = {name: &#x27;Ali&#x27;, age: 20};\\nlet {age, name} = user;     // tartib muhim emas\\nconsole.log(name, age);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Quyidagi kodni destrukturizatsiya bilan qayta yozing.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Berilgan kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {\n  color: <span class=\"s\">'red'</span>,\n  width:  <span class=\"n\">400</span>,\n  height: <span class=\"n\">500</span>,\n};\n<span class=\"k\">let</span> color  = options.color;\n<span class=\"k\">let</span> width  = options.width;\n<span class=\"k\">let</span> height = options.height;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {\\n  color: &#x27;red&#x27;,\\n  width:  400,\\n  height: 500,\\n};\\nlet color  = options.color;\\nlet width  = options.width;\\nlet height = options.height;&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> options = {\n  color: <span class=\"s\">'red'</span>,\n  width:  <span class=\"n\">400</span>,\n  height: <span class=\"n\">500</span>,\n};\n<span class=\"k\">let</span> {color, width, height} = options;\nconsole.log(color, width, height);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let options = {\\n  color: &#x27;red&#x27;,\\n  width:  400,\\n  height: 500,\\n};\\nlet {color, width, height} = options;\\nconsole.log(color, width, height);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Obyekt destrukturizatsiyasi?",
+   "options": [
+    "<code>let color, width = obj;</code>",
+    "<code>let {color, width} = obj;</code>",
+    "<code>let [color, width] = obj;</code>",
+    "<code>let (color, width) = obj;</code>"
+   ]
+  },
+  {
+   "q": "O'zgaruvchi nomi qanday bo'ladi?",
+   "options": [
+    "Indeks",
+    "Kalit nomi bilan bir xil",
+    "Avtomatik a, b, c",
+    "Ixtiyoriy"
+   ]
+  },
+  {
+   "q": "Obyekt destrukturizatsiyasida tartib muhimmi?",
+   "options": [
+    "Ha",
+    "Faqat oxirgisi",
+    "Faqat birinchisi",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>let {age, name} = {name: 'Ali', age: 20};</code> — name?",
+   "options": [
+    "<code>undefined</code>",
+    "Xato",
+    "<code>'Ali'</code>",
+    "20"
+   ]
+  },
+  {
+   "q": "<code>let {city} = {name: 'Ali'};</code> — city?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>''</code>",
+    "Xato",
+    "<code>'Ali'</code>"
+   ]
+  }
+ ],
+ "source_n": 306
+}

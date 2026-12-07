@@ -1,0 +1,583 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    3,
+    3,
+    2
+   ],
+   "explain": [
+    "Cascading — \"kaskadli\": qoidalar sharshara kabi bir-birini to'ldiradi va bekor qiladi.",
+    "<code>p</code> — selektor, <code>color</code> — xossa, <code>red</code> — qiymat.",
+    "Tashqi fayl <code>&lt;head&gt;</code> ichida <code>&lt;link rel=\"stylesheet\"&gt;</code> bilan ulanadi.",
+    "Brauzer tushunmagan deklaratsiyani jimgina tashlab, keyingisiga o'tadi. Xato xabari chiqmaydi.",
+    "CSS da faqat <code>/* ... */</code> izoh bor. <code>//</code> ishlamaydi."
+   ]
+  },
+  "2.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    0,
+    0,
+    0
+   ],
+   "explain": [
+    "Nuqta — klass selektori. U shu klassli hamma elementni tanlaydi.",
+    "<code>id</code> noyob bo'lishi kerak. Ko'p elementga bir xil uslub uchun klass ishlatiladi.",
+    "Bo'sh joysiz yozilgan selektorlar \"ikkalasiga ham mos\" degani.",
+    "Vergul — selektorlar ro'yxati (guruhlash). Bo'sh joy esa butunlay boshqa ma'noni beradi (avlod).",
+    "Bo'sh joy bilan ajratilgan har bir so'z — alohida klass."
+   ]
+  },
+  "2.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    0,
+    1,
+    2
+   ],
+   "explain": [
+    "<code>$</code> — qiymat oxiri, <code>^</code> — boshi, <code>*</code> — istalgan joyi.",
+    "<code>*=</code> — \"ichida bor\". Masalan <code>https://youtube.com/...</code> mos keladi.",
+    "Kvadrat qavsdagi atribut nomi — \"shu atributi bor\" degani. <code>.disabled</code> esa klass.",
+    "<code>i</code> — case-insensitive: harf registri hisobga olinmaydi.",
+    "<code>data-*</code> atributlari ham oddiy atribut kabi tanlanadi."
+   ]
+  },
+  "2.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    1,
+    2,
+    0
+   ],
+   "explain": [
+    "<code>:hover</code> — kursor element ustida turgan vaqt. Bosish paytida esa <code>:active</code> ishlaydi.",
+    "<code>odd</code> — toq, <code>even</code> — juft. <code>2n+1</code> ham toq degani.",
+    "<code>:focus-visible</code> faqat brauzer fokusni ko'rsatish kerak deb hisoblaganda (masalan Tab tugmasida) ishlaydi.",
+    "<code>:has()</code> — \"ota-ona selektori\": ichida shunday element bor elementni tanlaydi. Uslub kartochkaga qo'llanadi.",
+    "<code>:not()</code> qavs ichidagi shartga mos kelmaganlarni tanlaydi."
+   ]
+  },
+  "2.4": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    0,
+    2,
+    1
+   ],
+   "explain": [
+    "<code>content</code> bo'lmasa <code>::before</code> / <code>::after</code> umuman yaratilmaydi. Bo'sh bo'lsa ham <code>content: \"\"</code> yoziladi.",
+    "<code>:hover</code> — holat (klass), <code>::before</code> — yangi \"virtual\" bo'lak (element).",
+    "<code>li::marker { color: red; }</code> — faqat belgini bo'yaydi, matnni emas.",
+    "<code>placeholder</code> atributidagi kulrang matn.",
+    "<code>::selection { background: yellow; }</code> — belgilangan matn fonini o'zgartiradi."
+   ]
+  },
+  "2.5": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "Bo'sh joy — avlod kombinatori: ichida qayerda bo'lmasin.",
+    "<code>&gt;</code> ichma-ich ro'yxatdagi nevara <code>li</code> larni tanlamaydi.",
+    "<code>+</code> — darhol keyingi qo'shni. Barcha keyingi qo'shnilar uchun <code>~</code> ishlatiladi.",
+    "<code>~</code> orada boshqa element bo'lsa ham keyingi barcha <code>p</code> qo'shnilarni tanlaydi.",
+    "Har bir <code>&gt;</code> — bir pog'ona. <code>span</code> qo'shimcha pog'ona qo'shib, zanjirni uzadi."
+   ]
+  },
+  "3.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "<code>#nav a</code> = (1,0,1). Bitta ID istalgancha klass va tegdan kuchli.",
+    "Teng kuchda manba tartibi hal qiladi: pastroqdagi qoida g'olib.",
+    "Ikki klass — o'rtadagi ustunga 2.",
+    "Inline uslub har qanday selektordan kuchli; uni faqat <code>!important</code> yengadi.",
+    "Avval muhimlik, keyin kim yozgani (inline), keyin selektor kuchi, oxirida tartib."
+   ]
+  },
+  "3.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    0,
+    2,
+    2
+   ],
+   "explain": [
+    "Matnga oid xossalar (<code>color</code>, <code>font-*</code>, <code>line-height</code>) meros bo'ladi; quti xossalari bo'lmaydi.",
+    "<code>inherit</code> — \"otamniki qanday bo'lsa, meniki ham shunday\".",
+    "Shuning uchun ko'p loyihalarda <code>button, input { font: inherit; }</code> yoziladi.",
+    "<code>all</code> — hamma xossalar uchun bitta qisqartma.",
+    "Masalan <code>display: initial</code> — bu <code>inline</code>, hatto <code>&lt;div&gt;</code> uchun ham."
+   ]
+  },
+  "4.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "<code>em</code> ota-ona shriftiga ko'paytiriladi: 20 × 1.5 = 30px.",
+    "<code>r</code> — root (ildiz). Shuning uchun <code>rem</code> ichma-ich elementlarda ham o'zgarmaydi.",
+    "<code>vw</code> — viewport width'ning 1% i; <code>vh</code> — balandlikniki.",
+    "Foiz kenglik uchun konteynerning kengligidan olinadi.",
+    "<code>line-height</code> uchun birliksiz son — shrift o'lchamiga ko'paytiruvchi. <code>0</code> dan boshqa uzunliklar birliksiz yozilmaydi."
+   ]
+  },
+  "4.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    3,
+    0,
+    2
+   ],
+   "explain": [
+    "HEX: <code>#RRGGBB</code>. Qizil kanal <code>ff</code> (maksimal), qolganlari <code>00</code>.",
+    "H — hue (0° qizil, 120° yashil, 240° ko'k), S — saturation, L — lightness.",
+    "<code>/</code> dan keyingi qiymat — alfa kanal (shaffoflik).",
+    "Matn aniq qolishi kerak bo'lsa, fon rangida alfa ishlating.",
+    "Masalan <code>border: 2px solid currentColor</code> — chegara matn bilan bir xil rangda bo'ladi."
+   ]
+  },
+  "4.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    0,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "<code>calc()</code> turli birliklarni aralashtira oladi — bu uning asosiy kuchi.",
+    "<code>+</code> va <code>-</code> belgilari ikki tomondan bo'sh joy bilan yozilishi kerak: <code>100% - 40px</code>.",
+    "<code>clamp(MIN, IDEAL, MAX)</code> — chegaralangan moslashuvchan qiymat.",
+    "<code>min()</code> ikkalasidan kichigini oladi. Keng ekranda 90% 800px dan katta bo'lib ketadi, shuning uchun 800px.",
+    "<code>max()</code> kattasini oladi — kenglik 300px dan kichrayib ketmaydi."
+   ]
+  },
+  "4.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    1,
+    0,
+    3
+   ],
+   "explain": [
+    "Ikkita tire bilan boshlanadigan nom — maxsus xossa (custom property).",
+    "Qiymat <code>var()</code> funksiyasi orqali olinadi.",
+    "<code>var()</code> ning ikkinchi argumenti — fallback.",
+    "O'zgaruvchilar meros bo'ladi: <code>:root</code> dagi qiymat hamma elementda ko'rinadi.",
+    "Mana shu mavzular (themes) yasashning asosi."
+   ]
+  },
+  "5.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "Mazmun, ichki chekinish, chegara, tashqi chekinish.",
+    "200 + 10×2 + 5×2 = 230px.",
+    "Shuning uchun ko'p loyihalarda <code>*, *::before, *::after { box-sizing: border-box; }</code> yoziladi.",
+    "Ikki qiymat: vertikal, gorizontal.",
+    "Vertikal marginlar \"qulaydi\" (collapse): kattasi qoladi."
+   ]
+  },
+  "5.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    0,
+    3,
+    3,
+    3
+   ],
+   "explain": [
+    "Blok elementlar yangi qatordan boshlanadi va butun kenglikni egallaydi.",
+    "Kenglik/balandlik kerak bo'lsa <code>inline-block</code> yoki <code>block</code> ishlating.",
+    "<code>visibility: hidden</code> — \"ko'rinmas, lekin joyida\".",
+    "Teglar, tugmalar va nishonchalar uchun qulay.",
+    "Chap va o'ng <code>auto</code> marginlar bo'sh joyni teng bo'ladi."
+   ]
+  },
+  "5.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "<code>to right</code> — yo'nalish: o'ngga qarab.",
+    "Gradient — bu rasm, rang emas. Shuning uchun <code>background-color</code> da ishlamaydi.",
+    "<code>cover</code> — qoplash (ortiqcha qismlar kesiladi), <code>contain</code> — sig'dirish.",
+    "Standart qiymat <code>repeat</code>.",
+    "<code>conic-gradient</code> ranglarni markaz atrofida burchak bo'yicha joylashtiradi."
+   ]
+  },
+  "5.4": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    3,
+    2,
+    0
+   ],
+   "explain": [
+    "Uslub (<code>border-style</code>) standartda <code>none</code> — uni yozmasangiz chegara chizilmaydi.",
+    "Kvadratda 50% radius — to'liq doira; to'rtburchakda — ellips.",
+    "Tartib: X siljish, Y siljish, blur, (spread), rang.",
+    "<code>box-shadow: inset 0 2px 4px gray;</code>",
+    "Shuning uchun fokus ramkasi uchun <code>outline</code> ishlatiladi."
+   ]
+  },
+  "5.5": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    3,
+    0,
+    0
+   ],
+   "explain": [
+    "<code>max-width</code> yuqori chegara; tor ekranda element undan ham kichrayishi mumkin.",
+    "<code>auto</code> — kerak bo'lsa scroll, <code>scroll</code> — har doim scroll, <code>hidden</code> — kesish.",
+    "Uchala xossa birga ishlaydi: bitta qator, kesish, \"…\".",
+    "Kenglik berilsa, balandlik avtomatik hisoblanadi.",
+    "Fon rasmi uchun buning o'xshashi <code>background-size: cover</code>."
+   ]
+  },
+  "6.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "explain": [
+    "Ro'yxat oxiriga doim umumiy oila (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>...) yoziladi.",
+    "Bo'sh joyli nomlarni qo'shtirnoqqa olish tavsiya etiladi.",
+    "400 — normal, 700 — bold.",
+    "Qisqartmada <code>o'lcham/qator-balandligi</code> slash bilan yoziladi.",
+    "Ikkalasidan biri bo'lmasa, butun deklaratsiya bekor bo'ladi."
+   ]
+  },
+  "6.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    0,
+    1,
+    3
+   ],
+   "explain": [
+    "HTML dagi matn o'zgarmaydi — faqat ko'rinishi.",
+    "Havolalarda standart <code>underline</code> bo'ladi.",
+    "Birliksiz qiymat farzandlarga ham to'g'ri meros bo'ladi.",
+    "<code>text-shadow</code> da <code>spread</code> va <code>inset</code> yo'q (<code>box-shadow</code> dan farqli).",
+    "So'zlar orasidagi bo'shliq cho'zilib, qatorlar chetlari tekis chiqadi."
+   ]
+  },
+  "6.3": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    0,
+    3,
+    1
+   ],
+   "explain": [
+    "<code>display: none</code> butun ro'yxatni yo'qotadi — ehtiyot bo'ling.",
+    "Eslab qolish uchun: <strong>L</strong>o<strong>V</strong>e <strong>HA</strong>te. Teng spetsifiklikda keyingisi g'olib bo'ladi.",
+    "<code>counter-reset</code> — boshlash, <code>counter-increment</code> — oshirish, <code>counter()</code> — ko'rsatish.",
+    "<code>content: counter(nom);</code>",
+    "Standart <code>outside</code> — belgi matn chegarasidan tashqarida."
+   ]
+  },
+  "7.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    2,
+    2,
+    3
+   ],
+   "explain": [
+    "Shuning uchun ota elementga <code>position: relative</code> beriladi.",
+    "Relative — \"o'z joyiga nisbatan siljish\".",
+    "<code>fixed</code> — viewport ga nisbatan; aylantirish unga ta'sir qilmaydi.",
+    "Katta <code>z-index</code> — oldinroqda. Faqat joylashtirilgan elementlarga ishlaydi.",
+    "<code>top: 0</code> — \"tepaga yetganda yopish\" sharti."
+   ]
+  },
+  "7.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    0,
+    0,
+    1
+   ],
+   "explain": [
+    "Float aynan shu maqsadda — gazeta uslubidagi o'rab olish uchun yaratilgan.",
+    "<code>left</code> — faqat chapdagi, <code>right</code> — faqat o'ngdagi floatlardan.",
+    "Yechim: otaga <code>display: flow-root</code> berish.",
+    "Yoki <code>columns: 3</code>, yoki <code>column-width</code> bilan minimal kenglik berish.",
+    "<code>border</code> ga o'xshab yoziladi: <code>column-rule: 1px solid gray</code>."
+   ]
+  },
+  "7.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "explain": [
+    "Konteyner flex bo'ladi, uning bevosita farzandlari — flex elementlar.",
+    "<code>align-items</code> — ko'ndalang o'q bo'yicha.",
+    "Asosiy o'q ustunga aylanadi — endi u vertikal.",
+    "Navigatsiya panellari uchun eng ko'p ishlatiladigan qiymat.",
+    "<code>gap</code> oxirgi element yonida ortiqcha bo'shliq qoldirmaydi."
+   ]
+  },
+  "7.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    3,
+    3,
+    1
+   ],
+   "explain": [
+    "<code>flex: 1</code> ≈ <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0</code>.",
+    "Yon panel yoki ikonka o'lchami o'zgarmasligi kerak bo'lganda ishlatiladi.",
+    "Standart <code>nowrap</code> — hammasi bir qatorda siqiladi.",
+    "<code>align-self</code> konteynerdagi <code>align-items</code> ni shu element uchun bekor qiladi.",
+    "Standart <code>order: 0</code>; kichik qiymat oldinroq. HTML tartibi o'zgarmaydi."
+   ]
+  },
+  "7.5": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    0,
+    3,
+    0
+   ],
+   "explain": [
+    "<code>fr</code> — bo'sh joyning ulushi (fraction).",
+    "<code>repeat(soni, o'lcham)</code> — takrorlanadigan ustunlar uchun qisqartma.",
+    "Yoki aniq chiziqlar bilan: <code>grid-column: 1 / 3</code>.",
+    "<code>-1</code> — oxirgi chiziq.",
+    "Shablon bilan aniq belgilanmagan qatorlar shu o'lchamni oladi."
+   ]
+  },
+  "7.6": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Masalan <code>\"logo . menu\"</code> — o'rtadagi katak bo'sh qoladi.",
+    "Nom qo'shtirnoqsiz yoziladi.",
+    "\"L\" shaklidagi hudud yozilsa, butun deklaratsiya bekor bo'ladi.",
+    "Media query larsiz moslashuvchan setka — eng mashhur grid \"retsepti\".",
+    "Setka kataklari ichida elementlarni ikkala o'qda markazlaydi."
+   ]
+  },
+  "8.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "<code>min-width</code> — \"kamida shuncha keng\".",
+    "Mobil uslublar oddiyroq, shuning uchun ular asos bo'ladi.",
+    "Bu tegsiz telefon sahifani ~980px kenglikda chizib, kichraytirib ko'rsatadi.",
+    "Tizim sozlamalaridagi mavzuni o'qiydi.",
+    "Media query spetsifiklikni oshirmaydi — oddiy kaskad tartibi ishlaydi."
+   ]
+  },
+  "8.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    3,
+    0,
+    3
+   ],
+   "explain": [
+    "Bitta komponent qayerga qo'yilsa, o'sha joyning kengligiga moslashadi.",
+    "Konteynersiz <code>@container</code> qoidasi hech narsaga mos kelmaydi.",
+    "<code>size</code> — ikkala o'lcham, lekin u balandlikni ham \"qulflaydi\".",
+    "Keyin <code>@container sidebar (min-width: 300px) { ... }</code>.",
+    "<code>vw</code> ning konteynerga nisbatan varianti."
+   ]
+  },
+  "9.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    0,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "Transform maketga ta'sir qilmaydi — faqat chizishda siljitadi.",
+    "<code>scale(0.5)</code> — ikki baravar kichraytiradi.",
+    "Ikkinchi <code>transform</code> deklaratsiyasi birinchisini bekor qiladi. Funksiyalar bo'sh joy bilan yoziladi.",
+    "Standart — markaz (<code>50% 50%</code>).",
+    "<code>perspective</code> — ko'z bilan sahna orasidagi masofa; kichik qiymat — kuchliroq effekt."
+   ]
+  },
+  "9.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "Asosiy holatda yozilsa, o'tish ikkala yo'nalishda (kirish va chiqish) silliq bo'ladi.",
+    "Aniq xossalarni ko'rsatish yaxshiroq: <code>transition: transform 0.3s</code>.",
+    "<code>display</code> ning oraliq qiymati yo'q. O'rniga <code>opacity</code> va <code>visibility</code> ishlatiladi.",
+    "Birinchi vaqt — davomiylik, ikkinchisi — kechikish.",
+    "Ular maketni qayta hisoblatmaydi — brauzer ularni GPU da bajaradi."
+   ]
+  },
+  "9.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "<code>@keyframes</code> — \"ssenariy\", <code>animation</code> — uni elementga \"ulash\".",
+    "Son ham yozish mumkin: <code>3</code> — uch marta.",
+    "\"Nafas olish\", \"tebranish\" effektlari uchun qulay.",
+    "Aks holda element animatsiyadan oldingi holatiga qaytadi.",
+    "Hover effekt — transition; spinner, yuklanish — animation."
+   ]
+  },
+  "10.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    2,
+    3,
+    3
+   ],
+   "explain": [
+    "<code>.btn { &amp;:hover {} }</code> → <code>.btn:hover</code>.",
+    "<code>&amp;</code> siz ichki selektor avlod sifatida (bo'sh joy bilan) ulanadi.",
+    "Qatlamlar tartibi spetsifiklikdan oldin hal qilinadi.",
+    "Shuning uchun kutubxonalarni qatlamga solish loyiha kodini \"himoya\" qiladi.",
+    "Yangi xususiyatlarni xavfsiz ishlatish uchun shartli qoida."
+   ]
+  },
+  "10.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Fokus ramkasini olib tashlasangiz, albatta o'rniga boshqa ko'rinadigan uslub bering.",
+    "<code>:invalid</code> bo'sh <code>required</code> maydonni sahifa ochilishi bilanoq qizil qiladi — bu foydalanuvchini qo'rqitadi.",
+    "Katakcha, radio, select kabi elementlarni noldan bezash uchun.",
+    "Standart <code>separate</code> — har katakning o'z chegarasi bo'ladi.",
+    "Zebra jadval katta ma'lumotni o'qishni osonlashtiradi."
+   ]
+  },
+  "11.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Mavzuni o'zgartirish uchun bir nechta qatorni tahrirlash kifoya.",
+    "Flexbox — bir o'lchamli joylashuv uchun eng qulay vosita.",
+    "Grid — qatorlar va ustunlar bilan bir vaqtda ishlaydi.",
+    "Moslashuvchan dizaynning asosi — media query lar.",
+    "Ochilganda brauzer <code>open</code> atributini qo'shadi."
+   ]
+  }
+ },
+ "extra": {}
+}

@@ -1,0 +1,65 @@
+{
+ "id": "10.3",
+ "topic": 10,
+ "title": "Body() va embed=True",
+ "html": "<p>Ba'zan body'ga model emas, bitta oddiy qiymat ham qo'shish kerak, masalan <code>muhimlik: int</code>. Lekin oddiy tur avtomatik <b>query</b> bo'lib qoladi (5.3-dars qoidasi). Uni body'da kutish uchun <code>Body()</code> belgisi ishlatiladi — xuddi <code>Query()</code> va <code>Path()</code> kabi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n@app.post(<span class=\"s\">\"/buyurtmalar\"</span>)\n<span class=\"k\">def</span> buyurtma(mahsulot: Mahsulot, soni: Annotated[<span class=\"t\">int</span>, Body(ge=1)], muhim: Annotated[<span class=\"t\">bool</span>, Body()] = <span class=\"k\">False</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: mahsulot.narx * soni, <span class=\"s\">\"muhim\"</span>: muhim}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">def</span> buyurtma(mahsulot: Mahsulot, soni: Annotated[<span class=\"t\">int</span>, Body(ge=1)], muhim: Annotated[<span class=\"t\">bool</span>, Body()] = <span class=\"k\">False</span>):</code></td><td><code>soni</code> — oddiy <code>int</code>, lekin <code>Body()</code> bilan belgilangan: u JSON ichida <code>mahsulot</code> yonida kutiladi. <code>Body()</code> ham <code>ge</code>, <code>le</code> kabi chegaralarni qabul qiladi. <code>muhim</code> — ixtiyoriy body qiymati (standart <code>False</code>), shuning uchun JSON'da uchta kalit bo'lishi mumkin.</td></tr><tr><td>16</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: mahsulot.narx * soni, <span class=\"s\">\"muhim\"</span>: muhim}</code></td><td><code>mahsulot.narx * soni</code> — 5000.0 × 4 = 20000.0 (float, chunki narx float).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /buyurtmalar\n  body: {\"mahsulot\": {\"nom\": \"Daftar\", \"narx\": 5000}, \"soni\": 4}\n← 200\n{\"jami\": 20000.0, \"muhim\": false}\n\n→ POST /buyurtmalar\n  body: {\"mahsulot\": {\"nom\": \"Daftar\", \"narx\": 5000}, \"soni\": 0, \"muhim\": true}\n← 422\n{\"detail\": [{\"type\": \"greater_than_equal\", \"loc\": [\"body\", \"soni\"], \"msg\": \"Input should be greater than or equal to 1\", \"input\": 0, \"ctx\": {\"ge\": 1}}]}</pre></details>\n<p>Xato javobidagi <code>input</code> ga qarang: <code>0</code> — qo'shtirnoqsiz. Path va query'da qiymat doim matn bo'lib kelardi (<code>\"0\"</code>), JSON'da esa son haqiqiy son bo'lib keladi.</p>\n<h2>embed=True: yagona modelni ham nom ostiga qo'yish</h2>\n<p>10.2-darsda ko'rdik: bitta model — \"yalang'och\" JSON, ikkita — nomlar ostida. Agar bitta model bo'lsa ham <code>{\"mahsulot\": {...}}</code> shaklini xohlasangiz — <code>Body(embed=True)</code>:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n@app.put(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)\n<span class=\"k\">def</span> yangila(mahsulot_id: <span class=\"t\">int</span>, mahsulot: Annotated[Mahsulot, Body(embed=<span class=\"k\">True</span>)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: mahsulot_id, <span class=\"s\">\"nom\"</span>: mahsulot.nom}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">def</span> yangila(mahsulot_id: <span class=\"t\">int</span>, mahsulot: Annotated[Mahsulot, Body(embed=<span class=\"k\">True</span>)]):</code></td><td><code>embed=True</code> — \"bu modelni JSON ichida o'z nomi ostida kut\". Endi yalang'och shakl qabul qilinmaydi — ikkinchi so'rov shuni ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /mahsulotlar/3\n  body: {\"mahsulot\": {\"nom\": \"Olma\", \"narx\": 12000}}\n← 200\n{\"id\": 3, \"nom\": \"Olma\"}\n\n→ PUT /mahsulotlar/3\n  body: {\"nom\": \"Olma\", \"narx\": 12000}\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"mahsulot\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>embed=True</code> ni qachon ishlatish kerak? Kelajakda body'ga yana nimadir qo'shilishi aniq bo'lsa. Shunda JSON shakli boshidanoq <code>{\"mahsulot\": {...}}</code> bo'ladi va yangi kalit qo'shish eski frontend'ni buzmaydi (10.2-darsdagi ogohlantirish).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"10.3\"><div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m3e\" value=\"imp\"><code>PUT </code><input id=\"m3u\" value=\"/items/5?q=salom\" size=\"22\" oninput=\"mbs('m3')\">\n<textarea id=\"m3b\" rows=\"12\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m3')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m3',6)\">to'g'ri</span><span onclick=\"mset('m3',7)\">importance=0</span><span onclick=\"mset('m3',8)\">importance yo'q</span></div>\n<pre id=\"m3o\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"10.4\"><div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m4e\" value=\"emb\"><code>PUT </code><input id=\"m4u\" value=\"/items/5\" size=\"18\" oninput=\"mbs('m4')\">\n<textarea id=\"m4b\" rows=\"7\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m4')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m4',9)\">embed'li body</span><span onclick=\"mset('m4',0)\">yassi body (xato)</span></div>\n<pre id=\"m4o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Oddiy turdagi qiymatni body'da kutish: <code>Annotated[int, Body()]</code>; chegaralar ham qo'yiladi.</li><li>JSON'dagi son haqiqiy son — <code>input</code> qo'shtirnoqsiz.</li><li><code>Body(embed=True)</code> — yagona modelni ham o'z nomi ostida kutish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Oddiy <code>int</code> parametrni body'dan o'qish uchun <code>Annotated</code> ichida qaysi belgi yoziladi?"
+  },
+  {
+   "q": "Yagona modelni JSON ichida o'z nomi ostida kutish uchun <code>Body</code> ning qaysi argumenti? (<code>...=True</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.post(<span class=\"s\">\"/k\"</span>)\n<span class=\"k\">def</span> f(k: Annotated[<span class=\"t\">int</span>, Body()], n: Annotated[<span class=\"t\">int</span>, Body()]): <span class=\"k\">return</span> k * n\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/k\"</span>, json={<span class=\"s\">\"k\"</span>: 6, <span class=\"s\">\"n\"</span>: 7}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>soni: int</code> (<code>Body()</code> siz) qayerdan o'qiladi?",
+   "options": [
+    "Path",
+    "Query",
+    "Header",
+    "Body"
+   ]
+  },
+  {
+   "q": "<code>soni: Annotated[int, Body()]</code> qayerdan?",
+   "options": [
+    "Path",
+    "Cookie",
+    "Body (JSON ichida <code>soni</code> kaliti)",
+    "Query"
+   ]
+  },
+  {
+   "q": "<code>Body(embed=True)</code> bilan yagona model uchun JSON?",
+   "options": [
+    "<code>{...maydonlar}</code>",
+    "<code>[{...}]</code>",
+    "Matn",
+    "<code>{\"mahsulot\": {...}}</code>"
+   ]
+  },
+  {
+   "q": "JSON body'dagi son 422 javobidagi <code>input</code> da qanday?",
+   "options": [
+    "Qo'shtirnoqsiz son",
+    "null",
+    "Qo'shtirnoqli matn",
+    "Ko'rinmaydi"
+   ]
+  },
+  {
+   "q": "<code>embed=True</code> ning foydasi?",
+   "options": [
+    "Hujjatni yashirish",
+    "Keyin body'ga yangi kalit qo'shish eski mijozlarni buzmaydi",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  }
+ ]
+}

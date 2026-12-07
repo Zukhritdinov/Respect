@@ -1,0 +1,62 @@
+{
+ "id": "107.3",
+ "topic": 107,
+ "title": "Parolni saqlash va login",
+ "html": "<p>Parol bazaga <b>hech qachon</b> ochiq yozilmaydi — faqat xesh (38.2). Kirishda esa ikki narsa bir xil bo'lishi kerak: <b>javob matni</b> va <b>javob vaqti</b>. Aks holda hujumchi qaysi nomlar borligini bilib oladi:</p>\n<pre><span class=\"k\">import</span> time\n<span class=\"k\">from</span> statistics <span class=\"k\">import</span> median\n\n<span class=\"k\">from</span> pwdlib <span class=\"k\">import</span> PasswordHash\n\nph = PasswordHash.recommended()\nbazada = {<span class=\"s\">\"ali\"</span>: ph.<span class=\"t\">hash</span>(<span class=\"s\">\"parol1234\"</span>)}\nSOXTA = ph.<span class=\"t\">hash</span>(<span class=\"s\">\"hech-kimning-paroli\"</span>)\n\n\n<span class=\"k\">def</span> sodda(nom: <span class=\"t\">str</span>, parol: <span class=\"t\">str</span>) -&gt; <span class=\"t\">bool</span>:\n    <span class=\"k\">return</span> nom <span class=\"k\">in</span> bazada <span class=\"k\">and</span> ph.verify(parol, bazada[nom])\n\n\n<span class=\"k\">def</span> togri(nom: <span class=\"t\">str</span>, parol: <span class=\"t\">str</span>) -&gt; <span class=\"t\">bool</span>:\n    ok = ph.verify(parol, bazada.get(nom, SOXTA))\n    <span class=\"k\">return</span> nom <span class=\"k\">in</span> bazada <span class=\"k\">and</span> ok\n\n\n<span class=\"k\">def</span> vaqt(f, nom: <span class=\"t\">str</span>) -&gt; <span class=\"t\">float</span>:\n    natija = []\n    <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5):\n        boshi = time.perf_counter()\n        f(nom, <span class=\"s\">\"xato\"</span>)\n        natija.append(time.perf_counter() - boshi)\n    <span class=\"k\">return</span> median(natija)\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"xesh:\"</span>, bazada[<span class=\"s\">\"ali\"</span>][:30], <span class=\"s\">\"...\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"bir xil parol, ikki xesh bir xilmi:\"</span>, ph.<span class=\"t\">hash</span>(<span class=\"s\">\"a\"</span>) == ph.<span class=\"t\">hash</span>(<span class=\"s\">\"a\"</span>))\n<span class=\"k\">for</span> f <span class=\"k\">in</span> [sodda, togri]:\n    <span class=\"t\">print</span>(f.<span class=\"t\">__name__</span>, <span class=\"s\">\"| yo'q nom ancha tez javob beradimi:\"</span>, vaqt(f, <span class=\"s\">\"yoq\"</span>) &lt; vaqt(f, <span class=\"s\">\"ali\"</span>) / 3)\n<span class=\"t\">print</span>(togri(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"parol1234\"</span>), togri(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"xato\"</span>), togri(<span class=\"s\">\"yoq\"</span>, <span class=\"s\">\"hech-kimning-paroli\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">return</span> nom <span class=\"k\">in</span> bazada <span class=\"k\">and</span> ph.verify(parol, bazada[nom])</code></td><td>Nom yo'q bo'lsa darhol <code>False</code> — sekin Argon2 ishlamaydi. Vaqt farqi nomning bor-yo'qligini aytib qo'yadi.</td></tr><tr><td>16</td><td><code>ok = ph.verify(parol, bazada.get(nom, SOXTA))</code></td><td>Nom yo'q bo'lsa ham soxta xesh bilan tekshiramiz: vaqt deyarli bir xil.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bir xil parol, ikki xesh bir xilmi:\"</span>, ph.<span class=\"t\">hash</span>(<span class=\"s\">\"a\"</span>) == ph.<span class=\"t\">hash</span>(<span class=\"s\">\"a\"</span>))</code></td><td>Har xeshga tasodifiy <b>tuz</b> qo'shiladi: bir xil parol — turli xesh.</td></tr><tr><td>33</td><td><code><span class=\"t\">print</span>(togri(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"parol1234\"</span>), togri(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"xato\"</span>), togri(<span class=\"s\">\"yoq\"</span>, <span class=\"s\">\"hech-kimning-paroli\"</span>))</code></td><td>Soxta xeshning paroli tasodifan topilsa ham, nom yo'qligi uchun baribir <code>False</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">xesh: $argon2id$v=19$m=65536,t=3,p=4 ...\nbir xil parol, ikki xesh bir xilmi: False\nsodda | yo'q nom ancha tez javob beradimi: True\ntogri | yo'q nom ancha tez javob beradimi: False\nTrue False False</pre></details>\n<p>Login endpoint'i <code>OAuth2PasswordRequestForm</code> (forma, JSON emas) qabul qiladi. Javob ikkala xatoda bir xil: 401 va \"Login yoki parol noto'g'ri\". Yakuniy kodda u <code>def</code> bilan yozilgan — Argon2 ataylab sekin va <code>async def</code> ichida butun serverni to'xtatib turardi (2.7).</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Parolni topish urinishlarini <b>cheklash</b> ham kerak (masalan, 5 xato urinishdan keyin kutish). Bu loyihada yo'q: odatda Redis yoki proksi (nginx) darajasida qilinadi.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Parolga eng kami 8 belgi, ko'pi 100 (juda uzun parolni xeshlash ham server resursini yeydi). Murakkab qoidalar (\"1 ta katta harf...\") o'rniga uzunroq parolga ruxsat bering.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"107.3\"><div class=\"card\"><b>🧪 Parol kiriting va xeshlang:</b> <input id=\"hs_p\" value=\"parol1234\" oninput=\"hsA()\"> <button class=\"b\" onclick=\"hsA()\">Xeshlash</button><pre id=\"hs_o\" style=\"min-height:190px\"></pre></div></div>\n<div data-sim=\"107.7\"><div id=\"bm7\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Faqat xesh saqlanadi; har xeshda o'z tuzi.</li><li>Nom yo'q bo'lsa ham soxta xesh tekshiriladi.</li><li>Xato matni bir xil: \"Login yoki parol noto'g'ri\".</li><li>Sekin xesh — <code>def</code> endpoint'da.</li><li>Keyingi dars: JWT va joriy foydalanuvchi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>PasswordHash.recommended()</code> qaysi algoritmni ishlatadi?"
+  },
+  {
+   "q": "Login formasi klassi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega soxta xesh tekshiriladi?",
+   "options": [
+    "Javob vaqti nomni oshkor qilmasin",
+    "Tezlik",
+    "Majburiy",
+    "Test uchun"
+   ]
+  },
+  {
+   "q": "Bir xil parolning ikki xeshi?",
+   "options": [
+    "Har xil",
+    "Bo'sh",
+    "Bir xil",
+    "Tasodifan bir xil"
+   ]
+  },
+  {
+   "q": "Login xatosi matni?",
+   "options": [
+    "Bir xil, umumiy",
+    "\"Parol xato\"",
+    "\"Nom yo'q\"",
+    "Bo'sh"
+   ]
+  },
+  {
+   "q": "Argon2 <code>async def</code> ichida?",
+   "options": [
+    "Tezroq",
+    "Xato",
+    "Serverni to'xtatib turadi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Urinishlarni cheklash qayerda qulay?",
+   "options": [
+    "Model",
+    "CSS",
+    "OpenAPI",
+    "Redis/proksi"
+   ]
+  }
+ ]
+}

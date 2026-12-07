@@ -1,0 +1,56 @@
+{
+ "id": "5.21",
+ "topic": 5,
+ "title": "Obyektlarni to'ldirish",
+ "html": "<div class=\"theory\"><p>Bo'sh obyektga siklda <code>obj[kalit] = qiymat</code> yozib, uni to'ldirish mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Kalit — son, qiymat — kvadrat</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {};\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  obj[i] = i * i;\n}\nconsole.log(obj);   <span class=\"c\">// {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {};\\nfor (let i = 1; i &lt;= 5; i++) {\\n  obj[i] = i * i;\\n}\\nconsole.log(obj);   // {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>['a', 'b', 'c', 'd', 'e']</code> massividan <code>{1: 'a', 2: 'b', ...}</code> obyektini yasang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>, <span class=\"s\">'d'</span>, <span class=\"s\">'e'</span>];\n<span class=\"k\">let</span> obj = {};\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n  obj[i + <span class=\"n\">1</span>] = arr[i];     <span class=\"c\">// kalit 1 dan boshlanadi</span>\n}\nconsole.log(obj);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;];\\nlet obj = {};\\nfor (let i = 0; i &lt; arr.length; i++) {\\n  obj[i + 1] = arr[i];     // kalit 1 dan boshlanadi\\n}\\nconsole.log(obj);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bo'sh obyektni siklda qanday to'ldirish mumkin?",
+   "options": [
+    "<code>obj += qiymat</code>",
+    "<code>obj[kalit] = qiymat</code>",
+    "To'ldirib bo'lmaydi",
+    "<code>obj.push()</code>"
+   ]
+  },
+  {
+   "q": "<code>let o = {}; for (let i = 1; i &lt;= 3; i++) o[i] = i * i;</code> dan keyin o?",
+   "options": [
+    "{1: 1, 2: 4, 3: 9}",
+    "{1: 1, 2: 2, 3: 3}",
+    "{}",
+    "[1, 4, 9]"
+   ]
+  },
+  {
+   "q": "['a', 'b'] dan {1: 'a', 2: 'b'} yasash uchun kalit?",
+   "options": [
+    "<code>arr[i]</code>",
+    "<code>i - 1</code>",
+    "<code>i + 1</code>",
+    "<code>i</code>"
+   ]
+  },
+  {
+   "q": "<code>let o = {}; for (let ch of 'ab') o[ch] = true;</code> dan keyin o?",
+   "options": [
+    "{0: 'a', 1: 'b'}",
+    "{ch: true}",
+    "{}",
+    "{a: true, b: true}"
+   ]
+  },
+  {
+   "q": "Siklda <code>o.i = i</code> yozilsa nima bo'ladi?",
+   "options": [
+    "Obyekt bo'sh qoladi",
+    "1, 2, 3 kalitlar paydo bo'ladi",
+    "Har safar 'i' nomli bitta xossa qayta yoziladi",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 162
+}

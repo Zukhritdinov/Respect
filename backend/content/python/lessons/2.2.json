@@ -1,0 +1,74 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "O'zgaruvchilarni nomlash qoidalari",
+ "html": "<p>Nom tanlashda ikki xil qoida bor: <b>majburiy</b> (buzilsa, Python dasturni ishga tushirmaydi) va <b>tavsiya</b> (buzilsa ishlaydi, lekin kodni o'qish qiyinlashadi).</p>\n<h2>Majburiy qoidalar</h2>\n<ul><li>Nom <b>harf</b> yoki <b>pastki chiziq</b> <code>_</code> bilan boshlanadi.</li><li>Keyin harf, raqam yoki <code>_</code> kelishi mumkin.</li><li>Nom ichida <b>bo'sh joy</b> va <code>-</code>, <code>!</code>, <code>@</code>, <code>'</code> kabi belgilar bo'lmaydi.</li><li>Python'ning <b>kalit so'zlari</b> nom bo'la olmaydi.</li></ul>\n<table><thead><tr><th>Nom</th><th>To'g'rimi?</th><th>Sababi</th></tr></thead><tbody><tr><td><code>ism</code></td><td>✅</td><td>Oddiy harflar</td></tr><tr><td><code>talaba_1</code></td><td>✅</td><td>Harf, <code>_</code> va raqam</td></tr><tr><td><code>_yashirin</code></td><td>✅</td><td><code>_</code> bilan boshlanishi mumkin</td></tr><tr><td><code>1talaba</code></td><td>❌</td><td>Raqam bilan boshlangan</td></tr><tr><td><code>talaba ismi</code></td><td>❌</td><td>Bo'sh joy bor</td></tr><tr><td><code>talaba-ismi</code></td><td>❌</td><td><code>-</code> ayirish belgisi deb tushuniladi</td></tr><tr><td><code>o'quvchi</code></td><td>❌</td><td>Apostrof matn boshlanishi deb tushuniladi</td></tr><tr><td><code>class</code></td><td>❌</td><td>Kalit so'z</td></tr></tbody></table>\n<pre>1talaba = <span class=\"s\">\"Ali\"</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>1talaba = <span class=\"s\">\"Ali\"</span></code></td><td>Python <code>1</code> ni ko'rib, bu son deb o'qishni boshlaydi, keyin harfga duch keladi va \"noto'g'ri son yozuvi\" xatosini beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    1talaba = \"Ali\"\n    ^\nSyntaxError: invalid decimal literal</pre></details>\n<h2>Katta-kichik harf farqlanadi</h2>\n<pre>yosh = 15\nYosh = 40\n<span class=\"t\">print</span>(yosh, Yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>Yosh = 40</code></td><td><code>Yosh</code> — <code>yosh</code> dan butunlay boshqa nom. Ular ikki xil qiymatni ko'rsatadi. Bunday o'xshash nomlar chalkashlik tug'diradi — ulardan qoching.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">15 40</pre></details>\n<h2>Kalit so'zlar</h2>\n<p>Kalit so'zlar — Python o'zi uchun band qilgan so'zlar: <code>if</code>, <code>for</code>, <code>def</code>, <code>class</code>, <code>True</code>, <code>None</code> va boshqalar. Ularning to'liq ro'yxatini Python'ning o'zidan so'rash mumkin:</p>\n<pre><span class=\"k\">import</span> keyword\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(keyword.kwlist))\n<span class=\"t\">print</span>(keyword.iskeyword(<span class=\"s\">\"for\"</span>))\n<span class=\"t\">print</span>(keyword.iskeyword(<span class=\"s\">\"ism\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> keyword</code></td><td><code>keyword</code> — Python bilan birga keladigan modul. <code>import</code> uni dasturga ulaydi (modullar 18-mavzuda).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(keyword.kwlist))</code></td><td>Hozirgi Python'da 35 ta kalit so'z bor.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(keyword.iskeyword(<span class=\"s\">\"for\"</span>))</code></td><td><code>for</code> — kalit so'z, uni o'zgaruvchi nomi qilib bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">35\nTrue\nFalse</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Yana to'rtta \"yumshoq\" kalit so'z bor: <code>match</code>, <code>case</code>, <code>type</code>, <code>_</code>. Ular faqat ma'lum joylarda maxsus ma'noga ega, boshqa joyda nom bo'la oladi — lekin chalkashmaslik uchun ularni ham nom qilmagan ma'qul.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>print</code>, <code>input</code>, <code>list</code>, <code>str</code>, <code>sum</code> kabi tayyor (built-in) funksiya nomlari kalit so'z emas, shuning uchun ularni o'zgaruvchi qilsangiz Python xato bermaydi. Lekin asl funksiya shu nom ostida \"yo'qoladi\":</div>\n<p class=\"ex-title\">🧪 Tayyor funksiya nomini band qilish</p>\n<pre><span class=\"t\">input</span> = <span class=\"s\">\"Ali\"</span>\nism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">input</span> = <span class=\"s\">\"Ali\"</span></code></td><td>Endi <code>input</code> nomi funksiyani emas, <code>\"Ali\"</code> matnini ko'rsatadi.</td></tr><tr><td>2</td><td><code>ism = <span class=\"t\">input</span>(<span class=\"s\">\"Ismingiz: \"</span>)</code></td><td>Matnni funksiya kabi \"chaqirib\" bo'lmaydi — <code>TypeError</code>. Dasturni qayta ishga tushirmaguncha <code>input</code> ishlamaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: 'str' object is not callable</pre></details>\n<h2>Tavsiyalar: tushunarli nom</h2>\n<p>Python jamoasida kelishilgan uslub qoidalari bor — <b>PEP 8</b>. Unga ko'ra o'zgaruvchi nomlari kichik harflarda yoziladi va so'zlar pastki chiziq bilan ajratiladi — buni <code>snake_case</code> deyiladi.</p>\n<table><thead><tr><th>Yomon</th><th>Yaxshi</th><th>Nega</th></tr></thead><tbody><tr><td><code>a</code></td><td><code>narx</code></td><td>Nima saqlanayotgani darrov ko'rinadi</td></tr><tr><td><code>tY</code></td><td><code>tugilgan_yil</code></td><td>Qisqartmani boshqalar tushunmaydi</td></tr><tr><td><code>TalabaSoni</code></td><td><code>talaba_soni</code></td><td>O'zgaruvchilar uchun snake_case</td></tr><tr><td><code>umumiynarxbilansoliq</code></td><td><code>umumiy_narx</code></td><td>Juda uzun va o'qilmaydi</td></tr></tbody></table>\n<div class=\"idea\"><b>💡 Maslahat:</b> Nomni o'zbekcha yoki inglizcha yozish mumkin — muhimi bitta loyihada bir xil uslubda bo'lsin. Faqat lotin harflari va apostrofsiz: <code>oquvchi</code> yoki <code>talaba</code>.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Nom harf yoki <code>_</code> bilan boshlanadi; bo'sh joy, <code>-</code> va apostrof bo'lmaydi.</li><li><code>yosh</code> va <code>Yosh</code> — har xil nomlar.</li><li>35 ta kalit so'z nom bo'la olmaydi (<code>keyword.kwlist</code>).</li><li>Built-in nomlarni (<code>print</code>, <code>input</code>, <code>list</code>) o'zgaruvchi qilmang.</li><li>Uslub (PEP 8): <code>snake_case</code>, ma'noli nomlar.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>talaba ismi</code> nomini snake_case uslubida to'g'ri yozing:"
+  },
+  {
+   "q": "Python'da nechta kalit so'z bor? (<code>keyword.kwlist</code> bo'yicha, raqam bilan)"
+  },
+  {
+   "q": "Natija nima? <code>import keyword</code> keyin <code>print(keyword.iskeyword(\"if\"))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaysi nom to'g'ri?",
+   "options": [
+    "<code>yil_2026</code>",
+    "<code>yil 2026</code>",
+    "<code>2026_yil</code>",
+    "<code>yil-2026</code>"
+   ]
+  },
+  {
+   "q": "<code>Ism</code> va <code>ism</code> haqida qaysi gap to'g'ri?",
+   "options": [
+    "Bitta o'zgaruvchi",
+    "Ikkalasi ham xato",
+    "Faqat <code>Ism</code> to'g'ri",
+    "Ikki xil o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "Qaysi biri o'zgaruvchi nomi bo'la OLMAYDI?",
+   "options": [
+    "<code>forma</code>",
+    "<code>_for</code>",
+    "<code>format</code>",
+    "<code>for</code>"
+   ]
+  },
+  {
+   "q": "<code>print = 10</code> dan keyin <code>print(\"Salom\")</code> nima beradi?",
+   "options": [
+    "SyntaxError",
+    "Salom",
+    "TypeError",
+    "10"
+   ]
+  },
+  {
+   "q": "PEP 8 bo'yicha o'zgaruvchi nomi qanday yoziladi?",
+   "options": [
+    "<code>KITOBNARXI</code>",
+    "<code>kitobNarxi</code>",
+    "<code>kitob_narxi</code>",
+    "<code>KitobNarxi</code>"
+   ]
+  },
+  {
+   "q": "<code>o'quvchi = \"Ali\"</code> nima uchun xato?",
+   "options": [
+    "Xato emas",
+    "Kalit so'z",
+    "Nom juda uzun",
+    "Apostrof matn boshlanishi deb tushuniladi"
+   ]
+  }
+ ]
+}

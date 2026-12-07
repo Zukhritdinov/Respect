@@ -1,0 +1,56 @@
+{
+ "id": "31.2",
+ "topic": 31,
+ "title": "ul ro'yxatlarini yaratish",
+ "html": "<div class=\"theory\"><p>Butun ro'yxatni JS da yaratish: avval <code>ul</code>, keyin siklda <code>li</code> lar, oxirida <code>ul</code> ni sahifaga qo'shamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. To'liq ro'yxat</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> ul = document.createElement(<span class=\"s\">'ul'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = <span class=\"s\">'band '</span> + i;\n  ul.appendChild(li);\n}\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(ul);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let ul = document.createElement(&#x27;ul&#x27;);\\nfor (let i = 1; i &lt;= 5; i++) {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = &#x27;band &#x27; + i;\\n  ul.appendChild(li);\\n}\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(ul);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Inputga son kiritib tugma bosilganda shuncha bandli yangi <code>ul</code> yaratilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"n\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"number\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Yaratish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> n = Number(document.querySelector(<span class=\"s\">'#n'</span>).value);\n  <span class=\"k\">let</span> ul = document.createElement(<span class=\"s\">'ul'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= n; i++) {\n    <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n    li.textContent = i;\n    ul.appendChild(li);\n  }\n  document.querySelector(<span class=\"s\">'#parent'</span>).appendChild(ul);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;n\\&quot; type=\\&quot;number\\&quot; value=\\&quot;3\\&quot;&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Yaratish&lt;/button&gt;\\n&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let n = Number(document.querySelector(&#x27;#n&#x27;).value);\\n  let ul = document.createElement(&#x27;ul&#x27;);\\n  for (let i = 1; i &lt;= n; i++) {\\n    let li = document.createElement(&#x27;li&#x27;);\\n    li.textContent = i;\\n    ul.appendChild(li);\\n  }\\n  document.querySelector(&#x27;#parent&#x27;).appendChild(ul);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Butun ro'yxatni JS da yaratish tartibi?",
+   "options": [
+    "li → ul → sahifa",
+    "ul yaratish → li larni qo'shish → ul ni sahifaga qo'shish",
+    "Sahifa → li → ul",
+    "Faqat li"
+   ]
+  },
+  {
+   "q": "ul ni oxirida sahifaga qo'shish afzalligi?",
+   "options": [
+    "Majburiy, aks holda xato",
+    "Farqi yo'q deyilmaydi",
+    "Sekinroq",
+    "Sahifa bir marta yangilanadi"
+   ]
+  },
+  {
+   "q": "li qaysi elementga appendChild qilinadi?",
+   "options": [
+    "ul ga",
+    "parent ga to'g'ridan",
+    "document ga",
+    "body ga"
+   ]
+  },
+  {
+   "q": "5 iteratsiyali siklda ul ichida nechta li?",
+   "options": [
+    "1",
+    "0",
+    "6",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>li.textContent = 'band ' + i</code> (i=2)?",
+   "options": [
+    "<code>'band'</code>",
+    "<code>'band i'</code>",
+    "<code>'band 2'</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 467
+}

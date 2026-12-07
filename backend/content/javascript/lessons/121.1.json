@@ -1,0 +1,74 @@
+{
+ "id": "121.1",
+ "topic": 121,
+ "title": "Fayllar",
+ "html": "<p><code>Blob</code> — ikkilik ma'lumot bo'lagi (turi va hajmi bor). <code>File</code> — nomi ham bor Blob: foydalanuvchi tanlagan fayl.</p>\n<pre><span class=\"k\">const</span> f = <span class=\"k\">new</span> <span class=\"t\">File</span>([<span class=\"s\">\"ism,yosh\\nAli,20\\n\"</span>], <span class=\"s\">\"odamlar.csv\"</span>, { type: <span class=\"s\">\"text/csv\"</span> });\n<span class=\"t\">console</span>.log(f.name, f.type, f.size, f <span class=\"k\">instanceof</span> <span class=\"t\">Blob</span>);\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(<span class=\"k\">await</span> f.text()));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> f.slice(0, 3).text());\n\n<span class=\"k\">const</span> b = <span class=\"k\">new</span> <span class=\"t\">Blob</span>([<span class=\"s\">\"salom\"</span>], { type: <span class=\"s\">\"text/plain\"</span> });\n<span class=\"t\">console</span>.log([...<span class=\"k\">new</span> Uint8Array(<span class=\"k\">await</span> b.arrayBuffer())]);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> f = <span class=\"k\">new</span> <span class=\"t\">File</span>([<span class=\"s\">\"ism,yosh\\nAli,20\\n\"</span>], <span class=\"s\">\"odamlar.csv\"</span>, { type: <span class=\"s\">\"text/csv\"</span> });</code></td><td>Sinov uchun faylni koddan yasadik. Aslida u <code>&lt;input type=\"file\"&gt;</code> dan keladi.</td></tr><tr><td>2</td><td><code><span class=\"t\">console</span>.log(f.name, f.type, f.size, f <span class=\"k\">instanceof</span> <span class=\"t\">Blob</span>);</code></td><td><code>size</code> — <b>baytlarda</b>. <code>o'</code> kabi belgilar 1 baytdan ko'p bo'lishi mumkin.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(<span class=\"k\">await</span> f.text()));</code></td><td><code>text()</code> — matn, <code>arrayBuffer()</code> — baytlar. Ikkalasi ham promis.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> f.slice(0, 3).text());</code></td><td>Katta faylning faqat boshini o'qish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">odamlar.csv text/csv 16 true\n\"ism,yosh\\nAli,20\\n\"\nism\n[ 115, 97, 108, 111, 109 ]</pre></details>\n<h2>Tanlash, tekshirish, yuborish</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;form&gt;\n  &lt;input name=\"izoh\" value=\"rasmlarim\"&gt;\n  &lt;input name=\"rasm\" type=\"file\" accept=\"image/*\" multiple&gt;\n  &lt;button&gt;Yubor&lt;/button&gt;\n&lt;/form&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> forma = <span class=\"t\">document</span>.forms[0];\n\n<span class=\"k\">function</span> xato(f) {\n  <span class=\"k\">if</span> (![<span class=\"s\">\"image/png\"</span>, <span class=\"s\">\"image/jpeg\"</span>].includes(f.type)) <span class=\"k\">return</span> <span class=\"s\">`${f.name}: faqat rasm`</span>;\n  <span class=\"k\">if</span> (f.size &gt; 1_000_000) <span class=\"k\">return</span> <span class=\"s\">`${f.name}: 1 MB dan katta`</span>;\n  <span class=\"k\">return</span> <span class=\"k\">null</span>;\n}\n\nforma.addEventListener(<span class=\"s\">\"submit\"</span>, <span class=\"k\">async</span> (e) =&gt; {\n  e.preventDefault();\n  <span class=\"k\">const</span> fayllar = [...forma.elements.rasm.files];\n  <span class=\"k\">const</span> xatolar = fayllar.map(xato).filter(<span class=\"t\">Boolean</span>);\n  <span class=\"k\">if</span> (xatolar.length) <span class=\"k\">return</span> <span class=\"t\">console</span>.log(xatolar);\n\n  <span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/fayl\"</span>, { method: <span class=\"s\">\"POST\"</span>, body: <span class=\"k\">new</span> <span class=\"t\">FormData</span>(forma) });\n  <span class=\"t\">console</span>.log(<span class=\"k\">await</span> javob.json());\n});\n\n<span class=\"k\">function</span> tanla(...nomlar) {\n  <span class=\"k\">const</span> d = <span class=\"k\">new</span> DataTransfer();\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> [nom, tur] <span class=\"k\">of</span> nomlar) d.items.add(<span class=\"k\">new</span> <span class=\"t\">File</span>([<span class=\"s\">\"...\"</span>], nom, { type: tur }));\n  forma.elements.rasm.files = d.files;\n  forma.requestSubmit();\n}\ntanla([<span class=\"s\">\"uy.png\"</span>, <span class=\"s\">\"image/png\"</span>], [<span class=\"s\">\"virus.exe\"</span>, <span class=\"s\">\"application/x-msdownload\"</span>]);\ntanla([<span class=\"s\">\"uy.png\"</span>, <span class=\"s\">\"image/png\"</span>], [<span class=\"s\">\"bog.jpg\"</span>, <span class=\"s\">\"image/jpeg\"</span>]);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">if</span> (![<span class=\"s\">\"image/png\"</span>, <span class=\"s\">\"image/jpeg\"</span>].includes(f.type)) <span class=\"k\">return</span> <span class=\"s\">`${f.name}: faqat rasm`</span>;</code></td><td><code>type</code> fayl <b>kengaytmasidan</b> olinadi — uni soxtalashtirish oson. Server mazmunni o'zi tekshirishi shart (FastAPI 45).</td></tr><tr><td>11</td><td><code><span class=\"k\">const</span> fayllar = [...forma.elements.rasm.files];</code></td><td><code>files</code> — <code>FileList</code>, massivga aylantirdik.</td></tr><tr><td>15</td><td><code><span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/fayl\"</span>, { method: <span class=\"s\">\"POST\"</span>, body: <span class=\"k\">new</span> <span class=\"t\">FormData</span>(forma) });</code></td><td><code>FormData</code> yuborilsa, <code>Content-Type</code> ni <b>yozmang</b>: brauzer <code>multipart/form-data</code> va chegara satrini o'zi qo'yadi.</td></tr><tr><td>22</td><td><code>forma.elements.rasm.files = d.files;</code></td><td>Sinov uchun fayl tanlashni taqlid qildik (foydalanuvchi o'zi tanlaydi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[\"virus.exe: faqat rasm\"]\n{tur: \"multipart/form-data\", nomlar: [\"izoh\", \"rasm\", \"uy.png\", \"rasm\", \"bog.jpg\"], fayllar: [\"uy.png\", \"bog.jpg\"]}</pre></details>\n<h2>Oldindan ko'rish</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> korsat(fayl) {\n  <span class=\"k\">const</span> manzil = <span class=\"t\">URL</span>.createObjectURL(fayl);\n  <span class=\"k\">const</span> rasm = <span class=\"k\">new</span> Image();\n  rasm.onload = () =&gt; {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"ko'rindi:\"</span>, rasm.naturalWidth, <span class=\"s\">\"x\"</span>, rasm.naturalHeight);\n    <span class=\"t\">URL</span>.revokeObjectURL(manzil);\n  };\n  rasm.onerror = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bu rasm emas\"</span>);\n  rasm.src = manzil;\n  <span class=\"t\">document</span>.body.append(rasm);\n  <span class=\"k\">return</span> manzil.slice(0, 5);\n}\n\n<span class=\"k\">const</span> svg = <span class=\"s\">'&lt;svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"40\"/&gt;'</span>;\n<span class=\"t\">console</span>.log(korsat(<span class=\"k\">new</span> <span class=\"t\">Blob</span>([svg], { type: <span class=\"s\">\"image/svg+xml\"</span> })));\nkorsat(<span class=\"k\">new</span> <span class=\"t\">Blob</span>([<span class=\"s\">\"salom\"</span>], { type: <span class=\"s\">\"image/png\"</span> }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> manzil = <span class=\"t\">URL</span>.createObjectURL(fayl);</code></td><td>Faylga vaqtinchalik manzil (<code>blob:...</code>) — serverga yubormay ko'rsatamiz.</td></tr><tr><td>6</td><td><code><span class=\"t\">URL</span>.revokeObjectURL(manzil);</code></td><td>Kerak bo'lmagach, xotirani bo'shatamiz.</td></tr><tr><td>16</td><td><code>korsat(<span class=\"k\">new</span> <span class=\"t\">Blob</span>([<span class=\"s\">\"salom\"</span>], { type: <span class=\"s\">\"image/png\"</span> }));</code></td><td>Turi \"png\" deb yozilgan, lekin ichi matn — brauzer rasm sifatida ocholmadi. <code>type</code> ga ishonmaslikning dalili.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">blob:\nko'rindi: 60 x 40\nbu rasm emas</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;function korsat(fayl) {\\n  const manzil = URL.createObjectURL(fayl);\\n  const rasm = new Image();\\n  rasm.onload = () =&gt; {\\n    console.log(\\&quot;ko&#x27;rindi:\\&quot;, rasm.naturalWidth, \\&quot;x\\&quot;, rasm.naturalHeight);\\n    URL.revokeObjectURL(manzil);\\n  };\\n  rasm.onerror = () =&gt; console.log(\\&quot;bu rasm emas\\&quot;);\\n  rasm.src = manzil;\\n  document.body.append(rasm);\\n  return manzil.slice(0, 5);\\n}\\n\\nconst svg = &#x27;&lt;svg xmlns=\\&quot;http://www.w3.org/2000/svg\\&quot; width=\\&quot;60\\&quot; height=\\&quot;40\\&quot;/&gt;&#x27;;\\nconsole.log(korsat(new Blob([svg], { type: \\&quot;image/svg+xml\\&quot; })));\\nkorsat(new Blob([\\&quot;salom\\&quot;], { type: \\&quot;image/png\\&quot; }));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Foydalanuvchiga fayl yuklab berish</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> yuklabBer(matn, nom, tur = <span class=\"s\">\"text/plain\"</span>) {\n  <span class=\"k\">const</span> manzil = <span class=\"t\">URL</span>.createObjectURL(<span class=\"k\">new</span> <span class=\"t\">Blob</span>([matn], { type: tur }));\n  <span class=\"k\">const</span> a = <span class=\"t\">Object</span>.assign(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"a\"</span>), { href: manzil, download: nom });\n  a.click();\n  <span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">URL</span>.revokeObjectURL(manzil), 1000);\n  <span class=\"k\">return</span> a.download;\n}\n\n<span class=\"k\">const</span> csv = <span class=\"s\">\"\\ufeff\"</span> + [[<span class=\"s\">\"ism\"</span>, <span class=\"s\">\"baho\"</span>], [<span class=\"s\">\"Ali\"</span>, 5]].map((q) =&gt; q.join(<span class=\"s\">\",\"</span>)).join(<span class=\"s\">\"\\n\"</span>);\n<span class=\"t\">console</span>.log(yuklabBer(csv, <span class=\"s\">\"baholar.csv\"</span>, <span class=\"s\">\"text/csv\"</span>), csv.length);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> a = <span class=\"t\">Object</span>.assign(<span class=\"t\">document</span>.createElement(<span class=\"s\">\"a\"</span>), { href: manzil, download: nom });</code></td><td><code>download</code> atributi — brauzer o'tmaydi, saqlaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">const</span> csv = <span class=\"s\">\"\\ufeff\"</span> + [[<span class=\"s\">\"ism\"</span>, <span class=\"s\">\"baho\"</span>], [<span class=\"s\">\"Ali\"</span>, 5]].map((q) =&gt; q.join(<span class=\"s\">\",\"</span>)).join(<span class=\"s\">\"\\n\"</span>);</code></td><td>Boshidagi <code>\\ufeff</code> (BOM) bo'lsa, Excel o'zbekcha harflarni to'g'ri ochadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">baholar.csv 15</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>File</code> — nomli <code>Blob</code>: <code>name</code>, <code>type</code>, <code>size</code>, <code>text()</code>, <code>arrayBuffer()</code>.</li><li><code>FormData</code> yuborganda <code>Content-Type</code> yozilmaydi.</li><li><code>URL.createObjectURL</code> — ko'rish va yuklab berish; <code>revoke</code> bilan bo'shating.</li><li><code>type</code> va hajm tekshiruvi — qulaylik, server qayta tekshiradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Faylga vaqtinchalik manzil: <code>URL.____</code>"
+  },
+  {
+   "q": "Fayl hajmi (bayt) xossasi?"
+  },
+  {
+   "q": "Tanlangan fayllar xossasi (input'da)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>FormData</code> bilan Content-Type?",
+   "options": [
+    "multipart qo'lda",
+    "Yozilmaydi",
+    "text/plain",
+    "application/json"
+   ]
+  },
+  {
+   "q": "<code>File</code> va <code>Blob</code>?",
+   "options": [
+    "Bir xil",
+    "Aloqasiz",
+    "File — nomli Blob",
+    "Blob — nomli File"
+   ]
+  },
+  {
+   "q": "<code>f.type</code> ga ishonsa bo'ladimi?",
+   "options": [
+    "HTTPS'da",
+    "Yo'q",
+    "Faqat rasmda",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>revokeObjectURL</code> nega?",
+   "options": [
+    "Tezlik",
+    "Xavfsizlik",
+    "Xotira",
+    "Majburiy emas"
+   ]
+  },
+  {
+   "q": "Fayl yuklab berish?",
+   "options": [
+    "window.save",
+    "fetch",
+    "a[download] + click",
+    "alert"
+   ]
+  },
+  {
+   "q": "Excel uchun BOM?",
+   "options": [
+    "Tezlik",
+    "Rang",
+    "O'zbekcha harflar to'g'ri ochiladi",
+    "Majburiy"
+   ]
+  }
+ ]
+}

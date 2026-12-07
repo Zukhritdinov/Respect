@@ -1,0 +1,56 @@
+{
+ "id": "19.18",
+ "topic": 19,
+ "title": "Kun ichidagi moment",
+ "html": "<div class=\"theory\"><p>Bugungi kunning aniq vaqtini yaratish: joriy yil/oy/kun + kerakli soat va daqiqa.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bugun 18:00</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> evening = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), now.getDate(), <span class=\"n\">18</span>, <span class=\"n\">0</span>);\n<span class=\"k\">let</span> diff = evening - now;\nconsole.log(Math.round(diff / <span class=\"n\">60000</span>) + <span class=\"s\">' daqiqa (manfiy bo\\'lsa — o\\'tib ketgan)'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet evening = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0);\\nlet diff = evening - now;\\nconsole.log(Math.round(diff / 60000) + &#x27; daqiqa (manfiy bo\\\\&#x27;lsa — o\\\\&#x27;tib ketgan)&#x27;);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Bugun soat 12:00 gacha qancha vaqt qolganini (yoki o'tganini) daqiqada toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> now = <span class=\"k\">new</span> Date();\n<span class=\"k\">let</span> noon = <span class=\"k\">new</span> Date(now.getFullYear(), now.getMonth(), now.getDate(), <span class=\"n\">12</span>);\nconsole.log(Math.round((noon - now) / <span class=\"n\">60000</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let now = new Date();\\nlet noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);\\nconsole.log(Math.round((noon - now) / 60000));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bugun soat 18:00 momenti?",
+   "options": [
+    "<code>new Date(18)</code>",
+    "<code>new Date('18:00')</code>",
+    "<code>now.setHours(18)</code> yangi obyekt qaytaradi",
+    "<code>new Date(y, m, d, 18, 0)</code>"
+   ]
+  },
+  {
+   "q": "<code>(evening - now) / 60000</code> nimani beradi?",
+   "options": [
+    "Daqiqalar farqini",
+    "Kunlarni",
+    "Soniyalar farqini",
+    "Soatlar farqini"
+   ]
+  },
+  {
+   "q": "Natija manfiy bo'lsa?",
+   "options": [
+    "Ertangi kun",
+    "Xato",
+    "Moment allaqachon o'tib ketgan",
+    "Bu mumkin emas"
+   ]
+  },
+  {
+   "q": "Soat 12:00 momentida daqiqa berilmasa?",
+   "options": [
+    "59",
+    "0 bo'ladi",
+    "Joriy daqiqa",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>Math.round(90000 / 60000)</code>?",
+   "options": [
+    "1.5",
+    "1",
+    "90",
+    "2"
+   ]
+  }
+ ],
+ "source_n": 330
+}

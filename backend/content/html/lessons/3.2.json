@@ -1,0 +1,56 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Rasmlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> img elementi bilan rasm qo'yish, alt matnini to'g'ri yozish, width/height va loading=\"lazy\" vazifasini bilish, figure va figcaption bilan izohli rasm yaratish.</p>\n<div class=\"theory\"><p>Rasm <code>&lt;img&gt;</code> elementi bilan qo'yiladi. U <strong>bo'sh</strong> element (yopuvchi tegi yo'q), ikki muhim atributi bor:</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">src</span>=<span class=\"s\">\"mushuk.jpg\"</span> <span class=\"t\">alt</span>=<span class=\"s\">\"Deraza oldida uxlab yotgan kulrang mushuk\"</span><span class=\"k\">&gt;</span></pre>\n<ul><li><code>src</code> (source) — rasm fayli manzili (nisbiy yoki mutlaq);</li><li><code>alt</code> (alternative) — rasmning <strong>matnli tavsifi</strong>.</li></ul></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;240&#x27; height=&#x27;120&#x27;&gt;&lt;rect width=&#x27;240&#x27; height=&#x27;120&#x27; rx=&#x27;12&#x27; fill=&#x27;%230ea5e9&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;60&#x27; r=&#x27;30&#x27; fill=&#x27;%23fde047&#x27;/&gt;&lt;text x=&#x27;105&#x27; y=&#x27;68&#x27; font-size=&#x27;22&#x27; fill=&#x27;white&#x27; font-family=&#x27;sans-serif&#x27;&gt;Quyosh&lt;/text&gt;&lt;/svg&gt;\\&quot; alt=\\&quot;Ko&#x27;k fonda sariq quyosh va &#x27;Quyosh&#x27; yozuvi\\&quot;&gt;\\n&lt;p&gt;Pastdagi rasm yuklanmadi — o&#x27;rnida alt matni ko&#x27;rinadi:&lt;/p&gt;\\n&lt;img src=\\&quot;yoq-rasm.jpg\\&quot; alt=\\&quot;Bu yerda daryo manzarasi bo&#x27;lishi kerak edi\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>alt nima uchun shart</h2>\n<ul><li><strong>Ko'zi ojiz</strong> foydalanuvchilarning ekran o'quvchi dasturi rasmni alt matni orqali \"o'qiydi\".</li><li>Rasm <strong>yuklanmasa</strong>, o'rnida alt matni chiqadi.</li><li><strong>Qidiruv tizimlari</strong> rasm mazmunini alt dan biladi.</li></ul>\n<p>Yaxshi alt rasmda <strong>nima</strong> borligini qisqa aytadi: \"Toshkent teleminorasi kechqurun\". \"rasm\", \"foto\", \"img123\" — yomon alt.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bezak rasmlari</div><p>Agar rasm faqat bezak bo'lsa (chiziq, fon naqshi), <code>alt=\"\"</code> (bo'sh) yozing — ekran o'quvchi uni tashlab ketadi. <code>alt</code> ni umuman yozmaslik esa xato.</p></div>\n<h2>width va height</h2>\n<pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">src</span>=<span class=\"s\">\"logo.png\"</span> <span class=\"t\">alt</span>=<span class=\"s\">\"Respect logotipi\"</span> <span class=\"t\">width</span>=<span class=\"s\">\"200\"</span> <span class=\"t\">height</span>=<span class=\"s\">\"80\"</span><span class=\"k\">&gt;</span></pre>\n<p>O'lchamlarni (piksellarda, birliksiz) yozish foydali: brauzer rasm yuklanmasdan oldin uning joyini band qiladi va sahifa \"sakramaydi\". Rasm o'lchamini ko'rinish uchun o'zgartirish — CSS ishi.</p>\n<h2>loading=\"lazy\"</h2>\n<p><code>loading=\"lazy\"</code> — rasm faqat foydalanuvchi unga yaqin aylantirganda yuklanadi. Uzun sahifalarda trafik va vaqtni tejaydi. Sahifaning eng tepasidagi asosiy rasmga qo'ymang.</p>\n<h2>figure va figcaption</h2>\n<p>Izohli rasm (yoki diagramma, kod) uchun: <code>&lt;figure&gt;</code> — o'ram, <code>&lt;figcaption&gt;</code> — izoh.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;figure&gt;\\n  &lt;img src=\\&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;200&#x27; height=&#x27;110&#x27;&gt;&lt;rect width=&#x27;200&#x27; height=&#x27;110&#x27; fill=&#x27;%2322c55e&#x27;/&gt;&lt;polygon points=&#x27;20,100 80,30 140,100&#x27; fill=&#x27;%23166534&#x27;/&gt;&lt;polygon points=&#x27;90,100 140,45 190,100&#x27; fill=&#x27;%2315803d&#x27;/&gt;&lt;/svg&gt;\\&quot; alt=\\&quot;Yashil fonda ikkita tog&#x27; cho&#x27;qqisi\\&quot; width=\\&quot;200\\&quot; height=\\&quot;110\\&quot;&gt;\\n  &lt;figcaption&gt;1-rasm. Chimyon tog&#x27;lari (sxema).&lt;/figcaption&gt;\\n&lt;/figure&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 230, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Rasm formatlari</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Format</th><th>Qachon</th></tr></thead><tbody><tr><td>JPEG (<code>.jpg</code>)</td><td>fotosuratlar</td></tr><tr><td>PNG (<code>.png</code>)</td><td>shaffof fon, aniq chiziqlar, skrinshot</td></tr><tr><td>WebP / AVIF</td><td>zamonaviy, hajmi kichik — fotosurat ham, grafika ham</td></tr><tr><td>SVG (<code>.svg</code>)</td><td>logotip, ikonka — har qanday o'lchamda tiniq</td></tr></tbody></table></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Alt matni</p><div class=\"task-q\"><p>Ikkala rasmga ham ma'noli <code>alt</code> yozing: birinchisi — mahsulot rasmi, ikkinchisi — faqat bezak (unga bo'sh <code>alt=\"\"</code>).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;choynak.jpg\\&quot;&gt;\\n&lt;img src=\\&quot;chiziq.png\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;img[src=\\&quot;choynak.jpg\\&quot;]&quot;, &quot;@attr:alt&quot;, &quot;!yo&#x27;q&quot;], [&quot;img[src=\\&quot;choynak.jpg\\&quot;]&quot;, &quot;@attr:alt&quot;, &quot;!&quot;], [&quot;img[src=\\&quot;chiziq.png\\&quot;]&quot;, &quot;@attr:alt&quot;, &quot;=&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;img src=\\&quot;choynak.jpg\\&quot; alt=\\&quot;Oq chinni choynak\\&quot;&gt;\\n&lt;img src=\\&quot;chiziq.png\\&quot; alt=\\&quot;\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Izohli rasm</p><div class=\"task-q\"><p>Rasmni <code>&lt;figure&gt;</code> ga o'rang va ostiga <code>&lt;figcaption&gt;</code> bilan izoh qo'shing: <strong>Registon maydoni</strong>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;registon.jpg\\&quot; alt=\\&quot;Samarqanddagi Registon maydoni\\&quot; width=\\&quot;300\\&quot; height=\\&quot;200\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;figure img&quot;, &quot;@bor&quot;, &quot;ha&quot;], [&quot;figure figcaption&quot;, &quot;@matn&quot;, &quot;=Registon maydoni&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;figure&gt;\\n  &lt;img src=\\&quot;registon.jpg\\&quot; alt=\\&quot;Samarqanddagi Registon maydoni\\&quot; width=\\&quot;300\\&quot; height=\\&quot;200\\&quot;&gt;\\n  &lt;figcaption&gt;Registon maydoni&lt;/figcaption&gt;\\n&lt;/figure&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Galereya</p><div class=\"task-q\"><p>Uchta rasmdan iborat kichik galereya yasaymiz.</p><ol class=\"steps\"><li><p>Uchta <code>&lt;img&gt;</code> qo'shing (fayl nomlari istalgan), hammasida bo'sh bo'lmagan <code>alt</code> bo'lsin.</p></li><li><p>Hamma rasmlarga <code>loading=\"lazy\"</code> qo'shing.</p></li><li><p>Rasmlarga <code>width=\"200\"</code> va <code>height=\"150\"</code> bering.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h2&gt;Galereya&lt;/h2&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;img[alt]:not([alt=\\&quot;\\&quot;])&quot;, &quot;@soni&quot;, &quot;3&quot;]], [[&quot;img[loading=\\&quot;lazy\\&quot;]&quot;, &quot;@soni&quot;, &quot;3&quot;]], [[&quot;img[width=\\&quot;200\\&quot;][height=\\&quot;150\\&quot;]&quot;, &quot;@soni&quot;, &quot;3&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h2&gt;Galereya&lt;/h2&gt;\\n&lt;img src=\\&quot;buxoro.jpg\\&quot; alt=\\&quot;Buxorodagi Minorai Kalon\\&quot; loading=\\&quot;lazy\\&quot; width=\\&quot;200\\&quot; height=\\&quot;150\\&quot;&gt;\\n&lt;img src=\\&quot;xiva.jpg\\&quot; alt=\\&quot;Xivadagi Ichan qal&#x27;a devorlari\\&quot; loading=\\&quot;lazy\\&quot; width=\\&quot;200\\&quot; height=\\&quot;150\\&quot;&gt;\\n&lt;img src=\\&quot;samarqand.jpg\\&quot; alt=\\&quot;Samarqanddagi Shohi Zinda\\&quot; loading=\\&quot;lazy\\&quot; width=\\&quot;200\\&quot; height=\\&quot;150\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/HTML_images\" target=\"_blank\" rel=\"noopener\">HTML images</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/img\" target=\"_blank\" rel=\"noopener\">img</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/figure\" target=\"_blank\" rel=\"noopener\">figure</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Rasm fayli manzili qaysi atributda?</p>",
+   "options": [
+    "<code>href</code>",
+    "<code>file</code>",
+    "<code>alt</code>",
+    "<code>src</code>"
+   ]
+  },
+  {
+   "q": "<p><code>alt</code> atributi nima uchun kerak?</p>",
+   "options": [
+    "Rasmni havolaga aylantirish uchun",
+    "Rasmni yashirish uchun",
+    "Rasmni kattalashtirish uchun",
+    "Rasm mazmunini matn bilan tushuntirish uchun"
+   ]
+  },
+  {
+   "q": "<p>Faqat bezak bo'lgan rasm uchun to'g'ri yozuv?</p>",
+   "options": [
+    "<code>alt</code> umuman yozilmaydi",
+    "<code>alt=\"\"</code>",
+    "<code>alt=\"bezak rasm fayli\"</code>",
+    "<code>alt=\"rasm\"</code>"
+   ]
+  },
+  {
+   "q": "<p><code>loading=\"lazy\"</code> nima qiladi?</p>",
+   "options": [
+    "Rasm sifatini pasaytiradi",
+    "Rasmni sekin ko'rsatadi (animatsiya)",
+    "Rasmni unga yaqinlashganda yuklaydi",
+    "Rasmni keshdan o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Rasm izohi uchun qaysi juftlik?</p>",
+   "options": [
+    "<code>&lt;figure&gt;</code> va <code>&lt;figcaption&gt;</code>",
+    "<code>&lt;img&gt;</code> va <code>&lt;caption&gt;</code>",
+    "<code>&lt;div&gt;</code> va <code>&lt;label&gt;</code>",
+    "<code>&lt;picture&gt;</code> va <code>&lt;title&gt;</code>"
+   ]
+  }
+ ],
+ "source": "07-rasmlar"
+}

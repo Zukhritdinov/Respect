@@ -1,0 +1,62 @@
+{
+ "id": "1.6",
+ "topic": 1,
+ "title": "Klasslar tip sifatida",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> \"Mashina\" chizmasi — klass. \"Mening oq Cobaltim\" — chizmadan yasalgan haqiqiy mashina, ya'ni <b>nusxa</b> (obyekt). Haydovchi chizmani emas, mashinani so'raydi.</div>\n<p>O'z klassingizni ham tip qilib yozsa bo'ladi. <code>odam: Odam</code> — \"shu klassdan yasalgan <b>obyekt</b> beriladi\":</p>\n<pre><span class=\"k\">class</span> Odam:\n    <span class=\"k\">def</span> __init__(self, ism: <span class=\"t\">str</span>, yosh: <span class=\"t\">int</span>):\n        self.ism = ism\n        self.yosh = yosh\n\n\n<span class=\"k\">def</span> tanishtir(odam: Odam) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"s\">f\"{odam.ism}, {odam.yosh} yosh\"</span>\n\n\n<span class=\"t\">print</span>(tanishtir(Odam(<span class=\"s\">\"Ali\"</span>, 20)))\n<span class=\"k\">for</span> notogri <span class=\"k\">in</span> [Odam, <span class=\"s\">\"Ali\"</span>]:\n    <span class=\"k\">try</span>:\n        tanishtir(notogri)\n    <span class=\"k\">except</span> <span class=\"t\">AttributeError</span> <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">\"AttributeError:\"</span>, e)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> tanishtir(odam: Odam) -&gt; <span class=\"t\">str</span>:</code></td><td>Muharrir <code>odam.</code> deb yozganda <code>ism</code> va <code>yosh</code> ni taklif qiladi.</td></tr><tr><td>12</td><td><code><span class=\"k\">for</span> notogri <span class=\"k\">in</span> [Odam, <span class=\"s\">\"Ali\"</span>]:</code></td><td>Klassning o'zi ham, oddiy matn ham yaramaydi — ikkalasida <code>ism</code> yo'q. Python buni faqat <code>odam.ism</code> ga yetganda bildi, mypy esa oldindan aytardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali, 20 yosh\nAttributeError: type object 'Odam' has no attribute 'ism'\nAttributeError: 'str' object has no attribute 'ism'</pre></details>\n<h3>dataclass: kamroq yozish</h3>\n<p>Faqat ma'lumot saqlaydigan klassda <code>__init__</code> ni qo'lda yozish zerikarli. <code>@dataclass</code> uni <b>tip ko'rsatmalaridan</b> yasab beradi — ko'rsatmalar \"shunchaki izoh\" emasligiga birinchi misol:</p>\n<pre><span class=\"k\">from</span> dataclasses <span class=\"k\">import</span> dataclass, field\n\n\n@dataclass\n<span class=\"k\">class</span> Talaba:\n    ism: <span class=\"t\">str</span>\n    kurs: <span class=\"t\">int</span> = 1\n    fanlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)\n\n\na = Talaba(<span class=\"s\">\"Ali\"</span>)\nb = Talaba(<span class=\"s\">\"Vali\"</span>, kurs=3)\na.fanlar.append(<span class=\"s\">\"Python\"</span>)\n<span class=\"t\">print</span>(a)\n<span class=\"t\">print</span>(b)\n<span class=\"t\">print</span>(Talaba(<span class=\"s\">\"Ali\"</span>) == Talaba(<span class=\"s\">\"Ali\"</span>), Talaba(ism=5, kurs=<span class=\"s\">\"uch\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>@dataclass</code></td><td>Dekorator <code>ism</code>, <code>kurs</code>, <code>fanlar</code> ko'rsatmalarini o'qib, <code>__init__</code>, chiroyli chiqarish va solishtirishni yasaydi.</td></tr><tr><td>8</td><td><code>fanlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)</code></td><td>Ro'yxat uchun <code>default_factory</code>: har talabaga <b>yangi</b> ro'yxat. <code>= []</code> yozilsa, dataclass xato beradi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(a)</code></td><td>Ali'ning ro'yxati o'zgardi, Vali'niki emas.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(Talaba(<span class=\"s\">\"Ali\"</span>) == Talaba(<span class=\"s\">\"Ali\"</span>), Talaba(ism=5, kurs=<span class=\"s\">\"uch\"</span>))</code></td><td>Dataclass tipni <b>tekshirmaydi</b>: ism — son, kurs — matn bo'lib ketdi. Buni keyingi darsdagi Pydantic hal qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Talaba(ism='Ali', kurs=1, fanlar=['Python'])\nTalaba(ism='Vali', kurs=3, fanlar=[])\nTrue Talaba(ism=5, kurs='uch', fanlar=[])</pre></details>\n<table><thead><tr><th>FastAPI'da klass-tip</th><th>Qayerda</th></tr></thead><tbody><tr><td>Pydantic model</td><td>So'rov tanasi va javob (6-mavzu)</td></tr><tr><td><code>Request</code></td><td>So'rovning o'zi (65-mavzu)</td></tr><tr><td>Bog'liqlik klassi</td><td><code>Depends(Klass)</code> (31-mavzu)</td></tr><tr><td><code>UploadFile</code></td><td>Yuklangan fayl (24-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.6\"><div class=\"card\"><b>🧪 Simulyator — class yoki nusxa?</b> Funksiyaga beramiz: <select id=\"ty4_v\" onchange=\"tpD()\"><option value=\"0\">Person(\"Ali\")</option><option value=\"1\">Person  (classning o'zi)</option><option value=\"2\">\"Ali\"  (oddiy matn)</option></select>\n<pre id=\"ty4_o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>x: Klass</code> — shu klassning obyekti kutiladi.</li><li><code>@dataclass</code> ko'rsatmalardan <code>__init__</code> yasaydi, lekin tekshirmaydi.</li><li>Ro'yxat uchun <code>field(default_factory=list)</code>.</li><li>Keyingi dars: tekshiruvchi Pydantic.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Ma'lumot klassi yasovchi dekorator?"
+  },
+  {
+   "q": "Dataclass'da bo'sh ro'yxat: <code>field(____=list)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>odam: Odam</code> ga nima beriladi?",
+   "options": [
+    "Istalgan narsa",
+    "Odam klassi",
+    "Odam(...) obyekti",
+    "Odam so'zi"
+   ]
+  },
+  {
+   "q": "<code>@dataclass</code> nimani o'qiydi?",
+   "options": [
+    "Izohlarni",
+    "Tip ko'rsatmalarini",
+    "Bazani",
+    "Faylni"
+   ]
+  },
+  {
+   "q": "Dataclass tipni tekshiradimi?",
+   "options": [
+    "Faqat str",
+    "Faqat int",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>fanlar: list[str] = []</code> dataclass'da?",
+   "options": [
+    "Ishlaydi",
+    "None bo'ladi",
+    "Umumiy ro'yxat",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>Talaba(\"Ali\") == Talaba(\"Ali\")</code>?",
+   "options": [
+    "False",
+    "Xato",
+    "None",
+    "True"
+   ]
+  }
+ ]
+}

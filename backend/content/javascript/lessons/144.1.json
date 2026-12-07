@@ -1,0 +1,65 @@
+{
+ "id": "144.1",
+ "topic": 144,
+ "title": "Qidiruv",
+ "html": "<p>Eng ko'p uchraydigan vazifa: yozganda serverdan qidirish. Yangi boshlovchi faqat \"tayyor\" holatini yozadi. Aslida holatlar <b>beshta</b>:</p>\n<table><thead><tr><th>Holat</th><th>Ekranda</th></tr></thead><tbody><tr><td>bo'sh</td><td>Hech narsa</td></tr><tr><td>yuklanmoqda</td><td>\"Qidirilmoqda…\"</td></tr><tr><td>tayyor</td><td>Ro'yxat va soni</td></tr><tr><td>topilmadi</td><td>Xabar</td></tr><tr><td>xato</td><td>Xabar + \"Qayta urinish\"</td></tr></tbody></table>\n<p class=\"ex-title\">📄 qidiruv.mjs</p><pre class=\"out\">export class ApiXato extends Error {\n  constructor(holat) {\n    super(\"server \" + holat);\n    this.holat = holat;\n  }\n}\n\nexport function tinchigach(f, ms) {\n  let t;\n  return (...a) =&gt; {\n    clearTimeout(t);\n    t = setTimeout(() =&gt; f(...a), ms);\n  };\n}\n\nexport function qidiruv(ildiz, { ol, kutish = 300 }) {\n  const $ = (s) =&gt; ildiz.querySelector(s);\n  const kesh = new Map();\n  let oldingi;\n\n  function holat(nom, malumot) {\n    ildiz.dataset.holat = nom;\n    $(\"[role=status]\").textContent = { bosh: \"\", yuklanmoqda: \"Qidirilmoqda…\", topilmadi: \"Hech narsa topilmadi\", xato: \"Xatolik. Qayta urinib ko'ring\", tayyor: `${malumot?.length} ta topildi` }[nom];\n    $(\"ul\").replaceChildren(\n      ...(nom === \"tayyor\" ? malumot : []).map((k) =&gt; {\n        const li = document.createElement(\"li\");\n        li.textContent = `${k.nom} — ${k.muallif}`;\n        return li;\n      }),\n    );\n    $(\"[data-qayta]\").hidden = nom !== \"xato\";\n  }\n\n  async function qidir(soz) {\n    oldingi?.abort();\n    soz = soz.trim().toLowerCase();\n    if (soz.length &lt; 2) return holat(\"bosh\");\n    if (kesh.has(soz)) return holat(\"tayyor\", kesh.get(soz));\n    const b = (oldingi = new AbortController());\n    holat(\"yuklanmoqda\");\n    try {\n      const natija = await ol(soz, b.signal);\n      kesh.set(soz, natija);\n      holat(natija.length ? \"tayyor\" : \"topilmadi\", natija);\n    } catch (x) {\n      if (b.signal.aborted) return;\n      holat(\"xato\");\n    }\n  }\n\n  const maydon = $(\"input\");\n  const sekin = tinchigach(qidir, kutish);\n  maydon.addEventListener(\"input\", () =&gt; {\n    oldingi?.abort();\n    sekin(maydon.value);\n  });\n  $(\"[data-qayta]\").addEventListener(\"click\", () =&gt; qidir(maydon.value));\n  holat(\"bosh\");\n}</pre>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;main&gt;\n  &lt;label&gt;Kitob &lt;input type=\"search\" autocomplete=\"off\"&gt;&lt;/label&gt;\n  &lt;p role=\"status\"&gt;&lt;/p&gt;\n  &lt;button data-qayta hidden&gt;Qayta urinish&lt;/button&gt;\n  &lt;ul&gt;&lt;/ul&gt;\n&lt;/main&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { qidiruv, ApiXato } <span class=\"k\">from</span> <span class=\"s\">\"./qidiruv.mjs\"</span>;\n\n<span class=\"k\">const</span> baza = [\n  { nom: <span class=\"s\">\"O'tkan kunlar\"</span>, muallif: <span class=\"s\">\"Qodiriy\"</span> },\n  { nom: <span class=\"s\">\"Mehrobdan chayon\"</span>, muallif: <span class=\"s\">\"Qodiriy\"</span> },\n  { nom: <span class=\"s\">\"Sarob\"</span>, muallif: <span class=\"s\">\"Qahhor\"</span> },\n];\n<span class=\"k\">const</span> sorovlar = [];\n<span class=\"k\">let</span> buzuq = <span class=\"k\">false</span>;\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> ol(soz, signal) {\n  sorovlar.push(soz);\n  <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n    <span class=\"k\">const</span> t = <span class=\"t\">setTimeout</span>(hal, soz === <span class=\"s\">\"qo\"</span> ? 200 : 20);\n    signal.addEventListener(<span class=\"s\">\"abort\"</span>, () =&gt; (<span class=\"t\">clearTimeout</span>(t), rad(signal.reason)));\n  });\n  <span class=\"k\">if</span> (buzuq) <span class=\"k\">throw</span> <span class=\"k\">new</span> ApiXato(503);\n  <span class=\"k\">return</span> baza.filter((k) =&gt; (k.nom + k.muallif).toLowerCase().includes(soz));\n}\n\n<span class=\"k\">const</span> ildiz = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"main\"</span>);\nqidiruv(ildiz, { ol, kutish: 30 });\n<span class=\"k\">const</span> maydon = ildiz.querySelector(<span class=\"s\">\"input\"</span>);\n<span class=\"k\">const</span> kut = (ms) =&gt; <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(r, ms));\n<span class=\"k\">const</span> korsat = () =&gt; <span class=\"t\">console</span>.log(ildiz.dataset.holat, <span class=\"s\">\"|\"</span>, ildiz.querySelector(<span class=\"s\">\"[role=status]\"</span>).textContent, <span class=\"s\">\"|\"</span>, [...ildiz.querySelectorAll(<span class=\"s\">\"li\"</span>)].map((l) =&gt; l.textContent));\n<span class=\"k\">async</span> <span class=\"k\">function</span> yoz(s, ms = 120) {\n  maydon.value = s;\n  maydon.dispatchEvent(<span class=\"k\">new</span> <span class=\"t\">Event</span>(<span class=\"s\">\"input\"</span>));\n  <span class=\"k\">await</span> kut(ms);\n}\n\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"s\"</span>, 0);\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"sa\"</span>, 0);\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"sar\"</span>);\nkorsat();\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"qo\"</span>, 60);\n<span class=\"t\">console</span>.log(ildiz.dataset.holat);\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"qah\"</span>);\nkorsat();\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"zzz\"</span>);\nkorsat();\nbuzuq = <span class=\"k\">true</span>;\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"meh\"</span>);\nkorsat();\nbuzuq = <span class=\"k\">false</span>;\nildiz.querySelector(<span class=\"s\">\"[data-qayta]\"</span>).click();\n<span class=\"k\">await</span> kut(120);\nkorsat();\n<span class=\"k\">await</span> yoz(<span class=\"s\">\"sar\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"so'rovlar:\"</span>, sorovlar);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">async</span> <span class=\"k\">function</span> ol(soz, signal) {</code></td><td><code>ol</code> tashqaridan beriladi: bu yerda soxta server, saytda <code>fetch(url, { signal })</code>.</td></tr><tr><td>32</td><td><code><span class=\"k\">await</span> yoz(<span class=\"s\">\"s\"</span>, 0);</code></td><td>Uch harf tez yozildi — so'rov <b>bitta</b> (debounce).</td></tr><tr><td>36</td><td><code><span class=\"k\">await</span> yoz(<span class=\"s\">\"qo\"</span>, 60);</code></td><td>\"qo\" sekin so'rov: javobi kelmasidan \"qah\" yozildi — eskisi bekor, ekranni bosib ketmadi.</td></tr><tr><td>46</td><td><code>ildiz.querySelector(<span class=\"s\">\"[data-qayta]\"</span>).click();</code></td><td>Xatodan keyin \"Qayta urinish\".</td></tr><tr><td>49</td><td><code><span class=\"k\">await</span> yoz(<span class=\"s\">\"sar\"</span>);</code></td><td>\"sar\" ikkinchi marta — keshdan: ro'yxatda yangi so'rov yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tayyor | 1 ta topildi | [\"Sarob — Qahhor\"]\nyuklanmoqda\ntayyor | 1 ta topildi | [\"Sarob — Qahhor\"]\ntopilmadi | Hech narsa topilmadi | []\nxato | Xatolik. Qayta urinib ko'ring | []\ntayyor | 1 ta topildi | [\"Mehrobdan chayon — Qodiriy\"]\nso'rovlar: [\"sar\", \"qo\", \"qah\", \"zzz\", \"meh\", \"meh\"]</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Keshda muddat yo'q — sahifa ochiq turgan vaqtda ma'lumot eskirishi mumkin. Haqiqiy loyihada muddat va hajm chegarasi qo'shing (yoki React'da TanStack Query).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Besh holatni ham yozing.</li><li>Debounce + abort + kesh birga.</li><li>Manba (<code>ol</code>) — parametr, testda soxta.</li><li>Xatoda qayta urinish tugmasi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Yozish tinchigach so'rash usuli?"
+  },
+  {
+   "q": "Eski so'rovni to'xtatuvchi klass?"
+  },
+  {
+   "q": "Natijalarni eslab qolish uchun ishlatgan tuzilmamiz?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Holatlar nechta?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "q": "Sekin eski javob?",
+   "options": [
+    "Kutiladi",
+    "Ko'rsatiladi",
+    "Xato",
+    "Bekor qilinadi"
+   ]
+  },
+  {
+   "q": "Kesh kamchiligi?",
+   "options": [
+    "Sekin",
+    "Yo'q",
+    "Eskirishi mumkin",
+    "Xavfli"
+   ]
+  },
+  {
+   "q": "<code>role=status</code>?",
+   "options": [
+    "Ekran o'quvchi o'qiydi",
+    "Forma",
+    "Rang",
+    "CSS"
+   ]
+  },
+  {
+   "q": "Nega <code>ol</code> parametr?",
+   "options": [
+    "Tez",
+    "Majburiy",
+    "Testda soxta server",
+    "Qisqa"
+   ]
+  }
+ ]
+}

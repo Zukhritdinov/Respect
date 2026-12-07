@@ -1,0 +1,62 @@
+{
+ "id": "31.1",
+ "topic": 31,
+ "title": "Lug'at o'rniga obyekt: klass bog'liqlik",
+ "html": "<p>30-mavzudagi <code>sahifalash</code> lug'at qaytardi. Lug'atning kamchiligi: muharrir <code>p[\"limit\"]</code> da kalit nomini bilmaydi, xato yozsangiz (<code>p[\"limt\"]</code>) faqat ishga tushganda <code>KeyError</code> chiqadi. FastAPI uchun bog'liqlik funksiya bo'lishi shart emas — <b>chaqirsa bo'ladigan</b> har qanday narsa yetarli. Klass ham chaqiriladi: <code>Sahifa(...)</code> yangi obyekt yaratadi. Demak klassni ham <code>Depends</code> ga berish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Query\n\napp = FastAPI()\n\nKITOBLAR = [<span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"O'tkan kunlar\"</span>, <span class=\"s\">\"Mehrobdan chayon\"</span>, <span class=\"s\">\"Kecha va kunduz\"</span>, <span class=\"s\">\"Ufq\"</span>]\n\n\n<span class=\"k\">class</span> Sahifa:\n    <span class=\"k\">def</span> __init__(self, skip: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=50)] = 2):\n        self.skip = skip\n        self.limit = limit\n\n    <span class=\"k\">def</span> kes(self, royxat: <span class=\"t\">list</span>) -&gt; <span class=\"t\">list</span>:\n        <span class=\"k\">return</span> royxat[self.skip : self.skip + self.limit]\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(sahifa: Annotated[Sahifa, Depends(Sahifa)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: <span class=\"t\">len</span>(KITOBLAR), <span class=\"s\">\"skip\"</span>: sahifa.skip, <span class=\"s\">\"natija\"</span>: sahifa.kes(KITOBLAR)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">def</span> __init__(self, skip: <span class=\"t\">int</span> = 0, limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=50)] = 2):</code></td><td>FastAPI klassning <code>__init__</code> parametrlarini o'qiydi — xuddi funksiya bog'liqligidagidek: query, standart qiymatlar, <code>Query()</code> qoidalari.</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> kes(self, royxat: <span class=\"t\">list</span>) -&gt; <span class=\"t\">list</span>:</code></td><td>Obyektning foydasi: ma'lumot bilan birga <b>metodlar</b> ham keladi. Kesish mantiqi endi har endpoint'da takrorlanmaydi.</td></tr><tr><td>20</td><td><code><span class=\"k\">def</span> kitoblar(sahifa: Annotated[Sahifa, Depends(Sahifa)]):</code></td><td>FastAPI <code>Sahifa(skip=..., limit=...)</code> ni chaqiradi va tayyor obyektni <code>sahifa</code> ga beradi.</td></tr><tr><td>21</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"jami\"</span>: <span class=\"t\">len</span>(KITOBLAR), <span class=\"s\">\"skip\"</span>: sahifa.skip, <span class=\"s\">\"natija\"</span>: sahifa.kes(KITOBLAR)}</code></td><td><code>sahifa.skip</code> — muharrir atribut nomlarini biladi, avtokomplit ishlaydi va xato nomni darhol ko'rsatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n{\"jami\": 5, \"skip\": 0, \"natija\": [\"Sarob\", \"O'tkan kunlar\"]}\n\n→ GET /kitoblar?skip=2&amp;limit=3\n← 200\n{\"jami\": 5, \"skip\": 2, \"natija\": [\"Mehrobdan chayon\", \"Kecha va kunduz\", \"Ufq\"]}\n\n→ GET /kitoblar?limit=0\n← 422\n{\"detail\": [{\"type\": \"greater_than_equal\", \"loc\": [\"query\", \"limit\"], \"msg\": \"Input should be greater than or equal to 1\", \"input\": \"0\", \"ctx\": {\"ge\": 1}}]}</pre></details>\n<p><code>Annotated[Sahifa, Depends(Sahifa)]</code> da klass nomi ikki marta yozildi: birinchisi — <b>tur</b> (muharrir va o'quvchi uchun), ikkinchisi — FastAPI chaqiradigan <b>narsa</b>. Bu takrorlanish uchun qisqartma bor: <code>Depends()</code> ichi bo'sh qolsa, FastAPI turdagi klassni o'zi oladi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Filtr:\n    <span class=\"k\">def</span> __init__(self, q: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>, faqat_mavjud: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n        self.q = q\n        self.faqat_mavjud = faqat_mavjud\n\n\n@app.get(<span class=\"s\">\"/qidiruv\"</span>)\n<span class=\"k\">def</span> qidiruv(f: Annotated[Filtr, Depends()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"q\"</span>: f.q, <span class=\"s\">\"faqat_mavjud\"</span>: f.faqat_mavjud}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">def</span> qidiruv(f: Annotated[Filtr, Depends()]):</code></td><td><code>Depends()</code> bo'sh — FastAPI <code>Annotated</code> dagi tur <code>Filtr</code> ni bog'liqlik sifatida ishlatadi. Bu qisqartma faqat klasslar uchun ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /qidiruv?q=roman&amp;faqat_mavjud=true\n← 200\n{\"q\": \"roman\", \"faqat_mavjud\": true}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Shunga o'xshash vazifani 9-mavzudagi <b>query modeli</b> (<code>Annotated[Model, Query()]</code>) ham bajaradi. Farqi: Pydantic modeli faqat ma'lumot va tekshiruv uchun, klass bog'liqlik esa metodlar va ichki holatga ega bo'la oladi hamda boshqa bog'liqliklarga tayanishi mumkin (32-mavzu).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"31.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>fake_items_db = [Foo, Bar, Baz]</code> — <code>skip</code> va <code>limit</code> bilan o'ynang\nq=<input id=\"d3q\" style=\"width:70px\" oninput=\"dp3()\"> skip=<input id=\"d3s\" type=\"range\" min=\"0\" max=\"4\" value=\"0\" oninput=\"dp3()\"> <b id=\"d3sl\">0</b> limit=<input id=\"d3l\" type=\"range\" min=\"1\" max=\"4\" value=\"2\" oninput=\"dp3()\"> <b id=\"d3ll\">2</b>\n<div id=\"d3v\" style=\"font-size:22px;margin:8px 0;letter-spacing:4px\"></div><pre id=\"d3o\" style=\"min-height:100px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Depends</code> istalgan chaqiriladigan obyektni oladi — klassni ham.</li><li>Klassning <code>__init__</code> parametrlari so'rovdan o'qiladi va tekshiriladi.</li><li>Natija — obyekt: avtokomplit, metodlar.</li><li><code>Annotated[Klass, Depends()]</code> — klass nomini takrorlamaslik uchun qisqartma.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Klass bog'liqlikda FastAPI klassning qaysi metodi parametrlarini o'qiydi?"
+  },
+  {
+   "q": "<code>Annotated[Filtr, Depends(Filtr)]</code> ning qisqa shakli? (<code>Annotated[Filtr, ...]</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik bo'lishi uchun nima yetarli?",
+   "options": [
+    "Faqat async funksiya",
+    "Faqat funksiya",
+    "Chaqirib bo'ladigan obyekt (callable)",
+    "Pydantic modeli"
+   ]
+  },
+  {
+   "q": "Klass bog'liqlikning lug'atdan afzalligi?",
+   "options": [
+    "Xavfsizlik",
+    "Avtokomplit va metodlar",
+    "Kamroq kod",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "<code>Depends()</code> (bo'sh) qachon ishlaydi?",
+   "options": [
+    "Hech qachon",
+    "Tur klass bo'lganda",
+    "Har doim",
+    "Faqat funksiya bilan"
+   ]
+  },
+  {
+   "q": "<code>?limit=0</code> va <code>Query(ge=1)</code> klass <code>__init__</code> da?",
+   "options": [
+    "422",
+    "500",
+    "200",
+    "limit=1"
+   ]
+  },
+  {
+   "q": "<code>Annotated[Sahifa, Depends(Sahifa)]</code> dagi birinchi <code>Sahifa</code>?",
+   "options": [
+    "Tur (muharrir uchun)",
+    "Ortiqcha",
+    "Chaqiriladigan narsa",
+    "Xato"
+   ]
+  }
+ ]
+}

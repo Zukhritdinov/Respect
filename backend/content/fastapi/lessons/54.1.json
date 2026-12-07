@@ -1,0 +1,62 @@
+{
+ "id": "54.1",
+ "topic": 54,
+ "title": "operationId: endpoint'ning hujjatdagi noyob nomi",
+ "html": "<p>OpenAPI sxemasida har bir endpoint <code>operationId</code> — noyob nomga ega. Uni odam kam ko'radi, lekin <b>kod generatorlari</b> (frontend uchun TypeScript mijoz yasaydigan vositalar, 81-mavzu) funksiya nomini aynan shundan oladi. FastAPI uni o'zi yasaydi — va natija unchalik chiroyli emas:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\nkitoblar = APIRouter(prefix=<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>])\n\n\n@kitoblar.get(<span class=\"s\">\"/{kid}\"</span>)\n<span class=\"k\">def</span> kitob_olish(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid}\n\n\n@app.get(<span class=\"s\">\"/salomatlik\"</span>, operation_id=<span class=\"s\">\"salomatlikni_tekshirish\"</span>)\n<span class=\"k\">def</span> salomatlik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ok\"</span>}\n\n\napp.include_router(kitoblar)\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>].items():\n    <span class=\"t\">print</span>(yol, <span class=\"s\">\"-&gt;\"</span>, metodlar[<span class=\"s\">\"get\"</span>][<span class=\"s\">\"operationId\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kitob_olish(kid: <span class=\"t\">int</span>):</code></td><td>Standart <code>operationId</code> funksiya nomi + yo'l + metoddan yasaladi — uzun va takrorlanuvchi bo'ladi.</td></tr><tr><td>13</td><td><code>@app.get(<span class=\"s\">\"/salomatlik\"</span>, operation_id=<span class=\"s\">\"salomatlikni_tekshirish\"</span>)</code></td><td><code>operation_id=...</code> — nomni qo'lda berish. U butun ilovada noyob bo'lishi shart.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/salomatlik -&gt; salomatlikni_tekshirish\n/kitoblar/{kid} -&gt; kitob_olish_kitoblar__kid__get</pre></details>\n<p>Har bir endpoint'ga qo'lda nom yozish o'rniga, butun ilova uchun <b>nom yasash qoidasini</b> berish mumkin. Ko'p tarqalgan qoida — <code>teg-funksiya_nomi</code>:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI\n<span class=\"k\">from</span> fastapi.routing <span class=\"k\">import</span> APIRoute\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">def</span> noyob_nom(route: APIRoute) -&gt; <span class=\"t\">str</span>:\n    teg = route.tags[0] <span class=\"k\">if</span> route.tags <span class=\"k\">else</span> <span class=\"s\">\"umumiy\"</span>\n    <span class=\"k\">return</span> <span class=\"s\">f\"{teg}-{route.name}\"</span>\n\n\napp = FastAPI(generate_unique_id_function=noyob_nom)\nkitoblar = APIRouter(prefix=<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>])\n\n\n@kitoblar.get(<span class=\"s\">\"/{kid}\"</span>)\n<span class=\"k\">def</span> olish(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {}\n\n\n@kitoblar.post(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> yaratish():\n    <span class=\"k\">return</span> {}\n\n\n@app.get(<span class=\"s\">\"/salomatlik\"</span>)\n<span class=\"k\">def</span> salomatlik():\n    <span class=\"k\">return</span> {}\n\n\napp.include_router(kitoblar)\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>].items():\n    <span class=\"k\">for</span> metod, op <span class=\"k\">in</span> metodlar.items():\n        <span class=\"t\">print</span>(metod.upper(), yol, <span class=\"s\">\"-&gt;\"</span>, op[<span class=\"s\">\"operationId\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">def</span> noyob_nom(route: APIRoute) -&gt; <span class=\"t\">str</span>:</code></td><td>Qoida funksiyasi <code>APIRoute</code> obyektini oladi: unda <code>name</code> (funksiya nomi), <code>tags</code>, <code>path</code>, <code>methods</code> bor.</td></tr><tr><td>11</td><td><code>app = FastAPI(generate_unique_id_function=noyob_nom)</code></td><td><code>generate_unique_id_function</code> — butun ilova uchun. <code>APIRouter</code> yoki alohida endpoint'ga ham berish mumkin.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> olish(kid: <span class=\"t\">int</span>):</code></td><td>Endi funksiya nomlari qisqa (<code>olish</code>, <code>yaratish</code>) bo'lsa ham, <code>operationId</code> teg bilan noyob bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">GET /salomatlik -&gt; umumiy-salomatlik\nGET /kitoblar/{kid} -&gt; kitoblar-olish\nPOST /kitoblar/ -&gt; kitoblar-yaratish</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"54.1\"><div class=\"card\"><b>🧪 Simulyator 1 — operationId qanday hosil bo'ladi?</b> funksiya <input id=\"op_n\" value=\"read_items\" size=\"14\" oninput=\"opA()\"> yo'l <input id=\"op_p\" value=\"/items/\" size=\"12\" oninput=\"opA()\"> metod <select id=\"op_m\" onchange=\"opA()\"><option>get</option><option>post</option><option>put</option><option>delete</option></select>\n<label><input type=\"checkbox\" id=\"op_d\" onchange=\"opA()\"> ikkinchi endpoint ham shu nomda (boshqa faylda)</label>\n<pre id=\"op_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>operationId</code> — endpoint'ning OpenAPI'dagi noyob nomi; kod generatorlari uchun muhim.</li><li><code>operation_id=\"...\"</code> — bitta endpoint uchun qo'lda.</li><li><code>generate_unique_id_function=f</code> — butun ilova (yoki router) uchun qoida.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Endpoint'ning OpenAPI'dagi noyob nomi qanday ataladi?"
+  },
+  {
+   "q": "Butun ilova uchun operationId qoidasini beruvchi <code>FastAPI(...)</code> parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "operationId kimga kerak?",
+   "options": [
+    "Faqat brauzerga",
+    "Kod generatorlariga (mijoz SDK)",
+    "Bazaga",
+    "Middleware'ga"
+   ]
+  },
+  {
+   "q": "operationId noyob bo'lishi shartmi?",
+   "options": [
+    "Faqat GET larda",
+    "Faqat router ichida",
+    "Ha, butun ilovada",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Qoida funksiyasi nima oladi?",
+   "options": [
+    "APIRoute obyektini",
+    "Model",
+    "Request",
+    "Response"
+   ]
+  },
+  {
+   "q": "<code>route.name</code> nima?",
+   "options": [
+    "Metod",
+    "Endpoint funksiyasining nomi",
+    "URL",
+    "Teg"
+   ]
+  },
+  {
+   "q": "Standart operationId qanday?",
+   "options": [
+    "Tasodifiy",
+    "Funksiya nomi + yo'l + metod",
+    "Faqat funksiya nomi",
+    "Teg nomi"
+   ]
+  }
+ ]
+}

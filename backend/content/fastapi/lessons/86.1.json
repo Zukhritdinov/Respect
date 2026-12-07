@@ -1,0 +1,62 @@
+{
+ "id": "86.1",
+ "topic": 86,
+ "title": "Sozlash, ishga tushirish va avtokomplit",
+ "html": "<p>Muharrirning yarmi — to'g'ri sozlashda. Ko'p \"kod ishlamayapti\" muammolari aslida ikki narsadan: noto'g'ri <b>Python muhiti</b> yoki noto'g'ri <b>ishchi papka</b> (working directory). Ikkalasini kod bilan tekshirish oson:</p>\n<p class=\"ex-title\">📄 app/main.py</p><pre class=\"\">app = <span class=\"k\">None</span></pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> sys\n<span class=\"k\">from</span> importlib.util <span class=\"k\">import</span> find_spec\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n\n<span class=\"k\">def</span> tekshir() -&gt; <span class=\"t\">dict</span>:\n    <span class=\"k\">return</span> {\n        <span class=\"s\">\"virtual_muhit\"</span>: sys.prefix != sys.base_prefix,\n        <span class=\"s\">\"fastapi_bor\"</span>: find_spec(<span class=\"s\">\"fastapi\"</span>) <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>,\n        <span class=\"s\">\"main_py_korinadi\"</span>: Path(<span class=\"s\">\"app/main.py\"</span>).exists(),\n    }\n\n\n<span class=\"t\">print</span>(tekshir())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"s\">\"virtual_muhit\"</span>: sys.prefix != sys.base_prefix,</code></td><td><code>True</code> — virtual muhitdasiz. <code>False</code> bo'lsa, muharrir umumiy Python'ni tanlagan: paketlar topilmaydi.</td></tr><tr><td>9</td><td><code><span class=\"s\">\"fastapi_bor\"</span>: find_spec(<span class=\"s\">\"fastapi\"</span>) <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>,</code></td><td><code>fastapi</code> shu muhitda o'rnatilganmi. <code>False</code> — <code>No module named 'fastapi'</code> xatosining sababi.</td></tr><tr><td>10</td><td><code><span class=\"s\">\"main_py_korinadi\"</span>: Path(<span class=\"s\">\"app/main.py\"</span>).exists(),</code></td><td>Ishchi papka to'g'rimi. <code>False</code> — <code>No module named 'app'</code> xatosining sababi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'virtual_muhit': True, 'fastapi_bor': True, 'main_py_korinadi': True}</pre></details>\n<h3>PyCharm</h3>\n<ol><li><b>File → Open</b> — <code>app</code> papkasini <b>o'z ichiga olgan</b> papkani oching (masalan, <code>backend</code>).</li><li><b>Settings → Python → Interpreter</b> — loyihaning <code>.venv\\Scripts\\python.exe</code> faylini tanlang.</li><li><b>Run → Edit Configurations → + → Python</b>: <code>script</code> o'rniga <code>module</code> ni tanlab, <code>uvicorn</code> yozing; parametrlar: <code>app.main:app --reload --port 8000</code>; ishchi papka — loyiha papkasi.</li><li>▶ (Shift+F10) — ishga tushirish, 🐞 (Shift+F9) — debug.</li></ol>\n<h3>VS Code</h3>\n<ol><li>Loyiha papkasini oching, <b>Python</b> kengaytmasini o'rnating.</li><li><code>Ctrl+Shift+P</code> → <b>Python: Select Interpreter</b> → <code>.venv</code>.</li><li><b>Run and Debug → create a launch.json → Python Debugger → FastAPI</b> — sozlama avtomatik yaratiladi; F5 — debug.</li><li>Rasmiy <b>FastAPI</b> kengaytmasi (FastAPI Labs) barcha endpoint'larni daraxt ko'rinishida ko'rsatadi va yo'l bo'yicha qidiradi.</li></ol>\n<div class=\"tip\"><b>📌 Eslatma:</b> Menyu nomlari muharrir versiyasiga qarab biroz farq qilishi mumkin. Debug paytida to'xtash nuqtasi ishlamasa, <code>--reload</code> ni olib tashlang: u serverni alohida jarayonda ochadi va muharrir har doim ham unga ulana olmaydi.</div>\n<h3>Nega FastAPI'da avtokomplit yaxshi ishlaydi?</h3>\n<p>Muharrir kodni ishga tushirmaydi — u <b>tur izohlarini</b> o'qiydi. <code>dict</code> qaytarsangiz, u ichida nima borligini bilmaydi; model qaytarsangiz, har maydonni biladi. Xato nom yozilganda farq:</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n\n\n<span class=\"k\">def</span> chegirma_lugat(k: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">float</span>:\n    <span class=\"k\">return</span> k[<span class=\"s\">\"narhx\"</span>] * 0.9\n\n\n<span class=\"k\">def</span> chegirma_model(k: Kitob) -&gt; <span class=\"t\">float</span>:\n    <span class=\"k\">return</span> k.narhx * 0.9\n\n\n<span class=\"k\">for</span> f, qiymat <span class=\"k\">in</span> [(chegirma_lugat, {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"narx\"</span>: 70000}), (chegirma_model, Kitob(nom=<span class=\"s\">\"Sarob\"</span>, narx=70000))]:\n    <span class=\"k\">try</span>:\n        f(qiymat)\n    <span class=\"k\">except</span> (<span class=\"t\">KeyError</span>, <span class=\"t\">AttributeError</span>) <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(f.<span class=\"t\">__name__</span>, <span class=\"s\">\"-&gt;\"</span>, <span class=\"t\">type</span>(e).<span class=\"t\">__name__</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">return</span> k[<span class=\"s\">\"narhx\"</span>] * 0.9</code></td><td>Xato kalit. Muharrir jim turadi — lug'at kalitlarini bilmaydi; xato faqat ishga tushganda.</td></tr><tr><td>14</td><td><code><span class=\"k\">return</span> k.narhx * 0.9</code></td><td>Xato atribut. Muharrir <b>yozayotganingizdayoq</b> tagiga chizadi: <code>Kitob</code> da <code>narhx</code> yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">chegirma_lugat -&gt; KeyError\nchegirma_model -&gt; AttributeError</pre></details>\n<table><thead><tr><th>Xato xabari</th><th>Sabab</th><th>Yechim</th></tr></thead><tbody><tr><td><code>No module named 'fastapi'</code></td><td>Boshqa Python muhiti tanlangan</td><td>Interpreter sifatida <code>.venv</code> ni tanlash</td></tr><tr><td><code>No module named 'app'</code></td><td>Ishchi papka noto'g'ri</td><td>Working directory = <code>app</code> ning ota papkasi</td></tr><tr><td><code>attempted relative import...</code></td><td>Fayl <code>python app/main.py</code> bilan ishga tushirilgan</td><td>Modul sifatida: <code>uvicorn app.main:app</code></td></tr><tr><td><code>[Errno 10048]</code> / <code>address already in use</code></td><td>Port band</td><td>Eski serverni to'xtatish yoki boshqa port</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"86.1\"><div class=\"card\"><b>🧪 Simulyator — Route Search.</b> Qidirish: <input id=\"ed_q\" value=\"items\" oninput=\"edA()\">\n<pre id=\"ed_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ikki narsani tekshiring: Python muhiti va ishchi papka.</li><li>PyCharm: module <code>uvicorn</code>, parametr <code>app.main:app --reload</code>.</li><li>VS Code: interpreter <code>.venv</code>, F5 bilan debug.</li><li>Tur izohlari va modellar — avtokomplit va erta xato.</li><li>Keyingi bo'lim: ilovani serverga joylashtirish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>No module named 'app'</code> xatosida PyCharm'ning qaysi maydoni noto'g'ri? (ingliz tilida)"
+  },
+  {
+   "q": "PyCharm'da script o'rniga module tanlanganda qaysi modul yoziladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>No module named 'fastapi'</code> sababi?",
+   "options": [
+    "Boshqa Python muhiti tanlangan",
+    "CORS",
+    "Port band",
+    "Ishchi papka"
+   ]
+  },
+  {
+   "q": "<code>No module named 'app'</code> sababi?",
+   "options": [
+    "fastapi yo'q",
+    "JWT",
+    "Port band",
+    "Ishchi papka noto'g'ri"
+   ]
+  },
+  {
+   "q": "Muharrir avtokomplitni nimadan oladi?",
+   "options": [
+    "Kodni ishga tushirib",
+    "Tur izohlaridan",
+    "Log'dan",
+    "Bazadan"
+   ]
+  },
+  {
+   "q": "Lug'at o'rniga model foydasi (muharrirda)?",
+   "options": [
+    "Kam xotira",
+    "Xato nom yozayotgandayoq ko'rinadi",
+    "Tezroq ishlaydi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Port band xatosida?",
+   "options": [
+    "Bazani o'chirish",
+    "CORS yoqish",
+    "Eski serverni to'xtatish yoki boshqa port",
+    "Python'ni qayta o'rnatish"
+   ]
+  }
+ ]
+}

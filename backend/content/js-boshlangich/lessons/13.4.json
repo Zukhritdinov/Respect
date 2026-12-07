@@ -1,0 +1,56 @@
+{
+ "id": "13.4",
+ "topic": 13,
+ "title": "Dumaloq qavslar",
+ "html": "<div class=\"theory\"><p>Qavslar funksiyani Function Expression'ga aylantiradi. Ikki yozuv ham ishlaydi: <code>(function(){})()</code> va <code>(function(){}())</code>. Qavslar o'rniga <code>!</code>, <code>+</code> ham ishlatiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Turli yozuvlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">(<span class=\"k\">function</span>() { console.log(<span class=\"n\">1</span>); })();\n(<span class=\"k\">function</span>() { console.log(<span class=\"n\">2</span>); }());\n!<span class=\"k\">function</span>() { console.log(<span class=\"n\">3</span>); }();\n+<span class=\"k\">function</span>() { console.log(<span class=\"n\">4</span>); }();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;(function() { console.log(1); })();\\n(function() { console.log(2); }());\\n!function() { console.log(3); }();\\n+function() { console.log(4); }();&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod SyntaxError beradi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n}();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function() {\\n  console.log(&#x27;!&#x27;);\\n}();&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n})();            <span class=\"c\">// qavslar Expression yasaydi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;(function() {\\n  console.log(&#x27;!&#x27;);\\n})();            // qavslar Expression yasaydi&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Qavslar funksiyani nimaga aylantiradi?",
+   "options": [
+    "Declaration'ga",
+    "Function Expression'ga",
+    "Obyektga",
+    "Satrga"
+   ]
+  },
+  {
+   "q": "<code>(function(){})()</code> va <code>(function(){}())</code> farqi?",
+   "options": [
+    "Faqat birinchisi",
+    "Faqat ikkinchisi",
+    "Ikkalasi xato",
+    "Ikkalasi ishlaydi"
+   ]
+  },
+  {
+   "q": "Qavs o'rniga qaysi belgilar ishlatilishi mumkin?",
+   "options": [
+    "<code>{</code> va <code>}</code>",
+    "<code>!</code> va <code>+</code>",
+    "<code>;</code> va <code>,</code>",
+    "<code>#</code>"
+   ]
+  },
+  {
+   "q": "<code>function() { console.log('!'); }();</code> satr boshida nima beradi?",
+   "options": [
+    "SyntaxError",
+    "Hech narsa",
+    "<code>undefined</code>",
+    "<code>'!'</code>"
+   ]
+  },
+  {
+   "q": "<code>!function() { console.log(3); }();</code> nima chiqaradi?",
+   "options": [
+    "Xato",
+    "3",
+    "Hech narsa",
+    "<code>false</code>"
+   ]
+  }
+ ],
+ "source_n": 268
+}

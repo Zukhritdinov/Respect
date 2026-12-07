@@ -1,0 +1,56 @@
+{
+ "id": "1.50",
+ "topic": 1,
+ "title": "Mantiqiy tipni aylantirish",
+ "html": "<div class=\"theory\">\n<p>Matematik amallarda <code>true</code> <b>1</b> ga, <code>false</code> esa <b>0</b> ga aylanadi. Satr bilan <code>+</code> qilinganda ular <code>'true'</code>/<code>'false'</code> satrlariga aylanadi.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ishga tushirmasdan, har bir qatorda nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"k\">true</span> + <span class=\"n\">3</span>);                    <span class=\"c\">// 4    — true = 1</span>\nconsole.log(<span class=\"k\">true</span> + <span class=\"k\">true</span>);                 <span class=\"c\">// 2</span>\nconsole.log(<span class=\"k\">true</span> - <span class=\"k\">true</span>);                 <span class=\"c\">// 0</span>\nconsole.log(<span class=\"k\">true</span> + <span class=\"k\">false</span>);                <span class=\"c\">// 1</span>\nconsole.log(<span class=\"s\">'1'</span> + <span class=\"k\">true</span>);                  <span class=\"c\">// '1true' — satr bilan yopishadi</span>\nconsole.log(String(<span class=\"k\">true</span>) + <span class=\"n\">1</span>);            <span class=\"c\">// 'true1'</span>\nconsole.log(String(<span class=\"k\">true</span>) + Number(<span class=\"k\">true</span>)); <span class=\"c\">// 'true1'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(true + 3);                    // 4    — true = 1\\nconsole.log(true + true);                 // 2\\nconsole.log(true - true);                 // 0\\nconsole.log(true + false);                // 1\\nconsole.log(&#x27;1&#x27; + true);                  // &#x27;1true&#x27; — satr bilan yopishadi\\nconsole.log(String(true) + 1);            // &#x27;true1&#x27;\\nconsole.log(String(true) + Number(true)); // &#x27;true1&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>true + 3</code> natijasi?",
+   "options": [
+    "4",
+    "'true3'",
+    "3",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>true + true</code> natijasi?",
+   "options": [
+    "'truetrue'",
+    "1",
+    "true",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>true + false</code> natijasi?",
+   "options": [
+    "'truefalse'",
+    "NaN",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>'1' + true</code> natijasi?",
+   "options": [
+    "NaN",
+    "'1true'",
+    "'2'",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>false * 5</code> natijasi?",
+   "options": [
+    "NaN",
+    "5",
+    "'false5'",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 49
+}

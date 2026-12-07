@@ -1,0 +1,62 @@
+{
+ "id": "106.1",
+ "topic": 106,
+ "title": "Jadvallar va tashqi kalit",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kutubxona daftarida uch ro'yxat bor: mualliflar, kitoblar va \"kim nimani oldi\". Kitob qatorida muallifning <b>raqami</b> yoziladi, ismi emas — ism bir joyda turadi, tuzatish ham bir joyda bo'ladi.</div>\n<p>1-loyihada ma'lumot xotirada edi va server o'chsa yo'qolardi. Endi SQLite bazasi (42-mavzu). Jadvallar va ularning bog'lanishi:</p>\n<table><thead><tr><th>Jadval</th><th>Asosiy ustunlar</th><th>Bog'lanish</th></tr></thead><tbody><tr><td><code>author</code></td><td><code>name</code>, <code>born_year</code></td><td>—</td></tr><tr><td><code>book</code></td><td><code>title</code>, <code>copies_total</code>, <code>copies_available</code></td><td><code>author_id</code> → <code>author.id</code></td></tr><tr><td><code>loan</code></td><td><code>borrower</code>, <code>loaned_at</code>, <code>returned_at</code></td><td><code>book_id</code> → <code>book.id</code></td></tr></tbody></table>\n<p><code>author_id</code> — <b>tashqi kalit</b> (foreign key): \"bu raqamli muallif albatta bo'lishi kerak\". Lekin SQLite'da kutilmagan narsa bor — tekshiramiz:</p>\n<pre><span class=\"k\">from</span> sqlalchemy <span class=\"k\">import</span> event\n<span class=\"k\">from</span> sqlalchemy.exc <span class=\"k\">import</span> IntegrityError\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> Author(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    name: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    title: <span class=\"t\">str</span>\n    author_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"author.id\"</span>, index=<span class=\"k\">True</span>)\n\n\n<span class=\"k\">def</span> tashqi_kalitlarni_yoq(ulanish, _):\n    ulanish.execute(<span class=\"s\">\"PRAGMA foreign_keys = ON\"</span>)\n\n\n<span class=\"k\">for</span> yoqilgan <span class=\"k\">in</span> [<span class=\"k\">False</span>, <span class=\"k\">True</span>]:\n    engine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\n    <span class=\"k\">if</span> yoqilgan:\n        event.listen(engine, <span class=\"s\">\"connect\"</span>, tashqi_kalitlarni_yoq)\n    SQLModel.metadata.create_all(engine)\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.add(Book(title=<span class=\"s\">\"Egasiz kitob\"</span>, author_id=999))\n        <span class=\"k\">try</span>:\n            s.commit()\n            <span class=\"t\">print</span>(<span class=\"s\">\"tekshiruv\"</span>, yoqilgan, <span class=\"s\">\"-&gt; saqlandi:\"</span>, s.<span class=\"t\">exec</span>(select(Book.title, Book.author_id)).<span class=\"t\">all</span>())\n        <span class=\"k\">except</span> IntegrityError <span class=\"k\">as</span> e:\n            <span class=\"t\">print</span>(<span class=\"s\">\"tekshiruv\"</span>, yoqilgan, <span class=\"s\">\"-&gt;\"</span>, e.orig)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code>author_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"author.id\"</span>, index=<span class=\"k\">True</span>)</code></td><td><code>foreign_key</code> — \"jadval.ustun\". <code>index=True</code> — muallif bo'yicha qidiruv tez bo'lsin.</td></tr><tr><td>18</td><td><code>ulanish.execute(<span class=\"s\">\"PRAGMA foreign_keys = ON\"</span>)</code></td><td>SQLite tashqi kalitlarni <b>standart holatda tekshirmaydi</b>. Har ulanishda yoqish kerak.</td></tr><tr><td>24</td><td><code>event.listen(engine, <span class=\"s\">\"connect\"</span>, tashqi_kalitlarni_yoq)</code></td><td>Har yangi ulanish ochilganda funksiya chaqiriladi.</td></tr><tr><td>27</td><td><code>s.add(Book(title=<span class=\"s\">\"Egasiz kitob\"</span>, author_id=999))</code></td><td>999-muallif yo'q. O'chiq holatda baza buzuq ma'lumotni indamay qabul qildi!</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tekshiruv False -&gt; saqlandi: [('Egasiz kitob', 999)]\ntekshiruv True -&gt; FOREIGN KEY constraint failed</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> PostgreSQL va MySQL tashqi kalitni har doim tekshiradi. Shuning uchun SQLite'da o'tgan test serverda yiqilishi mumkin — yoki aksincha, SQLite'dagi ilovangizda \"egasiz\" qatorlar yig'ilib qoladi. Bu PRAGMA'ni <b>har</b> SQLite loyihasida yoqing.</div>\n<h3>Muallif o'chsa, kitobi-chi?</h3>\n<pre><span class=\"k\">from</span> sqlalchemy <span class=\"k\">import</span> event\n<span class=\"k\">from</span> sqlalchemy.exc <span class=\"k\">import</span> IntegrityError\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, delete, func, select\n\n\n<span class=\"k\">class</span> Book(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    title: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Loan(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    book_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"book.id\"</span>, ondelete=<span class=\"s\">\"CASCADE\"</span>)\n\n\n<span class=\"k\">class</span> Review(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    book_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"book.id\"</span>)\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\nevent.listen(engine, <span class=\"s\">\"connect\"</span>, <span class=\"k\">lambda</span> u, _: u.execute(<span class=\"s\">\"PRAGMA foreign_keys = ON\"</span>))\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    s.add_all([Book(<span class=\"t\">id</span>=1, title=<span class=\"s\">\"A\"</span>), Book(<span class=\"t\">id</span>=2, title=<span class=\"s\">\"B\"</span>)])\n    s.commit()\n    s.add_all([Loan(book_id=1), Loan(book_id=1), Review(book_id=2)])\n    s.commit()\n    s.<span class=\"t\">exec</span>(delete(Book).where(Book.<span class=\"t\">id</span> == 1))\n    s.commit()\n    <span class=\"t\">print</span>(<span class=\"s\">\"1-kitob o'chdi, qarz yozuvlari:\"</span>, s.<span class=\"t\">exec</span>(select(func.count()).select_from(Loan)).one())\n    <span class=\"k\">try</span>:\n        s.<span class=\"t\">exec</span>(delete(Book).where(Book.<span class=\"t\">id</span> == 2))\n    <span class=\"k\">except</span> IntegrityError <span class=\"k\">as</span> e:\n        <span class=\"t\">print</span>(<span class=\"s\">\"2-kitob:\"</span>, e.orig)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>book_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"book.id\"</span>, ondelete=<span class=\"s\">\"CASCADE\"</span>)</code></td><td><code>CASCADE</code> — kitob o'chsa, qarz tarixi ham birga o'chadi.</td></tr><tr><td>18</td><td><code>book_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"book.id\"</span>)</code></td><td><code>ondelete</code> yo'q — baza o'chirishga <b>ruxsat bermaydi</b>, chunki sharh unga bog'langan. Ko'pincha shu xavfsizroq.</td></tr><tr><td>26</td><td><code>s.commit()</code></td><td>Avval kitoblar saqlanadi: bog'langan qatorlar kitob borligini talab qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-kitob o'chdi, qarz yozuvlari: 0\n2-kitob: FOREIGN KEY constraint failed</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"106.1\"><div class=\"card\"><b>🧪 Jadvalni tanlang.</b> <select id=\"lm0_s\" onchange=\"libMap()\"><option value=\"0\">author</option><option value=\"1\">book</option><option value=\"2\">loan</option></select><pre id=\"lm0_o\" style=\"min-height:160px\"></pre></div></div>\n<div data-sim=\"106.2\"><div class=\"card\"><b>🧪 Manzil formatlari</b> <select id=\"lq_q\" onchange=\"libSql()\"><option value=\"0\">select(Author)</option><option value=\"1\">where author_id == 1</option><option value=\"2\">ilike \"%kun%\"</option><option value=\"3\">offset/limit</option><option value=\"4\">returned_at == None</option></select><pre id=\"lq_o\" style=\"min-height:50px\"></pre></div></div>\n<div data-sim=\"106.5\"><div id=\"lc5\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Tashqi kalit — bog'langan qator albatta borligini kafolatlaydi.</li><li>SQLite'da uni <code>PRAGMA foreign_keys = ON</code> bilan har ulanishda yoqing.</li><li><code>ondelete=\"CASCADE\"</code> — birga o'chirish; standart — rad etish.</li><li>Keyingi dars: CRUD va qidiruv.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "SQLite'da tashqi kalitni yoquvchi PRAGMA nomi?"
+  },
+  {
+   "q": "Bog'langan qatorlarni birga o'chiruvchi <code>ondelete</code> qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SQLite tashqi kalitni standart holatda?",
+   "options": [
+    "Tekshiradi",
+    "Xato beradi",
+    "Bilmaydi",
+    "Tekshirmaydi"
+   ]
+  },
+  {
+   "q": "Kitobda muallif ismi emas, raqami saqlanadi. Nega?",
+   "options": [
+    "SQLite talabi",
+    "Ism bir joyda turadi",
+    "Tezroq yoziladi",
+    "Maxfiylik"
+   ]
+  },
+  {
+   "q": "<code>ondelete</code> ko'rsatilmasa, bog'langan kitobni o'chirish?",
+   "options": [
+    "Birga o'chadi",
+    "null bo'ladi",
+    "Jim qoladi",
+    "Baza rad etadi"
+   ]
+  },
+  {
+   "q": "PRAGMA qachon bajariladi?",
+   "options": [
+    "Bir marta, bazada saqlanadi",
+    "create_all da",
+    "Har yangi ulanishda",
+    "Har so'rovda"
+   ]
+  },
+  {
+   "q": "<code>index=True</code> nima beradi?",
+   "options": [
+    "Majburiylik",
+    "Qidiruvni tezlashtiradi",
+    "Noyoblik",
+    "Tartib"
+   ]
+  }
+ ]
+}

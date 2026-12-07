@@ -1,0 +1,56 @@
+{
+ "id": "3.3",
+ "topic": 3,
+ "title": "Moslashuvchan rasmlar: srcset, sizes, picture",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Ekran va qurilmaga qarab mos rasmni yuklash: srcset (x va w), sizes, picture va source bilan format va kompozitsiyani tanlash.</p>\n<div class=\"theory\"><p>Telefon ekrani 400 piksel, katta monitor 2500 piksel. Bitta katta rasmni hammaga yuborish — telefon trafigini isrof qilish; bitta kichik rasm esa katta ekranda xira chiqadi. HTML brauzerga <strong>bir nechta variant</strong> taklif qilish imkonini beradi — qaysi birini yuklashni brauzer o'zi tanlaydi.</p>\n<h2>srcset va x-deskriptor (piksel zichligi)</h2>\n<p>Rasm har doim bir xil o'lchamda ko'rinsa (masalan, 200px logo), lekin \"Retina\" ekranlarda tiniqroq bo'lishi kerak bo'lsa:</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">src</span>=<span class=\"s\">\"logo-200.png\"</span>\n     <span class=\"t\">srcset</span>=<span class=\"s\">\"logo-200.png 1x, logo-400.png 2x\"</span>\n     <span class=\"t\">alt</span>=<span class=\"s\">\"Respect logotipi\"</span> <span class=\"t\">width</span>=<span class=\"s\">\"200\"</span> <span class=\"t\">height</span>=<span class=\"s\">\"80\"</span><span class=\"k\">&gt;</span></pre>\n<p>Oddiy ekran <code>1x</code> ni, piksel zichligi ikki baravar ekran <code>2x</code> ni yuklaydi. <code>src</code> — srcset ni bilmaydigan eski brauzerlar uchun.</p>\n<h2>srcset va w-deskriptor + sizes</h2>\n<p>Rasm eni ekranga qarab o'zgarsa (masalan, maqoladagi to'liq enli rasm), variantlarning <strong>haqiqiy enini</strong> <code>w</code> bilan yozamiz va <code>sizes</code> da rasm sahifada qancha joy egallashini aytamiz:</p>\n<pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">src</span>=<span class=\"s\">\"manzara-800.jpg\"</span>\n     <span class=\"t\">srcset</span>=<span class=\"s\">\"manzara-400.jpg 400w, manzara-800.jpg 800w, manzara-1600.jpg 1600w\"</span>\n     <span class=\"t\">sizes</span>=<span class=\"s\">\"(max-width: 600px) 100vw, 50vw\"</span>\n     <span class=\"t\">alt</span>=<span class=\"s\">\"Chorvoq suv ombori\"</span><span class=\"k\">&gt;</span></pre>\n<p><code>sizes</code> o'qilishi: \"ekran 600px gacha bo'lsa, rasm ekranning to'liq enini (100vw) egallaydi, aks holda yarmini (50vw)\". Brauzer shu hisob va ekran zichligiga qarab eng mos faylni tanlaydi.</p>\n<h2>picture — format va kompozitsiya tanlash</h2>\n<p><code>&lt;picture&gt;</code> ichida bir nechta <code>&lt;source&gt;</code> va oxirida majburiy <code>&lt;img&gt;</code> bo'ladi. Brauzer <strong>birinchi mos keladigan</strong> <code>source</code> ni oladi; hech biri mos kelmasa — <code>&lt;img&gt;</code>.</p>\n<p><strong>1. Zamonaviy format, eski brauzerga zaxira:</strong></p>\n<pre class=\"code-html\"><span class=\"k\">&lt;picture</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"t\">srcset</span>=<span class=\"s\">\"rasm.avif\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"image/avif\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"t\">srcset</span>=<span class=\"s\">\"rasm.webp\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"image/webp\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;img</span> <span class=\"t\">src</span>=<span class=\"s\">\"rasm.jpg\"</span> <span class=\"t\">alt</span>=<span class=\"s\">\"Toshkent shahri manzarasi\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/picture</span><span class=\"k\">&gt;</span></pre>\n<p><strong>2. Ekranga qarab boshqa kompozitsiya</strong> (\"art direction\"): telefonda yaqinroq kesilgan rasm:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;picture&gt;\\n  &lt;source media=\\&quot;(max-width: 500px)\\&quot; srcset=\\&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;160&#x27; height=&#x27;160&#x27;&gt;&lt;rect width=&#x27;160&#x27; height=&#x27;160&#x27; fill=&#x27;%23f97316&#x27;/&gt;&lt;text x=&#x27;20&#x27; y=&#x27;90&#x27; font-size=&#x27;20&#x27; fill=&#x27;white&#x27; font-family=&#x27;sans-serif&#x27;&gt;Tor ekran&lt;/text&gt;&lt;/svg&gt;\\&quot;&gt;\\n  &lt;img src=\\&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;420&#x27; height=&#x27;140&#x27;&gt;&lt;rect width=&#x27;420&#x27; height=&#x27;140&#x27; fill=&#x27;%236366f1&#x27;/&gt;&lt;text x=&#x27;130&#x27; y=&#x27;80&#x27; font-size=&#x27;24&#x27; fill=&#x27;white&#x27; font-family=&#x27;sans-serif&#x27;&gt;Keng ekran&lt;/text&gt;&lt;/svg&gt;\\&quot; alt=\\&quot;Ekran eniga qarab o&#x27;zgaradigan rasm\\&quot;&gt;\\n&lt;/picture&gt;\\n&lt;p&gt;Natija oynasi eni 500px dan kichik bo&#x27;lsa, boshqa rasm chiqadi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 190, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-warn\"><div class=\"callout-title\">alt faqat img da</div><p><code>alt</code> <code>&lt;source&gt;</code> ga emas, <code>&lt;picture&gt;</code> ichidagi <code>&lt;img&gt;</code> ga yoziladi. <code>&lt;img&gt;</code> siz <code>&lt;picture&gt;</code> hech narsa ko'rsatmaydi.</p></div>\n<h2>Qaysi birini qachon</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Vazifa</th><th>Yechim</th></tr></thead><tbody><tr><td>Bir xil o'lcham, tiniq ekranlar</td><td><code>srcset</code> + <code>1x</code>, <code>2x</code></td></tr><tr><td>Eni o'zgaruvchan rasm</td><td><code>srcset</code> + <code>w</code> + <code>sizes</code></td></tr><tr><td>Yangi format (AVIF/WebP) zaxira bilan</td><td><code>&lt;picture&gt;</code> + <code>type</code></td></tr><tr><td>Telefonda boshqa kesim</td><td><code>&lt;picture&gt;</code> + <code>media</code></td></tr></tbody></table></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Retina logotip</p><div class=\"task-q\"><p>Rasmga <code>srcset</code> qo'shing: <code>logo.png 1x, logo@2x.png 2x</code>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;logo.png\\&quot; alt=\\&quot;Kompaniya logotipi\\&quot; width=\\&quot;150\\&quot; height=\\&quot;50\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;img&quot;, &quot;@attr:srcset&quot;, &quot;~logo@2x.png 2x&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;img src=\\&quot;logo.png\\&quot; srcset=\\&quot;logo.png 1x, logo@2x.png 2x\\&quot; alt=\\&quot;Kompaniya logotipi\\&quot; width=\\&quot;150\\&quot; height=\\&quot;50\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. WebP zaxira bilan</p><div class=\"task-q\"><p>Rasmni <code>&lt;picture&gt;</code> ga o'rang va undan oldin <code>&lt;source srcset=\"foto.webp\" type=\"image/webp\"&gt;</code> qo'shing.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;foto.jpg\\&quot; alt=\\&quot;Tog&#x27;dagi ko&#x27;l\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;picture &gt; source&quot;, &quot;@attr:type&quot;, &quot;=image/webp&quot;], [&quot;picture &gt; img&quot;, &quot;@attr:src&quot;, &quot;=foto.jpg&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;picture&gt;\\n  &lt;source srcset=\\&quot;foto.webp\\&quot; type=\\&quot;image/webp\\&quot;&gt;\\n  &lt;img src=\\&quot;foto.jpg\\&quot; alt=\\&quot;Tog&#x27;dagi ko&#x27;l\\&quot;&gt;\\n&lt;/picture&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Maqola rasmi</p><div class=\"task-q\"><p>Maqola uchun to'liq moslashuvchan rasm tayyorlaymiz.</p><ol class=\"steps\"><li><p><code>srcset</code> ga uchta variant yozing: <code>shahar-400.jpg 400w</code>, <code>shahar-800.jpg 800w</code>, <code>shahar-1600.jpg 1600w</code>.</p></li><li><p><code>sizes</code> ni yozing: telefonda (<code>max-width: 600px</code>) <code>100vw</code>, qolganida <code>70vw</code>.</p></li><li><p>Rasm sahifa pastida — <code>loading=\"lazy\"</code> qo'shing.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img src=\\&quot;shahar-800.jpg\\&quot; alt=\\&quot;Kechki Toshkent\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;img&quot;, &quot;@attr:srcset&quot;, &quot;~shahar-1600.jpg 1600w&quot;], [&quot;img&quot;, &quot;@attr:srcset&quot;, &quot;~shahar-400.jpg 400w&quot;]], [[&quot;img&quot;, &quot;@attr:sizes&quot;, &quot;~100vw&quot;], [&quot;img&quot;, &quot;@attr:sizes&quot;, &quot;~70vw&quot;]], [[&quot;img&quot;, &quot;@attr:loading&quot;, &quot;=lazy&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;img src=\\&quot;shahar-800.jpg\\&quot;\\n     srcset=\\&quot;shahar-400.jpg 400w, shahar-800.jpg 800w, shahar-1600.jpg 1600w\\&quot;\\n     sizes=\\&quot;(max-width: 600px) 100vw, 70vw\\&quot;\\n     alt=\\&quot;Kechki Toshkent\\&quot; loading=\\&quot;lazy\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Guides/Responsive_images\" target=\"_blank\" rel=\"noopener\">Responsive images</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/picture\" target=\"_blank\" rel=\"noopener\">picture</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/source\" target=\"_blank\" rel=\"noopener\">source</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>srcset=\"a.png 1x, b.png 2x\"</code> da <code>2x</code> nimani bildiradi?</p>",
+   "options": [
+    "Piksel zichligi ikki baravar ekran uchun",
+    "Rasm ikki marta kattalashadi",
+    "Ikkinchi rasm",
+    "Rasm ikki marta yuklanadi"
+   ]
+  },
+  {
+   "q": "<p><code>400w</code> deskriptori nimani bildiradi?</p>",
+   "options": [
+    "Rasm sahifada 400px ko'rinadi",
+    "400 ta rasm",
+    "Ekran eni 400px",
+    "Rasm faylining haqiqiy eni 400 piksel"
+   ]
+  },
+  {
+   "q": "<p><code>sizes</code> nima uchun kerak?</p>",
+   "options": [
+    "Fayl hajmini cheklash uchun",
+    "Rasmni kesish uchun",
+    "Rasm sahifada qancha joy egallashini brauzerga aytish uchun",
+    "Rasm formatini tanlash uchun"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;picture&gt;</code> ichida qaysi element majburiy?</p>",
+   "options": [
+    "<code>&lt;source&gt;</code>",
+    "<code>&lt;svg&gt;</code>",
+    "<code>&lt;img&gt;</code>",
+    "<code>&lt;figcaption&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Brauzer <code>&lt;picture&gt;</code> dagi qaysi <code>source</code> ni oladi?</p>",
+   "options": [
+    "Birinchi mos keladiganini",
+    "Eng kattasini",
+    "Hammasini",
+    "Oxirgisini"
+   ]
+  }
+ ],
+ "source": "08-moslashuvchan-rasmlar"
+}

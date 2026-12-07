@@ -1,0 +1,74 @@
+{
+ "id": "111.1",
+ "topic": 111,
+ "title": "Bosish va harakat",
+ "html": "<p>Bitta bosish ortida <b>uchta</b> hodisa bor: <code>mousedown</code> (tugma bosildi), <code>mouseup</code> (qo'yib yuborildi), <code>click</code> (ikkalasi bir elementda).</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;button&gt;Bos&lt;/button&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> t = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"button\"</span>);\n<span class=\"k\">for</span> (<span class=\"k\">const</span> tur <span class=\"k\">of</span> [<span class=\"s\">\"mousedown\"</span>, <span class=\"s\">\"mouseup\"</span>, <span class=\"s\">\"click\"</span>, <span class=\"s\">\"dblclick\"</span>, <span class=\"s\">\"contextmenu\"</span>]) {\n  t.addEventListener(tur, (e) =&gt; <span class=\"t\">console</span>.log(e.type, <span class=\"s\">\"tugma:\"</span>, e.button, e.ctrlKey ? <span class=\"s\">\"ctrl\"</span> : <span class=\"s\">\"\"</span>, e.shiftKey ? <span class=\"s\">\"shift\"</span> : <span class=\"s\">\"\"</span>));\n}\n\n<span class=\"k\">function</span> bos(sozlama = {}) {\n  <span class=\"k\">for</span> (<span class=\"k\">const</span> tur <span class=\"k\">of</span> [<span class=\"s\">\"mousedown\"</span>, <span class=\"s\">\"mouseup\"</span>, <span class=\"s\">\"click\"</span>]) {\n    t.dispatchEvent(<span class=\"k\">new</span> MouseEvent(tur, { bubbles: <span class=\"k\">true</span>, ...sozlama }));\n  }\n}\nbos();\nbos({ ctrlKey: <span class=\"k\">true</span>, shiftKey: <span class=\"k\">true</span> });\nt.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"contextmenu\"</span>, { button: 2, bubbles: <span class=\"k\">true</span> }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>t.addEventListener(tur, (e) =&gt; <span class=\"t\">console</span>.log(e.type, <span class=\"s\">\"tugma:\"</span>, e.button, e.ctrlKey ? <span class=\"s\">\"ctrl\"</span> : <span class=\"s\">\"\"</span>, e.shiftKey ? <span class=\"s\">\"shift\"</span> : <span class=\"s\">\"\"</span>));</code></td><td><code>button</code>: 0 — chap, 1 — o'rta, 2 — o'ng. <code>ctrlKey</code>, <code>shiftKey</code>, <code>altKey</code>, <code>metaKey</code> (Mac'da Cmd) — bosib turilganmi.</td></tr><tr><td>12</td><td><code>bos({ ctrlKey: <span class=\"k\">true</span>, shiftKey: <span class=\"k\">true</span> });</code></td><td>Ctrl+bosish odatda \"ko'plarini tanlash\". Mac uchun: <code>e.ctrlKey || e.metaKey</code>.</td></tr><tr><td>13</td><td><code>t.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"contextmenu\"</span>, { button: 2, bubbles: <span class=\"k\">true</span> }));</code></td><td>O'ng tugma <code>click</code> <b>bermaydi</b> — <code>contextmenu</code> beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mousedown tugma: 0  \nmouseup tugma: 0  \nclick tugma: 0  \nmousedown tugma: 0 ctrl shift\nmouseup tugma: 0 ctrl shift\nclick tugma: 0 ctrl shift\ncontextmenu tugma: 2  </pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button&gt;Bos&lt;/button&gt;&quot;, &quot;js&quot;: &quot;const t = document.querySelector(\\&quot;button\\&quot;);\\nfor (const tur of [\\&quot;mousedown\\&quot;, \\&quot;mouseup\\&quot;, \\&quot;click\\&quot;, \\&quot;dblclick\\&quot;, \\&quot;contextmenu\\&quot;]) {\\n  t.addEventListener(tur, (e) =&gt; console.log(e.type, \\&quot;tugma:\\&quot;, e.button, e.ctrlKey ? \\&quot;ctrl\\&quot; : \\&quot;\\&quot;, e.shiftKey ? \\&quot;shift\\&quot; : \\&quot;\\&quot;));\\n}\\n\\nfunction bos(sozlama = {}) {\\n  for (const tur of [\\&quot;mousedown\\&quot;, \\&quot;mouseup\\&quot;, \\&quot;click\\&quot;]) {\\n    t.dispatchEvent(new MouseEvent(tur, { bubbles: true, ...sozlama }));\\n  }\\n}\\nbos();\\nbos({ ctrlKey: true, shiftKey: true });\\nt.dispatchEvent(new MouseEvent(\\&quot;contextmenu\\&quot;, { button: 2, bubbles: true }));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Koordinatalar</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"quti\" style=\"width:200px;height:100px;background:#def\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#quti\"</span>);\nquti.addEventListener(<span class=\"s\">\"mousemove\"</span>, (e) =&gt; {\n  <span class=\"k\">const</span> r = quti.getBoundingClientRect();\n  <span class=\"k\">const</span> x = <span class=\"t\">Math</span>.round(e.clientX - r.left);\n  <span class=\"k\">const</span> y = <span class=\"t\">Math</span>.round(e.clientY - r.top);\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"qutida:\"</span>, x, y, <span class=\"s\">\"foiz:\"</span>, <span class=\"t\">Math</span>.round((x / r.width) * 100) + <span class=\"s\">\"%\"</span>);\n});\n\n<span class=\"k\">const</span> r = quti.getBoundingClientRect();\nquti.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"mousemove\"</span>, { clientX: r.left + 50, clientY: r.top + 10 }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> r = quti.getBoundingClientRect();</code></td><td>Elementning oynadagi joyi (105-mavzu).</td></tr><tr><td>4</td><td><code><span class=\"k\">const</span> x = <span class=\"t\">Math</span>.round(e.clientX - r.left);</code></td><td><code>clientX/Y</code> — <b>oynaga</b> nisbatan. Elementga nisbatan o'rni uchun ayiramiz.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"qutida:\"</span>, x, y, <span class=\"s\">\"foiz:\"</span>, <span class=\"t\">Math</span>.round((x / r.width) * 100) + <span class=\"s\">\"%\"</span>);</code></td><td>Foiz — slayder va rang tanlagich shunday ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">qutida: 50 10 foiz: 25%</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;quti\\&quot; style=\\&quot;width:200px;height:100px;background:#def\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const quti = document.querySelector(\\&quot;#quti\\&quot;);\\nquti.addEventListener(\\&quot;mousemove\\&quot;, (e) =&gt; {\\n  const r = quti.getBoundingClientRect();\\n  const x = Math.round(e.clientX - r.left);\\n  const y = Math.round(e.clientY - r.top);\\n  console.log(\\&quot;qutida:\\&quot;, x, y, \\&quot;foiz:\\&quot;, Math.round((x / r.width) * 100) + \\&quot;%\\&quot;);\\n});\\n\\nconst r = quti.getBoundingClientRect();\\nquti.dispatchEvent(new MouseEvent(\\&quot;mousemove\\&quot;, { clientX: r.left + 50, clientY: r.top + 10 }));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>mouseover va mouseenter</h2>\n<p><code>mouseover</code> bola elementlarga o'tganda <b>ham</b> chiqadi (ko'tariladi). <code>mouseenter</code> esa faqat elementning <b>o'ziga</b> kirganda va ko'tarilmaydi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"ota\"&gt;ota &lt;span id=\"bola\"&gt;bola&lt;/span&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> ota = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#ota\"</span>);\n<span class=\"k\">const</span> bola = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#bola\"</span>);\n<span class=\"k\">const</span> soni = { over: 0, enter: 0 };\nota.addEventListener(<span class=\"s\">\"mouseover\"</span>, () =&gt; soni.over++);\nota.addEventListener(<span class=\"s\">\"mouseenter\"</span>, () =&gt; soni.enter++);\n\n<span class=\"k\">function</span> kir(el, qayerdan) {\n  el.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"mouseover\"</span>, { bubbles: <span class=\"k\">true</span>, relatedTarget: qayerdan }));\n}\nota.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"mouseenter\"</span>));\nkir(ota, <span class=\"t\">document</span>.body);\nkir(bola, ota);\nkir(ota, bola);\n<span class=\"t\">console</span>.log(soni);\n\nota.addEventListener(<span class=\"s\">\"mouseover\"</span>, (e) =&gt; {\n  <span class=\"k\">if</span> (!ota.contains(e.relatedTarget)) <span class=\"t\">console</span>.log(<span class=\"s\">\"haqiqatan tashqaridan kirdi\"</span>);\n});\nkir(bola, ota);\nkir(ota, <span class=\"t\">document</span>.body);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>el.dispatchEvent(<span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"mouseover\"</span>, { bubbles: <span class=\"k\">true</span>, relatedTarget: qayerdan }));</code></td><td><code>relatedTarget</code> — sichqoncha <b>qayerdan</b> keldi.</td></tr><tr><td>14</td><td><code><span class=\"t\">console</span>.log(soni);</code></td><td>Ichkarida yurganda <code>mouseover</code> 3 marta, <code>mouseenter</code> 1 marta.</td></tr><tr><td>17</td><td><code><span class=\"k\">if</span> (!ota.contains(e.relatedTarget)) <span class=\"t\">console</span>.log(<span class=\"s\">\"haqiqatan tashqaridan kirdi\"</span>);</code></td><td>Delegatsiyada <code>mouseenter</code> ishlamaydi (ko'tarilmaydi) — <code>mouseover</code> + <code>relatedTarget</code> tekshiruvi ishlatiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{over: 3, enter: 1}\nhaqiqatan tashqaridan kirdi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;ota\\&quot;&gt;ota &lt;span id=\\&quot;bola\\&quot;&gt;bola&lt;/span&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const ota = document.querySelector(\\&quot;#ota\\&quot;);\\nconst bola = document.querySelector(\\&quot;#bola\\&quot;);\\nconst soni = { over: 0, enter: 0 };\\nota.addEventListener(\\&quot;mouseover\\&quot;, () =&gt; soni.over++);\\nota.addEventListener(\\&quot;mouseenter\\&quot;, () =&gt; soni.enter++);\\n\\nfunction kir(el, qayerdan) {\\n  el.dispatchEvent(new MouseEvent(\\&quot;mouseover\\&quot;, { bubbles: true, relatedTarget: qayerdan }));\\n}\\nota.dispatchEvent(new MouseEvent(\\&quot;mouseenter\\&quot;));\\nkir(ota, document.body);\\nkir(bola, ota);\\nkir(ota, bola);\\nconsole.log(soni);\\n\\nota.addEventListener(\\&quot;mouseover\\&quot;, (e) =&gt; {\\n  if (!ota.contains(e.relatedTarget)) console.log(\\&quot;haqiqatan tashqaridan kirdi\\&quot;);\\n});\\nkir(bola, ota);\\nkir(ota, document.body);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'p holatda ustiga kelganda ko'rinish o'zgarishi uchun JS kerak emas — CSS <code>:hover</code> yetadi. Sensorli ekranda esa <code>hover</code> yo'q: muhim narsa faqat ustiga kelganda ko'rinmasin.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>mousedown</code> → <code>mouseup</code> → <code>click</code>; <code>button</code>, <code>ctrlKey</code>/<code>metaKey</code>.</li><li><code>clientX/Y</code> oynaga nisbatan; elementga nisbatan — ayirish.</li><li><code>mouseover</code> ko'tariladi, <code>mouseenter</code> yo'q.</li><li>Ko'rinish uchun <code>:hover</code> yetadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Chap tugma uchun <code>event.button</code> qiymati?"
+  },
+  {
+   "q": "Sichqoncha qayerdan kelganini beruvchi xossa?"
+  },
+  {
+   "q": "Oynaga nisbatan gorizontal koordinata xossasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "O'ng tugma qaysi hodisa?",
+   "options": [
+    "rightclick",
+    "dblclick",
+    "click",
+    "contextmenu"
+   ]
+  },
+  {
+   "q": "Bosish ketma-ketligi?",
+   "options": [
+    "click, mousedown, mouseup",
+    "mouseup, mousedown",
+    "Faqat click",
+    "mousedown, mouseup, click"
+   ]
+  },
+  {
+   "q": "<code>mouseenter</code> ko'tariladimi?",
+   "options": [
+    "Ha",
+    "Ba'zan",
+    "Faqat div",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Mac'da Ctrl o'rniga?",
+   "options": [
+    "shiftKey",
+    "metaKey (Cmd)",
+    "capsKey",
+    "altKey"
+   ]
+  },
+  {
+   "q": "Elementga nisbatan x?",
+   "options": [
+    "clientX",
+    "screenX",
+    "clientX − rect.left",
+    "pageX"
+   ]
+  },
+  {
+   "q": "Sensorli ekranda hover?",
+   "options": [
+    "Bor",
+    "Ikki marta bosish",
+    "Uzun bosish shart",
+    "Yo'q"
+   ]
+  }
+ ]
+}

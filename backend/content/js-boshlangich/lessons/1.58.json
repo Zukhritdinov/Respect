@@ -1,0 +1,56 @@
+{
+ "id": "1.58",
+ "topic": 1,
+ "title": "Qisqartirilgan amallar (+=, -=, ...)",
+ "html": "<div class=\"theory\">\n<p><code>a = a + 2</code> ni qisqa yozish mumkin: <code>a += 2</code>. Boshqa amallar ham shunday: <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>**=</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qisqa yozuv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">10</span>;\na += <span class=\"n\">5</span>;    <span class=\"c\">// a = a + 5  -&gt; 15</span>\na -= <span class=\"n\">3</span>;    <span class=\"c\">// a = a - 3  -&gt; 12</span>\na *= <span class=\"n\">2</span>;    <span class=\"c\">// a = a * 2  -&gt; 24</span>\na /= <span class=\"n\">4</span>;    <span class=\"c\">// a = a / 4  -&gt; 6</span>\nconsole.log(a);  <span class=\"c\">// 6</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 10;\\na += 5;    // a = a + 5  -&gt; 15\\na -= 3;    // a = a - 3  -&gt; 12\\na *= 2;    // a = a * 2  -&gt; 24\\na /= 4;    // a = a / 4  -&gt; 6\\nconsole.log(a);  // 6&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Oldingi darsdagi masalani (47 → +7 → −18 → ×10 → ÷15) qisqa amallar bilan yeching.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">47</span>;\nnum += <span class=\"n\">7</span>;\nnum -= <span class=\"n\">18</span>;\nnum *= <span class=\"n\">10</span>;\nnum /= <span class=\"n\">15</span>;\nconsole.log(num); <span class=\"c\">// 24</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 47;\\nnum += 7;\\nnum -= 18;\\nnum *= 10;\\nnum /= 15;\\nconsole.log(num); // 24&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>a += 5</code> qaysi yozuvning qisqasi?",
+   "options": [
+    "<code>a + 5</code>",
+    "<code>a == 5</code>",
+    "<code>a = 5</code>",
+    "<code>a = a + 5</code>"
+   ]
+  },
+  {
+   "q": "<code>let a = 10; a -= 3;</code> dan keyin a?",
+   "options": [
+    "13",
+    "7",
+    "3",
+    "-3"
+   ]
+  },
+  {
+   "q": "<code>let a = 4; a *= 2;</code> dan keyin a?",
+   "options": [
+    "8",
+    "42",
+    "2",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>let a = 12; a /= 4;</code> dan keyin a?",
+   "options": [
+    "8",
+    "48",
+    "16",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>let a = 10; a %= 3;</code> dan keyin a?",
+   "options": [
+    "3",
+    "1",
+    "30",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 57
+}

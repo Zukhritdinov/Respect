@@ -1,0 +1,62 @@
+{
+ "id": "47.1",
+ "topic": 47,
+ "title": "API pasporti: nom, versiya, aloqa, litsenziya",
+ "html": "<p><code>/docs</code> sahifasining yuqori qismida standart holatda \"FastAPI 0.1.0\" yoziladi. API'dan boshqa dasturchilar foydalanadigan bo'lsa, ular nima ekanini, qaysi versiya ekanini va muammo bo'lsa kimga yozishni bilishi kerak. Bularning hammasi <code>FastAPI(...)</code> parametrlari bilan beriladi:</p>\n<pre><span class=\"k\">import</span> json\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(\n    title=<span class=\"s\">\"Respect School API\"</span>,\n    summary=<span class=\"s\">\"O'zbek tilidagi dasturlash kurslari uchun API\"</span>,\n    description=<span class=\"s\">\"\"\"\nBu API orqali:\n\n* **kurslar** ro'yxatini olish,\n* **darslar**ni o'qish va testlarni topshirish mumkin.\n\"\"\"</span>,\n    version=<span class=\"s\">\"2.3.0\"</span>,\n    contact={<span class=\"s\">\"name\"</span>: <span class=\"s\">\"Texnik yordam\"</span>, <span class=\"s\">\"email\"</span>: <span class=\"s\">\"yordam@misol.uz\"</span>},\n    license_info={<span class=\"s\">\"name\"</span>: <span class=\"s\">\"MIT\"</span>, <span class=\"s\">\"identifier\"</span>: <span class=\"s\">\"MIT\"</span>},\n)\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> []\n\n\ninfo = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"info\"</span>]\n<span class=\"k\">for</span> kalit <span class=\"k\">in</span> [<span class=\"s\">\"title\"</span>, <span class=\"s\">\"summary\"</span>, <span class=\"s\">\"version\"</span>, <span class=\"s\">\"contact\"</span>, <span class=\"s\">\"license\"</span>]:\n    <span class=\"t\">print</span>(kalit, <span class=\"s\">\"=\"</span>, json.dumps(info[kalit], ensure_ascii=<span class=\"k\">False</span>))\n<span class=\"t\">print</span>(info[<span class=\"s\">\"description\"</span>].strip().splitlines()[0])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>title=<span class=\"s\">\"Respect School API\"</span>,</code></td><td><code>title</code> — API nomi: <code>/docs</code> sarlavhasi va brauzer tab'ida ko'rinadi.</td></tr><tr><td>8</td><td><code>summary=<span class=\"s\">\"O'zbek tilidagi dasturlash kurslari uchun API\"</span>,</code></td><td><code>summary</code> — bir qatorli qisqa tavsif.</td></tr><tr><td>9</td><td><code>description=\"\"\"</code></td><td><code>description</code> — uzun tavsif, <b>Markdown</b> bilan: ro'yxatlar, qalin matn, havolalar.</td></tr><tr><td>15</td><td><code>version=<span class=\"s\">\"2.3.0\"</span>,</code></td><td><code>version</code> — <b>sizning</b> API'ingiz versiyasi (FastAPI versiyasi emas). O'zgarishlarni mijozlarga bildirish uchun.</td></tr><tr><td>16</td><td><code>contact={<span class=\"s\">\"name\"</span>: <span class=\"s\">\"Texnik yordam\"</span>, <span class=\"s\">\"email\"</span>: <span class=\"s\">\"yordam@misol.uz\"</span>},</code></td><td><code>contact</code> — aloqa: <code>name</code>, <code>email</code>, <code>url</code>.</td></tr><tr><td>17</td><td><code>license_info={<span class=\"s\">\"name\"</span>: <span class=\"s\">\"MIT\"</span>, <span class=\"s\">\"identifier\"</span>: <span class=\"s\">\"MIT\"</span>},</code></td><td><code>license_info</code> — litsenziya: <code>name</code> va <code>identifier</code> (SPDX kodi) yoki <code>url</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">title = \"Respect School API\"\nsummary = \"O'zbek tilidagi dasturlash kurslari uchun API\"\nversion = \"2.3.0\"\ncontact = {\"name\": \"Texnik yordam\", \"email\": \"yordam@misol.uz\"}\nlicense = {\"name\": \"MIT\", \"identifier\": \"MIT\"}\nBu API orqali:</pre></details>\n<h3>Teglar tavsifi: openapi_tags</h3>\n<p>27-mavzuda endpoint'larni teglarga ajratdik. <code>openapi_tags</code> bilan har tegga tavsif berish va <code>/docs</code> dagi guruhlar <b>tartibini</b> belgilash mumkin:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nteglar = [\n    {<span class=\"s\">\"name\"</span>: <span class=\"s\">\"kurslar\"</span>, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Kurslar va darslar bilan ishlash.\"</span>},\n    {<span class=\"s\">\"name\"</span>: <span class=\"s\">\"foydalanuvchilar\"</span>, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"**Ro'yxatdan o'tish** va profil.\"</span>,\n     <span class=\"s\">\"externalDocs\"</span>: {<span class=\"s\">\"description\"</span>: <span class=\"s\">\"Batafsil\"</span>, <span class=\"s\">\"url\"</span>: <span class=\"s\">\"https://misol.uz/hujjat\"</span>}},\n]\n\napp = FastAPI(openapi_tags=teglar)\n\n\n@app.get(<span class=\"s\">\"/men\"</span>, tags=[<span class=\"s\">\"foydalanuvchilar\"</span>])\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {}\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>, tags=[<span class=\"s\">\"kurslar\"</span>])\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> []\n\n\n<span class=\"k\">for</span> t <span class=\"k\">in</span> TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"tags\"</span>]:\n    <span class=\"t\">print</span>(t[<span class=\"s\">\"name\"</span>], <span class=\"s\">\"-&gt;\"</span>, t[<span class=\"s\">\"description\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>teglar = [</code></td><td>Teglar ro'yxati: har biri <code>name</code> va <code>description</code> (Markdown). Ro'yxat tartibi — <code>/docs</code> dagi guruhlar tartibi.</td></tr><tr><td>7</td><td><code><span class=\"s\">\"externalDocs\"</span>: {<span class=\"s\">\"description\"</span>: <span class=\"s\">\"Batafsil\"</span>, <span class=\"s\">\"url\"</span>: <span class=\"s\">\"https://misol.uz/hujjat\"</span>}},</code></td><td><code>externalDocs</code> — tashqi hujjatga havola, <code>/docs</code> da teg yonida ko'rinadi.</td></tr><tr><td>10</td><td><code>app = FastAPI(openapi_tags=teglar)</code></td><td><code>openapi_tags</code> — ilova parametri. Teg nomlari endpoint'lardagi <code>tags=[...]</code> bilan aynan mos bo'lishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kurslar -&gt; Kurslar va darslar bilan ishlash.\nfoydalanuvchilar -&gt; **Ro'yxatdan o'tish** va profil.</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"47.1\"><div class=\"card\"><b>🧪 Simulyator — o'zingizning API pasportingiz.</b> Maydonlarni o'zgartiring, <code>/docs</code> tepasi va OpenAPI <code>info</code> qanday o'zgarishini ko'ring.<br>\ntitle: <input id=\"mt_t\" value=\"ChimichangApp\" oninput=\"mtA()\"> version: <input id=\"mt_v\" value=\"0.0.1\" size=\"8\" oninput=\"mtA()\"><br>\nLitsenziya: <select id=\"mt_l\" onchange=\"mtA()\"><option value=\"url\">name + url</option><option value=\"id\">name + identifier (SPDX)</option><option value=\"both\">name + url + identifier ❌</option><option value=\"none\">license_info yo'q</option></select>\n<label><input type=\"checkbox\" id=\"mt_s\" checked onchange=\"mtA()\"> summary</label> <label><input type=\"checkbox\" id=\"mt_c\" checked onchange=\"mtA()\"> contact</label>\n<div id=\"mt_p\" style=\"margin:8px 0\"></div>\n<pre id=\"mt_o\" style=\"min-height:160px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>FastAPI(title=..., summary=..., description=..., version=..., contact=..., license_info=...)</code> — API pasporti.</li><li><code>description</code> va teg tavsiflari Markdown'ni qo'llab-quvvatlaydi.</li><li><code>openapi_tags</code> — teglar tavsifi va <code>/docs</code> dagi tartibi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "API versiyasini beruvchi <code>FastAPI(...)</code> parametri?"
+  },
+  {
+   "q": "Teglarga tavsif beruvchi <code>FastAPI(...)</code> parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>version=\"2.3.0\"</code> nimaning versiyasi?",
+   "options": [
+    "Sizning API'ingizning",
+    "OpenAPI'ning",
+    "Python'ning",
+    "FastAPI'ning"
+   ]
+  },
+  {
+   "q": "<code>description</code> qaysi formatda?",
+   "options": [
+    "Oddiy matn faqat",
+    "JSON",
+    "Markdown",
+    "HTML"
+   ]
+  },
+  {
+   "q": "<code>openapi_tags</code> ro'yxati tartibi?",
+   "options": [
+    "/docs dagi guruhlar tartibi",
+    "Teskari",
+    "Alifbo bo'yicha qayta tartiblanadi",
+    "Ahamiyatsiz"
+   ]
+  },
+  {
+   "q": "Aloqa ma'lumoti parametri?",
+   "options": [
+    "contact",
+    "author",
+    "support",
+    "email"
+   ]
+  },
+  {
+   "q": "Bu parametrlar API ishlashiga ta'sir qiladimi?",
+   "options": [
+    "Yo'q, faqat hujjat",
+    "Ha",
+    "Faqat title",
+    "Faqat version"
+   ]
+  }
+ ]
+}

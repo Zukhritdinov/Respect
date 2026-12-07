@@ -1,0 +1,56 @@
+{
+ "id": "21.1",
+ "topic": 21,
+ "title": "Atributni olish (getAttribute)",
+ "html": "<div class=\"theory\">\n<p>Atribut qiymatini xossa orqali olish usuli oldin o'tilgan edi (<code>elem.id</code>, <code>elem.value</code>). Buning yana bir usuli bor: <code>getAttribute</code> metodi.</p>\n<p><code>elem.getAttribute('atribut_nomi')</code> HTML da yozilgan atribut qiymatini <b>satr</b> qilib qaytaradi. Bunday atribut bo'lmasa, <code>null</code> qaytaradi.</p>\n<table class=\"tbl\">\n  <tr><th></th><th>Xossa: <code>elem.value</code></th><th>Metod: <code>elem.getAttribute('value')</code></th></tr>\n  <tr><td>Nomi</td><td>ba'zan boshqacha (<code>className</code>, <code>htmlFor</code>)</td><td>doim HTML dagidek (<code>'class'</code>, <code>'for'</code>)</td></tr>\n  <tr><td>Input qiymati</td><td><b>joriy</b> qiymat (foydalanuvchi yozgani)</td><td>HTML da yozilgan <b>boshlang'ich</b> qiymat</td></tr>\n  <tr><td><code>href</code>, <code>src</code></td><td>to'liq manzil</td><td>HTML da qanday yozilgan bo'lsa, xuddi shunday</td></tr>\n</table>\n<div class=\"tip\"><code>getAttribute</code> da <code>class</code> so'zini bemalol yozish mumkin: <code>elem.getAttribute('class')</code>.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. getAttribute bilan o'qish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"text\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"www zzz\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;a</span> <span class=\"t\">id</span>=<span class=\"s\">\"link\"</span> <span class=\"t\">href</span>=<span class=\"s\">\"page.html\"</span><span class=\"k\">&gt;</span>havola<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> link = document.querySelector(<span class=\"s\">'#link'</span>);\n\nconsole.log(elem.getAttribute(<span class=\"s\">'value'</span>));  <span class=\"c\">// 'text'</span>\nconsole.log(elem.getAttribute(<span class=\"s\">'class'</span>));  <span class=\"c\">// 'www zzz' — class so'zi bilan!</span>\nconsole.log(elem.getAttribute(<span class=\"s\">'title'</span>));  <span class=\"c\">// null — bunday atribut yo'q</span>\n\nconsole.log(link.getAttribute(<span class=\"s\">'href'</span>));   <span class=\"c\">// 'page.html' — yozilganidek</span>\nconsole.log(link.href);                   <span class=\"c\">// to'liq manzil: http://.../page.html</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;text\\&quot; class=\\&quot;www zzz\\&quot;&gt;\\n&lt;a id=\\&quot;link\\&quot; href=\\&quot;page.html\\&quot;&gt;havola&lt;/a&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet link = document.querySelector(&#x27;#link&#x27;);\\n\\nconsole.log(elem.getAttribute(&#x27;value&#x27;));  // &#x27;text&#x27;\\nconsole.log(elem.getAttribute(&#x27;class&#x27;));  // &#x27;www zzz&#x27; — class so&#x27;zi bilan!\\nconsole.log(elem.getAttribute(&#x27;title&#x27;));  // null — bunday atribut yo&#x27;q\\n\\nconsole.log(link.getAttribute(&#x27;href&#x27;));   // &#x27;page.html&#x27; — yozilganidek\\nconsole.log(link.href);                   // to&#x27;liq manzil: http://.../page.html&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. Farq: getAttribute('value') va .value</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"boshlang'ich\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Taqqoslash<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>(inputga boshqa matn yozib, tugmani bosing)<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> btn = document.querySelector(<span class=\"s\">'#btn'</span>);\n\nbtn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'xossa:'</span>, elem.value);                  <span class=\"c\">// foydalanuvchi yozgan joriy matn</span>\n  console.log(<span class=\"s\">'atribut:'</span>, elem.getAttribute(<span class=\"s\">'value'</span>)); <span class=\"c\">// HTML dagi boshlang'ich matn</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;boshlang&#x27;ich\\&quot;&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Taqqoslash&lt;/button&gt;\\n&lt;p&gt;(inputga boshqa matn yozib, tugmani bosing)&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet btn = document.querySelector(&#x27;#btn&#x27;);\\n\\nbtn.addEventListener(&#x27;click&#x27;, function() {\\n  console.log(&#x27;xossa:&#x27;, elem.value);                  // foydalanuvchi yozgan joriy matn\\n  console.log(&#x27;atribut:&#x27;, elem.getAttribute(&#x27;value&#x27;)); // HTML dagi boshlang&#x27;ich matn\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>&lt;input id=\"elem\" value=\"text\"&gt;</code> elementi berilgan. Uning <code>value</code> atributi qiymatini oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"text\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);     <span class=\"c\">// elementni olamiz</span>\n<span class=\"k\">let</span> value = elem.getAttribute(<span class=\"s\">'value'</span>);          <span class=\"c\">// value atributini o'qiymiz</span>\nconsole.log(value);                              <span class=\"c\">// 'text'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;text\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);     // elementni olamiz\\nlet value = elem.getAttribute(&#x27;value&#x27;);          // value atributini o&#x27;qiymiz\\nconsole.log(value);                              // &#x27;text&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>&lt;input id=\"elem\" class=\"www zzz\"&gt;</code> elementi berilgan. Uning <code>class</code> atributi qiymatini oling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"www zzz\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nconsole.log(elem.getAttribute(<span class=\"s\">'class'</span>)); <span class=\"c\">// 'www zzz' — metodda className emas, 'class'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; class=\\&quot;www zzz\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nconsole.log(elem.getAttribute(&#x27;class&#x27;)); // &#x27;www zzz&#x27; — metodda className emas, &#x27;class&#x27;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>getAttribute('nomi')</code> nima qaytaradi?",
+   "options": [
+    "HTML da yozilgan atribut qiymatini (satr)",
+    "<code>true</code>/<code>false</code>",
+    "Joriy xossa qiymatini",
+    "Element nomini"
+   ]
+  },
+  {
+   "q": "Atribut yo'q bo'lsa getAttribute?",
+   "options": [
+    "<code>undefined</code>",
+    "Xato",
+    "<code>''</code>",
+    "<code>null</code>"
+   ]
+  },
+  {
+   "q": "<code>getAttribute('class')</code> nima uchun ishlaydi (className emas)?",
+   "options": [
+    "Faqat eski brauzerda",
+    "Metodda HTML dagi nom ishlatiladi",
+    "class — xossa",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi inputga yozgandan keyin <code>getAttribute('value')</code> va <code>elem.value</code> farqi?",
+   "options": [
+    "Atribut joriy qiymat",
+    "Farqi yo'q",
+    "Atribut boshlang'ich, xossa joriy qiymat",
+    "Ikkalasi null"
+   ]
+  },
+  {
+   "q": "<code>link.getAttribute('href')</code> va <code>link.href</code> farqi bo'lishi mumkinmi?",
+   "options": [
+    "Faqat rasmda",
+    "Yo'q",
+    "Xato",
+    "Ha, xossa to'liq manzil berishi mumkin"
+   ]
+  }
+ ],
+ "source_n": 367
+}

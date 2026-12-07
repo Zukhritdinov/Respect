@@ -1,0 +1,56 @@
+{
+ "id": "22.5",
+ "topic": 22,
+ "title": "CSS klasslari afzalligi",
+ "html": "<div class=\"theory\"><p>Klasslar afzalligi: dizayn CSS da, mantiq JS da qoladi; stillarni o'zgartirish uchun JS ga tegish shart emas; bitta klassni ko'p elementga qo'llash oson.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bitta klass — ko'p element</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"item\"</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Hammasini belgilash<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.marked</span><span class=\"k\"> </span>{ <span class=\"t\">background</span>: #ffe08a; <span class=\"t\">border-left</span>: 4px solid orange; <span class=\"t\">padding-left</span>: 6px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> items = document.querySelectorAll(<span class=\"s\">'.item'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> item <span class=\"k\">of</span> items) {\n    item.classList.add(<span class=\"s\">'marked'</span>);\n  }\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p class=\\&quot;item\\&quot;&gt;1&lt;/p&gt;\\n&lt;p class=\\&quot;item\\&quot;&gt;2&lt;/p&gt;\\n&lt;p class=\\&quot;item\\&quot;&gt;3&lt;/p&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Hammasini belgilash&lt;/button&gt;&quot;, &quot;css&quot;: &quot;.marked { background: #ffe08a; border-left: 4px solid orange; padding-left: 6px; }&quot;, &quot;js&quot;: &quot;let items = document.querySelectorAll(&#x27;.item&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  for (let item of items) {\\n    item.classList.add(&#x27;marked&#x27;);\\n  }\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har bir paragraf bosilganda unga <code>done</code> klassi qo'shilib/olib tashlansin (ustidan chizilgan matn).</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"task\"</span><span class=\"k\">&gt;</span>Non olish<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"task\"</span><span class=\"k\">&gt;</span>Dars qilish<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">class</span>=<span class=\"s\">\"task\"</span><span class=\"k\">&gt;</span>Sport<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.task</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; }\n<span class=\"k\">.done</span><span class=\"k\"> </span>{ <span class=\"t\">text-decoration</span>: line-through; <span class=\"t\">color</span>: gray; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> task <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'.task'</span>)) {\n  task.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">this</span>.classList.toggle(<span class=\"s\">'done'</span>);\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p class=\\&quot;task\\&quot;&gt;Non olish&lt;/p&gt;\\n&lt;p class=\\&quot;task\\&quot;&gt;Dars qilish&lt;/p&gt;\\n&lt;p class=\\&quot;task\\&quot;&gt;Sport&lt;/p&gt;&quot;, &quot;css&quot;: &quot;.task { cursor: pointer; }\\n.done { text-decoration: line-through; color: gray; }&quot;, &quot;js&quot;: &quot;for (let task of document.querySelectorAll(&#x27;.task&#x27;)) {\\n  task.addEventListener(&#x27;click&#x27;, function() {\\n    this.classList.toggle(&#x27;done&#x27;);\\n  });\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Klasslar afzalligi?",
+   "options": [
+    "Xato bo'lmaydi",
+    "Tezroq yuklanadi",
+    "HTML kerak emas",
+    "Dizayn CSS da, mantiq JS da qoladi"
+   ]
+  },
+  {
+   "q": "Stilni o'zgartirish uchun JS ga tegish kerakmi (klass bilan)?",
+   "options": [
+    "Yo'q, CSS ni o'zgartirish yetarli",
+    "Ikkalasini",
+    "Ha",
+    "HTML ni"
+   ]
+  },
+  {
+   "q": "Bitta klassni ko'p elementga qo'llash?",
+   "options": [
+    "innerHTML bilan",
+    "Imkonsiz",
+    "Faqat bitta elementga",
+    "Sikl bilan classList.add"
+   ]
+  },
+  {
+   "q": "<code>item.classList.add('marked')</code> barcha .item uchun nima kerak?",
+   "options": [
+    "querySelector",
+    "querySelectorAll + sikl",
+    "dataset",
+    "getAttribute"
+   ]
+  },
+  {
+   "q": "Dizayner rangni o'zgartirmoqchi. Klass usulida qayerni o'zgartiradi?",
+   "options": [
+    "JS kodni",
+    "CSS dagi .marked qoidasini",
+    "Hammasini",
+    "HTML ni"
+   ]
+  }
+ ],
+ "source_n": 383
+}

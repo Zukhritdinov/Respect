@@ -1,0 +1,56 @@
+{
+ "id": "6.15",
+ "topic": 6,
+ "title": "Massivlarga element qo'shish",
+ "html": "<div class=\"theory\"><p>Ichki massivga element qo'shish: <code>arr[i].push(qiymat)</code>. Yangi qator qo'shish: <code>arr.push([...])</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ichki massivga push</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [[<span class=\"n\">1</span>, <span class=\"n\">2</span>], [<span class=\"n\">3</span>, <span class=\"n\">4</span>]];\narr[<span class=\"n\">0</span>].push(<span class=\"n\">9</span>);        <span class=\"c\">// birinchi qatorga</span>\narr.push([<span class=\"n\">5</span>, <span class=\"n\">6</span>]);      <span class=\"c\">// yangi qator</span>\nconsole.log(arr);      <span class=\"c\">// [[1,2,9],[3,4],[5,6]]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [[1, 2], [3, 4]];\\narr[0].push(9);        // birinchi qatorga\\narr.push([5, 6]);      // yangi qator\\nconsole.log(arr);      // [[1,2,9],[3,4],[5,6]]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>{a: [1, 2], b: [3]}</code> obyektida <code>b</code> massiviga 4 ni, va yangi <code>c: [5]</code> massivini qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: [<span class=\"n\">1</span>, <span class=\"n\">2</span>], b: [<span class=\"n\">3</span>]};\nobj.b.push(<span class=\"n\">4</span>);\nobj.c = [<span class=\"n\">5</span>];\nconsole.log(obj);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: [1, 2], b: [3]};\\nobj.b.push(4);\\nobj.c = [5];\\nconsole.log(obj);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichki massivga element qo'shish?",
+   "options": [
+    "<code>arr[i].push(x)</code>",
+    "<code>arr.push(x)</code>",
+    "<code>push(arr[i], x)</code>",
+    "<code>arr[i] = x</code>"
+   ]
+  },
+  {
+   "q": "Yangi qator qo'shish?",
+   "options": [
+    "<code>arr[0].push(5, 6)</code>",
+    "<code>arr.push(5, 6)</code>",
+    "<code>arr.push([5, 6])</code>",
+    "<code>arr = [5, 6]</code>"
+   ]
+  },
+  {
+   "q": "<code>let a = [[1,2],[3,4]]; a[0].push(9);</code> — <code>a</code>?",
+   "options": [
+    "<code>[[1,2],[3,4],9]</code>",
+    "<code>[9,[1,2],[3,4]]</code>",
+    "<code>[[1,2,9],[3,4]]</code>",
+    "<code>[[1,2],[3,4,9]]</code>"
+   ]
+  },
+  {
+   "q": "<code>let o = {b: [3]}; o.b.push(4);</code> — <code>o.b</code>?",
+   "options": [
+    "<code>[3, 4]</code>",
+    "<code>[4]</code>",
+    "<code>[4, 3]</code>",
+    "<code>4</code>"
+   ]
+  },
+  {
+   "q": "Obyektga yangi massiv kalitini qo'shish?",
+   "options": [
+    "<code>o.c.push(5)</code> (c yo'q bo'lsa)",
+    "<code>o.push([5])</code>",
+    "<code>o.c = [5]</code>",
+    "<code>o[5] = c</code>"
+   ]
+  }
+ ],
+ "source_n": 183
+}

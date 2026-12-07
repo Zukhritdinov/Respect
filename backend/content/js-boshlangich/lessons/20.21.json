@@ -1,0 +1,56 @@
+{
+ "id": "20.21",
+ "topic": 20,
+ "title": "Sikl ichida nomli ishlovchilar",
+ "html": "<div class=\"theory\">\n<p><code>querySelectorAll</code> va sikl yordamida bitta ishlovchini <b>ko'p elementga</b> bir necha qatorda bog'lash mumkin.</p>\n<p>Ishlovchi qaysi element bosilganini bilishi kerak. Buning uchun funksiya ichida <code>this</code> ishlatiladi (356–357-darslar).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har bir abzatsga ishlovchi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">p</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.querySelectorAll(<span class=\"s\">'p'</span>); <span class=\"c\">// barcha abzatslar</span>\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {                   <span class=\"c\">// har biriga</span>\n  elem.addEventListener(<span class=\"s\">'click'</span>, func);     <span class=\"c\">// bitta func ni bog'laymiz</span>\n}\n\n<span class=\"k\">function</span> func() {\n  console.log(<span class=\"k\">this</span>.textContent); <span class=\"c\">// bosilgan abzats matni</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;text1&lt;/p&gt;\\n&lt;p&gt;text2&lt;/p&gt;\\n&lt;p&gt;text3&lt;/p&gt;&quot;, &quot;css&quot;: &quot;p { cursor: pointer; }&quot;, &quot;js&quot;: &quot;let elems = document.querySelectorAll(&#x27;p&#x27;); // barcha abzatslar\\n\\nfor (let elem of elems) {                   // har biriga\\n  elem.addEventListener(&#x27;click&#x27;, func);     // bitta func ni bog&#x27;laymiz\\n}\\n\\nfunction func() {\\n  console.log(this.textContent); // bosilgan abzats matni\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>function func() { this.value = Number(this.value) + 1; }</code> funksiyasi va input lar berilgan. Istalgan input fokusni yo'qotganda shu funksiya ishlasin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">value</span>=<span class=\"s\">\"10\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">value</span>=<span class=\"s\">\"100\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {                    <span class=\"c\">// berilgan funksiya</span>\n  <span class=\"k\">this</span>.value = Number(<span class=\"k\">this</span>.value) + <span class=\"n\">1</span>; <span class=\"c\">// this — fokus yo'qotgan input</span>\n}\n\n<span class=\"k\">let</span> inputs = document.querySelectorAll(<span class=\"s\">'input'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> input <span class=\"k\">of</span> inputs) {\n  input.addEventListener(<span class=\"s\">'blur'</span>, func); <span class=\"c\">// har bir inputga blur ishlovchisi</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input value=\\&quot;1\\&quot;&gt;\\n&lt;input value=\\&quot;10\\&quot;&gt;\\n&lt;input value=\\&quot;100\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {                    // berilgan funksiya\\n  this.value = Number(this.value) + 1; // this — fokus yo&#x27;qotgan input\\n}\\n\\nlet inputs = document.querySelectorAll(&#x27;input&#x27;);\\nfor (let input of inputs) {\\n  input.addEventListener(&#x27;blur&#x27;, func); // har bir inputga blur ishlovchisi\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Sonli abzatslar berilgan. Istalgan abzats bosilganda undagi son kvadratga ko'tarilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>4<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">p</span><span class=\"k\"> </span>{ <span class=\"t\">cursor</span>: pointer; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> square() {\n  <span class=\"k\">this</span>.textContent = <span class=\"k\">this</span>.textContent ** <span class=\"n\">2</span>; <span class=\"c\">// ** — darajaga ko'tarish</span>\n}\n\n<span class=\"k\">let</span> elems = document.querySelectorAll(<span class=\"s\">'p'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {\n  elem.addEventListener(<span class=\"s\">'click'</span>, square);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;2&lt;/p&gt;\\n&lt;p&gt;3&lt;/p&gt;\\n&lt;p&gt;4&lt;/p&gt;&quot;, &quot;css&quot;: &quot;p { cursor: pointer; }&quot;, &quot;js&quot;: &quot;function square() {\\n  this.textContent = this.textContent ** 2; // ** — darajaga ko&#x27;tarish\\n}\\n\\nlet elems = document.querySelectorAll(&#x27;p&#x27;);\\nfor (let elem of elems) {\\n  elem.addEventListener(&#x27;click&#x27;, square);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ko'p elementga bitta ishlovchi bog'lashning qisqa usuli?",
+   "options": [
+    "CSS",
+    "innerHTML",
+    "querySelectorAll + sikl",
+    "Har biriga alohida qator"
+   ]
+  },
+  {
+   "q": "Siklda <code>elem.addEventListener('click', func)</code> — func ichida bosilgan element?",
+   "options": [
+    "<code>document</code>",
+    "<code>elems</code>",
+    "<code>this</code>",
+    "<code>elem</code> doim oxirgisi"
+   ]
+  },
+  {
+   "q": "<code>func</code> ichida <code>this.textContent</code> abzats bosilganda?",
+   "options": [
+    "Hamma abzatslar matni",
+    "Birinchi abzats matni",
+    "<code>undefined</code>",
+    "Shu abzats matni"
+   ]
+  },
+  {
+   "q": "6 ta abzats bo'lsa addEventListener necha marta chaqiriladi?",
+   "options": [
+    "6",
+    "0",
+    "12",
+    "1"
+   ]
+  },
+  {
+   "q": "Funksiya nechta yaratiladi (nomli func)?",
+   "options": [
+    "12",
+    "0",
+    "1",
+    "6"
+   ]
+  }
+ ],
+ "source_n": 359
+}

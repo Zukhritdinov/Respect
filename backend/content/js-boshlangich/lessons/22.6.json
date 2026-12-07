@@ -1,0 +1,56 @@
+{
+ "id": "22.6",
+ "topic": 22,
+ "title": "Stillashni qo'llash",
+ "html": "<div class=\"theory\"><p>Amaliy misol: inputga kiritilgan qiymatga qarab elementni stillash.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Rangni inputdan olish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"color\"</span> <span class=\"t\">placeholder</span>=<span class=\"s\">\"rang: red, #0a0 ...\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"width:100px;height:60px;border:1px solid #999\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> input = document.querySelector(<span class=\"s\">'#color'</span>);\n<span class=\"k\">let</span> box = document.querySelector(<span class=\"s\">'#box'</span>);\ninput.addEventListener(<span class=\"s\">'input'</span>, <span class=\"k\">function</span>() {\n  box.style.backgroundColor = <span class=\"k\">this</span>.value;   <span class=\"c\">// kiritilgan rang</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;color\\&quot; placeholder=\\&quot;rang: red, #0a0 ...\\&quot;&gt;\\n&lt;div id=\\&quot;box\\&quot; style=\\&quot;width:100px;height:60px;border:1px solid #999\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let input = document.querySelector(&#x27;#color&#x27;);\\nlet box = document.querySelector(&#x27;#box&#x27;);\\ninput.addEventListener(&#x27;input&#x27;, function() {\\n  box.style.backgroundColor = this.value;   // kiritilgan rang\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Input va div berilgan. Inputga son kiritilganda div kengligi shuncha piksel bo'lsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"w\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"number\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"100\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"width:100px;height:40px;background:teal\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> box = document.querySelector(<span class=\"s\">'#box'</span>);\ndocument.querySelector(<span class=\"s\">'#w'</span>).addEventListener(<span class=\"s\">'input'</span>, <span class=\"k\">function</span>() {\n  box.style.width = <span class=\"k\">this</span>.value + <span class=\"s\">'px'</span>;\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;w\\&quot; type=\\&quot;number\\&quot; value=\\&quot;100\\&quot;&gt;\\n&lt;div id=\\&quot;box\\&quot; style=\\&quot;width:100px;height:40px;background:teal\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let box = document.querySelector(&#x27;#box&#x27;);\\ndocument.querySelector(&#x27;#w&#x27;).addEventListener(&#x27;input&#x27;, function() {\\n  box.style.width = this.value + &#x27;px&#x27;;\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Input ga yozilgan rangni elementga berish?",
+   "options": [
+    "<code>box.className = this.value</code>",
+    "<code>box.value = color</code>",
+    "<code>box.style.backgroundColor = this.value</code>",
+    "<code>box.color = this.value</code>"
+   ]
+  },
+  {
+   "q": "Har harf yozilganda ishlaydigan hodisa?",
+   "options": [
+    "<code>blur</code>",
+    "<code>focus</code>",
+    "<code>click</code>",
+    "<code>input</code>"
+   ]
+  },
+  {
+   "q": "Inputga <code>'red'</code> yozilsa box?",
+   "options": [
+    "Qizil matn oladi",
+    "Xato",
+    "Qizil fon oladi",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Noto'g'ri rang nomi (<code>'qizil'</code>) yozilsa?",
+   "options": [
+    "Sahifa yopiladi",
+    "Brauzer qiymatni qabul qilmaydi, fon o'zgarmaydi",
+    "Qora bo'ladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Inputdagi sonni kenglik qilib berish?",
+   "options": [
+    "<code>box.style.width = this.value</code>",
+    "<code>box.style = width</code>",
+    "<code>box.style.width = this.value + 'px'</code>",
+    "<code>box.width = px</code>"
+   ]
+  }
+ ],
+ "source_n": 384
+}

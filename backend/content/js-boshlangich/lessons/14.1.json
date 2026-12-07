@@ -1,0 +1,56 @@
+{
+ "id": "14.1",
+ "topic": 14,
+ "title": "Rekursiyaga kirish",
+ "html": "<div class=\"theory\"><p><b>Rekursiya</b> — funksiyaning o'zini o'zi chaqirishi. Albatta <b>to'xtash sharti</b> bo'lishi kerak, aks holda cheksiz chaqiruv bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 1 dan 5 gacha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">1</span>;\n<span class=\"k\">function</span> func() {\n  console.log(i);\n  i++;\n  <span class=\"k\">if</span> (i &lt;= <span class=\"n\">5</span>) {       <span class=\"c\">// to'xtash sharti</span>\n    func();           <span class=\"c\">// o'zini chaqirish</span>\n  }\n}\nfunc();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 1;\\nfunction func() {\\n  console.log(i);\\n  i++;\\n  if (i &lt;= 5) {       // to&#x27;xtash sharti\\n    func();           // o&#x27;zini chaqirish\\n  }\\n}\\nfunc();&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Rekursiya bilan dastlabki 10 ta Fibonachchi sonini chiqaring (1, 2, 3, 5, ...). Asos: <code>func(1, 2)</code>.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">function</span> func(prevPrev, prev) {\n  console.log(prevPrev);\n  count++;\n  <span class=\"k\">if</span> (count &lt; <span class=\"n\">10</span>) {\n    func(prev, prevPrev + prev);   <span class=\"c\">// keyingi juftlik</span>\n  }\n}\nfunc(<span class=\"n\">1</span>, <span class=\"n\">2</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let count = 0;\\nfunction func(prevPrev, prev) {\\n  console.log(prevPrev);\\n  count++;\\n  if (count &lt; 10) {\\n    func(prev, prevPrev + prev);   // keyingi juftlik\\n  }\\n}\\nfunc(1, 2);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Oldingi masalani o'zgartiring: funksiya sonlarni chiqarmasin, balki 10 ta Fibonachchi sonidan iborat massiv qaytarsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func(prevPrev, prev, res = []) {\n  res.push(prevPrev);\n  <span class=\"k\">if</span> (res.length &lt; <span class=\"n\">10</span>) {\n    <span class=\"k\">return</span> func(prev, prevPrev + prev, res);\n  }\n  <span class=\"k\">return</span> res;\n}\nconsole.log(func(<span class=\"n\">1</span>, <span class=\"n\">2</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func(prevPrev, prev, res = []) {\\n  res.push(prevPrev);\\n  if (res.length &lt; 10) {\\n    return func(prev, prevPrev + prev, res);\\n  }\\n  return res;\\n}\\nconsole.log(func(1, 2));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Rekursiya nima?",
+   "options": [
+    "Sikl turi",
+    "Funksiyani o'chirish",
+    "Funksiyaning o'zini o'zi chaqirishi",
+    "Massivni aylanish"
+   ]
+  },
+  {
+   "q": "Rekursiyada nima albatta bo'lishi kerak?",
+   "options": [
+    "Global o'zgaruvchi",
+    "<code>for</code> sikl",
+    "To'xtash sharti",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "To'xtash sharti bo'lmasa nima bo'ladi?",
+   "options": [
+    "Hech narsa",
+    "Funksiya bir marta ishlaydi",
+    "Sikl kabi to'xtaydi",
+    "Cheksiz chaqiruv va stek to'lib xato"
+   ]
+  },
+  {
+   "q": "Darsdagi misolda <code>i &lt;= 5</code> sharti bilan nechta son chiqadi?",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "Cheksiz"
+   ]
+  },
+  {
+   "q": "Fibonachchi <code>func(1, 2)</code> ketma-ketligida 3-son?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "2"
+   ]
+  }
+ ],
+ "source_n": 274
+}

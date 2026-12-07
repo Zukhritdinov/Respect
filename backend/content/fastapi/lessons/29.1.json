@@ -1,0 +1,62 @@
+{
+ "id": "29.1",
+ "topic": 29,
+ "title": "PUT: yozuvni butunlay almashtirish",
+ "html": "<p>Yaratish (<code>POST</code>) va o'qishdan (<code>GET</code>) keyin navbat <b>yangilashga</b> keladi. HTTP'da buning ikki usuli bor: <code>PUT</code> — yozuvni <b>butunlay</b> yangisiga almashtiradi, <code>PATCH</code> — faqat yuborilgan maydonlarni o'zgartiradi. Avval <code>PUT</code> ni ko'ramiz. Misolda baza o'rnida oddiy lug'at, yozuvlar esa 28-mavzudagi <code>jsonable_encoder</code> bilan saqlanadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.encoders <span class=\"k\">import</span> jsonable_encoder\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    muallif: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span> = 50000\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\nbaza = {<span class=\"s\">\"k1\"</span>: {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"muallif\"</span>: <span class=\"s\">\"A. Qahhor\"</span>, <span class=\"s\">\"narx\"</span>: 70000, <span class=\"s\">\"teglar\"</span>: [<span class=\"s\">\"roman\"</span>]}}\n\n\n@app.put(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> almashtir(kid: <span class=\"t\">str</span>, kitob: Kitob):\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> baza:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    baza[kid] = jsonable_encoder(kitob)\n    <span class=\"k\">return</span> baza[kid]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">class</span> Kitob(BaseModel):</code></td><td>Bitta model ham yaratish, ham <code>PUT</code> uchun: <code>PUT</code> to'liq yozuvni kutadi, shuning uchun majburiy maydonlar majburiyligicha qoladi.</td></tr><tr><td>11</td><td><code>narx: <span class=\"t\">int</span> = 50000</code></td><td>Standart qiymatli maydonlar — <code>PUT</code> ning tuzog'i shu yerda: yuborilmasa standart qiymat bilan to'ldiriladi.</td></tr><tr><td>20</td><td><code><span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> baza:</code></td><td>Yo'q yozuvni yangilab bo'lmaydi — 26-mavzudagidek 404.</td></tr><tr><td>22</td><td><code>baza[kid] = jsonable_encoder(kitob)</code></td><td>Eski yozuv <b>butunlay</b> yangisi bilan almashtiriladi, eski qiymatlardan hech narsa qolmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /kitoblar/k1\n  body: {\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 75000, \"teglar\": [\"roman\", \"klassika\"]}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 75000, \"teglar\": [\"roman\", \"klassika\"]}\n\n→ PUT /kitoblar/k1\n  body: {\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\"}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 50000, \"teglar\": []}\n\n→ PUT /kitoblar/k9\n  body: {\"nom\": \"X\", \"muallif\": \"Y\"}\n← 404\n{\"detail\": \"Kitob topilmadi\"}</pre></details>\n<p>Ikkinchi so'rovga diqqat qiling. Mijoz faqat muallif ismini to'g'rilamoqchi edi va <code>narx</code> hamda <code>teglar</code> ni yubormadi. Natijada narx <b>50000</b> ga, teglar <b>bo'sh ro'yxatga</b> qaytdi — 70000 so'mlik kitob ogohlantirishsiz arzonlashdi. Bu xato emas, <code>PUT</code> ning ma'nosi shunday: \"mana yozuvning yangi to'liq holati\". Yuborilmagan maydon — \"standart qiymat\" degani.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>PUT</code> bilan faqat bitta maydonni o'zgartirmoqchi bo'lsangiz, mijoz <b>barcha</b> maydonlarni (o'zgarmaganlarini ham) yuborishi shart. Aks holda ma'lumot jimgina yo'qoladi. Qisman yangilash uchun <code>PATCH</code> bor (keyingi dars).</div>\n<table><thead><tr><th>Usul</th><th>Ma'nosi</th><th>Yuborilmagan maydon</th></tr></thead><tbody><tr><td><code>PUT</code></td><td>Yozuvni to'liq almashtirish</td><td>Standart qiymatga qaytadi (yoki majburiy bo'lsa 422)</td></tr><tr><td><code>PATCH</code></td><td>Faqat yuborilganini o'zgartirish</td><td>Eski qiymati saqlanadi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"29.1\"><div class=\"card\"><b>🧪 Simulyator:</b> \"bar\" ni PUT bilan yangilang\n<textarea id=\"b1b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bu1('b1','PUT')\">{\"name\": \"Barz\", \"price\": 62}</textarea>\n<pre id=\"b1o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>PUT</code> — yozuvning to'liq yangi holati; eski qiymatlar saqlanmaydi.</li><li>Standart qiymatli maydon yuborilmasa, <code>PUT</code> uni standart qiymatga qaytaradi — ma'lumot yo'qolishi mumkin.</li><li>Yo'q yozuvni yangilashda 404 qaytaring.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Yozuvni butunlay almashtiradigan HTTP metodi?"
+  },
+  {
+   "q": "<code>narx: int = 50000</code> maydoni <code>PUT</code> so'rovida yuborilmasa, saqlangan narx qancha bo'ladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>PUT</code> ning ma'nosi?",
+   "options": [
+    "Faqat yuborilgan maydonlarni o'zgartirish",
+    "Yozuvni o'chirish",
+    "Yozuvni to'liq yangi holat bilan almashtirish",
+    "Yangi yozuv yaratish"
+   ]
+  },
+  {
+   "q": "<code>PUT</code> da standart qiymatli maydon yuborilmasa?",
+   "options": [
+    "None bo'ladi",
+    "422",
+    "Standart qiymatga qaytadi",
+    "Eski qiymat saqlanadi"
+   ]
+  },
+  {
+   "q": "<code>PUT</code> da majburiy maydon yuborilmasa?",
+   "options": [
+    "422",
+    "200",
+    "None",
+    "Eski qiymat saqlanadi"
+   ]
+  },
+  {
+   "q": "Yo'q yozuvni <code>PUT</code> bilan yangilash?",
+   "options": [
+    "500",
+    "201",
+    "404 qaytarish kerak",
+    "200"
+   ]
+  },
+  {
+   "q": "Faqat bitta maydonni o'zgartirish uchun mosroq metod?",
+   "options": [
+    "PUT",
+    "PATCH",
+    "GET",
+    "POST"
+   ]
+  }
+ ]
+}

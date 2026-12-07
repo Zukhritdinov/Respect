@@ -1,0 +1,65 @@
+{
+ "id": "145.2",
+ "topic": 145,
+ "title": "Kurs yakuni",
+ "html": "<p>Tabriklaymiz — JavaScript kursining oxiridasiz. Yo'l qanday edi?</p>\n<table><thead><tr><th>Qism</th><th>Nimani bilasiz</th></tr></thead><tbody><tr><td>Fundamental, Amaliy</td><td>Til asoslari: o'zgaruvchi, shart, sikl, funksiya, obyekt, massiv</td></tr><tr><td>Chuqur</td><td>Yopilish, prototip, klass, promis, modul, proxy</td></tr><tr><td>Brauzer</td><td>DOM, uslub, koordinata</td></tr><tr><td>Hodisalar, Formalar</td><td>Delegatsiya, pointer, validatsiya</td></tr><tr><td>Tarmoq, Saqlash</td><td>fetch, abort, CORS, WebSocket, IndexedDB</td></tr><tr><td>Animatsiya, Veb-komponentlar</td><td>rAF, custom elements, shadow DOM</td></tr><tr><td>Regex va xavfsizlik</td><td>Qoliplar, XSS, CSP</td></tr><tr><td>Node.js, Loyihalar</td><td>Server, testlar, to'rtta to'liq ilova</td></tr></tbody></table>\n<h2>O'zingizni tekshiring</h2>\n<pre><span class=\"k\">async</span> <span class=\"k\">function</span> natija() {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"a\"</span>);\n  <span class=\"k\">await</span> <span class=\"k\">null</span>;\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"b\"</span>);\n}\n<span class=\"k\">const</span> f = ((n) =&gt; () =&gt; n++)(1);\n\nnatija();\n<span class=\"t\">console</span>.log(<span class=\"s\">\"c\"</span>, f(), f());\n<span class=\"t\">Promise</span>.resolve().then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"d\"</span>));\n<span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"e\"</span>));\n<span class=\"t\">console</span>.log([3, 20, 100].sort(), [...<span class=\"s\">\"abc\"</span>].at(-1), 0.1 + 0.2 === 0.3);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">await</span> <span class=\"k\">null</span>;</code></td><td><code>await</code> dan keyingi qism mikrovazifaga o'tadi (118).</td></tr><tr><td>6</td><td><code><span class=\"k\">const</span> f = ((n) =&gt; () =&gt; n++)(1);</code></td><td>Yopilish: <code>n</code> funksiya ichida yashaydi.</td></tr><tr><td>12</td><td><code><span class=\"t\">console</span>.log([3, 20, 100].sort(), [...<span class=\"s\">\"abc\"</span>].at(-1), 0.1 + 0.2 === 0.3);</code></td><td><code>sort</code> satr kabi saralaydi — sonlar uchun <code>(a, b) =&gt; a - b</code>. Va kasr sonlar aniq emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">a\nc 1 2\n[ 100, 20, 3 ] c false\nb\nd\ne</pre></details>\n<p>Har natijani <b>nega</b> shunday ekanini tushuntirib bera olsangiz — asoslaringiz mustahkam.</p>\n<h2>Keyin nima?</h2>\n<ul><li><b>TypeScript</b> — turlar bilan JavaScript; katta loyihada standart.</li><li><b>React</b> (bu sayt ham unda yozilgan) yoki Vue — komponentli interfeys.</li><li><b>FastAPI kursi</b> — to'liq backend: baza, xavfsizlik, deploy.</li><li><b>Git va GitHub</b> — loyihalaringizni ko'rsatadigan vitrina.</li><li>Eng muhimi: har hafta bitta <b>kichik, tugallangan</b> loyiha.</li></ul>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>145 mavzu: til, brauzer, tarmoq, Node.</li><li>Natijani oldindan aytish — tushunish belgisi.</li><li>Keyingi qadam: TypeScript, React, FastAPI, Git.</li><li>Tugallangan kichik loyihalar — eng yaxshi o'qituvchi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Turlar bilan JavaScript tili?"
+  },
+  {
+   "q": "<code>[3, 20, 100].sort()</code> natijasining birinchisi?"
+  },
+  {
+   "q": "<code>await</code> dan keyingi kod qaysi navbatga tushadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Yuqoridagi misolda \"e\" qachon?",
+   "options": [
+    "Birinchi",
+    "Chiqmaydi",
+    "c dan keyin",
+    "Eng oxirida"
+   ]
+  },
+  {
+   "q": "<code>0.1 + 0.2 === 0.3</code>?",
+   "options": [
+    "true",
+    "Xato",
+    "false",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>f(), f()</code>?",
+   "options": [
+    "1 1",
+    "0 1",
+    "2 3",
+    "1 2"
+   ]
+  },
+  {
+   "q": "Bu sayt frontend'i?",
+   "options": [
+    "Angular",
+    "React",
+    "jQuery",
+    "Vue"
+   ]
+  },
+  {
+   "q": "Katta loyihada turlar?",
+   "options": [
+    "JSON",
+    "Babel",
+    "TypeScript",
+    "JSX"
+   ]
+  }
+ ]
+}

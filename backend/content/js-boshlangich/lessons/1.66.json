@@ -1,0 +1,56 @@
+{
+ "id": "1.66",
+ "topic": 1,
+ "title": "Amallar amaliyoti",
+ "html": "<div class=\"theory\"><p>O'tilgan amallarni mustahkamlash uchun masalalar.</p></div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kvadrat tomoni <code>a = 5</code>. Uning yuzi va perimetrini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>;\nconsole.log(a * a);   <span class=\"c\">// yuza: 25</span>\nconsole.log(<span class=\"n\">4</span> * a);   <span class=\"c\">// perimetr: 20</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5;\\nconsole.log(a * a);   // yuza: 25\\nconsole.log(4 * a);   // perimetr: 20&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">To'g'ri to'rtburchak tomonlari <code>a = 3</code>, <code>b = 4</code>. Yuzi va perimetrini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">3</span>, b = <span class=\"n\">4</span>;\nconsole.log(a * b);         <span class=\"c\">// yuza: 12</span>\nconsole.log(<span class=\"n\">2</span> * (a + b));   <span class=\"c\">// perimetr: 14</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 3, b = 4;\\nconsole.log(a * b);         // yuza: 12\\nconsole.log(2 * (a + b));   // perimetr: 14&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\"><code>num = 123</code>. Uning raqamlari yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">123</span>;\n<span class=\"k\">let</span> str = String(num);            <span class=\"c\">// '123'</span>\nconsole.log(+str[<span class=\"n\">0</span>] + +str[<span class=\"n\">1</span>] + +str[<span class=\"n\">2</span>]);  <span class=\"c\">// 6</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 123;\\nlet str = String(num);            // &#x27;123&#x27;\\nconsole.log(+str[0] + +str[1] + +str[2]);  // 6&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Daqiqalar soni <code>min = 135</code>. Uni soat va daqiqaga aylantiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> min = <span class=\"n\">135</span>;\n<span class=\"k\">let</span> hours = Math.floor(min / <span class=\"n\">60</span>);  <span class=\"c\">// butun soatlar: 2 (Math.floor — pastga yaxlitlash)</span>\n<span class=\"k\">let</span> rest = min % <span class=\"n\">60</span>;               <span class=\"c\">// qolgan daqiqalar: 15</span>\nconsole.log(hours + <span class=\"s\">' soat '</span> + rest + <span class=\"s\">' daqiqa'</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let min = 135;\\nlet hours = Math.floor(min / 60);  // butun soatlar: 2 (Math.floor — pastga yaxlitlash)\\nlet rest = min % 60;               // qolgan daqiqalar: 15\\nconsole.log(hours + &#x27; soat &#x27; + rest + &#x27; daqiqa&#x27;);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">5-mashq</p>\n<div class=\"task-q\"><code>a = 3</code>, <code>b = 5</code> o'zgaruvchilarining qiymatlarini almashtiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">3</span>, b = <span class=\"n\">5</span>;\n<span class=\"k\">let</span> temp = a;   <span class=\"c\">// vaqtincha saqlaymiz</span>\na = b;          <span class=\"c\">// a = 5</span>\nb = temp;       <span class=\"c\">// b = 3</span>\nconsole.log(a, b);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 3, b = 5;\\nlet temp = a;   // vaqtincha saqlaymiz\\na = b;          // a = 5\\nb = temp;       // b = 3\\nconsole.log(a, b);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Kvadrat tomoni a = 5. Yuzi qaysi ifoda?",
+   "options": [
+    "<code>a / 2</code>",
+    "<code>a * a</code>",
+    "<code>4 * a</code>",
+    "<code>a + a</code>"
+   ]
+  },
+  {
+   "q": "To'g'ri to'rtburchak (a = 3, b = 4) perimetri?",
+   "options": [
+    "24",
+    "7",
+    "14",
+    "12"
+   ]
+  },
+  {
+   "q": "135 daqiqada nechta to'liq soat bor? (<code>Math.floor(135 / 60)</code>)",
+   "options": [
+    "3",
+    "2.25",
+    "2",
+    "15"
+   ]
+  },
+  {
+   "q": "135 daqiqadan soatlar ajratilgach necha daqiqa qoladi? (<code>135 % 60</code>)",
+   "options": [
+    "2",
+    "0",
+    "75",
+    "15"
+   ]
+  },
+  {
+   "q": "a va b qiymatlarini almashtirishda nega uchinchi o'zgaruvchi (temp) kerak?",
+   "options": [
+    "Ikki o'zgaruvchi bilan JS ishlamaydi",
+    "temp — maxsus kalit so'z",
+    "a = b qilinganda a ning eski qiymati yo'qolmasligi uchun",
+    "Faqat sonlar uchun kerak"
+   ]
+  }
+ ],
+ "source_n": 65
+}

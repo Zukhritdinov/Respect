@@ -1,0 +1,86 @@
+{
+ "id": "5.5",
+ "topic": 5,
+ "title": "f-string bilan formatlash va maxsus belgilar",
+ "html": "<p>Python'da matnni formatlashning bir necha usuli bor, lekin hozirgi va eng qulayi — <b>f-string</b>. U bilan 2.4-darsda tanishdik. Endi uning ikki kuchli imkoniyatini ko'ramiz: <code>{}</code> ichida hisoblash va <b>format belgilari</b> — bular chiroyli jadval, chek va hisobotlar uchun kerak.</p>\n<h2>{} ichida ifoda</h2>\n<pre>narx = 15000\nsoni = 3\n<span class=\"t\">print</span>(<span class=\"s\">f\"Jami: {narx * soni} so'm\"</span>)\nism = <span class=\"s\">\"aziza\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">f\"Salom, {ism.title()}!\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"Jami: {narx * soni} so'm\"</span>)</code></td><td><code>{}</code> ichida faqat nom emas, istalgan ifoda yozish mumkin — u hisoblanib, natija matnga qo'yiladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"Salom, {ism.title()}!\"</span>)</code></td><td>Metod chaqiruvi ham ifoda — <code>title()</code> natijasi qo'yiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Jami: 45000 so'm\nSalom, Aziza!</pre></details>\n<h2>Format belgilari: {qiymat:format}</h2>\n<p>Ikki nuqtadan keyin qiymat <b>qanday ko'rinishda</b> chiqishi yoziladi:</p>\n<table><thead><tr><th>Yozuv</th><th>Ma'nosi</th><th>Natija</th></tr></thead><tbody><tr><td><code>f\"{3.14159:.2f}\"</code></td><td>2 ta kasr xona</td><td><code>3.14</code></td></tr><tr><td><code>f\"{1500000:,}\"</code></td><td>Minglar ajratgichi</td><td><code>1,500,000</code></td></tr><tr><td><code>f\"{7:03d}\"</code></td><td>3 xonali, oldi nol bilan</td><td><code>007</code></td></tr><tr><td><code>f\"{0.75:.0%}\"</code></td><td>Foiz</td><td><code>75%</code></td></tr><tr><td><code>f\"{'ok':&gt;6}\"</code></td><td>6 joyga, o'ngga tekislash</td><td><code>'    ok'</code></td></tr><tr><td><code>f\"{'ok':&lt;6}\"</code></td><td>Chapga tekislash</td><td><code>'ok    '</code></td></tr><tr><td><code>f\"{'ok':^6}\"</code></td><td>Markazga</td><td><code>'  ok  '</code></td></tr><tr><td><code>f\"{'ok':*^6}\"</code></td><td>Markazga, <code>*</code> bilan to'ldirib</td><td><code>'<b>ok</b>'</code></td></tr></tbody></table>\n<p class=\"ex-title\">🧪 Chek chiqarish</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">f\"{'Mahsulot':&lt;10}{'Narx':&gt;8}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"-\"</span> * 18)\n<span class=\"t\">print</span>(<span class=\"s\">f\"{'Non':&lt;10}{4000:&gt;8,}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">f\"{'Sut':&lt;10}{12500:&gt;8,}\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">f\"{'JAMI':&lt;10}{16500:&gt;8,}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{'Mahsulot':&lt;10}{'Narx':&gt;8}\"</span>)</code></td><td>Har bir ustunga aniq kenglik beramiz: nom — 10 joy, chapga; narx — 8 joy, o'ngga tekislangan.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{'Non':&lt;10}{4000:&gt;8,}\"</span>)</code></td><td>Kengliklar har qatorda bir xil bo'lgani uchun ustunlar tekis turadi. <code>&gt;8,</code> — o'ngga tekislash va minglar ajratgichi birga.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Mahsulot      Narx\n------------------\nNon          4,000\nSut         12,500\nJAMI        16,500</pre></details>\n<h2>Xato qidirish uchun: {nom=}</h2>\n<pre>x = 7\ny = 3\n<span class=\"t\">print</span>(<span class=\"s\">f\"{x=}, {y=}, {x * y=}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{x=}, {y=}, {x * y=}\"</span>)</code></td><td>Teng belgisi ifodaning o'zini ham, qiymatini ham chiqaradi. Dastur kutilganidek ishlamayotganda qiymatlarni tez ko'rish uchun juda qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">x=7, y=3, x * y=21</pre></details>\n<h2>Maxsus belgilar va teskari chiziq muammosi</h2>\n<p>1.3-darsda <code>\\n</code> va <code>\\t</code> bilan tanishdik. Teskari chiziq <code>\\</code> matn ichida \"keyingi belgi maxsus\" degan ishora. Bu Windows fayl yo'llarida kutilmagan natija beradi:</p>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"C:\\new\\test\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"C:\\\\new\\\\test\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">r\"C:\\new\\test\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"C:\\new\\test\"</span>)</code></td><td><code>\\n</code> yangi qatorga, <code>\\t</code> tabulyatsiyaga aylandi — yo'l buzildi! Kod xato bermadi, shuning uchun bunday muammoni sezmay qolish oson.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"C:\\\\new\\\\test\"</span>)</code></td><td>Yechim 1: <code>\\\\</code> — teskari chiziqning o'zini bildiradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">r\"C:\\new\\test\"</span>)</code></td><td>Yechim 2: <b>raw satr</b> — <code>r</code> harfi bilan boshlangan satrda teskari chiziq oddiy belgi. Windows yo'llari uchun eng qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">C:\new\test\nC:\\new\\test\nC:\\new\\test</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Python 3.12 dan boshlab <code>\"C:\\data\"</code> kabi noma'lum maxsus belgili matn uchun ogohlantirish (SyntaxWarning) chiqadi — bu \"teskari chiziqni tekshiring\" degan ishora. Raw satr ishlatsangiz, ogohlantirish bo'lmaydi.</div>\n<pre>papka = r\"C:\\Users\\Ali\\\"</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>papka = r\"C:\\Users\\Ali\\\"</code></td><td>Raw satrning bitta nozik joyi: u <b>toq sondagi teskari chiziq bilan tugay olmaydi</b> — oxirgi <code>\\\"</code> qo'shtirnoqni \"yopuvchi\" emas, matnning bir qismi deb o'qiladi. Yechim: oxirgi chiziqni qo'shmang yoki <code>r\"C:\\Users\\Ali\" + \"\\\\\"</code> deb alohida qo'shing.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    papka = r\"C:\\Users\\Ali\\\"\n            ^\nSyntaxError: unterminated string literal</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Boshqa formatlash usullari ham bor: <code>\"{} yosh\".format(15)</code> va eski <code>\"%d yosh\" % 15</code>. Ularni eski kodlarda uchratasiz, lekin yangi kodda f-string ishlating.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>f-string <code>{}</code> ichida istalgan ifoda ishlaydi.</li><li><code>:.2f</code> — kasr xonalar, <code>:,</code> — minglar, <code>:03d</code> — nollar bilan, <code>:.0%</code> — foiz.</li><li><code>:&lt;10</code>, <code>:&gt;10</code>, <code>:^10</code> — tekislash; <code>:*^10</code> — to'ldiruvchi belgi bilan.</li><li><code>f\"{x=}\"</code> — ifoda va qiymatni birga chiqaradi.</li><li>Windows yo'llari uchun <code>r\"...\"</code> yoki <code>\\\\</code>; raw satr teskari chiziq bilan tugay olmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(f\"{5:03d}\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(f\"{2.71828:.3f}\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(f\"{'x':*^5}\")</code>"
+  },
+  {
+   "q": "Natija nima? <code>a = 4</code> keyin <code>print(f\"{a * a}\")</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>f\"{9.876:.1f}\"</code> natijasi?",
+   "options": [
+    "9.8",
+    "9.876",
+    "9.9",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>f\"{42:05d}\"</code> natijasi?",
+   "options": [
+    "42",
+    "42000",
+    "  42",
+    "00042"
+   ]
+  },
+  {
+   "q": "Matnni 10 joyga o'ngga tekislash?",
+   "options": [
+    "<code>f\"{s:^10}\"</code>",
+    "<code>f\"{s:&gt;10}\"</code>",
+    "<code>f\"{s:&lt;10}\"</code>",
+    "<code>f\"{s:10f}\"</code>"
+   ]
+  },
+  {
+   "q": "<code>x = 5; f\"{x=}\"</code> natijasi?",
+   "options": [
+    "\"5\"",
+    "\"x=5\"",
+    "\"x\"",
+    "\"=5\""
+   ]
+  },
+  {
+   "q": "<code>print(\"C:\\new\")</code> nima uchun yo'lni buzadi?",
+   "options": [
+    "Python Windows'ni tanimaydi",
+    "Xato beradi",
+    "Buzmaydi",
+    "<code>\\n</code> yangi qator belgisi bo'lib qoladi"
+   ]
+  },
+  {
+   "q": "Raw satr qanday belgi bilan tugay olmaydi?",
+   "options": [
+    "Toq sondagi teskari chiziq",
+    "Bo'sh joy",
+    "Harf",
+    "Raqam"
+   ]
+  },
+  {
+   "q": "<code>f\"{1234567:,}\"</code> natijasi?",
+   "options": [
+    "1234567",
+    "1 234 567",
+    "1.234.567",
+    "1,234,567"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "7.3",
+ "topic": 7,
+ "title": "break, continue, pass va sikldagi else",
+ "html": "<p>Ba'zan siklni muddatidan oldin to'xtatish yoki bitta aylanishni o'tkazib yuborish kerak bo'ladi:</p>\n<table><thead><tr><th>So'z</th><th>Nima qiladi</th></tr></thead><tbody><tr><td><code>break</code></td><td>Siklni <b>butunlay</b> to'xtatadi</td></tr><tr><td><code>continue</code></td><td>Shu aylanishning qolganini tashlab, <b>keyingisiga</b> o'tadi</td></tr><tr><td><code>pass</code></td><td>Hech narsa qilmaydi — bo'sh blok o'rnini egallaydi</td></tr></tbody></table>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kitobdan bir so'zni qidiryapsiz. Topdingiz — kitobni yopasiz (<code>break</code>). Rasmli sahifa chiqdi — o'qimay varaqlaysiz (<code>continue</code>).</div>\n<h2>break va continue</h2>\n<pre><span class=\"k\">for</span> son <span class=\"k\">in</span> [4, 9, 14, 20]:\n    <span class=\"k\">if</span> son % 7 == 0:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Topildi:\"</span>, son)\n        <span class=\"k\">break</span>\n    <span class=\"t\">print</span>(son, <span class=\"s\">\"mos emas\"</span>)\n<span class=\"k\">for</span> son <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 8):\n    <span class=\"k\">if</span> son % 3 == 0:\n        <span class=\"k\">continue</span>\n    <span class=\"t\">print</span>(son, end=<span class=\"s\">\" \"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">break</span></code></td><td>Topilgach qolganini tekshirish shart emas. 20 ga navbat ham kelmadi.</td></tr><tr><td>8</td><td><code><span class=\"k\">continue</span></code></td><td>3 va 6 uchun pastdagi <code>print</code> ga yetmasdan keyingi songa o'tdik, sikl esa davom etdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 mos emas\n9 mos emas\nTopildi: 14\n1 2 4 5 7 </pre></details>\n<h2>while True + break</h2>\n<p>Chiqish sharti tananing <b>o'rtasida</b> aniqlansa, cheksiz sikl ochib, ichida <code>break</code> qilish qulay:</p>\n<pre>jami = 0\n<span class=\"k\">while</span> <span class=\"k\">True</span>:\n    kirish = <span class=\"t\">input</span>(<span class=\"s\">\"Son (tugatish — stop): \"</span>)\n    <span class=\"k\">if</span> kirish == <span class=\"s\">\"stop\"</span>:\n        <span class=\"k\">break</span>\n    <span class=\"k\">if</span> <span class=\"k\">not</span> kirish.isdigit():\n        <span class=\"t\">print</span>(<span class=\"s\">\"Bu son emas, qaytadan\"</span>)\n        <span class=\"k\">continue</span>\n    jami += <span class=\"t\">int</span>(kirish)\n<span class=\"t\">print</span>(<span class=\"s\">\"Jami:\"</span>, jami)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">while</span> <span class=\"k\">True</span>:</code></td><td>Shart doim rost — sikldan faqat <code>break</code> chiqaradi.</td></tr><tr><td>6</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> kirish.isdigit():</code></td><td><code>isdigit</code> — hamma belgi raqammi (5.4). Noto'g'ri kiritilsa, dastur yiqilmaydi.</td></tr><tr><td>8</td><td><code><span class=\"k\">continue</span></code></td><td><code>continue</code> — qo'shishga yetmasdan yana so'rashga qaytamiz.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out\">Son (tugatish — stop): 5\nSon (tugatish — stop): olma\nBu son emas, qaytadan\nSon (tugatish — stop): 10\nSon (tugatish — stop): stop\nJami: 15</pre><p class=\"muted small\">Misolda foydalanuvchi kiritgan qiymatlar: <code>5</code>, <code>olma</code>, <code>10</code>, <code>stop</code></p>\n<h2>pass — keyinroq yozaman</h2>\n<pre><span class=\"k\">for</span> kun <span class=\"k\">in</span> [<span class=\"s\">\"dushanba\"</span>, <span class=\"s\">\"yakshanba\"</span>]:\n    <span class=\"k\">if</span> kun == <span class=\"s\">\"yakshanba\"</span>:\n        <span class=\"k\">pass</span>  <span class=\"c\"># dam olish kuni rejasi keyin yoziladi</span>\n    <span class=\"k\">else</span>:\n        <span class=\"t\">print</span>(kun, <span class=\"s\">\"- dars bor\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">pass</span>  <span class=\"c\"># dam olish kuni rejasi keyin yoziladi</span></code></td><td>Python bo'sh blokka ruxsat bermaydi. <code>pass</code> — \"bu yerda hozircha hech narsa yo'q\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">dushanba - dars bor</pre></details>\n<h2>Sikldagi else — \"to'xtatilmasdan tugadi\"</h2>\n<p>Sikldan keyin <code>else</code> yozish mumkin. U sikl <b><code>break</code> siz</b>, oxirigacha borganda bajariladi. Nomi chalg'itadi: \"aks holda\" emas, \"<code>break</code> bo'lmasa\" deb o'qing. Qidirishda juda qulay:</p>\n<pre><span class=\"k\">for</span> son <span class=\"k\">in</span> [29, 30]:\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(2, son):\n        <span class=\"k\">if</span> son % i == 0:\n            <span class=\"t\">print</span>(son, <span class=\"s\">\"tub emas, bo'luvchisi\"</span>, i)\n            <span class=\"k\">break</span>\n    <span class=\"k\">else</span>:\n        <span class=\"t\">print</span>(son, <span class=\"s\">\"- tub son\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">break</span></code></td><td>Bo'luvchi topildi — ichki sikl to'xtaydi, uning <code>else</code> i bajarilmaydi.</td></tr><tr><td>6</td><td><code><span class=\"k\">else</span>:</code></td><td><code>else</code> ichki <code>for</code> bilan bir darajada: 29 uchun bo'luvchi topilmadi, sikl oxirigacha bordi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">29 - tub son\n30 tub emas, bo'luvchisi 2</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Sikldagi <code>else</code> <code>if</code> ga emas, <b>siklga</b> tegishli — surilishiga qarang. <code>while</code> da ham xuddi shunday ishlaydi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>break</code> — sikldan chiqish; <code>continue</code> — keyingi aylanish; <code>pass</code> — bo'sh blok.</li><li><code>while True:</code> ichida <code>break</code> — keng tarqalgan usul.</li><li>Sikldagi <code>else</code> — sikl <code>break</code> siz tugaganda bajariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(10):\n    <span class=\"k\">if</span> i == 4:\n        <span class=\"k\">break</span>\n<span class=\"t\">print</span>(i)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(5):\n    <span class=\"k\">if</span> i == 2:\n        <span class=\"k\">continue</span>\n    <span class=\"t\">print</span>(i, end=<span class=\"s\">\"\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    <span class=\"k\">pass</span>\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"tugadi\"</span>)</pre>"
+  },
+  {
+   "q": "Bo'sh blok o'rniga qo'yiladigan so'z?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>break</code> nima qiladi?",
+   "options": [
+    "Siklni to'xtatadi",
+    "Hech narsa",
+    "Keyingi aylanishga o'tadi",
+    "Dasturni o'chiradi"
+   ]
+  },
+  {
+   "q": "<code>continue</code> dan keyin sikl?",
+   "options": [
+    "Xato beradi",
+    "Keyingi aylanishdan davom etadi",
+    "Boshidan boshlanadi",
+    "To'xtaydi"
+   ]
+  },
+  {
+   "q": "Sikldagi <code>else</code> qachon bajariladi?",
+   "options": [
+    "Sikl <code>break</code> siz tugasa",
+    "Hech qachon",
+    "Har aylanishda",
+    "<code>break</code> bo'lsa"
+   ]
+  },
+  {
+   "q": "Bo'sh ro'yxat bo'yicha <code>for</code> ning <code>else</code> i?",
+   "options": [
+    "Cheksiz",
+    "Bajariladi",
+    "Xato",
+    "Bajarilmaydi"
+   ]
+  },
+  {
+   "q": "<code>while True:</code> dan qanday chiqiladi?",
+   "options": [
+    "<code>pass</code> bilan",
+    "<code>continue</code> bilan",
+    "Chiqib bo'lmaydi",
+    "<code>break</code> bilan"
+   ]
+  },
+  {
+   "q": "<code>pass</code> nima uchun kerak?",
+   "options": [
+    "Bo'sh blok bo'lishi mumkin emas",
+    "Chiqish uchun",
+    "Siklni tezlatadi",
+    "Xatoni yashiradi"
+   ]
+  },
+  {
+   "q": "Ichki sikldagi <code>break</code> nimani to'xtatadi?",
+   "options": [
+    "Dasturni",
+    "Ikkala siklni",
+    "Tashqi siklni",
+    "Faqat ichki siklni"
+   ]
+  }
+ ]
+}

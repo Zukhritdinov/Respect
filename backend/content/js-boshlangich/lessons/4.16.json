@@ -1,0 +1,56 @@
+{
+ "id": "4.16",
+ "topic": 4,
+ "title": "Qiymatlarni boolean bilan taqqoslash",
+ "html": "<div class=\"theory\">\n<p><code>==</code> bilan <code>true</code>/<code>false</code> ga taqqoslaganda qiymat avval mantiqiy tipga aylantiriladi.</p>\n<p>Mantiqiy tipga o'tkazilganda <code>false</code> beradigan qiymatlar: <code>0</code>, <code>''</code> (bo'sh satr), <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code>. Qolgan hammasi — <code>true</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Falsy qiymatlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(Boolean(<span class=\"n\">0</span>));         <span class=\"c\">// false</span>\nconsole.log(Boolean(<span class=\"s\">''</span>));        <span class=\"c\">// false</span>\nconsole.log(Boolean(<span class=\"k\">null</span>));      <span class=\"c\">// false</span>\nconsole.log(Boolean(<span class=\"k\">undefined</span>)); <span class=\"c\">// false</span>\nconsole.log(Boolean(NaN));       <span class=\"c\">// false</span>\nconsole.log(Boolean(<span class=\"s\">'0'</span>));       <span class=\"c\">// true — bo'sh bo'lmagan satr</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(Boolean(0));         // false\\nconsole.log(Boolean(&#x27;&#x27;));        // false\\nconsole.log(Boolean(null));      // false\\nconsole.log(Boolean(undefined)); // false\\nconsole.log(Boolean(NaN));       // false\\nconsole.log(Boolean(&#x27;0&#x27;));       // true — bo&#x27;sh bo&#x27;lmagan satr&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">1</span>;\n<span class=\"k\">if</span> (test == <span class=\"k\">true</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 1;\\nif (test == true) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">1 — <code>true</code>. Natija <code>'+++'</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">0</span>;\n<span class=\"k\">if</span> (test == <span class=\"k\">true</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 0;\\nif (test == true) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">0 — <code>false</code>. Natija <code>'---'</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">1</span>;\n<span class=\"k\">if</span> (test != <span class=\"k\">true</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 1;\\nif (test != true) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">1 true ga teng, demak <code>!=</code> — false: <code>'---'</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"s\">''</span>;\n<span class=\"k\">if</span> (test == <span class=\"k\">false</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = &#x27;&#x27;;\\nif (test == false) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">Bo'sh satr false ga teng: <code>'+++'</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">5-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test;\n<span class=\"k\">if</span> (test == <span class=\"k\">true</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test;\\nif (test == true) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\"><code>undefined</code> — <code>'---'</code>.</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">6-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">3</span> * <span class=\"s\">'a'</span>;\n<span class=\"k\">if</span> (test == <span class=\"k\">true</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 3 * &#x27;a&#x27;;\\nif (test == true) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n<div class=\"note\">3 * 'a' — <code>NaN</code>, u hech narsaga teng emas: <code>'---'</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>Boolean(0)</code> natijasi?",
+   "options": [
+    "Xato",
+    "true",
+    "0",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>Boolean('0')</code> natijasi?",
+   "options": [
+    "false",
+    "0",
+    "true",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Quyidagilardan qaysi biri falsy emas?",
+   "options": [
+    "<code>'abc'</code>",
+    "<code>null</code>",
+    "<code>''</code>",
+    "<code>NaN</code>"
+   ]
+  },
+  {
+   "q": "<code>let t = 1; t == true</code> natijasi?",
+   "options": [
+    "1",
+    "Xato",
+    "true",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>let t = 0; t == true</code> natijasi?",
+   "options": [
+    "Xato",
+    "0",
+    "false",
+    "true"
+   ]
+  }
+ ],
+ "source_n": 118
+}

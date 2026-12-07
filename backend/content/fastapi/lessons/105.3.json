@@ -1,0 +1,62 @@
+{
+ "id": "105.3",
+ "topic": 105,
+ "title": "Tahrirlash (PATCH) va o'chirish",
+ "html": "<p>Daftarda bitta so'zni tuzatish uchun sahifani qayta yozmaysiz. <code>PATCH</code> ham shunday: faqat yuborilgan maydon o'zgaradi. Ko'pchilik (avvalgi darsimiz ham) quyidagicha yozadi. Ishlaydi — lekin ichida <b>yashirin xato</b> bor:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    title: <span class=\"t\">str</span> = Field(min_length=1, max_length=100)\n    text: <span class=\"t\">str</span> = <span class=\"s\">\"\"</span>\n\n\n<span class=\"k\">class</span> NoteUpdate(BaseModel):\n    title: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, min_length=1, max_length=100)\n    text: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\napp = FastAPI()\nnotes = {1: Note(<span class=\"t\">id</span>=1, title=<span class=\"s\">\"Non olish\"</span>)}\n\n\n@app.patch(<span class=\"s\">\"/notes/{note_id}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> update_note(note_id: <span class=\"t\">int</span>, data: NoteUpdate):\n    changes = data.model_dump(exclude_unset=<span class=\"k\">True</span>)\n    notes[note_id] = notes[note_id].model_copy(update=changes)\n    <span class=\"k\">return</span> notes[note_id].model_dump(warnings=<span class=\"k\">False</span>)\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> tana <span class=\"k\">in</span> [{<span class=\"s\">\"text\"</span>: <span class=\"s\">\"2 ta\"</span>}, {<span class=\"s\">\"title\"</span>: <span class=\"s\">\"\"</span>}, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}]:\n    r = mijoz.patch(<span class=\"s\">\"/notes/1\"</span>, json=tana)\n    <span class=\"t\">print</span>(tana, <span class=\"s\">\"-&gt;\"</span>, r.status_code, r.json() <span class=\"k\">if</span> r.status_code == 200 <span class=\"k\">else</span> <span class=\"s\">\"rad etildi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>title: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, min_length=1, max_length=100)</code></td><td><code>str | None</code> — \"matn yoki null\". Biz <code>None</code> ni \"yuborilmadi\" degan ma'noda yozdik, lekin mijoz <code>null</code> ni <b>ataylab ham</b> yubora oladi.</td></tr><tr><td>23</td><td><code>changes = data.model_dump(exclude_unset=<span class=\"k\">True</span>)</code></td><td><code>null</code> yuborilgan bo'lsa, u ham \"yuborilgan maydon\" hisoblanadi.</td></tr><tr><td>24</td><td><code>notes[note_id] = notes[note_id].model_copy(update=changes)</code></td><td><code>model_copy</code> qiymatlarni <b>tekshirmaydi</b> (29.3): <code>title=None</code> bo'lgan buzuq eslatma saqlandi!</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'text': '2 ta'} -&gt; 200 {'id': 1, 'title': 'Non olish', 'text': '2 ta'}\n{'title': ''} -&gt; 422 rad etildi\n{'title': None} -&gt; 200 {'id': 1, 'title': None, 'text': '2 ta'}</pre></details>\n<p>Oxirgi qatorga qarang: majburiy sarlavha <code>None</code> bo'lib qoldi. Endi <code>note.title.lower()</code> kabi oddiy kod <code>AttributeError</code> beradi, hujjatdagi \"title — matn\" degan va'da esa yolg'on bo'ldi. Tuzatish — tahrir modelida <code>null</code> ni ochiq rad etish:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException, status\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field, field_validator\n\nTitle = Annotated[<span class=\"t\">str</span>, Field(min_length=1, max_length=100)]\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    title: Title\n    text: <span class=\"t\">str</span> = <span class=\"s\">\"\"</span>\n\n\n<span class=\"k\">class</span> NoteUpdate(BaseModel):\n    title: Title | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    text: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n    @field_validator(<span class=\"s\">\"*\"</span>, mode=<span class=\"s\">\"before\"</span>)\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> null_mumkin_emas(cls, v):\n        <span class=\"k\">if</span> v <span class=\"k\">is</span> <span class=\"k\">None</span>:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"null yuborib bo'lmaydi\"</span>)\n        <span class=\"k\">return</span> v\n\n\napp = FastAPI()\nnotes = {1: Note(<span class=\"t\">id</span>=1, title=<span class=\"s\">\"Non olish\"</span>)}\n\n\n<span class=\"k\">def</span> get_or_404(note_id: <span class=\"t\">int</span>) -&gt; Note:\n    <span class=\"k\">if</span> note_id <span class=\"k\">not</span> <span class=\"k\">in</span> notes:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Eslatma topilmadi\"</span>)\n    <span class=\"k\">return</span> notes[note_id]\n\n\n@app.patch(<span class=\"s\">\"/notes/{note_id}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> update_note(note_id: <span class=\"t\">int</span>, data: NoteUpdate) -&gt; Note:\n    note = get_or_404(note_id)\n    notes[note_id] = note.model_copy(update=data.model_dump(exclude_unset=<span class=\"k\">True</span>))\n    <span class=\"k\">return</span> notes[note_id]\n\n\n@app.delete(<span class=\"s\">\"/notes/{note_id}\"</span>, status_code=status.HTTP_204_NO_CONTENT)\n<span class=\"k\">async</span> <span class=\"k\">def</span> delete_note(note_id: <span class=\"t\">int</span>) -&gt; <span class=\"k\">None</span>:\n    get_or_404(note_id)\n    <span class=\"k\">del</span> notes[note_id]\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> tana <span class=\"k\">in</span> [{<span class=\"s\">\"text\"</span>: <span class=\"s\">\"2 ta\"</span>}, {<span class=\"s\">\"title\"</span>: <span class=\"k\">None</span>}, {}]:\n    r = mijoz.patch(<span class=\"s\">\"/notes/1\"</span>, json=tana)\n    <span class=\"t\">print</span>(tana, <span class=\"s\">\"-&gt;\"</span>, r.status_code, r.json() <span class=\"k\">if</span> r.status_code == 200 <span class=\"k\">else</span> r.json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"msg\"</span>])\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2):\n    r = mijoz.delete(<span class=\"s\">\"/notes/1\"</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"DELETE -&gt;\"</span>, r.status_code, r.content)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>20</td><td><code>@field_validator(<span class=\"s\">\"*\"</span>, mode=<span class=\"s\">\"before\"</span>)</code></td><td><code>\"*\"</code> — hamma maydonga. Standart qiymat (<code>None</code>) validatordan <b>o'tmaydi</b>, faqat mijoz yuborgani tekshiriladi — shuning uchun maydonni tushirib qoldirsa bo'ladi.</td></tr><tr><td>41</td><td><code>notes[note_id] = note.model_copy(update=data.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td>Endi <code>exclude_unset</code> natijasida <code>None</code> bo'lishi mumkin emas.</td></tr><tr><td>45</td><td><code>@app.delete(<span class=\"s\">\"/notes/{note_id}\"</span>, status_code=status.HTTP_204_NO_CONTENT)</code></td><td>204 — \"bajarildi, aytadigan gap yo'q\": javob tanasi bo'sh.</td></tr><tr><td>57</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"DELETE -&gt;\"</span>, r.status_code, r.content)</code></td><td>Ikkinchi o'chirish — 404: eslatma endi yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'text': '2 ta'} -&gt; 200 {'id': 1, 'title': 'Non olish', 'text': '2 ta'}\n{'title': None} -&gt; 422 Value error, null yuborib bo'lmaydi\n{} -&gt; 200 {'id': 1, 'title': 'Non olish', 'text': '2 ta'}\nDELETE -&gt; 204 b''\nDELETE -&gt; 404 b'{\"detail\":\"Eslatma topilmadi\"}'</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>null</code> ma'noli bo'lgan maydon ham bo'ladi: masalan, <code>deadline: date | None</code> — \"muddat olib tashlandi\". Unday maydonni validatorga qo'shmang. Har maydon uchun o'zingizdan so'rang: \"<code>null</code> bu yerda nimani bildiradi?\"</div>\n<table><thead><tr><th>So'rov</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>PATCH {\"text\": \"a\"}</code></td><td>Faqat matn o'zgaradi</td></tr><tr><td><code>PATCH {}</code></td><td>Hech narsa o'zgarmaydi — xato emas</td></tr><tr><td><code>PATCH {\"title\": null}</code></td><td>Majburiy maydonni bo'shatish urinishi — 422</td></tr><tr><td><code>PUT {...}</code></td><td>Butun eslatmani almashtirish (29-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"105.6\"><div id=\"pj4\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>PATCH</code>: <code>exclude_unset</code> + <code>model_copy</code> — faqat yuborilgan maydonlar.</li><li><code>model_copy</code> tekshirmaydi: <code>null</code> ni modelda rad eting.</li><li><code>DELETE</code> — 204, tanasiz; yo'q bo'lsa 404.</li><li>Keyingi dars: qidiruv va sahifalash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Tanasiz muvaffaqiyat status kodi?"
+  },
+  {
+   "q": "<code>field_validator</code> da hamma maydonni bildiruvchi belgi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>model_copy(update=...)</code> qiymatlarni tekshiradimi?",
+   "options": [
+    "Ha",
+    "Faqat matnni",
+    "Faqat sonlarni",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>PATCH {\"title\": null}</code> da <code>exclude_unset</code>?",
+   "options": [
+    "title ni tashlaydi",
+    "title ni o'tkazadi",
+    "Bo'sh matn qiladi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "Standart qiymat validatordan o'tadimi (standart holat)?",
+   "options": [
+    "Faqat before",
+    "Xato",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>PATCH {}</code>?",
+   "options": [
+    "422",
+    "500",
+    "404",
+    "O'zgarishsiz 200"
+   ]
+  },
+  {
+   "q": "<code>null</code> qachon ruxsat etiladi?",
+   "options": [
+    "Hech qachon",
+    "Har doim",
+    "Maydonda ma'nosi bo'lsa",
+    "Faqat GET'da"
+   ]
+  }
+ ]
+}

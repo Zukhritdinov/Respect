@@ -1,0 +1,74 @@
+{
+ "id": "109.1",
+ "topic": 109,
+ "title": "preventDefault",
+ "html": "<p>Havola bosilsa — sahifa o'tadi, forma yuborilsa — sahifa yangilanadi, o'ng tugma — menyu. Bular brauzerning <b>standart harakatlari</b>. Ularni bekor qilib, o'zimiznikini qilishimiz mumkin.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Avtomat eshik: yaqinlashsangiz, o'zi ochiladi. Qorovul tugmani bosib, \"hozircha ochilma\" deyishi mumkin.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;a href=\"/boshqa\"&gt;Havola&lt;/a&gt;\n&lt;form&gt;\n  &lt;input name=\"ism\" value=\"Ali\"&gt;\n  &lt;button&gt;Yubor&lt;/button&gt;\n&lt;/form&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> havola = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"a\"</span>);\n<span class=\"k\">const</span> forma = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"form\"</span>);\n\nhavola.addEventListener(<span class=\"s\">\"click\"</span>, (e) =&gt; {\n  e.preventDefault();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"o'tmadik:\"</span>, e.defaultPrevented);\n});\n\nforma.addEventListener(<span class=\"s\">\"submit\"</span>, (e) =&gt; {\n  e.preventDefault();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"yuborilmadi, ism:\"</span>, forma.elements.ism.value);\n});\n\nhavola.click();\nforma.requestSubmit();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>e.preventDefault();</code></td><td>Standart harakat bekor: sahifa boshqa manzilga o'tmadi.</td></tr><tr><td>10</td><td><code>e.preventDefault();</code></td><td>Forma sahifani yangilamaydi — ma'lumotni o'zimiz JS bilan yuboramiz (121-mavzu).</td></tr><tr><td>15</td><td><code>forma.requestSubmit();</code></td><td><code>requestSubmit()</code> foydalanuvchi bosgandek ishlaydi: <code>submit</code> hodisasi chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">o'tmadik: true\nyuborilmadi, ism: Ali</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;a href=\\&quot;/boshqa\\&quot;&gt;Havola&lt;/a&gt;\\n&lt;form&gt;\\n  &lt;input name=\\&quot;ism\\&quot; value=\\&quot;Ali\\&quot;&gt;\\n  &lt;button&gt;Yubor&lt;/button&gt;\\n&lt;/form&gt;&quot;, &quot;js&quot;: &quot;const havola = document.querySelector(\\&quot;a\\&quot;);\\nconst forma = document.querySelector(\\&quot;form\\&quot;);\\n\\nhavola.addEventListener(\\&quot;click\\&quot;, (e) =&gt; {\\n  e.preventDefault();\\n  console.log(\\&quot;o&#x27;tmadik:\\&quot;, e.defaultPrevented);\\n});\\n\\nforma.addEventListener(\\&quot;submit\\&quot;, (e) =&gt; {\\n  e.preventDefault();\\n  console.log(\\&quot;yuborilmadi, ism:\\&quot;, forma.elements.ism.value);\\n});\\n\\nhavola.click();\\nforma.requestSubmit();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>defaultPrevented — muloyim to'xtatish</h2>\n<p>Ichki element hodisani <b>o'zi hal qilgan</b> bo'lsa, tashqisi buni <code>defaultPrevented</code> dan bilib oladi. <code>stopPropagation</code> kerak emas:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"kart\"&gt;Karta&lt;/div&gt;\n&lt;div id=\"boshqa\"&gt;Boshqa joy&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">document</span>.querySelector(<span class=\"s\">\"#kart\"</span>).addEventListener(<span class=\"s\">\"contextmenu\"</span>, (e) =&gt; {\n  e.preventDefault();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"kartaning o'z menyusi\"</span>);\n});\n\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"contextmenu\"</span>, (e) =&gt; {\n  <span class=\"k\">if</span> (e.defaultPrevented) <span class=\"k\">return</span>;\n  e.preventDefault();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"umumiy menyu\"</span>);\n});\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> id <span class=\"k\">of</span> [<span class=\"s\">\"kart\"</span>, <span class=\"s\">\"boshqa\"</span>]) {\n  <span class=\"k\">const</span> h = <span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"contextmenu\"</span>, { bubbles: <span class=\"k\">true</span>, cancelable: <span class=\"k\">true</span> });\n  <span class=\"t\">document</span>.getElementById(id).dispatchEvent(h);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">if</span> (e.defaultPrevented) <span class=\"k\">return</span>;</code></td><td>Kimdir allaqachon hal qilgan — aralashmaymiz. Hodisa esa hujjatgacha bemalol ko'tarildi.</td></tr><tr><td>13</td><td><code><span class=\"k\">const</span> h = <span class=\"k\">new</span> MouseEvent(<span class=\"s\">\"contextmenu\"</span>, { bubbles: <span class=\"k\">true</span>, cancelable: <span class=\"k\">true</span> });</code></td><td>Hodisani o'zimiz yasaymiz. <code>cancelable: true</code> bo'lmasa, <code>preventDefault</code> ta'sir qilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kartaning o'z menyusi\numumiy menyu</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;kart\\&quot;&gt;Karta&lt;/div&gt;\\n&lt;div id=\\&quot;boshqa\\&quot;&gt;Boshqa joy&lt;/div&gt;&quot;, &quot;js&quot;: &quot;document.querySelector(\\&quot;#kart\\&quot;).addEventListener(\\&quot;contextmenu\\&quot;, (e) =&gt; {\\n  e.preventDefault();\\n  console.log(\\&quot;kartaning o&#x27;z menyusi\\&quot;);\\n});\\n\\ndocument.addEventListener(\\&quot;contextmenu\\&quot;, (e) =&gt; {\\n  if (e.defaultPrevented) return;\\n  e.preventDefault();\\n  console.log(\\&quot;umumiy menyu\\&quot;);\\n});\\n\\nfor (const id of [\\&quot;kart\\&quot;, \\&quot;boshqa\\&quot;]) {\\n  const h = new MouseEvent(\\&quot;contextmenu\\&quot;, { bubbles: true, cancelable: true });\\n  document.getElementById(id).dispatchEvent(h);\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>passive — \"bekor qilmayman\" va'dasi</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div&gt;aylantiring&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> quti = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"div\"</span>);\n\nquti.addEventListener(<span class=\"s\">\"wheel\"</span>, (e) =&gt; {\n  e.preventDefault();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"bekor bo'ldimi:\"</span>, e.defaultPrevented);\n}, { passive: <span class=\"k\">true</span> });\n\nquti.dispatchEvent(<span class=\"k\">new</span> WheelEvent(<span class=\"s\">\"wheel\"</span>, { cancelable: <span class=\"k\">true</span> }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>}, { passive: <span class=\"k\">true</span> });</code></td><td><code>passive: true</code> — \"<code>preventDefault</code> chaqirmayman\". Brauzer ishlovchini kutmay, aylantirishni <b>silliq</b> davom ettiradi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"bekor bo'ldimi:\"</span>, e.defaultPrevented);</code></td><td>Va'da buzilsa ham bekor bo'lmaydi: <code>false</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bekor bo'ldimi: false</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div&gt;aylantiring&lt;/div&gt;&quot;, &quot;js&quot;: &quot;const quti = document.querySelector(\\&quot;div\\&quot;);\\n\\nquti.addEventListener(\\&quot;wheel\\&quot;, (e) =&gt; {\\n  e.preventDefault();\\n  console.log(\\&quot;bekor bo&#x27;ldimi:\\&quot;, e.defaultPrevented);\\n}, { passive: true });\\n\\nquti.dispatchEvent(new WheelEvent(\\&quot;wheel\\&quot;, { cancelable: true }));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<table><thead><tr><th>Hodisa</th><th>Standart harakat</th></tr></thead><tbody><tr><td><code>click</code> (havola)</td><td>Manzilga o'tish</td></tr><tr><td><code>submit</code></td><td>Formani yuborish</td></tr><tr><td><code>keydown</code> (maydonda)</td><td>Belgi yozilishi</td></tr><tr><td><code>contextmenu</code></td><td>Menyu ochilishi</td></tr><tr><td><code>mousedown</code></td><td>Matnni belgilash, fokus</td></tr><tr><td><code>wheel</code>, <code>touchmove</code></td><td>Aylantirish</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Standart harakatni sababsiz buzmang. O'ng tugma menyusini yopish yoki <code>&lt;div&gt;</code> ni tugma qilish — klaviatura va ekran o'quvchi foydalanuvchilar uchun to'siq. Havola — <code>&lt;a&gt;</code>, harakat — <code>&lt;button&gt;</code>.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>preventDefault()</code> — brauzer harakatini bekor qilish.</li><li><code>defaultPrevented</code> — kimdir hal qildimi? <code>stopPropagation</code> o'rniga.</li><li><code>passive: true</code> — silliq aylantirish.</li><li>Standart harakatni faqat zarur bo'lsa buzing.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Standart harakatni bekor qiluvchi metod?"
+  },
+  {
+   "q": "Bekor qilinganini bildiruvchi xossa?"
+  },
+  {
+   "q": "Silliq aylantirish sozlamasi: <code>{____: true}</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Forma yuborilishini to'xtatish?",
+   "options": [
+    "form.stop()",
+    "click ni o'chirish",
+    "return",
+    "submit da preventDefault"
+   ]
+  },
+  {
+   "q": "<code>cancelable: false</code> hodisada preventDefault?",
+   "options": [
+    "Xato",
+    "Ishlaydi",
+    "To'xtatadi",
+    "Ta'sir qilmaydi"
+   ]
+  },
+  {
+   "q": "<code>passive: true</code> da preventDefault?",
+   "options": [
+    "Ishlaydi",
+    "E'tiborsiz",
+    "Ikki marta",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>defaultPrevented</code> nimaga qulay?",
+   "options": [
+    "Animatsiya",
+    "Tezlik",
+    "Xato ushlash",
+    "Hodisa hal qilinganini bilish"
+   ]
+  },
+  {
+   "q": "Harakat uchun to'g'ri element?",
+   "options": [
+    "div",
+    "span",
+    "a href=#",
+    "button"
+   ]
+  },
+  {
+   "q": "<code>requestSubmit()</code>?",
+   "options": [
+    "Tozalaydi",
+    "submit hodisasi bilan yuboradi",
+    "Tekshirmaydi",
+    "Hodisasiz yuboradi"
+   ]
+  }
+ ]
+}

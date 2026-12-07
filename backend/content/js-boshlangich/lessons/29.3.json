@@ -1,0 +1,56 @@
+{
+ "id": "29.3",
+ "topic": 29,
+ "title": "Taymerni to'xtatish",
+ "html": "<div class=\"theory\"><p><code>setInterval</code> taymer <b>raqamini</b> qaytaradi. Uni <code>clearInterval(raqam)</code> ga berib, taymerni to'xtatamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 5 martadan keyin to'xtash</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">0</span>;\n<span class=\"k\">let</span> timerId = setInterval(<span class=\"k\">function</span>() {\n  console.log(++i);\n  <span class=\"k\">if</span> (i === <span class=\"n\">5</span>) {\n    clearInterval(timerId);\n  }\n}, <span class=\"n\">500</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 0;\\nlet timerId = setInterval(function() {\\n  console.log(++i);\\n  if (i === 5) {\\n    clearInterval(timerId);\\n  }\\n}, 500);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">O'zgaruvchida 10 soni. Har soniyada uni 1 ga kamaytirib chiqaring; 0 ga yetganda taymerni to'xtating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">10</span>;\n<span class=\"k\">let</span> timerId = setInterval(<span class=\"k\">function</span>() {\n  num--;\n  console.log(num);\n  <span class=\"k\">if</span> (num === <span class=\"n\">0</span>) {\n    clearInterval(timerId);\n  }\n}, <span class=\"n\">1000</span>);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 10;\\nlet timerId = setInterval(function() {\\n  num--;\\n  console.log(num);\\n  if (num === 0) {\\n    clearInterval(timerId);\\n  }\\n}, 1000);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "setInterval nima qaytaradi?",
+   "options": [
+    "Funksiyani",
+    "undefined",
+    "true",
+    "Taymer raqami (id)"
+   ]
+  },
+  {
+   "q": "setInterval taymerini qanday to'xtatamiz?",
+   "options": [
+    "<code>setInterval(null)</code>",
+    "<code>stopInterval(id)</code>",
+    "<code>clearInterval(id)</code>",
+    "<code>id.stop()</code>"
+   ]
+  },
+  {
+   "q": "Taymer ichida o'zini to'xtatish mumkinmi?",
+   "options": [
+    "Ha, clearInterval(timerId) bilan",
+    "Faqat return bilan",
+    "Faqat tashqaridan",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Taymer funksiyasida <code>return</code> taymerni to'xtatadimi?",
+   "options": [
+    "Ha",
+    "Sahifani to'xtatadi",
+    "Yo'q, faqat joriy chaqiruvni tugatadi",
+    "Faqat return false"
+   ]
+  },
+  {
+   "q": "Kodda i===5 da clearInterval qilinsa, nechta son chiqadi (1 dan)?",
+   "options": [
+    "5",
+    "4",
+    "Cheksiz",
+    "6"
+   ]
+  }
+ ],
+ "source_n": 446
+}

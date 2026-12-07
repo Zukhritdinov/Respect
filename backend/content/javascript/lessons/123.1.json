@@ -1,0 +1,74 @@
+{
+ "id": "123.1",
+ "topic": 123,
+ "title": "CORS",
+ "html": "<p>Brauzer bir saytdagi kodga <b>boshqa saytdan</b> javob o'qishga standart holda ruxsat bermaydi. Aks holda ochiq turgan bankingiz sahifasidan istalgan sayt ma'lumotingizni o'qib olardi.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Qo'shni uyga borib \"Alining xati bormi?\" deb so'rash mumkin, lekin xatni qo'lingizga berishadimi — uy egasi (server) hal qiladi.</div>\n<p><b>Manba</b> (origin) = protokol + host + port. Bittasi farq qilsa — boshqa manba.</p>\n<pre><span class=\"k\">const</span> asos = <span class=\"s\">\"https://dars.uz\"</span>;\n<span class=\"k\">for</span> (<span class=\"k\">const</span> u <span class=\"k\">of</span> [<span class=\"s\">\"https://dars.uz/kitob\"</span>, <span class=\"s\">\"http://dars.uz\"</span>, <span class=\"s\">\"https://api.dars.uz\"</span>, <span class=\"s\">\"https://dars.uz:8443\"</span>, <span class=\"s\">\"https://dars.uz:443\"</span>]) {\n  <span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">URL</span>(u).origin === asos, u);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> (<span class=\"k\">const</span> u <span class=\"k\">of</span> [<span class=\"s\">\"https://dars.uz/kitob\"</span>, <span class=\"s\">\"http://dars.uz\"</span>, <span class=\"s\">\"https://api.dars.uz\"</span>, <span class=\"s\">\"https://dars.uz:8443\"</span>, <span class=\"s\">\"https://dars.uz:443\"</span>]) {</code></td><td>Yo'l farq qilmaydi; protokol, poddomen va port — farq qiladi. 443 — https'ning standart porti, shuning uchun bir xil.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true https://dars.uz/kitob\nfalse http://dars.uz\nfalse https://api.dars.uz\nfalse https://dars.uz:8443\ntrue https://dars.uz:443</pre></details>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> boshqa = <span class=\"s\">\"http://localhost:\"</span> + <span class=\"t\">location</span>.port;\n<span class=\"t\">console</span>.log(boshqa !== <span class=\"t\">location</span>.origin);\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> sina(yol, sozlama) {\n  <span class=\"k\">try</span> {\n    <span class=\"k\">const</span> j = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(boshqa + yol, sozlama);\n    <span class=\"k\">return</span> j.type + <span class=\"s\">\" \"</span> + <span class=\"t\">JSON</span>.stringify(<span class=\"k\">await</span> j.json());\n  } <span class=\"k\">catch</span> (x) {\n    <span class=\"k\">return</span> x.name + <span class=\"s\">\": \"</span> + x.message;\n  }\n}\n\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/kitoblar\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/ochiq\"</span>));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/kitoblar\"</span>, { method: <span class=\"s\">\"PUT\"</span> }));\n<span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/ochiq-put\"</span>, { method: <span class=\"s\">\"PUT\"</span>, headers: { <span class=\"s\">\"X-Kalit\"</span>: <span class=\"s\">\"1\"</span> } }));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> boshqa = <span class=\"s\">\"http://localhost:\"</span> + <span class=\"t\">location</span>.port;</code></td><td><code>localhost</code> va <code>127.0.0.1</code> — bitta kompyuter, lekin brauzer uchun <b>boshqa manba</b>.</td></tr><tr><td>13</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/kitoblar\"</span>));</code></td><td>Server ruxsat bermagan: so'rov <b>bordi</b>, server javob ham berdi, lekin brauzer uni kodga ko'rsatmadi. Xabar ataylab umumiy — sabab DevTools konsolida.</td></tr><tr><td>14</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/ochiq\"</span>));</code></td><td>Bu yo'l <code>Access-Control-Allow-Origin: *</code> sarlavhasini qo'shgan — o'qiy oldik.</td></tr><tr><td>15</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/kitoblar\"</span>, { method: <span class=\"s\">\"PUT\"</span> }));</code></td><td><code>PUT</code> — \"xavfli\" metod: brauzer avval <code>OPTIONS</code> (preflight) bilan ruxsat so'radi, ololmadi — so'rovning o'zi <b>yuborilmadi</b>.</td></tr><tr><td>16</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">await</span> sina(<span class=\"s\">\"/api/ochiq-put\"</span>, { method: <span class=\"s\">\"PUT\"</span>, headers: { <span class=\"s\">\"X-Kalit\"</span>: <span class=\"s\">\"1\"</span> } }));</code></td><td>Preflight'ga server metod va sarlavhaga ruxsat berdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nTypeError: Failed to fetch\ncors {\"salom\":\"boshqa manba\",\"metod\":\"GET\"}\nTypeError: Failed to fetch\ncors {\"salom\":\"boshqa manba\",\"metod\":\"PUT\"}</pre></details>\n<table><thead><tr><th></th><th>Oddiy so'rov</th><th>Preflight bilan</th></tr></thead><tbody><tr><td>Metod</td><td>GET, HEAD, POST</td><td>PUT, PATCH, DELETE</td></tr><tr><td>Content-Type</td><td>forma turlari, text/plain</td><td><code>application/json</code></td></tr><tr><td>Sarlavha</td><td>standart</td><td>o'zingizniki (<code>X-Kalit</code>, <code>Authorization</code>)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> CORS'ni <b>brauzerda</b> \"yoqib\" bo'lmaydi: server ruxsat berishi kerak (FastAPI 72: <code>CORSMiddleware</code>). <code>mode: \"no-cors\"</code> muammoni hal qilmaydi — javob bo'sh (opaque) keladi.</div>\n<h2>Cookie bilan so'rov va CSRF</h2>\n<table><thead><tr><th><code>credentials</code></th><th>Cookie ketadimi</th></tr></thead><tbody><tr><td><code>omit</code></td><td>Hech qachon</td></tr><tr><td><code>same-origin</code> (standart)</td><td>Faqat o'z manbaga</td></tr><tr><td><code>include</code></td><td>Boshqasiga ham; server <code>Allow-Credentials: true</code> va aniq manba (<code>*</code> emas) aytishi shart</td></tr></tbody></table>\n<p><b>CSRF</b>: yomon sayt sizning nomingizdan bankka forma yuboradi — brauzer bank cookie'sini qo'shib yuboradi. CORS buni <b>to'xtatmaydi</b> (forma javob o'qimaydi). Himoya: cookie'da <code>SameSite=Lax/Strict</code> (125) va CSRF tokeni.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Manba = protokol + host + port.</li><li>CORS — javobni <b>o'qishni</b> cheklaydi; ruxsatni server beradi.</li><li>Preflight (<code>OPTIONS</code>) — PUT/DELETE/JSON/o'z sarlavhada.</li><li><code>credentials</code>; CSRF'dan <code>SameSite</code> + token.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Protokol + host + port birgalikda nima deyiladi?"
+  },
+  {
+   "q": "Preflight so'rovining metodi?"
+  },
+  {
+   "q": "Cookie'ni boshqa manbaga yuborish: <code>credentials: \"____\"</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "CORS'ni kim hal qiladi?",
+   "options": [
+    "CSS",
+    "Frontend kodi",
+    "Foydalanuvchi",
+    "Server sarlavhasi"
+   ]
+  },
+  {
+   "q": "CORS xatosida so'rov serverga bordimi (oddiy GET)?",
+   "options": [
+    "Ha, faqat o'qilmadi",
+    "Ikki marta",
+    "Yo'q",
+    "Yarmi"
+   ]
+  },
+  {
+   "q": "<code>no-cors</code> yechimmi?",
+   "options": [
+    "Faqat JSON",
+    "Ha",
+    "Yo'q, javob bo'sh",
+    "Faqat GET"
+   ]
+  },
+  {
+   "q": "JSON POST preflight?",
+   "options": [
+    "Ba'zan",
+    "Faqat FF",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "CORS CSRF'dan himoyalaydimi?",
+   "options": [
+    "Faqat GET",
+    "Ha",
+    "Faqat HTTPS",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "http va https?",
+   "options": [
+    "Boshqa manba",
+    "Port bir xil",
+    "Farqi yo'q",
+    "Bir manba"
+   ]
+  }
+ ]
+}

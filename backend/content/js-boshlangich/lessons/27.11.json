@@ -1,0 +1,56 @@
+{
+ "id": "27.11",
+ "topic": 27,
+ "title": "Elementda bir nechta ishlovchi",
+ "html": "<div class=\"theory\"><p>Elementda bir nechta ishlovchi bo'lsa, <code>stopPropagation</code> faqat ko'tarilishni to'xtatadi — shu elementning <b>boshqa</b> ishlovchilari baribir ishlaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qo'shni ishlovchilar ishlaydi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding:10px;background:#eee\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>tugma<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> btn = document.querySelector(<span class=\"s\">'#btn'</span>);\ndocument.querySelector(<span class=\"s\">'#parent'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; console.log(<span class=\"s\">'div'</span>));\nbtn.addEventListener(<span class=\"s\">'click'</span>, e =&gt; { e.stopPropagation(); console.log(<span class=\"s\">'1-ishlovchi'</span>); });\nbtn.addEventListener(<span class=\"s\">'click'</span>, () =&gt; console.log(<span class=\"s\">'2-ishlovchi'</span>));   <span class=\"c\">// ishlaydi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot; style=\\&quot;padding:10px;background:#eee\\&quot;&gt;&lt;button id=\\&quot;btn\\&quot;&gt;tugma&lt;/button&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let btn = document.querySelector(&#x27;#btn&#x27;);\\ndocument.querySelector(&#x27;#parent&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; console.log(&#x27;div&#x27;));\\nbtn.addEventListener(&#x27;click&#x27;, e =&gt; { e.stopPropagation(); console.log(&#x27;1-ishlovchi&#x27;); });\\nbtn.addEventListener(&#x27;click&#x27;, () =&gt; console.log(&#x27;2-ishlovchi&#x27;));   // ishlaydi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod nima chiqarishini oldindan ayting, keyin tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"p\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span><span class=\"k\">&gt;</span>bosing<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> b = document.querySelector(<span class=\"s\">'#b'</span>);\ndocument.querySelector(<span class=\"s\">'#p'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; console.log(<span class=\"s\">'p'</span>));\nb.addEventListener(<span class=\"s\">'click'</span>, () =&gt; console.log(<span class=\"s\">'b1'</span>));\nb.addEventListener(<span class=\"s\">'click'</span>, e =&gt; { e.stopPropagation(); console.log(<span class=\"s\">'b2'</span>); });\n<span class=\"c\">// natija: b1, b2 — p chiqmaydi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;p\\&quot;&gt;&lt;b id=\\&quot;b\\&quot;&gt;bosing&lt;/b&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let b = document.querySelector(&#x27;#b&#x27;);\\ndocument.querySelector(&#x27;#p&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; console.log(&#x27;p&#x27;));\\nb.addEventListener(&#x27;click&#x27;, () =&gt; console.log(&#x27;b1&#x27;));\\nb.addEventListener(&#x27;click&#x27;, e =&gt; { e.stopPropagation(); console.log(&#x27;b2&#x27;); });\\n// natija: b1, b2 — p chiqmaydi&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "stopPropagation shu elementning boshqa ishlovchilarini to'xtatadimi?",
+   "options": [
+    "Faqat keyingilarini",
+    "Faqat oldingilarini",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Tugmada 2 ishlovchi, birinchisida stopPropagation. Konsol (ota div ham ishlovchili)?",
+   "options": [
+    "Faqat 1-ishlovchi",
+    "1-ishlovchi, 2-ishlovchi",
+    "1, 2, div",
+    "1-ishlovchi, div"
+   ]
+  },
+  {
+   "q": "Ota div ishlovchisi ishlaydimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Faqat birinchi bosishda",
+    "Ikki marta"
+   ]
+  },
+  {
+   "q": "Shu elementdagi keyingi ishlovchilarni ham to'xtatish uchun?",
+   "options": [
+    "<code>preventDefault()</code>",
+    "<code>stopImmediatePropagation()</code>",
+    "<code>return false</code>",
+    "<code>stopAll()</code>"
+   ]
+  },
+  {
+   "q": "Ishlovchilar qaysi tartibda ishlaydi?",
+   "options": [
+    "Bog'langan tartibda",
+    "Teskari",
+    "Tasodifiy",
+    "Alifbo"
+   ]
+  }
+ ],
+ "source_n": 426
+}

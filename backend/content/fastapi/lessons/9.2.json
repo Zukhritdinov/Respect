@@ -1,0 +1,65 @@
+{
+ "id": "9.2",
+ "topic": 9,
+ "title": "Ortiqcha parametrlarni taqiqlash",
+ "html": "<p>5.3-darsdagi muammoni eslang: mijoz parametr nomini xato yozsa (<code>?ortach=true</code>), FastAPI uni jimgina e'tiborsiz qoldiradi va mijoz nima uchun filtr ishlamayotganini tushunmaydi. Query modeli bilan buni bitta qator bilan tuzatish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Qidiruv(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n\n    soz: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    ortacha: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n\n\n@app.get(<span class=\"s\">\"/baholar\"</span>)\n<span class=\"k\">def</span> baholar(q: Annotated[Qidiruv, Query()]):\n    <span class=\"k\">return</span> q</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}</code></td><td><code>model_config</code> — Pydantic modelining sozlamalari. <code>\"extra\": \"forbid\"</code> — \"modelda yo'q maydonlarni taqiqla\".</td></tr><tr><td>13</td><td><code>ortacha: <span class=\"t\">bool</span> = <span class=\"k\">False</span></code></td><td>Bu maydon nomi <code>ortacha</code>. Mijoz <code>ortach</code> deb yozsa, endi u e'tiborsiz qolmaydi.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> baholar(q: Annotated[Qidiruv, Query()]):</code></td><td>Endpoint o'zgarmadi — qat'iylik butunlay modelda sozlangan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /baholar?soz=aziz&amp;ortacha=true\n← 200\n{\"soz\": \"aziz\", \"ortacha\": true}\n\n→ GET /baholar?soz=aziz&amp;ortach=true\n← 422\n{\"detail\": [{\"type\": \"extra_forbidden\", \"loc\": [\"query\", \"ortach\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"true\"}]}</pre></details>\n<p>Ikkinchi so'rov endi 422 qaytaradi va <code>loc</code> aynan xato yozilgan nomni ko'rsatadi: <code>ortach</code>. Mijoz o'z xatosini darhol ko'radi. <code>/docs</code> ham bu sozlamani biladi: OpenAPI sxemasida \"qo'shimcha parametrlarga ruxsat yo'q\" deb belgilanadi.</p>\n<table><thead><tr><th><code>extra</code> qiymati</th><th>Modelda yo'q parametr kelsa</th></tr></thead><tbody><tr><td><code>\"ignore\"</code> (standart)</td><td>Jimgina tashlab yuboriladi</td></tr><tr><td><code>\"forbid\"</code></td><td>422 <code>extra_forbidden</code></td></tr><tr><td><code>\"allow\"</code></td><td>Qabul qilinadi va modelda saqlanadi</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Qat'iy rejimni ommaviy API'da ehtiyotkorlik bilan yoqing. Ba'zi vositalar (analitika, reklama tizimlari) URL'ga o'z parametrlarini qo'shadi, masalan <code>utm_source</code>. <code>forbid</code> bilan bunday so'rovlar 422 oladi. Ichki API va admin panellari uchun esa <code>forbid</code> — juda foydali himoya.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Xuddi shu <code>model_config = {\"extra\": \"forbid\"}</code> body modellarida ham ishlaydi: 6.1-darsda jimgina tashlab yuborilgan <code>rang</code> maydoni endi 422 beradi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"9.5\"><div class=\"card\"><b>🧪 Simulyator — query satrini yozing.</b> GET /items/?<input id=\"ql_q\" value=\"limit=10&offset=0&order_by=created_at&tags=a&tags=b\" oninput=\"qlA()\" style=\"width:100%\">\n<pre id=\"ql_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart holatda noma'lum parametrlar e'tiborsiz qoldiriladi (<code>extra=\"ignore\"</code>).</li><li><code>model_config = {\"extra\": \"forbid\"}</code> — noma'lum parametr uchun 422 <code>extra_forbidden</code>.</li><li>Bu nomdagi xatolarni ushlaydi, lekin tashqi vositalar qo'shadigan parametrlarni ham rad etadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Modelda yo'q parametrlarni taqiqlash uchun <code>model_config</code> ga qaysi juftlik yoziladi? (<code>\"extra\": ...</code>)"
+  },
+  {
+   "q": "Taqiqlangan ortiqcha parametr uchun xato turi (<code>type</code>)?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> F(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n    a: <span class=\"t\">int</span> = 1\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(p: Annotated[F, Query()]): <span class=\"k\">return</span> p.a\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?a=2&amp;b=3\"</span>).status_code)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Standart holatda (<code>extra</code> sozlanmagan) noma'lum query parametri?",
+   "options": [
+    "500",
+    "E'tiborsiz qoldiriladi",
+    "422",
+    "Modelga qo'shiladi"
+   ]
+  },
+  {
+   "q": "<code>extra=\"forbid\"</code> ning foydasi?",
+   "options": [
+    "Tezlik",
+    "Parametr nomidagi xatolar darhol ko'rinadi",
+    "Parametrlarni ixtiyoriy qiladi",
+    "Hujjatni yashiradi"
+   ]
+  },
+  {
+   "q": "<code>forbid</code> ning xavfi?",
+   "options": [
+    "Hujjat buziladi",
+    "Xavfi yo'q",
+    "Server sekinlashadi",
+    "Tashqi vositalar qo'shgan parametrli so'rovlar (masalan utm_source) rad etiladi"
+   ]
+  },
+  {
+   "q": "<code>extra</code> sozlamasi qayerda yoziladi?",
+   "options": [
+    "Dekoratorda",
+    "Modelning <code>model_config</code> ida",
+    "<code>FastAPI(extra=...)</code> da",
+    "<code>Query(extra=...)</code> da"
+   ]
+  },
+  {
+   "q": "<code>forbid</code> body modellarida ishlaydimi?",
+   "options": [
+    "Yo'q, faqat query",
+    "Faqat GET da",
+    "Ha",
+    "Faqat Enum bilan"
+   ]
+  }
+ ]
+}

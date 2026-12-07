@@ -1,0 +1,56 @@
+{
+ "id": "31.16",
+ "topic": 31,
+ "title": "Elementlarni stillash",
+ "html": "<div class=\"theory\"><p>Amaliy masala: har bir element yoniga havola qo'yib, bosilganda elementning stilini o'zgartirish (masalan, matnni ustidan chizish).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ustidan chizish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> p <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'p'</span>)) {\n  <span class=\"k\">let</span> span = document.createElement(<span class=\"s\">'span'</span>);\n  span.textContent = p.textContent;\n  p.textContent = <span class=\"s\">''</span>;\n  <span class=\"k\">let</span> a = document.createElement(<span class=\"s\">'a'</span>);\n  a.href = <span class=\"s\">'#'</span>;\n  a.textContent = <span class=\"s\">' [bajarildi]'</span>;\n  a.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n    e.preventDefault();\n    span.style.textDecoration = <span class=\"s\">'line-through'</span>;   <span class=\"c\">// havola emas, faqat matn</span>\n  });\n  p.append(span, a);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;text1&lt;/p&gt;\\n&lt;p&gt;text2&lt;/p&gt;\\n&lt;p&gt;text3&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let p of document.querySelectorAll(&#x27;p&#x27;)) {\\n  let span = document.createElement(&#x27;span&#x27;);\\n  span.textContent = p.textContent;\\n  p.textContent = &#x27;&#x27;;\\n  let a = document.createElement(&#x27;a&#x27;);\\n  a.href = &#x27;#&#x27;;\\n  a.textContent = &#x27; [bajarildi]&#x27;;\\n  a.addEventListener(&#x27;click&#x27;, function(e) {\\n    e.preventDefault();\\n    span.style.textDecoration = &#x27;line-through&#x27;;   // havola emas, faqat matn\\n  });\\n  p.append(span, a);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Oldingi masalani o'zgartiring: havola bosilgach u paragrafdan o'chirilsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>text2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> p <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'p'</span>)) {\n  <span class=\"k\">let</span> a = document.createElement(<span class=\"s\">'a'</span>);\n  a.href = <span class=\"s\">'#'</span>;\n  a.textContent = <span class=\"s\">' [x]'</span>;\n  a.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n    e.preventDefault();\n    <span class=\"k\">this</span>.remove();\n    p.style.textDecoration = <span class=\"s\">'line-through'</span>;\n  });\n  p.appendChild(a);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;text1&lt;/p&gt;\\n&lt;p&gt;text2&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let p of document.querySelectorAll(&#x27;p&#x27;)) {\\n  let a = document.createElement(&#x27;a&#x27;);\\n  a.href = &#x27;#&#x27;;\\n  a.textContent = &#x27; [x]&#x27;;\\n  a.addEventListener(&#x27;click&#x27;, function(e) {\\n    e.preventDefault();\\n    this.remove();\\n    p.style.textDecoration = &#x27;line-through&#x27;;\\n  });\\n  p.appendChild(a);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Jadvalga havolali ustun qo'shing: bosilganda qator yashil bo'lsin, ikkinchi bosishda bekor qilinsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Ali<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>30<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Vali<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>25<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> tr <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'tr'</span>)) {\n  <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n  <span class=\"k\">let</span> a = document.createElement(<span class=\"s\">'a'</span>);\n  a.href = <span class=\"s\">'#'</span>;\n  a.textContent = <span class=\"s\">'belgilash'</span>;\n  a.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>(e) {\n    e.preventDefault();\n    tr.style.background = tr.style.background ? <span class=\"s\">''</span> : <span class=\"s\">'lightgreen'</span>;\n  });\n  td.appendChild(a);\n  tr.appendChild(td);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table&gt;\\n  &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;\\n  &lt;tr&gt;&lt;td&gt;Vali&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;\\n&lt;/table&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 3px 8px; }&quot;, &quot;js&quot;: &quot;for (let tr of document.querySelectorAll(&#x27;tr&#x27;)) {\\n  let td = document.createElement(&#x27;td&#x27;);\\n  let a = document.createElement(&#x27;a&#x27;);\\n  a.href = &#x27;#&#x27;;\\n  a.textContent = &#x27;belgilash&#x27;;\\n  a.addEventListener(&#x27;click&#x27;, function(e) {\\n    e.preventDefault();\\n    tr.style.background = tr.style.background ? &#x27;&#x27; : &#x27;lightgreen&#x27;;\\n  });\\n  td.appendChild(a);\\n  tr.appendChild(td);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Matnni ustidan chizish stili?",
+   "options": [
+    "<code>textDecoration = 'line-through'</code>",
+    "<code>decoration = 'strike'</code>",
+    "<code>fontStyle = 'cross'</code>",
+    "<code>textLine = 'over'</code>"
+   ]
+  },
+  {
+   "q": "Havola bosilganda faqat matn stilini o'zgartirish uchun?",
+   "options": [
+    "a ga stil berish",
+    "body ga",
+    "Matnni span ga o'rab, span ga stil berish",
+    "p ga stil berish"
+   ]
+  },
+  {
+   "q": "p ga line-through berilsa ichidagi havola?",
+   "options": [
+    "U ham chizilgan ko'rinadi",
+    "Chizilmaydi",
+    "Xato",
+    "Yo'qoladi"
+   ]
+  },
+  {
+   "q": "'Bajarildi' holatini qaytarish (toggle) uchun qulay?",
+   "options": [
+    "<code>classList.toggle('done')</code>",
+    "<code>cloneNode</code>",
+    "<code>style.toggle</code>",
+    "<code>remove()</code>"
+   ]
+  },
+  {
+   "q": "Stilni klass orqali berish afzalligi?",
+   "options": [
+    "Ishlamaydi",
+    "CSS da boshqarish oson",
+    "Farqi yo'q",
+    "Sekinroq"
+   ]
+  }
+ ],
+ "source_n": 481
+}

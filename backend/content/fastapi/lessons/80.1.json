@@ -1,0 +1,71 @@
+{
+ "id": "80.1",
+ "topic": 80,
+ "title": "WSGI va ASGI, a2wsgi bilan mount",
+ "html": "<p>Flask va (klassik) Django — <b>WSGI</b> ilovalari, FastAPI esa <b>ASGI</b>. Ikkalasi ham \"server va ilova o'rtasidagi kelishuv\", lekin WSGI — sinxron: bir chaqiruv, bitta javob. WebSocket, oqim, <code>async</code> yo'q. Farqni ko'rish uchun eng kichik WSGI ilovani qo'lda chaqiramiz:</p>\n<pre><span class=\"k\">from</span> wsgiref.util <span class=\"k\">import</span> setup_testing_defaults\n\n\n<span class=\"k\">def</span> wsgi_ilova(environ, start_response):\n    start_response(<span class=\"s\">\"200 OK\"</span>, [(<span class=\"s\">\"Content-Type\"</span>, <span class=\"s\">\"text/plain\"</span>)])\n    <span class=\"k\">return</span> [<span class=\"s\">f\"{environ['REQUEST_METHOD']} {environ['PATH_INFO']}\"</span>.encode()]\n\n\nenviron = {<span class=\"s\">\"PATH_INFO\"</span>: <span class=\"s\">\"/salom\"</span>}\nsetup_testing_defaults(environ)\nholat = []\ntana = wsgi_ilova(environ, <span class=\"k\">lambda</span> status, headers: holat.append(status))\n<span class=\"t\">print</span>(holat[0], <span class=\"s\">b\"\"</span>.join(tana))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">def</span> wsgi_ilova(environ, start_response):</code></td><td>WSGI ilova — ikki argumentli oddiy funksiya: so'rov lug'ati (<code>environ</code>) va javobni boshlovchi funksiya. ASGI'da esa uchta: <code>scope, receive, send</code> (67.2) va <code>async</code>.</td></tr><tr><td>5</td><td><code>start_response(<span class=\"s\">\"200 OK\"</span>, [(<span class=\"s\">\"Content-Type\"</span>, <span class=\"s\">\"text/plain\"</span>)])</code></td><td>Status va header'lar <code>start_response</code> orqali beriladi.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> [<span class=\"s\">f\"{environ['REQUEST_METHOD']} {environ['PATH_INFO']}\"</span>.encode()]</code></td><td>Tana — baytlar ro'yxati. Hammasi bitta sinxron chaqiruvda tugaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 OK b'GET /salom'</pre></details>\n<p>Eski Flask loyihani bir kunda qayta yozish shart emas. <code>a2wsgi</code> paketi (<code>pip install a2wsgi</code>) WSGI ilovani ASGI'ga \"tarjima\" qiladi, keyin u 68-mavzudagi <code>mount</code> bilan ulanadi:</p>\n<pre><span class=\"k\">from</span> a2wsgi <span class=\"k\">import</span> WSGIMiddleware\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> flask <span class=\"k\">import</span> Flask, request\n<span class=\"k\">from</span> markupsafe <span class=\"k\">import</span> escape\n\neski = Flask(<span class=\"t\">__name__</span>)\n\n\n@eski.route(<span class=\"s\">\"/salom\"</span>)\n<span class=\"k\">def</span> salom():\n    ism = request.args.get(<span class=\"s\">\"ism\"</span>, <span class=\"s\">\"mehmon\"</span>)\n    <span class=\"k\">return</span> <span class=\"s\">f\"Flask: salom, {escape(ism)}\"</span>\n\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/api/salom\"</span>)\n<span class=\"k\">def</span> yangi_salom(ism: <span class=\"t\">str</span> = <span class=\"s\">\"mehmon\"</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"fastapi\"</span>: <span class=\"s\">f\"salom, {ism}\"</span>}\n\n\napp.mount(<span class=\"s\">\"/eski\"</span>, WSGIMiddleware(eski))\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/api/salom?ism=Aziz\"</span>).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/eski/salom?ism=&lt;b&gt;Aziz&lt;/b&gt;\"</span>).text)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/eski/yoq\"</span>).status_code)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> a2wsgi <span class=\"k\">import</span> WSGIMiddleware</code></td><td><code>a2wsgi</code> — tavsiya etilgan o'ram. Eski maqolalardagi <code>fastapi.middleware.wsgi.WSGIMiddleware</code> eskirgan (deprecated).</td></tr><tr><td>13</td><td><code><span class=\"k\">return</span> <span class=\"s\">f\"Flask: salom, {escape(ism)}\"</span></code></td><td><code>escape</code> — Flask'da matn qaytarilganda avtomatik ekranlash yo'q, XSS'dan o'zimiz himoyalanamiz.</td></tr><tr><td>24</td><td><code>app.mount(<span class=\"s\">\"/eski\"</span>, WSGIMiddleware(eski))</code></td><td><code>/eski</code> bilan boshlangan so'rovlar Flask'ga, qolganlari FastAPI'ga boradi. Flask o'z yo'lini prefikssiz (<code>/salom</code>) ko'radi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]))</code></td><td>Flask yo'llari FastAPI hujjatida yo'q — u mustaqil ilova (68).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'fastapi': 'salom, Aziz'}\nFlask: salom, &amp;lt;b&amp;gt;Aziz&amp;lt;/b&amp;gt;\n404\n['/api/salom']</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu misol Flask va a2wsgi o'rnatilgan alohida muhitda ishga tushirilgan; natija o'sha yerdan olingan. Kurs muhitida bu paketlar yo'q, shuning uchun u har yig'ishda qayta tekshirilmaydi.</div>\n<h3>Bosqichma-bosqich ko'chirish</h3>\n<ol><li>Yangi FastAPI ilova yarating va eski Flask'ni <code>/</code> ga mount qiling — tashqaridan hech narsa o'zgarmaydi. (<code>mount(\"/\")</code> eng oxirida — 49.2.)</li><li>Har bir yangi imkoniyatni FastAPI'da yozing.</li><li>Eski endpoint'larni bittadan ko'chiring: FastAPI yo'li <code>mount</code> dan oldin bo'lgani uchun u ustun turadi.</li><li>Flask'da hech narsa qolmagach, <code>mount</code> ni olib tashlang.</li></ol>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Mount qilingan WSGI ilova alohida oqimlarda (thread) bajariladi va sinxronligicha qoladi: FastAPI ichida turgani uni tezlashtirmaydi. FastAPI bog'liqliklari, autentifikatsiyasi va tekshiruvlari unga ta'sir qilmaydi — eski ilova o'z himoyasini saqlashi kerak.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"80.1\"><div class=\"card\"><b>🧪 Simulyator — kim javob beradi?</b> URL: <input id=\"wg_u\" value=\"/v1/?name=Ali\" size=\"22\" oninput=\"wgA()\">\n<pre id=\"wg_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>WSGI — sinxron (<code>environ, start_response</code>), ASGI — asinxron (<code>scope, receive, send</code>).</li><li><code>app.mount(\"/eski\", WSGIMiddleware(flask_ilova))</code> — <code>a2wsgi</code> dan.</li><li><code>fastapi.middleware.wsgi</code> eskirgan.</li><li>Ko'chirish bosqichma-bosqich: FastAPI yo'llari mount'dan oldin.</li><li>Keyingi mavzu: OpenAPI'dan mijoz kodi (SDK) yaratish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Flask ilovasini FastAPI'ga ulash uchun tavsiya etilgan paket?"
+  },
+  {
+   "q": "WSGI ilova chaqirilganda oladigan birinchi argument nomi (odatda)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Flask qaysi interfeysda?",
+   "options": [
+    "WebSocket",
+    "CGI",
+    "WSGI",
+    "ASGI"
+   ]
+  },
+  {
+   "q": "WSGI'da WebSocket?",
+   "options": [
+    "Faqat Django'da",
+    "Bor",
+    "Faqat a2wsgi bilan",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>fastapi.middleware.wsgi.WSGIMiddleware</code> hozir?",
+   "options": [
+    "Yangi",
+    "Eskirgan",
+    "Tavsiya etiladi",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Mount qilingan Flask FastAPI ichida tezlashadimi?",
+   "options": [
+    "Ikki baravar",
+    "Ha",
+    "Yo'q, sinxronligicha qoladi",
+    "Faqat GET"
+   ]
+  },
+  {
+   "q": "FastAPI bog'liqliklari Flask endpoint'larini himoya qiladimi?",
+   "options": [
+    "Yo'q",
+    "Faqat global bo'lsa",
+    "Faqat admin",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Ko'chirilgan endpoint qanday ustun bo'ladi?",
+   "options": [
+    "Avtomatik",
+    "Nomi bilan",
+    "mount'dan oldin e'lon qilinadi",
+    "Keyin e'lon qilinadi"
+   ]
+  }
+ ]
+}

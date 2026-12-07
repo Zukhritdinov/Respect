@@ -1,0 +1,56 @@
+{
+ "id": "8.1",
+ "topic": 8,
+ "title": "Funksiyalarga kirish",
+ "html": "<div class=\"theory\">\n<p><b>Funksiya</b> — nom berilgan kod bo'lagi. Uni bir marta yozib, keyin istalgancha <b>chaqirish</b> mumkin.</p>\n<p>E'lon qilish: <code>function nom() { ... }</code>. Chaqirish: <code>nom()</code> — qavslar majburiy.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Oddiy funksiya</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> func() {          <span class=\"c\">// e'lon qilish</span>\n  console.log(<span class=\"s\">'!'</span>);\n}\n\nfunc();   <span class=\"c\">// chaqirish — '!'</span>\nfunc();   <span class=\"c\">// yana — '!'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function func() {          // e&#x27;lon qilish\\n  console.log(&#x27;!&#x27;);\\n}\\n\\nfunc();   // chaqirish — &#x27;!&#x27;\\nfunc();   // yana — &#x27;!&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Konsolga <code>'Salom'</code> chiqaradigan funksiya yozing va uni 3 marta chaqiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> hello() {\n  console.log(<span class=\"s\">'Salom'</span>);\n}\nhello();\nhello();\nhello();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function hello() {\\n  console.log(&#x27;Salom&#x27;);\\n}\\nhello();\\nhello();\\nhello();&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">1 dan 5 gacha sonlar yig'indisini chiqaradigan funksiya yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> sum() {\n  <span class=\"k\">let</span> res = <span class=\"n\">0</span>;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">5</span>; i++) {\n    res += i;\n  }\n  console.log(res);\n}\nsum();  <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function sum() {\\n  let res = 0;\\n  for (let i = 1; i &lt;= 5; i++) {\\n    res += i;\\n  }\\n  console.log(res);\\n}\\nsum();  // 15&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Funksiya nima?",
+   "options": [
+    "Massiv turi",
+    "Izoh",
+    "Nom berilgan, qayta chaqiriladigan kod bo'lagi",
+    "Faqat sonni saqlovchi o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "Funksiya qanday e'lon qilinadi?",
+   "options": [
+    "<code>function nom() { ... }</code>",
+    "<code>let nom() { ... }</code>",
+    "<code>func nom { ... }</code>",
+    "<code>def nom(): ...</code>"
+   ]
+  },
+  {
+   "q": "Funksiya qanday chaqiriladi?",
+   "options": [
+    "<code>nom()</code>",
+    "<code>call nom</code>",
+    "<code>nom[]</code>",
+    "<code>nom</code>"
+   ]
+  },
+  {
+   "q": "<code>function f() { console.log('!'); } f(); f();</code> necha marta <code>!</code> chiqaradi?",
+   "options": [
+    "0",
+    "3",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "q": "E'lon qilingan, lekin chaqirilmagan funksiya kodi bajariladimi?",
+   "options": [
+    "Ha, bir marta",
+    "Yo'q",
+    "Ha, doim",
+    "Faqat sahifa yopilganda"
+   ]
+  }
+ ],
+ "source_n": 201
+}

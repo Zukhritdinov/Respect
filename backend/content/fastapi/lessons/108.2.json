@@ -1,0 +1,62 @@
+{
+ "id": "108.2",
+ "topic": 108,
+ "title": "Katalog: narx, arxiv va cheklovlar",
+ "html": "<p>Do'kon modellarida uch qaror bor. Birinchisi — <b>pul butun sonda</b> (so'm). <code>float</code> pul uchun yaramaydi:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"k\">from</span> sqlalchemy <span class=\"k\">import</span> CheckConstraint\n<span class=\"k\">from</span> sqlalchemy.exc <span class=\"k\">import</span> IntegrityError\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine\n\n<span class=\"t\">print</span>(<span class=\"s\">\"float:\"</span>, 0.1 + 0.2, <span class=\"s\">\"| uch marta 1.1:\"</span>, 1.1 * 3)\n<span class=\"t\">print</span>(<span class=\"s\">\"int (tiyin):\"</span>, 10 + 20, <span class=\"s\">\"| Decimal:\"</span>, Decimal(<span class=\"s\">\"0.1\"</span>) + Decimal(<span class=\"s\">\"0.2\"</span>))\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    __table_args__ = (CheckConstraint(<span class=\"s\">\"stock &gt;= 0\"</span>, name=<span class=\"s\">\"ombor_manfiy_emas\"</span>), CheckConstraint(<span class=\"s\">\"price &gt; 0\"</span>, name=<span class=\"s\">\"narx_musbat\"</span>))\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    name: <span class=\"t\">str</span>\n    price: <span class=\"t\">int</span>\n    stock: <span class=\"t\">int</span> = 0\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">for</span> maydon <span class=\"k\">in</span> [{<span class=\"s\">\"price\"</span>: 5000, <span class=\"s\">\"stock\"</span>: 10}, {<span class=\"s\">\"price\"</span>: 5000, <span class=\"s\">\"stock\"</span>: -1}, {<span class=\"s\">\"price\"</span>: 0}]:\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        s.add(Product(name=<span class=\"s\">\"Non\"</span>, **maydon))\n        <span class=\"k\">try</span>:\n            s.commit()\n            <span class=\"t\">print</span>(maydon, <span class=\"s\">\"-&gt; saqlandi\"</span>)\n        <span class=\"k\">except</span> IntegrityError <span class=\"k\">as</span> e:\n            <span class=\"t\">print</span>(maydon, <span class=\"s\">\"-&gt;\"</span>, e.orig)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"float:\"</span>, 0.1 + 0.2, <span class=\"s\">\"| uch marta 1.1:\"</span>, 1.1 * 3)</code></td><td>Kasrlar ikkilik sanoqda aniq yozilmaydi — million so'rovda tiyinlar yig'ilib xato bo'ladi.</td></tr><tr><td>12</td><td><code>__table_args__ = (CheckConstraint(<span class=\"s\">\"stock &gt;= 0\"</span>, name=<span class=\"s\">\"ombor_manfiy_emas\"</span>), CheckConstraint(<span class=\"s\">\"price &gt; 0\"</span>, name=<span class=\"s\">\"narx_musbat\"</span>))</code></td><td>Baza darajasidagi himoya: kodda xato bo'lsa ham ombor manfiyga tushmaydi. <code>name</code> — xato matnida tushunarli ko'rinadi.</td></tr><tr><td>28</td><td><code><span class=\"t\">print</span>(maydon, <span class=\"s\">\"-&gt;\"</span>, e.orig)</code></td><td>Pydantic tekshiruvi — birinchi chiziq, <code>CHECK</code> — oxirgi chiziq.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">float: 0.30000000000000004 | uch marta 1.1: 3.3000000000000003\nint (tiyin): 30 | Decimal: 0.3\n{'price': 5000, 'stock': 10} -&gt; saqlandi\n{'price': 5000, 'stock': -1} -&gt; CHECK constraint failed: ombor_manfiy_emas\n{'price': 0} -&gt; CHECK constraint failed: narx_musbat</pre></details>\n<p>Ikkinchi qaror — mahsulot <b>o'chirilmaydi, arxivlanadi</b> (<code>is_active=False</code>): eski buyurtmalar unga bog'langan. Uchinchisi — buyurtma qatorida narx <b>nusxalanadi</b> (<code>unit_price</code>). Nega kerakligini ko'ramiz:</p>\n<pre><span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> Product(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    name: <span class=\"t\">str</span>\n    price: <span class=\"t\">int</span>\n    is_active: <span class=\"t\">bool</span> = <span class=\"k\">True</span>\n\n\n<span class=\"k\">class</span> OrderItem(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    product_id: <span class=\"t\">int</span> = Field(foreign_key=<span class=\"s\">\"product.id\"</span>)\n    quantity: <span class=\"t\">int</span>\n    unit_price: <span class=\"t\">int</span>\n\n\nengine = create_engine(<span class=\"s\">\"sqlite://\"</span>)\nSQLModel.metadata.create_all(engine)\n<span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n    non = Product(<span class=\"t\">id</span>=1, name=<span class=\"s\">\"Non\"</span>, price=5000)\n    s.add(non)\n    s.add(OrderItem(product_id=1, quantity=3, unit_price=non.price))\n    s.commit()\n    non.price = 9000\n    non.is_active = <span class=\"k\">False</span>\n    s.add(non)\n    s.commit()\n    item, p = s.<span class=\"t\">exec</span>(select(OrderItem, Product).join(Product)).one()\n    <span class=\"t\">print</span>(<span class=\"s\">\"mahsulot narxi bilan:\"</span>, item.quantity * p.price, <span class=\"s\">\"| yozib qo'yilgan narx bilan:\"</span>, item.quantity * item.unit_price)\n    <span class=\"t\">print</span>(<span class=\"s\">\"katalogda:\"</span>, s.<span class=\"t\">exec</span>(select(Product.name).where(Product.is_active)).<span class=\"t\">all</span>(), <span class=\"s\">\"| buyurtmada:\"</span>, p.name)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>unit_price: <span class=\"t\">int</span></code></td><td>Sotib olingan paytdagi narx.</td></tr><tr><td>29</td><td><code>item, p = s.<span class=\"t\">exec</span>(select(OrderItem, Product).join(Product)).one()</code></td><td>Narx oshdi: nusxalanmaganda mijozning <b>eski cheki</b> o'zgarib qolardi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"mahsulot narxi bilan:\"</span>, item.quantity * p.price, <span class=\"s\">\"| yozib qo'yilgan narx bilan:\"</span>, item.quantity * item.unit_price)</code></td><td>Arxivlangan mahsulot katalogda yo'q, lekin buyurtma tarixida nomi ko'rinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mahsulot narxi bilan: 27000 | yozib qo'yilgan narx bilan: 15000\nkatalogda: [] | buyurtmada: Non</pre></details>\n<p>Ro'yxat endpoint'ida qidiruv, <code>max_price</code>, <code>in_stock</code> filtrlari va umumiy <code>Pagination</code> bog'liqligi (31-mavzu) bor. <code>PATCH</code> da <code>null</code> rad etiladi — 105.3 dagi validator bilan.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"108.6\"><div id=\"sp3\"></div></div>\n<div data-sim=\"108.7\"><div id=\"sp4\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Pul — butun son (yoki <code>Decimal</code>), hech qachon <code>float</code>.</li><li><code>CheckConstraint</code> — bazadagi oxirgi himoya.</li><li>Mahsulot arxivlanadi; narx buyurtmaga nusxalanadi.</li><li>Keyingi dars: buyurtma va ombor.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bazada \"stock &gt;= 0\" shartini qo'yuvchi SQLAlchemy klassi?"
+  },
+  {
+   "q": "Buyurtma qatorida sotib olingan paytdagi narx ustuni?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Pul uchun yaramaydigan tur?",
+   "options": [
+    "Hammasi yaraydi",
+    "Decimal",
+    "float",
+    "int"
+   ]
+  },
+  {
+   "q": "Nega narx nusxalanadi?",
+   "options": [
+    "Chiroy",
+    "Tezlik",
+    "SQL talabi",
+    "Eski chek o'zgarmasin"
+   ]
+  },
+  {
+   "q": "Nega mahsulot o'chirilmaydi?",
+   "options": [
+    "Taqiqlangan",
+    "Buyurtmalar unga bog'langan",
+    "Joy ko'p",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "<code>CHECK</code> qachon foydali?",
+   "options": [
+    "Kodda xato bo'lsa ham",
+    "Faqat testda",
+    "Faqat GET'da",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>0.1 + 0.2 == 0.3</code>?",
+   "options": [
+    "True",
+    "Xato",
+    "None",
+    "False"
+   ]
+  }
+ ]
+}

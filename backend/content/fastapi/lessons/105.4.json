@@ -1,0 +1,62 @@
+{
+ "id": "105.4",
+ "topic": 105,
+ "title": "Qidiruv, filtr va sahifalash",
+ "html": "<p>Eslatmalar ko'paygach, hammasini bir martada qaytarish — sekin va keraksiz. So'z bo'yicha qidiruv, teg bo'yicha filtr va <b>sahifalash</b> qo'shamiz. Parametrlarning chegaralari FastAPI tomonidan tekshiriladi (5, 7-mavzular):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    title: <span class=\"t\">str</span>\n    text: <span class=\"t\">str</span> = <span class=\"s\">\"\"</span>\n    tags: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\napp = FastAPI()\nnotes = {i: Note(<span class=\"t\">id</span>=i, title=<span class=\"s\">f\"Eslatma {i}\"</span>, tags=[<span class=\"s\">\"uy\"</span>] <span class=\"k\">if</span> i % 5 == 0 <span class=\"k\">else</span> []) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 26)}\nnotes[26] = Note(<span class=\"t\">id</span>=26, title=<span class=\"s\">\"Bozor\"</span>, text=<span class=\"s\">\"NON va sut\"</span>, tags=[<span class=\"s\">\"uy\"</span>])\n\n\n@app.get(<span class=\"s\">\"/notes\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> list_notes(\n    q: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(min_length=2, max_length=50)] = <span class=\"k\">None</span>,\n    tag: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>,\n    skip: Annotated[<span class=\"t\">int</span>, Query(ge=0)] = 0,\n    limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=50)] = 10,\n) -&gt; <span class=\"t\">list</span>[Note]:\n    result = <span class=\"t\">list</span>(notes.values())\n    <span class=\"k\">if</span> q:\n        result = [n <span class=\"k\">for</span> n <span class=\"k\">in</span> result <span class=\"k\">if</span> q.lower() <span class=\"k\">in</span> <span class=\"s\">f\"{n.title} {n.text}\"</span>.lower()]\n    <span class=\"k\">if</span> tag:\n        result = [n <span class=\"k\">for</span> n <span class=\"k\">in</span> result <span class=\"k\">if</span> tag <span class=\"k\">in</span> n.tags]\n    <span class=\"k\">return</span> result[skip : skip + limit]\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> parametrlar <span class=\"k\">in</span> [{}, {<span class=\"s\">\"skip\"</span>: 20}, {<span class=\"s\">\"skip\"</span>: 500}, {<span class=\"s\">\"q\"</span>: <span class=\"s\">\"non\"</span>}, {<span class=\"s\">\"tag\"</span>: <span class=\"s\">\"uy\"</span>, <span class=\"s\">\"limit\"</span>: 2}, {<span class=\"s\">\"tag\"</span>: <span class=\"s\">\"uy\"</span>, <span class=\"s\">\"skip\"</span>: 2, <span class=\"s\">\"limit\"</span>: 2}, {<span class=\"s\">\"limit\"</span>: 1000}, {<span class=\"s\">\"q\"</span>: <span class=\"s\">\"n\"</span>}]:\n    r = mijoz.get(<span class=\"s\">\"/notes\"</span>, params=parametrlar)\n    <span class=\"t\">print</span>(parametrlar, <span class=\"s\">\"-&gt;\"</span>, r.status_code, [n[<span class=\"s\">\"id\"</span>] <span class=\"k\">for</span> n <span class=\"k\">in</span> r.json()] <span class=\"k\">if</span> r.status_code == 200 <span class=\"k\">else</span> r.json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"msg\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>25</td><td><code>limit: Annotated[<span class=\"t\">int</span>, Query(ge=1, le=50)] = 10,</code></td><td><code>le=50</code> — yuqori chegara <b>majburiy</b>: aks holda kimdir <code>limit=100000000</code> yuborib serverni qiynaydi.</td></tr><tr><td>29</td><td><code>result = [n <span class=\"k\">for</span> n <span class=\"k\">in</span> result <span class=\"k\">if</span> q.lower() <span class=\"k\">in</span> <span class=\"s\">f\"{n.title} {n.text}\"</span>.lower()]</code></td><td>Ikkala tomonni <code>lower()</code> — katta-kichik harf farqi yo'qoladi: <code>non</code> so'zi <code>NON</code> ni topdi.</td></tr><tr><td>32</td><td><code><span class=\"k\">return</span> result[skip : skip + limit]</code></td><td>Avval filtr, <b>keyin</b> kesish. Teskari bo'lsa, filtr faqat bitta sahifa ichida qidirgan bo'lardi.</td></tr><tr><td>36</td><td><code><span class=\"k\">for</span> parametrlar <span class=\"k\">in</span> [{}, {<span class=\"s\">\"skip\"</span>: 20}, {<span class=\"s\">\"skip\"</span>: 500}, {<span class=\"s\">\"q\"</span>: <span class=\"s\">\"non\"</span>}, {<span class=\"s\">\"tag\"</span>: <span class=\"s\">\"uy\"</span>, <span class=\"s\">\"limit\"</span>: 2}, {<span class=\"s\">\"tag\"</span>: <span class=\"s\">\"uy\"</span>, <span class=\"s\">\"skip\"</span>: 2, <span class=\"s\">\"limit\"</span>: 2}, {<span class=\"s\">\"limit\"</span>: 1000}, {<span class=\"s\">\"q\"</span>: <span class=\"s\">\"n\"</span>}]:</code></td><td>Mavjud bo'lmagan sahifa (<code>skip=500</code>) — xato emas, bo'sh ro'yxat.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{} -&gt; 200 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n{'skip': 20} -&gt; 200 [21, 22, 23, 24, 25, 26]\n{'skip': 500} -&gt; 200 []\n{'q': 'non'} -&gt; 200 [26]\n{'tag': 'uy', 'limit': 2} -&gt; 200 [5, 10]\n{'tag': 'uy', 'skip': 2, 'limit': 2} -&gt; 200 [15, 20]\n{'limit': 1000} -&gt; 422 Input should be less than or equal to 50\n{'q': 'n'} -&gt; 422 String should have at least 2 characters</pre></details>\n<p>Sahifa raqamidan <code>skip</code> ni hisoblash: <code>skip = (sahifa − 1) × limit</code>. 3-sahifa, 10 tadan: <code>skip = 20</code>.</p>\n<h3>Jami nechta?</h3>\n<p>Frontend \"3-sahifa, jami 26 ta\" deb yozishi uchun umumiy son ham kerak. Ro'yxat o'rniga kichik obyekt qaytaramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Sahifa[T](BaseModel):\n    items: <span class=\"t\">list</span>[T]\n    total: <span class=\"t\">int</span>\n\n\n<span class=\"k\">class</span> Note(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n\n\napp = FastAPI()\nnotes = [Note(<span class=\"t\">id</span>=i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 27)]\n\n\n@app.get(<span class=\"s\">\"/notes\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> list_notes(skip: <span class=\"t\">int</span> = 0, limit: <span class=\"t\">int</span> = 10) -&gt; Sahifa[Note]:\n    <span class=\"k\">return</span> Sahifa(items=notes[skip : skip + limit], total=<span class=\"t\">len</span>(notes))\n\n\nr = TestClient(app).get(<span class=\"s\">\"/notes\"</span>, params={<span class=\"s\">\"skip\"</span>: 20}).json()\n<span class=\"t\">print</span>(<span class=\"s\">\"jami:\"</span>, r[<span class=\"s\">\"total\"</span>], <span class=\"s\">\"| shu sahifada:\"</span>, [n[<span class=\"s\">\"id\"</span>] <span class=\"k\">for</span> n <span class=\"k\">in</span> r[<span class=\"s\">\"items\"</span>]])\n<span class=\"t\">print</span>(<span class=\"s\">\"sahifalar soni:\"</span>, -(-r[<span class=\"s\">\"total\"</span>] // 10))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">class</span> Sahifa[T](BaseModel):</code></td><td>Umumiy (generic) model (82.2): <code>Sahifa[Note]</code>, <code>Sahifa[Kitob]</code> — istalgan ro'yxat uchun.</td></tr><tr><td>21</td><td><code><span class=\"k\">return</span> Sahifa(items=notes[skip : skip + limit], total=<span class=\"t\">len</span>(notes))</code></td><td><code>total</code> — <b>filtrdan keyingi</b>, lekin kesishdan oldingi son bo'lishi kerak.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"sahifalar soni:\"</span>, -(-r[<span class=\"s\">\"total\"</span>] // 10))</code></td><td>Yuqoriga yaxlitlab bo'lish hiylasi: 26 / 10 → 3 sahifa.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">jami: 26 | shu sahifada: [21, 22, 23, 24, 25, 26]\nsahifalar soni: 3</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"105.7\"><div id=\"pj5\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Filtr → kesish; <code>limit</code> da yuqori chegara.</li><li>Qidiruvda ikkala tomonga <code>lower()</code>.</li><li>Bo'sh natija — 200 va <code>[]</code>, 404 emas.</li><li>Jami son uchun umumiy <code>Sahifa[T]</code> modeli.</li><li>Keyingi dars: testlar va to'liq kod.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "5-sahifa, 20 tadan. <code>skip</code> nechaga teng?"
+  },
+  {
+   "q": "<code>limit</code> uchun \"50 dan katta bo'lmasin\" sharti? (<code>Query(...)</code> ichida)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "To'g'ri tartib?",
+   "options": [
+    "Kesish, keyin filtr",
+    "Faqat kesish",
+    "Filtr, keyin kesish",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>limit</code> ga chegara nega?",
+   "options": [
+    "Hujjat",
+    "Chiroy",
+    "CORS",
+    "Serverni himoya qilish"
+   ]
+  },
+  {
+   "q": "Hech narsa topilmasa?",
+   "options": [
+    "204",
+    "422",
+    "404",
+    "200 va []"
+   ]
+  },
+  {
+   "q": "<code>total</code> nima?",
+   "options": [
+    "Sahifadagi son",
+    "Filtrdan keyingi jami",
+    "limit",
+    "Baza hajmi"
+   ]
+  },
+  {
+   "q": "<code>Sahifa[T]</code> foydasi?",
+   "options": [
+    "Tezlik",
+    "Bir marta yozib, ko'p turda ishlatish",
+    "Xavfsizlik",
+    "Kesh"
+   ]
+  }
+ ]
+}

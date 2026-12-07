@@ -1,0 +1,62 @@
+{
+ "id": "36.2",
+ "topic": 36,
+ "title": "Hujjatdagi Authorize tugmasi va ixtiyoriy token",
+ "html": "<p><code>OAuth2PasswordBearer</code> OpenAPI sxemasiga <b>xavfsizlik sxemasi</b> sifatida yoziladi. Shu tufayli <code>/docs</code> sahifasining yuqorisida <b>Authorize</b> tugmasi paydo bo'ladi: u yerga login va parol kiritib, keyin himoyalangan endpoint'larni brauzerdan sinab ko'rish mumkin. Sxemada nima yozilganini ko'ramiz:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\noauth2_sxema = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>)\n\n\n@app.get(<span class=\"s\">\"/kurslarim\"</span>)\n<span class=\"k\">def</span> kurslarim(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]):\n    <span class=\"k\">return</span> []\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> []\n\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"t\">print</span>(json.dumps(sxema[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"securitySchemes\"</span>]))\n<span class=\"t\">print</span>(sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kurslarim\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"security\"</span>])\n<span class=\"t\">print</span>(sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kurslar\"</span>][<span class=\"s\">\"get\"</span>].get(<span class=\"s\">\"security\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>23</td><td><code><span class=\"t\">print</span>(json.dumps(sxema[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"securitySchemes\"</span>]))</code></td><td>Xavfsizlik sxemasi: turi <code>oauth2</code>, oqimi <code>password</code>, token manzili <code>token</code>. Authorize oynasi shu ma'lumotdan chiziladi.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kurslarim\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"security\"</span>])</code></td><td>Himoyalangan endpoint'da <code>security</code> belgisi — <code>/docs</code> da uning yonida qulf belgisi ko'rinadi.</td></tr><tr><td>25</td><td><code><span class=\"t\">print</span>(sxema[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kurslar\"</span>][<span class=\"s\">\"get\"</span>].get(<span class=\"s\">\"security\"</span>))</code></td><td>Himoyalanmagan endpoint'da bunday belgi yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\"OAuth2PasswordBearer\": {\"type\": \"oauth2\", \"flows\": {\"password\": {\"scopes\": {}, \"tokenUrl\": \"token\"}}}}\n[{'OAuth2PasswordBearer': []}]\nNone</pre></details>\n<h3>Token ixtiyoriy bo'lsa: auto_error=False</h3>\n<p>Ba'zi sahifalar mehmonga ham, tizimga kirganga ham ochiq, lekin kirganga ko'proq ma'lumot ko'rsatadi. Bunda token yo'qligi xato emas. <code>auto_error=False</code> bilan bog'liqlik 401 o'rniga <code>None</code> qaytaradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer\n\napp = FastAPI()\nixtiyoriy_token = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>, auto_error=<span class=\"k\">False</span>)\n\n\n@app.get(<span class=\"s\">\"/bosh-sahifa\"</span>)\n<span class=\"k\">def</span> bosh_sahifa(token: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Depends(ixtiyoriy_token)]):\n    <span class=\"k\">if</span> token <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"mehmon\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"qaytganingiz bilan\"</span>, <span class=\"s\">\"token\"</span>: token}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>ixtiyoriy_token = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>, auto_error=<span class=\"k\">False</span>)</code></td><td><code>auto_error=False</code> — token yo'q bo'lsa 401 ko'tarmaydi, <code>None</code> beradi.</td></tr><tr><td>11</td><td><code><span class=\"k\">def</span> bosh_sahifa(token: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Depends(ixtiyoriy_token)]):</code></td><td>Tur <code>str | None</code> — token bo'lmasligi mumkinligini ochiq ko'rsatamiz.</td></tr><tr><td>12</td><td><code><span class=\"k\">if</span> token <span class=\"k\">is</span> <span class=\"k\">None</span>:</code></td><td>Qaror endi endpoint'da: mehmonga bitta javob, tizimga kirganga boshqasi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /bosh-sahifa\n← 200\n{\"salom\": \"mehmon\"}\n\n→ GET /bosh-sahifa\n  Authorization: Bearer abc123\n← 200\n{\"salom\": \"qaytganingiz bilan\", \"token\": \"abc123\"}</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>OAuth2PasswordBearer</code> OpenAPI'ga xavfsizlik sxemasi sifatida yoziladi — <code>/docs</code> da Authorize tugmasi.</li><li>Himoyalangan endpoint'lar sxemada <code>security</code> belgisi oladi.</li><li><code>auto_error=False</code> — token yo'q bo'lsa <code>None</code> (ixtiyoriy autentifikatsiya).</li><li>Keyingi mavzu: tokendan joriy foydalanuvchini olish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Token yo'q bo'lganda 401 o'rniga <code>None</code> olish uchun <code>OAuth2PasswordBearer</code> argumenti? (<code>...=False</code>)"
+  },
+  {
+   "q": "OpenAPI'dagi <code>OAuth2PasswordBearer</code> sxemasining oqim (flow) nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "/docs dagi Authorize tugmasi qayerdan paydo bo'ladi?",
+   "options": [
+    "CORS'dan",
+    "OpenAPI'dagi xavfsizlik sxemasidan",
+    "Har doim bor",
+    "middleware'dan"
+   ]
+  },
+  {
+   "q": "<code>auto_error=False</code> va token yo'q?",
+   "options": [
+    "422",
+    "401",
+    "403",
+    "None qaytadi"
+   ]
+  },
+  {
+   "q": "Himoyalangan endpoint /docs da qanday belgilanadi?",
+   "options": [
+    "Qulf belgisi",
+    "Yashiriladi",
+    "Qizil rang",
+    "Ustidan chiziladi"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy token qachon kerak?",
+   "options": [
+    "Admin uchun",
+    "Hech qachon",
+    "Sahifa mehmonga ham, kirganga ham ochiq bo'lsa",
+    "Har doim"
+   ]
+  },
+  {
+   "q": "<code>str | None</code> turi nimani bildiradi?",
+   "options": [
+    "Token majburiy",
+    "Faqat raqam",
+    "Token bo'lmasligi mumkin",
+    "Xato"
+   ]
+  }
+ ]
+}

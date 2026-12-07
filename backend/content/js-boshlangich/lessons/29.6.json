@@ -1,0 +1,56 @@
+{
+ "id": "29.6",
+ "topic": 29,
+ "title": "To'xtatish tugmasi",
+ "html": "<div class=\"theory\"><p>Taymer raqamini tashqi o'zgaruvchida saqlab, ikkinchi tugmada <code>clearInterval</code> qilamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Start / Stop</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"start\"</span><span class=\"k\">&gt;</span>Start<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"stop\"</span><span class=\"k\">&gt;</span>Stop<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> timerId;\n<span class=\"k\">let</span> i = <span class=\"n\">0</span>;\ndocument.querySelector(<span class=\"s\">'#start'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  clearInterval(timerId);              <span class=\"c\">// ikki marta ishga tushmasin</span>\n  timerId = setInterval(() =&gt; console.log(++i), <span class=\"n\">1000</span>);\n});\ndocument.querySelector(<span class=\"s\">'#stop'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  clearInterval(timerId);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button id=\\&quot;start\\&quot;&gt;Start&lt;/button&gt;\\n&lt;button id=\\&quot;stop\\&quot;&gt;Stop&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let timerId;\\nlet i = 0;\\ndocument.querySelector(&#x27;#start&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  clearInterval(timerId);              // ikki marta ishga tushmasin\\n  timerId = setInterval(() =&gt; console.log(++i), 1000);\\n});\\ndocument.querySelector(&#x27;#stop&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  clearInterval(timerId);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Start bosilsa hisob davom etsin, Stop bosilsa to'xtasin, Reset bosilsa 0 dan boshlansin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"start\"</span><span class=\"k\">&gt;</span>Start<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"stop\"</span><span class=\"k\">&gt;</span>Stop<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"reset\"</span><span class=\"k\">&gt;</span>Reset<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> timerId;\n<span class=\"k\">let</span> i = <span class=\"n\">0</span>;\ndocument.querySelector(<span class=\"s\">'#start'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; {\n  clearInterval(timerId);\n  timerId = setInterval(() =&gt; console.log(++i), <span class=\"n\">1000</span>);\n});\ndocument.querySelector(<span class=\"s\">'#stop'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; clearInterval(timerId));\ndocument.querySelector(<span class=\"s\">'#reset'</span>).addEventListener(<span class=\"s\">'click'</span>, () =&gt; { i = <span class=\"n\">0</span>; console.log(<span class=\"n\">0</span>); });</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;button id=\\&quot;start\\&quot;&gt;Start&lt;/button&gt;\\n&lt;button id=\\&quot;stop\\&quot;&gt;Stop&lt;/button&gt;\\n&lt;button id=\\&quot;reset\\&quot;&gt;Reset&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let timerId;\\nlet i = 0;\\ndocument.querySelector(&#x27;#start&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {\\n  clearInterval(timerId);\\n  timerId = setInterval(() =&gt; console.log(++i), 1000);\\n});\\ndocument.querySelector(&#x27;#stop&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; clearInterval(timerId));\\ndocument.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { i = 0; console.log(0); });&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Stop tugmasi taymerni to'xtatishi uchun timerId qayerda saqlanadi?",
+   "options": [
+    "Kerak emas",
+    "HTML da",
+    "Start ishlovchisi ichida let bilan",
+    "Tashqi (umumiy) o'zgaruvchida"
+   ]
+  },
+  {
+   "q": "Startda avval <code>clearInterval(timerId)</code> qilish nimaga?",
+   "options": [
+    "Yangisini to'xtatish uchun",
+    "Eski taymer qolib ketmasligi uchun",
+    "Hech narsa",
+    "Xato chiqarish uchun"
+   ]
+  },
+  {
+   "q": "<code>clearInterval(undefined)</code> xato beradimi?",
+   "options": [
+    "Barcha taymerlarni to'xtatadi",
+    "Sahifani to'xtatadi",
+    "Yo'q, hech narsa qilmaydi",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Stopdan keyin Start bosilsa (i tashqarida) hisoblagich?",
+   "options": [
+    "Davom etadi",
+    "0 dan boshlanadi",
+    "Manfiy bo'ladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Stopni 2 marta bosish?",
+   "options": [
+    "Taymer qayta boshlanadi",
+    "Xato",
+    "Sahifa qotadi",
+    "Muammo yo'q"
+   ]
+  }
+ ],
+ "source_n": 449
+}

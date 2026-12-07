@@ -1,0 +1,56 @@
+{
+ "id": "4.34",
+ "topic": 4,
+ "title": "Misol: satr va massiv uzunligini tekshirish",
+ "html": "<div class=\"theory\"><p><code>length</code> xususiyatini shartda ishlatish: satr yoki massiv bo'shmi, uzunligi yetarlimi va hokazo.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Parol uzunligi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> password = <span class=\"s\">'abc12'</span>;\n<span class=\"k\">if</span> (password.length &gt;= <span class=\"n\">8</span>) {\n  console.log(<span class=\"s\">'parol yaxshi'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'parol juda qisqa'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let password = &#x27;abc12&#x27;;\\nif (password.length &gt;= 8) {\\n  console.log(&#x27;parol yaxshi&#x27;);\\n} else {\\n  console.log(&#x27;parol juda qisqa&#x27;);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massiv bo'sh bo'lmasa birinchi elementini, bo'sh bo'lsa <code>&quot;bo'sh&quot;</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">3</span>, <span class=\"n\">5</span>, <span class=\"n\">7</span>];\n<span class=\"k\">if</span> (arr.length &gt; <span class=\"n\">0</span>) {\n  console.log(arr[<span class=\"n\">0</span>]);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">\"bo'sh\"</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [3, 5, 7];\\nif (arr.length &gt; 0) {\\n  console.log(arr[0]);\\n} else {\\n  console.log(\\&quot;bo&#x27;sh\\&quot;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Satr uzunligi 3 dan 10 gacha bo'lsa <code>'+++'</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'salom'</span>;\n<span class=\"k\">if</span> (str.length &gt;= <span class=\"n\">3</span> &amp;&amp; str.length &lt;= <span class=\"n\">10</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;salom&#x27;;\\nif (str.length &gt;= 3 &amp;&amp; str.length &lt;= 10) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Parol kamida 8 belgidan iboratligini tekshiruvchi shart?",
+   "options": [
+    "<code>password.length &gt; 8</code>",
+    "<code>password[8]</code>",
+    "<code>password.length &gt;= 8</code>",
+    "<code>password &gt;= 8</code>"
+   ]
+  },
+  {
+   "q": "Massiv bo'sh emasligini tekshirish?",
+   "options": [
+    "<code>arr.length &gt; 0</code>",
+    "<code>arr.length == undefined</code>",
+    "<code>arr &gt; 0</code>",
+    "<code>arr[0] &gt; 0</code>"
+   ]
+  },
+  {
+   "q": "<code>let s = 'salom'; s.length &gt;= 3 &amp;&amp; s.length &lt;= 10</code> natijasi?",
+   "options": [
+    "true",
+    "false",
+    "5",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let p = 'abc12'; p.length &gt;= 8 ? 'yaxshi' : 'qisqa'</code> natijasi?",
+   "options": [
+    "'qisqa'",
+    "'yaxshi'",
+    "Xato",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>let arr = []; arr.length ? arr[0] : \"bo'sh\"</code> natijasi?",
+   "options": [
+    "\"bo'sh\"",
+    "undefined",
+    "Xato",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 136
+}

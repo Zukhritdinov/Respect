@@ -1,0 +1,56 @@
+{
+ "id": "18.1",
+ "topic": 18,
+ "title": "Massivlarni destrukturizatsiya qilish",
+ "html": "<div class=\"theory\"><p><b>Destrukturizatsiya</b> — massiv elementlarini bir qatorda alohida o'zgaruvchilarga yozish: <code>let [a, b, c] = arr;</code>. Elementlar tartib bo'yicha taqsimlanadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Sana qismlari</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">2025</span>, <span class=\"n\">12</span>, <span class=\"n\">31</span>];\n<span class=\"k\">let</span> [year, month, day] = arr;\nconsole.log(year);    <span class=\"c\">// 2025</span>\nconsole.log(month);   <span class=\"c\">// 12</span>\nconsole.log(day);     <span class=\"c\">// 31</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [2025, 12, 31];\\nlet [year, month, day] = arr;\\nconsole.log(year);    // 2025\\nconsole.log(month);   // 12\\nconsole.log(day);     // 31&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Quyidagi kodni destrukturizatsiya bilan qayta yozing.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Berilgan kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'Ali'</span>, <span class=\"s\">'Valiyev'</span>, <span class=\"n\">25</span>];\n<span class=\"k\">let</span> name = arr[<span class=\"n\">0</span>];\n<span class=\"k\">let</span> surname = arr[<span class=\"n\">1</span>];\n<span class=\"k\">let</span> age = arr[<span class=\"n\">2</span>];</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;Ali&#x27;, &#x27;Valiyev&#x27;, 25];\\nlet name = arr[0];\\nlet surname = arr[1];\\nlet age = arr[2];&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'Ali'</span>, <span class=\"s\">'Valiyev'</span>, <span class=\"n\">25</span>];\n<span class=\"k\">let</span> [name, surname, age] = arr;\nconsole.log(name, surname, age);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;Ali&#x27;, &#x27;Valiyev&#x27;, 25];\\nlet [name, surname, age] = arr;\\nconsole.log(name, surname, age);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Destrukturizatsiya nima?",
+   "options": [
+    "Massivni tartiblash",
+    "Obyektni satrga aylantirish",
+    "Massivni o'chirish",
+    "Massiv/obyekt qismlarini bir qatorda alohida o'zgaruvchilarga yozish"
+   ]
+  },
+  {
+   "q": "<code>let [year, month, day] = [2025, 12, 31];</code> — month?",
+   "options": [
+    "2025",
+    "<code>undefined</code>",
+    "12",
+    "31"
+   ]
+  },
+  {
+   "q": "Massiv destrukturizatsiyasida qiymatlar qanday taqsimlanadi?",
+   "options": [
+    "Alifbo bo'yicha",
+    "Nom bo'yicha",
+    "Tartib bo'yicha",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "<code>let [a, b] = ['x', 'y'];</code> — <code>a + b</code>?",
+   "options": [
+    "<code>'xy'</code>",
+    "Xato",
+    "<code>'yx'</code>",
+    "<code>'x'</code>"
+   ]
+  },
+  {
+   "q": "Massiv destrukturizatsiyasida qaysi qavslar ishlatiladi?",
+   "options": [
+    "<code>{ }</code>",
+    "<code>[ ]</code>",
+    "<code>&lt; &gt;</code>",
+    "<code>( )</code>"
+   ]
+  }
+ ],
+ "source_n": 298
+}

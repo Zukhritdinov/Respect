@@ -1,0 +1,74 @@
+{
+ "id": "22.2",
+ "topic": 22,
+ "title": "@property — getter va setter",
+ "html": "<p><code>get_balans()</code> va <code>set_balans()</code> yozish shart emas. <code>@property</code> metodni <b>atributdek</b> ishlatish imkonini beradi: tashqaridan oddiy <code>t.ball</code>, ichida esa tekshiruv.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Termostat: siz shunchaki 22 ni qo'yasiz. Ichida esa \"22 ruxsat etilganmi?\" tekshiruvi va isitgichni yoqish ishlaydi.</div>\n<pre><span class=\"k\">class</span> Talaba:\n    <span class=\"k\">def</span> __init__(self, ism, ball):\n        self.ism = ism\n        self.ball = ball\n\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> ball(self):\n        <span class=\"k\">return</span> self._ball\n\n    @ball.setter\n    <span class=\"k\">def</span> ball(self, qiymat):\n        <span class=\"k\">if</span> <span class=\"k\">not</span> 0 &lt;= qiymat &lt;= 100:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">f\"ball 0-100 bo'lsin, {qiymat} keldi\"</span>)\n        self._ball = qiymat\n\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> baho(self):\n        <span class=\"k\">return</span> 5 <span class=\"k\">if</span> self._ball &gt;= 86 <span class=\"k\">else</span> 4 <span class=\"k\">if</span> self._ball &gt;= 71 <span class=\"k\">else</span> 3\n\n\nt = Talaba(<span class=\"s\">\"Ali\"</span>, 75)\nt.ball += 15\n<span class=\"t\">print</span>(t.ball, t.baho)\n<span class=\"k\">try</span>:\n    t.ball = 500\n<span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> x:\n    <span class=\"t\">print</span>(x)\n<span class=\"t\">print</span>(t.ball)\nt.baho = 5</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>self.ball = ball</code></td><td><code>__init__</code> da ham <b>setter</b> orqali o'tadi — boshidanoq tekshiriladi.</td></tr><tr><td>6</td><td><code>@<span class=\"t\">property</span></code></td><td>Getter: <code>t.ball</code> o'qilganda shu ishlaydi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> self._ball</code></td><td>Haqiqiy qiymat <code>_ball</code> da. Bu yerda <code>self.ball</code> yozilsa, getter o'zini chaqiraverib <code>RecursionError</code> berardi!</td></tr><tr><td>10</td><td><code>@ball.setter</code></td><td>Setter: <code>t.ball = ...</code> yozilganda shu ishlaydi.</td></tr><tr><td>16</td><td><code>@<span class=\"t\">property</span></code></td><td>Faqat getter — <b>hisoblanadigan</b>, faqat o'qiladigan atribut. Ball o'zgarsa, baho o'zi yangilanadi.</td></tr><tr><td>28</td><td><code><span class=\"t\">print</span>(t.ball)</code></td><td>Yaroqsiz qiymat saqlanmadi.</td></tr><tr><td>29</td><td><code>t.baho = 5</code></td><td>Setteri yo'q — yozib bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">90 5\nball 0-100 bo'lsin, 500 keldi\n90\nTraceback (most recent call last):\n  ...\nAttributeError: property 'baho' of 'Talaba' object has no setter</pre></details>\n<h2>Nega boshidan property yozish shart emas?</h2>\n<p>Python'da oddiy <code>self.narx</code> bilan boshlang. Keyin tekshiruv kerak bo'lsa, uni <code>property</code> ga aylantirasiz — <b>tashqi kod o'zgarmaydi</b>, chunki yozilishi bir xil. Java'dagidek oldindan getter/setter yozish kerak emas.</p>\n<h2>Keshlanadigan property</h2>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> cached_property\n\n\n<span class=\"k\">class</span> Hisobot:\n    <span class=\"k\">def</span> __init__(self, sonlar):\n        self.sonlar = sonlar\n\n    @cached_property\n    <span class=\"k\">def</span> jami(self):\n        <span class=\"t\">print</span>(<span class=\"s\">\"(hisoblandi)\"</span>)\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(self.sonlar)\n\n\nh = Hisobot([1, 2, 3])\n<span class=\"t\">print</span>(h.jami, h.jami)\nh.sonlar.append(100)\n<span class=\"t\">print</span>(h.jami)\n<span class=\"k\">del</span> h.jami\n<span class=\"t\">print</span>(h.jami)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>@cached_property</code></td><td>Birinchi o'qishda hisoblaydi va natijani obyektda saqlaydi.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(h.jami, h.jami)</code></td><td>Ikkinchi o'qish — tayyor natija, hisoblash bo'lmadi.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(h.jami)</code></td><td>Ma'lumot o'zgardi, kesh esa <b>eski</b>! Shuning uchun faqat o'zgarmaydigan narsaga ishlating.</td></tr><tr><td>18</td><td><code><span class=\"k\">del</span> h.jami</code></td><td>Keshni tozalash — keyingi o'qishda qayta hisoblanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">(hisoblandi)\n6 6\n6\n(hisoblandi)\n106</pre></details>\n<h2>__slots__ — ruxsat etilgan atributlar</h2>\n<pre><span class=\"k\">class</span> Nuqta:\n    __slots__ = (<span class=\"s\">\"x\"</span>, <span class=\"s\">\"y\"</span>)\n\n    <span class=\"k\">def</span> __init__(self, x, y):\n        self.x, self.y = x, y\n\n\nn = Nuqta(1, 2)\nn.x = 5\n<span class=\"t\">print</span>(n.x)\nn.z = 3</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>__slots__ = (<span class=\"s\">\"x\"</span>, <span class=\"s\">\"y\"</span>)</code></td><td>Faqat shu atributlar bo'ladi. Xotira tejaladi (millionlab obyektda sezilarli) va imlo xatosi darrov bilinadi.</td></tr><tr><td>11</td><td><code>n.z = 3</code></td><td>Yangi atribut qo'shib bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5\nTraceback (most recent call last):\n  ...\nAttributeError: 'Nuqta' object has no attribute 'z' and no __dict__ for setting new attributes</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@property</code> — getter, <code>@nom.setter</code> — tekshiruv bilan yozish.</li><li>Ichida <code>self._nom</code> ishlating, aks holda cheksiz rekursiya.</li><li>Faqat getter — faqat o'qiladigan, hisoblanadigan atribut.</li><li>Oddiy atributdan boshlang, kerak bo'lsa property'ga aylantiring.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Metodni atributdek o'qitadigan dekorator?"
+  },
+  {
+   "q": "<code>ball</code> property'si uchun setter dekoratori?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> x(self):\n        <span class=\"k\">return</span> 7\n<span class=\"t\">print</span>(A().x)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Getter ichida <code>return self.ball</code> (ball — property)?",
+   "options": [
+    "RecursionError",
+    "Ishlaydi",
+    "None",
+    "AttributeError"
+   ]
+  },
+  {
+   "q": "<code>t.ball = 500</code> nimani chaqiradi?",
+   "options": [
+    "Setter",
+    "__init__",
+    "Hech nimani",
+    "Getter"
+   ]
+  },
+  {
+   "q": "Setteri yo'q property'ga yozish?",
+   "options": [
+    "AttributeError",
+    "None",
+    "Ishlaydi",
+    "Yangi atribut"
+   ]
+  },
+  {
+   "q": "Python'da boshidan getter/setter yozish?",
+   "options": [
+    "Taqiqlangan",
+    "Shart",
+    "Kerak emas",
+    "Faqat int uchun"
+   ]
+  },
+  {
+   "q": "<code>cached_property</code> xavfi?",
+   "options": [
+    "Sekin",
+    "Xotira",
+    "Xavf yo'q",
+    "Ma'lumot o'zgarsa kesh eskiradi"
+   ]
+  },
+  {
+   "q": "<code>__slots__</code> foydasi?",
+   "options": [
+    "Meros",
+    "Xotira va imlo xatosidan himoya",
+    "Shifrlash",
+    "Saralash"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "35.1",
+ "topic": 35,
+ "title": "yield: ochish, berish, yopish",
+ "html": "<p>Ba'zi resurslar ishlatib bo'lingach <b>yopilishi</b> shart: ma'lumotlar bazasi sessiyasi, fayl, tarmoq ulanishi. Yopilmasa, ular to'planib, oxiri server ulanishlar tugab qoladi. Bog'liqlikda <code>return</code> o'rniga <code>yield</code> yozsangiz, FastAPI uni uch bosqichda bajaradi: <code>yield</code> gacha — ochish, <code>yield</code> qiymati — endpoint'ga beriladi, <code>yield</code> dan keyin — tozalash:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n\n\n<span class=\"k\">class</span> Sessiya:\n    <span class=\"k\">def</span> __init__(self):\n        self.ochiq = <span class=\"k\">True</span>\n\n    <span class=\"k\">def</span> yop(self):\n        self.ochiq = <span class=\"k\">False</span>\n\n\n<span class=\"k\">def</span> sessiya_olish():\n    s = Sessiya()\n    <span class=\"t\">print</span>(<span class=\"s\">\"1) sessiya ochildi\"</span>)\n    <span class=\"k\">try</span>:\n        <span class=\"k\">yield</span> s\n    <span class=\"k\">finally</span>:\n        s.yop()\n        <span class=\"t\">print</span>(<span class=\"s\">\"3) sessiya yopildi\"</span>)\n\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar(s: Annotated[Sessiya, Depends(sessiya_olish)]):\n    <span class=\"t\">print</span>(<span class=\"s\">\"2) endpoint ishlayapti, sessiya ochiqmi:\"</span>, s.ochiq)\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>s = Sessiya()</code></td><td><code>yield</code> gacha bo'lgan kod — endpoint'dan <b>oldin</b>: resursni ochish.</td></tr><tr><td>18</td><td><code><span class=\"k\">yield</span> s</code></td><td><code>yield s</code> — sessiya endpoint parametriga beriladi. Funksiya shu yerda \"pauza\" qiladi va endpoint ishini kutadi.</td></tr><tr><td>19</td><td><code><span class=\"k\">finally</span>:</code></td><td><code>finally</code> — endpoint'da xato bo'lsa ham albatta bajariladi. Tozalash kodini doim shunga qo'ying.</td></tr><tr><td>20</td><td><code>s.yop()</code></td><td><code>yield</code> dan keyingi kod — endpoint tugagandan keyin: resursni yopish.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1) sessiya ochildi\n2) endpoint ishlayapti, sessiya ochiqmi: True\n3) sessiya yopildi\n→ GET /kurslar\n← 200\n[\"Python\", \"FastAPI\"]</pre></details>\n<p>Tartibni chop etilgan qatorlar ko'rsatadi: ochildi → endpoint → yopildi (<code>print</code> lar so'rov natijasidan oldin chiqqan, chunki dastur ularni so'rov paytida yozdi). Bu Python'ning <code>with</code> operatori g'oyasi bilan bir xil: <code>with open(...)</code> faylni o'zi yopgandek, <code>yield</code> li bog'liqlik ham resursni o'zi yopadi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> 42-mavzuda ma'lumotlar bazasi sessiyasi aynan shunday olinadi: <code>def get_session(): with Session(engine) as session: yield session</code>. Bu yerda tozalashni <code>with</code> o'zi bajaradi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"35.1\"><div class=\"card\"><b>🎬 Animatsiya:</b> so'rov hayoti. \"Keyingi qadam\"ni bosing.<div id=\"d9s\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> endpointda xato bo'lsinmi? <label><input type=\"checkbox\" id=\"d9e\" onchange=\"dp9()\"> endpoint xato beradi</label> <label><input type=\"checkbox\" id=\"d9f\" checked onchange=\"dp9()\"> try/finally ishlatilgan</label>\n<pre id=\"d9o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>yield</code> li bog'liqlik: oldidagi kod — ochish, <code>yield</code> qiymati — endpoint'ga, keyingi kod — yopish.</li><li>Tozalash kodini <code>try/finally</code> ichiga yozing — xato bo'lsa ham bajariladi.</li><li>Har bog'liqlikda faqat bitta <code>yield</code> bo'lishi kerak.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bog'liqlikda resursni berib, keyin tozalash uchun <code>return</code> o'rniga qaysi kalit so'z ishlatiladi?"
+  },
+  {
+   "q": "Endpoint'da xato bo'lsa ham tozalash kodi bajarilishi uchun qaysi blok ishlatiladi? (<code>try/...</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>yield</code> dan oldingi kod qachon bajariladi?",
+   "options": [
+    "Ilova yuklanganda",
+    "Hech qachon",
+    "Endpoint'dan oldin",
+    "Endpoint'dan keyin"
+   ]
+  },
+  {
+   "q": "<code>yield</code> qiymati qayerga boradi?",
+   "options": [
+    "Log'ga",
+    "Bazaga",
+    "Endpoint parametriga",
+    "Javobga"
+   ]
+  },
+  {
+   "q": "<code>yield</code> dan keyingi kod qachon?",
+   "options": [
+    "Har soniyada",
+    "Oldin",
+    "Faqat xatoda",
+    "Endpoint tugagandan keyin"
+   ]
+  },
+  {
+   "q": "Nega <code>finally</code> kerak?",
+   "options": [
+    "Xato bo'lsa ham tozalash bajarilishi uchun",
+    "Qiymat qaytarish uchun",
+    "Tezlik uchun",
+    "FastAPI talab qiladi"
+   ]
+  },
+  {
+   "q": "Bog'liqlikda nechta <code>yield</code> bo'lishi mumkin?",
+   "options": [
+    "Nol",
+    "Istalgancha",
+    "Ikkita",
+    "Bitta"
+   ]
+  }
+ ]
+}

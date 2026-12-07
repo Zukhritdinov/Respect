@@ -1,0 +1,62 @@
+{
+ "id": "32.1",
+ "topic": 32,
+ "title": "Bog'liqliklar zanjiri",
+ "html": "<p>Bog'liqlik funksiyasining parametrlari endpoint parametrlari bilan bir xil qoidada o'qiladi. Demak bog'liqlikning o'zi ham <code>Depends(...)</code> parametrga ega bo'la oladi. Shunday qilib kichik, bitta vazifali bo'laklardan zanjir yig'iladi. Misol: token o'qish → foydalanuvchini topish → admin ekanini tekshirish:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\nTOKENLAR = {<span class=\"s\">\"t-aziz\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"t-malika\"</span>: <span class=\"s\">\"malika\"</span>}\nROLLAR = {<span class=\"s\">\"aziz\"</span>: <span class=\"s\">\"talaba\"</span>, <span class=\"s\">\"malika\"</span>: <span class=\"s\">\"admin\"</span>}\n\n\n<span class=\"k\">def</span> token_olish(x_token: Annotated[<span class=\"t\">str</span>, Header()]) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> x_token\n\n\n<span class=\"k\">def</span> foydalanuvchi(token: Annotated[<span class=\"t\">str</span>, Depends(token_olish)]) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> token <span class=\"k\">not</span> <span class=\"k\">in</span> TOKENLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Token yaroqsiz\"</span>)\n    <span class=\"k\">return</span> TOKENLAR[token]\n\n\n<span class=\"k\">def</span> admin(login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> ROLLAR[login] != <span class=\"s\">\"admin\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Faqat admin uchun\"</span>)\n    <span class=\"k\">return</span> login\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: login}\n\n\n@app.delete(<span class=\"s\">\"/kurslar/{kid}\"</span>)\n<span class=\"k\">def</span> kurs_ochir(kid: <span class=\"t\">int</span>, login: Annotated[<span class=\"t\">str</span>, Depends(admin)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"ochirildi\"</span>: kid, <span class=\"s\">\"kim\"</span>: login}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">def</span> token_olish(x_token: Annotated[<span class=\"t\">str</span>, Header()]) -&gt; <span class=\"t\">str</span>:</code></td><td>Zanjirning birinchi bo'g'ini: faqat header'ni o'qiydi. Header yo'q bo'lsa — 422 (oxirgi so'rov).</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> foydalanuvchi(token: Annotated[<span class=\"t\">str</span>, Depends(token_olish)]) -&gt; <span class=\"t\">str</span>:</code></td><td>Ikkinchi bo'g'in o'zi ham <code>Depends</code> ga tayanadi: token tayyor holda keladi, uni foydalanuvchiga aylantiradi.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> admin(login: Annotated[<span class=\"t\">str</span>, Depends(foydalanuvchi)]) -&gt; <span class=\"t\">str</span>:</code></td><td>Uchinchi bo'g'in: foydalanuvchi tayyor, faqat rolni tekshiradi. Har bo'g'in bitta ish qiladi.</td></tr><tr><td>27</td><td><code>@app.get(<span class=\"s\">\"/men\"</span>)</code></td><td><code>/men</code> ga faqat tizimga kirganlik kerak — zanjirning o'rtasidan ulanadi.</td></tr><tr><td>32</td><td><code>@app.delete(<span class=\"s\">\"/kurslar/{kid}\"</span>)</code></td><td><code>DELETE</code> uchun admin kerak — FastAPI butun zanjirni o'zi yechadi: <code>admin</code> → <code>foydalanuvchi</code> → <code>token_olish</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /men\n  X-Token: t-aziz\n← 200\n{\"login\": \"aziz\"}\n\n→ DELETE /kurslar/7\n  X-Token: t-aziz\n← 403\n{\"detail\": \"Faqat admin uchun\"}\n\n→ DELETE /kurslar/7\n  X-Token: t-malika\n← 200\n{\"ochirildi\": 7, \"kim\": \"malika\"}\n\n→ DELETE /kurslar/7\n  X-Token: soxta\n← 401\n{\"detail\": \"Token yaroqsiz\"}\n\n→ DELETE /kurslar/7\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"header\", \"x-token\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>To'rtta xato holat to'rt xil javob berdi va endpoint'larning ichida bitta ham <code>if</code> yo'q. 401 — \"kim ekaningizni bilmaymiz\", 403 — \"bilamiz, lekin ruxsat yo'q\" (21-mavzu). Haqiqiy loyihada aynan shu zanjir (token → joriy foydalanuvchi → faol/admin tekshiruvi) 37–39-mavzularda quriladi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"32.1\"><div class=\"card\"><b>🎬 Animatsiya:</b> FastAPI zanjirni qanday hal qiladi? \"Keyingi qadam\"ni bosing.<div id=\"d4s\"></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> q=<input id=\"d4q\" style=\"width:90px\" oninput=\"dp4()\"> cookie last_query=<input id=\"d4c\" value=\"telefon\" style=\"width:90px\" oninput=\"dp4()\">\n<pre id=\"d4o\" style=\"min-height:90px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bog'liqlik o'z parametrlarida <code>Depends(...)</code> ga ega bo'lishi mumkin — zanjir.</li><li>Har bo'g'in bitta vazifa: o'qish, topish, ruxsatni tekshirish.</li><li>Endpoint zanjirning kerakli bo'g'iniga ulanadi; FastAPI qolganini o'zi yechadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Tizimga kirgan, lekin ruxsati yo'q foydalanuvchiga qaysi status kod?"
+  },
+  {
+   "q": "Token umuman noma'lum bo'lsa qaysi status kod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bog'liqlik boshqa bog'liqlikka tayanishi mumkinmi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Faqat klassda",
+    "Faqat async'da"
+   ]
+  },
+  {
+   "q": "Zanjirdagi birinchi bo'g'in <code>HTTPException</code> ko'tarsa?",
+   "options": [
+    "Keyingi bo'g'inlar va endpoint chaqirilmaydi",
+    "Hammasi chaqiriladi",
+    "500",
+    "Faqat endpoint chaqiriladi"
+   ]
+  },
+  {
+   "q": "Kichik bo'g'inlarga bo'lishning foydasi?",
+   "options": [
+    "Har bo'g'inni alohida qayta ishlatish",
+    "Majburiy",
+    "Kamroq so'rov",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Majburiy header yo'q bo'lsa?",
+   "options": [
+    "401",
+    "422",
+    "404",
+    "403"
+   ]
+  },
+  {
+   "q": "401 va 403 farqi?",
+   "options": [
+    "403 — server xatosi",
+    "401 — kimligi noma'lum, 403 — ruxsat yo'q",
+    "401 — ruxsat yo'q",
+    "Farqi yo'q"
+   ]
+  }
+ ]
+}

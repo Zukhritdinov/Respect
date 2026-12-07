@@ -1,0 +1,56 @@
+{
+ "id": "10.4",
+ "topic": 10,
+ "title": "Funksiyani o'zgaruvchiga tayinlash",
+ "html": "<div class=\"theory\"><p>Funksiyani to'g'ridan-to'g'ri o'zgaruvchiga yozish mumkin: <code>let func = function() { ... };</code>. Bunday funksiya nomsiz (<b>anonim</b>) bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Anonim funksiya</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> func = <span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n};          <span class=\"c\">// oxirida nuqtali vergul</span>\nfunc();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let func = function() {\\n  console.log(&#x27;!&#x27;);\\n};          // oxirida nuqtali vergul\\nfunc();&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ikki sonning yig'indisini qaytaradigan funksiyani <code>sum</code> o'zgaruvchisiga yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> sum = <span class=\"k\">function</span>(a, b) {\n  <span class=\"k\">return</span> a + b;\n};\nconsole.log(sum(<span class=\"n\">2</span>, <span class=\"n\">3</span>));  <span class=\"c\">// 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let sum = function(a, b) {\\n  return a + b;\\n};\\nconsole.log(sum(2, 3));  // 5&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let f = function() { ... };</code> — funksiyaning nomi bormi?",
+   "options": [
+    "Ha, <code>let</code>",
+    "Yo'q, u anonim",
+    "Ha, <code>f</code> funksiya ichida",
+    "Ha, <code>function</code>"
+   ]
+  },
+  {
+   "q": "Bunday e'londan keyin oxirida nima qo'yiladi?",
+   "options": [
+    "Vergul",
+    "Hech narsa",
+    "Nuqtali vergul",
+    "Nuqta"
+   ]
+  },
+  {
+   "q": "<code>let sum = function(a, b) { return a + b; }; sum(2, 3);</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "23",
+    "5",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Anonim funksiya nima?",
+   "options": [
+    "Global funksiya",
+    "Nomsiz funksiya",
+    "return siz funksiya",
+    "Parametrsiz funksiya"
+   ]
+  },
+  {
+   "q": "<code>let f = function() { return 1; }; typeof f</code>?",
+   "options": [
+    "<code>'function'</code>",
+    "<code>'string'</code>",
+    "<code>'number'</code>",
+    "<code>'object'</code>"
+   ]
+  }
+ ],
+ "source_n": 227
+}

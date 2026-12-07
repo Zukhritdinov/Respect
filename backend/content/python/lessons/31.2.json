@@ -1,0 +1,74 @@
+{
+ "id": "31.2",
+ "topic": 31,
+ "title": "Vaqt chegarasi, navbat, xatolar va bekor qilish",
+ "html": "<h2>Vaqt chegarasi va cheklash</h2>\n<pre><span class=\"k\">import</span> asyncio\n\nhozir = eng_kop = 0\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> yukla(n, cheklov):\n    <span class=\"k\">global</span> hozir, eng_kop\n    <span class=\"k\">async</span> <span class=\"k\">with</span> cheklov:\n        hozir += 1\n        eng_kop = <span class=\"t\">max</span>(eng_kop, hozir)\n        <span class=\"k\">await</span> asyncio.sleep(0.02)\n        hozir -= 1\n        <span class=\"k\">return</span> n\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    <span class=\"k\">try</span>:\n        <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.05):\n            <span class=\"k\">await</span> asyncio.sleep(1)\n    <span class=\"k\">except</span> <span class=\"t\">TimeoutError</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"juda uzoq, voz kechdik\"</span>)\n    cheklov = asyncio.Semaphore(3)\n    natija = <span class=\"k\">await</span> asyncio.gather(*(yukla(i, cheklov) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(10)))\n    <span class=\"t\">print</span>(<span class=\"t\">sum</span>(natija), <span class=\"s\">\"bir vaqtda ko'pi:\"</span>, eng_kop)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>18</td><td><code><span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.timeout(0.05):</code></td><td>0.05 soniyada tugamasa — <code>TimeoutError</code>, ichidagi vazifa bekor qilinadi. Tarmoq ishlarida <b>har doim</b> chegara qo'ying.</td></tr><tr><td>22</td><td><code>cheklov = asyncio.Semaphore(3)</code></td><td>Semafor: bir vaqtda ko'pi bilan 3 ta. Serverni yoki saytni yuklab yubormaslik uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">juda uzoq, voz kechdik\n45 bir vaqtda ko'pi: 3</pre></details>\n<h2>Navbat: ishlab chiqaruvchi va iste'molchi</h2>\n<pre><span class=\"k\">import</span> asyncio\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> ishchi(nom, navbat, natija):\n    <span class=\"k\">while</span> <span class=\"k\">True</span>:\n        n = <span class=\"k\">await</span> navbat.get()\n        <span class=\"k\">await</span> asyncio.sleep(0.01)\n        natija.append(n * n)\n        navbat.task_done()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    navbat, natija = asyncio.Queue(maxsize=5), []\n    ishchilar = [asyncio.create_task(ishchi(<span class=\"s\">f\"i{i}\"</span>, navbat, natija)) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\n    <span class=\"k\">for</span> n <span class=\"k\">in</span> <span class=\"t\">range</span>(8):\n        <span class=\"k\">await</span> navbat.put(n)\n    <span class=\"k\">await</span> navbat.join()\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> ishchilar:\n        i.cancel()\n    <span class=\"k\">await</span> asyncio.gather(*ishchilar, return_exceptions=<span class=\"k\">True</span>)\n    <span class=\"t\">print</span>(<span class=\"t\">sorted</span>(natija))\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>n = <span class=\"k\">await</span> navbat.get()</code></td><td>Navbat bo'sh bo'lsa — kutadi, boshqalar ishlayveradi.</td></tr><tr><td>13</td><td><code>navbat, natija = asyncio.Queue(maxsize=5), []</code></td><td><code>maxsize=5</code> — to'lsa, qo'shuvchi kutadi: xotira to'lib ketmaydi.</td></tr><tr><td>17</td><td><code><span class=\"k\">await</span> navbat.join()</code></td><td>Hamma ish tugaguncha kutish.</td></tr><tr><td>19</td><td><code>i.cancel()</code></td><td>Ishchilar cheksiz siklda — bekor qilamiz.</td></tr><tr><td>20</td><td><code><span class=\"k\">await</span> asyncio.gather(*ishchilar, return_exceptions=<span class=\"k\">True</span>)</code></td><td><code>return_exceptions=True</code> — bekor bo'lish xatosi natija sifatida qaytsin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 1, 4, 9, 16, 25, 36, 49]</pre></details>\n<h2>Xatolar</h2>\n<pre><span class=\"k\">import</span> asyncio\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> ish(n):\n    <span class=\"k\">await</span> asyncio.sleep(n / 100)\n    <span class=\"k\">if</span> n == 2:\n        <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">f\"{n}-ish buzildi\"</span>)\n    <span class=\"k\">return</span> n\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    <span class=\"t\">print</span>(<span class=\"k\">await</span> asyncio.gather(ish(1), ish(2), ish(3), return_exceptions=<span class=\"k\">True</span>))\n    <span class=\"k\">try</span>:\n        <span class=\"k\">async</span> <span class=\"k\">with</span> asyncio.TaskGroup() <span class=\"k\">as</span> g:\n            v = [g.create_task(ish(i)) <span class=\"k\">for</span> i <span class=\"k\">in</span> (1, 2, 30)]\n    <span class=\"k\">except</span>* <span class=\"t\">ValueError</span> <span class=\"k\">as</span> guruh:\n        <span class=\"t\">print</span>([<span class=\"t\">str</span>(x) <span class=\"k\">for</span> x <span class=\"k\">in</span> guruh.exceptions], [x.cancelled() <span class=\"k\">for</span> x <span class=\"k\">in</span> v])\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"t\">print</span>(<span class=\"k\">await</span> asyncio.gather(ish(1), ish(2), ish(3), return_exceptions=<span class=\"k\">True</span>))</code></td><td>Xatolar natijalar orasida qaytadi, qolgan ishlar davom etadi.</td></tr><tr><td>16</td><td><code><span class=\"k\">except</span>* <span class=\"t\">ValueError</span> <span class=\"k\">as</span> guruh:</code></td><td><code>TaskGroup</code> da bitta xato — qolganlari <b>bekor</b>: uzun (30) ish kutilmadi. <code>except*</code> — xatolar guruhidan ushlash.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[1, ValueError('2-ish buzildi'), 3]\n['2-ish buzildi'] [False, False, True]</pre></details>\n<h2>Async iteratsiya va oddiy funksiya</h2>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> xabarlar(n):\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(n):\n        <span class=\"k\">await</span> asyncio.sleep(0.005)\n        <span class=\"k\">yield</span> <span class=\"s\">f\"xabar-{i}\"</span>\n\n\n<span class=\"k\">def</span> eski_kutubxona(x):\n    time.sleep(0.05)\n    <span class=\"k\">return</span> x + 1\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    <span class=\"t\">print</span>([x <span class=\"k\">async</span> <span class=\"k\">for</span> x <span class=\"k\">in</span> xabarlar(3)])\n    t = time.perf_counter()\n    r = <span class=\"k\">await</span> asyncio.gather(*(asyncio.to_thread(eski_kutubxona, i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)))\n    <span class=\"t\">print</span>(r, time.perf_counter() - t &lt; 0.13)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> xabarlar(n):</code></td><td>Async generator: <code>async for</code> bilan o'qiladi — masalan, jonli xabarlar oqimi.</td></tr><tr><td>19</td><td><code>r = <span class=\"k\">await</span> asyncio.gather(*(asyncio.to_thread(eski_kutubxona, i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3)))</code></td><td>Bloklovchi eski funksiyani alohida <b>oqimga</b> yuboramiz — asosiy sikl bo'sh qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['xabar-0', 'xabar-1', 'xabar-2']\n[1, 2, 3] True</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>asyncio.timeout(s)</code> — chegara; <code>Semaphore(n)</code> — cheklash.</li><li><code>Queue</code> — ishlab chiqaruvchi/iste'molchi.</li><li><code>gather(return_exceptions=True)</code> yoki <code>TaskGroup</code> + <code>except*</code>.</li><li>Bloklovchi kod — <code>asyncio.to_thread</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Vaqt chegarasi kontekst menejeri: <code>asyncio.____(5)</code>"
+  },
+  {
+   "q": "Bir vaqtdagi ishlar sonini cheklovchi klass: <code>asyncio.____(3)</code>"
+  },
+  {
+   "q": "Bloklovchi funksiyani oqimga yuborish: <code>asyncio.____(f)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>asyncio.timeout</code> tugasa?",
+   "options": [
+    "Dastur o'chadi",
+    "TimeoutError",
+    "None",
+    "Kutadi"
+   ]
+  },
+  {
+   "q": "Semafor nima uchun?",
+   "options": [
+    "Bir vaqtdagi ishni cheklash",
+    "Xato ushlash",
+    "Tezlatish",
+    "Saralash"
+   ]
+  },
+  {
+   "q": "TaskGroup'da bitta xato?",
+   "options": [
+    "Davom etadi",
+    "Qolganlari bekor",
+    "Jim",
+    "Qayta urinadi"
+   ]
+  },
+  {
+   "q": "<code>Queue(maxsize=5)</code> to'lsa <code>put</code>?",
+   "options": [
+    "Kutadi",
+    "Eskisini o'chiradi",
+    "Kengayadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>async for</code> nima bilan?",
+   "options": [
+    "list",
+    "Async generator",
+    "range",
+    "dict"
+   ]
+  },
+  {
+   "q": "<code>return_exceptions=True</code>?",
+   "options": [
+    "Xato yashiriladi",
+    "To'xtaydi",
+    "Log",
+    "Xatolar natija sifatida qaytadi"
+   ]
+  }
+ ]
+}

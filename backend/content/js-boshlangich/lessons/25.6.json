@@ -1,0 +1,56 @@
+{
+ "id": "25.6",
+ "topic": 25,
+ "title": "change hodisasi",
+ "html": "<div class=\"theory\"><p><code>change</code> hodisasi input qiymati o'zgarib, <b>fokus ketganda</b> (matnli inputda) yoki darhol (checkbox, radio, select) yuz beradi. <code>blur</code> dan farqi: qiymat o'zgarmasa <code>change</code> ishlamaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. change</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#inp'</span>).addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  document.querySelector(<span class=\"s\">'#out'</span>).textContent = <span class=\"s\">'yangi: '</span> + <span class=\"k\">this</span>.value;\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;inp\\&quot;&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#inp&#x27;).addEventListener(&#x27;change&#x27;, function() {\\n  document.querySelector(&#x27;#out&#x27;).textContent = &#x27;yangi: &#x27; + this.value;\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Checkbox o'zgarganda uning yangi holatini chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"checkbox\"</span> <span class=\"t\">id</span>=<span class=\"s\">\"cb\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#cb'</span>).addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  console.log(<span class=\"k\">this</span>.checked);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input type=\\&quot;checkbox\\&quot; id=\\&quot;cb\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#cb&#x27;).addEventListener(&#x27;change&#x27;, function() {\\n  console.log(this.checked);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Input o'zgarganda belgilar soni 5 dan kam bo'lsa chegarasi yashil, aks holda qizil bo'lsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"inp\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#inp'</span>).addEventListener(<span class=\"s\">'change'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">if</span> (<span class=\"k\">this</span>.value.length &lt; <span class=\"n\">5</span>) {\n    <span class=\"k\">this</span>.style.border = <span class=\"s\">'2px solid green'</span>;\n  } <span class=\"k\">else</span> {\n    <span class=\"k\">this</span>.style.border = <span class=\"s\">'2px solid red'</span>;\n  }\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;inp\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#inp&#x27;).addEventListener(&#x27;change&#x27;, function() {\\n  if (this.value.length &lt; 5) {\\n    this.style.border = &#x27;2px solid green&#x27;;\\n  } else {\\n    this.style.border = &#x27;2px solid red&#x27;;\\n  }\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Matnli inputda <code>change</code> qachon ishlaydi?",
+   "options": [
+    "Sahifa yuklanganda",
+    "Qiymat o'zgarib, fokus ketganda",
+    "Har harfda",
+    "Fokus olganda"
+   ]
+  },
+  {
+   "q": "Checkbox/select da change qachon?",
+   "options": [
+    "Fokus ketganda",
+    "Hech qachon",
+    "Darhol tanlanganda",
+    "Ikki marta bosilganda"
+   ]
+  },
+  {
+   "q": "blur va change farqi?",
+   "options": [
+    "Qiymat o'zgarmasa change ishlamaydi",
+    "change har harfda",
+    "blur ishlamaydi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Inputga kirib, hech narsa yozmay chiqilsa change?",
+   "options": [
+    "Ishlamaydi",
+    "Ishlaydi",
+    "Ikki marta",
+    "Xato"
+   ]
+  },
+  {
+   "q": "change ishlovchisida yangi qiymat?",
+   "options": [
+    "<code>this.textContent</code>",
+    "<code>this.change</code>",
+    "<code>event.old</code>",
+    "<code>this.value</code>"
+   ]
+  }
+ ],
+ "source_n": 403
+}

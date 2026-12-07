@@ -1,0 +1,56 @@
+{
+ "id": "3.13",
+ "topic": 3,
+ "title": "Xossaga murojaat xatosi",
+ "html": "<div class=\"theory\"><p>Kalit qo'shtirnoqsiz kvadrat qavsga yozilsa, u <b>o'zgaruvchi</b> deb tushuniladi: <code>obj[name]</code> ≠ <code>obj['name']</code>. Bunday o'zgaruvchi bo'lmasa, xato chiqadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qo'shtirnoq esdan chiqdi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> user = {name: <span class=\"s\">'Ali'</span>};\nconsole.log(user[<span class=\"s\">'name'</span>]);  <span class=\"c\">// 'Ali'</span>\nconsole.log(user[name]);    <span class=\"c\">// XATO yoki undefined: name o'zgaruvchisi qidiriladi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let user = {name: &#x27;Ali&#x27;};\\nconsole.log(user[&#x27;name&#x27;]);  // &#x27;Ali&#x27;\\nconsole.log(user[name]);    // XATO yoki undefined: name o&#x27;zgaruvchisi qidiriladi&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>user[name]</code> va <code>user['name']</code> farqi?",
+   "options": [
+    "Birinchisida name o'zgaruvchi deb tushuniladi",
+    "Birinchisi tezroq",
+    "Farqi yo'q",
+    "Ikkinchisi xato"
+   ]
+  },
+  {
+   "q": "<code>user[name]</code> da name degan o'zgaruvchi bo'lmasa nima bo'ladi?",
+   "options": [
+    "Obyekt o'chadi",
+    "Xato chiqishi mumkin",
+    "'name' xossasi olinadi",
+    "Har doim 0"
+   ]
+  },
+  {
+   "q": "'name' xossasini olishning to'g'ri usullari?",
+   "options": [
+    "<code>user.name</code> yoki <code>user['name']</code>",
+    "Faqat <code>user[name]</code>",
+    "<code>user{name}</code>",
+    "<code>user(name)</code>"
+   ]
+  },
+  {
+   "q": "<code>let k = 'age'; let u = {age: 30}; u[k]</code> natijasi?",
+   "options": [
+    "'age'",
+    "30",
+    "undefined",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let u = {age: 30}; u['k']</code> natijasi?",
+   "options": [
+    "30",
+    "undefined",
+    "Xato",
+    "'age'"
+   ]
+  }
+ ],
+ "source_n": 91
+}

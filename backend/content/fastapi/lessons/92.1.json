@@ -1,0 +1,71 @@
+{
+ "id": "92.1",
+ "topic": 92,
+ "title": "uvicorn --workers va umumiy holat",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bitta oshpaz bir vaqtda bitta yadroni band qiladi. To'rt oshpaz — to'rt yadro: ko'proq buyurtma parallel tayyorlanadi. Ularni bosh oshpaz (ota jarayon) boshqaradi.</div>\n<p>Bitta Uvicorn jarayoni <code>async</code> tufayli ko'p so'rovni navbat bilan olib boradi, lekin Python kodini bir vaqtda <b>bitta</b> yadroda bajaradi. Server 4 yadroli bo'lsa, uchtasi bekor turadi. <code>--workers</code> bir nechta jarayon ochadi:</p>\n<pre class=\"shell\">uvicorn ilova:app --host 127.0.0.1 --port 8131 --workers 2\n\nINFO:     Uvicorn running on http://127.0.0.1:8131 (Press CTRL+C to quit)\nINFO:     Started parent process [4688]\nINFO:     Started server process [16576]\nlifespan boshlandi pid=16576\nINFO:     Application startup complete.\nINFO:     Started server process [11800]\nlifespan boshlandi pid=11800\nINFO:     Application startup complete.</pre>\n<p>Bu — haqiqiy chiqish: bitta <b>ota</b> jarayon va ikkita ishchi. Diqqat qiling, <code>lifespan</code> <b>ikki marta</b> ishladi — har ishchida o'zi. Shu serverga 30 ta so'rov yuborilganda ular 16 va 14 ta bo'lib taqsimlandi (taqsimot har safar har xil).</p>\n<table><thead><tr><th>Vaziyat</th><th>Ishchilar soni</th></tr></thead><tbody><tr><td>Boshlang'ich mo'ljal</td><td>CPU yadrolari soni</td></tr><tr><td>Ko'p kutish (baza, tashqi API) va <code>async</code> kod</td><td>Kamroq ham yetadi</td></tr><tr><td>Katta model xotirada</td><td>Xotiraga qarab (91)</td></tr><tr><td>Docker + Kubernetes</td><td>Har konteynerda <b>1</b>, konteynerlar sonini ko'paytiring (93)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>--workers</code> va <code>--reload</code> birga ishlatilmaydi. <code>fastapi run --workers 4</code> ham xuddi shunday ishlaydi (85-mavzu).</div>\n<h3>Umumiy holat: global o'zgaruvchi emas, baza</h3>\n<p>Har ishchining xotirasi alohida (91). Masalan, \"jami nechta so'rov keldi\" hisoblagichi. Quyida uch haqiqiy jarayon bir vaqtda 200 tadan sanaydi: biri xotirada, biri bazada <b>atomar</b> (bitta SQL amali), biri bazada \"o'qib, qo'shib, yozib\":</p>\n<p class=\"ex-title\">📄 ishchi.py</p><pre class=\"\"><span class=\"k\">import</span> sqlite3\n<span class=\"k\">import</span> time\n\ndb = sqlite3.connect(<span class=\"s\">\"hisob.db\"</span>, timeout=60, isolation_level=<span class=\"k\">None</span>)\nxotira = 0\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(200):\n    xotira += 1\n    db.execute(<span class=\"s\">\"UPDATE h SET atomar = atomar + 1\"</span>)\n    qiymat = db.execute(<span class=\"s\">\"SELECT sodda FROM h\"</span>).fetchone()[0]\n    time.sleep(0.001)\n    db.execute(<span class=\"s\">\"UPDATE h SET sodda = ?\"</span>, (qiymat + 1,))\n<span class=\"t\">print</span>(xotira)</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> sqlite3\n<span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n<span class=\"k\">from</span> contextlib <span class=\"k\">import</span> closing\n\n<span class=\"k\">with</span> closing(sqlite3.connect(<span class=\"s\">\"hisob.db\"</span>, isolation_level=<span class=\"k\">None</span>)) <span class=\"k\">as</span> db:\n    db.execute(<span class=\"s\">\"CREATE TABLE h (atomar INTEGER, sodda INTEGER)\"</span>)\n    db.execute(<span class=\"s\">\"INSERT INTO h VALUES (0, 0)\"</span>)\n\njarayonlar = [subprocess.Popen([sys.executable, <span class=\"s\">\"ishchi.py\"</span>], stdout=subprocess.PIPE, text=<span class=\"k\">True</span>) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]\nxotira = [<span class=\"t\">int</span>(p.communicate()[0]) <span class=\"k\">for</span> p <span class=\"k\">in</span> jarayonlar]\n\n<span class=\"k\">with</span> closing(sqlite3.connect(<span class=\"s\">\"hisob.db\"</span>)) <span class=\"k\">as</span> db:\n    atomar, sodda = db.execute(<span class=\"s\">\"SELECT atomar, sodda FROM h\"</span>).fetchone()\n<span class=\"t\">print</span>(<span class=\"s\">\"kutilgan:\"</span>, 600)\n<span class=\"t\">print</span>(<span class=\"s\">\"xotirada:\"</span>, xotira)\n<span class=\"t\">print</span>(<span class=\"s\">\"bazada, atomar:\"</span>, atomar)\n<span class=\"t\">print</span>(<span class=\"s\">\"bazada, o'qib-yozib to'g'ri chiqdimi:\"</span>, sodda == 600)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>jarayonlar = [subprocess.Popen([sys.executable, <span class=\"s\">\"ishchi.py\"</span>], stdout=subprocess.PIPE, text=<span class=\"k\">True</span>) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3)]</code></td><td>Uch jarayon <b>bir vaqtda</b> ishlaydi — uch ishchi kabi.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"xotirada:\"</span>, xotira)</code></td><td>Xotirada har biri faqat o'zinikini biladi.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bazada, atomar:\"</span>, atomar)</code></td><td><code>UPDATE ... SET x = x + 1</code> — baza bitta bo'linmas amalda bajaradi, hech narsa yo'qolmaydi.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"bazada, o'qib-yozib to'g'ri chiqdimi:\"</span>, sodda == 600)</code></td><td>\"O'qi → qo'sh → yoz\" orasiga boshqa ishchi kirib, uning yozuvi yo'qoldi (race condition). Bazada saqlash yetmaydi — amal <b>atomar</b> bo'lishi kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kutilgan: 600\nxotirada: [200, 200, 200]\nbazada, atomar: 600\nbazada, o'qib-yozib to'g'ri chiqdimi: False</pre></details>\n<table><thead><tr><th>Nima</th><th>Bitta ishchida</th><th>Bir nechta ishchida</th></tr></thead><tbody><tr><td>Global hisoblagich, kesh</td><td>Ishlaydi</td><td>Har ishchida boshqa — Redis/baza</td></tr><tr><td>WebSocket ulanishlar ro'yxati (71.2)</td><td>Ishlaydi</td><td>Redis Pub/Sub</td></tr><tr><td>So'rovlar chegarasi (rate limit)</td><td>Ishlaydi</td><td>Redis, aks holda chegara N baravar yumshaydi</td></tr><tr><td>Davriy vazifa lifespan'da</td><td>Bir marta</td><td>Har ishchida bir martadan — alohida jarayonga chiqaring</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"92.1\"><div class=\"card\"><b>🧪 Simulyator — workers va xotira.</b> Workers <input id=\"wk_n\" type=\"range\" min=\"1\" max=\"8\" value=\"4\" oninput=\"wkA()\"> <b id=\"wk_nv\"></b> &nbsp; Model hajmi (GB) <input id=\"wk_m\" type=\"number\" value=\"1\" min=\"0\" step=\"0.5\" style=\"width:60px\" oninput=\"wkA()\"> &nbsp; Yadrolar <input id=\"wk_c\" type=\"number\" value=\"4\" min=\"1\" style=\"width:50px\" oninput=\"wkA()\">\n<pre id=\"wk_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>uvicorn app:app --workers N</code> — ota jarayon va N ishchi.</li><li><code>lifespan</code> va global o'zgaruvchilar har ishchida alohida.</li><li>Boshlang'ich son — CPU yadrolari; Kubernetes'da konteynerga bitta.</li><li>Umumiy holat — baza/Redis va <b>atomar</b> amallar.</li><li>Keyingi mavzu: Docker.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Uvicorn'da ishchilar sonini beruvchi parametr?"
+  },
+  {
+   "q": "4 ishchida <code>lifespan</code> ishga tushish qismi necha marta bajariladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>--workers 4</code> da lifespan?",
+   "options": [
+    "Har ishchida — 4 marta",
+    "0 marta",
+    "1 marta",
+    "Faqat otada"
+   ]
+  },
+  {
+   "q": "Ishchilar soni uchun boshlang'ich mo'ljal?",
+   "options": [
+    "RAM GB soni",
+    "1 har doim",
+    "CPU yadrolari soni",
+    "100"
+   ]
+  },
+  {
+   "q": "<code>UPDATE h SET x = x + 1</code> nega xavfsiz?",
+   "options": [
+    "SQLite faqat",
+    "Xavfsiz emas",
+    "Atomar — bitta bo'linmas amal",
+    "Tez"
+   ]
+  },
+  {
+   "q": "\"O'qib, qo'shib, yozish\" muammosi?",
+   "options": [
+    "Xato beradi",
+    "Race condition — yozuv yo'qoladi",
+    "Muammo yo'q",
+    "Sekin"
+   ]
+  },
+  {
+   "q": "Kubernetes'da odatda?",
+   "options": [
+    "Reload yoqiladi",
+    "Bitta konteyner, 100 ishchi",
+    "Workers majburiy",
+    "Konteynerga 1 ishchi, konteynerlar ko'p"
+   ]
+  },
+  {
+   "q": "Xotiradagi rate limit (daqiqada 10) 4 ishchida?",
+   "options": [
+    "10",
+    "Amalda 40 gacha o'tadi",
+    "2.5",
+    "0"
+   ]
+  }
+ ]
+}

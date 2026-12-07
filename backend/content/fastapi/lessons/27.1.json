@@ -1,0 +1,62 @@
+{
+ "id": "27.1",
+ "topic": 27,
+ "title": "tags, summary va docstring",
+ "html": "<p>Endpoint'lar ko'paygan sari <code>/docs</code> sahifasi uzun ro'yxatga aylanadi. Dekorator parametrlari bilan ularni <b>guruhlash</b> va har biriga tushunarli <b>tavsif</b> berish mumkin. Bular ishlashga ta'sir qilmaydi — faqat hujjatni (OpenAPI) boyitadi.</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> enum <span class=\"k\">import</span> Enum\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Teg(<span class=\"t\">str</span>, Enum):\n    kitoblar = <span class=\"s\">\"Kitoblar\"</span>\n    foydalanuvchilar = <span class=\"s\">\"Foydalanuvchilar\"</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>, tags=[Teg.kitoblar], summary=<span class=\"s\">\"Kitoblar ro'yxati\"</span>, response_description=<span class=\"s\">\"Kitob nomlari\"</span>)\n<span class=\"k\">def</span> kitoblar():\n    <span class=\"s\">\"\"\"Do'kondagi barcha kitoblarni qaytaradi.\n\n    - **sahifalash** hozircha yo'q\n    - nomlar alifbo tartibida\n    \"\"\"</span>\n    <span class=\"k\">return</span> [<span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"O'tkan kunlar\"</span>]\n\n\n@app.get(<span class=\"s\">\"/men\"</span>, tags=[Teg.foydalanuvchilar])\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>}\n\n\nyollar = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]\nk = yollar[<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"get\"</span>]\n<span class=\"t\">print</span>(json.dumps({<span class=\"s\">\"tags\"</span>: k[<span class=\"s\">\"tags\"</span>], <span class=\"s\">\"summary\"</span>: k[<span class=\"s\">\"summary\"</span>]}, ensure_ascii=<span class=\"k\">False</span>))\n<span class=\"t\">print</span>(k[<span class=\"s\">\"description\"</span>])\n<span class=\"t\">print</span>(k[<span class=\"s\">\"responses\"</span>][<span class=\"s\">\"200\"</span>][<span class=\"s\">\"description\"</span>])\n<span class=\"t\">print</span>(yollar[<span class=\"s\">\"/men\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"summary\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code><span class=\"k\">class</span> Teg(<span class=\"t\">str</span>, Enum):</code></td><td>Teglarni Enum'da saqlash — nomlarda xato qilmaslik va bir joyda o'zgartirish uchun.</td></tr><tr><td>15</td><td><code>@app.get(<span class=\"s\">\"/kitoblar\"</span>, tags=[Teg.kitoblar], summary=<span class=\"s\">\"Kitoblar ro'yxati\"</span>, response_description=<span class=\"s\">\"Kitob nomlari\"</span>)</code></td><td><code>tags</code> — <code>/docs</code> da guruh sarlavhasi; <code>summary</code> — endpoint yonidagi qisqa nom; <code>response_description</code> — muvaffaqiyatli javob tavsifi.</td></tr><tr><td>17</td><td><code>\"\"\"Do'kondagi barcha kitoblarni qaytaradi.</code></td><td>Funksiyaning docstring'i avtomatik <code>description</code> bo'ladi va <b>Markdown</b> sifatida ko'rsatiladi: qalin matn, ro'yxatlar.</td></tr><tr><td>31</td><td><code>k = yollar[<span class=\"s\">\"/kitoblar\"</span>][<span class=\"s\">\"get\"</span>]</code></td><td><code>summary</code> berilmasa, FastAPI uni funksiya nomidan yasaydi: <code>men</code> → <code>Men</code>. Shuning uchun funksiya nomlarini ma'noli tanlang.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\"tags\": [\"Kitoblar\"], \"summary\": \"Kitoblar ro'yxati\"}\nDo'kondagi barcha kitoblarni qaytaradi.\n\n- **sahifalash** hozircha yo'q\n- nomlar alifbo tartibida\nKitob nomlari\nMen</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Docstring — eng qulay joy: tavsif kod yonida turadi va kodni o'qiyotgan dasturchi ham ko'radi. Uzun tavsiflar uchun dekoratorga <code>description=</code> yozishdan ko'ra docstring afzal.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"27.1\"><div class=\"card\"><b>🧪 Simulyator:</b> endpointlarni tag bo'yicha guruhlang\n<select id=\"c1a\" onchange=\"pc1()\"><option value=\"items\">tag: items</option><option value=\"users\">tag: users</option><option value=\"\">(tag yo'q)</option></select>\n<pre id=\"c1o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>tags=[...]</code> — /docs da guruhlash; teglarni Enum'da saqlang.</li><li><code>summary</code> — qisqa nom (berilmasa funksiya nomidan); docstring — Markdown tavsif.</li><li><code>response_description</code> — muvaffaqiyatli javob tavsifi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "/docs da endpoint'larni guruhlaydigan dekorator parametri?"
+  },
+  {
+   "q": "Funksiyaning qaysi qismi avtomatik <code>description</code> bo'ladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>tags</code> ishlashga ta'sir qiladimi?",
+   "options": [
+    "Ha",
+    "Faqat GET",
+    "Yo'q, faqat hujjat",
+    "Tezlikni oshiradi"
+   ]
+  },
+  {
+   "q": "<code>summary</code> berilmasa?",
+   "options": [
+    "Funksiya nomidan yasaladi",
+    "Path nomi",
+    "Xato",
+    "Bo'sh"
+   ]
+  },
+  {
+   "q": "Docstring qanday formatda ko'rsatiladi?",
+   "options": [
+    "Oddiy matn",
+    "Markdown",
+    "JSON",
+    "HTML"
+   ]
+  },
+  {
+   "q": "Teglarni Enum'da saqlash foydasi?",
+   "options": [
+    "Majburiy",
+    "Tezlik",
+    "Nomlarda xato qilmaslik va bir joyda o'zgartirish",
+    "Xavfsizlik"
+   ]
+  },
+  {
+   "q": "<code>response_description</code> nimani tasvirlaydi?",
+   "options": [
+    "Endpoint nomini",
+    "So'rovni",
+    "Xatolarni",
+    "Muvaffaqiyatli javobni"
+   ]
+  }
+ ]
+}

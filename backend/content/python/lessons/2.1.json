@@ -1,0 +1,74 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "O'zgaruvchi nima?",
+ "html": "<p>1-mavzuda <code>ism = input(...)</code> deb yozib, kiritilgan matnni <code>ism</code> degan nomga saqladik. Endi bu \"nom\" aslida nima ekanini tushunib olamiz — bu butun kurs davomida asqotadigan bilim.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Garderobda paltongizni topshirsangiz, sizga raqamli <b>bilet</b> berishadi. Palto ilgichda osilib turadi, bilet esa sizning qo'lingizda — u paltoni <b>ko'rsatib turadi</b>. Paltoni olish uchun biletni ko'rsatasiz. Python'da ham shunday: qiymat (palto) xotirada alohida turadi, o'zgaruvchi esa unga yopishtirilgan <b>nom</b> (bilet).</div>\n<h2>Nom berish: = belgisi</h2>\n<pre>ism = <span class=\"s\">\"Dilnoza\"</span>\nyosh = 14\n<span class=\"t\">print</span>(ism)\n<span class=\"t\">print</span>(yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>ism = <span class=\"s\">\"Dilnoza\"</span></code></td><td>Python <code>\"Dilnoza\"</code> matnini xotirada yaratadi va unga <code>ism</code> degan nomni bog'laydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(ism)</code></td><td>Nom yozilganda Python unga bog'langan qiymatni oladi. Diqqat: <code>print(\"ism\")</code> emas — qo'shtirnoqsiz, aks holda <code>ism</code> so'zining o'zi chiqardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Dilnoza\n14</pre></details>\n<p><code>yosh = 14</code> qatorini bajarganda Python aslida <b>uch ish</b> qiladi:</p>\n<ol><li>Xotirada <code>14</code> qiymatini ifodalovchi <b>obyekt</b> yaratadi.</li><li>Agar hali bo'lmasa, <code>yosh</code> degan <b>nom</b> yaratadi.</li><li>Nomni obyektga <b>bog'laydi</b> (havola qiladi).</li></ol>\n<div class=\"flow\"><div class=\"st\">nom<br><b>yosh</b></div><div class=\"ar\">→</div><div class=\"st hot\">obyekt<br><b>14</b> (int)</div></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>=</code> matematikadagi \"teng\" emas. Python'da u \"o'ng tarafdagi qiymatni chapdagi nomga bog'la\" degani. Ikki narsa tengligini tekshirish uchun <code>==</code> ishlatiladi (3-mavzuda).</div>\n<h2>Nomni boshqa qiymatga bog'lash</h2>\n<p>\"O'zgaruvchi\" deyilishiga sabab — nomni istalgan payt boshqa qiymatga bog'lash mumkin:</p>\n<pre>ball = 10\n<span class=\"t\">print</span>(ball)\nball = 25\n<span class=\"t\">print</span>(ball)\nball = ball + 5\n<span class=\"t\">print</span>(ball)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>ball = 25</code></td><td><code>ball</code> endi 25 ni ko'rsatadi. 10 ni hech kim ko'rsatmay qoldi — Python uni xotiradan o'zi tozalab tashlaydi (buni \"axlat yig'ish\" — garbage collection deyiladi).</td></tr><tr><td>5</td><td><code>ball = ball + 5</code></td><td>Avval <b>o'ng</b> taraf hisoblanadi: <code>ball</code> hozir 25, demak 25 + 5 = 30. Keyin natija yana <code>ball</code> nomiga bog'lanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10\n25\n30</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>ball = ball + 5</code> dasturlashda juda ko'p uchraydi. Uning qisqa yozuvi <code>ball += 5</code> — 3-mavzuda o'rganamiz.</div>\n<h2>Ikki nom — bitta qiymat</h2>\n<p>Muhim nozik joy: nom har doim <b>qiymatga</b> bog'lanadi, boshqa nomga emas. Buni misolda ko'ramiz:</p>\n<pre>a = 3\nb = a\na = 10\n<span class=\"t\">print</span>(a, b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>b = a</code></td><td><code>b = a</code> — <code>b</code> nomi ham <code>a</code> ko'rsatib turgan 3 ga bog'lanadi. Endi 3 ni ikki nom ko'rsatib turibdi.</td></tr><tr><td>3</td><td><code>a = 10</code></td><td><code>a</code> boshqa qiymatga — 10 ga bog'landi. <code>b</code> esa hamon 3 ni ko'rsatadi, chunki u <code>a</code> ga emas, 3 ga bog'langan edi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10 3</pre></details>\n<h2>Bir qatorda bir nechta nom</h2>\n<pre>x, y, z = 1, 2, 3\n<span class=\"t\">print</span>(x, y, z)\nmin_ball = max_ball = 0\n<span class=\"t\">print</span>(min_ball, max_ball)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>x, y, z = 1, 2, 3</code></td><td>Chapdagi nomlar o'ngdagi qiymatlarga tartib bilan bog'lanadi: <code>x</code> — 1, <code>y</code> — 2, <code>z</code> — 3.</td></tr><tr><td>3</td><td><code>min_ball = max_ball = 0</code></td><td>Ikki nom bitta qiymatga bog'lanadi — boshlang'ich qiymat berishda qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 2 3\n0 0</pre></details>\n<p class=\"ex-title\">🧪 Ikki qiymatni almashtirish</p>\n<pre>a = <span class=\"s\">\"olma\"</span>\nb = <span class=\"s\">\"nok\"</span>\na, b = b, a\n<span class=\"t\">print</span>(a, b)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>a, b = b, a</code></td><td>Avval o'ng taraf to'liq olinadi — (<code>\"nok\"</code>, <code>\"olma\"</code>), keyin chapdagi nomlarga tartib bilan bog'lanadi. Boshqa ko'p tillarda buning uchun uchinchi, vaqtinchalik o'zgaruvchi kerak bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">nok olma</pre></details>\n<h2>Yaratilmagan nomni ishlatish</h2>\n<p>Nom birinchi marta qiymat berilganda yaratiladi. Undan oldin uni ishlatib bo'lmaydi:</p>\n<pre><span class=\"t\">print</span>(narx)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(narx)</code></td><td><code>narx</code> hech qachon qiymat olmagan, Python bunday nomni bilmaydi va <code>NameError</code> (\"nom xatosi\") beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nNameError: name 'narx' is not defined</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <code>NameError</code> ko'rsangiz, avval nom to'g'ri yozilganini tekshiring: <code>Narx</code> va <code>narx</code> — ikki xil nom. Ko'pincha sabab oddiy imlo xatosi bo'ladi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>O'zgaruvchi — qiymatga (obyektga) bog'langan nom: <code>nom = qiymat</code>.</li><li><code>=</code> — bog'lash, <code>==</code> — tenglikni tekshirish.</li><li>Nom boshqa qiymatga bog'lansa, eski qiymat (hech kim ko'rsatmasa) avtomatik tozalanadi.</li><li><code>b = a</code> dan keyin <code>a</code> ni o'zgartirish <code>b</code> ga ta'sir qilmaydi — <code>b</code> qiymatga bog'langan.</li><li><code>a, b = b, a</code> — ikki qiymatni almashtiradi; yaratilmagan nom — <code>NameError</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>x = 5</code> keyin <code>x = x * 2</code> keyin <code>print(x)</code>"
+  },
+  {
+   "q": "Natija nima? <code>a = 7</code> keyin <code>b = a</code> keyin <code>a = 1</code> keyin <code>print(b)</code>"
+  },
+  {
+   "q": "Yaratilmagan o'zgaruvchini ishlatganda qaysi xato chiqadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Python'da <code>=</code> belgisi nimani bildiradi?",
+   "options": [
+    "Qo'shish",
+    "O'ngdagi qiymatni chapdagi nomga bog'lash",
+    "Ikki qiymat tengligini tekshirish",
+    "Izoh"
+   ]
+  },
+  {
+   "q": "<code>son = 4</code>, keyin <code>son = 9</code>. <code>print(son)</code> nima chiqaradi?",
+   "options": [
+    "4 9",
+    "13",
+    "4",
+    "9"
+   ]
+  },
+  {
+   "q": "<code>k = 3</code> va <code>k = k + 1</code> dan keyin <code>k</code> nechaga teng?",
+   "options": [
+    "4",
+    "3",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>a = 3; b = a; a = 10</code> dan keyin <code>b</code>?",
+   "options": [
+    "Xato",
+    "13",
+    "3",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>print(shahar)</code> — <code>shahar</code> hech qachon yaratilmagan. Natija?",
+   "options": [
+    "NameError",
+    "None",
+    "shahar",
+    "Bo'sh qator"
+   ]
+  },
+  {
+   "q": "<code>x = 99</code> dan keyin <code>x = \"salom\"</code> qilinsa, 99 qiymati nima bo'ladi?",
+   "options": [
+    "Hech kim ko'rsatmasa, Python uni avtomatik tozalaydi",
+    "Xato beradi",
+    "x da ikkalasi saqlanadi",
+    "Faylga yoziladi"
+   ]
+  }
+ ]
+}

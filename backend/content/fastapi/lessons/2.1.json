@@ -1,0 +1,62 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "Shoshilayotganlar uchun qisqa qoida",
+ "html": "<p>FastAPI'da endpoint ikki xil yoziladi: <code>def</code> yoki <code>async def</code>. Avval <b>qoidani</b> bilib oling, keyingi darslarda sababini tushunamiz:</p>\n<table><thead><tr><th>Vaziyat</th><th>Nima yozasiz</th></tr></thead><tbody><tr><td>Kutubxona <code>await</code> bilan chaqiriladi (<code>httpx.AsyncClient</code>, <code>asyncpg</code>)</td><td><code>async def</code> + <code>await</code></td></tr><tr><td>Kutubxona <code>await</code> siz ishlaydi (<code>requests</code>, oddiy SQLAlchemy, <code>open</code>)</td><td><code>def</code></td></tr><tr><td>Hech narsani kutmaydi (lug'at qaytaradi)</td><td><code>async def</code> (yoki <code>def</code>)</td></tr><tr><td>Bilmayman</td><td><code>def</code> — xavfsiz tanlov</td></tr></tbody></table>\n<p>Uchala yozuv ham bitta ilovada birga yashay oladi:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kutuvchi\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> kutuvchi():\n    <span class=\"k\">await</span> asyncio.sleep(0.01)\n    <span class=\"k\">return</span> <span class=\"s\">\"async def + await\"</span>\n\n\n@app.get(<span class=\"s\">\"/oddiy\"</span>)\n<span class=\"k\">def</span> oddiy():\n    time.sleep(0.01)\n    <span class=\"k\">return</span> <span class=\"s\">\"def\"</span>\n\n\n@app.get(<span class=\"s\">\"/ping\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> ping():\n    <span class=\"k\">return</span> <span class=\"s\">\"hech narsa kutmaydi\"</span>\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/kutuvchi\"</span>, <span class=\"s\">\"/oddiy\"</span>, <span class=\"s\">\"/ping\"</span>]:\n    <span class=\"t\">print</span>(yol, <span class=\"s\">\"-&gt;\"</span>, mijoz.get(yol).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> kutuvchi():</code></td><td><code>await</code> bor — demak <code>async def</code>. <code>asyncio.sleep</code> baza yoki tarmoqni kutishning o'rinbosari.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> oddiy():</code></td><td><code>time.sleep</code> — <code>await</code> siz kutish. Bunday kod <code>def</code> da bo'lishi kerak: FastAPI uni alohida oqimda bajaradi.</td></tr><tr><td>28</td><td><code><span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/kutuvchi\"</span>, <span class=\"s\">\"/oddiy\"</span>, <span class=\"s\">\"/ping\"</span>]:</code></td><td>Mijoz uchun farqi yo'q — javob bir xil keladi. Farq <b>bir vaqtda ko'p</b> so'rov kelganda bilinadi (2.7).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/kutuvchi -&gt; async def + await\n/oddiy -&gt; def\n/ping -&gt; hech narsa kutmaydi</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eng xavfli aralashma: <code>async def</code> <b>ichida</b> <code>await</code> siz kutadigan kod (<code>time.sleep</code>, <code>requests.get</code>). U butun serverni to'xtatadi. 2.7-dars shu haqda.</div>\n<h3>await faqat async def ichida</h3>\n<pre><span class=\"k\">import</span> asyncio\n\n\n<span class=\"k\">def</span> oddiy_funksiya():\n    <span class=\"k\">await</span> asyncio.sleep(1)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">await</span> asyncio.sleep(1)</code></td><td>Oddiy <code>def</code> ichida <code>await</code> — sintaksis xatosi, dastur ishga ham tushmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">  File \"main.py\", line 5\n    await asyncio.sleep(1)\nSyntaxError: 'await' outside async function</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.1\"><div class=\"card\"><b>🧪 Interaktiv: qaysi birini yozaman?</b> Vaziyatni tanlang:\n<div class=\"chips\" id=\"dc\"><span onclick=\"dec(0)\">Kutubxona <code>await</code> bilan chaqiriladi</span><span onclick=\"dec(1)\">Kutubxona bor, lekin <code>await</code> yo'q (masalan, ko'p DB kutubxonalari)</span><span onclick=\"dec(2)\">Hech narsa bilan bog'lanmaydi, hech narsa kutmaydi</span><span onclick=\"dec(3)\">Bilmayman</span></div>\n<div id=\"dr\" class=\"tip\" style=\"min-height:70px\">👆 Vaziyatni tanlang</div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>await</code> bor — <code>async def</code>; <code>await</code> siz kutadi — <code>def</code>.</li><li>Bilmasangiz — <code>def</code>.</li><li><code>async def</code> ichida bloklovchi kod yozmang.</li><li>Keyingi dars: asinxronlik nima uchun kerak.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>await</code> qaysi funksiya ichida ishlaydi?"
+  },
+  {
+   "q": "<code>requests.get()</code> ishlatadigan endpoint <code>def</code> mi yoki <code>async def</code>?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qaysi birini tanlashni bilmasangiz?",
+   "options": [
+    "class",
+    "lambda",
+    "async def",
+    "def"
+   ]
+  },
+  {
+   "q": "Kutubxona hujjatida <code>await client.get()</code> deyilgan?",
+   "options": [
+    "Ishlatib bo'lmaydi",
+    "async def",
+    "def",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "Oddiy <code>def</code> ichida <code>await</code>?",
+   "options": [
+    "Ishlaydi",
+    "SyntaxError",
+    "Sekin ishlaydi",
+    "None"
+   ]
+  },
+  {
+   "q": "Bir ilovada <code>def</code> va <code>async def</code> aralashsa?",
+   "options": [
+    "Xato",
+    "Sekinlashadi",
+    "Bo'ladi",
+    "Taqiqlangan"
+   ]
+  },
+  {
+   "q": "Eng xavfli aralashma?",
+   "options": [
+    "def ichida return",
+    "def ichida time.sleep",
+    "async def ichida time.sleep",
+    "async def ichida await"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "29.2",
+ "topic": 29,
+ "title": "PATCH: faqat yuborilganini o'zgartirish (exclude_unset)",
+ "html": "<p><code>PATCH</code> uchun ikkita narsa kerak. Birinchisi — <b>barcha maydonlari ixtiyoriy</b> bo'lgan alohida model: mijoz istalgan maydonni yubormasligi mumkin. Ikkinchisi — mijoz <b>haqiqatan yuborgan</b> maydonlarni ajratib olish. Buni 19-mavzuda ko'rgan <code>exclude_unset=True</code> qiladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n    muallif: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span> = 50000\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\n<span class=\"k\">class</span> KitobYangilash(BaseModel):\n    nom: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    muallif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\nbaza = {<span class=\"s\">\"k1\"</span>: Kitob(nom=<span class=\"s\">\"Sarob\"</span>, muallif=<span class=\"s\">\"A. Qahhor\"</span>, narx=70000, teglar=[<span class=\"s\">\"roman\"</span>])}\n\n\n@app.patch(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> yangila(kid: <span class=\"t\">str</span>, ozgarish: KitobYangilash):\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> baza:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    yuborilgan = ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>)\n    <span class=\"t\">print</span>(<span class=\"s\">\"yuborilgan:\"</span>, yuborilgan)\n    baza[kid] = baza[kid].model_copy(update=yuborilgan)\n    <span class=\"k\">return</span> baza[kid]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"k\">class</span> KitobYangilash(BaseModel):</code></td><td>Yangilash modeli: o'sha maydonlar, lekin hammasi ixtiyoriy va standart qiymati <code>None</code>. Mijoz bittasini ham, hammasini ham yuborishi mumkin.</td></tr><tr><td>28</td><td><code>yuborilgan = ozgarish.model_dump(exclude_unset=<span class=\"k\">True</span>)</code></td><td>Asosiy qator: <code>exclude_unset=True</code> faqat mijoz <b>yuborgan</b> maydonlarni qaytaradi. Standart <code>None</code> bilan to'ldirilganlari tushib qoladi.</td></tr><tr><td>30</td><td><code>baza[kid] = baza[kid].model_copy(update=yuborilgan)</code></td><td><code>model_copy(update=...)</code> — eski yozuvning nusxasi, unda faqat lug'atdagi maydonlar almashtirilgan. Qolgani eski qiymatida qoladi.</td></tr><tr><td>31</td><td><code><span class=\"k\">return</span> baza[kid]</code></td><td>Javobda — yangilangan to'liq yozuv. Mijoz natijani darhol ko'radi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">yuborilgan: {'muallif': 'Abdulla Qahhor'}\nyuborilgan: {'narx': 65000, 'teglar': ['roman', 'klassika']}\nyuborilgan: {}\n→ PATCH /kitoblar/k1\n  body: {\"muallif\": \"Abdulla Qahhor\"}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 70000, \"teglar\": [\"roman\"]}\n\n→ PATCH /kitoblar/k1\n  body: {\"narx\": 65000, \"teglar\": [\"roman\", \"klassika\"]}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 65000, \"teglar\": [\"roman\", \"klassika\"]}\n\n→ PATCH /kitoblar/k1\n  body: {}\n← 200\n{\"nom\": \"Sarob\", \"muallif\": \"Abdulla Qahhor\", \"narx\": 65000, \"teglar\": [\"roman\", \"klassika\"]}</pre></details>\n<p>Uchala so'rovda ham narx ham, teglar ham kutilmaganda yo'qolmadi: har safar faqat yuborilgan maydon o'zgardi. Bo'sh <code>{}</code> esa hech narsani o'zgartirmadi.</p>\n<h3>Nega <code>exclude_none=True</code> emas?</h3>\n<p><code>exclude_unset</code> o'rniga <code>exclude_none</code> ham o'xshash ishlaydigandek ko'rinadi, lekin farqi muhim. <code>exclude_none</code> qiymati <code>None</code> bo'lgan <b>barcha</b> maydonlarni tashlab yuboradi — mijoz ataylab <code>null</code> yuborgan maydonni ham. <code>exclude_unset</code> esa \"yuborilmadi\" va \"<code>null</code> yuborildi\" holatlarini ajratadi:</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Yangilash(BaseModel):\n    izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    narx: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\nu = Yangilash.model_validate({<span class=\"s\">\"izoh\"</span>: <span class=\"k\">None</span>})\n<span class=\"t\">print</span>(u.model_dump(exclude_unset=<span class=\"k\">True</span>))\n<span class=\"t\">print</span>(u.model_dump(exclude_none=<span class=\"k\">True</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>u = Yangilash.model_validate({<span class=\"s\">\"izoh\"</span>: <span class=\"k\">None</span>})</code></td><td>Mijoz izohni o'chirmoqchi: <code>izoh</code> ga ataylab <code>null</code> yubordi, <code>narx</code> ni esa umuman yubormadi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(u.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>exclude_unset</code> — <code>izoh: None</code> saqlanadi: izoh haqiqatan o'chiriladi, narx tegilmaydi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(u.model_dump(exclude_none=<span class=\"k\">True</span>))</code></td><td><code>exclude_none</code> — izoh ham tushib qoldi: mijozning \"izohni o'chir\" degan buyrug'i jimgina e'tiborsiz qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'izoh': None}\n{}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"29.2\"><div class=\"card\"><b>🧪 Simulyator:</b> xuddi shu body, ikki xil metod — natijani solishtiring\n<textarea id=\"b2b\" rows=\"3\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bu1('b2','PATCH')\">{\"name\": \"Barz\"}</textarea>\n<label><input type=\"radio\" name=\"b2m\" value=\"PUT\" onchange=\"bu1('b2','PUT')\"> PUT</label> <label><input type=\"radio\" name=\"b2m\" value=\"PATCH\" checked onchange=\"bu1('b2','PATCH')\"> PATCH</label>\n<pre id=\"b2o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>PATCH</code> uchun alohida model: barcha maydonlar <code>X | None = None</code>.</li><li><code>model_dump(exclude_unset=True)</code> — faqat mijoz yuborgan maydonlar.</li><li><code>model_copy(update=lug'at)</code> — eski yozuv nusxasi, faqat ko'rsatilgan maydonlar almashtirilgan.</li><li><code>exclude_none</code> emas, <code>exclude_unset</code>: ataylab yuborilgan <code>null</code> ham o'zgarish hisoblanadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Faqat mijoz yuborgan maydonlarni olish uchun <code>model_dump</code> argumenti? (<code>...=True</code>)"
+  },
+  {
+   "q": "Eski modelning nusxasini ba'zi maydonlarini almashtirib olish metodi? (<code>model....(update=...)</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> U(BaseModel):\n    a: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    b: <span class=\"t\">int</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n<span class=\"t\">print</span>(U(b=5).model_dump(exclude_unset=<span class=\"k\">True</span>))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>PATCH</code> modelida maydonlar qanday e'lon qilinadi?",
+   "options": [
+    "Asosiy model bilan bir xil",
+    "Hammasi majburiy",
+    "<code>X | None = None</code> — hammasi ixtiyoriy",
+    "Faqat <code>str</code>"
+   ]
+  },
+  {
+   "q": "<code>exclude_unset=True</code> nimani qaytaradi?",
+   "options": [
+    "None bo'lmaganlarni",
+    "Standart qiymatlilarni",
+    "Barcha maydonlarni",
+    "Faqat yuborilgan maydonlarni"
+   ]
+  },
+  {
+   "q": "<code>model_copy(update={\"narx\": 5})</code> asl modelni o'zgartiradimi?",
+   "options": [
+    "Yo'q, yangi nusxa qaytaradi",
+    "Faqat narxni o'chiradi",
+    "Ha",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "Mijoz <code>{\"izoh\": null}</code> yubordi. Qaysi usul izohni o'chiradi?",
+   "options": [
+    "Ikkalasi ham",
+    "exclude_none",
+    "Hech biri",
+    "exclude_unset"
+   ]
+  },
+  {
+   "q": "Bo'sh <code>{}</code> PATCH so'rovi natijasi?",
+   "options": [
+    "422",
+    "Hamma maydon None bo'ladi",
+    "Yozuv o'chadi",
+    "Yozuv o'zgarmaydi"
+   ]
+  },
+  {
+   "q": "PATCH ning PUT dan afzalligi?",
+   "options": [
+    "Kamroq kod",
+    "Yuborilmagan maydonlar saqlanadi",
+    "Xavfsizroq",
+    "Tezroq"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "27.2",
+ "topic": 27,
+ "title": "deprecated, include_in_schema va mavzu xulosasi",
+ "html": "<p>API o'zgarib boradi. Eski endpoint'ni darhol o'chirish uni ishlatayotgan mijozlarni buzadi. To'g'ri yo'l — avval <b>eskirgan</b> (deprecated) deb belgilash, mijozlarga o'tish uchun vaqt berish va keyin o'chirish:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/v1/kitoblar\"</span>, deprecated=<span class=\"k\">True</span>, summary=<span class=\"s\">\"Eski ro'yxat — /v2/kitoblar ga o'ting\"</span>)\n<span class=\"k\">def</span> eski():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Sarob\"</span>]\n\n\n@app.get(<span class=\"s\">\"/v2/kitoblar\"</span>)\n<span class=\"k\">def</span> yangi():\n    <span class=\"k\">return</span> [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>}]\n\n\n@app.get(<span class=\"s\">\"/ichki/salomatlik\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> salomatlik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ok\"</span>}\n\n\nmijoz = TestClient(app)\nyollar = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(yollar))\n<span class=\"t\">print</span>(yollar[<span class=\"s\">\"/v1/kitoblar\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"deprecated\"</span>])\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/v1/kitoblar\"</span>).json(), mijoz.get(<span class=\"s\">\"/ichki/salomatlik\"</span>).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>@app.get(<span class=\"s\">\"/v1/kitoblar\"</span>, deprecated=<span class=\"k\">True</span>, summary=<span class=\"s\">\"Eski ro'yxat — /v2/kitoblar ga o'ting\"</span>)</code></td><td><code>deprecated=True</code> — endpoint ishlashda davom etadi, lekin <code>/docs</code> da ustidan chizilgan va kulrang ko'rinadi.</td></tr><tr><td>17</td><td><code>@app.get(<span class=\"s\">\"/ichki/salomatlik\"</span>, include_in_schema=<span class=\"k\">False</span>)</code></td><td><code>include_in_schema=False</code> — endpoint ishlaydi, lekin hujjatda umuman yo'q. Monitoring (salomatlik tekshiruvi) kabi ichki endpoint'lar uchun.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(yollar))</code></td><td>Hujjatda faqat ikkita path — ichki endpoint ko'rinmaydi.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/v1/kitoblar\"</span>).json(), mijoz.get(<span class=\"s\">\"/ichki/salomatlik\"</span>).json())</code></td><td>Ikkalasi ham haqiqatan ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['/v1/kitoblar', '/v2/kitoblar']\nTrue\n['Sarob'] {'holat': 'ok'}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>include_in_schema=False</code> — xavfsizlik vositasi <b>emas</b>. Endpoint hujjatda ko'rinmasa ham, manzilni bilgan har kim unga murojaat qila oladi. Maxfiy endpoint'larni autentifikatsiya bilan himoyalang (36–39).</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Parametr</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>tags=[...]</code></td><td>/docs da guruhlash</td></tr><tr><td><code>summary=\"...\"</code></td><td>Qisqa nom</td></tr><tr><td>docstring yoki <code>description=</code></td><td>Markdown tavsif</td></tr><tr><td><code>response_description=</code></td><td>Muvaffaqiyatli javob tavsifi</td></tr><tr><td><code>deprecated=True</code></td><td>Eskirgan deb belgilash</td></tr><tr><td><code>include_in_schema=False</code></td><td>Hujjatdan yashirish (himoya emas!)</td></tr><tr><td><code>status_code=</code>, <code>response_model=</code></td><td>21- va 19-mavzular</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"27.2\"><div class=\"card\"><b>🧪 Simulyator — /docs kartasi:</b> parametrlarni o'zgartiring\n<input id=\"c2s\" value=\"Create an item\" oninput=\"pc2()\" style=\"width:150px\"> <input id=\"c2r\" value=\"The created item\" oninput=\"pc2()\" style=\"width:150px\"> <label><input type=\"checkbox\" id=\"c2d\" onchange=\"pc2()\"> deprecated</label> <label><input type=\"checkbox\" id=\"c2k\" checked onchange=\"pc2()\"> docstring</label>\n<div id=\"c2o\" style=\"margin:10px 0\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Eskirgan endpoint: avval <code>deprecated=True</code>, keyin o'chirish.</li><li><code>include_in_schema=False</code> faqat hujjatdan yashiradi, himoyalamaydi.</li><li>Hujjatni butun ilova darajasida sozlash (nom, versiya, URL'lar) — 47-mavzu.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Endpoint'ni eskirgan deb belgilaydigan parametr? (<code>...=True</code>)"
+  },
+  {
+   "q": "Endpoint'ni hujjatdan yashiradigan parametr? (<code>...=False</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>deprecated=True</code> endpoint ishlaydimi?",
+   "options": [
+    "Faqat admin uchun",
+    "Yo'q, 410 qaytaradi",
+    "Ha, faqat hujjatda belgilangan",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>include_in_schema=False</code> endpoint'ni himoyalaydimi?",
+   "options": [
+    "Faqat HTTPS da",
+    "Ha",
+    "Yo'q, faqat hujjatdan yashiradi",
+    "Faqat GET da"
+   ]
+  },
+  {
+   "q": "Eski endpoint'ni o'chirishning to'g'ri tartibi?",
+   "options": [
+    "Darhol o'chirish",
+    "Hech qachon o'chirmaslik",
+    "Nomini o'zgartirish",
+    "Avval deprecated, vaqt berib, keyin o'chirish"
+   ]
+  },
+  {
+   "q": "Salomatlik tekshiruvi endpoint'i uchun mos sozlama?",
+   "options": [
+    "include_in_schema=False",
+    "tags",
+    "status_code=500",
+    "deprecated=True"
+   ]
+  },
+  {
+   "q": "Hujjatda eskirgan endpoint qanday ko'rinadi?",
+   "options": [
+    "Ko'rinmaydi",
+    "Qizil",
+    "Odatdagidek",
+    "Ustidan chizilgan, kulrang"
+   ]
+  }
+ ]
+}

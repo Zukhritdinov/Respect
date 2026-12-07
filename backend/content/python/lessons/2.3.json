@@ -1,0 +1,95 @@
+{
+ "id": "2.3",
+ "topic": 2,
+ "title": "Sonlar: int va float",
+ "html": "<p>Python'da har bir qiymatning <b>turi</b> bor. Tur qiymat bilan nima qilish mumkinligini belgilaydi: sonlarni qo'shish mumkin, matnni katta harflarga o'tkazish mumkin. Qiymat turini <code>type()</code> funksiyasi ko'rsatadi. Eng ko'p ishlatiladigan ikki son turidan boshlaymiz.</p>\n<h2>int — butun sonlar</h2>\n<pre>a = 42\nb = -7\nc = 2 ** 100\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(a))\n<span class=\"t\">print</span>(c)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>c = 2 ** 100</code></td><td><code>**</code> — darajaga ko'tarish: 2 ning 100-darajasi. Juda katta son.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(a))</code></td><td>Tur nomi — <code>int</code> (inglizcha *integer*, butun son).</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(c)</code></td><td>Ko'p tillarda butun sonlarning chegarasi bor. Python'da yo'q: butun son xotira yetguncha katta bo'la oladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;class 'int'&gt;\n1267650600228229401496703205376</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Katta sonlarni o'qish oson bo'lishi uchun ularga <code>_</code> qo'yish mumkin: <code>aholi = 37_000_000</code>. Python pastki chiziqlarni e'tiborsiz qoldiradi.</div>\n<h2>float — kasr sonlar</h2>\n<p>Kasr qismi bor sonlar <code>float</code> turida bo'ladi (inglizcha *floating point* — \"suzuvchi nuqta\"). Kasr qism <b>nuqta</b> bilan yoziladi, vergul bilan emas:</p>\n<pre>narx = 12.5\nharorat = -3.8\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(narx))\n<span class=\"t\">print</span>(7 / 2)\n<span class=\"t\">print</span>(10 / 5)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">print</span>(7 / 2)</code></td><td><code>/</code> bo'lish har doim <code>float</code> beradi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(10 / 5)</code></td><td>Hatto natija butun bo'lsa ham <code>2.0</code> chiqadi — bu <code>/</code> ning qoidasi: u doim kasr son qaytaradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;class 'float'&gt;\n3.5\n2.0</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>narx = 12,5</code> deb yozmang! Vergul bilan Python bitta son emas, ikkita qiymatdan iborat juftlik — <code>(12, 5)</code> yaratadi (bunday juftliklar 9-mavzuda).</div>\n<h2>float'ning \"sirli\" xatosi</h2>\n<pre><span class=\"t\">print</span>(0.1 + 0.2)\n<span class=\"t\">print</span>(0.1 + 0.2 == 0.3)\n<span class=\"t\">print</span>(<span class=\"t\">round</span>(0.1 + 0.2, 2))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(0.1 + 0.2)</code></td><td>Kutilgan 0.3 emas! Kompyuter kasr sonlarni ikkilik tizimda, cheklangan miqdordagi bitlarda saqlaydi. 0.1 ni ikkilik tizimda aniq yozib bo'lmaydi (xuddi 1/3 ni o'nli kasrda 0.333... deb aniq yozib bo'lmagani kabi).</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(0.1 + 0.2 == 0.3)</code></td><td>Shuning uchun aniq taqqoslash <code>False</code> beradi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">round</span>(0.1 + 0.2, 2))</code></td><td><code>round(son, 2)</code> — 2 xonagacha yaxlitlaydi. Natijani ko'rsatishda shu yordam beradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0.30000000000000004\nFalse\n0.3</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu Python'ning xatosi emas — deyarli barcha dasturlash tillarida shunday. Bu bilan qanday ishlashni (pul hisobi, aniq taqqoslash) 4.3-darsda ko'ramiz.</div>\n<h2>int va float aralashsa</h2>\n<pre><span class=\"t\">print</span>(3 + 2.0)\n<span class=\"t\">print</span>(<span class=\"t\">int</span>(7.9))\n<span class=\"t\">print</span>(<span class=\"t\">float</span>(4))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(3 + 2.0)</code></td><td><code>int</code> va <code>float</code> qo'shilsa, natija \"murakkabroq\" tur — <code>float</code> bo'ladi. Python ma'lumot yo'qotmaslik uchun shunday qiladi.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">int</span>(7.9))</code></td><td><code>int()</code> kasr qismni shunchaki <b>tashlab yuboradi</b> — yaxlitlamaydi: 7.9 → 7.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">float</span>(4))</code></td><td><code>float()</code> butun sonni kasr ko'rinishiga o'tkazadi: 4 → 4.0.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5.0\n7\n4.0</pre></details>\n<h2>round() bilan yaxlitlash</h2>\n<pre><span class=\"t\">print</span>(<span class=\"t\">round</span>(3.14159, 2))\n<span class=\"t\">print</span>(<span class=\"t\">round</span>(7.6))\n<span class=\"t\">print</span>(<span class=\"t\">round</span>(2.5), <span class=\"t\">round</span>(3.5))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(<span class=\"t\">round</span>(3.14159, 2))</code></td><td>Ikkinchi argument — nechta kasr xona qoldirish.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"t\">round</span>(7.6))</code></td><td>Xona ko'rsatilmasa — eng yaqin butun songa.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">round</span>(2.5), <span class=\"t\">round</span>(3.5))</code></td><td>Diqqat: 2.5 → 2, 3.5 → 4. O'rtadagi qiymat (aynan .5) <b>juft</b> tomonga yaxlitlanadi. Bu \"bankir yaxlitlashi\" deyiladi: ko'p yaxlitlashlarda xatolar bir tomonga to'planib qolmasligi uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3.14\n8\n2 4</pre></details>\n<h2>complex — kompleks sonlar</h2>\n<p>Python'da matematika va muhandislikda ishlatiladigan <code>3 + 4j</code> ko'rinishidagi kompleks sonlar ham bor (turi — <code>complex</code>). Oddiy dasturlarda kam uchraydi, shuning uchun hozircha bunday tur borligini bilish yetarli.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>int</code> — butun son, chegarasi yo'q; katta sonlarda <code>_</code> ishlatsa bo'ladi.</li><li><code>float</code> — kasr son, nuqta bilan yoziladi; <code>/</code> doim <code>float</code> qaytaradi.</li><li><code>0.1 + 0.2</code> aniq 0.3 emas — kasr sonlar ikkilik tizimda taxminiy saqlanadi.</li><li><code>int</code> + <code>float</code> → <code>float</code>; <code>int(7.9)</code> → 7 (kesadi), <code>round(7.9)</code> → 8.</li><li><code>round</code> o'rtadagi qiymatni juft tomonga yaxlitlaydi: <code>round(2.5)</code> → 2.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(9 / 3)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(int(5.99))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(round(4.567, 1))</code>"
+  },
+  {
+   "q": "<code>print(type(3.0))</code> qaysi turni ko'rsatadi? Faqat tur nomini yozing."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>type(10)</code> natijasi?",
+   "options": [
+    "<code>&lt;class 'str'&gt;</code>",
+    "<code>10</code>",
+    "<code>&lt;class 'int'&gt;</code>",
+    "<code>&lt;class 'float'&gt;</code>"
+   ]
+  },
+  {
+   "q": "<code>8 / 2</code> natijasi?",
+   "options": [
+    "4.0",
+    "Xato",
+    "4",
+    "8/2"
+   ]
+  },
+  {
+   "q": "<code>int(9.8)</code> natijasi?",
+   "options": [
+    "9.8",
+    "9",
+    "Xato",
+    "10"
+   ]
+  },
+  {
+   "q": "<code>0.1 + 0.2 == 0.3</code> nima uchun <code>False</code>?",
+   "options": [
+    "<code>==</code> sonlar uchun ishlamaydi",
+    "Python'da xato bor",
+    "Kasr sonlar ikkilik tizimda taxminiy saqlanadi",
+    "0.3 — matn"
+   ]
+  },
+  {
+   "q": "<code>narx = 12,5</code> nima yaratadi?",
+   "options": [
+    "125 sonini",
+    "Ikki qiymatli juftlik <code>(12, 5)</code>",
+    "12.5 sonini",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>round(2.5)</code> natijasi?",
+   "options": [
+    "3",
+    "Xato",
+    "2.5",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>5 + 1.0</code> natijasining turi?",
+   "options": [
+    "str",
+    "complex",
+    "int",
+    "float"
+   ]
+  },
+  {
+   "q": "Python'da eng katta butun son qancha?",
+   "options": [
+    "2147483647",
+    "1 000 000",
+    "255",
+    "Cheklanmagan (xotira yetguncha)"
+   ]
+  }
+ ]
+}

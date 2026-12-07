@@ -1,0 +1,56 @@
+{
+ "id": "1.8",
+ "topic": 1,
+ "title": "script tegi haqida eslatma",
+ "html": "<div class=\"theory\">\n<p>Bitta <code>&lt;script&gt;</code> tegida <b>yoki</b> kod yoziladi, <b>yoki</b> fayl ulanadi. Ikkalasini birga qilib bo'lmaydi: <code>src</code> berilsa, teg ichidagi kod <b>e'tiborga olinmaydi</b>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Bu kod ishlamaydi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script.js\"</span><span class=\"k\">&gt;</span>\n  alert('text');      <span class=\"c\">&lt;!-- bu qator BAJARILMAYDI, chunki src berilgan --&gt;</span>\n<span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n\n<span class=\"c\">&lt;!-- To'g'risi: ikki alohida teg --&gt;</span>\n<span class=\"k\">&lt;script</span> <span class=\"t\">src</span>=<span class=\"s\">\"script.js\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;script</span><span class=\"k\">&gt;</span>\n  alert('text');\n<span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span></pre>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>&lt;script src=\"a.js\"&gt;alert(1)&lt;/script&gt;</code> yozilsa nima bo'ladi?",
+   "options": [
+    "Ikkalasi ham bajariladi",
+    "Sahifa ochilmaydi",
+    "Faqat alert bajariladi",
+    "Faqat a.js bajariladi, ichidagi alert e'tiborsiz qoladi"
+   ]
+  },
+  {
+   "q": "Bitta <code>&lt;script&gt;</code> tegida nima qilish mumkin?",
+   "options": [
+    "Faqat CSS yozish",
+    "Ham kod yozish, ham fayl ulash",
+    "Yoki kod yozish, yoki fayl ulash",
+    "Faqat fayl ulash"
+   ]
+  },
+  {
+   "q": "Ham fayl ulash, ham qo'shimcha kod yozish kerak bo'lsa nima qilinadi?",
+   "options": [
+    "Ikkita alohida <code>&lt;script&gt;</code> tegi ishlatiladi",
+    "Kod src dan keyin yoziladi",
+    "Bunday qilib bo'lmaydi",
+    "Kod <code>&lt;style&gt;</code> ga yoziladi"
+   ]
+  },
+  {
+   "q": "src atributi bor teg ichidagi kod qanday hisoblanadi?",
+   "options": [
+    "E'tiborga olinmaydi",
+    "Fayldan keyin bajariladi",
+    "Birinchi bajariladi",
+    "Xato sifatida konsolga chiqadi"
+   ]
+  },
+  {
+   "q": "Quyidagilardan qaysi biri to'g'ri?",
+   "options": [
+    "<code>&lt;script src=\"a.js\"&gt;&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</code>",
+    "<code>&lt;script src=\"a.js\"&gt;alert(1)&lt;/script&gt;</code>",
+    "<code>&lt;script&gt;src=\"a.js\"&lt;/script&gt;</code>",
+    "<code>&lt;script src=\"a.js\" alert(1)&gt;</code>"
+   ]
+  }
+ ],
+ "source_n": 7
+}

@@ -1,0 +1,74 @@
+{
+ "id": "114.1",
+ "topic": 114,
+ "title": "Formani o'qish",
+ "html": "<p>Forma elementlariga nomi bo'yicha oson yetish mumkin: <code>forma.elements.nom</code>. Har tur maydonning qiymati o'zgacha o'qiladi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;form name=\"anketa\"&gt;\n  &lt;input name=\"ism\" value=\"Ali\"&gt;\n  &lt;input name=\"yosh\" type=\"number\" value=\"20\"&gt;\n  &lt;input name=\"rozi\" type=\"checkbox\" checked&gt;\n  &lt;input type=\"radio\" name=\"daraja\" value=\"oson\"&gt;\n  &lt;input type=\"radio\" name=\"daraja\" value=\"qiyin\" checked&gt;\n  &lt;select name=\"shahar\"&gt;\n    &lt;option value=\"toshkent\"&gt;Toshkent&lt;/option&gt;\n    &lt;option value=\"buxoro\" selected&gt;Buxoro&lt;/option&gt;\n  &lt;/select&gt;\n  &lt;select name=\"tillar\" multiple&gt;\n    &lt;option selected&gt;js&lt;/option&gt;\n    &lt;option&gt;c&lt;/option&gt;\n    &lt;option selected&gt;python&lt;/option&gt;\n  &lt;/select&gt;\n&lt;/form&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> forma = <span class=\"t\">document</span>.forms.anketa;\n<span class=\"k\">const</span> el = forma.elements;\n\n<span class=\"t\">console</span>.log(el.ism.value, <span class=\"k\">typeof</span> el.yosh.value, el.yosh.valueAsNumber);\n<span class=\"t\">console</span>.log(el.rozi.checked, el.rozi.value);\n<span class=\"t\">console</span>.log(el.daraja.value, el.daraja.length);\n<span class=\"t\">console</span>.log(el.shahar.value, el.shahar.selectedIndex, el.shahar.options[1].text);\n<span class=\"t\">console</span>.log([...el.tillar.selectedOptions].map((o) =&gt; o.value));\n\nel.shahar.value = <span class=\"s\">\"toshkent\"</span>;\n<span class=\"t\">console</span>.log(el.shahar.options[el.shahar.selectedIndex].text);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> forma = <span class=\"t\">document</span>.forms.anketa;</code></td><td><code>name</code> i bor forma <code>document.forms</code> da turadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(el.ism.value, <span class=\"k\">typeof</span> el.yosh.value, el.yosh.valueAsNumber);</code></td><td><code>value</code> — doim <b>satr</b>. <code>type=\"number\"</code> uchun <code>valueAsNumber</code> son beradi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(el.rozi.checked, el.rozi.value);</code></td><td>Belgilash katagida savol \"belgilanganmi?\": <code>checked</code>. <code>value</code> esa o'zgarmas qiymat (\"on\") — chalkashtirmang.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(el.daraja.value, el.daraja.length);</code></td><td>Bir nomli radio tugmalar — to'plam; uning <code>value</code> si tanlanganini beradi.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(el.shahar.value, el.shahar.selectedIndex, el.shahar.options[1].text);</code></td><td><code>select</code> ning <code>value</code> si — tanlangan variantniki.</td></tr><tr><td>8</td><td><code><span class=\"t\">console</span>.log([...el.tillar.selectedOptions].map((o) =&gt; o.value));</code></td><td>Ko'p tanlovda <code>selectedOptions</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali string 20\ntrue on\nqiyin 2\nbuxoro 1 Buxoro\n[\"js\", \"python\"]\nToshkent</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;form name=\\&quot;anketa\\&quot;&gt;\\n  &lt;input name=\\&quot;ism\\&quot; value=\\&quot;Ali\\&quot;&gt;\\n  &lt;input name=\\&quot;yosh\\&quot; type=\\&quot;number\\&quot; value=\\&quot;20\\&quot;&gt;\\n  &lt;input name=\\&quot;rozi\\&quot; type=\\&quot;checkbox\\&quot; checked&gt;\\n  &lt;input type=\\&quot;radio\\&quot; name=\\&quot;daraja\\&quot; value=\\&quot;oson\\&quot;&gt;\\n  &lt;input type=\\&quot;radio\\&quot; name=\\&quot;daraja\\&quot; value=\\&quot;qiyin\\&quot; checked&gt;\\n  &lt;select name=\\&quot;shahar\\&quot;&gt;\\n    &lt;option value=\\&quot;toshkent\\&quot;&gt;Toshkent&lt;/option&gt;\\n    &lt;option value=\\&quot;buxoro\\&quot; selected&gt;Buxoro&lt;/option&gt;\\n  &lt;/select&gt;\\n  &lt;select name=\\&quot;tillar\\&quot; multiple&gt;\\n    &lt;option selected&gt;js&lt;/option&gt;\\n    &lt;option&gt;c&lt;/option&gt;\\n    &lt;option selected&gt;python&lt;/option&gt;\\n  &lt;/select&gt;\\n&lt;/form&gt;&quot;, &quot;js&quot;: &quot;const forma = document.forms.anketa;\\nconst el = forma.elements;\\n\\nconsole.log(el.ism.value, typeof el.yosh.value, el.yosh.valueAsNumber);\\nconsole.log(el.rozi.checked, el.rozi.value);\\nconsole.log(el.daraja.value, el.daraja.length);\\nconsole.log(el.shahar.value, el.shahar.selectedIndex, el.shahar.options[1].text);\\nconsole.log([...el.tillar.selectedOptions].map((o) =&gt; o.value));\\n\\nel.shahar.value = \\&quot;toshkent\\&quot;;\\nconsole.log(el.shahar.options[el.shahar.selectedIndex].text);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Hammasini birdan: FormData</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;form&gt;\n  &lt;input name=\"ism\" value=\"Vali\"&gt;\n  &lt;input name=\"teg\" value=\"js\"&gt;\n  &lt;input name=\"teg\" value=\"web\"&gt;\n  &lt;input type=\"checkbox\" name=\"rozi\"&gt;\n  &lt;input value=\"nomsiz\"&gt;\n  &lt;input name=\"ochiq\" value=\"x\" disabled&gt;\n&lt;/form&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> forma = <span class=\"t\">document</span>.forms[0];\n<span class=\"k\">const</span> d = <span class=\"k\">new</span> <span class=\"t\">FormData</span>(forma);\n\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.fromEntries(d));\n<span class=\"t\">console</span>.log(d.<span class=\"k\">get</span>(<span class=\"s\">\"teg\"</span>), d.getAll(<span class=\"s\">\"teg\"</span>));\n<span class=\"t\">console</span>.log(d.has(<span class=\"s\">\"rozi\"</span>), d.has(<span class=\"s\">\"nomsiz\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> d = <span class=\"k\">new</span> <span class=\"t\">FormData</span>(forma);</code></td><td>Formadagi <b>nomi bor</b> va yoqilgan maydonlarni yig'adi.</td></tr><tr><td>4</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.fromEntries(d));</code></td><td>Oddiy obyektga. Diqqat: bir nomli bir nechta qiymatdan faqat <b>oxirgisi</b> qoladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">console</span>.log(d.<span class=\"k\">get</span>(<span class=\"s\">\"teg\"</span>), d.getAll(<span class=\"s\">\"teg\"</span>));</code></td><td>Ko'p qiymatli uchun <code>getAll</code>.</td></tr><tr><td>6</td><td><code><span class=\"t\">console</span>.log(d.has(<span class=\"s\">\"rozi\"</span>), d.has(<span class=\"s\">\"nomsiz\"</span>));</code></td><td>Belgilanmagan katak <b>umuman yo'q</b>. Nomsiz maydon ham.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{ism: \"Vali\", teg: \"web\"}\njs [\"js\", \"web\"]\nfalse false</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;form&gt;\\n  &lt;input name=\\&quot;ism\\&quot; value=\\&quot;Vali\\&quot;&gt;\\n  &lt;input name=\\&quot;teg\\&quot; value=\\&quot;js\\&quot;&gt;\\n  &lt;input name=\\&quot;teg\\&quot; value=\\&quot;web\\&quot;&gt;\\n  &lt;input type=\\&quot;checkbox\\&quot; name=\\&quot;rozi\\&quot;&gt;\\n  &lt;input value=\\&quot;nomsiz\\&quot;&gt;\\n  &lt;input name=\\&quot;ochiq\\&quot; value=\\&quot;x\\&quot; disabled&gt;\\n&lt;/form&gt;&quot;, &quot;js&quot;: &quot;const forma = document.forms[0];\\nconst d = new FormData(forma);\\n\\nconsole.log(Object.fromEntries(d));\\nconsole.log(d.get(\\&quot;teg\\&quot;), d.getAll(\\&quot;teg\\&quot;));\\nconsole.log(d.has(\\&quot;rozi\\&quot;), d.has(\\&quot;nomsiz\\&quot;));&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Fokus</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;input type=\"email\"&gt;\n&lt;p&gt;&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> email = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"input\"</span>);\n<span class=\"k\">const</span> xato = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>);\n\nemail.addEventListener(<span class=\"s\">\"blur\"</span>, () =&gt; {\n  <span class=\"k\">const</span> yaroqli = email.value.includes(<span class=\"s\">\"@\"</span>);\n  email.classList.toggle(<span class=\"s\">\"xato\"</span>, !yaroqli);\n  xato.textContent = yaroqli ? <span class=\"s\">\"\"</span> : <span class=\"s\">\"Pochta manzilida @ bo'lishi kerak\"</span>;\n});\nemail.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; (xato.textContent = <span class=\"s\">\"\"</span>));\n\nemail.value = <span class=\"s\">\"ali\"</span>;\nemail.dispatchEvent(<span class=\"k\">new</span> FocusEvent(<span class=\"s\">\"blur\"</span>));\n<span class=\"t\">console</span>.log(xato.textContent, email.className);\nemail.dispatchEvent(<span class=\"k\">new</span> FocusEvent(<span class=\"s\">\"focus\"</span>));\nemail.value = <span class=\"s\">\"ali@uz\"</span>;\nemail.dispatchEvent(<span class=\"k\">new</span> FocusEvent(<span class=\"s\">\"blur\"</span>));\n<span class=\"t\">console</span>.log(xato.textContent === <span class=\"s\">\"\"</span>, email.className === <span class=\"s\">\"\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>email.addEventListener(<span class=\"s\">\"blur\"</span>, () =&gt; {</code></td><td><code>blur</code> — fokus ketdi: foydalanuvchi yozib bo'ldi, endi tekshirsa bo'ladi.</td></tr><tr><td>9</td><td><code>email.addEventListener(<span class=\"s\">\"focus\"</span>, () =&gt; (xato.textContent = <span class=\"s\">\"\"</span>));</code></td><td>Qaytib kelsa, xabarni yashiramiz — yozayotganda xalaqit bermasin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pochta manzilida @ bo'lishi kerak xato\ntrue true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input type=\\&quot;email\\&quot;&gt;\\n&lt;p&gt;&lt;/p&gt;&quot;, &quot;js&quot;: &quot;const email = document.querySelector(\\&quot;input\\&quot;);\\nconst xato = document.querySelector(\\&quot;p\\&quot;);\\n\\nemail.addEventListener(\\&quot;blur\\&quot;, () =&gt; {\\n  const yaroqli = email.value.includes(\\&quot;@\\&quot;);\\n  email.classList.toggle(\\&quot;xato\\&quot;, !yaroqli);\\n  xato.textContent = yaroqli ? \\&quot;\\&quot; : \\&quot;Pochta manzilida @ bo&#x27;lishi kerak\\&quot;;\\n});\\nemail.addEventListener(\\&quot;focus\\&quot;, () =&gt; (xato.textContent = \\&quot;\\&quot;));\\n\\nemail.value = \\&quot;ali\\&quot;;\\nemail.dispatchEvent(new FocusEvent(\\&quot;blur\\&quot;));\\nconsole.log(xato.textContent, email.className);\\nemail.dispatchEvent(new FocusEvent(\\&quot;focus\\&quot;));\\nemail.value = \\&quot;ali@uz\\&quot;;\\nemail.dispatchEvent(new FocusEvent(\\&quot;blur\\&quot;));\\nconsole.log(xato.textContent === \\&quot;\\&quot;, email.className === \\&quot;\\&quot;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>&lt;div&gt;</code> fokus olmaydi. <code>tabindex=\"0\"</code> bersangiz — Tab bilan yetib borsa bo'ladi; <code>tabindex=\"-1\"</code> — faqat <code>el.focus()</code> bilan. Lekin avval o'ylang: oddiy <code>&lt;button&gt;</code> yetmaydimi?</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>forma.elements.nom</code>; <code>value</code> doim satr, son uchun <code>valueAsNumber</code>.</li><li>Katak — <code>checked</code>, ko'p tanlov — <code>selectedOptions</code>.</li><li><code>FormData</code> — hammasini birdan; <code>getAll</code>.</li><li><code>blur</code> da tekshirish, <code>focus</code> da xabarni yashirish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Katak belgilanganini bildiruvchi xossa?"
+  },
+  {
+   "q": "Forma maydonlarini yig'uvchi klass?"
+  },
+  {
+   "q": "Ko'p qiymatli maydonni olish: <code>d.____(\"teg\")</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>input type=number</code> ning <code>value</code> turi?",
+   "options": [
+    "string",
+    "bigint",
+    "number",
+    "object"
+   ]
+  },
+  {
+   "q": "Belgilanmagan katak FormData'da?",
+   "options": [
+    "off",
+    "Yo'q",
+    "false",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>disabled</code> maydon FormData'da?",
+   "options": [
+    "Bor",
+    "Xato",
+    "Yo'q",
+    "Bo'sh"
+   ]
+  },
+  {
+   "q": "<code>Object.fromEntries(FormData)</code> kamchiligi?",
+   "options": [
+    "Tartib yo'q",
+    "Sekin",
+    "Takror nomdan oxirgisi qoladi",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Fokus ketganda?",
+   "options": [
+    "focus",
+    "blur",
+    "leave",
+    "change"
+   ]
+  },
+  {
+   "q": "<code>tabindex=\"-1\"</code>?",
+   "options": [
+    "Faqat kod bilan fokus",
+    "Tab bilan",
+    "Fokus yo'q",
+    "Birinchi"
+   ]
+  }
+ ]
+}

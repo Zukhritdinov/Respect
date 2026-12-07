@@ -1,0 +1,56 @@
+{
+ "id": "12.7",
+ "topic": 12,
+ "title": "Nozik joy: global o'zgaruvchi",
+ "html": "<div class=\"theory\"><p>Hisoblagich o'zgaruvchisi <b>global</b> bo'lsa, barcha hisoblagichlar uni <b>bo'lishadi</b> — ular mustaqil bo'lmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Umumiy o'zgaruvchi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> count = <span class=\"n\">0</span>;          <span class=\"c\">// global</span>\n<span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() {\n    <span class=\"k\">return</span> ++count;\n  };\n}\n<span class=\"k\">let</span> c1 = makeCounter();\n<span class=\"k\">let</span> c2 = makeCounter();\nconsole.log(c1(), c1(), c2());   <span class=\"c\">// 1 2 3 — umumiy!</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let count = 0;          // global\\nfunction makeCounter() {\\n  return function() {\\n    return ++count;\\n  };\\n}\\nlet c1 = makeCounter();\\nlet c2 = makeCounter();\\nconsole.log(c1(), c1(), c2());   // 1 2 3 — umumiy!&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">return</span> () =&gt; ++count;\n}\n<span class=\"k\">let</span> a = makeCounter();\n<span class=\"k\">let</span> b = makeCounter();\na(); a();\nconsole.log(b());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let count = 0;\\nfunction makeCounter() {\\n  return () =&gt; ++count;\\n}\\nlet a = makeCounter();\\nlet b = makeCounter();\\na(); a();\\nconsole.log(b());&quot;}\"></div>\n</div>\n<div class=\"note\"><code>3</code> — ikkalasi bitta global count'ni oshiradi.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Hisoblagich o'zgaruvchisi global bo'lsa?",
+   "options": [
+    "Har biri mustaqil",
+    "Hisoblamaydi",
+    "Barcha hisoblagichlar uni bo'lishadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Global count bilan <code>c1(), c1(), c2()</code>?",
+   "options": [
+    "1, 2, 3",
+    "1, 2, 1",
+    "1, 1, 1",
+    "3, 2, 1"
+   ]
+  },
+  {
+   "q": "<code>let count = 0; function mk() { return () =&gt; ++count; } let a = mk(), b = mk(); a(); a(); b();</code> — b() natijasi?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "q": "Mustaqil hisoblagichlar uchun count qayerda bo'lishi kerak?",
+   "options": [
+    "Parametrda",
+    "makeCounter ichida (ichki funksiyadan tashqarida)",
+    "Ichki funksiya ichida",
+    "Global"
+   ]
+  },
+  {
+   "q": "Global hisoblagichning yana bir xavfi?",
+   "options": [
+    "Xavfi yo'q",
+    "Boshqa kod uni tasodifan o'zgartirishi mumkin",
+    "Faqat bir marta ishlaydi",
+    "Sekin ishlaydi"
+   ]
+  }
+ ],
+ "source_n": 264
+}

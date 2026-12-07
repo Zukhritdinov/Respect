@@ -1,0 +1,62 @@
+{
+ "id": "1.8",
+ "topic": 1,
+ "title": "Annotated: tipga qo'shimcha ma'lumot",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Shisha idish (tip) ustiga \"Muzlatgichda saqlang\" yorlig'i. Idish baribir shisha, yorliq esa <b>kimgadir</b> ko'rsatma. Uni o'qiydigan odam bo'lmasa, foydasi yo'q.</div>\n<p><code>Annotated[tip, ...]</code> — birinchisi haqiqiy tip, qolganlari qo'shimcha ma'lumot (metadata). Python'ning o'zi metadata'ga qaramaydi; uni o'qiydigan kutubxona kerak:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, get_type_hints\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> Field, ValidationError, validate_call\n\n\n<span class=\"k\">def</span> oddiy(yosh: Annotated[<span class=\"t\">int</span>, <span class=\"s\">\"0 dan katta\"</span>]) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> yosh\n\n\n@validate_call\n<span class=\"k\">def</span> tekshiruvli(yosh: Annotated[<span class=\"t\">int</span>, Field(gt=0)]) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> yosh\n\n\n<span class=\"t\">print</span>(get_type_hints(oddiy), get_type_hints(oddiy, include_extras=<span class=\"k\">True</span>)[<span class=\"s\">\"yosh\"</span>].__metadata__)\n<span class=\"t\">print</span>(oddiy(-5), tekshiruvli(<span class=\"s\">\"20\"</span>))\n<span class=\"k\">try</span>:\n    tekshiruvli(-5)\n<span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(e.errors()[0][<span class=\"s\">\"msg\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">def</span> oddiy(yosh: Annotated[<span class=\"t\">int</span>, <span class=\"s\">\"0 dan katta\"</span>]) -&gt; <span class=\"t\">int</span>:</code></td><td>Matn — oddiy yorliq, uni hech kim o'qimaydi. −5 bemalol o'tdi.</td></tr><tr><td>10</td><td><code>@validate_call</code></td><td><code>validate_call</code> — Pydantic'ga \"bu funksiyani chaqirganda tekshir\" deydi.</td></tr><tr><td>11</td><td><code><span class=\"k\">def</span> tekshiruvli(yosh: Annotated[<span class=\"t\">int</span>, Field(gt=0)]) -&gt; <span class=\"t\">int</span>:</code></td><td><code>Field(gt=0)</code> — Pydantic <b>tushunadigan</b> metadata: 0 dan katta.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>(get_type_hints(oddiy), get_type_hints(oddiy, include_extras=<span class=\"k\">True</span>)[<span class=\"s\">\"yosh\"</span>].__metadata__)</code></td><td>Metadata alohida saqlanadi; tipning o'zi baribir <code>int</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'yosh': &lt;class 'int'&gt;, 'return': &lt;class 'int'&gt;} ('0 dan katta',)\n-5 20\nInput should be greater than 0</pre></details>\n<p>FastAPI'da ham aynan shunday, faqat metadata o'rnida <code>Query</code>, <code>Path</code>, <code>Depends</code> kabi narsalar bo'ladi. Eng qulayi — bir marta yozib, <b>nom berish</b>:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nSahifa = Annotated[<span class=\"t\">int</span>, Query(ge=1, le=100)]\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(sahifa: Sahifa = 1):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sahifa\"</span>: sahifa}\n\n\n@app.get(<span class=\"s\">\"/mualliflar\"</span>)\n<span class=\"k\">def</span> mualliflar(sahifa: Sahifa = 1):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sahifa\"</span>: sahifa}\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/kitoblar\"</span>, <span class=\"s\">\"/kitoblar?sahifa=3\"</span>, <span class=\"s\">\"/mualliflar?sahifa=0\"</span>]:\n    r = mijoz.get(yol)\n    <span class=\"t\">print</span>(yol, r.status_code, r.json().get(<span class=\"s\">\"sahifa\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>Sahifa = Annotated[<span class=\"t\">int</span>, Query(ge=1, le=100)]</code></td><td>Qoida bir joyda: \"butun son, manzildan olinadi, 1 dan 100 gacha\".</td></tr><tr><td>11</td><td><code><span class=\"k\">def</span> kitoblar(sahifa: Sahifa = 1):</code></td><td>Ikki endpoint'da qayta ishlatamiz. Standart qiymat oddiy <code>= 1</code> bilan (7-mavzuda batafsil).</td></tr><tr><td>23</td><td><code><span class=\"t\">print</span>(yol, r.status_code, r.json().get(<span class=\"s\">\"sahifa\"</span>))</code></td><td>0 qoidani buzdi — FastAPI 422 qaytardi. Biz birorta <code>if</code> yozmadik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/kitoblar 200 1\n/kitoblar?sahifa=3 200 3\n/mualliflar?sahifa=0 422 None</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.8\"><div class=\"card\"><b>🧪 Simulyator — Annotated ichida nima?</b> Yozuv: <select id=\"ty5_a\" onchange=\"tpE()\"><option value=\"0\">Annotated[str, \"this is just metadata\"]</option><option value=\"1\">Annotated[int, Query(gt=0)]</option><option value=\"2\">Annotated[str, Query(max_length=50), \"izoh\"]</option></select>\n<pre id=\"ty5_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Annotated[tip, metadata]</code> — tip o'sha-o'sha, metadata qo'shimcha.</li><li>Metadata'ni tushunadigan kutubxona kerak: Pydantic, FastAPI.</li><li>Nom berib qayta ishlating: <code>Sahifa = Annotated[...]</code>.</li><li>Keyingi dars: FastAPI bularning hammasini qanday ishlatadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>Annotated</code> qaysi moduldan import qilinadi?"
+  },
+  {
+   "q": "<code>Annotated[int, Query(ge=1)]</code> da haqiqiy tip?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Annotated</code> dagi birinchi element?",
+   "options": [
+    "Nom",
+    "Standart qiymat",
+    "Haqiqiy tip",
+    "Izoh"
+   ]
+  },
+  {
+   "q": "Python metadata'ni tekshiradimi?",
+   "options": [
+    "Faqat matnni",
+    "Yo'q",
+    "Faqat sonlarni",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>Field(gt=0)</code> ma'nosi?",
+   "options": [
+    "0 ga teng",
+    "0 dan kichik",
+    "0 dan katta",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>Sahifa = Annotated[...]</code> foydasi?",
+   "options": [
+    "Tezlik",
+    "Bir joyda yozib, ko'p joyda ishlatish",
+    "Rang",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>Annotated[int, \"yorliq\"]</code> −5 ni rad etadimi?",
+   "options": [
+    "Xato",
+    "Ba'zan",
+    "Ha",
+    "Yo'q"
+   ]
+  }
+ ]
+}

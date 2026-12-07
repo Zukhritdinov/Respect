@@ -1,0 +1,56 @@
+{
+ "id": "31.6",
+ "topic": 31,
+ "title": "Obyektlar massividan jadval",
+ "html": "<div class=\"theory\"><p>Obyektlar massivi — jadvalning tabiiy ko'rinishi: har bir obyekt — qator, xususiyatlari — ustunlar.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Xodimlar jadvali</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span> <span class=\"t\">id</span>=<span class=\"s\">\"table\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td, th</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">30</span>, salary: <span class=\"n\">400</span>},\n  {name: <span class=\"s\">'Vali'</span>, age: <span class=\"n\">26</span>, salary: <span class=\"n\">500</span>},\n  {name: <span class=\"s\">'Gani'</span>, age: <span class=\"n\">32</span>, salary: <span class=\"n\">600</span>},\n];\n<span class=\"k\">let</span> table = document.querySelector(<span class=\"s\">'#table'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">of</span> [<span class=\"s\">'name'</span>, <span class=\"s\">'age'</span>, <span class=\"s\">'salary'</span>]) {\n    <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n    td.textContent = emp[key];\n    tr.appendChild(td);\n  }\n  table.appendChild(tr);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table id=\\&quot;table\\&quot;&gt;&lt;/table&gt;&quot;, &quot;css&quot;: &quot;td, th { border: 1px solid #999; padding: 3px 8px; }&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;Ali&#x27;, age: 30, salary: 400},\\n  {name: &#x27;Vali&#x27;, age: 26, salary: 500},\\n  {name: &#x27;Gani&#x27;, age: 32, salary: 600},\\n];\\nlet table = document.querySelector(&#x27;#table&#x27;);\\nfor (let emp of employees) {\\n  let tr = document.createElement(&#x27;tr&#x27;);\\n  for (let key of [&#x27;name&#x27;, &#x27;age&#x27;, &#x27;salary&#x27;]) {\\n    let td = document.createElement(&#x27;td&#x27;);\\n    td.textContent = emp[key];\\n    tr.appendChild(td);\\n  }\\n  table.appendChild(tr);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Xodimlar jadvalini sarlavha qatori (<code>th</code>) bilan chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span> <span class=\"t\">id</span>=<span class=\"s\">\"table\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td, th</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">30</span>, salary: <span class=\"n\">400</span>},\n  {name: <span class=\"s\">'Vali'</span>, age: <span class=\"n\">26</span>, salary: <span class=\"n\">500</span>},\n  {name: <span class=\"s\">'Gani'</span>, age: <span class=\"n\">32</span>, salary: <span class=\"n\">600</span>},\n];\n<span class=\"k\">let</span> table = document.querySelector(<span class=\"s\">'#table'</span>);\ntable.insertAdjacentHTML(<span class=\"s\">'beforeEnd'</span>, <span class=\"s\">'&lt;tr&gt;&lt;th&gt;Ism&lt;/th&gt;&lt;th&gt;Yosh&lt;/th&gt;&lt;th&gt;Maosh&lt;/th&gt;&lt;/tr&gt;'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">of</span> [<span class=\"s\">'name'</span>, <span class=\"s\">'age'</span>, <span class=\"s\">'salary'</span>]) {\n    <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n    td.textContent = emp[key];\n    tr.appendChild(td);\n  }\n  table.appendChild(tr);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table id=\\&quot;table\\&quot;&gt;&lt;/table&gt;&quot;, &quot;css&quot;: &quot;td, th { border: 1px solid #999; padding: 3px 8px; }&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;Ali&#x27;, age: 30, salary: 400},\\n  {name: &#x27;Vali&#x27;, age: 26, salary: 500},\\n  {name: &#x27;Gani&#x27;, age: 32, salary: 600},\\n];\\nlet table = document.querySelector(&#x27;#table&#x27;);\\ntable.insertAdjacentHTML(&#x27;beforeEnd&#x27;, &#x27;&lt;tr&gt;&lt;th&gt;Ism&lt;/th&gt;&lt;th&gt;Yosh&lt;/th&gt;&lt;th&gt;Maosh&lt;/th&gt;&lt;/tr&gt;&#x27;);\\nfor (let emp of employees) {\\n  let tr = document.createElement(&#x27;tr&#x27;);\\n  for (let key of [&#x27;name&#x27;, &#x27;age&#x27;, &#x27;salary&#x27;]) {\\n    let td = document.createElement(&#x27;td&#x27;);\\n    td.textContent = emp[key];\\n    tr.appendChild(td);\\n  }\\n  table.appendChild(tr);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Yosh katakchasi bosilganda 1 ga, maosh katakchasi bosilganda 10% ga oshsin.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span> <span class=\"t\">id</span>=<span class=\"s\">\"table\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; <span class=\"t\">cursor</span>: pointer; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> employees = [\n  {name: <span class=\"s\">'Ali'</span>, age: <span class=\"n\">30</span>, salary: <span class=\"n\">400</span>},\n  {name: <span class=\"s\">'Vali'</span>, age: <span class=\"n\">26</span>, salary: <span class=\"n\">500</span>},\n  {name: <span class=\"s\">'Gani'</span>, age: <span class=\"n\">32</span>, salary: <span class=\"n\">600</span>},\n];\n<span class=\"k\">let</span> table = document.querySelector(<span class=\"s\">'#table'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> emp <span class=\"k\">of</span> employees) {\n  <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">of</span> [<span class=\"s\">'name'</span>, <span class=\"s\">'age'</span>, <span class=\"s\">'salary'</span>]) {\n    <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n    td.textContent = emp[key];\n    <span class=\"k\">if</span> (key === <span class=\"s\">'age'</span>) {\n      td.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() { <span class=\"k\">this</span>.textContent = Number(<span class=\"k\">this</span>.textContent) + <span class=\"n\">1</span>; });\n    } <span class=\"k\">else</span> <span class=\"k\">if</span> (key === <span class=\"s\">'salary'</span>) {\n      td.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() { <span class=\"k\">this</span>.textContent = Math.round(<span class=\"k\">this</span>.textContent * <span class=\"n\">1.1</span>); });\n    }\n    tr.appendChild(td);\n  }\n  table.appendChild(tr);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table id=\\&quot;table\\&quot;&gt;&lt;/table&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 3px 8px; cursor: pointer; }&quot;, &quot;js&quot;: &quot;let employees = [\\n  {name: &#x27;Ali&#x27;, age: 30, salary: 400},\\n  {name: &#x27;Vali&#x27;, age: 26, salary: 500},\\n  {name: &#x27;Gani&#x27;, age: 32, salary: 600},\\n];\\nlet table = document.querySelector(&#x27;#table&#x27;);\\nfor (let emp of employees) {\\n  let tr = document.createElement(&#x27;tr&#x27;);\\n  for (let key of [&#x27;name&#x27;, &#x27;age&#x27;, &#x27;salary&#x27;]) {\\n    let td = document.createElement(&#x27;td&#x27;);\\n    td.textContent = emp[key];\\n    if (key === &#x27;age&#x27;) {\\n      td.addEventListener(&#x27;click&#x27;, function() { this.textContent = Number(this.textContent) + 1; });\\n    } else if (key === &#x27;salary&#x27;) {\\n      td.addEventListener(&#x27;click&#x27;, function() { this.textContent = Math.round(this.textContent * 1.1); });\\n    }\\n    tr.appendChild(td);\\n  }\\n  table.appendChild(tr);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Obyektlar massividan jadvalda har bir obyekt?",
+   "options": [
+    "Sarlavha",
+    "Ustun",
+    "Qator",
+    "Katakcha"
+   ]
+  },
+  {
+   "q": "Obyekt xususiyatlari?",
+   "options": [
+    "Qatorlar",
+    "Sarlavha",
+    "Ustunlar (katakchalar)",
+    "Jadvallar"
+   ]
+  },
+  {
+   "q": "<code>{name, age, salary}</code> obyektidan qatorda nechta td?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ]
+  },
+  {
+   "q": "3 ta xodim bo'lsa nechta qator?",
+   "options": [
+    "9",
+    "1",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>emp.name</code> emp = {name:'Ali'} da?",
+   "options": [
+    "undefined",
+    "<code>'Ali'</code>",
+    "<code>'name'</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 471
+}

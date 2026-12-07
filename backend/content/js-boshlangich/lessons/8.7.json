@@ -1,0 +1,56 @@
+{
+ "id": "8.7",
+ "topic": 8,
+ "title": "Funksiyalarni ketma-ket chaqirish",
+ "html": "<div class=\"theory\"><p>Bir funksiya natijasini boshqasiga argument qilib berish mumkin: <code>f(g(x))</code>. Avval ichkisi hisoblanadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ichma-ich chaqiruv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> square(num) { <span class=\"k\">return</span> num ** <span class=\"n\">2</span>; }\n<span class=\"k\">function</span> cube(num)   { <span class=\"k\">return</span> num ** <span class=\"n\">3</span>; }\n\nconsole.log(square(cube(<span class=\"n\">2</span>)));   <span class=\"c\">// cube(2)=8, square(8)=64</span>\nconsole.log(cube(square(<span class=\"n\">2</span>)));   <span class=\"c\">// square(2)=4, cube(4)=64</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function square(num) { return num ** 2; }\\nfunction cube(num)   { return num ** 3; }\\n\\nconsole.log(square(cube(2)));   // cube(2)=8, square(8)=64\\nconsole.log(cube(square(2)));   // square(2)=4, cube(4)=64&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>double</code> (2 ga ko'paytiradi) va <code>inc</code> (1 qo'shadi) funksiyalarini yozib, <code>double(inc(5))</code> ni hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> double(n) { <span class=\"k\">return</span> n * <span class=\"n\">2</span>; }\n<span class=\"k\">function</span> inc(n)    { <span class=\"k\">return</span> n + <span class=\"n\">1</span>; }\nconsole.log(double(inc(<span class=\"n\">5</span>)));   <span class=\"c\">// 12</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function double(n) { return n * 2; }\\nfunction inc(n)    { return n + 1; }\\nconsole.log(double(inc(5)));   // 12&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>f(g(x))</code> da qaysi funksiya avval hisoblanadi?",
+   "options": [
+    "Bir vaqtda",
+    "<code>g</code>",
+    "Tasodifiy",
+    "<code>f</code>"
+   ]
+  },
+  {
+   "q": "<code>square(cube(2))</code>?",
+   "options": [
+    "32",
+    "64",
+    "16",
+    "8"
+   ]
+  },
+  {
+   "q": "<code>double(inc(5))</code> (double ×2, inc +1)?",
+   "options": [
+    "12",
+    "7",
+    "10",
+    "11"
+   ]
+  },
+  {
+   "q": "<code>inc(double(5))</code>?",
+   "options": [
+    "10",
+    "12",
+    "6",
+    "11"
+   ]
+  },
+  {
+   "q": "Ichki funksiya <code>return</code> qilmasa, tashqisiga nima uzatiladi?",
+   "options": [
+    "Hech narsa, xato",
+    "<code>undefined</code>",
+    "0",
+    "Ichki funksiyaning o'zi"
+   ]
+  }
+ ],
+ "source_n": 207
+}

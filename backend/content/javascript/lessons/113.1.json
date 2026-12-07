@@ -1,0 +1,65 @@
+{
+ "id": "113.1",
+ "topic": 113,
+ "title": "Klaviatura",
+ "html": "<p>Tugma bosilganda <code>keydown</code>, qo'yib yuborilganda <code>keyup</code>. Ikki muhim xossa bor: <code>key</code> — <b>qaysi belgi</b> (til va Shift'ga bog'liq), <code>code</code> — <b>qaysi tugma</b> (joyi, tilga bog'liq emas).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"keydown\"</span>, (e) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"key:\"</span>, e.key, <span class=\"s\">\"| code:\"</span>, e.code, e.repeat ? <span class=\"s\">\"| takror\"</span> : <span class=\"s\">\"\"</span>);\n});\n\n<span class=\"k\">function</span> bos(sozlama) {\n  <span class=\"t\">document</span>.dispatchEvent(<span class=\"k\">new</span> KeyboardEvent(<span class=\"s\">\"keydown\"</span>, sozlama));\n}\nbos({ key: <span class=\"s\">\"z\"</span>, code: <span class=\"s\">\"KeyZ\"</span> });\nbos({ key: <span class=\"s\">\"Z\"</span>, code: <span class=\"s\">\"KeyZ\"</span>, shiftKey: <span class=\"k\">true</span> });\nbos({ key: <span class=\"s\">\"я\"</span>, code: <span class=\"s\">\"KeyZ\"</span> });\nbos({ key: <span class=\"s\">\"ArrowLeft\"</span>, code: <span class=\"s\">\"ArrowLeft\"</span>, repeat: <span class=\"k\">true</span> });</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"key:\"</span>, e.key, <span class=\"s\">\"| code:\"</span>, e.code, e.repeat ? <span class=\"s\">\"| takror\"</span> : <span class=\"s\">\"\"</span>);</code></td><td><code>repeat</code> — tugma bosib turilgani uchun qayta-qayta kelyaptimi.</td></tr><tr><td>9</td><td><code>bos({ key: <span class=\"s\">\"Z\"</span>, code: <span class=\"s\">\"KeyZ\"</span>, shiftKey: <span class=\"k\">true</span> });</code></td><td>Shift bilan <code>key</code> o'zgardi, <code>code</code> — yo'q.</td></tr><tr><td>10</td><td><code>bos({ key: <span class=\"s\">\"я\"</span>, code: <span class=\"s\">\"KeyZ\"</span> });</code></td><td>Rus klaviaturasida o'sha tugma: <code>key</code> \"я\", <code>code</code> baribir \"KeyZ\". Shuning uchun tezkor tugmada <code>code</code> qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">key: z | code: KeyZ \nkey: Z | code: KeyZ \nkey: я | code: KeyZ \nkey: ArrowLeft | code: ArrowLeft | takror</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.addEventListener(\\&quot;keydown\\&quot;, (e) =&gt; {\\n  console.log(\\&quot;key:\\&quot;, e.key, \\&quot;| code:\\&quot;, e.code, e.repeat ? \\&quot;| takror\\&quot; : \\&quot;\\&quot;);\\n});\\n\\nfunction bos(sozlama) {\\n  document.dispatchEvent(new KeyboardEvent(\\&quot;keydown\\&quot;, sozlama));\\n}\\nbos({ key: \\&quot;z\\&quot;, code: \\&quot;KeyZ\\&quot; });\\nbos({ key: \\&quot;Z\\&quot;, code: \\&quot;KeyZ\\&quot;, shiftKey: true });\\nbos({ key: \\&quot;я\\&quot;, code: \\&quot;KeyZ\\&quot; });\\nbos({ key: \\&quot;ArrowLeft\\&quot;, code: \\&quot;ArrowLeft\\&quot;, repeat: true });&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Tezkor tugma</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;input&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> tezkor(tugmalar, amal) {\n  <span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"keydown\"</span>, (e) =&gt; {\n    <span class=\"k\">const</span> bosilgan = [(e.ctrlKey || e.metaKey) &amp;&amp; <span class=\"s\">\"Ctrl\"</span>, e.shiftKey &amp;&amp; <span class=\"s\">\"Shift\"</span>, e.code].filter(<span class=\"t\">Boolean</span>).join(<span class=\"s\">\"+\"</span>);\n    <span class=\"k\">if</span> (bosilgan !== tugmalar) <span class=\"k\">return</span>;\n    <span class=\"k\">if</span> (e.target.closest?.(<span class=\"s\">\"input, textarea\"</span>) &amp;&amp; !tugmalar.startsWith(<span class=\"s\">\"Ctrl\"</span>)) <span class=\"k\">return</span>;\n    e.preventDefault();\n    amal();\n  });\n}\ntezkor(<span class=\"s\">\"Ctrl+KeyS\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"saqlandi\"</span>));\ntezkor(<span class=\"s\">\"Slash\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"qidiruv\"</span>));\n\n<span class=\"k\">const</span> maydon = <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"input\"</span>);\n<span class=\"k\">const</span> h = (el, s) =&gt; el.dispatchEvent(<span class=\"k\">new</span> KeyboardEvent(<span class=\"s\">\"keydown\"</span>, { bubbles: <span class=\"k\">true</span>, cancelable: <span class=\"k\">true</span>, ...s }));\nh(<span class=\"t\">document</span>.body, { code: <span class=\"s\">\"KeyS\"</span>, ctrlKey: <span class=\"k\">true</span> });\nh(<span class=\"t\">document</span>.body, { code: <span class=\"s\">\"KeyS\"</span>, metaKey: <span class=\"k\">true</span> });\nh(<span class=\"t\">document</span>.body, { code: <span class=\"s\">\"Slash\"</span> });\nh(maydon, { code: <span class=\"s\">\"Slash\"</span> });</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> bosilgan = [(e.ctrlKey || e.metaKey) &amp;&amp; <span class=\"s\">\"Ctrl\"</span>, e.shiftKey &amp;&amp; <span class=\"s\">\"Shift\"</span>, e.code].filter(<span class=\"t\">Boolean</span>).join(<span class=\"s\">\"+\"</span>);</code></td><td>Bosilgan birikmani bitta satrga yig'amiz. <code>metaKey</code> — Mac'dagi Cmd, uni ham Ctrl deb hisoblaymiz.</td></tr><tr><td>5</td><td><code><span class=\"k\">if</span> (e.target.closest?.(<span class=\"s\">\"input, textarea\"</span>) &amp;&amp; !tugmalar.startsWith(<span class=\"s\">\"Ctrl\"</span>)) <span class=\"k\">return</span>;</code></td><td>Maydonga <code>/</code> yozilayotgan bo'lsa, qidiruvni <b>ochmaymiz</b> — foydalanuvchi yozyapti.</td></tr><tr><td>6</td><td><code>e.preventDefault();</code></td><td>Brauzerning o'z \"Sahifani saqlash\" oynasi ochilmaydi.</td></tr><tr><td>18</td><td><code>h(maydon, { code: <span class=\"s\">\"Slash\"</span> });</code></td><td>Maydon ichida <code>/</code> — hech narsa bo'lmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">saqlandi\nsaqlandi\nqidiruv</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input&gt;&quot;, &quot;js&quot;: &quot;function tezkor(tugmalar, amal) {\\n  document.addEventListener(\\&quot;keydown\\&quot;, (e) =&gt; {\\n    const bosilgan = [(e.ctrlKey || e.metaKey) &amp;&amp; \\&quot;Ctrl\\&quot;, e.shiftKey &amp;&amp; \\&quot;Shift\\&quot;, e.code].filter(Boolean).join(\\&quot;+\\&quot;);\\n    if (bosilgan !== tugmalar) return;\\n    if (e.target.closest?.(\\&quot;input, textarea\\&quot;) &amp;&amp; !tugmalar.startsWith(\\&quot;Ctrl\\&quot;)) return;\\n    e.preventDefault();\\n    amal();\\n  });\\n}\\ntezkor(\\&quot;Ctrl+KeyS\\&quot;, () =&gt; console.log(\\&quot;saqlandi\\&quot;));\\ntezkor(\\&quot;Slash\\&quot;, () =&gt; console.log(\\&quot;qidiruv\\&quot;));\\n\\nconst maydon = document.querySelector(\\&quot;input\\&quot;);\\nconst h = (el, s) =&gt; el.dispatchEvent(new KeyboardEvent(\\&quot;keydown\\&quot;, { bubbles: true, cancelable: true, ...s }));\\nh(document.body, { code: \\&quot;KeyS\\&quot;, ctrlKey: true });\\nh(document.body, { code: \\&quot;KeyS\\&quot;, metaKey: true });\\nh(document.body, { code: \\&quot;Slash\\&quot; });\\nh(maydon, { code: \\&quot;Slash\\&quot; });&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Maydonga nima yozilganini bilish uchun <code>keydown</code> emas, <code>input</code> hodisasini ishlating (114): matn sichqoncha bilan qo'yilishi (paste), ovoz bilan aytilishi yoki avtomatik to'ldirilishi mumkin — bunda tugma bosilmaydi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>keydown</code>/<code>keyup</code>; <code>key</code> — belgi, <code>code</code> — tugma joyi.</li><li>Tezkor tugmada <code>ctrlKey || metaKey</code>, maydon ichini tekshiring.</li><li><code>preventDefault</code> — brauzer harakatini bekor qilish.</li><li>Matn o'zgarishi uchun <code>input</code> hodisasi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Tugma bosilganda chiqadigan hodisa?"
+  },
+  {
+   "q": "Tugmaning tilga bog'liq bo'lmagan nomi qaysi xossada?"
+  },
+  {
+   "q": "Bosib turilganda qayta kelishini bildiruvchi xossa?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rus tilida Z tugmasi <code>code</code>?",
+   "options": [
+    "z",
+    "KeyZ",
+    "я",
+    "KeyЯ"
+   ]
+  },
+  {
+   "q": "<code>key</code> nimaga bog'liq?",
+   "options": [
+    "Hech nimaga",
+    "Til va Shift'ga",
+    "Vaqtga",
+    "Ekranga"
+   ]
+  },
+  {
+   "q": "Maydon o'zgarishini kuzatish?",
+   "options": [
+    "input",
+    "keyup",
+    "keydown",
+    "keypress"
+   ]
+  },
+  {
+   "q": "Mac Cmd?",
+   "options": [
+    "cmdKey",
+    "altKey",
+    "ctrlKey",
+    "metaKey"
+   ]
+  },
+  {
+   "q": "Maydonda yozayotganda tezkor tugma?",
+   "options": [
+    "Farqi yo'q",
+    "Xato",
+    "Ishlamasligi kerak",
+    "Doim ishlasin"
+   ]
+  }
+ ]
+}

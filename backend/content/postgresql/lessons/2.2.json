@@ -1,0 +1,77 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "AND, OR, NOT va qavslar",
+ "html": "<p>Bir nechta shartni mantiqiy operatorlar bilan bog'laymiz:</p>\n<table><thead><tr><th>Operator</th><th>Natija rost bo'ladi, agar…</th></tr></thead><tbody><tr><td><code>A AND B</code></td><td>ikkala shart ham rost bo'lsa</td></tr><tr><td><code>A OR B</code></td><td>kamida bittasi rost bo'lsa</td></tr><tr><td><code>NOT A</code></td><td>A yolg'on bo'lsa</td></tr></tbody></table>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, familiya, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> jins = <span class=\"s\">'A'</span> <span class=\"k\">AND</span> shahar = <span class=\"s\">'Toshkent'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> jins = <span class=\"s\">'A'</span> <span class=\"k\">AND</span> shahar = <span class=\"s\">'Toshkent'</span>;</code></td><td>Ikkala shart bir vaqtda: qiz bola <b>va</b> Toshkentdan. Birortasi bajarilmasa, qator tushib qoladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>familiya</th><th>shahar</th></tr></thead><tbody><tr><td>Gulnora</td><td>Aliyeva</td><td>Toshkent</td></tr><tr><td>Nilufar</td><td>Hamidova</td><td>Toshkent</td></tr><tr><td>Yulduz</td><td>Karimova</td><td>Toshkent</td></tr><tr><td>Feruza</td><td>Saidova</td><td>Toshkent</td></tr><tr><td>Robiya</td><td>Hamidova</td><td>Toshkent</td></tr><tr><td>Nigora</td><td>Toshmatova</td><td>Toshkent</td></tr><tr><td>Mohira</td><td>Rahimova</td><td>Toshkent</td></tr><tr><td>Sabina</td><td>Nazarova</td><td>Toshkent</td></tr></tbody></table><p class=\"muted small\">8 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, familiya, shahar\nFROM oquvchilar\nWHERE jins = &#x27;A&#x27; AND shahar = &#x27;Toshkent&#x27;;\"></div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Buxoro'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Namangan'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Buxoro'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Namangan'</span>;</code></td><td>Kamida bittasi: Buxorodan <b>yoki</b> Namangandan bo'lganlar (bir o'quvchi ikkalasidan bo'la olmaydi).</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>shahar</th></tr></thead><tbody><tr><td>Kamola</td><td>Namangan</td></tr><tr><td>Ali</td><td>Namangan</td></tr><tr><td>Munisa</td><td>Buxoro</td></tr></tbody></table><p class=\"muted small\">3 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, shahar\nFROM oquvchilar\nWHERE shahar = &#x27;Buxoro&#x27; OR shahar = &#x27;Namangan&#x27;;\"></div>\n<h2>AND OR dan oldin bajariladi</h2>\n<p>Matematikada ko'paytirish qo'shishdan oldin bajarilgani kabi, SQL'da <code>AND</code> <code>OR</code> dan oldin bajariladi. Bu ko'p uchraydigan xato manbai.</p>\n<p>Vazifa: <b>Samarqand yoki Andijondan</b> bo'lgan <b>qiz bolalar</b>. Qavssiz yozsak:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, jins, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Samarqand'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Andijon'</span> <span class=\"k\">AND</span> jins = <span class=\"s\">'A'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> shahar = <span class=\"s\">'Samarqand'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Andijon'</span> <span class=\"k\">AND</span> jins = <span class=\"s\">'A'</span>;</code></td><td>Aslida bunday o'qiladi: <code>Samarqand OR (Andijon AND qiz)</code> — samarqandlik o'g'il bolalar ham kirib qoladi!</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>jins</th><th>shahar</th></tr></thead><tbody><tr><td>Dilnoza</td><td>A</td><td>Andijon</td></tr><tr><td>Zarina</td><td>A</td><td>Samarqand</td></tr><tr><td>Shahzoda</td><td>A</td><td>Samarqand</td></tr><tr><td>Ozoda</td><td>A</td><td>Samarqand</td></tr><tr><td>Madina</td><td>A</td><td>Samarqand</td></tr><tr><td>Laylo</td><td>A</td><td>Samarqand</td></tr><tr><td>Sevara</td><td>A</td><td>Andijon</td></tr><tr><td>Ulug'bek</td><td>E</td><td>Samarqand</td></tr></tbody></table><p class=\"muted small\">8 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, jins, shahar\nFROM oquvchilar\nWHERE shahar = &#x27;Samarqand&#x27; OR shahar = &#x27;Andijon&#x27; AND jins = &#x27;A&#x27;;\"></div>\n<p>Natijada <code>E</code> (o'g'il) bolalar ham bor. To'g'risi — qavs bilan:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> ism, jins, shahar\n<span class=\"k\">FROM</span> oquvchilar\n<span class=\"k\">WHERE</span> (shahar = <span class=\"s\">'Samarqand'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Andijon'</span>) <span class=\"k\">AND</span> jins = <span class=\"s\">'A'</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> (shahar = <span class=\"s\">'Samarqand'</span> <span class=\"k\">OR</span> shahar = <span class=\"s\">'Andijon'</span>) <span class=\"k\">AND</span> jins = <span class=\"s\">'A'</span>;</code></td><td>Qavs ichidagi shahar sharti avval hisoblanadi, keyin natija <code>jins = 'A'</code> bilan birlashtiriladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>ism</th><th>jins</th><th>shahar</th></tr></thead><tbody><tr><td>Dilnoza</td><td>A</td><td>Andijon</td></tr><tr><td>Zarina</td><td>A</td><td>Samarqand</td></tr><tr><td>Shahzoda</td><td>A</td><td>Samarqand</td></tr><tr><td>Ozoda</td><td>A</td><td>Samarqand</td></tr><tr><td>Madina</td><td>A</td><td>Samarqand</td></tr><tr><td>Laylo</td><td>A</td><td>Samarqand</td></tr><tr><td>Sevara</td><td>A</td><td>Andijon</td></tr></tbody></table><p class=\"muted small\">7 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT ism, jins, shahar\nFROM oquvchilar\nWHERE (shahar = &#x27;Samarqand&#x27; OR shahar = &#x27;Andijon&#x27;) AND jins = &#x27;A&#x27;;\"></div>\n<div class=\"idea\"><b>💡 Maslahat:</b> <code>AND</code> va <code>OR</code> aralashgan joyda har doim qavs qo'ying — hatto kerak bo'lmasa ham. O'qigan odam (va bir oydan keyingi o'zingiz) adashmaydi.</div>\n<h2>NOT — inkor</h2>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> nomi, soat\n<span class=\"k\">FROM</span> fanlar\n<span class=\"k\">WHERE</span> <span class=\"k\">NOT</span> (soat = 2);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> <span class=\"k\">NOT</span> (soat = 2);</code></td><td><code>NOT</code> shart natijasini teskarisiga aylantiradi: soati 2 <b>bo'lmagan</b> fanlar qoladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>nomi</th><th>soat</th></tr></thead><tbody><tr><td>Matematika</td><td>5</td></tr><tr><td>Ona tili</td><td>4</td></tr><tr><td>Ingliz tili</td><td>3</td></tr></tbody></table><p class=\"muted small\">3 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT nomi, soat\nFROM fanlar\nWHERE NOT (soat = 2);\"></div>\n<p><code>NOT (soat = 2)</code> va <code>soat &lt;&gt; 2</code> bir xil natija beradi. <code>NOT</code> asosan murakkab shartlarda (<code>NOT IN</code>, <code>NOT LIKE</code>, <code>NOT EXISTS</code>) foydali — ularni keyingi mavzularda ko'ramiz.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>AND</code> — hammasi, <code>OR</code> — kamida bittasi, <code>NOT</code> — teskarisi.</li><li><code>AND</code> <code>OR</code> dan oldin bajariladi.</li><li>Aralash shartlarda doim qavs qo'ying.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Toshkentdan bo'lgan <b>o'g'il</b> bolalarning ismi va familiyasini chiqaring (<code>jins = 'E'</code>).",
+   "kind": "sql"
+  },
+  {
+   "q": "Matematika (<code>fan_id = 1</code>) yoki Fizika (<code>fan_id = 4</code>) dan dars beradigan o'qituvchilarning familiyasini chiqaring.",
+   "kind": "sql"
+  },
+  {
+   "q": "Matematika (<code>fan_id = 1</code>) dan olingan 2 yoki 3 baholarni chiqaring: <code>oquvchi_id</code> va <code>baho</code>.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>A AND B</code> qachon rost?",
+   "options": [
+    "Ikkalasi yolg'on bo'lsa",
+    "Ikkalasi rost bo'lsa",
+    "Bittasi rost bo'lsa",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "Qaysi biri avval bajariladi?",
+   "options": [
+    "Yozilish tartibida",
+    "AND",
+    "OR",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "<code>a OR b AND c</code> qanday o'qiladi?",
+   "options": [
+    "a AND b AND c",
+    "(a OR b) AND c",
+    "Xato",
+    "a OR (b AND c)"
+   ]
+  },
+  {
+   "q": "<code>NOT (soat = 2)</code> ga teng shart?",
+   "options": [
+    "soat &gt; 2",
+    "soat = NOT 2",
+    "soat &lt; 2",
+    "soat &lt;&gt; 2"
+   ]
+  },
+  {
+   "q": "AND va OR aralashganda eng yaxshi odat?",
+   "options": [
+    "NOT qo'shish",
+    "Qavs qo'yish",
+    "Ikki so'rovga bo'lish",
+    "OR ni oldin yozish"
+   ]
+  },
+  {
+   "q": "<code>shahar = 'Buxoro' AND shahar = 'Namangan'</code> nechta qator qaytaradi?",
+   "options": [
+    "Xato",
+    "Hammasi",
+    "0",
+    "Ikkala shahar o'quvchilari"
+   ]
+  }
+ ]
+}

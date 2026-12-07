@@ -1,0 +1,62 @@
+{
+ "id": "8.2",
+ "topic": 8,
+ "title": "Path doim majburiy va parametrlar tartibi",
+ "html": "<p>Path parametri URL'ning bir qismi: <code>/kitoblar/{kitob_id}</code> dan <code>kitob_id</code> ni olib tashlasangiz, umuman boshqa manzil (<code>/kitoblar/</code>) hosil bo'ladi. Shuning uchun path parametri <b>doim majburiy</b> va unga standart qiymat berib bo'lmaydi. FastAPI buni ilova ishga tushayotgandayoq tekshiradi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}\"</span>)\n<span class=\"k\">def</span> kitob(kitob_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)] = 1):\n    <span class=\"k\">return</span> kitob_id</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}\"</span>)</code></td><td>Xato shu dekorator qatorida — funksiya ro'yxatdan o'tkazilayotganda ko'tariladi. Server umuman ishga tushmaydi, demak bunday xatoni sezmay qolish imkonsiz.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> kitob(kitob_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)] = 1):</code></td><td><code>= 1</code> — path parametriga standart qiymat. Aynan shu narsa taqiqlangan: path parametri doim URL'dan keladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nAssertionError: Path parameters cannot have default values</pre></details>\n<h2>Eski uslub va <code>*</code> hiylasi</h2>\n<p><code>Annotated</code> paydo bo'lishidan oldin qoidalar standart qiymat o'rnida yozilardi: <code>kitob_id: int = Path(ge=1)</code>. Bu Python'ning bitta qoidasiga to'qnash kelardi: <b>standart qiymatli parametrdan keyin standart qiymatsiz parametr kela olmaydi</b>. Majburiy <code>q: str</code> ni <code>Path(...)</code> li parametrdan keyin yozib bo'lmasdi.</p>\n<p>Eski kodlarda buning yechimi sifatida g'alati ko'rinadigan <code>*</code> ni uchratasiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}\"</span>)\n<span class=\"k\">def</span> kitob(*, kitob_id: <span class=\"t\">int</span> = Path(ge=1), q: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"q\"</span>: q}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> kitob(*, kitob_id: <span class=\"t\">int</span> = Path(ge=1), q: <span class=\"t\">str</span>):</code></td><td><code>*</code> — \"bundan keyingi barcha parametrlar faqat nom bilan beriladi\" (Python kursi, funksiyalar mavzusi). Bunday parametrlar uchun tartib qoidasi amal qilmaydi, shuning uchun <code>q: str</code> ni oxirida yozish mumkin bo'ldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/3?q=sarob\n← 200\n{\"kitob_id\": 3, \"q\": \"sarob\"}</pre></details>\n<p><code>Annotated</code> bilan bu muammo umuman yo'q: qoidalar tur izohi ichida, standart qiymat o'rni bo'sh. Parametrlarni istalgan tartibda yozasiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Path\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kitob_id}\"</span>)\n<span class=\"k\">def</span> kitob(kitob_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)], q: <span class=\"t\">str</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kitob_id\"</span>: kitob_id, <span class=\"s\">\"q\"</span>: q}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> kitob(kitob_id: Annotated[<span class=\"t\">int</span>, Path(ge=1)], q: <span class=\"t\">str</span>):</code></td><td>Hech qanday hiyla kerak emas: ikkala parametr ham standart qiymatsiz, Python qoidasi buzilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar/3?q=sarob\n← 200\n{\"kitob_id\": 3, \"q\": \"sarob\"}</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Path parametri doim majburiy; standart qiymat berilsa — ilova ishga tushmaydi (<code>AssertionError</code>).</li><li>Eski uslubda <code>= Path(...)</code> sababli parametrlar tartibi muammosi bo'lardi; yechimi — <code>*</code>.</li><li><code>Annotated</code> bilan tartib muammosi yo'q — <code>*</code> ga hojat qolmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Path parametriga standart qiymat berilsa, qaysi xato turi ko'tariladi?"
+  },
+  {
+   "q": "Eski uslubda \"keyingi parametrlar faqat nom bilan\" degan belgi qaysi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Path parametri ixtiyoriy bo'lishi mumkinmi?",
+   "options": [
+    "Faqat GET da",
+    "Ha, <code>= None</code> bilan",
+    "Yo'q, u doim majburiy",
+    "Ha, <code>Path(default=None)</code> bilan"
+   ]
+  },
+  {
+   "q": "<code>kitob_id: Annotated[int, Path()] = 1</code> — nima bo'ladi?",
+   "options": [
+    "422",
+    "Ilova ishga tushayotganda AssertionError",
+    "404",
+    "Hammasi ishlaydi"
+   ]
+  },
+  {
+   "q": "Eski kodda <code>def f(*, a: int = Path(), q: str)</code> dagi <code>*</code> nima uchun?",
+   "options": [
+    "Ko'paytirish",
+    "Parametrlarni yashirish",
+    "Barcha argumentlarni ro'yxatga yig'ish",
+    "Standart qiymatli parametrdan keyin majburiy parametr yozish uchun"
+   ]
+  },
+  {
+   "q": "<code>Annotated</code> uslubida <code>*</code> kerakmi?",
+   "options": [
+    "Yo'q",
+    "Ha, doim",
+    "Faqat Path uchun",
+    "Faqat Query uchun"
+   ]
+  },
+  {
+   "q": "Python'da qaysi tartib xato?",
+   "options": [
+    "<code>def f(a=1, b)</code>",
+    "<code>def f(a, *, b)</code>",
+    "<code>def f(*, a=1, b)</code>",
+    "<code>def f(a, b=1)</code>"
+   ]
+  }
+ ]
+}

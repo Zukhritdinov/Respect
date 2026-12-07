@@ -1,0 +1,65 @@
+{
+ "id": "28.1",
+ "topic": 28,
+ "title": "jsonable_encoder: Python obyektlarini JSON'ga tayyorlash",
+ "html": "<p>FastAPI javoblarni JSON'ga o'zi aylantiradi. Lekin ba'zan buni <b>o'zingiz</b> qilishingiz kerak: ma'lumotni JSON maydonli bazaga, keshga (Redis) yoki faylga yozishda. Shunda Python'ning standart <code>json</code> moduli bilan muammo chiqadi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    nom: <span class=\"t\">str</span>\n    vaqt: datetime\n\n\nb = Buyurtma(nom=<span class=\"s\">\"Choynak\"</span>, vaqt=datetime(2026, 11, 22, 9, 30))\njson.dumps(b.model_dump())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code>json.dumps(b.model_dump())</code></td><td><code>model_dump()</code> oddiy lug'at beradi, lekin ichida <code>datetime</code> obyekti qoladi — <code>json</code> moduli uni matnga aylantirishni bilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nTypeError: Object of type datetime is not JSON serializable</pre></details>\n<p><code>jsonable_encoder</code> — FastAPI'ning o'zi javoblar uchun ishlatadigan funksiya. U istalgan Python obyektini (Pydantic modeli, <code>datetime</code>, <code>UUID</code>, <code>set</code>, <code>Decimal</code>...) faqat JSON tushunadigan turlardan — lug'at, ro'yxat, matn, son, <code>bool</code>, <code>None</code> — iborat tuzilmaga aylantiradi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime\n\n<span class=\"k\">from</span> fastapi.encoders <span class=\"k\">import</span> jsonable_encoder\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    nom: <span class=\"t\">str</span>\n    vaqt: datetime\n\n\nb = Buyurtma(nom=<span class=\"s\">\"Choynak\"</span>, vaqt=datetime(2026, 11, 22, 9, 30))\ntayyor = jsonable_encoder(b)\n<span class=\"t\">print</span>(tayyor)\n<span class=\"t\">print</span>(json.dumps(tayyor, ensure_ascii=<span class=\"k\">False</span>))\n<span class=\"t\">print</span>(jsonable_encoder({<span class=\"s\">\"teglar\"</span>: {<span class=\"s\">\"yangi\"</span>}, <span class=\"s\">\"juft\"</span>: (1, 2)}))\n<span class=\"t\">print</span>(b.model_dump(mode=<span class=\"s\">\"json\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">from</span> fastapi.encoders <span class=\"k\">import</span> jsonable_encoder</code></td><td><code>jsonable_encoder</code> — <code>fastapi.encoders</code> modulidan.</td></tr><tr><td>14</td><td><code>tayyor = jsonable_encoder(b)</code></td><td>Natija — oddiy Python lug'ati, lekin <code>datetime</code> endi ISO matn. Bu hali JSON <b>matn</b> emas — JSON'ga <b>mos</b> tuzilma.</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(json.dumps(tayyor, ensure_ascii=<span class=\"k\">False</span>))</code></td><td>Endi <code>json.dumps</code> bemalol ishlaydi.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(jsonable_encoder({<span class=\"s\">\"teglar\"</span>: {<span class=\"s\">\"yangi\"</span>}, <span class=\"s\">\"juft\"</span>: (1, 2)}))</code></td><td>To'plam (<code>set</code>) va kortej ro'yxatga aylanadi — JSON'da ular yo'q.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>(b.model_dump(mode=<span class=\"s\">\"json\"</span>))</code></td><td>Pydantic modeli uchun muqobil: <code>model_dump(mode=\"json\")</code> — xuddi shu natija, FastAPI'siz ham ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'nom': 'Choynak', 'vaqt': '2026-11-22T09:30:00'}\n{\"nom\": \"Choynak\", \"vaqt\": \"2026-11-22T09:30:00\"}\n{'teglar': ['yangi'], 'juft': [1, 2]}\n{'nom': 'Choynak', 'vaqt': '2026-11-22T09:30:00'}</pre></details>\n<table><thead><tr><th>Vosita</th><th>Nima qaytaradi</th><th>Qachon</th></tr></thead><tbody><tr><td><code>model.model_dump()</code></td><td>Lug'at, ichida Python obyektlari (<code>datetime</code>)</td><td>Python ichida ishlash</td></tr><tr><td><code>model.model_dump(mode=\"json\")</code></td><td>JSON'ga mos lug'at</td><td>Faqat Pydantic modeli bo'lsa</td></tr><tr><td><code>model.model_dump_json()</code></td><td>Tayyor JSON <b>matn</b></td><td>Faylga, keshga yozish</td></tr><tr><td><code>jsonable_encoder(obj)</code></td><td>JSON'ga mos tuzilma</td><td>Aralash obyektlar (modellar ro'yxati, lug'atlar)</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> 29-mavzuda (<code>PUT</code>/<code>PATCH</code> bilan yangilash) <code>jsonable_encoder</code> bazadagi \"saqlangan\" ma'lumotni tayyorlash uchun ishlatiladi. Pydantic modellari bilan ishlaganda esa <code>model_dump(mode=\"json\")</code> ko'pincha yetarli.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"28.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>Item</code> ni kodlang\n<input id=\"n1t\" value=\"Yozgi ta'til\" style=\"width:130px\" oninput=\"en1()\"> <input id=\"n1d\" value=\"2026-07-15T09:30:00\" style=\"width:170px\" oninput=\"en1()\"> <input id=\"n1p\" value=\"\" placeholder=\"description\" style=\"width:120px\" oninput=\"en1()\">\n<pre id=\"n1o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>json.dumps</code> <code>datetime</code>, <code>UUID</code>, <code>Decimal</code>, modellarni tushunmaydi — <code>TypeError</code>.</li><li><code>jsonable_encoder(obj)</code> — JSON'ga mos lug'at/ro'yxat (matn emas!).</li><li>Pydantic modeli uchun muqobil: <code>model_dump(mode=\"json\")</code> yoki tayyor matn — <code>model_dump_json()</code>.</li><li>Keyingi mavzu: ma'lumotlarni yangilash (<code>PUT</code> va <code>PATCH</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>jsonable_encoder</code> qaysi moduldan import qilinadi? (<code>from ... import jsonable_encoder</code>)"
+  },
+  {
+   "q": "Pydantic modelini JSON'ga mos lug'atga aylantirish uchun <code>model_dump</code> ga qanday argument beriladi? (<code>mode=...</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi.encoders <span class=\"k\">import</span> jsonable_encoder\n<span class=\"t\">print</span>(jsonable_encoder({<span class=\"s\">\"a\"</span>: (1, 2, 3)}))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>json.dumps({\"t\": datetime.now()})</code> natijasi?",
+   "options": [
+    "Unix vaqt",
+    "ISO matn",
+    "TypeError",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>jsonable_encoder</code> nima qaytaradi?",
+   "options": [
+    "bytes",
+    "JSON'ga mos Python lug'ati/ro'yxati",
+    "Pydantic modeli",
+    "JSON matn"
+   ]
+  },
+  {
+   "q": "<code>set</code> jsonable_encoder'dan keyin?",
+   "options": [
+    "Ro'yxat",
+    "To'plam",
+    "Xato",
+    "Matn"
+   ]
+  },
+  {
+   "q": "Tayyor JSON matn kerak bo'lsa (Pydantic modeli)?",
+   "options": [
+    "<code>str(model)</code>",
+    "<code>model_dump_json()</code>",
+    "<code>model_dump()</code>",
+    "<code>jsonable_encoder</code>"
+   ]
+  },
+  {
+   "q": "FastAPI javoblarni qanday JSON'ga aylantiradi?",
+   "options": [
+    "str() bilan",
+    "Aylantirmaydi",
+    "Ichida jsonable_encoder (yoki Pydantic seriyalash) bilan",
+    "json.dumps bilan to'g'ridan-to'g'ri"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "7.1",
+ "topic": 7,
+ "title": "Query() va Annotated: uzunlik chegarasi",
+ "html": "<p>5-mavzuda tur izohi faqat \"bu matnmi, sonmi?\" degan savolga javob berishini ko'rdik. Lekin real hayotda ko'proq talab bo'ladi: qidiruv so'zi kamida 3 harf bo'lsin (bitta harf bilan qidirish bazani behuda yuklaydi), 50 harfdan oshmasin, faqat lotin harflaridan iborat bo'lsin...</p>\n<p>Bunday qo'shimcha qoidalar <code>Query()</code> bilan yoziladi va tur izohi bilan birga <code>Annotated</code> ichiga joylanadi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar(soz: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(min_length=3, max_length=10)] = <span class=\"k\">None</span>):\n    <span class=\"k\">if</span> soz <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">return</span> {<span class=\"s\">\"natija\"</span>: <span class=\"s\">\"hamma kitoblar\"</span>}\n    <span class=\"k\">return</span> {<span class=\"s\">\"natija\"</span>: <span class=\"s\">f\"'{soz}' bo'yicha qidiruv\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated</code></td><td><code>Annotated</code> — Python'ning standart vositasi: tur izohiga qo'shimcha ma'lumot \"yopishtirish\" imkonini beradi.</td></tr><tr><td>3</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query</code></td><td><code>Query</code> — FastAPI'dan import qilinadi. U \"bu query parametri va mana uning qoidalari\" degan belgi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> kitoblar(soz: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Query(min_length=3, max_length=10)] = <span class=\"k\">None</span>):</code></td><td><code>Annotated[tur, qo'shimcha]</code>: birinchi element — oddiy tur izohi, ikkinchisi — FastAPI uchun qoidalar. <code>= None</code> esa avvalgidek parametrni ixtiyoriy qiladi.</td></tr><tr><td>10</td><td><code><span class=\"k\">if</span> soz <span class=\"k\">is</span> <span class=\"k\">None</span>:</code></td><td>Qoidalar faqat qiymat <b>berilganda</b> tekshiriladi. Berilmasa — <code>None</code>, va bu ruxsat etilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n{\"natija\": \"hamma kitoblar\"}\n\n→ GET /kitoblar?soz=sarob\n← 200\n{\"natija\": \"'sarob' bo'yicha qidiruv\"}\n\n→ GET /kitoblar?soz=ab\n← 422\n{\"detail\": [{\"type\": \"string_too_short\", \"loc\": [\"query\", \"soz\"], \"msg\": \"String should have at least 3 characters\", \"input\": \"ab\", \"ctx\": {\"min_length\": 3}}]}\n\n→ GET /kitoblar?soz=otkankunlar\n← 422\n{\"detail\": [{\"type\": \"string_too_long\", \"loc\": [\"query\", \"soz\"], \"msg\": \"String should have at most 10 characters\", \"input\": \"otkankunlar\", \"ctx\": {\"max_length\": 10}}]}</pre></details>\n<p>Xato javobida yangi maydon paydo bo'ldi: <code>ctx</code> (context — kontekst). U qaysi chegara buzilganini mashina o'qiy oladigan ko'rinishda beradi: <code>{\"min_length\": 3}</code>. Frontend undan foydalanuvchiga \"kamida 3 ta harf kiriting\" degan xabar yasashi mumkin.</p>\n<h2>Nega aynan Annotated?</h2>\n<p>Eski kodlarda (va eski darsliklarda) xuddi shu narsa boshqacha yozilgan. Ikkalasi hozir ham ishlaydi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/eski\"</span>)\n<span class=\"k\">def</span> eski(soz: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Query(default=<span class=\"k\">None</span>, max_length=5)):\n    <span class=\"k\">return</span> soz\n\n\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/eski?soz=salomlar\"</span>).json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"type\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> eski(soz: <span class=\"t\">str</span> | <span class=\"k\">None</span> = Query(default=<span class=\"k\">None</span>, max_length=5)):</code></td><td>Eski uslub: <code>Query(...)</code> standart qiymat o'rnida turadi va standart qiymatning o'zi <code>default=</code> ichiga yashiringan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">string_too_long</pre></details>\n<table><thead><tr><th></th><th>Eski: <code>= Query(default=None, ...)</code></th><th>Yangi: <code>Annotated[..., Query(...)] = None</code></th></tr></thead><tbody><tr><td>Standart qiymat</td><td><code>Query</code> ichida yashiringan</td><td>Odatdagidek <code>=</code> dan keyin — ko'rinib turadi</td></tr><tr><td>Funksiyani FastAPI'siz chaqirish</td><td>Standart qiymat o'rniga <code>Query</code> obyekti tushadi</td><td>Oddiy Python funksiyasidek ishlaydi</td></tr><tr><td>FastAPI hujjati tavsiyasi</td><td>Eskirgan uslub</td><td><b>Tavsiya etiladi</b></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu kursda bundan buyon faqat <code>Annotated</code> uslubidan foydalanamiz. Eski uslubni boshqa loyihalarda uchratsangiz, ma'nosi bir xil ekanini bilasiz.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Qo'shimcha qoidalar: <code>Annotated[tur, Query(...)]</code>.</li><li><code>min_length</code>, <code>max_length</code> — matn uzunligi chegaralari.</li><li>Ixtiyoriylikni avvalgidek <code>= None</code> belgilaydi; qoidalar faqat qiymat berilganda tekshiriladi.</li><li>Xatodagi <code>ctx</code> — buzilgan chegaraning qiymati.</li><li>Eski <code>= Query(default=...)</code> uslubi ishlaydi, lekin <code>Annotated</code> tavsiya etiladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Matnning eng kam uzunligini belgilaydigan <code>Query</code> argumenti nomi?"
+  },
+  {
+   "q": "Qo'shimcha qoidalarni tur izohiga biriktiradigan <code>typing</code> vositasi nomi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Query\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(s: Annotated[<span class=\"t\">str</span>, Query(max_length=3)] = <span class=\"s\">\"abc\"</span>): <span class=\"k\">return</span> s\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x?s=abcd\"</span>).status_code)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Annotated[str | None, Query(min_length=3)] = None</code> — parametr berilmasa?",
+   "options": [
+    "<code>None</code>, xatosiz",
+    "Bo'sh matn",
+    "422 string_too_short",
+    "422 missing"
+   ]
+  },
+  {
+   "q": "<code>?soz=ab</code>, <code>min_length=3</code> — xato turi?",
+   "options": [
+    "string_too_long",
+    "value_error",
+    "missing",
+    "string_too_short"
+   ]
+  },
+  {
+   "q": "Xato javobidagi <code>ctx</code> nima beradi?",
+   "options": [
+    "So'rov sarlavhalarini",
+    "Buzilgan chegara qiymatini (masalan min_length: 3)",
+    "Server vaqtini",
+    "Stack trace"
+   ]
+  },
+  {
+   "q": "Nega <code>Annotated</code> uslubi tavsiya etiladi?",
+   "options": [
+    "Eski uslub ishlamaydi",
+    "Majburiy sintaksis",
+    "Standart qiymat ko'rinib turadi va funksiya oddiy Python'dek ishlaydi",
+    "Tezroq ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>Query</code> qayerdan import qilinadi?",
+   "options": [
+    "typing",
+    "pydantic",
+    "starlette.query",
+    "fastapi"
+   ]
+  }
+ ]
+}

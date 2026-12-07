@@ -1,0 +1,56 @@
+{
+ "id": "11.2",
+ "topic": 11,
+ "title": "Nomli funksiyalarni uzatish",
+ "html": "<div class=\"theory\"><p>Anonim funksiya o'rniga oldindan e'lon qilingan funksiyani <b>nomi bilan, qavssiz</b> uzatish mumkin: <code>test(func)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qavssiz uzatish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getOne() { <span class=\"k\">return</span> <span class=\"n\">1</span>; }\n<span class=\"k\">function</span> test(func) {\n  console.log(func());\n}\ntest(getOne);      <span class=\"c\">// to'g'ri: funksiyaning o'zi</span>\n<span class=\"c\">// test(getOne()); // bu 1 sonini uzatadi, funksiyani emas</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getOne() { return 1; }\\nfunction test(func) {\\n  console.log(func());\\n}\\ntest(getOne);      // to&#x27;g&#x27;ri: funksiyaning o&#x27;zi\\n// test(getOne()); // bu 1 sonini uzatadi, funksiyani emas&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod xatolik beradi. Tuzating.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getFive() { <span class=\"k\">return</span> <span class=\"n\">5</span>; }\n<span class=\"k\">function</span> test(func) {\n  console.log(func() * <span class=\"n\">2</span>);\n}\ntest(getFive());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getFive() { return 5; }\\nfunction test(func) {\\n  console.log(func() * 2);\\n}\\ntest(getFive());&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> getFive() { <span class=\"k\">return</span> <span class=\"n\">5</span>; }\n<span class=\"k\">function</span> test(func) {\n  console.log(func() * <span class=\"n\">2</span>);\n}\ntest(getFive);    <span class=\"c\">// qavssiz — funksiyaning o'zini uzatamiz</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function getFive() { return 5; }\\nfunction test(func) {\\n  console.log(func() * 2);\\n}\\ntest(getFive);    // qavssiz — funksiyaning o&#x27;zini uzatamiz&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Nomli funksiyani qanday uzatish kerak?",
+   "options": [
+    "<code>test(function getOne)</code>",
+    "Qo'shtirnoqda: <code>test('getOne')</code>",
+    "Qavssiz: <code>test(getOne)</code>",
+    "Qavs bilan: <code>test(getOne())</code>"
+   ]
+  },
+  {
+   "q": "<code>test(getOne())</code> nima uzatadi?",
+   "options": [
+    "Funksiya nomini",
+    "Funksiyaning o'zini",
+    "Funksiya natijasini (masalan 1)",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<code>function test(f) { return f(); } test(getFive());</code> (getFive 5 qaytaradi) nima bo'ladi?",
+   "options": [
+    "10",
+    "<code>undefined</code>",
+    "5",
+    "Xato: f funksiya emas"
+   ]
+  },
+  {
+   "q": "<code>function test(f) { console.log(f() * 2); } test(getFive);</code>?",
+   "options": [
+    "Xato",
+    "5",
+    "10",
+    "<code>NaN</code>"
+   ]
+  },
+  {
+   "q": "Anonim va nomli funksiyani uzatishning farqi?",
+   "options": [
+    "Nomli tezroq",
+    "Anonim ishlamaydi",
+    "Nomli faqat bir marta",
+    "Natija bir xil, nomli qayta ishlatiladi"
+   ]
+  }
+ ],
+ "source_n": 242
+}

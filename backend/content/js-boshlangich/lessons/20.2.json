@@ -1,0 +1,56 @@
+{
+ "id": "20.2",
+ "topic": 20,
+ "title": "DOM elementlari",
+ "html": "<div class=\"theory\">\n<p>Sahifadagi <b>har bir teg</b> JavaScript ichida alohida <b>obyekt</b> sifatida yashaydi. Bu obyektda tegning matni, atributlarining qiymatlari va boshqa ko'plab foydali ma'lumotlar saqlanadi. Bunday obyektlar <b>DOM elementlari</b> deyiladi.</p>\n<p>Masalan, sahifada quyidagi teg bor:</p>\n<p><code>&lt;div id=\"elem\"&gt;text&lt;/div&gt;</code></p>\n<p>Faraz qilaylik, <code>elem</code> o'zgaruvchisida shu tegga havola saqlangan. Unda <code>elem</code> obyektida quyidagi xossalar bo'ladi:</p>\n<table class=\"tbl\">\n  <tr><th>Xossa</th><th>Nima saqlaydi</th><th>Qiymati</th></tr>\n  <tr><td><code>elem.id</code></td><td>tegning <code>id</code> atributi</td><td><code>'elem'</code></td></tr>\n  <tr><td><code>elem.textContent</code></td><td>teg ichidagi matn</td><td><code>'text'</code></td></tr>\n  <tr><td><code>elem.tagName</code></td><td>teg nomi (katta harflarda)</td><td><code>'DIV'</code></td></tr>\n</table>\n<div class=\"tip\">Haqiqiy brauzerda <b>F12</b> tugmasi bilan dasturchi asboblarini oching va <code>console.dir(elem)</code> yozing. Elementning <b>barcha</b> xossalari (yuzlab) ro'yxat bo'lib chiqadi.</div>\n<p>Tegga havolani qanday olish keyingi darsda o'rganiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. DOM element — xossalari bor obyekt</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"c\">&lt;!-- Bitta div teg: id atributi va ichida matni bor --&gt;</span>\n<span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>); <span class=\"c\">// tegga havolani olamiz (keyingi dars)</span>\n\nconsole.log(<span class=\"k\">typeof</span> elem);       <span class=\"c\">// 'object' — element bu obyekt</span>\nconsole.log(elem.id);           <span class=\"c\">// 'elem'   — id atributining qiymati</span>\nconsole.log(elem.textContent);  <span class=\"c\">// 'text'   — teg ichidagi matn</span>\nconsole.log(elem.tagName);      <span class=\"c\">// 'DIV'    — teg nomi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- Bitta div teg: id atributi va ichida matni bor --&gt;\\n&lt;div id=\\&quot;elem\\&quot;&gt;text&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;); // tegga havolani olamiz (keyingi dars)\\n\\nconsole.log(typeof elem);       // &#x27;object&#x27; — element bu obyekt\\nconsole.log(elem.id);           // &#x27;elem&#x27;   — id atributining qiymati\\nconsole.log(elem.textContent);  // &#x27;text&#x27;   — teg ichidagi matn\\nconsole.log(elem.tagName);      // &#x27;DIV&#x27;    — teg nomi&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. Xossani o'zgartirsak, sahifa ham o'zgaradi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"c\">/* div ko'rinib turishi uchun ozgina bezak */</span>\n<span class=\"k\">#elem</span><span class=\"k\"> </span>{\n  <span class=\"t\">padding</span>: 8px;               <span class=\"c\">/* ichki bo'shliq */</span>\n  <span class=\"t\">background</span>: #e0f2fe;        <span class=\"c\">/* och ko'k fon */</span>\n  <span class=\"t\">border-radius</span>: 6px;         <span class=\"c\">/* burchaklarni yumaloqlash */</span>\n}</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>); <span class=\"c\">// elementni olamiz</span>\nconsole.log(elem.textContent);              <span class=\"c\">// eski matn: 'text'</span>\n\nelem.textContent = <span class=\"s\">'yangi matn'</span>;            <span class=\"c\">// obyekt xossasiga yangi qiymat yozamiz</span>\nconsole.log(elem.textContent);              <span class=\"c\">// 'yangi matn' — sahifada ham o'zgardi!</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot;&gt;text&lt;/div&gt;&quot;, &quot;css&quot;: &quot;/* div ko&#x27;rinib turishi uchun ozgina bezak */\\n#elem {\\n  padding: 8px;               /* ichki bo&#x27;shliq */\\n  background: #e0f2fe;        /* och ko&#x27;k fon */\\n  border-radius: 6px;         /* burchaklarni yumaloqlash */\\n}&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;); // elementni olamiz\\nconsole.log(elem.textContent);              // eski matn: &#x27;text&#x27;\\n\\nelem.textContent = &#x27;yangi matn&#x27;;            // obyekt xossasiga yangi qiymat yozamiz\\nconsole.log(elem.textContent);              // &#x27;yangi matn&#x27; — sahifada ham o&#x27;zgardi!&quot;}\"></div>\n</div>\n<div class=\"note\">DOM obyekt sahifaga \"tirik\" bog'langan: xossasi o'zgarsa, ekrandagi teg ham darhol o'zgaradi.</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "DOM elementi nima?",
+   "options": [
+    "Funksiya",
+    "Satr",
+    "CSS qoidasi",
+    "Sahifadagi tegni ifodalovchi JS obyekt"
+   ]
+  },
+  {
+   "q": "<code>typeof elem</code> (topilgan element)?",
+   "options": [
+    "<code>'element'</code>",
+    "<code>'string'</code>",
+    "<code>'function'</code>",
+    "<code>'object'</code>"
+   ]
+  },
+  {
+   "q": "<code>&lt;p id=\"elem\"&gt;text&lt;/p&gt;</code> uchun <code>elem.id</code>?",
+   "options": [
+    "<code>'text'</code>",
+    "<code>'elem'</code>",
+    "<code>'#elem'</code>",
+    "<code>'p'</code>"
+   ]
+  },
+  {
+   "q": "<code>elem.textContent = 'yangi matn'</code> nima qiladi?",
+   "options": [
+    "Xato",
+    "Yangi teg qo'shadi",
+    "Faqat o'zgaruvchini o'zgartiradi",
+    "Sahifadagi matnni ham o'zgartiradi"
+   ]
+  },
+  {
+   "q": "DOM elementida qanday ma'lumotlar saqlanadi?",
+   "options": [
+    "Matn, atributlar va boshqa xossalar",
+    "Faqat matn",
+    "Faqat id",
+    "Hech narsa"
+   ]
+  }
+ ],
+ "source_n": 340
+}

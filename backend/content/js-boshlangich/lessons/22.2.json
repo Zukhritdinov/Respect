@@ -1,0 +1,56 @@
+{
+ "id": "22.2",
+ "topic": 22,
+ "title": "Defisli xossalarni stillash",
+ "html": "<div class=\"theory\"><p>CSS da defisli xossalar (<code>font-size</code>, <code>background-color</code>) JS da <b>camelCase</b> bilan yoziladi: <code>fontSize</code>, <code>backgroundColor</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. camelCase</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>Matn<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nelem.style.fontSize = <span class=\"s\">'24px'</span>;           <span class=\"c\">// font-size</span>\nelem.style.backgroundColor = <span class=\"s\">'yellow'</span>;  <span class=\"c\">// background-color</span>\nelem.style.textDecoration = <span class=\"s\">'underline'</span>; <span class=\"c\">// text-decoration</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;Matn&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nelem.style.fontSize = &#x27;24px&#x27;;           // font-size\\nelem.style.backgroundColor = &#x27;yellow&#x27;;  // background-color\\nelem.style.textDecoration = &#x27;underline&#x27;; // text-decoration&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Div ga <code>margin-top: 20px</code>, <code>border-radius: 10px</code> va <code>background-color: lightblue</code> bering.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"padding: 10px\"</span><span class=\"k\">&gt;</span>Blok<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nelem.style.marginTop = <span class=\"s\">'20px'</span>;\nelem.style.borderRadius = <span class=\"s\">'10px'</span>;\nelem.style.backgroundColor = <span class=\"s\">'lightblue'</span>;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;elem\\&quot; style=\\&quot;padding: 10px\\&quot;&gt;Blok&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nelem.style.marginTop = &#x27;20px&#x27;;\\nelem.style.borderRadius = &#x27;10px&#x27;;\\nelem.style.backgroundColor = &#x27;lightblue&#x27;;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "CSS <code>font-size</code> JS da?",
+   "options": [
+    "<code>fontSize</code>",
+    "<code>font-size</code>",
+    "<code>FontSize</code>",
+    "<code>font_size</code>"
+   ]
+  },
+  {
+   "q": "<code>background-color</code> JS da?",
+   "options": [
+    "<code>bgColor</code>",
+    "<code>background-color</code>",
+    "<code>background_color</code>",
+    "<code>backgroundColor</code>"
+   ]
+  },
+  {
+   "q": "Nega <code>elem.style.font-size</code> ishlamaydi?",
+   "options": [
+    "Bunday xossa yo'q",
+    "Defis ayirish amali",
+    "Juda uzun",
+    "Xato yo'q"
+   ]
+  },
+  {
+   "q": "<code>text-decoration</code> JS da?",
+   "options": [
+    "<code>textdecoration</code>",
+    "<code>text_decoration</code>",
+    "<code>TextDecoration</code>",
+    "<code>textDecoration</code>"
+   ]
+  },
+  {
+   "q": "Kvadrat qavs bilan defisli nom: <code>elem.style['font-size']</code>?",
+   "options": [
+    "Faqat o'qish",
+    "Ishlamaydi",
+    "Xato",
+    "Ishlaydi"
+   ]
+  }
+ ],
+ "source_n": 380
+}

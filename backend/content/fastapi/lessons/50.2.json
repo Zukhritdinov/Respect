@@ -1,0 +1,62 @@
+{
+ "id": "50.2",
+ "topic": 50,
+ "title": "Bog'liqlikni almashtirish (dependency_overrides) va lifespan",
+ "html": "<p>Haqiqiy ilovada endpoint'lar bazaga, tashqi API'ga, joriy foydalanuvchiga bog'liq. Testda haqiqiy bazaga yozish yoki har safar login qilish noqulay. FastAPI'da bog'liqlikni test uchun <b>almashtirish</b> mumkin — <code>app.dependency_overrides</code> lug'ati orqali:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> joriy_foydalanuvchi() -&gt; <span class=\"t\">dict</span>:\n    <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Token kerak\"</span>)\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(f: Annotated[<span class=\"t\">dict</span>, Depends(joriy_foydalanuvchi)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: f[<span class=\"s\">\"ism\"</span>]}\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(<span class=\"s\">\"haqiqiy:\"</span>, mijoz.get(<span class=\"s\">\"/men\"</span>).status_code)\n\napp.dependency_overrides[joriy_foydalanuvchi] = <span class=\"k\">lambda</span>: {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Test Foydalanuvchi\"</span>}\n<span class=\"t\">print</span>(<span class=\"s\">\"almashtirilgan:\"</span>, mijoz.get(<span class=\"s\">\"/men\"</span>).json())\n\napp.dependency_overrides.clear()\n<span class=\"t\">print</span>(<span class=\"s\">\"tozalangandan keyin:\"</span>, mijoz.get(<span class=\"s\">\"/men\"</span>).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> joriy_foydalanuvchi() -&gt; <span class=\"t\">dict</span>:</code></td><td>Haqiqiy bog'liqlik: tokensiz so'rovga 401. Testda har safar token olish shart bo'lmasligi kerak.</td></tr><tr><td>21</td><td><code>app.dependency_overrides[joriy_foydalanuvchi] = <span class=\"k\">lambda</span>: {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Test Foydalanuvchi\"</span>}</code></td><td>Kalit — asl bog'liqlik funksiyasi, qiymat — uning o'rniga chaqiriladigan funksiya. Endpoint kodi o'zgarmaydi.</td></tr><tr><td>24</td><td><code>app.dependency_overrides.clear()</code></td><td>Har testdan keyin tozalang, aks holda almashtirish keyingi testlarga ham ta'sir qiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">haqiqiy: 401\nalmashtirilgan: {'salom': 'Test Foydalanuvchi'}\ntozalangandan keyin: 401</pre></details>\n<p>Xuddi shu usul bilan baza sessiyasi ham test bazasiga almashtiriladi: <code>app.dependency_overrides[sessiya_olish] = test_sessiyasi</code> (xotiradagi SQLite bilan — 42-mavzu).</p>\n<h3>lifespan testlarda</h3>\n<p><code>TestClient(app)</code> oddiy holatda <code>lifespan</code> ni ishga tushirmaydi. Jadvallarni yaratish kabi ishga tushish kodi kerak bo'lsa, <code>with</code> bilan ishlating:</p>\n<pre><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\nholat = {<span class=\"s\">\"tayyor\"</span>: <span class=\"k\">False</span>}\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    holat[<span class=\"s\">\"tayyor\"</span>] = <span class=\"k\">True</span>\n    <span class=\"k\">yield</span>\n    holat[<span class=\"s\">\"tayyor\"</span>] = <span class=\"k\">False</span>\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(<span class=\"s\">\"/holat\"</span>)\n<span class=\"k\">def</span> holatni_ber():\n    <span class=\"k\">return</span> holat\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"with siz:\"</span>, TestClient(app).get(<span class=\"s\">\"/holat\"</span>).json())\n<span class=\"k\">with</span> TestClient(app) <span class=\"k\">as</span> mijoz:\n    <span class=\"t\">print</span>(<span class=\"s\">\"with ichida:\"</span>, mijoz.get(<span class=\"s\">\"/holat\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"with dan keyin:\"</span>, holat)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>24</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"with siz:\"</span>, TestClient(app).get(<span class=\"s\">\"/holat\"</span>).json())</code></td><td><code>with</code> siz — <code>lifespan</code> ishga tushmadi, <code>tayyor</code> hali <code>False</code>.</td></tr><tr><td>25</td><td><code><span class=\"k\">with</span> TestClient(app) <span class=\"k\">as</span> mijoz:</code></td><td><code>with TestClient(app) as mijoz:</code> — kirishda <code>yield</code> gacha bo'lgan kod, chiqishda keyingisi bajariladi.</td></tr><tr><td>27</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"with dan keyin:\"</span>, holat)</code></td><td><code>with</code> tugagach yopish kodi ishladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">with siz: {'tayyor': False}\nwith ichida: {'tayyor': True}\nwith dan keyin: {'tayyor': False}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>So'rov yuborish</td><td><code>mijoz = TestClient(app)</code>; <code>mijoz.get(...)</code></td></tr><tr><td>Tekshirish</td><td><code>assert r.status_code == 200</code>; <code>assert r.json() == {...}</code></td></tr><tr><td>Bog'liqlikni almashtirish</td><td><code>app.dependency_overrides[asl] = soxta</code></td></tr><tr><td>Tozalash</td><td><code>app.dependency_overrides.clear()</code></td></tr><tr><td>lifespan bilan</td><td><code>with TestClient(app) as mijoz:</code></td></tr><tr><td>Ishga tushirish</td><td><code>pytest</code> (yoki <code>pytest -q</code>)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>dependency_overrides</code> — testda bog'liqlikni (foydalanuvchi, baza) soxtasiga almashtirish.</li><li>Har testdan keyin <code>dependency_overrides.clear()</code>.</li><li><code>lifespan</code> faqat <code>with TestClient(app)</code> ichida ishlaydi.</li><li>Keyingi mavzu: xatolarni topish (debugging).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Bog'liqlikni testda almashtirish uchun ishlatiladigan ilova atributi? (<code>app....</code>)"
+  },
+  {
+   "q": "<code>TestClient</code> bilan <code>lifespan</code> ni ishga tushirish uchun qaysi kalit so'z ishlatiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>dependency_overrides</code> kaliti nima?",
+   "options": [
+    "URL",
+    "Matn",
+    "Endpoint nomi",
+    "Asl bog'liqlik funksiyasi"
+   ]
+  },
+  {
+   "q": "Almashtirishni tozalamasa?",
+   "options": [
+    "Hech narsa",
+    "Keyingi testlarga ham ta'sir qiladi",
+    "Xato",
+    "Avtomatik tozalanadi"
+   ]
+  },
+  {
+   "q": "<code>TestClient(app)</code> (with siz) lifespan?",
+   "options": [
+    "Ishga tushmaydi",
+    "Ishga tushadi",
+    "Xato beradi",
+    "Ikki marta ishlaydi"
+   ]
+  },
+  {
+   "q": "Testda baza bilan ishlashning yaxshi yo'li?",
+   "options": [
+    "Mock'siz",
+    "Bazasiz test",
+    "Sessiya bog'liqligini test bazasiga almashtirish",
+    "Haqiqiy bazaga yozish"
+   ]
+  },
+  {
+   "q": "Endpoint kodi almashtirish uchun o'zgaradimi?",
+   "options": [
+    "Ha",
+    "Faqat dekorator",
+    "Faqat import",
+    "Yo'q"
+   ]
+  }
+ ]
+}

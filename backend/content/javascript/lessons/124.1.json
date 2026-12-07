@@ -1,0 +1,74 @@
+{
+ "id": "124.1",
+ "topic": 124,
+ "title": "Jonli aloqa",
+ "html": "<p><code>fetch</code> — biz so'raymiz, server javob beradi. Chat yoki kurs narxida esa <b>server o'zi</b> xabar yuborishi kerak. Ikki yo'l bor: <b>SSE</b> (bir tomonlama) va <b>WebSocket</b> (ikki tomonlama).</p>\n<table><thead><tr><th></th><th>SSE (<code>EventSource</code>)</th><th>WebSocket</th></tr></thead><tbody><tr><td>Yo'nalish</td><td>Server → brauzer</td><td>Ikki tomon</td></tr><tr><td>Protokol</td><td>Oddiy HTTP</td><td><code>ws://</code>, <code>wss://</code></td></tr><tr><td>Qayta ulanish</td><td>O'zi</td><td>O'zingiz yozasiz</td></tr><tr><td>Ma'lumot</td><td>Faqat matn</td><td>Matn va baytlar</td></tr><tr><td>Misol</td><td>Yangiliklar, jarayon foizi, AI javobi</td><td>Chat, o'yin, birga tahrirlash</td></tr></tbody></table>\n<h2>SSE</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> oqim = <span class=\"k\">new</span> <span class=\"t\">EventSource</span>(<span class=\"s\">\"/api/oqim\"</span>);\n\noqim.onmessage = (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"xabar:\"</span>, e.data);\noqim.addEventListener(<span class=\"s\">\"yangi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yangi:\"</span>, <span class=\"t\">JSON</span>.parse(e.data).id));\noqim.addEventListener(<span class=\"s\">\"tamom\"</span>, () =&gt; {\n  oqim.close();\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"yopildi:\"</span>, oqim.readyState === <span class=\"t\">EventSource</span>.CLOSED);\n});</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>oqim.onmessage = (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"xabar:\"</span>, e.data);</code></td><td>Nomsiz xabarlar (<code>data: ...</code>) shu yerga.</td></tr><tr><td>4</td><td><code>oqim.addEventListener(<span class=\"s\">\"yangi\"</span>, (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yangi:\"</span>, <span class=\"t\">JSON</span>.parse(e.data).id));</code></td><td>Nomli hodisa: serverda <code>event: yangi</code>.</td></tr><tr><td>6</td><td><code>oqim.close();</code></td><td>Yopmasangiz, oqim tugagach brauzer <b>o'zi qayta ulanadi</b> va xabarlar boshidan keladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">xabar: birinchi\nyangi: 7\nxabar: oxirgi\nyopildi: true</pre></details>\n<h2>WebSocket</h2>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> ws = <span class=\"k\">new</span> <span class=\"t\">WebSocket</span>(<span class=\"s\">\"ws://\"</span> + <span class=\"t\">location</span>.host + <span class=\"s\">\"/ws\"</span>);\n\nws.onopen = () =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"ochildi:\"</span>, ws.readyState === <span class=\"t\">WebSocket</span>.OPEN);\n  ws.send(<span class=\"s\">\"salom\"</span>);\n  ws.send(<span class=\"t\">JSON</span>.stringify({ tur: <span class=\"s\">\"xabar\"</span>, matn: <span class=\"s\">\"qalaysiz\"</span> }));\n  ws.send(<span class=\"s\">\"xayr\"</span>);\n};\nws.onmessage = (e) =&gt; <span class=\"t\">console</span>.log(e.data);\nws.onerror = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"xato\"</span>);\nws.onclose = (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yopildi:\"</span>, e.code, e.reason);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> ws = <span class=\"k\">new</span> <span class=\"t\">WebSocket</span>(<span class=\"s\">\"ws://\"</span> + <span class=\"t\">location</span>.host + <span class=\"s\">\"/ws\"</span>);</code></td><td>Sahifa <code>https</code> bo'lsa, <b><code>wss://</code></b> shart.</td></tr><tr><td>5</td><td><code>ws.send(<span class=\"s\">\"salom\"</span>);</code></td><td><code>onopen</code> dan oldin <code>send</code> qilinsa — xato. Yuborish sinxron emas: navbatga qo'yiladi.</td></tr><tr><td>6</td><td><code>ws.send(<span class=\"t\">JSON</span>.stringify({ tur: <span class=\"s\">\"xabar\"</span>, matn: <span class=\"s\">\"qalaysiz\"</span> }));</code></td><td>Faqat matn yoki baytlar; obyektni JSON qiling va <code>tur</code> maydonini qo'ying.</td></tr><tr><td>11</td><td><code>ws.onclose = (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yopildi:\"</span>, e.code, e.reason);</code></td><td>Kod va sabab: 1000 — odatdagi yopilish, 1006 — uzilib qoldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ochildi: true\naks: salom\naks: {\"tur\":\"xabar\",\"matn\":\"qalaysiz\"}\nyopildi: 1000 kelishildi</pre></details>\n<h2>Qayta ulanadigan mijoz</h2>\n<pre><span class=\"k\">class</span> Ulanish {\n  #urinish = 0;\n  #toxtadi = <span class=\"k\">false</span>;\n\n  constructor(yarat, { eng = 30_000, kutish = (f, ms) =&gt; <span class=\"t\">setTimeout</span>(f, ms) } = {}) {\n    <span class=\"t\">Object</span>.assign(<span class=\"k\">this</span>, { yarat, eng, kutish });\n    <span class=\"k\">this</span>.ula();\n  }\n\n  ula() {\n    <span class=\"k\">const</span> ws = <span class=\"k\">this</span>.yarat();\n    ws.onopen = () =&gt; (<span class=\"k\">this</span>.#urinish = 0);\n    ws.onclose = () =&gt; {\n      <span class=\"k\">if</span> (<span class=\"k\">this</span>.#toxtadi) <span class=\"k\">return</span>;\n      <span class=\"k\">const</span> ms = <span class=\"t\">Math</span>.min(1000 * 2 ** <span class=\"k\">this</span>.#urinish++, <span class=\"k\">this</span>.eng);\n      <span class=\"t\">console</span>.log(<span class=\"s\">\"qayta ulanish:\"</span>, ms, <span class=\"s\">\"ms\"</span>);\n      <span class=\"k\">this</span>.kutish(() =&gt; <span class=\"k\">this</span>.ula(), ms);\n    };\n    <span class=\"k\">this</span>.ws = ws;\n  }\n\n  toxtat() {\n    <span class=\"k\">this</span>.#toxtadi = <span class=\"k\">true</span>;\n    <span class=\"k\">this</span>.ws.onclose();\n  }\n}\n\n<span class=\"k\">let</span> n = 0;\n<span class=\"k\">const</span> u = <span class=\"k\">new</span> Ulanish(() =&gt; ({}), { eng: 5000, kutish: (f) =&gt; n++ &lt; 5 &amp;&amp; f() });\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; 5; i++) u.ws.onclose();\nu.ws.onopen();\nu.ws.onclose();\nu.toxtat();</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"k\">const</span> ms = <span class=\"t\">Math</span>.min(1000 * 2 ** <span class=\"k\">this</span>.#urinish++, <span class=\"k\">this</span>.eng);</code></td><td>1, 2, 4... soniya, eng ko'pi 5: server yiqilganda minglab mijoz birdan yopirilmasin. Haqiqatda ustiga biroz <b>tasodif</b> qo'shiladi.</td></tr><tr><td>12</td><td><code>ws.onopen = () =&gt; (<span class=\"k\">this</span>.#urinish = 0);</code></td><td>Ulanish tiklandi — hisob noldan.</td></tr><tr><td>22</td><td><code>toxtat() {</code></td><td>O'zimiz yopsak, qayta ulanmaydi.</td></tr><tr><td>29</td><td><code><span class=\"k\">const</span> u = <span class=\"k\">new</span> Ulanish(() =&gt; ({}), { eng: 5000, kutish: (f) =&gt; n++ &lt; 5 &amp;&amp; f() });</code></td><td>Haqiqiy <code>WebSocket</code> o'rniga soxta obyekt berdik — mantiqni tarmoqsiz sinash uchun (dependency injection).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">qayta ulanish: 1000 ms\nqayta ulanish: 2000 ms\nqayta ulanish: 4000 ms\nqayta ulanish: 5000 ms\nqayta ulanish: 5000 ms\nqayta ulanish: 1000 ms</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> WebSocket'da CORS <b>yo'q</b>: server <code>Origin</code> sarlavhasini o'zi tekshirishi kerak. Tokenni manzilga (<code>?token=</code>) qo'ymang — jurnallarda qoladi (FastAPI 108: birinchi xabarda).</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>SSE — serverdan oqim, o'zi qayta ulanadi; <code>close()</code> ni unutmang.</li><li>WebSocket — ikki tomonlama; <code>wss://</code>, JSON + <code>tur</code>.</li><li>Qayta ulanish: ortib boruvchi kutish + tasodif.</li><li>WS'da <code>Origin</code> ni server tekshiradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "SSE uchun brauzer klassi?"
+  },
+  {
+   "q": "Xavfsiz WebSocket protokoli?"
+  },
+  {
+   "q": "Odatdagi yopilish kodi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Server → brauzer bir tomonlama?",
+   "options": [
+    "FormData",
+    "SSE",
+    "WebSocket shart",
+    "fetch POST"
+   ]
+  },
+  {
+   "q": "SSE uzilsa?",
+   "options": [
+    "Sahifa yangilanadi",
+    "Xato",
+    "Yopiladi",
+    "O'zi qayta ulanadi"
+   ]
+  },
+  {
+   "q": "<code>ws.send</code> onopen'dan oldin?",
+   "options": [
+    "Xato",
+    "Yopiladi",
+    "Kutadi",
+    "Yuboradi"
+   ]
+  },
+  {
+   "q": "WS va CORS?",
+   "options": [
+    "Bor",
+    "Preflight",
+    "Faqat wss",
+    "CORS yo'q"
+   ]
+  },
+  {
+   "q": "Qayta ulanishda nega kutish ortadi?",
+   "options": [
+    "Serverni bosib qo'ymaslik",
+    "Chiroyli",
+    "Majburiy",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Token qayerda yuborilmasin?",
+   "options": [
+    "Cookie'da",
+    "Manzilda",
+    "Sarlavhada",
+    "Birinchi xabarda"
+   ]
+  }
+ ]
+}

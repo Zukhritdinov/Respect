@@ -1,0 +1,65 @@
+{
+ "id": "99.1",
+ "topic": 99,
+ "title": "app.openapi ni almashtirish",
+ "html": "<p><code>/openapi.json</code> so'ralganda FastAPI <code>app.openapi()</code> ni chaqiradi: birinchi marta sxemani yasaydi, <code>app.openapi_schema</code> da saqlaydi va keyin o'shani qaytaraveradi. Sxemaga FastAPI parametrlarida yo'q narsa qo'shish kerak bo'lsa — logotip, qo'shimcha server, hamma endpoint uchun umumiy 401 — shu metodni almashtiramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI\n<span class=\"k\">from</span> fastapi.openapi.utils <span class=\"k\">import</span> get_openapi\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>, version=<span class=\"s\">\"2.5.0\"</span>)\nrouter = APIRouter(prefix=<span class=\"s\">\"/kurslar\"</span>)\nyasaldi = []\n\n\n@router.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> []\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {}\n\n\napp.include_router(router)\n\n\n<span class=\"k\">def</span> oz_sxemam():\n    <span class=\"k\">if</span> app.openapi_schema:\n        <span class=\"k\">return</span> app.openapi_schema\n    yasaldi.append(1)\n    sxema = get_openapi(title=app.title, version=app.version, routes=app.routes)\n    sxema[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"x-logo\"</span>] = {<span class=\"s\">\"url\"</span>: <span class=\"s\">\"/static/logo.png\"</span>}\n    sxema[<span class=\"s\">\"servers\"</span>] = [{<span class=\"s\">\"url\"</span>: <span class=\"s\">\"https://api.respect.uz\"</span>, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Asosiy\"</span>}, {<span class=\"s\">\"url\"</span>: <span class=\"s\">\"http://localhost:8000\"</span>, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Mahalliy\"</span>}]\n    <span class=\"k\">for</span> metodlar <span class=\"k\">in</span> sxema[<span class=\"s\">\"paths\"</span>].values():\n        <span class=\"k\">for</span> op <span class=\"k\">in</span> metodlar.values():\n            op[<span class=\"s\">\"responses\"</span>].setdefault(<span class=\"s\">\"401\"</span>, {<span class=\"s\">\"description\"</span>: <span class=\"s\">\"Token kerak\"</span>})\n    app.openapi_schema = sxema\n    <span class=\"k\">return</span> sxema\n\n\napp.openapi = oz_sxemam\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    s = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()\n<span class=\"t\">print</span>(s[<span class=\"s\">\"info\"</span>])\n<span class=\"t\">print</span>([x[<span class=\"s\">\"url\"</span>] <span class=\"k\">for</span> x <span class=\"k\">in</span> s[<span class=\"s\">\"servers\"</span>]])\n<span class=\"t\">print</span>({yol: <span class=\"t\">sorted</span>(m[<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>]) <span class=\"k\">for</span> yol, m <span class=\"k\">in</span> s[<span class=\"s\">\"paths\"</span>].items()})\n<span class=\"t\">print</span>(<span class=\"s\">\"sxema necha marta yasaldi:\"</span>, <span class=\"t\">len</span>(yasaldi))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>24</td><td><code><span class=\"k\">if</span> app.openapi_schema:</code></td><td>Kesh: tayyor bo'lsa — darhol qaytaramiz. Bu qator bo'lmasa, har <code>/openapi.json</code> so'rovida sxema qayta yasaladi.</td></tr><tr><td>27</td><td><code>sxema = get_openapi(title=app.title, version=app.version, routes=app.routes)</code></td><td><code>get_openapi</code> — sxemani yasaydigan funksiya. <code>routes=app.routes</code> ulangan routerlarni ham oladi.</td></tr><tr><td>28</td><td><code>sxema[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"x-logo\"</span>] = {<span class=\"s\">\"url\"</span>: <span class=\"s\">\"/static/logo.png\"</span>}</code></td><td><code>x-</code> bilan boshlanadigan maydonlar — kengaytmalar (54.2). <code>x-logo</code> ni ReDoc tushunadi.</td></tr><tr><td>32</td><td><code>op[<span class=\"s\">\"responses\"</span>].setdefault(<span class=\"s\">\"401\"</span>, {<span class=\"s\">\"description\"</span>: <span class=\"s\">\"Token kerak\"</span>})</code></td><td>Barcha endpoint'larga umumiy javob. <code>setdefault</code> — endpoint o'zi 401 yozgan bo'lsa, ustidan yozmaydi.</td></tr><tr><td>37</td><td><code>app.openapi = oz_sxemam</code></td><td>Metodni o'z funksiyamiz bilan almashtiramiz (qavssiz).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'title': 'Respect School API', 'version': '2.5.0', 'x-logo': {'url': '/static/logo.png'}}\n['https://api.respect.uz', 'http://localhost:8000']\n{'/men': ['200', '401'], '/kurslar/': ['200', '401']}\nsxema necha marta yasaldi: 1</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Kesh tufayli sxema <b>birinchi so'rovda</b> muzlaydi. Undan keyin qo'shilgan endpoint hujjatda ko'rinmaydi. Dinamik endpoint qo'shsangiz, <code>app.openapi_schema = None</code> qilib keshni tozalang.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'p narsa uchun metodni almashtirish shart emas: nom, versiya, aloqa — 47-mavzu; umumiy javoblar — <code>APIRouter(responses=...)</code> (58); bitta endpoint — <code>openapi_extra</code> (54.2).</div>\n<h3>Sxema o'zgarishini ushlash</h3>\n<p>Frontend va mobil jamoalar sxemaga tayanadi (81-mavzu). Kimdir bilmasdan maydonni o'chirsa, buni <b>testda</b> ushlash mumkin: kelishilgan sxema faylda saqlanadi va solishtiriladi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">def</span> ilova(maydonlar: <span class=\"t\">dict</span>) -&gt; FastAPI:\n    app = FastAPI()\n    Kitob = <span class=\"t\">type</span>(<span class=\"s\">\"Kitob\"</span>, (BaseModel,), {<span class=\"s\">\"__annotations__\"</span>: maydonlar, <span class=\"s\">\"__module__\"</span>: <span class=\"t\">__name__</span>})\n\n    @app.get(<span class=\"s\">\"/kitob\"</span>)\n    <span class=\"k\">def</span> kitob() -&gt; Kitob:\n        <span class=\"k\">raise</span> <span class=\"t\">NotImplementedError</span>\n\n    <span class=\"k\">return</span> app\n\n\n<span class=\"k\">def</span> maydonlar(sxema: <span class=\"t\">dict</span>) -&gt; <span class=\"t\">set</span>[<span class=\"t\">str</span>]:\n    <span class=\"k\">return</span> {<span class=\"s\">f\"{model}.{m}\"</span> <span class=\"k\">for</span> model, d <span class=\"k\">in</span> sxema[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>].items() <span class=\"k\">for</span> m <span class=\"k\">in</span> d[<span class=\"s\">\"properties\"</span>]}\n\n\nfayl = Path(<span class=\"s\">\"openapi.json\"</span>)\nfayl.write_text(json.dumps(ilova({<span class=\"s\">\"nom\"</span>: <span class=\"t\">str</span>, <span class=\"s\">\"narx\"</span>: <span class=\"t\">int</span>}).openapi(), sort_keys=<span class=\"k\">True</span>, indent=1), encoding=<span class=\"s\">\"utf8\"</span>)\n\nkelishilgan = maydonlar(json.loads(fayl.read_text(encoding=<span class=\"s\">\"utf8\"</span>)))\nhozirgi = maydonlar(ilova({<span class=\"s\">\"nom\"</span>: <span class=\"t\">str</span>, <span class=\"s\">\"muallif\"</span>: <span class=\"t\">str</span>}).openapi())\n<span class=\"t\">print</span>(<span class=\"s\">\"yo'qolgan:\"</span>, <span class=\"t\">sorted</span>(kelishilgan - hozirgi))\n<span class=\"t\">print</span>(<span class=\"s\">\"qo'shilgan:\"</span>, <span class=\"t\">sorted</span>(hozirgi - kelishilgan))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>24</td><td><code>fayl.write_text(json.dumps(ilova({<span class=\"s\">\"nom\"</span>: <span class=\"t\">str</span>, <span class=\"s\">\"narx\"</span>: <span class=\"t\">int</span>}).openapi(), sort_keys=<span class=\"k\">True</span>, indent=1), encoding=<span class=\"s\">\"utf8\"</span>)</code></td><td><code>sort_keys</code> — fayl git'da barqaror ko'rinsin. Bu faylni repozitoriyga qo'shing.</td></tr><tr><td>28</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"yo'qolgan:\"</span>, <span class=\"t\">sorted</span>(kelishilgan - hozirgi))</code></td><td>Yo'qolgan maydon — mijozlarni <b>buzadi</b>: testda <code>assert not (kelishilgan - hozirgi)</code>.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"qo'shilgan:\"</span>, <span class=\"t\">sorted</span>(hozirgi - kelishilgan))</code></td><td>Qo'shilgan maydon odatda xavfsiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">yo'qolgan: ['Kitob.narx']\nqo'shilgan: ['Kitob.muallif']</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"99.1\"><div class=\"card\"><b>🧪 Simulyator — OpenAPI JSON.</b> title <input id=\"ox_t\" value=\"Custom title\" size=\"12\" oninput=\"oxA()\"> version <input id=\"ox_v\" value=\"2.5.0\" size=\"6\" oninput=\"oxA()\"> <label><input type=\"checkbox\" id=\"ox_l\" checked onchange=\"oxA()\"> x-logo qo'shish</label>\n<pre id=\"ox_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>app.openapi = funksiya</code> — sxemani almashtirish; ichida <code>get_openapi(...)</code> va kesh.</li><li>Kesh birinchi so'rovda muzlaydi; tozalash — <code>app.openapi_schema = None</code>.</li><li>Sxemani faylda saqlab, testda solishtirish — buzuvchi o'zgarishlarni ushlaydi.</li><li>Keyingi mavzu: kirish va chiqish sxemalari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Sxema keshlanadigan ilova atributi? (<code>app....</code>)"
+  },
+  {
+   "q": "Sxemani yasaydigan funksiya (<code>fastapi.openapi.utils</code> dan)?"
+  },
+  {
+   "q": "OpenAPI kengaytma maydonlari qanday boshlanadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>app.openapi()</code> ikkinchi chaqiruvda?",
+   "options": [
+    "None",
+    "Keshdan qaytaradi",
+    "Xato",
+    "Qayta yasaydi"
+   ]
+  },
+  {
+   "q": "Kesh sababli keyin qo'shilgan endpoint?",
+   "options": [
+    "Hujjatda ko'rinmasligi mumkin",
+    "Ishlamaydi",
+    "Xato",
+    "Ko'rinadi"
+   ]
+  },
+  {
+   "q": "Keshni tozalash?",
+   "options": [
+    "del app",
+    "app.clear()",
+    "app.openapi_schema = None",
+    "restart majburiy"
+   ]
+  },
+  {
+   "q": "Mijozlarni buzadigan o'zgarish?",
+   "options": [
+    "Tavsif o'zgarishi",
+    "Maydon qo'shish",
+    "Maydon o'chirish",
+    "Teg"
+   ]
+  },
+  {
+   "q": "<code>routes=app.routes</code> ulangan routerlarni oladimi?",
+   "options": [
+    "Faqat GET",
+    "Ha",
+    "Faqat birinchisini",
+    "Yo'q"
+   ]
+  }
+ ]
+}

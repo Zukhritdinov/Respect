@@ -1,0 +1,65 @@
+{
+ "id": "82.1",
+ "topic": 82,
+ "title": "Optional chalkashligi, Union va Literal",
+ "html": "<p><code>Optional[str]</code> nomi chalkash: u \"ixtiyoriy\" emas, \"<code>None</code> bo'lishi mumkin\" degani. Parametr ixtiyoriymi-yo'qligini <b>standart qiymat</b> belgilaydi, tur emas. FastAPI'da farqni ko'ramiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Literal, Optional\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/a\"</span>)\n<span class=\"k\">def</span> a(q: Optional[<span class=\"t\">str</span>]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"q\"</span>: q}\n\n\n@app.get(<span class=\"s\">\"/b\"</span>)\n<span class=\"k\">def</span> b(q: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"q\"</span>: q}\n\n\n@app.get(<span class=\"s\">\"/c\"</span>)\n<span class=\"k\">def</span> c(tartib: Literal[<span class=\"s\">\"nom\"</span>, <span class=\"s\">\"narx\"</span>] = <span class=\"s\">\"nom\"</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"tartib\"</span>: tartib}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> a(q: Optional[<span class=\"t\">str</span>]):</code></td><td><code>Optional[str]</code>, lekin standart qiymat yo'q — parametr <b>majburiy</b>, 422.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> b(q: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td><code>str | None</code> — <code>Optional[str]</code> bilan aynan bir xil tur, lekin ma'nosi ochiq. Ixtiyoriy qilgan narsa — <code>= None</code>.</td></tr><tr><td>19</td><td><code><span class=\"k\">def</span> c(tartib: Literal[<span class=\"s\">\"nom\"</span>, <span class=\"s\">\"narx\"</span>] = <span class=\"s\">\"nom\"</span>):</code></td><td><code>Literal</code> — faqat sanab o'tilgan qiymatlar. Alohida <code>Enum</code> klass yozmasdan cheklash; hujjatda ham tanlov ro'yxati bo'lib chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /a\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"query\", \"q\"], \"msg\": \"Field required\", \"input\": null}]}\n\n→ GET /b\n← 200\n{\"q\": null}\n\n→ GET /c?tartib=narx\n← 200\n{\"tartib\": \"narx\"}\n\n→ GET /c?tartib=rang\n← 422\n{\"detail\": [{\"type\": \"literal_error\", \"loc\": [\"query\", \"tartib\"], \"msg\": \"Input should be 'nom' or 'narx'\", \"input\": \"rang\", \"ctx\": {\"expected\": \"'nom' or 'narx'\"}}]}</pre></details>\n<table><thead><tr><th>Yozuv</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>Optional[X]</code></td><td><code>X</code> yoki <code>None</code> (nomi chalg'itadi)</td></tr><tr><td><code>Union[X, None]</code></td><td>Xuddi shu, aniqroq</td></tr><tr><td><code>X | None</code></td><td>Xuddi shu, zamonaviy va qisqa (Python 3.10+) — <b>shuni ishlating</b></td></tr><tr><td><code>Literal[\"a\", \"b\"]</code></td><td>Faqat <code>\"a\"</code> yoki <code>\"b\"</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Parametrni ixtiyoriy qilish uchun doim ikki narsa kerak: tur <code>X | None</code> <b>va</b> standart qiymat <code>= None</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"82.1\"><div class=\"card\"><b>🧪 Simulyator — majburiy yoki ixtiyoriy?</b> Imzo: <select id=\"pt_s\" onchange=\"ptA()\"><option value=\"0\">name: str</option><option value=\"1\">name: str | None</option><option value=\"2\">name: str | None = None</option><option value=\"3\">name: Optional[str]</option></select>\nChaqiruv: <select id=\"pt_c\" onchange=\"ptA()\"><option value=\"a\">say_hi()</option><option value=\"b\">say_hi(name=None)</option><option value=\"c\">say_hi(name=\"Ali\")</option></select>\n<pre id=\"pt_o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Optional[X]</code> = <code>X | None</code>; ixtiyoriylikni standart qiymat belgilaydi.</li><li><code>X | None</code> yozuvini ishlating.</li><li><code>Literal</code> — ruxsat etilgan qiymatlar ro'yxati, Enum'siz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>Optional[str]</code> ning zamonaviy yozilishi?"
+  },
+  {
+   "q": "<code>def f(q: Optional[str])</code> endpoint'ida <code>q</code> yuborilmasa qaysi status kod?"
+  },
+  {
+   "q": "Faqat sanab o'tilgan qiymatlarga ruxsat beruvchi typing turi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Parametrni ixtiyoriy qiladigan narsa?",
+   "options": [
+    "Optional turi",
+    "| None turi",
+    "Standart qiymat (= None)",
+    "Query()"
+   ]
+  },
+  {
+   "q": "<code>Optional[str]</code> va <code>str | None</code>?",
+   "options": [
+    "Optional — ixtiyoriy",
+    "Bir xil tur",
+    "| xato",
+    "Farqli"
+   ]
+  },
+  {
+   "q": "<code>Literal[\"nom\", \"narx\"]</code> va <code>?tartib=rang</code>?",
+   "options": [
+    "422",
+    "404",
+    "None",
+    "200"
+   ]
+  },
+  {
+   "q": "<code>Literal</code> ning Enum'dan afzalligi?",
+   "options": [
+    "Alohida klass yozish shart emas",
+    "Xavfsizroq",
+    "Ko'proq metod",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "<code>q: str | None</code> (standart qiymatsiz)?",
+   "options": [
+    "Xato",
+    "Har doim None",
+    "Majburiy",
+    "Ixtiyoriy"
+   ]
+  }
+ ]
+}

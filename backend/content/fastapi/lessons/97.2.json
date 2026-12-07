@@ -1,0 +1,62 @@
+{
+ "id": "97.2",
+ "topic": 97,
+ "title": "Bitta router uchun: vaqt o'lchash va xatoni yozib olish",
+ "html": "<p><code>APIRouter(route_class=...)</code> bilan maxsus klass faqat shu guruhga qo'llanadi. Quyida ikki foydali misol bitta klassda: sekin endpoint'ni o'lchash va 422 xatosida <b>qanday tana kelganini</b> yozib olish. Tanada parol bo'lishi mumkin, shuning uchun maxfiy maydonlar yashiriladi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">import</span> time\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI, Request, Response\n<span class=\"k\">from</span> fastapi.exceptions <span class=\"k\">import</span> RequestValidationError\n<span class=\"k\">from</span> fastapi.routing <span class=\"k\">import</span> APIRoute\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\nMAXFIY = {<span class=\"s\">\"parol\"</span>, <span class=\"s\">\"token\"</span>}\nJURNAL = []\n\n\n<span class=\"k\">def</span> yashir(tana: <span class=\"t\">bytes</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">try</span>:\n        malumot = json.loads(tana)\n    <span class=\"k\">except</span> <span class=\"t\">ValueError</span>:\n        <span class=\"k\">return</span> <span class=\"s\">f\"&lt;JSON emas, {len(tana)} bayt&gt;\"</span>\n    <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(malumot, <span class=\"t\">dict</span>):\n        malumot = {k: <span class=\"s\">\"***\"</span> <span class=\"k\">if</span> k <span class=\"k\">in</span> MAXFIY <span class=\"k\">else</span> v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> malumot.items()}\n    <span class=\"k\">return</span> json.dumps(malumot)\n\n\n<span class=\"k\">class</span> KuzatuvYoli(APIRoute):\n    <span class=\"k\">def</span> get_route_handler(self):\n        asl = <span class=\"t\">super</span>().get_route_handler()\n\n        <span class=\"k\">async</span> <span class=\"k\">def</span> ishlov(request: Request) -&gt; Response:\n            boshlanish = time.perf_counter()\n            <span class=\"k\">try</span>:\n                javob = <span class=\"k\">await</span> asl(request)\n            <span class=\"k\">except</span> RequestValidationError <span class=\"k\">as</span> e:\n                JURNAL.append((request.url.path, [x[<span class=\"s\">\"loc\"</span>][-1] <span class=\"k\">for</span> x <span class=\"k\">in</span> e.errors()], yashir(<span class=\"k\">await</span> request.body())))\n                <span class=\"k\">raise</span>\n            javob.headers[<span class=\"s\">\"X-Vaqt-Ms\"</span>] = <span class=\"s\">f\"{(time.perf_counter() - boshlanish) * 1000:.0f}\"</span>\n            <span class=\"k\">return</span> javob\n\n        <span class=\"k\">return</span> ishlov\n\n\n<span class=\"k\">class</span> Kirish(BaseModel):\n    login: <span class=\"t\">str</span>\n    parol: <span class=\"t\">str</span>\n    yosh: <span class=\"t\">int</span>\n\n\napp = FastAPI()\nrouter = APIRouter(route_class=KuzatuvYoli)\n\n\n@router.post(<span class=\"s\">\"/kirish\"</span>)\n<span class=\"k\">def</span> kirish(k: Kirish):\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: k.login}\n\n\n@app.get(<span class=\"s\">\"/oddiy\"</span>)\n<span class=\"k\">def</span> oddiy():\n    <span class=\"k\">return</span> {}\n\n\napp.include_router(router)\n\nmijoz = TestClient(app)\nr = mijoz.post(<span class=\"s\">\"/kirish\"</span>, json={<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol\"</span>: <span class=\"s\">\"maxfiy123\"</span>, <span class=\"s\">\"yosh\"</span>: 20})\n<span class=\"t\">print</span>(<span class=\"s\">\"kirish:\"</span>, r.status_code, <span class=\"s\">\"x-vaqt-ms\"</span> <span class=\"k\">in</span> r.headers)\n<span class=\"t\">print</span>(<span class=\"s\">\"oddiy:\"</span>, <span class=\"s\">\"x-vaqt-ms\"</span> <span class=\"k\">in</span> mijoz.get(<span class=\"s\">\"/oddiy\"</span>).headers)\n<span class=\"t\">print</span>(<span class=\"s\">\"xato:\"</span>, mijoz.post(<span class=\"s\">\"/kirish\"</span>, json={<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"parol\"</span>: <span class=\"s\">\"maxfiy123\"</span>, <span class=\"s\">\"yosh\"</span>: <span class=\"s\">\"yigirma\"</span>}).status_code)\n<span class=\"t\">print</span>(<span class=\"s\">\"buzuq:\"</span>, mijoz.post(<span class=\"s\">\"/kirish\"</span>, content=<span class=\"s\">b\"{salom\"</span>, headers={<span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span>}).status_code)\n<span class=\"k\">for</span> yozuv <span class=\"k\">in</span> JURNAL:\n    <span class=\"t\">print</span>(yozuv)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>33</td><td><code>JURNAL.append((request.url.path, [x[<span class=\"s\">\"loc\"</span>][-1] <span class=\"k\">for</span> x <span class=\"k\">in</span> e.errors()], yashir(<span class=\"k\">await</span> request.body())))</code></td><td>Xato paytida ham tana qo'limizda: u shu so'rov obyektida saqlangan.</td></tr><tr><td>34</td><td><code><span class=\"k\">raise</span></code></td><td><code>raise</code> — xatoni qayta ko'tarish: mijoz odatdagi 422 javobini oladi, biz faqat yozib oldik.</td></tr><tr><td>48</td><td><code>router = APIRouter(route_class=KuzatuvYoli)</code></td><td><code>route_class</code> faqat shu routerga. <code>/oddiy</code> da <code>X-Vaqt-Ms</code> yo'q.</td></tr><tr><td>70</td><td><code><span class=\"t\">print</span>(yozuv)</code></td><td>Jurnalda qaysi maydon xato va tana bor, lekin <code>parol</code> o'rnida <code>***</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kirish: 200 True\noddiy: False\nxato: 422\nbuzuq: 422\n('/kirish', ['yosh'], '{\"login\": \"aziz\", \"parol\": \"***\", \"yosh\": \"yigirma\"}')\n('/kirish', [1], '&lt;JSON emas, 6 bayt&gt;')</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> So'rov tanasini jurnalga yozish — xavfli odat: parol, karta raqami, shaxsiy ma'lumot log'da yillab qoladi. Faqat kerakli endpoint'da, maxfiy maydonlarni yashirib va qisqa muddatga yozing. Pydantic'ning o'z xato xabarida (<code>input</code>) ham kelgan qiymat bo'lishini unutmang.</div>\n<table><thead><tr><th>Vazifa</th><th>Vosita</th></tr></thead><tbody><tr><td>Barcha so'rovlar, 404 ham</td><td>Middleware (40, 67)</td></tr><tr><td>Bitta guruh, tana va xato bilan ishlash</td><td><code>APIRoute</code> avlodi</td></tr><tr><td>Qiymat berish, ruxsat tekshirish</td><td>Bog'liqlik (30)</td></tr><tr><td>Xato javobi shaklini o'zgartirish</td><td><code>exception_handler</code> (26.3)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"97.2\"><div class=\"card\"><b>🧪 Simulyator — qaysi route o'lchanadi?</b> So'rov: <select id=\"rt2_p\" onchange=\"rtB()\"><option>/</option><option selected>/timed</option></select>\n<pre id=\"rt2_o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>APIRouter(route_class=K)</code> — faqat shu guruh.</li><li><code>except RequestValidationError ... raise</code> — xatoni yozib olib, o'zgartirmasdan o'tkazish.</li><li>Tanani jurnalga yozsangiz, maxfiy maydonlarni yashiring.</li><li>Keyingi mavzu: hujjatni sozlamadan boshqarish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Maxsus APIRoute klassini bitta routerga beruvchi parametr?"
+  },
+  {
+   "q": "So'rov tekshiruvi xatosi istisnosi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>route_class</code> routerga berilsa, boshqa endpoint'lar?",
+   "options": [
+    "Ta'sirlanmaydi",
+    "Hammasi",
+    "Faqat GET",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>except</code> dan keyin <code>raise</code> nega?",
+   "options": [
+    "Mijoz odatdagi 422 ni olsin",
+    "Majburiy emas",
+    "Log uchun",
+    "500 uchun"
+   ]
+  },
+  {
+   "q": "Tanani log'ga yozishda?",
+   "options": [
+    "Shifrlanmaydi",
+    "Faqat parol",
+    "Maxfiy maydonlar yashiriladi",
+    "Hammasi yoziladi"
+   ]
+  },
+  {
+   "q": "404 larni ham ushlash kerak bo'lsa?",
+   "options": [
+    "Model",
+    "Depends",
+    "Middleware",
+    "APIRoute"
+   ]
+  },
+  {
+   "q": "Xato javobi shaklini o'zgartirish?",
+   "options": [
+    "middleware",
+    "CORS",
+    "exception_handler",
+    "route_class"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "58.1",
+ "topic": 58,
+ "title": "responses=: 404, 403 va rasm javoblarini hujjatlash",
+ "html": "<p>FastAPI hujjatga avtomatik ikkita javob yozadi: muvaffaqiyatli (200) va tekshiruv xatosi (422). Lekin endpoint 404 yoki 403 ham qaytarishi mumkin — frontend dasturchi buni hujjatdan bilishi kerak. <code>responses=</code> parametri qo'shimcha javoblarni <b>model</b> va <b>tavsif</b> bilan hujjatga yozadi:</p>\n<pre><span class=\"k\">import</span> json\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.responses <span class=\"k\">import</span> FileResponse\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Xabar(BaseModel):\n    detail: <span class=\"t\">str</span>\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    nom: <span class=\"t\">str</span>\n\n\nUMUMIY = {\n    403: {<span class=\"s\">\"model\"</span>: Xabar, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Ruxsat yo'q\"</span>},\n    404: {<span class=\"s\">\"model\"</span>: Xabar, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Kitob topilmadi\"</span>},\n}\n\n\n@app.get(\n    <span class=\"s\">\"/kitoblar/{kid}\"</span>,\n    response_model=Kitob,\n    responses={**UMUMIY, 200: {<span class=\"s\">\"content\"</span>: {<span class=\"s\">\"image/png\"</span>: {}}, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Kitob ma'lumoti yoki muqovasi (?muqova=1)\"</span>}},\n)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>, muqova: <span class=\"t\">bool</span> = <span class=\"k\">False</span>):\n    <span class=\"k\">if</span> kid != 1:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">if</span> muqova:\n        <span class=\"k\">return</span> FileResponse(<span class=\"s\">\"muqova.png\"</span>, media_type=<span class=\"s\">\"image/png\"</span>)\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: 1, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>}\n\n\njavoblar = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/kitoblar/{kid}\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"responses\"</span>]\n<span class=\"k\">for</span> kod <span class=\"k\">in</span> <span class=\"t\">sorted</span>(javoblar):\n    <span class=\"t\">print</span>(kod, <span class=\"s\">\"|\"</span>, javoblar[kod][<span class=\"s\">\"description\"</span>], <span class=\"s\">\"|\"</span>, <span class=\"t\">list</span>(javoblar[kod].get(<span class=\"s\">\"content\"</span>, {})))\n<span class=\"t\">print</span>(json.dumps(javoblar[<span class=\"s\">\"404\"</span>][<span class=\"s\">\"content\"</span>][<span class=\"s\">\"application/json\"</span>][<span class=\"s\">\"schema\"</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">class</span> Xabar(BaseModel):</code></td><td>Xato javobining modeli — <code>HTTPException</code> qaytaradigan <code>{\"detail\": \"...\"}</code> shakliga mos.</td></tr><tr><td>20</td><td><code>UMUMIY = {</code></td><td>Umumiy javoblar lug'ati: kod → <code>model</code> va <code>description</code>. Uni ko'p endpoint'da qayta ishlatish mumkin.</td></tr><tr><td>29</td><td><code>responses={**UMUMIY, 200: {<span class=\"s\">\"content\"</span>: {<span class=\"s\">\"image/png\"</span>: {}}, <span class=\"s\">\"description\"</span>: <span class=\"s\">\"Kitob ma'lumoti yoki muqovasi (?muqova=1)\"</span>}},</code></td><td><code>{**UMUMIY, 200: ...}</code> — umumiy lug'atni ochib, endpoint'ga xos javobni qo'shamiz. 200 uchun qo'shimcha <code>image/png</code> turi — <code>response_model</code> dagi JSON sxemasi saqlanib qoladi.</td></tr><tr><td>35</td><td><code><span class=\"k\">return</span> FileResponse(<span class=\"s\">\"muqova.png\"</span>, media_type=<span class=\"s\">\"image/png\"</span>)</code></td><td>Haqiqatan rasm qaytarish — <code>FileResponse</code> (53-mavzu). Hujjatdagi <code>image/png</code> aynan shu holatni tasvirlaydi.</td></tr><tr><td>41</td><td><code><span class=\"t\">print</span>(kod, <span class=\"s\">\"|\"</span>, javoblar[kod][<span class=\"s\">\"description\"</span>], <span class=\"s\">\"|\"</span>, <span class=\"t\">list</span>(javoblar[kod].get(<span class=\"s\">\"content\"</span>, {})))</code></td><td>Hujjatda endi beshta javob: 200 (JSON va PNG), 403, 404 va avtomatik 422.</td></tr><tr><td>42</td><td><code><span class=\"t\">print</span>(json.dumps(javoblar[<span class=\"s\">\"404\"</span>][<span class=\"s\">\"content\"</span>][<span class=\"s\">\"application/json\"</span>][<span class=\"s\">\"schema\"</span>]))</code></td><td>404 ning sxemasi <code>Xabar</code> modeliga havola — frontend generatori xato turini ham biladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200 | Kitob ma'lumoti yoki muqovasi (?muqova=1) | ['application/json', 'image/png']\n403 | Ruxsat yo'q | ['application/json']\n404 | Kitob topilmadi | ['application/json']\n422 | Validation Error | ['application/json']\n{\"$ref\": \"#/components/schemas/Xabar\"}</pre></details>\n<p><code>responses=</code> faqat <b>hujjat</b> — u javobni tekshirmaydi va o'zgartirmaydi. 404 ni haqiqatan qaytarish hamon <code>HTTPException</code> vazifasi. Umumiy javoblarni <code>APIRouter(responses=...)</code> yoki <code>include_router(..., responses=...)</code> ga ham berish mumkin (43-mavzu) — shunda router'dagi barcha endpoint'lar ularni oladi.</p>\n<h2>Mavzu xulosasi (53–58)</h2>\n<table><thead><tr><th>Kerak</th><th>Vosita</th></tr></thead><tbody><tr><td>Bayt/matn oqimi, fayl</td><td><code>StreamingResponse</code>, <code>FileResponse</code> (53)</td></tr><tr><td>Endpoint nomi va sxema qo'shimchalari</td><td><code>operation_id</code>, <code>openapi_extra</code> (54)</td></tr><tr><td>Holatga qarab status</td><td><code>response.status_code</code> yoki <code>JSONResponse</code> (55)</td></tr><tr><td>JSON bo'lmagan format</td><td><code>Response(content, media_type)</code> (56)</td></tr><tr><td>HTML, matn, yo'naltirish</td><td><code>response_class=...</code>, <code>RedirectResponse</code> (57)</td></tr><tr><td>Qo'shimcha javoblarni hujjatlash</td><td><code>responses={kod: {...}}</code> (58)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"58.1\"><div class=\"card\"><b>🧪 Simulyator — <code>responses</code> konstruktori.</b> Belgilang, OpenAPI'da qanday javoblar paydo bo'lishini ko'ring:<br>\n<label><input type=\"checkbox\" id=\"ar_404\" checked onchange=\"arA()\"> 404 + model Message</label> <label><input type=\"checkbox\" id=\"ar_403\" onchange=\"arA()\"> 403 (**shared)</label> <label><input type=\"checkbox\" id=\"ar_302\" onchange=\"arA()\"> 302 (**shared)</label> <label><input type=\"checkbox\" id=\"ar_png\" onchange=\"arA()\"> 200 + image/png</label> <label><input type=\"checkbox\" id=\"ar_ex\" onchange=\"arA()\"> 200 + example</label>\n<pre id=\"ar_o\" style=\"min-height:260px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>responses={404: {\"model\": Xabar, \"description\": ...}}</code> — qo'shimcha javob hujjatda.</li><li><code>content</code> bilan boshqa turlar (<code>image/png</code>) ham hujjatlanadi.</li><li>Umumiy javoblar lug'ati <code>**</code> bilan qayta ishlatiladi; router darajasida ham beriladi.</li><li><code>responses=</code> faqat hujjat — xatoni <code>HTTPException</code> qaytaradi.</li><li>Keyingi mavzu: javobga cookie qo'yish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Qo'shimcha javoblarni hujjatlash uchun dekorator parametri?"
+  },
+  {
+   "q": "<code>responses</code> ichida javob modelini ko'rsatuvchi kalit?"
+  },
+  {
+   "q": "Ikki lug'atni yangi lug'atga ochib qo'shish operatori? (<code>{...UMUMIY, ...}</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FastAPI avtomatik hujjatlaydigan javoblar?",
+   "options": [
+    "Hech biri",
+    "200 va 422",
+    "200, 404, 500",
+    "Faqat 200"
+   ]
+  },
+  {
+   "q": "<code>responses=</code> javobni tekshiradimi?",
+   "options": [
+    "Yo'q, faqat hujjat",
+    "Faqat model bilan",
+    "Ha",
+    "Faqat 404 ni"
+   ]
+  },
+  {
+   "q": "404 javobini haqiqatan qaytarish?",
+   "options": [
+    "responses=",
+    "HTTPException",
+    "status_code=404 dekoratorda",
+    "response_model"
+   ]
+  },
+  {
+   "q": "Rasm javobini hujjatlash?",
+   "options": [
+    "media=png",
+    "content: {\"image/png\": {}}",
+    "model=Image",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "Umumiy javoblarni router'ga berish?",
+   "options": [
+    "Faqat global",
+    "APIRouter(responses=...)",
+    "Middleware",
+    "Mumkin emas"
+   ]
+  }
+ ]
+}

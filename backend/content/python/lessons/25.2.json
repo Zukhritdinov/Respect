@@ -1,0 +1,74 @@
+{
+ "id": "25.2",
+ "topic": 25,
+ "title": "@dataclass — ma'lumot klasslarini qisqa yozish",
+ "html": "<p>Faqat ma'lumot saqlaydigan klassda <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> ni qo'lda yozish zerikarli. <code>@dataclass</code> ularni <b>tur izohlaridan</b> o'zi yasaydi:</p>\n<pre><span class=\"k\">from</span> dataclasses <span class=\"k\">import</span> asdict, dataclass, field, replace\n\n\n@dataclass\n<span class=\"k\">class</span> Mahsulot:\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">int</span>\n    soni: <span class=\"t\">int</span> = 1\n    teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)\n\n    <span class=\"k\">def</span> __post_init__(self):\n        <span class=\"k\">if</span> self.narx &lt; 0:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"narx manfiy\"</span>)\n\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> jami(self):\n        <span class=\"k\">return</span> self.narx * self.soni\n\n\na = Mahsulot(<span class=\"s\">\"Non\"</span>, 4000, 3)\nb = Mahsulot(<span class=\"s\">\"Non\"</span>, 4000, 3)\na.teglar.append(<span class=\"s\">\"yangi\"</span>)\n<span class=\"t\">print</span>(a, a.jami)\n<span class=\"t\">print</span>(a == b, Mahsulot(<span class=\"s\">\"Non\"</span>, 1) == Mahsulot(<span class=\"s\">\"Non\"</span>, 1))\n<span class=\"t\">print</span>(replace(b, soni=10), asdict(b))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>@dataclass</code></td><td><code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> avtomatik yaraladi.</td></tr><tr><td>9</td><td><code>teglar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = field(default_factory=<span class=\"t\">list</span>)</code></td><td>Ro'yxat uchun <code>default_factory</code>: har obyektga yangi (20.2 tuzog'i yo'q).</td></tr><tr><td>11</td><td><code><span class=\"k\">def</span> __post_init__(self):</code></td><td><code>__init__</code> tugagach chaqiriladi — tekshirish shu yerda.</td></tr><tr><td>23</td><td><code><span class=\"t\">print</span>(a, a.jami)</code></td><td>Tenglik maydonlar bo'yicha: <code>a</code> ning teglari boshqa, shuning uchun teng emas.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(a == b, Mahsulot(<span class=\"s\">\"Non\"</span>, 1) == Mahsulot(<span class=\"s\">\"Non\"</span>, 1))</code></td><td><code>replace</code> — o'zgartirilgan nusxa; <code>asdict</code> — lug'at (JSON uchun).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Mahsulot(nom='Non', narx=4000, soni=3, teglar=['yangi']) 12000\nFalse True\nMahsulot(nom='Non', narx=4000, soni=10, teglar=[]) {'nom': 'Non', 'narx': 4000, 'soni': 3, 'teglar': []}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Dataclass turlarni <b>tekshirmaydi</b>: <code>Mahsulot(nom=5, narx=1)</code> o'tib ketadi. Tekshirish kerak bo'lsa — <code>__post_init__</code> yoki Pydantic (FastAPI kursi).</div>\n<h2>frozen, order, kw_only, slots</h2>\n<pre><span class=\"k\">from</span> dataclasses <span class=\"k\">import</span> dataclass\n\n\n@dataclass(frozen=<span class=\"k\">True</span>, order=<span class=\"k\">True</span>)\n<span class=\"k\">class</span> Versiya:\n    asosiy: <span class=\"t\">int</span>\n    kichik: <span class=\"t\">int</span> = 0\n\n\n@dataclass(kw_only=<span class=\"k\">True</span>, slots=<span class=\"k\">True</span>)\n<span class=\"k\">class</span> Sozlama:\n    port: <span class=\"t\">int</span> = 8000\n    debug: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n\n\n<span class=\"t\">print</span>(Versiya(1, 2) &lt; Versiya(1, 10), <span class=\"t\">max</span>(Versiya(2), Versiya(1, 9)), <span class=\"t\">len</span>({Versiya(1), Versiya(1, 0)}))\n<span class=\"t\">print</span>(Sozlama(debug=<span class=\"k\">True</span>))\nv = Versiya(1)\nv.asosiy = 5</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>@dataclass(frozen=<span class=\"k\">True</span>, order=<span class=\"k\">True</span>)</code></td><td><code>frozen</code> — o'zgarmas (demak lug'at kaliti ham bo'ladi), <code>order</code> — <code>&lt;</code>, <code>&gt;</code> maydonlar tartibida.</td></tr><tr><td>10</td><td><code>@dataclass(kw_only=<span class=\"k\">True</span>, slots=<span class=\"k\">True</span>)</code></td><td><code>kw_only</code> — faqat nom bilan beriladi; <code>slots</code> — xotira tejaydi (22.2).</td></tr><tr><td>16</td><td><code><span class=\"t\">print</span>(Versiya(1, 2) &lt; Versiya(1, 10), <span class=\"t\">max</span>(Versiya(2), Versiya(1, 9)), <span class=\"t\">len</span>({Versiya(1), Versiya(1, 0)}))</code></td><td>Matn emas, son sifatida solishtirildi: 2 &lt; 10.</td></tr><tr><td>19</td><td><code>v.asosiy = 5</code></td><td>Muzlatilgan obyektni o'zgartirib bo'lmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True Versiya(asosiy=2, kichik=0) 1\nSozlama(port=8000, debug=True)\nTraceback (most recent call last):\n  ...\nFrozenInstanceError: cannot assign to field 'asosiy'</pre></details>\n<table><thead><tr><th>Vosita</th><th>Qachon</th></tr></thead><tbody><tr><td><code>namedtuple</code> (9.1)</td><td>Kichik, o'zgarmas, indeks ham kerak</td></tr><tr><td><code>@dataclass</code></td><td>Ma'lumot + bir nechta metod</td></tr><tr><td>Oddiy klass</td><td>Asosan xatti-harakat</td></tr><tr><td>Pydantic</td><td>Tashqaridan kelgan ma'lumotni tekshirish</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@dataclass</code> <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> yasaydi.</li><li><code>field(default_factory=list)</code>, <code>__post_init__</code>.</li><li><code>frozen</code>, <code>order</code>, <code>kw_only</code>, <code>slots</code>; <code>replace</code>, <code>asdict</code>.</li><li>Turlarni tekshirmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> dataclasses <span class=\"k\">import</span> dataclass\n@dataclass\n<span class=\"k\">class</span> A:\n    x: <span class=\"t\">int</span> = 1\n<span class=\"t\">print</span>(A())</pre>"
+  },
+  {
+   "q": "O'zgarmas dataclass parametri: <code>@dataclass(____=True)</code>"
+  },
+  {
+   "q": "<code>__init__</code> dan keyin chaqiriladigan metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@dataclass</code> nimani yasamaydi?",
+   "options": [
+    "__eq__",
+    "__init__",
+    "Tur tekshiruvini",
+    "__repr__"
+   ]
+  },
+  {
+   "q": "<code>teglar: list = []</code> dataclass'da?",
+   "options": [
+    "Ishlaydi",
+    "None",
+    "Umumiy ro'yxat",
+    "ValueError"
+   ]
+  },
+  {
+   "q": "<code>replace(b, soni=10)</code>?",
+   "options": [
+    "b ni o'zgartiradi",
+    "Yangi nusxa",
+    "Xato",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>order=True</code> nima beradi?",
+   "options": [
+    "Saralangan maydonlar",
+    "Tezlik",
+    "Xesh",
+    "Solishtirish amallari"
+   ]
+  },
+  {
+   "q": "JSON uchun lug'at olish?",
+   "options": [
+    "x.dict",
+    "asdict(x)",
+    "dict(x)",
+    "x.json()"
+   ]
+  },
+  {
+   "q": "<code>frozen=True</code> obyektga yozish?",
+   "options": [
+    "None",
+    "Ishlaydi",
+    "FrozenInstanceError",
+    "Jim"
+   ]
+  }
+ ]
+}

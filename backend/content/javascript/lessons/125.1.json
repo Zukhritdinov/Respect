@@ -1,0 +1,74 @@
+{
+ "id": "125.1",
+ "topic": 125,
+ "title": "Cookie bilan ishlash",
+ "html": "<p><b>Cookie</b> — brauzer saqlaydigan kichik satr; u har so'rovda serverga <b>o'zi</b> qo'shib yuboriladi. Odatda server qo'yadi (kirish sessiyasi).</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Garderob raqamchasi: palto (ma'lumot) omborda, sizda faqat raqamcha. Har kelganda ko'rsatasiz.</div>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">document</span>.cookie = <span class=\"s\">\"til=uz; path=/; max-age=3600; SameSite=Lax\"</span>;\n<span class=\"t\">document</span>.cookie = <span class=\"s\">\"ism=\"</span> + encodeURIComponent(<span class=\"s\">\"Ali; Vali\"</span>) + <span class=\"s\">\"; path=/\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.cookie);\n\n<span class=\"k\">const</span> cookielar = <span class=\"t\">Object</span>.fromEntries(<span class=\"t\">document</span>.cookie.split(<span class=\"s\">\"; \"</span>).map((q) =&gt; q.split(<span class=\"s\">\"=\"</span>).map(decodeURIComponent)));\n<span class=\"t\">console</span>.log(cookielar);\n\n<span class=\"t\">document</span>.cookie = <span class=\"s\">\"til=; path=/; max-age=0\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.cookie);\n\n<span class=\"k\">const</span> j = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/aks\"</span>);\n<span class=\"t\">console</span>.log((<span class=\"k\">await</span> j.json()).cookie);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">document</span>.cookie = <span class=\"s\">\"til=uz; path=/; max-age=3600; SameSite=Lax\"</span>;</code></td><td>G'alati yozuv: <code>=</code> butun cookie'ni almashtirmaydi, faqat <b>bittasini</b> qo'shadi/yangilaydi. <code>max-age</code> — soniyada; yozilmasa, brauzer yopilguncha.</td></tr><tr><td>2</td><td><code><span class=\"t\">document</span>.cookie = <span class=\"s\">\"ism=\"</span> + encodeURIComponent(<span class=\"s\">\"Ali; Vali\"</span>) + <span class=\"s\">\"; path=/\"</span>;</code></td><td><code>;</code> va bo'sh joy ajratuvchi — qiymatni kodlang.</td></tr><tr><td>3</td><td><code><span class=\"t\">console</span>.log(<span class=\"t\">document</span>.cookie);</code></td><td>O'qishda faqat nom=qiymat; muddat va boshqa sozlamalar <b>ko'rinmaydi</b>.</td></tr><tr><td>8</td><td><code><span class=\"t\">document</span>.cookie = <span class=\"s\">\"til=; path=/; max-age=0\"</span>;</code></td><td>O'chirish — muddatini 0 qilish. <code>path</code> ayni o'sha bo'lishi shart.</td></tr><tr><td>11</td><td><code><span class=\"k\">const</span> j = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/aks\"</span>);</code></td><td>So'rovga cookie o'zi qo'shildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">til=uz; ism=Ali%3B%20Vali\n{til: \"uz\", ism: \"Ali; Vali\"}\nism=Ali%3B%20Vali\nism=Ali%3B%20Vali</pre></details>\n<table><thead><tr><th>Sozlama</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>path</code>, <code>domain</code></td><td>Qaysi yo'l/poddomenlarga yuborilsin</td></tr><tr><td><code>max-age</code>, <code>expires</code></td><td>Muddat</td></tr><tr><td><code>Secure</code></td><td>Faqat HTTPS</td></tr><tr><td><code>HttpOnly</code></td><td>JavaScript <b>ko'rmaydi</b> — faqat server qo'ya oladi</td></tr><tr><td><code>SameSite=Lax</code></td><td>Boshqa saytdan faqat havola bosilganda (standart)</td></tr><tr><td><code>SameSite=Strict</code></td><td>Boshqa saytdan hech qachon</td></tr><tr><td><code>SameSite=None; Secure</code></td><td>Hamma joydan (masalan, ichki iframe)</td></tr></tbody></table>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">document</span>.cookie = <span class=\"s\">\"sir=1; HttpOnly; path=/\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.cookie.includes(<span class=\"s\">\"sir\"</span>));\n<span class=\"t\">document</span>.cookie = <span class=\"s\">\"katta=\"</span> + <span class=\"s\">\"x\"</span>.repeat(5000) + <span class=\"s\">\"; path=/\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.cookie.includes(<span class=\"s\">\"katta\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">document</span>.cookie = <span class=\"s\">\"sir=1; HttpOnly; path=/\"</span>;</code></td><td>JS <code>HttpOnly</code> cookie <b>qo'ya olmaydi</b> — butunlay e'tiborsiz qoldi.</td></tr><tr><td>3</td><td><code><span class=\"t\">document</span>.cookie = <span class=\"s\">\"katta=\"</span> + <span class=\"s\">\"x\"</span>.repeat(5000) + <span class=\"s\">\"; path=/\"</span>;</code></td><td>Bitta cookie taxminan 4 KB gacha: kattasi jimgina tashlandi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false\nfalse</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Kirish tokenini JS o'qiy oladigan joyda (oddiy cookie, localStorage) saqlamang: saytga bitta XSS (137) tushsa, token o'g'irlanadi. Eng yaxshisi — server qo'ygan <code>HttpOnly; Secure; SameSite=Lax</code> cookie.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Yangi API: <code>cookieStore.get(\"til\")</code> — promis qaytaradi va qulayroq, lekin hamma brauzerda yo'q. Cookie so'rovi (GDPR kabi) — statistika/reklama cookie'lari uchun foydalanuvchi roziligi kerak bo'lishi mumkin.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Cookie har so'rovda serverga ketadi; ~4 KB.</li><li><code>document.cookie =</code> bittasini yangilaydi; o'chirish — <code>max-age=0</code>.</li><li><code>HttpOnly</code> (JS ko'rmaydi), <code>Secure</code>, <code>SameSite</code>.</li><li>Token — <code>HttpOnly</code> cookie'da.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "JS'dan ko'rinmaydigan cookie sozlamasi?"
+  },
+  {
+   "q": "Boshqa saytdan yuborilishini cheklovchi sozlama?"
+  },
+  {
+   "q": "O'chirish uchun: <code>max-age=____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>document.cookie = \"a=1\"</code>?",
+   "options": [
+    "a ni qo'shadi/yangilaydi",
+    "Hammasini almashtiradi",
+    "Xato",
+    "O'chiradi"
+   ]
+  },
+  {
+   "q": "Cookie qayerga ketadi?",
+   "options": [
+    "Faqat JS'ga",
+    "Har so'rovda serverga",
+    "Boshqa saytlarga",
+    "Hech qayerga"
+   ]
+  },
+  {
+   "q": "JS HttpOnly qo'ya oladimi?",
+   "options": [
+    "HTTPS'da",
+    "Ha",
+    "Yo'q",
+    "Faqat Chrome"
+   ]
+  },
+  {
+   "q": "Hajm chegarasi?",
+   "options": [
+    "1 GB",
+    "5 MB",
+    "~4 KB",
+    "Cheksiz"
+   ]
+  },
+  {
+   "q": "max-age yozilmasa?",
+   "options": [
+    "Xato",
+    "1 soat",
+    "Sessiya cookie'si",
+    "Abadiy"
+   ]
+  },
+  {
+   "q": "Token uchun?",
+   "options": [
+    "HttpOnly cookie",
+    "DOM",
+    "URL",
+    "localStorage"
+   ]
+  }
+ ]
+}

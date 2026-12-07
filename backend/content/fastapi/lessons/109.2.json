@@ -1,0 +1,62 @@
+{
+ "id": "109.2",
+ "topic": 109,
+ "title": "Rollar (RBAC) va parol xeshi",
+ "html": "<p>Uch rol: <code>customer</code>, <code>manager</code>, <code>admin</code>. Rol <b>tokenda emas, bazada</b>: token 30 daqiqa yashaydi, rol esa hozir olib qo'yilishi mumkin. Har so'rovda bazadan o'qiymiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\nRol = Literal[<span class=\"s\">\"customer\"</span>, <span class=\"s\">\"manager\"</span>, <span class=\"s\">\"admin\"</span>]\nbaza: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, Rol] = {<span class=\"s\">\"ali\"</span>: <span class=\"s\">\"customer\"</span>, <span class=\"s\">\"vali\"</span>: <span class=\"s\">\"manager\"</span>, <span class=\"s\">\"boss\"</span>: <span class=\"s\">\"admin\"</span>}\napp = FastAPI()\n\n\n<span class=\"k\">def</span> joriy(x_kim: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">if</span> x_kim <span class=\"k\">not</span> <span class=\"k\">in</span> baza:\n        <span class=\"k\">raise</span> HTTPException(status_code=401)\n    <span class=\"k\">return</span> x_kim\n\n\nCurrentUser = Annotated[<span class=\"t\">str</span>, Depends(joriy)]\n\n\n<span class=\"k\">def</span> require_roles(*rollar: Rol):\n    <span class=\"k\">def</span> tekshir(user: CurrentUser) -&gt; <span class=\"t\">str</span>:\n        <span class=\"k\">if</span> baza[user] <span class=\"k\">not</span> <span class=\"k\">in</span> rollar:\n            <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Bu amal uchun ruxsatingiz yo'q\"</span>)\n        <span class=\"k\">return</span> user\n\n    <span class=\"k\">return</span> tekshir\n\n\nStaff = Annotated[<span class=\"t\">str</span>, Depends(require_roles(<span class=\"s\">\"manager\"</span>, <span class=\"s\">\"admin\"</span>))]\nAdminOnly = Annotated[<span class=\"t\">str</span>, Depends(require_roles(<span class=\"s\">\"admin\"</span>))]\n\n\n<span class=\"k\">class</span> RoleUpdate(BaseModel):\n    role: Rol\n\n\n@app.post(<span class=\"s\">\"/products\"</span>, status_code=201)\n<span class=\"k\">def</span> create_product(staff: Staff):\n    <span class=\"k\">return</span> {<span class=\"s\">\"qoshdi\"</span>: staff}\n\n\n@app.patch(<span class=\"s\">\"/users/{nom}/role\"</span>)\n<span class=\"k\">def</span> set_role(nom: <span class=\"t\">str</span>, data: RoleUpdate, admin: AdminOnly):\n    <span class=\"k\">if</span> nom == admin <span class=\"k\">and</span> data.role != <span class=\"s\">\"admin\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"O'z rolingizni olib tashlay olmaysiz\"</span>)\n    baza[nom] = data.role\n\n\nmijoz = TestClient(app)\n\n\n<span class=\"k\">def</span> qosh(kim):\n    <span class=\"k\">return</span> mijoz.post(<span class=\"s\">\"/products\"</span>, headers={<span class=\"s\">\"X-Kim\"</span>: kim} <span class=\"k\">if</span> kim <span class=\"k\">else</span> {}).status_code\n\n\n<span class=\"k\">def</span> rol(kim, nom, yangi):\n    <span class=\"k\">return</span> mijoz.patch(<span class=\"s\">f\"/users/{nom}/role\"</span>, json={<span class=\"s\">\"role\"</span>: yangi}, headers={<span class=\"s\">\"X-Kim\"</span>: kim}).status_code\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"mahsulot qo'shish:\"</span>, {k: qosh(k) <span class=\"k\">for</span> k <span class=\"k\">in</span> [<span class=\"k\">None</span>, <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"vali\"</span>, <span class=\"s\">\"boss\"</span>]})\n<span class=\"t\">print</span>(<span class=\"s\">\"ali o'zini admin qilmoqchi:\"</span>, rol(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"admin\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"boss alini manager qildi:\"</span>, rol(<span class=\"s\">\"boss\"</span>, <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"manager\"</span>), <span class=\"s\">\"-&gt; ali qo'shadi:\"</span>, qosh(<span class=\"s\">\"ali\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"boss valini tushirdi:\"</span>, rol(<span class=\"s\">\"boss\"</span>, <span class=\"s\">\"vali\"</span>, <span class=\"s\">\"customer\"</span>), <span class=\"s\">\"-&gt; vali qo'shadi:\"</span>, qosh(<span class=\"s\">\"vali\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"noma'lum rol:\"</span>, rol(<span class=\"s\">\"boss\"</span>, <span class=\"s\">\"ali\"</span>, <span class=\"s\">\"podshoh\"</span>), <span class=\"s\">\"| o'zini tushirish:\"</span>, rol(<span class=\"s\">\"boss\"</span>, <span class=\"s\">\"boss\"</span>, <span class=\"s\">\"customer\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>Rol = Literal[<span class=\"s\">\"customer\"</span>, <span class=\"s\">\"manager\"</span>, <span class=\"s\">\"admin\"</span>]</code></td><td><code>Literal</code> — noma'lum rol 422; hujjatda ham ro'yxat ko'rinadi.</td></tr><tr><td>12</td><td><code><span class=\"k\">def</span> joriy(x_kim: Annotated[<span class=\"t\">str</span> | <span class=\"k\">None</span>, Header()] = <span class=\"k\">None</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>O'rinbosar kirish tekshiruvi (haqiqiysida JWT). Muhimi — rolni <b>bazadan</b> olamiz.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> require_roles(*rollar: Rol):</code></td><td>Fabrika: rollar ro'yxatini olib, tekshiruvchi bog'liqlik qaytaradi (62.1).</td></tr><tr><td>45</td><td><code><span class=\"k\">if</span> nom == admin <span class=\"k\">and</span> data.role != <span class=\"s\">\"admin\"</span>:</code></td><td>Oxirgi admin o'zini tushirib, tizimni boshqaruvsiz qoldirmasin.</td></tr><tr><td>64</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"boss valini tushirdi:\"</span>, rol(<span class=\"s\">\"boss\"</span>, <span class=\"s\">\"vali\"</span>, <span class=\"s\">\"customer\"</span>), <span class=\"s\">\"-&gt; vali qo'shadi:\"</span>, qosh(<span class=\"s\">\"vali\"</span>))</code></td><td>Rol olib qo'yildi — keyingi so'rovdayoq kuchga kirdi. Rol token ichida bo'lganda 30 daqiqa ishlayverardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mahsulot qo'shish: {None: 401, 'ali': 403, 'vali': 201, 'boss': 201}\nali o'zini admin qilmoqchi: 403\nboss alini manager qildi: 200 -&gt; ali qo'shadi: 201\nboss valini tushirdi: 200 -&gt; vali qo'shadi: 403\nnoma'lum rol: 422 | o'zini tushirish: 409</pre></details>\n<h3>Xeshlash serverni to'xtatmasin</h3>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n<span class=\"k\">from</span> fastapi.concurrency <span class=\"k\">import</span> run_in_threadpool\n<span class=\"k\">from</span> pwdlib <span class=\"k\">import</span> PasswordHash\n\nph = PasswordHash.recommended()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> togridan():\n    ph.<span class=\"t\">hash</span>(<span class=\"s\">\"parol1234\"</span>)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> oqimda():\n    <span class=\"k\">await</span> run_in_threadpool(ph.<span class=\"t\">hash</span>, <span class=\"s\">\"parol1234\"</span>)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> eng_uzun_toxtash(ish) -&gt; <span class=\"t\">float</span>:\n    toxtashlar, tugadi = [], asyncio.Event()\n\n    <span class=\"k\">async</span> <span class=\"k\">def</span> yurak():\n        oxirgi = time.perf_counter()\n        <span class=\"k\">while</span> <span class=\"k\">not</span> tugadi.is_set():\n            <span class=\"k\">await</span> asyncio.sleep(0.005)\n            hozir = time.perf_counter()\n            toxtashlar.append(hozir - oxirgi)\n            oxirgi = hozir\n\n    vazifa = asyncio.create_task(yurak())\n    <span class=\"k\">await</span> asyncio.sleep(0.02)\n    <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(8):\n        <span class=\"k\">await</span> ish()\n    tugadi.<span class=\"t\">set</span>()\n    <span class=\"k\">await</span> vazifa\n    <span class=\"k\">return</span> <span class=\"t\">max</span>(toxtashlar)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main():\n    a = <span class=\"k\">await</span> eng_uzun_toxtash(togridan)\n    b = <span class=\"k\">await</span> eng_uzun_toxtash(oqimda)\n    <span class=\"t\">print</span>(<span class=\"s\">\"to'g'ridan chaqirilganda server ancha uzoq qotadimi:\"</span>, a &gt; 2 * b)\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code>ph.<span class=\"t\">hash</span>(<span class=\"s\">\"parol1234\"</span>)</code></td><td><code>async def</code> ichida oddiy chaqiruv: Argon2 tugaguncha event loop hech kimga xizmat qilmaydi.</td></tr><tr><td>15</td><td><code><span class=\"k\">await</span> run_in_threadpool(ph.<span class=\"t\">hash</span>, <span class=\"s\">\"parol1234\"</span>)</code></td><td>Alohida oqimda: event loop bo'sh, boshqa so'rovlar davom etadi (2.7).</td></tr><tr><td>21</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> yurak():</code></td><td>\"Yurak urishi\" — har 5 ms da tekshiradi; server qotsa, oraliq uzayadi.</td></tr><tr><td>41</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"to'g'ridan chaqirilganda server ancha uzoq qotadimi:\"</span>, a &gt; 2 * b)</code></td><td>8 ta odam ketma-ket kirsa, avvalgi kod serverni shuncha vaqt <b>butunlay</b> to'xtatardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">to'g'ridan chaqirilganda server ancha uzoq qotadimi: True</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"109.5\"><div class=\"card\"><b>🧪 Rolni tanlang:</b> <select id=\"p5b_s\" onchange=\"srbA()\"><option value=\"0\">Mehmon</option><option value=\"1\">customer</option><option value=\"2\">manager</option><option value=\"3\">admin</option></select><pre id=\"p5b_o\" style=\"min-height:190px\"></pre></div></div>\n<div data-sim=\"109.6\"><div id=\"p5c6\"></div></div>\n<div data-sim=\"109.7\"><div id=\"p5c7\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Rol bazadan o'qiladi — o'zgarish darhol kuchga kiradi.</li><li><code>require_roles(...)</code> — bog'liqlik fabrikasi.</li><li><code>async def</code> da og'ir hisob — <code>run_in_threadpool</code>.</li><li>Birinchi admin ishga tushishda yaratiladi, paroli majburiy sozlama.</li><li>Keyingi dars: poygasiz buyurtma.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bloklovchi funksiyani oqimda bajaruvchi FastAPI yordamchisi?"
+  },
+  {
+   "q": "Rollar asosidagi ruxsat qisqartmasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega rol token ichida emas?",
+   "options": [
+    "Darhol olib qo'yish uchun",
+    "Xavfsiz emas o'qish",
+    "Token uzun",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "<code>Literal</code> rol uchun foydasi?",
+   "options": [
+    "Tarjima",
+    "Tezlik",
+    "Shifr",
+    "Noma'lumi 422"
+   ]
+  },
+  {
+   "q": "Argon2 to'g'ridan <code>async def</code> da?",
+   "options": [
+    "Tezroq",
+    "Farqi yo'q",
+    "Xato",
+    "Butun server qotadi"
+   ]
+  },
+  {
+   "q": "Admin o'z rolini tushirsa?",
+   "options": [
+    "403",
+    "200",
+    "500",
+    "409"
+   ]
+  },
+  {
+   "q": "Token to'g'ri, rol yetmaydi?",
+   "options": [
+    "401",
+    "404",
+    "403",
+    "422"
+   ]
+  }
+ ]
+}

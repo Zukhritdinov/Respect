@@ -1,0 +1,62 @@
+{
+ "id": "2.3",
+ "topic": 2,
+ "title": "Konkurentlik va parallellik: choyxona hikoyasi",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> <b>1-choyxona.</b> Bitta epchil ofitsiant. Buyurtma olib, oshxonaga beradi va kutmasdan keyingi stolga o'tadi. Osh tayyor bo'lsa, qaytib olib boradi. <b>2-choyxona.</b> Sakkizta ofitsiant, lekin har biri bitta stol oldida oshi tayyor bo'lguncha turadi.</div>\n<p>Birinchisi — <b>konkurentlik</b> (concurrency): bitta ishchi ko'p ish orasida almashib turadi. Ikkinchisi — <b>parallellik</b> (parallelism): ko'p ishchi haqiqatan bir vaqtda ishlaydi. Choyxonada oshni <b>kutish</b> ko'p bo'lgani uchun bitta epchil ofitsiant yetadi.</p>\n<p>Almashish qanday sodir bo'lishini ko'ramiz. Ikki stol, har birida uch qadam:</p>\n<pre><span class=\"k\">import</span> asyncio\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> stol(nom: <span class=\"t\">str</span>, osh_vaqti: <span class=\"t\">float</span>) -&gt; <span class=\"k\">None</span>:\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"- buyurtma olindi\"</span>)\n    <span class=\"k\">await</span> asyncio.sleep(osh_vaqti)\n    <span class=\"t\">print</span>(nom, <span class=\"s\">\"- osh keltirildi\"</span>)\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> main() -&gt; <span class=\"k\">None</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"--- navbat bilan ---\"</span>)\n    <span class=\"k\">await</span> stol(<span class=\"s\">\"1-stol\"</span>, 0.05)\n    <span class=\"k\">await</span> stol(<span class=\"s\">\"2-stol\"</span>, 0.02)\n    <span class=\"t\">print</span>(<span class=\"s\">\"--- konkurent ---\"</span>)\n    <span class=\"k\">await</span> asyncio.gather(stol(<span class=\"s\">\"1-stol\"</span>, 0.05), stol(<span class=\"s\">\"2-stol\"</span>, 0.02))\n\n\nasyncio.run(main())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">await</span> asyncio.sleep(osh_vaqti)</code></td><td>Osh pishyapti. Aynan shu yerda ofitsiant boshqa stolga o'ta oladi.</td></tr><tr><td>12</td><td><code><span class=\"k\">await</span> stol(<span class=\"s\">\"1-stol\"</span>, 0.05)</code></td><td><code>await stol(...)</code> ketma-ket yozilsa, ikkinchisi birinchisi tugagach boshlanadi. <code>await</code> ning o'zi parallellik <b>bermaydi</b>!</td></tr><tr><td>15</td><td><code><span class=\"k\">await</span> asyncio.gather(stol(<span class=\"s\">\"1-stol\"</span>, 0.05), stol(<span class=\"s\">\"2-stol\"</span>, 0.02))</code></td><td><code>gather</code> bilan ikkalasi boshlandi. 2-stolning oshi tezroq pishdi va birinchi keltirildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">--- navbat bilan ---\n1-stol - buyurtma olindi\n1-stol - osh keltirildi\n2-stol - buyurtma olindi\n2-stol - osh keltirildi\n--- konkurent ---\n1-stol - buyurtma olindi\n2-stol - buyurtma olindi\n2-stol - osh keltirildi\n1-stol - osh keltirildi</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ko'p xato shu yerda: <code>a = await f1()</code> va <code>b = await f2()</code> deb ketma-ket yozib, \"async qildim, nega tezlashmadi?\" deyishadi. Bir-biriga bog'liq bo'lmagan kutishlarni <code>gather</code> (yoki <code>asyncio.TaskGroup</code>) bilan birga boshlang.</div>\n<h3>Uy tozalash: kutish yo'q joyda</h3>\n<p>Katta uyni tozalashda kutish yo'q, faqat <b>ish</b> bor. Bitta odam xonadan xonaga yugursa ham vaqt o'zgarmaydi. Sakkizta odam esa haqiqatan tezroq tugatadi. Bu — hisoblash (CPU) ishlari: rasm, video, neyron tarmoq. Ular uchun parallellik kerak (2.4).</p>\n<table><thead><tr><th></th><th>Konkurentlik</th><th>Parallellik</th></tr></thead><tbody><tr><td>Ishchi</td><td>Bitta, almashib turadi</td><td>Ko'p, bir vaqtda</td></tr><tr><td>Foydali</td><td>Kutish ko'p bo'lsa (veb)</td><td>Hisoblash ko'p bo'lsa</td></tr><tr><td>Python'da</td><td><code>asyncio</code></td><td>Ko'p jarayon (<code>multiprocessing</code>, workers)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.3\"><div class=\"card\"><button class=\"b\" onclick=\"bst(0)\">🍔 Concurrent burgerlar</button> <button class=\"b\" onclick=\"bst(1)\" style=\"background:var(--acc2)\">⚙️ Parallel burgerlar</button>\n<div id=\"bs\" style=\"text-align:center;padding:14px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Konkurentlik — almashish; parallellik — bir vaqtda bajarish.</li><li>Ketma-ket <code>await</code> lar birga bajarilmaydi; <code>gather</code> kerak.</li><li>Veb — kutish ko'p → konkurentlik mos.</li><li>Keyingi dars: I/O va CPU ishlarini o'lchash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Bitta ishchi ko'p ish orasida almashib turishi nima deyiladi?"
+  },
+  {
+   "q": "<code>await a()</code> va <code>await b()</code> ketma-ket; har biri 1 soniya. Jami?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ketma-ket ikki <code>await</code>?",
+   "options": [
+    "Birga bajariladi",
+    "Tasodifiy",
+    "Navbat bilan bajariladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Osh kutadigan choyxonaga nima mos?",
+   "options": [
+    "Hech biri",
+    "Faqat parallellik",
+    "Konkurentlik",
+    "Ko'proq xona"
+   ]
+  },
+  {
+   "q": "Uy tozalashni nima tezlashtiradi?",
+   "options": [
+    "sleep",
+    "Ko'proq odam (parallellik)",
+    "Almashib yugurish",
+    "await"
+   ]
+  },
+  {
+   "q": "<code>gather(a(), b())</code> da qaysi biri oldin tugaydi?",
+   "options": [
+    "Har doim a",
+    "Tezroq tugagani",
+    "Har doim b",
+    "Bilib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "Python'da haqiqiy parallel hisoblash?",
+   "options": [
+    "print",
+    "asyncio",
+    "await",
+    "Ko'p jarayon"
+   ]
+  }
+ ]
+}

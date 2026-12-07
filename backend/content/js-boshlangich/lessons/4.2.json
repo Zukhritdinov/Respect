@@ -1,0 +1,56 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "Katta va kichik operatorlari",
+ "html": "<div class=\"theory\">\n<p>Taqqoslash operatorlari: <code>&gt;</code> katta, <code>&lt;</code> kichik, <code>&gt;=</code> katta yoki teng, <code>&lt;=</code> kichik yoki teng. Natija har doim <code>true</code> yoki <code>false</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Taqqoslash natijasi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">console.log(<span class=\"n\">5</span> &gt; <span class=\"n\">3</span>);   <span class=\"c\">// true</span>\nconsole.log(<span class=\"n\">5</span> &lt; <span class=\"n\">3</span>);   <span class=\"c\">// false</span>\nconsole.log(<span class=\"n\">5</span> &gt;= <span class=\"n\">5</span>);  <span class=\"c\">// true — teng bo'lsa ham to'g'ri</span>\nconsole.log(<span class=\"n\">4</span> &lt;= <span class=\"n\">3</span>);  <span class=\"c\">// false</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(5 &gt; 3);   // true\\nconsole.log(5 &lt; 3);   // false\\nconsole.log(5 &gt;= 5);  // true — teng bo&#x27;lsa ham to&#x27;g&#x27;ri\\nconsole.log(4 &lt;= 3);  // false&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>test</code> 10 dan katta bo'lsa <code>'+++'</code>, aks holda <code>'---'</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">11</span>;\n<span class=\"k\">if</span> (test &gt; <span class=\"n\">10</span>) {\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 11;\\nif (test &gt; 10) {\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>test</code> 10 dan kichik yoki teng bo'lsa <code>'+++'</code>, aks holda <code>'---'</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"n\">10</span>;\n<span class=\"k\">if</span> (test &lt;= <span class=\"n\">10</span>) {      <span class=\"c\">// 10 ning o'zi ham to'g'ri keladi</span>\n  console.log(<span class=\"s\">'+++'</span>);\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = 10;\\nif (test &lt;= 10) {      // 10 ning o&#x27;zi ham to&#x27;g&#x27;ri keladi\\n  console.log(&#x27;+++&#x27;);\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>5 &gt;= 5</code> natijasi?",
+   "options": [
+    "true",
+    "5",
+    "false",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>4 &lt;= 3</code> natijasi?",
+   "options": [
+    "true",
+    "-1",
+    "1",
+    "false"
+   ]
+  },
+  {
+   "q": "Taqqoslash operatorlari qanday natija qaytaradi?",
+   "options": [
+    "true yoki false",
+    "Kattaroq sonni",
+    "Satr",
+    "Son"
+   ]
+  },
+  {
+   "q": "\"Katta yoki teng\" operatori?",
+   "options": [
+    "<code>&gt;=</code>",
+    "<code>≥</code>",
+    "<code>=&gt;</code>",
+    "<code>&gt;==</code>"
+   ]
+  },
+  {
+   "q": "<code>let t = 10; if (t &gt; 10) ... else ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Xato",
+    "Ikkalasi",
+    "else",
+    "if"
+   ]
+  }
+ ],
+ "source_n": 104
+}

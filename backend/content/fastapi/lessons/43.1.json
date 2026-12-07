@@ -1,0 +1,62 @@
+{
+ "id": "43.1",
+ "topic": 43,
+ "title": "APIRouter: endpoint'larni guruhlash",
+ "html": "<p>Ilova o'sib, endpoint'lar o'nlab bo'lganda hammasini bitta faylda saqlash qiyinlashadi. <code>APIRouter</code> — \"kichik FastAPI\": unga ham <code>@router.get(...)</code> bilan endpoint'lar yoziladi, keyin router butunligicha ilovaga ulanadi. Guruhdagi barcha endpoint'lar uchun umumiy narsalar — yo'l boshi (<code>prefix</code>), teglar — bir marta yoziladi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> APIRouter, FastAPI\n\nkitoblar = APIRouter(prefix=<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>])\n\n\n@kitoblar.get(<span class=\"s\">\"/\"</span>)\n<span class=\"k\">def</span> royxat():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"Ufq\"</span>]\n\n\n@kitoblar.get(<span class=\"s\">\"/{kid}\"</span>)\n<span class=\"k\">def</span> bitta(kid: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid}\n\n\napp = FastAPI()\napp.include_router(kitoblar)\n\n<span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> app.openapi()[<span class=\"s\">\"paths\"</span>].items():\n    <span class=\"t\">print</span>(yol, {metod: op[<span class=\"s\">\"tags\"</span>] <span class=\"k\">for</span> metod, op <span class=\"k\">in</span> metodlar.items()})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>kitoblar = APIRouter(prefix=<span class=\"s\">\"/kitoblar\"</span>, tags=[<span class=\"s\">\"kitoblar\"</span>])</code></td><td>Router: barcha endpoint'lar <code>/kitoblar</code> bilan boshlanadi va <code>/docs</code> da \"kitoblar\" guruhida ko'rinadi.</td></tr><tr><td>6</td><td><code>@kitoblar.get(<span class=\"s\">\"/\"</span>)</code></td><td><code>@app.get</code> o'rniga <code>@kitoblar.get</code> — yozilishi bir xil. Yo'l prefiksga qo'shiladi: <code>/kitoblar</code> + <code>/</code> = <code>/kitoblar/</code>.</td></tr><tr><td>17</td><td><code>app.include_router(kitoblar)</code></td><td><code>include_router</code> — routerdagi barcha endpoint'larni ilovaga qo'shadi. Ulanmagan router hech narsa qilmaydi.</td></tr><tr><td>19</td><td><code><span class=\"k\">for</span> yol, metodlar <span class=\"k\">in</span> app.openapi()[<span class=\"s\">\"paths\"</span>].items():</code></td><td>Ilova sxemasidagi yo'llar: router'dan kelganlar prefiks qo'shilgan to'liq yo'l va teg bilan ko'rinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/kitoblar/ {'get': ['kitoblar']}\n/kitoblar/{kid} {'get': ['kitoblar']}\n→ GET /kitoblar/\n← 200\n[\"Sarob\", \"Ufq\"]\n\n→ GET /kitoblar/7\n← 200\n{\"id\": 7}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>prefix</code> oxirida <code>/</code> bo'lmasligi kerak (<code>\"/kitoblar\"</code>, <code>\"/kitoblar/\"</code> emas) — FastAPI buni tekshiradi va xato beradi.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>APIRouter(prefix=..., tags=[...])</code> — endpoint'lar guruhi.</li><li><code>@router.get(...)</code> — <code>@app.get</code> bilan bir xil yoziladi.</li><li><code>app.include_router(router)</code> — guruhni ilovaga ulash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Routerni ilovaga ulaydigan metod? (<code>app....(router)</code>)"
+  },
+  {
+   "q": "Routerdagi barcha yo'llar boshiga qo'shiladigan qism parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>APIRouter</code> nima?",
+   "options": [
+    "Model",
+    "Server",
+    "Endpoint'lar guruhi — \"kichik FastAPI\"",
+    "Middleware"
+   ]
+  },
+  {
+   "q": "<code>prefix=\"/kitoblar\"</code> va <code>@router.get(\"/{kid}\")</code> — to'liq yo'l?",
+   "options": [
+    "/kitoblar",
+    "/{kid}",
+    "/kitoblar/{kid}",
+    "/kitoblar/kitoblar/{kid}"
+   ]
+  },
+  {
+   "q": "<code>include_router</code> qilinmagan router?",
+   "options": [
+    "Endpoint'lari ishlamaydi",
+    "Faqat /docs da",
+    "Avtomatik ulanadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Router <code>tags</code> nima qiladi?",
+   "options": [
+    "Kesh",
+    "Himoya",
+    "/docs da guruhlaydi",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "<code>prefix</code> oxirida <code>/</code>?",
+   "options": [
+    "Majburiy",
+    "Farqi yo'q",
+    "Faqat GET uchun",
+    "Bo'lmasligi kerak"
+   ]
+  }
+ ]
+}

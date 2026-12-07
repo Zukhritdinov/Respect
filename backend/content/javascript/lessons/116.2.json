@@ -1,0 +1,65 @@
+{
+ "id": "116.2",
+ "topic": 116,
+ "title": "Skriptlar: defer, async, dinamik",
+ "html": "<p>Oddiy <code>&lt;script src&gt;</code> HTML o'qilishini <b>to'xtatadi</b>: brauzer skriptni yuklab, bajarib bo'lguncha sahifa kutadi.</p>\n<table><thead><tr><th>Yozuv</th><th>HTML'ni to'xtatadimi</th><th>Qachon bajariladi</th><th>Tartib</th></tr></thead><tbody><tr><td><code>&lt;script&gt;</code></td><td>Ha</td><td>Darrov</td><td>Yozilgan tartibda</td></tr><tr><td><code>&lt;script defer&gt;</code></td><td>Yo'q</td><td>DOM tayyor bo'lgach, <code>DOMContentLoaded</code> dan oldin</td><td>Saqlanadi</td></tr><tr><td><code>&lt;script async&gt;</code></td><td>Yo'q</td><td>Yuklanishi bilan</td><td>Kim oldin kelsa</td></tr><tr><td><code>&lt;script type=\"module\"&gt;</code></td><td>Yo'q</td><td>defer kabi</td><td>Saqlanadi</td></tr></tbody></table>\n<p class=\"ex-title\">📄 bir.js</p><pre class=\"out\">console.log(\"defer: bir\");</pre>\n<p class=\"ex-title\">📄 ikki.js</p><pre class=\"out\">console.log(\"defer: ikki\");</pre>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;script defer src=\"bir.js\"&gt;&lt;/script&gt;\n&lt;script defer src=\"ikki.js\"&gt;&lt;/script&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"oddiy skript\"</span>);\n<span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"DOMContentLoaded\"</span>));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">console</span>.log(<span class=\"s\">\"oddiy skript\"</span>);</code></td><td>Fayllar HTML'da yuqorida yozilgan, lekin oddiy skript birinchi ishladi: <code>defer</code> lilar DOM tayyor bo'lishini kutdi.</td></tr><tr><td>2</td><td><code><span class=\"t\">document</span>.addEventListener(<span class=\"s\">\"DOMContentLoaded\"</span>, () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"DOMContentLoaded\"</span>));</code></td><td><code>defer</code> skriptlar shu hodisadan <b>oldin</b>, yozilgan tartibda bajarildi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">oddiy skript\ndefer: bir\ndefer: ikki\nDOMContentLoaded</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Standart tanlov: <code>&lt;script type=\"module\"&gt;</code> yoki <code>defer</code>. <code>async</code> — hech kimga bog'liq bo'lmagan mustaqil skript uchun (statistika, reklama).</div>\n<h2>Dinamik yuklash: onload va onerror</h2>\n<p class=\"ex-title\">📄 kutubxona.js</p><pre class=\"out\">function kop(a, b) {\n  return a * b;\n}</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> skript(manzil) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n    <span class=\"k\">const</span> s = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"script\"</span>);\n    s.src = manzil;\n    s.onload = () =&gt; hal(s);\n    s.onerror = () =&gt; rad(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"yuklanmadi: \"</span> + manzil));\n    <span class=\"t\">document</span>.head.append(s);\n  });\n}\n\nskript(<span class=\"s\">\"kutubxona.js\"</span>)\n  .then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tayyor:\"</span>, kop(6, 7)))\n  .then(() =&gt; skript(<span class=\"s\">\"yoq.js\"</span>))\n  .<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.message));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>s.onload = () =&gt; hal(s);</code></td><td><code>onload</code> — yuklandi <b>va bajarildi</b>. Endi undagi funksiyalarni ishlatsa bo'ladi.</td></tr><tr><td>6</td><td><code>s.onerror = () =&gt; rad(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"yuklanmadi: \"</span> + manzil));</code></td><td><code>onerror</code> — fayl topilmadi yoki tarmoq uzildi.</td></tr><tr><td>7</td><td><code><span class=\"t\">document</span>.head.append(s);</code></td><td>Hujjatga qo'shilgandagina yuklash boshlanadi.</td></tr><tr><td>13</td><td><code>.then(() =&gt; skript(<span class=\"s\">\"yoq.js\"</span>))</code></td><td>Server 404 qaytardi — <code>onerror</code> ishladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tayyor: 42\nyuklanmadi: yoq.js</pre></details>\n<p class=\"ex-title\">📄 belgi.svg</p><pre class=\"out\">&lt;svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"30\"&gt;&lt;rect width=\"40\" height=\"30\" fill=\"green\"/&gt;&lt;/svg&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> rasm = <span class=\"k\">new</span> Image();\nrasm.onload = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"o'lchami:\"</span>, rasm.naturalWidth, rasm.naturalHeight);\nrasm.onerror = () =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"rasm yuklanmadi\"</span>);\nrasm.src = <span class=\"s\">\"belgi.svg\"</span>;\n\n<span class=\"k\">const</span> buzuq = <span class=\"k\">new</span> Image();\nbuzuq.onerror = () =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"o'rniga zaxira qo'yildi\"</span>);\n};\nbuzuq.src = <span class=\"s\">\"yoq.png\"</span>;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">const</span> rasm = <span class=\"k\">new</span> Image();</code></td><td><code>new Image()</code> — sahifaga qo'shilmagan rasm. Oldindan yuklab olish uchun qulay.</td></tr><tr><td>4</td><td><code>rasm.src = <span class=\"s\">\"belgi.svg\"</span>;</code></td><td>Rasm <code>src</code> berilishi bilan yuklana boshlaydi — hujjatga qo'shish shart emas (skriptdan farqi).</td></tr><tr><td>7</td><td><code>buzuq.onerror = () =&gt; {</code></td><td>Rasm topilmasa, <code>onerror</code> da zaxira rasm yoki matn qo'yiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">o'lchami: 40 30\no'rniga zaxira qo'yildi</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Oddiy <code>&lt;script&gt;</code> HTML'ni to'xtatadi; <code>defer</code>/<code>module</code> — yo'q va tartib saqlanadi.</li><li><code>async</code> — mustaqil skriptlarga.</li><li>Dinamik skript: <code>createElement</code>, <code>onload</code>, <code>onerror</code>.</li><li>Rasm <code>src</code> berilishi bilan yuklanadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "HTML'ni to'xtatmaydigan va tartibni saqlaydigan atribut?"
+  },
+  {
+   "q": "Mustaqil skriptlar uchun atribut?"
+  },
+  {
+   "q": "Yuklanish xatosi hodisasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>async</code> tartibi?",
+   "options": [
+    "Kim oldin kelsa",
+    "Yozilgan",
+    "Alifbo",
+    "Teskari"
+   ]
+  },
+  {
+   "q": "<code>defer</code> qachon bajariladi?",
+   "options": [
+    "load'dan keyin",
+    "Hech qachon",
+    "DOM tayyor, DOMContentLoaded'dan oldin",
+    "Darrov"
+   ]
+  },
+  {
+   "q": "Dinamik skript qachon yuklanadi?",
+   "options": [
+    "Hujjatga qo'shilganda",
+    "onload'da",
+    "createElement'da",
+    "src berilganda"
+   ]
+  },
+  {
+   "q": "<code>type=module</code> nimaga o'xshash?",
+   "options": [
+    "preload",
+    "defer",
+    "async",
+    "oddiy"
+   ]
+  },
+  {
+   "q": "Rasm qachon yuklanadi?",
+   "options": [
+    "append'da",
+    "click'da",
+    "src berilganda",
+    "load'da"
+   ]
+  }
+ ]
+}

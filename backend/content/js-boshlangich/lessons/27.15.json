@@ -1,0 +1,56 @@
+{
+ "id": "27.15",
+ "topic": 27,
+ "title": "Yangi elementlarga ishlovchilar",
+ "html": "<div class=\"theory\"><p>Muammo: <code>querySelectorAll</code> bilan ishlovchi ulangandan keyin qo'shilgan yangi elementlarda ishlovchi <b>bo'lmaydi</b>. Har yangi elementga alohida ulash yoki delegatsiyadan foydalanish kerak.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Yangi li ishlamaydi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"add\"</span><span class=\"k\">&gt;</span>Band qo'shish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> list = document.querySelector(<span class=\"s\">'#list'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> li <span class=\"k\">of</span> list.querySelectorAll(<span class=\"s\">'li'</span>)) {\n  li.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() { <span class=\"k\">this</span>.textContent += <span class=\"s\">'!'</span>; });\n}\ndocument.querySelector(<span class=\"s\">'#add'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = <span class=\"s\">'yangi (bosilmaydi)'</span>;\n  list.appendChild(li);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;&lt;li&gt;1&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;/ul&gt;\\n&lt;button id=\\&quot;add\\&quot;&gt;Band qo&#x27;shish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let list = document.querySelector(&#x27;#list&#x27;);\\nfor (let li of list.querySelectorAll(&#x27;li&#x27;)) {\\n  li.addEventListener(&#x27;click&#x27;, function() { this.textContent += &#x27;!&#x27;; });\\n}\\ndocument.querySelector(&#x27;#add&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = &#x27;yangi (bosilmaydi)&#x27;;\\n  list.appendChild(li);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Yangi qo'shilgan <code>li</code> larga ham ishlovchi ulanadigan qilib tuzating.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"add\"</span><span class=\"k\">&gt;</span>Band qo'shish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> list = document.querySelector(<span class=\"s\">'#list'</span>);\n<span class=\"k\">function</span> handler() { <span class=\"k\">this</span>.textContent += <span class=\"s\">'!'</span>; }\n<span class=\"k\">for</span> (<span class=\"k\">let</span> li <span class=\"k\">of</span> list.querySelectorAll(<span class=\"s\">'li'</span>)) {\n  li.addEventListener(<span class=\"s\">'click'</span>, handler);\n}\ndocument.querySelector(<span class=\"s\">'#add'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> li = document.createElement(<span class=\"s\">'li'</span>);\n  li.textContent = <span class=\"s\">'yangi'</span>;\n  li.addEventListener(<span class=\"s\">'click'</span>, handler);   <span class=\"c\">// yangisiga ham ulaymiz</span>\n  list.appendChild(li);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;&lt;li&gt;1&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;/ul&gt;\\n&lt;button id=\\&quot;add\\&quot;&gt;Band qo&#x27;shish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let list = document.querySelector(&#x27;#list&#x27;);\\nfunction handler() { this.textContent += &#x27;!&#x27;; }\\nfor (let li of list.querySelectorAll(&#x27;li&#x27;)) {\\n  li.addEventListener(&#x27;click&#x27;, handler);\\n}\\ndocument.querySelector(&#x27;#add&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let li = document.createElement(&#x27;li&#x27;);\\n  li.textContent = &#x27;yangi&#x27;;\\n  li.addEventListener(&#x27;click&#x27;, handler);   // yangisiga ham ulaymiz\\n  list.appendChild(li);\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "querySelectorAll bilan ishlovchi ulangach qo'shilgan yangi li da ishlovchi bormi?",
+   "options": [
+    "Yo'q",
+    "Ha",
+    "Faqat birinchisida",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Muammoning bir yechimi?",
+   "options": [
+    "CSS",
+    "Sahifani yangilash",
+    "Hech narsa",
+    "Har yangi elementga alohida ishlovchi ulash"
+   ]
+  },
+  {
+   "q": "Ikkinchi, qulayroq yechim?",
+   "options": [
+    "Delegatsiya",
+    "setTimeout",
+    "Hoisting",
+    "Rekursiya"
+   ]
+  },
+  {
+   "q": "Nega eski elementlarda ishlaydi, yangilarida emas?",
+   "options": [
+    "Ular boshqa teg",
+    "Ishlovchilar faqat ulangan paytdagi elementlarga qo'yilgan",
+    "Yangi elementlar ko'rinmaydi",
+    "Brauzer xatosi"
+   ]
+  },
+  {
+   "q": "Yangi li yaratish?",
+   "options": [
+    "<code>document.createElement('li')</code>",
+    "<code>li.create()</code>",
+    "<code>document.li()</code>",
+    "<code>new Li()</code>"
+   ]
+  }
+ ],
+ "source_n": 430
+}

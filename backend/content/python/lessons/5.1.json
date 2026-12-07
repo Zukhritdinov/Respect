@@ -1,0 +1,95 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "Indeks va kesish (slicing)",
+ "html": "<p>Satr — bu belgilarning <b>tartiblangan ketma-ketligi</b>: har bir belgining o'z o'rni bor. Shu o'rin raqami bo'yicha istalgan belgini yoki satrning bir qismini olish mumkin.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Poyezd vagonlari raqamlangan, va siz \"5-vagon\" deb aniq joyni topasiz. Satrdagi belgilar ham raqamlangan — faqat raqamlash <b>0 dan</b> boshlanadi.</div>\n<h2>Indeks: bitta belgini olish</h2>\n<table><tr><th>Belgi</th><td><b>P</b></td><td><b>y</b></td><td><b>t</b></td><td><b>h</b></td><td><b>o</b></td><td><b>n</b></td></tr><tr><th>Indeks</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Manfiy indeks</th><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></table>\n<pre>s = <span class=\"s\">\"Python\"</span>\n<span class=\"t\">print</span>(s[0])\n<span class=\"t\">print</span>(s[3])\n<span class=\"t\">print</span>(s[-1])\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(s))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(s[0])</code></td><td>Birinchi belgi 0-indeksda turadi. Indeks — \"boshidan necha qadam\" degani, birinchi belgigacha esa 0 qadam.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(s[-1])</code></td><td>Manfiy indeks oxiridan sanaydi: −1 — oxirgi belgi. Uzunligini bilmasak ham oxirgi belgini olish mumkin.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(s))</code></td><td>Uzunligi 6, demak oxirgi musbat indeks 5 (= 6 − 1).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">P\nh\nn\n6</pre></details>\n<pre>s = <span class=\"s\">\"Python\"</span>\n<span class=\"t\">print</span>(s[6])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(s[6])</code></td><td>6-indeks yo'q (0 dan 5 gacha bor) — <code>IndexError</code> (\"indeks chegaradan tashqarida\").</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nIndexError: string index out of range</pre></details>\n<h2>Kesish: s[boshi:oxiri]</h2>\n<p>Satrning bir qismini olish uchun <code>s[boshi:oxiri]</code> yoziladi. Muhim qoida: <b>boshi kiradi, oxiri kirmaydi</b>. Buni \"indekslar belgilar *orasida* turadi\" deb tasavvur qilish oson: <code>s[0:2]</code> — 0-chiziqdan 2-chiziqqacha bo'lgan qism. Boshi tashlab ketilsa — satr boshidan, oxiri tashlab ketilsa — oxirigacha olinadi:</p>\n<pre>s = <span class=\"s\">\"Python\"</span>\n<span class=\"t\">print</span>(s[0:2])\n<span class=\"t\">print</span>(s[2:5])\n<span class=\"t\">print</span>(s[:3])\n<span class=\"t\">print</span>(s[3:])\n<span class=\"t\">print</span>(s[-3:])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(s[0:2])</code></td><td>0 va 1-indekslar; 2-indeks (t) kirmaydi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(s[:3])</code></td><td>Boshidan 3 ta belgi — <code>s[0:3]</code> ning qisqa yozuvi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(s[3:])</code></td><td>Oxiri yozilmagan — 3-indeksdan satr oxirigacha olinadi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(s[-3:])</code></td><td>Oxirgi 3 ta belgi: −3 dan oxirigacha.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Py\ntho\nPyt\nhon\nhon</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>s[:n]</code> — birinchi <code>n</code> ta belgi, <code>s[-n:]</code> — oxirgi <code>n</code> ta belgi. Bu ikki yozuvni yodlab oling — ular juda tez-tez kerak bo'ladi.</div>\n<h2>Qadam: s[boshi:oxiri:qadam]</h2>\n<pre>s = <span class=\"s\">\"Python\"</span>\n<span class=\"t\">print</span>(s[::2])\n<span class=\"t\">print</span>(s[::-1])\nraqam = <span class=\"s\">\"998901234567\"</span>\n<span class=\"t\">print</span>(<span class=\"s\">\"***\"</span> + raqam[-4:])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(s[::2])</code></td><td>Uchinchi qiymat — qadam: har 2-belgi olinadi (P, t, o).</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(s[::-1])</code></td><td>Manfiy qadam oxiridan boshiga qarab yuradi — satr teskari aylanadi. Python'da matnni teskari qilishning eng qisqa usuli.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"***\"</span> + raqam[-4:])</code></td><td>Telefon yoki karta raqamining faqat oxirgi 4 raqamini ko'rsatish — kesishning hayotiy qo'llanilishi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pto\nnohtyP\n***4567</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Kesishda chegaradan chiqish xato bermaydi: <code>\"abc\"[1:100]</code> → <code>\"bc\"</code>. Faqat bitta belgini olishda (<code>s[100]</code>) xato chiqadi.</div>\n<h2>Satrni o'zgartirib bo'lmaydi</h2>\n<p>Satr — <b>o'zgarmas</b> (immutable) tur: yaratilgandan keyin uning ichidagi belgini almashtirib bo'lmaydi. \"O'zgartirish\" kerak bo'lsa, yangi satr yasab, uni o'sha nomga bog'laymiz:</p>\n<pre>s = <span class=\"s\">\"olma\"</span>\ns = <span class=\"s\">\"O\"</span> + s[1:]\n<span class=\"t\">print</span>(s)\ns[0] = <span class=\"s\">\"o\"</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>s = <span class=\"s\">\"O\"</span> + s[1:]</code></td><td>Yangi satr yasaymiz: <code>\"O\"</code> + <code>\"lma\"</code>. Eski <code>\"olma\"</code> o'zgarmadi — <code>s</code> nomi shunchaki yangi satrga bog'landi (2.1-dars).</td></tr><tr><td>4</td><td><code>s[0] = <span class=\"s\">\"o\"</span></code></td><td>Satr ichidagi belgini to'g'ridan-to'g'ri almashtirish — <code>TypeError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Olma\nTraceback (most recent call last):\n  ...\nTypeError: 'str' object does not support item assignment</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Satr — tartiblangan belgilar ketma-ketligi; indeks 0 dan, <code>s[-1]</code> — oxirgi belgi.</li><li><code>s[a:b]</code> — a dan b gacha (b kirmaydi); <code>s[:n]</code> — boshidan n ta, <code>s[-n:]</code> — oxiridan n ta.</li><li><code>s[::-1]</code> — teskari satr.</li><li>Mavjud bo'lmagan indeks — <code>IndexError</code>; kesishda esa xato bo'lmaydi.</li><li>Satr o'zgarmas: <code>s[0] = ...</code> mumkin emas, yangi satr yasaladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(\"Toshkent\"[0])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"Toshkent\"[-1])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"Toshkent\"[:4])</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(\"abc\"[::-1])</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>\"Salom\"[1]</code> natijasi?",
+   "options": [
+    "a",
+    "Xato",
+    "S",
+    "l"
+   ]
+  },
+  {
+   "q": "<code>\"Salom\"[-2]</code> natijasi?",
+   "options": [
+    "l",
+    "m",
+    "o",
+    "a"
+   ]
+  },
+  {
+   "q": "<code>\"Salom\"[1:3]</code> natijasi?",
+   "options": [
+    "al",
+    "lo",
+    "alo",
+    "Sa"
+   ]
+  },
+  {
+   "q": "<code>\"abc\"[5]</code> nima beradi?",
+   "options": [
+    "None",
+    "Bo'sh matn",
+    "c",
+    "IndexError"
+   ]
+  },
+  {
+   "q": "<code>\"abc\"[1:10]</code> nima beradi?",
+   "options": [
+    "IndexError",
+    "\"abc\"",
+    "\"\"",
+    "\"bc\""
+   ]
+  },
+  {
+   "q": "Matnni teskari aylantirish usuli?",
+   "options": [
+    "<code>s.reverse()</code>",
+    "<code>s[-1:]</code>",
+    "<code>s[-1]</code>",
+    "<code>s[::-1]</code>"
+   ]
+  },
+  {
+   "q": "<code>s = \"kit\"; s[0] = \"K\"</code> nima beradi?",
+   "options": [
+    "\"K\"",
+    "Hech narsa",
+    "\"Kit\"",
+    "TypeError"
+   ]
+  },
+  {
+   "q": "Matnning oxirgi 3 belgisini olish?",
+   "options": [
+    "<code>s[-3:]</code>",
+    "<code>s[:-3]</code>",
+    "<code>s[3:]</code>",
+    "<code>s[-3]</code>"
+   ]
+  }
+ ]
+}

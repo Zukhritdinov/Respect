@@ -1,0 +1,62 @@
+{
+ "id": "68.1",
+ "topic": 68,
+ "title": "app.mount: mustaqil ichki ilova",
+ "html": "<p>43-mavzudagi <code>APIRouter</code> endpoint'larni <b>bitta</b> ilovaga qo'shadi: umumiy hujjat, umumiy middleware, umumiy sozlamalar. Ba'zan esa butunlay <b>mustaqil</b> qism kerak: API'ning yangi versiyasi o'z hujjati bilan, yoki ichki admin API'si boshqa sozlamalar bilan. Buning uchun alohida <code>FastAPI()</code> ilovasi asosiy ilovaga <code>mount</code> qilinadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>)\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]\n\n\nv2 = FastAPI(title=<span class=\"s\">\"Respect School API v2\"</span>, version=<span class=\"s\">\"2.0.0\"</span>)\n\n\n@v2.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar_v2():\n    <span class=\"k\">return</span> [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Python\"</span>, <span class=\"s\">\"darslar\"</span>: 79}, {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"FastAPI\"</span>, <span class=\"s\">\"darslar\"</span>: 109}]\n\n\napp.mount(<span class=\"s\">\"/v2\"</span>, v2)\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(<span class=\"s\">\"asosiy:\"</span>, mijoz.get(<span class=\"s\">\"/kurslar\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"v2:\"</span>, mijoz.get(<span class=\"s\">\"/v2/kurslar\"</span>).json())\n\nasosiy = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()\nichki = mijoz.get(<span class=\"s\">\"/v2/openapi.json\"</span>).json()\n<span class=\"t\">print</span>(<span class=\"s\">\"asosiy hujjat:\"</span>, asosiy[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"title\"</span>], <span class=\"t\">list</span>(asosiy[<span class=\"s\">\"paths\"</span>]))\n<span class=\"t\">print</span>(<span class=\"s\">\"v2 hujjat:\"</span>, ichki[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"title\"</span>], <span class=\"t\">list</span>(ichki[<span class=\"s\">\"paths\"</span>]), ichki.get(<span class=\"s\">\"servers\"</span>))\n<span class=\"t\">print</span>(<span class=\"s\">\"/v2/docs:\"</span>, mijoz.get(<span class=\"s\">\"/v2/docs\"</span>).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>v2 = FastAPI(title=<span class=\"s\">\"Respect School API v2\"</span>, version=<span class=\"s\">\"2.0.0\"</span>)</code></td><td>Ichki ilova — oddiy, to'liq <code>FastAPI()</code>: o'z nomi, versiyasi, endpoint'lari.</td></tr><tr><td>15</td><td><code>@v2.get(<span class=\"s\">\"/kurslar\"</span>)</code></td><td>Ichki ilovadagi yo'l <code>/kurslar</code>, lekin tashqaridan u <code>/v2/kurslar</code> bo'lib ko'rinadi.</td></tr><tr><td>20</td><td><code>app.mount(<span class=\"s\">\"/v2\"</span>, v2)</code></td><td><code>mount(\"/v2\", v2)</code> — <code>/v2</code> bilan boshlanadigan barcha so'rovlar ichki ilovaga, prefikssiz yo'l bilan uzatiladi (49-mavzudagi <code>StaticFiles</code> ham aynan shunday ulangan edi).</td></tr><tr><td>28</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"asosiy hujjat:\"</span>, asosiy[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"title\"</span>], <span class=\"t\">list</span>(asosiy[<span class=\"s\">\"paths\"</span>]))</code></td><td>Asosiy hujjatda faqat asosiy endpoint'lar — ichki ilova unga kirmaydi.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"v2 hujjat:\"</span>, ichki[<span class=\"s\">\"info\"</span>][<span class=\"s\">\"title\"</span>], <span class=\"t\">list</span>(ichki[<span class=\"s\">\"paths\"</span>]), ichki.get(<span class=\"s\">\"servers\"</span>))</code></td><td>Ichki ilovaning o'z hujjati: o'z nomi, yo'llari va <code>servers</code> da <code>/v2</code> — <code>/v2/docs</code> sahifasidagi \"Try it out\" to'g'ri manzilga so'rov yuborishi uchun FastAPI buni o'zi qo'shadi.</td></tr><tr><td>30</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"/v2/docs:\"</span>, mijoz.get(<span class=\"s\">\"/v2/docs\"</span>).status_code)</code></td><td>Ichki ilovaning o'z Swagger sahifasi bor.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">asosiy: ['Python', 'FastAPI']\nv2: [{'nom': 'Python', 'darslar': 79}, {'nom': 'FastAPI', 'darslar': 109}]\nasosiy hujjat: Respect School API ['/kurslar']\nv2 hujjat: Respect School API v2 ['/kurslar'] [{'url': '/v2'}]\n/v2/docs: 200</pre></details>\n<table><thead><tr><th></th><th><code>include_router</code> (43)</th><th><code>mount</code> (68)</th></tr></thead><tbody><tr><td>Nima ulanadi</td><td><code>APIRouter</code></td><td>Butun ASGI ilova (<code>FastAPI</code>, <code>StaticFiles</code>, ...)</td></tr><tr><td>Hujjat</td><td>Umumiy</td><td>Har birida o'zi</td></tr><tr><td>Middleware, xato ishlovchilar</td><td>Umumiy</td><td>Har birida o'zi</td></tr><tr><td>Asosiy ilovaning bog'liqliklari</td><td>Qo'llanadi</td><td>Qo'llanmaydi</td></tr><tr><td>Qachon</td><td>Bitta API'ning qismlari</td><td>Mustaqil qismlar: API versiyalari, admin, statik fayllar</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ichki ilovaga asosiy ilovaning global bog'liqliklari (34), middleware'lari va <code>exception_handler</code> lari ta'sir qilmaydi — ular mustaqil. Masalan, asosiy ilovadagi autentifikatsiya bog'liqligi <code>/v2</code> ni himoya qilmaydi; ichki ilovaga o'zini alohida qo'shish kerak.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"68.1\"><div class=\"card\"><b>🧪 Simulyator — so'rov kimga boradi?</b> Yo'l: <input id=\"sa_p\" value=\"/subapi/sub\" oninput=\"saA()\"> <button class=\"b\" onclick=\"$('#sa_p').value='/app';saA()\">/app</button> <button class=\"b\" onclick=\"$('#sa_p').value='/subapi/docs';saA()\">/subapi/docs</button> <button class=\"b\" onclick=\"$('#sa_p').value='/sub';saA()\">/sub</button> <button class=\"b\" onclick=\"$('#sa_p').value='/docs';saA()\">/docs</button>\n<pre id=\"sa_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>app.mount(\"/prefiks\", ichki_ilova)</code> — mustaqil ilovani ulash.</li><li>Ichki ilovaning o'z hujjati (<code>/prefiks/docs</code>), FastAPI <code>servers</code> ni o'zi to'g'rilaydi.</li><li>Middleware, bog'liqliklar va xato ishlovchilar umumiy emas.</li><li>Bitta API qismlari — <code>include_router</code>; mustaqil qismlar — <code>mount</code>.</li><li>Keyingi mavzu: proksi-server ortida ishlash (<code>root_path</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Mustaqil FastAPI ilovasini prefiks ostida ulaydigan metod?"
+  },
+  {
+   "q": "<code>/v2</code> ga mount qilingan ilovaning Swagger sahifasi manzili?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ichki ilova asosiy hujjatda ko'rinadimi?",
+   "options": [
+    "Yo'q, o'z hujjati bor",
+    "Faqat yo'llari",
+    "Faqat nomi",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Asosiy ilovaning global bog'liqligi ichki ilovaga?",
+   "options": [
+    "Xato",
+    "Qo'llanmaydi",
+    "Faqat GET",
+    "Qo'llanadi"
+   ]
+  },
+  {
+   "q": "<code>include_router</code> va <code>mount</code> farqi?",
+   "options": [
+    "mount tezroq",
+    "Router — bitta ilova qismi, mount — mustaqil ilova",
+    "Farqi yo'q",
+    "Router hujjatsiz"
+   ]
+  },
+  {
+   "q": "Ichki ilovada yo'l qanday ko'rinadi?",
+   "options": [
+    "Tasodifiy",
+    "Prefikssiz (/kurslar)",
+    "Faqat /",
+    "Prefiks bilan (/v2/kurslar)"
+   ]
+  },
+  {
+   "q": "API versiyalari uchun mos usul?",
+   "options": [
+    "Cookie",
+    "Middleware",
+    "Bitta endpoint",
+    "mount (har biri o'z hujjati bilan)"
+   ]
+  }
+ ]
+}

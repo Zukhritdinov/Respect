@@ -1,0 +1,56 @@
+{
+ "id": "23.6",
+ "topic": 23,
+ "title": "Teg nomi bo'yicha qidirish",
+ "html": "<div class=\"theory\"><p><code>document.getElementsByTagName('p')</code> — barcha <code>p</code> teglar to'plami. Bu to'plam <b>\"jonli\"</b>: yangi element qo'shilsa, avtomatik yangilanadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. getElementsByTagName</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elems = document.getElementsByTagName(<span class=\"s\">'p'</span>);\nconsole.log(elems.length);    <span class=\"c\">// 3</span>\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> elems) {\n  elem.textContent += <span class=\"s\">'!'</span>;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;1&lt;/p&gt;&lt;p&gt;2&lt;/p&gt;&lt;p&gt;3&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elems = document.getElementsByTagName(&#x27;p&#x27;);\\nconsole.log(elems.length);    // 3\\nfor (let elem of elems) {\\n  elem.textContent += &#x27;!&#x27;;\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Sahifadagi barcha <code>li</code> lar sonini paragrafga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>a<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>b<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;ol</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>c<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ol</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> lis = document.getElementsByTagName(<span class=\"s\">'li'</span>);\ndocument.getElementById(<span class=\"s\">'out'</span>).textContent = <span class=\"s\">'li soni: '</span> + lis.length;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ul&gt;\\n&lt;ol&gt;&lt;li&gt;c&lt;/li&gt;&lt;/ol&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let lis = document.getElementsByTagName(&#x27;li&#x27;);\\ndocument.getElementById(&#x27;out&#x27;).textContent = &#x27;li soni: &#x27; + lis.length;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>getElementsByTagName('p')</code> nima qaytaradi?",
+   "options": [
+    "Birinchi p",
+    "Satr",
+    "p lar soni",
+    "Barcha p teglar to'plami"
+   ]
+  },
+  {
+   "q": "\"Jonli\" to'plam nimani bildiradi?",
+   "options": [
+    "Animatsiya qiladi",
+    "Tez ishlaydi",
+    "Yangi element qo'shilsa avtomatik yangilanadi",
+    "Faqat o'qiladi"
+   ]
+  },
+  {
+   "q": "querySelectorAll natijasi jonlimi?",
+   "options": [
+    "Faqat klass bo'lsa",
+    "Ha",
+    "Yo'q, statik",
+    "Faqat id bo'lsa"
+   ]
+  },
+  {
+   "q": "To'plamdagi har p ga '!' qo'shish?",
+   "options": [
+    "Iloji yo'q",
+    "<code>elems.add('!')</code>",
+    "<code>elems.textContent += '!'</code>",
+    "for-of bilan har biriga"
+   ]
+  },
+  {
+   "q": "3 ta p bo'lgan sahifada <code>.length</code>?",
+   "options": [
+    "Xato",
+    "0",
+    "3",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 390
+}

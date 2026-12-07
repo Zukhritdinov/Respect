@@ -1,0 +1,56 @@
+{
+ "id": "23.2",
+ "topic": 23,
+ "title": "Elementlar ota-onasini topish",
+ "html": "<div class=\"theory\"><p><code>elem.parentElement</code> — bevosita ota element. <code>elem.closest('selektor')</code> — selektorga mos <b>eng yaqin</b> ajdod (elementning o'zi ham tekshiriladi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. parentElement va closest</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">class</span>=<span class=\"s\">\"card\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>O'chirish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.card</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #aaa; <span class=\"t\">padding</span>: 10px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> btn = document.querySelector(<span class=\"s\">'#btn'</span>);\nconsole.log(btn.parentElement.tagName);      <span class=\"c\">// 'P'</span>\nbtn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">this</span>.closest(<span class=\"s\">'.card'</span>).style.background = <span class=\"s\">'#fdd'</span>;   <span class=\"c\">// butun kartochka</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;card\\&quot;&gt;\\n  &lt;p&gt;&lt;button id=\\&quot;btn\\&quot;&gt;O&#x27;chirish&lt;/button&gt;&lt;/p&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.card { border: 1px solid #aaa; padding: 10px; }&quot;, &quot;js&quot;: &quot;let btn = document.querySelector(&#x27;#btn&#x27;);\\nconsole.log(btn.parentElement.tagName);      // &#x27;P&#x27;\\nbtn.addEventListener(&#x27;click&#x27;, function() {\\n  this.closest(&#x27;.card&#x27;).style.background = &#x27;#fdd&#x27;;   // butun kartochka\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har bir tugma bosilganda o'zi joylashgan <code>li</code> ni yashiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Olma <span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>x<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Nok <span class=\"k\">&lt;button</span><span class=\"k\">&gt;</span>x<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> btn <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'button'</span>)) {\n  btn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n    <span class=\"k\">this</span>.parentElement.style.display = <span class=\"s\">'none'</span>;\n  });\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li&gt;Olma &lt;button&gt;x&lt;/button&gt;&lt;/li&gt;\\n  &lt;li&gt;Nok &lt;button&gt;x&lt;/button&gt;&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let btn of document.querySelectorAll(&#x27;button&#x27;)) {\\n  btn.addEventListener(&#x27;click&#x27;, function() {\\n    this.parentElement.style.display = &#x27;none&#x27;;\\n  });\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bevosita ota element?",
+   "options": [
+    "<code>parentElement</code>",
+    "<code>owner</code>",
+    "<code>upElement</code>",
+    "<code>parent</code>"
+   ]
+  },
+  {
+   "q": "<code>closest('.card')</code> nima qiladi?",
+   "options": [
+    "Qo'shnini topadi",
+    "Eng yaqin bolani topadi",
+    "Selektorga mos eng yaqin ajdodni topadi",
+    "Barcha .card larni topadi"
+   ]
+  },
+  {
+   "q": "closest elementning o'zini ham tekshiradimi?",
+   "options": [
+    "Faqat birinchi chaqiruvda",
+    "Ha",
+    "Faqat id bo'lsa",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>btn.parentElement.tagName</code> (btn p ichida)?",
+   "options": [
+    "<code>'P'</code>",
+    "<code>'BUTTON'</code>",
+    "<code>'BODY'</code>",
+    "<code>'p'</code>"
+   ]
+  },
+  {
+   "q": "Mos ajdod bo'lmasa closest?",
+   "options": [
+    "<code>null</code>",
+    "Xato",
+    "<code>undefined</code>",
+    "document"
+   ]
+  }
+ ],
+ "source_n": 386
+}

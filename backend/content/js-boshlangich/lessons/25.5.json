@@ -1,0 +1,56 @@
+{
+ "id": "25.5",
+ "topic": 25,
+ "title": "Radio tugmalar bilan ishlash",
+ "html": "<div class=\"theory\"><p>Bir guruh radio tugmalarning <code>name</code>i bir xil bo'ladi. Belgilanganini topish: siklda <code>checked</code> ni tekshirish yoki <code>querySelector('input[name=\"x\"]:checked')</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tanlanganini topish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;label</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"radio\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"lang\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"uz\"</span> checked<span class=\"k\">&gt;</span> O'zbek<span class=\"k\">&lt;/label</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;label</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"radio\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"lang\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"ru\"</span><span class=\"k\">&gt;</span> Rus<span class=\"k\">&lt;/label</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Qaysi?<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">document.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> checked = document.querySelector(<span class=\"s\">'input[name=\"lang\"]:checked'</span>);\n  console.log(checked.value);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;label&gt;&lt;input type=\\&quot;radio\\&quot; name=\\&quot;lang\\&quot; value=\\&quot;uz\\&quot; checked&gt; O&#x27;zbek&lt;/label&gt;\\n&lt;label&gt;&lt;input type=\\&quot;radio\\&quot; name=\\&quot;lang\\&quot; value=\\&quot;ru\\&quot;&gt; Rus&lt;/label&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Qaysi?&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let checked = document.querySelector(&#x27;input[name=\\&quot;lang\\&quot;]:checked&#x27;);\\n  console.log(checked.value);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">3 ta radio tugma, paragraf va tugma berilgan. Tugma bosilganda belgilangan radio <code>value</code> sini paragrafga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"radio\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"r\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"radio\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"r\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"2\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">type</span>=<span class=\"s\">\"radio\"</span> <span class=\"t\">name</span>=<span class=\"s\">\"r\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"out\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Ko'rsatish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> radios = document.querySelectorAll(<span class=\"s\">'input[name=\"r\"]'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> radio <span class=\"k\">of</span> radios) {\n    <span class=\"k\">if</span> (radio.checked) {\n      document.querySelector(<span class=\"s\">'#out'</span>).textContent = radio.value;\n    }\n  }\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input type=\\&quot;radio\\&quot; name=\\&quot;r\\&quot; value=\\&quot;1\\&quot;&gt;\\n&lt;input type=\\&quot;radio\\&quot; name=\\&quot;r\\&quot; value=\\&quot;2\\&quot;&gt;\\n&lt;input type=\\&quot;radio\\&quot; name=\\&quot;r\\&quot; value=\\&quot;3\\&quot;&gt;\\n&lt;p id=\\&quot;out\\&quot;&gt;&lt;/p&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Ko&#x27;rsatish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let radios = document.querySelectorAll(&#x27;input[name=\\&quot;r\\&quot;]&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  for (let radio of radios) {\\n    if (radio.checked) {\\n      document.querySelector(&#x27;#out&#x27;).textContent = radio.value;\\n    }\\n  }\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Bir guruh radio tugmalarda nima bir xil bo'ladi?",
+   "options": [
+    "<code>value</code>",
+    "<code>name</code> atributi",
+    "<code>class</code>",
+    "<code>id</code>"
+   ]
+  },
+  {
+   "q": "Belgilangan radio ni topish?",
+   "options": [
+    "<code>getChecked('lang')</code>",
+    "<code>input.checked()</code>",
+    "<code>querySelector('radio.checked')</code>",
+    "<code>querySelector('input[name=\"lang\"]:checked')</code>"
+   ]
+  },
+  {
+   "q": "Tanlangan radio qiymati?",
+   "options": [
+    "<code>checked.name</code>",
+    "<code>checked.value</code>",
+    "<code>checked.text</code>",
+    "<code>checked.checked</code>"
+   ]
+  },
+  {
+   "q": "Bir guruhda nechta radio bir vaqtda tanlanishi mumkin?",
+   "options": [
+    "0",
+    "2",
+    "Hammasi",
+    "1"
+   ]
+  },
+  {
+   "q": "Hech biri tanlanmagan bo'lsa <code>:checked</code> bilan querySelector?",
+   "options": [
+    "Birinchi radio",
+    "<code>undefined</code>",
+    "<code>null</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 402
+}

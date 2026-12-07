@@ -1,0 +1,56 @@
+{
+ "id": "19.10",
+ "topic": 19,
+ "title": "Sanalarni avtomatik to'g'rilash",
+ "html": "<div class=\"theory\"><p>Mavjud bo'lmagan sana berilsa, Date uni <b>avtomatik to'g'rilaydi</b>: 32-yanvar → 1-fevral, 0-kun → oldingi oyning oxirgi kuni. Bu sanalarni qo'shish/ayirishda juda qulay.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Toshib ketish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> date = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">0</span>, <span class=\"n\">32</span>);       <span class=\"c\">// 32-yanvar</span>\nconsole.log(date.getMonth(), date.getDate());   <span class=\"c\">// 1 1 — 1-fevral</span>\n<span class=\"k\">let</span> d = <span class=\"k\">new</span> Date(<span class=\"n\">2025</span>, <span class=\"n\">0</span>, <span class=\"n\">25</span>);\nd.setDate(d.getDate() + <span class=\"n\">10</span>);            <span class=\"c\">// 10 kun qo'shamiz</span>\nconsole.log(d.getMonth() + <span class=\"n\">1</span>, d.getDate());     <span class=\"c\">// 2 4</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let date = new Date(2025, 0, 32);       // 32-yanvar\\nconsole.log(date.getMonth(), date.getDate());   // 1 1 — 1-fevral\\nlet d = new Date(2025, 0, 25);\\nd.setDate(d.getDate() + 10);            // 10 kun qo&#x27;shamiz\\nconsole.log(d.getMonth() + 1, d.getDate());     // 2 4&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Bugungi sanaga 100 kun qo'shib, natijani <code>kun.oy.yil</code> ko'rinishida chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> d = <span class=\"k\">new</span> Date();\nd.setDate(d.getDate() + <span class=\"n\">100</span>);\nconsole.log(d.getDate() + <span class=\"s\">'.'</span> + (d.getMonth() + <span class=\"n\">1</span>) + <span class=\"s\">'.'</span> + d.getFullYear());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let d = new Date();\\nd.setDate(d.getDate() + 100);\\nconsole.log(d.getDate() + &#x27;.&#x27; + (d.getMonth() + 1) + &#x27;.&#x27; + d.getFullYear());&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Mavjud bo'lmagan sana (32-yanvar) berilsa?",
+   "options": [
+    "<code>Invalid Date</code>",
+    "Xato",
+    "Avtomatik to'g'rilanadi: 1-fevral",
+    "31-yanvar"
+   ]
+  },
+  {
+   "q": "<code>new Date(2025, 0, 32)</code> — <code>getMonth()</code>?",
+   "options": [
+    "32",
+    "0",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "q": "0-kun nimani bildiradi?",
+   "options": [
+    "Oyning birinchi kuni",
+    "Yil boshi",
+    "Oldingi oyning oxirgi kuni",
+    "Xato"
+   ]
+  },
+  {
+   "q": "10 kun qo'shish?",
+   "options": [
+    "<code>d + 10</code>",
+    "<code>d.getDate() += 10</code>",
+    "<code>d.addDays(10)</code>",
+    "<code>d.setDate(d.getDate() + 10)</code>"
+   ]
+  },
+  {
+   "q": "25-yanvarga 10 kun qo'shilsa?",
+   "options": [
+    "35-yanvar",
+    "5-fevral",
+    "4-fevral",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 322
+}

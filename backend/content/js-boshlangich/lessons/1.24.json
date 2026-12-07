@@ -1,0 +1,56 @@
+{
+ "id": "1.24",
+ "topic": 1,
+ "title": "O'zgaruvchi oldidagi plyus",
+ "html": "<div class=\"theory\">\n<p>O'zgaruvchi oldiga <code>+</code> qo'yish ham mumkin: <code>+a</code>. Son bilan ishlaganda bu hech narsani o'zgartirmaydi.</p>\n<p>Lekin satr oldidagi plyus uni <b>songa aylantiradi</b>: <code>+'5'</code> natijasi <code>5</code> bo'ladi. Bu keyinchalik juda kerak bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Unary plyus</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">5</span>;\nalert(+a);        <span class=\"c\">// 5 — son o'zgarmadi</span>\n<span class=\"k\">let</span> s = <span class=\"s\">'5'</span>;      <span class=\"c\">// bu satr</span>\nalert(+s + <span class=\"n\">1</span>);    <span class=\"c\">// 6 — + satrni songa aylantirdi</span>\nalert(s + <span class=\"n\">1</span>);     <span class=\"c\">// 51 — plyussiz satrlar yopishadi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 5;\\nalert(+a);        // 5 — son o&#x27;zgarmadi\\nlet s = &#x27;5&#x27;;      // bu satr\\nalert(+s + 1);    // 6 — + satrni songa aylantirdi\\nalert(s + 1);     // 51 — plyussiz satrlar yopishadi&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Son oldidagi <code>+</code> nima qiladi: <code>+a</code> (a = 5)?",
+   "options": [
+    "-5 qiladi",
+    "Satrga aylantiradi",
+    "Hech narsani o'zgartirmaydi: 5",
+    "10 qiladi"
+   ]
+  },
+  {
+   "q": "<code>+'5'</code> natijasi?",
+   "options": [
+    "5 (son)",
+    "'+5'",
+    "'5' (satr)",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>let s = '5'; alert(s + 1);</code> nima chiqaradi?",
+   "options": [
+    "5",
+    "51",
+    "6",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>let s = '5'; alert(+s + 1);</code> nima chiqaradi?",
+   "options": [
+    "NaN",
+    "15",
+    "51",
+    "6"
+   ]
+  },
+  {
+   "q": "<code>+'abc'</code> natijasi?",
+   "options": [
+    "NaN",
+    "abc",
+    "'abc'",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 23
+}

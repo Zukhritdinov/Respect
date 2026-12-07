@@ -1,0 +1,103 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "Ko'p qatordan bitta javob",
+ "html": "<p>Hozirgacha so'rovlar har qator uchun alohida natija berdi. <b>Agregat</b> (yig'uvchi) funksiyalar esa ko'p qatorni bitta qiymatga «siqadi»: nechta, jami qancha, o'rtacha qancha, eng katta qaysi.</p>\n<table><thead><tr><th>Funksiya</th><th>Nima qaytaradi</th></tr></thead><tbody><tr><td><code>count(*)</code></td><td>qatorlar soni</td></tr><tr><td><code>count(ustun)</code></td><td>shu ustunda NULL <b>bo'lmagan</b> qiymatlar soni</td></tr><tr><td><code>sum(ustun)</code></td><td>yig'indi</td></tr><tr><td><code>avg(ustun)</code></td><td>o'rtacha qiymat</td></tr><tr><td><code>min(ustun)</code> / <code>max(ustun)</code></td><td>eng kichik / eng katta</td></tr></tbody></table>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*)   <span class=\"k\">AS</span> soni,\n       <span class=\"t\">sum</span>(maosh) <span class=\"k\">AS</span> jami,\n       <span class=\"t\">avg</span>(maosh) <span class=\"k\">AS</span> ortacha,\n       <span class=\"t\">min</span>(maosh) <span class=\"k\">AS</span> eng_kam,\n       <span class=\"t\">max</span>(maosh) <span class=\"k\">AS</span> eng_kop\n<span class=\"k\">FROM</span> oqituvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*)   <span class=\"k\">AS</span> soni,</code></td><td>9 ta o'qituvchi qatori bitta natija qatoriga aylanadi — bu agregat funksiyalarning asosiy xususiyati.</td></tr><tr><td>3</td><td><code><span class=\"t\">avg</span>(maosh) <span class=\"k\">AS</span> ortacha,</code></td><td><code>avg</code> — yig'indi bo'lingan soni. Butun ustun uchun ham <code>numeric</code> qaytaradi — shuning uchun uzun kasr.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>soni</th><th>jami</th><th>ortacha</th><th>eng_kam</th><th>eng_kop</th></tr></thead><tbody><tr><td>9</td><td>54600000</td><td>6066666.666666666667</td><td>4200000</td><td>7500000</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*)   AS soni,\n       sum(maosh) AS jami,\n       avg(maosh) AS ortacha,\n       min(maosh) AS eng_kam,\n       max(maosh) AS eng_kop\nFROM oqituvchilar;\"></div>\n<p>Agregatlar <code>WHERE</code> dan <b>keyin</b> ishlaydi: avval qatorlar filtrlanadi, keyin qolganlari sanaladi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> beshlar_soni, <span class=\"t\">round</span>(<span class=\"t\">avg</span>(baho), 2) <span class=\"k\">AS</span> ortacha\n<span class=\"k\">FROM</span> baholar\n<span class=\"k\">WHERE</span> fan_id = 1;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> beshlar_soni, <span class=\"t\">round</span>(<span class=\"t\">avg</span>(baho), 2) <span class=\"k\">AS</span> ortacha</code></td><td><code>round(x, 2)</code> — 2 xonagacha yaxlitlash; o'rtacha baho uzun kasr bo'lib chiqmasin.</td></tr><tr><td>3</td><td><code><span class=\"k\">WHERE</span> fan_id = 1;</code></td><td>Faqat matematika baholari qoladi, sanash va o'rtacha shular bo'yicha hisoblanadi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>beshlar_soni</th><th>ortacha</th></tr></thead><tbody><tr><td>70</td><td>3.99</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS beshlar_soni, round(avg(baho), 2) AS ortacha\nFROM baholar\nWHERE fan_id = 1;\"></div>\n<p>Diqqat: yuqoridagi birinchi ustun nomi xato tanlangan — u beshlarni emas, <b>barcha</b> matematika baholarini sanaydi. Nom aldashi mumkin, natijani doim tekshiring!</p>\n<h2>count(*) va count(ustun)</h2>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*)            <span class=\"k\">AS</span> hammasi,\n       <span class=\"t\">count</span>(telefon)      <span class=\"k\">AS</span> telefoni_bor,\n       <span class=\"t\">count</span>(<span class=\"k\">DISTINCT</span> shahar) <span class=\"k\">AS</span> shaharlar\n<span class=\"k\">FROM</span> oquvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*)            <span class=\"k\">AS</span> hammasi,</code></td><td><code>count(*)</code> — barcha qatorlar, ichida nima borligidan qat'i nazar.</td></tr><tr><td>2</td><td><code><span class=\"t\">count</span>(telefon)      <span class=\"k\">AS</span> telefoni_bor,</code></td><td><code>count(telefon)</code> NULL larni hisobga olmaydi: telefoni yo'q o'quvchilar sanalmaydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">count</span>(<span class=\"k\">DISTINCT</span> shahar) <span class=\"k\">AS</span> shaharlar</code></td><td><code>count(DISTINCT …)</code> — har xil qiymatlar soni: nechta turli shahar.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>hammasi</th><th>telefoni_bor</th><th>shaharlar</th></tr></thead><tbody><tr><td>36</td><td>30</td><td>6</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*)            AS hammasi,\n       count(telefon)      AS telefoni_bor,\n       count(DISTINCT shahar) AS shaharlar\nFROM oquvchilar;\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code> ham NULL larni <b>e'tiborsiz qoldiradi</b>. Masalan, <code>avg</code> NULL qiymatli qatorlarni na yig'indiga, na soniga qo'shadi.</div>\n<h2>Bo'sh to'plam</h2>\n<p>Filtrdan hech narsa o'tmasa: <code>count</code> — 0, qolganlari — NULL qaytaradi.</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> soni, <span class=\"t\">sum</span>(baho) <span class=\"k\">AS</span> yigindi, <span class=\"t\">max</span>(baho) <span class=\"k\">AS</span> eng_katta\n<span class=\"k\">FROM</span> baholar\n<span class=\"k\">WHERE</span> fan_id = 8;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">WHERE</span> fan_id = 8;</code></td><td>Biologiya (<code>id = 8</code>) dan hali birorta baho qo'yilmagan — bo'sh to'plam ustida agregat.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>soni</th><th>yigindi</th><th>eng_katta</th></tr></thead><tbody><tr><td>0</td><td><i class=\"null\">NULL</i></td><td><i class=\"null\">NULL</i></td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS soni, sum(baho) AS yigindi, max(baho) AS eng_katta\nFROM baholar\nWHERE fan_id = 8;\"></div>\n<h2>Butun sonli o'rtacha</h2>\n<p>PostgreSQL'da <code>avg(butun_ustun)</code> aniq o'nlik son (<code>numeric</code>) beradi. Lekin <code>sum(baho) / count(*)</code> yozsangiz — ikkalasi butun son (<code>bigint</code>), <b>butun bo'lish</b> bo'ladi va kasr qismi yo'qoladi:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">avg</span>(baho) <span class=\"k\">AS</span> avg_funksiya,\n       <span class=\"t\">sum</span>(baho) / <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> butun_bolish,\n       <span class=\"t\">sum</span>(baho) * 1.0 / <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> togri\n<span class=\"k\">FROM</span> baholar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">sum</span>(baho) / <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> butun_bolish,</code></td><td>Ikki butun sonni bo'lish — natija ham butun: kasr qismi tashlab yuboriladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">sum</span>(baho) * 1.0 / <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> togri</code></td><td><code>* 1.0</code> sonni numeric ga aylantiradi, keyin bo'lish to'g'ri bajariladi (<code>::numeric</code> ham bo'ladi).</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>avg_funksiya</th><th>butun_bolish</th><th>togri</th></tr></thead><tbody><tr><td>3.9880952380952381</td><td>3</td><td>3.9880952380952381</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT avg(baho) AS avg_funksiya,\n       sum(baho) / count(*) AS butun_bolish,\n       sum(baho) * 1.0 / count(*) AS togri\nFROM baholar;\"></div>\n<h2>FILTER — shartli agregat</h2>\n<p>Bitta so'rovda bir nechta shartli sanash kerak bo'lsa (masalan, nechta qiz va nechta o'g'il), PostgreSQL'da <code>FILTER (WHERE …)</code> qo'shiladi:</p>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> <span class=\"t\">count</span>(*) <span class=\"k\">AS</span> hammasi,\n       <span class=\"t\">count</span>(*) <span class=\"k\">FILTER</span> (<span class=\"k\">WHERE</span> jins = <span class=\"s\">'A'</span>) <span class=\"k\">AS</span> qizlar,\n       <span class=\"t\">count</span>(*) <span class=\"k\">FILTER</span> (<span class=\"k\">WHERE</span> jins = <span class=\"s\">'E'</span>) <span class=\"k\">AS</span> ogil_bolalar\n<span class=\"k\">FROM</span> oquvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">count</span>(*) <span class=\"k\">FILTER</span> (<span class=\"k\">WHERE</span> jins = <span class=\"s\">'A'</span>) <span class=\"k\">AS</span> qizlar,</code></td><td><code>FILTER</code> faqat shu agregatga tegishli: qolgan ustunlarga ta'sir qilmaydi — hammasi bitta o'tishda sanaladi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><div class=\"sqlres\"><table><thead><tr><th>hammasi</th><th>qizlar</th><th>ogil_bolalar</th></tr></thead><tbody><tr><td>36</td><td>18</td><td>18</td></tr></tbody></table><p class=\"muted small\">1 qator</p></div>\n<div class=\"sql-live\" data-sql=\"SELECT count(*) AS hammasi,\n       count(*) FILTER (WHERE jins = &#x27;A&#x27;) AS qizlar,\n       count(*) FILTER (WHERE jins = &#x27;E&#x27;) AS ogil_bolalar\nFROM oquvchilar;\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Agregat va oddiy ustunni aralashtirib bo'lmaydi: PostgreSQL qaysi o'qituvchining familiyasini ko'rsatishni bilmaydi va xato beradi.</div>\n<pre class=\"sql\"><span class=\"k\">SELECT</span> familiya, <span class=\"t\">max</span>(maosh) <span class=\"k\">FROM</span> oqituvchilar;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">SELECT</span> familiya, <span class=\"t\">max</span>(maosh) <span class=\"k\">FROM</span> oqituvchilar;</code></td><td>9 ta familiya bor, <code>max</code> esa bitta qiymat — ularni bitta qatorga sig'dirib bo'lmaydi.</td></tr></tbody></table>\n<p class=\"out-label\">Natija:</p><pre class=\"out err\">XATO: \"oqituvchilar.familiya\" ustuni GROUP BY da bo'lishi yoki agregat funksiya ichida bo'lishi kerak  (ERROR: column \"oqituvchilar.familiya\" must appear in the GROUP BY clause or be used in an aggregate function)</pre>\n<p>Eng ko'p maosh oladiganni topish uchun <code>ORDER BY maosh DESC LIMIT 1</code> yozing; guruhlashni esa keyingi mavzuda o'rganamiz.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Agregat: ko'p qator → bitta qiymat.</li><li><code>count(*)</code> — qatorlar, <code>count(ustun)</code> — NULL bo'lmaganlar, <code>count(DISTINCT …)</code> — har xillar.</li><li>NULL lar hisobga olinmaydi; bo'sh to'plamda <code>count</code> = 0, qolganlari NULL.</li><li><code>avg</code> — numeric; butun / butun — ehtiyot bo'ling; <code>round(x, 2)</code>.</li><li><code>count(*) FILTER (WHERE …)</code> — shartli sanash.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Bazada nechta o'quvchi bor? (bitta son)",
+   "kind": "sql"
+  },
+  {
+   "q": "Telefoni bor o'qituvchilar sonini toping.",
+   "kind": "sql"
+  },
+  {
+   "q": "Barcha fanlarning haftalik soatlari yig'indisini toping.",
+   "kind": "sql"
+  },
+  {
+   "q": "Eng birinchi va eng oxirgi qo'yilgan baho sanasini (ikki ustun) toping.",
+   "kind": "sql"
+  },
+  {
+   "q": "Ingliz tili (<code>fan_id = 3</code>) bo'yicha o'rtacha bahoni 2 xona aniqlikda toping.",
+   "kind": "sql"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>count(*)</code> va <code>count(telefon)</code> farqi?",
+   "options": [
+    "Farqi yo'q",
+    "count(telefon) xato",
+    "count(*) NULL larni sanamaydi",
+    "count(telefon) NULL larni sanamaydi"
+   ]
+  },
+  {
+   "q": "Bo'sh to'plamda <code>sum(x)</code>?",
+   "options": [
+    "0",
+    "NULL",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>avg</code> NULL qiymatlarni?",
+   "options": [
+    "E'tiborsiz qoldiradi",
+    "Xato beradi",
+    "0 deb hisoblaydi",
+    "NULL qaytaradi"
+   ]
+  },
+  {
+   "q": "Har xil shaharlar soni?",
+   "options": [
+    "count(DISTINCT shahar)",
+    "sum(DISTINCT shahar)",
+    "DISTINCT count(shahar)",
+    "count(shahar)"
+   ]
+  },
+  {
+   "q": "<code>7 / 2</code> va <code>7 * 1.0 / 2</code> natijalari?",
+   "options": [
+    "3 va 3.5",
+    "4 va 3.5",
+    "3 va 3",
+    "3.5 va 3.5"
+   ]
+  },
+  {
+   "q": "Agregat WHERE dan oldin yoki keyin hisoblanadi?",
+   "options": [
+    "Oldin",
+    "Keyin",
+    "Bir vaqtda",
+    "WHERE bilan ishlamaydi"
+   ]
+  },
+  {
+   "q": "Faqat qizlarni sanaydigan agregat?",
+   "options": [
+    "count(WHERE jins = 'A')",
+    "count(jins = 'A')",
+    "count(*) FILTER (WHERE jins = 'A')",
+    "sum(jins)"
+   ]
+  },
+  {
+   "q": "<code>round(4.567, 1)</code>?",
+   "options": [
+    "5",
+    "4.6",
+    "4.5",
+    "4.56"
+   ]
+  }
+ ]
+}

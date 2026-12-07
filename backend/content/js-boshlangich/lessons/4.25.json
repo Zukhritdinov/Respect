@@ -1,0 +1,56 @@
+{
+ "id": "4.25",
+ "topic": 4,
+ "title": "Ichma-ich if-else",
+ "html": "<div class=\"theory\"><p>Bir <code>if</code> ichida yana <code>if</code> yozish mumkin — avval tashqi shart, keyin ichki shart tekshiriladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ichki shart</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">3</span>;\n<span class=\"k\">if</span> (num &gt;= <span class=\"n\">0</span>) {\n  <span class=\"k\">if</span> (num &lt;= <span class=\"n\">5</span>) {\n    console.log(<span class=\"s\">'0 dan 5 gacha'</span>);\n  } <span class=\"k\">else</span> {\n    console.log(<span class=\"s\">'5 dan katta'</span>);\n  }\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'manfiy'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 3;\\nif (num &gt;= 0) {\\n  if (num &lt;= 5) {\\n    console.log(&#x27;0 dan 5 gacha&#x27;);\\n  } else {\\n    console.log(&#x27;5 dan katta&#x27;);\\n  }\\n} else {\\n  console.log(&#x27;manfiy&#x27;);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>num</code> 10 dan 99 gacha bo'lsa, raqamlari yig'indisini toping. Yig'indi 9 dan kichik yoki teng bo'lsa <code>'bir xonali'</code>, aks holda <code>'ikki xonali'</code> chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">58</span>;\n<span class=\"k\">if</span> (num &gt;= <span class=\"n\">10</span> &amp;&amp; num &lt;= <span class=\"n\">99</span>) {\n  <span class=\"k\">let</span> str = String(num);              <span class=\"c\">// '58'</span>\n  <span class=\"k\">let</span> sum = Number(str[<span class=\"n\">0</span>]) + Number(str[<span class=\"n\">1</span>]); <span class=\"c\">// 5 + 8 = 13</span>\n  <span class=\"k\">if</span> (sum &lt;= <span class=\"n\">9</span>) {\n    console.log(<span class=\"s\">'yig\\'indi bir xonali'</span>);\n  } <span class=\"k\">else</span> {\n    console.log(<span class=\"s\">'yig\\'indi ikki xonali'</span>);  <span class=\"c\">// 13</span>\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 58;\\nif (num &gt;= 10 &amp;&amp; num &lt;= 99) {\\n  let str = String(num);              // &#x27;58&#x27;\\n  let sum = Number(str[0]) + Number(str[1]); // 5 + 8 = 13\\n  if (sum &lt;= 9) {\\n    console.log(&#x27;yig\\\\&#x27;indi bir xonali&#x27;);\\n  } else {\\n    console.log(&#x27;yig\\\\&#x27;indi ikki xonali&#x27;);  // 13\\n  }\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Ichma-ich if da qaysi shart birinchi tekshiriladi?",
+   "options": [
+    "Tashqi shart",
+    "Ichki shart",
+    "Tasodifiy",
+    "Ikkalasi birga"
+   ]
+  },
+  {
+   "q": "<code>let n = 3; if (n &gt;= 0) { if (n &lt;= 5) '0-5' else '&gt;5' } else 'manfiy'</code> natijasi?",
+   "options": [
+    "0-5",
+    "&gt;5",
+    "Xato",
+    "manfiy"
+   ]
+  },
+  {
+   "q": "Yuqoridagi kodda n = -1 bo'lsa?",
+   "options": [
+    "0-5",
+    "Xato",
+    "manfiy",
+    "&gt;5"
+   ]
+  },
+  {
+   "q": "Yuqoridagi kodda n = 8 bo'lsa?",
+   "options": [
+    "0-5",
+    "&gt;5",
+    "manfiy",
+    "Xato"
+   ]
+  },
+  {
+   "q": "58 sonining raqamlari yig'indisi?",
+   "options": [
+    "13",
+    "58",
+    "40",
+    "3"
+   ]
+  }
+ ],
+ "source_n": 127
+}

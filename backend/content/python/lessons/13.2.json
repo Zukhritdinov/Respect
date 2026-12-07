@@ -1,0 +1,86 @@
+{
+ "id": "13.2",
+ "topic": 13,
+ "title": "Standart va nomli argumentlar",
+ "html": "<pre><span class=\"k\">def</span> narx_hisobla(narx, chegirma=0, valyuta=<span class=\"s\">\"so'm\"</span>):\n    <span class=\"k\">return</span> <span class=\"s\">f\"{narx * (100 - chegirma) // 100} {valyuta}\"</span>\n\n\n<span class=\"t\">print</span>(narx_hisobla(50000))\n<span class=\"t\">print</span>(narx_hisobla(50000, 20))\n<span class=\"t\">print</span>(narx_hisobla(50000, valyuta=<span class=\"s\">\"tenge\"</span>))\n<span class=\"t\">print</span>(narx_hisobla(chegirma=50, narx=10))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> narx_hisobla(narx, chegirma=0, valyuta=<span class=\"s\">\"so'm\"</span>):</code></td><td><code>chegirma=0</code> — <b>standart qiymat</b>: berilmasa shu olinadi. Standartlilar oddiylardan <b>keyin</b> yoziladi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(narx_hisobla(50000, 20))</code></td><td>O'rni bo'yicha: birinchisi <code>narx</code>, ikkinchisi <code>chegirma</code>.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(narx_hisobla(50000, valyuta=<span class=\"s\">\"tenge\"</span>))</code></td><td><b>Nomi</b> bo'yicha: <code>chegirma</code> ni tashlab, <code>valyuta</code> ni berdik.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(narx_hisobla(chegirma=50, narx=10))</code></td><td>Nom bilan berilsa, tartib ahamiyatsiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">50000 so'm\n40000 so'm\n50000 tenge\n5 so'm</pre></details>\n<p class=\"ex-title\">🧪 Majburiy argument berilmasa</p>\n<pre><span class=\"k\">def</span> yuza(eni, boyi):\n    <span class=\"k\">return</span> eni * boyi\n\n\n<span class=\"t\">print</span>(yuza(3, 5))\n<span class=\"t\">print</span>(yuza(3))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"t\">print</span>(yuza(3))</code></td><td>Xato matnini o'qing: qaysi funksiyada, nechta va <b>qaysi</b> argument yetishmaydi — hammasi aytilgan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">15\nTraceback (most recent call last):\n  ...\nTypeError: yuza() missing 1 required positional argument: 'boyi'</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Chaqiruvda nomli argumentdan keyin oddiy argument yozib bo'lmaydi: <code>f(a=1, 2)</code> — <code>SyntaxError</code>.</div>\n<h2>Faqat nom bilan: <code>*</code></h2>\n<p><code>yubor(\"Ali\", True, False)</code> — bu <code>True</code> nima edi? Bunday parametrlarni <b>faqat nom bilan</b> berishga majburlash mumkin: <code>*</code> dan keyin yoziladi. <code>/</code> esa teskarisi — undan oldingilar faqat <b>o'rin</b> bilan:</p>\n<pre><span class=\"k\">def</span> yubor(kimga, /, matn, *, tez=<span class=\"k\">False</span>, maxfiy=<span class=\"k\">False</span>):\n    <span class=\"k\">return</span> <span class=\"s\">f\"{kimga}: {matn} tez={tez} maxfiy={maxfiy}\"</span>\n\n\n<span class=\"t\">print</span>(yubor(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Salom\"</span>, tez=<span class=\"k\">True</span>))\n<span class=\"t\">print</span>(yubor(<span class=\"s\">\"Ali\"</span>, matn=<span class=\"s\">\"Salom\"</span>))\n<span class=\"k\">try</span>:\n    yubor(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Salom\"</span>, <span class=\"k\">True</span>)\n<span class=\"k\">except</span> <span class=\"t\">TypeError</span> <span class=\"k\">as</span> xato:\n    <span class=\"t\">print</span>(<span class=\"s\">\"TypeError:\"</span>, xato)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> yubor(kimga, /, matn, *, tez=<span class=\"k\">False</span>, maxfiy=<span class=\"k\">False</span>):</code></td><td><code>/</code> dan oldin — faqat o'rin bilan; o'rtada — ikkala usul; <code>*</code> dan keyin — faqat nom bilan.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(yubor(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Salom\"</span>, tez=<span class=\"k\">True</span>))</code></td><td>Chaqiruvni o'qiganda <code>tez=True</code> nimaligi aniq.</td></tr><tr><td>8</td><td><code>yubor(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Salom\"</span>, <span class=\"k\">True</span>)</code></td><td>Nomsiz <code>True</code> qabul qilinmadi — chalkash chaqiruvning oldi olindi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali: Salom tez=True maxfiy=False\nAli: Salom tez=False maxfiy=False\nTypeError: yubor() takes 2 positional arguments but 3 were given</pre></details>\n<h2>Tuzoq: standart qiymat sifatida ro'yxat</h2>\n<p>Standart qiymat funksiya <b>yaratilganda bir marta</b> hisoblanadi, har chaqiruvda emas:</p>\n<pre><span class=\"k\">def</span> qosh_xato(narsa, savat=[]):\n    savat.append(narsa)\n    <span class=\"k\">return</span> savat\n\n\n<span class=\"k\">def</span> qosh(narsa, savat=<span class=\"k\">None</span>):\n    <span class=\"k\">if</span> savat <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        savat = []\n    savat.append(narsa)\n    <span class=\"k\">return</span> savat\n\n\n<span class=\"t\">print</span>(qosh_xato(<span class=\"s\">\"olma\"</span>), qosh_xato(<span class=\"s\">\"nok\"</span>))\n<span class=\"t\">print</span>(qosh(<span class=\"s\">\"olma\"</span>), qosh(<span class=\"s\">\"nok\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> qosh_xato(narsa, savat=[]):</code></td><td>Bitta ro'yxat hamma chaqiruvlar orasida <b>umumiy</b> bo'lib qoldi.</td></tr><tr><td>7</td><td><code><span class=\"k\">if</span> savat <span class=\"k\">is</span> <span class=\"k\">None</span>:</code></td><td>To'g'ri namuna: standart <code>None</code>, ichkarida har safar yangi ro'yxat.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(qosh_xato(<span class=\"s\">\"olma\"</span>), qosh_xato(<span class=\"s\">\"nok\"</span>))</code></td><td>Ikkala natija ham bitta ro'yxatni ko'rsatadi: \"olma\" ikkinchi chaqiruvda yo'qolmadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['olma', 'nok'] ['olma', 'nok']\n['olma'] ['nok']</pre></details>\n<h2>Argument — havola</h2>\n<pre><span class=\"k\">def</span> ozgartir(son, royxat):\n    son += 1\n    royxat.append(<span class=\"s\">\"yangi\"</span>)\n\n\nx, r = 5, [1]\nozgartir(x, r)\n<span class=\"t\">print</span>(x, r)\nozgartir(x, r[:])\n<span class=\"t\">print</span>(r)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>son += 1</code></td><td><code>son</code> ga yangi qiymat bog'landi — tashqaridagi <code>x</code> ga ta'sir qilmaydi.</td></tr><tr><td>3</td><td><code>royxat.append(<span class=\"s\">\"yangi\"</span>)</code></td><td>Ro'yxat esa <b>joyida</b> o'zgardi: ikkala nom bitta obyektni ko'rsatadi (8.4).</td></tr><tr><td>9</td><td><code>ozgartir(x, r[:])</code></td><td>Nusxa beramiz — asli o'zgarmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5 [1, 'yangi']\n[1, 'yangi']</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>def f(a, b=1)</code> — standart; chaqiruvda o'rin yoki nom bilan.</li><li><code>*</code> dan keyingilar — faqat nom bilan, <code>/</code> dan oldingilar — faqat o'rin bilan.</li><li>Standart qiymat qilib ro'yxat/lug'at yozmang — <code>None</code>.</li><li>Ro'yxat argumentni funksiya joyida o'zgartirishi mumkin.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, b=10):\n    <span class=\"k\">return</span> a + b\n<span class=\"t\">print</span>(f(1), f(1, 2))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, b):\n    <span class=\"k\">return</span> a - b\n<span class=\"t\">print</span>(f(b=1, a=5))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(r):\n    r.append(1)\na = []\nf(a)\n<span class=\"t\">print</span>(a)</pre>"
+  },
+  {
+   "q": "Parametrlarni faqat nom bilan berishga majburlovchi belgi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(a=1, b):</code>?",
+   "options": [
+    "Ishlaydi",
+    "SyntaxError",
+    "b = None",
+    "a majburiy"
+   ]
+  },
+  {
+   "q": "<code>f(2, a=3)</code>, bu yerda <code>def f(a, b)</code>?",
+   "options": [
+    "a=3, b=2",
+    "TypeError",
+    "a=2, b=3",
+    "None"
+   ]
+  },
+  {
+   "q": "Standart qiymat qachon hisoblanadi?",
+   "options": [
+    "Har chaqiruvda",
+    "Funksiya yaratilganda bir marta",
+    "Hech qachon",
+    "Dastur oxirida"
+   ]
+  },
+  {
+   "q": "<code>def f(*, x)</code> ni <code>f(5)</code>?",
+   "options": [
+    "None",
+    "SyntaxError",
+    "x = 5",
+    "TypeError"
+   ]
+  },
+  {
+   "q": "Funksiya ichida <code>son += 1</code> (son — parametr) tashqaridagini?",
+   "options": [
+    "Xato",
+    "O'zgartirmaydi",
+    "O'chiradi",
+    "O'zgartiradi"
+   ]
+  },
+  {
+   "q": "Funksiya ichida <code>r.append(1)</code>?",
+   "options": [
+    "O'zgarmaydi",
+    "Nusxa o'zgaradi",
+    "Tashqaridagi ro'yxat ham o'zgaradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Ro'yxat uchun to'g'ri standart?",
+   "options": [
+    "[]",
+    "{}",
+    "None",
+    "list"
+   ]
+  }
+ ]
+}

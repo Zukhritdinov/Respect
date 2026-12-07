@@ -1,0 +1,74 @@
+{
+ "id": "20.3",
+ "topic": 20,
+ "title": "__str__, __repr__ va amaliyot",
+ "html": "<p>Obyektni <code>print</code> qilsangiz, <code>&lt;__main__.Talaba object at 0x...&gt;</code> chiqadi — foydasiz. Ikki <b>maxsus metod</b> buni tuzatadi:</p>\n<pre><span class=\"k\">class</span> Mahsulot:\n    <span class=\"k\">def</span> __init__(self, nom, narx):\n        self.nom = nom\n        self.narx = narx\n\n    <span class=\"k\">def</span> __str__(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{self.nom}: {self.narx:,} so'm\"</span>\n\n    <span class=\"k\">def</span> __repr__(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"Mahsulot({self.nom!r}, {self.narx})\"</span>\n\n\nm = Mahsulot(<span class=\"s\">\"Non\"</span>, 4000)\n<span class=\"t\">print</span>(m)\n<span class=\"t\">print</span>([m], <span class=\"t\">repr</span>(m), <span class=\"s\">f\"{m!r}\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">str</span>(m).upper())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">def</span> __str__(self):</code></td><td><code>__str__</code> — <b>odam</b> uchun. <code>print</code> va <code>str()</code> shuni chaqiradi. <code>print</code> qilmaydi, matn <b>qaytaradi</b>!</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> __repr__(self):</code></td><td><code>__repr__</code> — <b>dasturchi</b> uchun: qaysi klass, qanday qiymatlar. Yaxshisi — nusxalab qo'ysa bo'ladigan kod ko'rinishida.</td></tr><tr><td>15</td><td><code><span class=\"t\">print</span>([m], <span class=\"t\">repr</span>(m), <span class=\"s\">f\"{m!r}\"</span>)</code></td><td>Ro'yxat ichida va xato qidirishda <code>__repr__</code> ishlatiladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Non: 4,000 so'm\n[Mahsulot('Non', 4000)] Mahsulot('Non', 4000) Mahsulot('Non', 4000)\nNON: 4,000 SO'M</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Faqat bittasini yozsangiz, <code>__repr__</code> ni yozing: <code>__str__</code> bo'lmasa, <code>print</code> ham shuni ishlatadi. Teskarisi emas.</div>\n<h2>Amaliy: savatcha</h2>\n<p>Obyektlar bir-birini ichiga olishi mumkin. Savat mahsulotlarni emas, <b>qatorlarni</b> (mahsulot + soni) saqlaydi:</p>\n<pre><span class=\"k\">class</span> Mahsulot:\n    <span class=\"k\">def</span> __init__(self, nom, narx):\n        self.nom, self.narx = nom, narx\n\n\n<span class=\"k\">class</span> Qator:\n    <span class=\"k\">def</span> __init__(self, mahsulot, soni):\n        self.mahsulot, self.soni = mahsulot, soni\n\n    @<span class=\"t\">property</span>\n    <span class=\"k\">def</span> summa(self):\n        <span class=\"k\">return</span> self.mahsulot.narx * self.soni\n\n\n<span class=\"k\">class</span> Savat:\n    <span class=\"k\">def</span> __init__(self):\n        self.qatorlar = {}\n\n    <span class=\"k\">def</span> qosh(self, mahsulot, soni=1):\n        <span class=\"k\">if</span> soni &lt; 1:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(<span class=\"s\">\"soni musbat bo'lsin\"</span>)\n        <span class=\"k\">if</span> mahsulot.nom <span class=\"k\">in</span> self.qatorlar:\n            self.qatorlar[mahsulot.nom].soni += soni\n        <span class=\"k\">else</span>:\n            self.qatorlar[mahsulot.nom] = Qator(mahsulot, soni)\n\n    <span class=\"k\">def</span> jami(self):\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(q.summa <span class=\"k\">for</span> q <span class=\"k\">in</span> self.qatorlar.values())\n\n    <span class=\"k\">def</span> __str__(self):\n        chek = [<span class=\"s\">f\"{q.mahsulot.nom:&lt;6}x{q.soni:&lt;3}{q.summa:&gt;8,}\"</span> <span class=\"k\">for</span> q <span class=\"k\">in</span> self.qatorlar.values()]\n        <span class=\"k\">return</span> <span class=\"s\">\"\\n\"</span>.join([*chek, <span class=\"s\">f\"JAMI {self.jami():&gt;13,}\"</span>])\n\n\nnon, sut = Mahsulot(<span class=\"s\">\"Non\"</span>, 4000), Mahsulot(<span class=\"s\">\"Sut\"</span>, 12000)\ns = Savat()\ns.qosh(non, 2)\ns.qosh(sut)\ns.qosh(non)\n<span class=\"t\">print</span>(s)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>@<span class=\"t\">property</span></code></td><td><code>@property</code> — metodni atribut kabi, qavssiz o'qish (22.2): <code>q.summa</code>.</td></tr><tr><td>20</td><td><code><span class=\"k\">if</span> soni &lt; 1:</code></td><td>Yaroqsiz qiymat — xato (17.3). Obyekt hech qachon buzuq holatda bo'lmasin.</td></tr><tr><td>23</td><td><code>self.qatorlar[mahsulot.nom].soni += soni</code></td><td>Bor bo'lsa sonini oshiramiz, yo'q bo'lsa yangi qator.</td></tr><tr><td>30</td><td><code><span class=\"k\">def</span> __str__(self):</code></td><td>Chekni chiqarish — savatning o'z ishi. Hisoblash (<code>jami</code>) alohida metodda.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Non   x3    12,000\nSut   x1    12,000\nJAMI        24,000</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>__str__</code> — odam uchun, <code>__repr__</code> — dasturchi uchun; matn qaytaradi.</li><li>Obyektlar bir-birini o'z ichiga oladi (savat → qator → mahsulot).</li><li>Metodlar bitta ish qilsin; buzuq holatga yo'l qo'ymang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __str__(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"salom\"</span>\n<span class=\"t\">print</span>(A())</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __repr__(self):\n        <span class=\"k\">return</span> <span class=\"s\">\"A()\"</span>\n<span class=\"t\">print</span>([A()])</pre>"
+  },
+  {
+   "q": "Dasturchi uchun ko'rinish beruvchi maxsus metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>print(obyekt)</code> nimani chaqiradi?",
+   "options": [
+    "__str__",
+    "__len__",
+    "__init__",
+    "__print__"
+   ]
+  },
+  {
+   "q": "<code>print([obyekt])</code>?",
+   "options": [
+    "__str__",
+    "__list__",
+    "__repr__",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>__str__</code> nima qilishi kerak?",
+   "options": [
+    "None qaytarishi",
+    "Matn qaytarishi",
+    "Fayl yozishi",
+    "print qilishi"
+   ]
+  },
+  {
+   "q": "Faqat bittasini yozsangiz?",
+   "options": [
+    "__str__",
+    "Ikkalasi shart",
+    "__repr__",
+    "__init__"
+   ]
+  },
+  {
+   "q": "<code>@property</code> li <code>summa</code> ni o'qish?",
+   "options": [
+    "q.summa()",
+    "summa(q)",
+    "q.summa",
+    "q[\"summa\"]"
+   ]
+  },
+  {
+   "q": "<code>raise ValueError</code> metodda nega?",
+   "options": [
+    "Buzuq holatga yo'l qo'ymaslik",
+    "Chiroy",
+    "Tezlik",
+    "Majburiy"
+   ]
+  }
+ ]
+}

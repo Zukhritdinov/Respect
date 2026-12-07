@@ -1,0 +1,62 @@
+{
+ "id": "1.4",
+ "topic": 1,
+ "title": "Ro'yxat, lug'at va ichma-ich tiplar",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> \"Savat\" desangiz, ichida nima borligi noma'lum. \"Olmalar savati\" desangiz — aniq. <code>list</code> — savat, <code>list[str]</code> — matnlar savati.</div>\n<p>To'plamlarning <b>ichidagi</b> tipi kvadrat qavsda yoziladi:</p>\n<table><thead><tr><th>Yozilishi</th><th>Ma'nosi</th><th>Misol</th></tr></thead><tbody><tr><td><code>list[str]</code></td><td>Matnlar ro'yxati</td><td><code>[\"non\", \"sut\"]</code></td></tr><tr><td><code>tuple[int, str]</code></td><td>Aynan ikki element: son va matn</td><td><code>(1, \"a\")</code></td></tr><tr><td><code>tuple[int, ...]</code></td><td>Istalgan sondagi butun sonlar</td><td><code>(1, 2, 3)</code></td></tr><tr><td><code>set[int]</code></td><td>Takrorlanmaydigan sonlar</td><td><code>{1, 2}</code></td></tr><tr><td><code>dict[str, float]</code></td><td>Kalit — matn, qiymat — kasr son</td><td><code>{\"non\": 3.5}</code></td></tr></tbody></table>\n<pre><span class=\"k\">def</span> jami(savat: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>], narxlar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>]) -&gt; <span class=\"t\">int</span>:\n    summa = 0\n    <span class=\"k\">for</span> nom, soni <span class=\"k\">in</span> savat.items():\n        summa += narxlar[nom] * soni\n    <span class=\"k\">return</span> summa\n\n\n<span class=\"k\">def</span> eng_uzun(sozlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>]) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> <span class=\"t\">max</span>(sozlar, key=<span class=\"t\">len</span>)\n\n\n<span class=\"t\">print</span>(jami({<span class=\"s\">\"non\"</span>: 2, <span class=\"s\">\"sut\"</span>: 1}, {<span class=\"s\">\"non\"</span>: 5000, <span class=\"s\">\"sut\"</span>: 12000}))\n<span class=\"t\">print</span>(eng_uzun([<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"tarvuz\"</span>, <span class=\"s\">\"nok\"</span>]))\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"t\">set</span>([<span class=\"s\">\"uy\"</span>, <span class=\"s\">\"ish\"</span>, <span class=\"s\">\"uy\"</span>])))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> jami(savat: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>], narxlar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">int</span>]) -&gt; <span class=\"t\">int</span>:</code></td><td>\"Lug'at: kaliti matn, qiymati butun son\". Parametr nomi va tipidan vazifasi tushunarli.</td></tr><tr><td>3</td><td><code><span class=\"k\">for</span> nom, soni <span class=\"k\">in</span> savat.items():</code></td><td>Muharrir <code>nom</code> — matn, <code>soni</code> — son ekanini o'zi biladi.</td></tr><tr><td>8</td><td><code><span class=\"k\">def</span> eng_uzun(sozlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>]) -&gt; <span class=\"t\">str</span>:</code></td><td><code>list[str]</code> bo'lgani uchun har element matn: <code>len</code> ishlaydi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>(<span class=\"t\">set</span>([<span class=\"s\">\"uy\"</span>, <span class=\"s\">\"ish\"</span>, <span class=\"s\">\"uy\"</span>])))</code></td><td><code>set</code> takrorni olib tashlaydi, lekin tartibni saqlamaydi — shuning uchun <code>sorted</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">22000\ntarvuz\n['ish', 'uy']</pre></details>\n<h3>Ichma-ich tiplar</h3>\n<p>Ularni <b>tashqaridan ichkariga</b> o'qing: <code>dict[str, list[int]]</code> — \"lug'at; kaliti matn; qiymati — butun sonlar ro'yxati\".</p>\n<pre><span class=\"k\">def</span> ortacha(baholar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">list</span>[<span class=\"t\">int</span>]]) -&gt; <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">float</span>]:\n    <span class=\"k\">return</span> {ism: <span class=\"t\">sum</span>(b) / <span class=\"t\">len</span>(b) <span class=\"k\">for</span> ism, b <span class=\"k\">in</span> baholar.items()}\n\n\n<span class=\"t\">type</span> Koordinata = <span class=\"t\">tuple</span>[<span class=\"t\">float</span>, <span class=\"t\">float</span>]\n\n\n<span class=\"k\">def</span> yuqoridagi(nuqtalar: <span class=\"t\">list</span>[Koordinata]) -&gt; Koordinata:\n    <span class=\"k\">return</span> <span class=\"t\">max</span>(nuqtalar, key=<span class=\"k\">lambda</span> n: n[1])\n\n\n<span class=\"t\">print</span>(ortacha({<span class=\"s\">\"Ali\"</span>: [5, 4, 5], <span class=\"s\">\"Vali\"</span>: [3, 4]}))\n<span class=\"t\">print</span>(yuqoridagi([(1.0, 2.0), (0.5, 9.0)]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> ortacha(baholar: <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">list</span>[<span class=\"t\">int</span>]]) -&gt; <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">float</span>]:</code></td><td>Kirish: o'quvchi → baholar ro'yxati. Chiqish: o'quvchi → o'rtacha.</td></tr><tr><td>5</td><td><code><span class=\"t\">type</span> Koordinata = <span class=\"t\">tuple</span>[<span class=\"t\">float</span>, <span class=\"t\">float</span>]</code></td><td>Uzun tipga <b>nom</b> berish (Python 3.12+). Kod o'qishli bo'ladi va bir joyda o'zgaradi.</td></tr><tr><td>8</td><td><code><span class=\"k\">def</span> yuqoridagi(nuqtalar: <span class=\"t\">list</span>[Koordinata]) -&gt; Koordinata:</code></td><td>\"Koordinatalar ro'yxati\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'Ali': 4.666666666666667, 'Vali': 3.5}\n(0.5, 9.0)</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Eski kodda <code>List[str]</code>, <code>Dict[str, int]</code> (<code>typing</code> dan) uchraydi — Python 3.9 gacha shunday yozilgan. Endi kichik harf bilan yozing.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.4\"><div class=\"card\"><b>🧪 Interaktiv: tipni tanlang</b><br><select id=\"gs\" onchange=\"gen()\">\n<option value=\"0\">list[str]</option><option value=\"1\">tuple[int, int, str]</option><option value=\"2\">set[bytes]</option><option value=\"3\">dict[str, float]</option></select>\n<div class=\"boxes\" id=\"gb\"></div><div id=\"gt\" class=\"tip\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ichidagi tip kvadrat qavsda: <code>list[str]</code>, <code>dict[str, int]</code>.</li><li><code>tuple[int, str]</code> — aniq tuzilish, <code>tuple[int, ...]</code> — istalgan son.</li><li>Uzun tipga <code>type Nom = ...</code> bilan nom bering.</li><li>Keyingi dars: None va \"yoki\".</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Butun sonlar ro'yxati tipini yozing."
+  },
+  {
+   "q": "Kaliti matn, qiymati matnlar ro'yxati bo'lgan lug'at tipi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>tuple[int, int, str]</code> da nechta element?",
+   "options": [
+    "Istalgancha",
+    "Aynan 3",
+    "Kamida 3",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>set[int]</code> xususiyati?",
+   "options": [
+    "Takrorli",
+    "O'zgarmas",
+    "Tartibli",
+    "Takrorsiz, tartibsiz"
+   ]
+  },
+  {
+   "q": "<code>dict[str, float]</code> da <code>float</code> nima?",
+   "options": [
+    "Qiymat tipi",
+    "Kalit tipi",
+    "Uzunlik",
+    "Standart qiymat"
+   ]
+  },
+  {
+   "q": "<code>list[list[int]]</code>?",
+   "options": [
+    "Lug'at",
+    "Ikki son",
+    "Xato",
+    "Ro'yxatlar ro'yxati"
+   ]
+  },
+  {
+   "q": "Hozir to'g'ri yozuv?",
+   "options": [
+    "list[str]",
+    "list(str)",
+    "[str]",
+    "List[str] majburiy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "107.2",
+ "topic": 107,
+ "title": "Ro'yxatdan o'tish va ishlamagan regex",
+ "html": "<p>Foydalanuvchi nomida faqat harf, raqam va <code>_</code> bo'lsin. Avvalgi darsimizda bu qoida SQLModel'ning <code>Field(regex=...)</code> parametri bilan yozilgan edi — va <b>umuman ishlamagan</b>. Tekshirib ko'ramiz:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, StringConstraints, ValidationError\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, SQLModel\n\n\n<span class=\"k\">class</span> Sodda(SQLModel):\n    username: <span class=\"t\">str</span> = Field(min_length=3, max_length=30, regex=<span class=\"s\">\"^[a-zA-Z0-9_]+$\"</span>)\n\n\n<span class=\"k\">class</span> Togri(BaseModel):\n    username: Annotated[<span class=\"t\">str</span>, StringConstraints(min_length=3, max_length=30, pattern=<span class=\"s\">r\"^[a-zA-Z0-9_]+$\"</span>, to_lower=<span class=\"k\">True</span>)]\n\n\n<span class=\"k\">for</span> model <span class=\"k\">in</span> [Sodda, Togri]:\n    <span class=\"k\">for</span> nom <span class=\"k\">in</span> [<span class=\"s\">\"ali_99\"</span>, <span class=\"s\">\"ab!\"</span>, <span class=\"s\">\"ali vali\"</span>, <span class=\"s\">\"ALI\"</span>]:\n        <span class=\"k\">try</span>:\n            <span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, <span class=\"t\">repr</span>(nom), <span class=\"s\">\"-&gt; o'tdi:\"</span>, model.model_validate({<span class=\"s\">\"username\"</span>: nom}).username)\n        <span class=\"k\">except</span> ValidationError <span class=\"k\">as</span> e:\n            <span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, <span class=\"t\">repr</span>(nom), <span class=\"s\">\"-&gt;\"</span>, e.errors()[0][<span class=\"s\">\"type\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>username: <span class=\"t\">str</span> = Field(min_length=3, max_length=30, regex=<span class=\"s\">\"^[a-zA-Z0-9_]+$\"</span>)</code></td><td><code>min_length</code> ishlaydi, <code>regex</code> esa jimgina e'tiborsiz qoldi: <code>ab!</code> va bo'sh joyli nom o'tib ketdi (SQLModel 0.0.48 da tekshirilgan).</td></tr><tr><td>12</td><td><code>username: Annotated[<span class=\"t\">str</span>, StringConstraints(min_length=3, max_length=30, pattern=<span class=\"s\">r\"^[a-zA-Z0-9_]+$\"</span>, to_lower=<span class=\"k\">True</span>)]</code></td><td>So'rov modellarini oddiy Pydantic'da yozamiz; parametr nomi — <code>pattern</code>.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>(model.<span class=\"t\">__name__</span>, <span class=\"t\">repr</span>(nom), <span class=\"s\">\"-&gt; o'tdi:\"</span>, model.model_validate({<span class=\"s\">\"username\"</span>: nom}).username)</code></td><td><code>to_lower</code> — <code>ALI</code> va <code>ali</code> bitta nom. Aks holda kimdir <code>Admin</code> deb ro'yxatdan o'tib, <code>admin</code> bo'lib ko'rinardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Sodda 'ali_99' -&gt; o'tdi: ali_99\nSodda 'ab!' -&gt; o'tdi: ab!\nSodda 'ali vali' -&gt; o'tdi: ali vali\nSodda 'ALI' -&gt; o'tdi: ALI\nTogri 'ali_99' -&gt; o'tdi: ali_99\nTogri 'ab!' -&gt; string_pattern_mismatch\nTogri 'ali vali' -&gt; string_pattern_mismatch\nTogri 'ALI' -&gt; o'tdi: ali</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Xato bermagan qoida — ishlagan qoida degani emas. Har bir cheklovga <b>rad etilishi kerak bo'lgan</b> qiymat bilan test yozing.</div>\n<h3>Ikki kishi bir vaqtda bir xil nomni oldi</h3>\n<p>\"Avval tekshir, keyin yoz\" — 106.3 dagi o'sha poyga. Bazadagi <code>UNIQUE</code> cheklovi ikkinchisini to'xtatadi, lekin uni ushlamasak 500 bo'ladi. Shuning uchun oldindan tekshirmaymiz: yozamiz va xatoni ushlaymiz:</p>\n<pre><span class=\"k\">import</span> threading\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> sqlalchemy.exc <span class=\"k\">import</span> IntegrityError\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> User(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    username: <span class=\"t\">str</span> = Field(unique=<span class=\"k\">True</span>)\n\n\nengine = create_engine(<span class=\"s\">\"sqlite:///blog.db\"</span>)\nSQLModel.metadata.create_all(engine)\ntosiq = threading.Barrier(2)\n\n\n<span class=\"k\">def</span> get_session():\n    <span class=\"k\">with</span> Session(engine) <span class=\"k\">as</span> s:\n        <span class=\"k\">yield</span> s\n\n\napp = FastAPI()\nSessionDep = Annotated[Session, Depends(get_session)]\n\n\n@app.post(<span class=\"s\">\"/sodda/{nom}\"</span>, status_code=201)\n<span class=\"k\">def</span> sodda(nom: <span class=\"t\">str</span>, s: SessionDep):\n    bor = s.<span class=\"t\">exec</span>(select(User).where(User.username == nom)).first()\n    tosiq.wait()\n    <span class=\"k\">if</span> bor:\n        <span class=\"k\">raise</span> HTTPException(status_code=409)\n    s.add(User(username=nom))\n    s.commit()\n\n\n@app.post(<span class=\"s\">\"/togri/{nom}\"</span>, status_code=201)\n<span class=\"k\">def</span> togri(nom: <span class=\"t\">str</span>, s: SessionDep):\n    tosiq.wait()\n    s.add(User(username=nom))\n    <span class=\"k\">try</span>:\n        s.commit()\n    <span class=\"k\">except</span> IntegrityError:\n        s.rollback()\n        <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"Bu foydalanuvchi nomi band\"</span>)\n\n\nmijoz = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/sodda/ali\"</span>, <span class=\"s\">\"/togri/vali\"</span>]:\n    kodlar = []\n    oqimlar = [threading.Thread(target=<span class=\"k\">lambda</span>: kodlar.append(mijoz.post(yol).status_code)) <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2)]\n    [o.start() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    [o.join() <span class=\"k\">for</span> o <span class=\"k\">in</span> oqimlar]\n    <span class=\"t\">print</span>(yol, <span class=\"t\">sorted</span>(kodlar))\nengine.dispose()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>username: <span class=\"t\">str</span> = Field(unique=<span class=\"k\">True</span>)</code></td><td><code>unique=True</code> — oxirgi himoya chizig'i bazada.</td></tr><tr><td>32</td><td><code>tosiq.wait()</code></td><td>Ikkala so'rov ham \"nom bo'sh\" degan javobni oldi.</td></tr><tr><td>44</td><td><code>s.commit()</code></td><td>Yagona ishonchli tekshiruv — bazaning o'zi. Xatoni 409 ga aylantiramiz.</td></tr><tr><td>45</td><td><code><span class=\"k\">except</span> IntegrityError:</code></td><td>Xatodan keyin sessiyani davom ettirish uchun <code>rollback</code> shart.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/sodda/ali [201, 500]\n/togri/vali [201, 409]</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"107.6\"><div id=\"bm6\"></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>SQLModel <code>Field(regex=...)</code> tekshirmadi — Pydantic <code>pattern</code> ishlating va testlang.</li><li>Nomni kichik harfga o'tkazing (<code>to_lower</code>).</li><li>Noyoblik: <code>unique=True</code> + <code>IntegrityError</code> → 409.</li><li>Keyingi dars: parol va login.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic'da regex parametri nomi?"
+  },
+  {
+   "q": "<code>UNIQUE</code> buzilganda SQLAlchemy istisnosi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SQLModel <code>Field(regex=...)</code> tekshirilgan versiyada?",
+   "options": [
+    "Sekin ishladi",
+    "Xato berdi",
+    "Ishladi",
+    "E'tiborsiz qoldi"
+   ]
+  },
+  {
+   "q": "Noyoblikning ishonchli kafolati?",
+   "options": [
+    "if select(...)",
+    "Bazadagi UNIQUE",
+    "Frontend",
+    "asyncio"
+   ]
+  },
+  {
+   "q": "<code>IntegrityError</code> dan keyin?",
+   "options": [
+    "commit",
+    "Hech narsa",
+    "Serverni yoqish",
+    "rollback"
+   ]
+  },
+  {
+   "q": "Nega <code>to_lower</code>?",
+   "options": [
+    "Tezlik",
+    "Chiroy",
+    "Admin/admin chalkashmasin",
+    "SQL talabi"
+   ]
+  },
+  {
+   "q": "Cheklovni qanday tekshirasiz?",
+   "options": [
+    "Ko'z bilan",
+    "Rad etilishi kerak qiymat bilan",
+    "Docs'ga qarab",
+    "To'g'ri qiymat bilan"
+   ]
+  }
+ ]
+}

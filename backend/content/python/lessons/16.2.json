@@ -1,0 +1,83 @@
+{
+ "id": "16.2",
+ "topic": 16,
+ "title": "Fibonachchi, chegaralar va rekursiya yoki sikl",
+ "html": "<p>Fibonachchi: 0, 1, 1, 2, 3, 5, 8, 13... Har son oldingi ikkitasining yig'indisi. Ta'rifi o'zi rekursiv, lekin to'g'ridan-to'g'ri yozilgani <b>juda sekin</b>. Chaqiruvlarni sanaymiz:</p>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> Counter\n\nchaqiruv = Counter()\n\n\n<span class=\"k\">def</span> fib(n):\n    chaqiruv[n] += 1\n    <span class=\"k\">return</span> n <span class=\"k\">if</span> n &lt; 2 <span class=\"k\">else</span> fib(n - 1) + fib(n - 2)\n\n\n<span class=\"t\">print</span>([fib(i) <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(10)])\nchaqiruv.clear()\n<span class=\"t\">print</span>(fib(20), <span class=\"t\">sum</span>(chaqiruv.values()), <span class=\"s\">\"ta chaqiruv, fib(3):\"</span>, chaqiruv[3], <span class=\"s\">\"marta\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>chaqiruv[n] += 1</code></td><td>Har <code>n</code> uchun necha marta chaqirilganini yozib boramiz (<code>Counter</code> — sanovchi lug'at).</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> n <span class=\"k\">if</span> n &lt; 2 <span class=\"k\">else</span> fib(n - 1) + fib(n - 2)</code></td><td>Ikkita rekursiv chaqiruv: daraxt shoxlab ketadi.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(fib(20), <span class=\"t\">sum</span>(chaqiruv.values()), <span class=\"s\">\"ta chaqiruv, fib(3):\"</span>, chaqiruv[3], <span class=\"s\">\"marta\"</span>)</code></td><td><code>fib(3)</code> minglab marta <b>qaytadan</b> hisoblandi! <code>fib(50)</code> ni bu usulda kutib o'tirolmaysiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n6765 21891 ta chaqiruv, fib(3): 2584 marta</pre></details>\n<h2>Yechim 1: eslab qolish (memoizatsiya)</h2>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> lru_cache\n\n\n<span class=\"k\">def</span> fib_xotira(n, xotira={}):\n    <span class=\"k\">if</span> n &lt; 2:\n        <span class=\"k\">return</span> n\n    <span class=\"k\">if</span> n <span class=\"k\">not</span> <span class=\"k\">in</span> xotira:\n        xotira[n] = fib_xotira(n - 1) + fib_xotira(n - 2)\n    <span class=\"k\">return</span> xotira[n]\n\n\n@lru_cache(maxsize=<span class=\"k\">None</span>)\n<span class=\"k\">def</span> fib(n):\n    <span class=\"k\">return</span> n <span class=\"k\">if</span> n &lt; 2 <span class=\"k\">else</span> fib(n - 1) + fib(n - 2)\n\n\n<span class=\"t\">print</span>(fib_xotira(50), fib(50))\n<span class=\"t\">print</span>(fib.cache_info().misses)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">def</span> fib_xotira(n, xotira={}):</code></td><td>13.2 dagi \"tuzoq\" bu safar <b>ataylab</b>: lug'at chaqiruvlar orasida saqlanadi.</td></tr><tr><td>7</td><td><code><span class=\"k\">if</span> n <span class=\"k\">not</span> <span class=\"k\">in</span> xotira:</code></td><td>Avval hisoblangan bo'lsa, qayta hisoblamaymiz.</td></tr><tr><td>12</td><td><code>@lru_cache(maxsize=<span class=\"k\">None</span>)</code></td><td>Tayyor dekorator (27-mavzu) xuddi shu ishni o'zi qiladi.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>(fib.cache_info().misses)</code></td><td>Har son atigi bir martadan hisoblandi: 51 ta (0 dan 50 gacha).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12586269025 12586269025\n51</pre></details>\n<h2>Yechim 2: oddiy sikl</h2>\n<pre><span class=\"k\">import</span> sys\n\n\n<span class=\"k\">def</span> fib(n):\n    a, b = 0, 1\n    <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(n):\n        a, b = b, a + b\n    <span class=\"k\">return</span> a\n\n\n<span class=\"t\">print</span>(fib(50), <span class=\"t\">len</span>(<span class=\"t\">str</span>(fib(5000))))\n<span class=\"t\">print</span>(sys.getrecursionlimit() &gt;= 1000)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>a, b = b, a + b</code></td><td>Ikki qo'shni sonni ushlab, oldinga suramiz (9.2). Xotira kerak emas.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(fib(50), <span class=\"t\">len</span>(<span class=\"t\">str</span>(fib(5000))))</code></td><td>5000-son 1045 xonali! Rekursiya bilan chuqurlik chegarasiga urilardik.</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(sys.getrecursionlimit() &gt;= 1000)</code></td><td>Chegara odatda 1000 chaqiruv. <code>sys.setrecursionlimit</code> bilan oshirish mumkin, lekin bu odatda noto'g'ri yo'l.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12586269025 1045\nTrue</pre></details>\n<h2>Rekursiya qayerda haqiqatan qulay? Ichma-ich tuzilmalar</h2>\n<p>Ro'yxat ichida ro'yxat, papka ichida papka, izohga javob, javobga javob... Chuqurligi <b>noma'lum</b> bo'lsa, oddiy sikl yetmaydi:</p>\n<pre><span class=\"k\">def</span> yigindi(r):\n    jami = 0\n    <span class=\"k\">for</span> x <span class=\"k\">in</span> r:\n        jami += yigindi(x) <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">list</span>) <span class=\"k\">else</span> x\n    <span class=\"k\">return</span> jami\n\n\n<span class=\"k\">def</span> daraxt(papka, chuqurlik=0):\n    <span class=\"k\">for</span> nom, ichi <span class=\"k\">in</span> papka.items():\n        <span class=\"t\">print</span>(<span class=\"s\">\"  \"</span> * chuqurlik + nom)\n        <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(ichi, <span class=\"t\">dict</span>):\n            daraxt(ichi, chuqurlik + 1)\n\n\n<span class=\"t\">print</span>(yigindi([1, [2, [3, 4], 5], [[6]]]))\ndaraxt({<span class=\"s\">\"loyiha\"</span>: {<span class=\"s\">\"app\"</span>: {<span class=\"s\">\"main.py\"</span>: 120, <span class=\"s\">\"db.py\"</span>: 80}, <span class=\"s\">\"README.md\"</span>: 10}})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>jami += yigindi(x) <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">list</span>) <span class=\"k\">else</span> x</code></td><td>Element ro'yxat bo'lsa — uning yig'indisini o'zimiz hisoblaymiz (rekursiya), son bo'lsa — qo'shamiz.</td></tr><tr><td>11</td><td><code><span class=\"k\">if</span> <span class=\"t\">isinstance</span>(ichi, <span class=\"t\">dict</span>):</code></td><td>Ichi lug'at — demak papka: uni bir pog'ona ichkaridan ko'rsatamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">21\nloyiha\n  app\n    main.py\n    db.py\n  README.md</pre></details>\n<h2>Rekursiyasiz: o'z stekimiz</h2>\n<pre><span class=\"k\">def</span> yigindi(r):\n    stek, jami = <span class=\"t\">list</span>(r), 0\n    <span class=\"k\">while</span> stek:\n        x = stek.pop()\n        <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">list</span>):\n            stek.extend(x)\n        <span class=\"k\">else</span>:\n            jami += x\n    <span class=\"k\">return</span> jami\n\n\nichma_ich = 1\n<span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5000):\n    ichma_ich = [ichma_ich]\n<span class=\"t\">print</span>(yigindi([1, [2, [3, 4], 5], [[6]]]), yigindi(ichma_ich))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>stek, jami = <span class=\"t\">list</span>(r), 0</code></td><td><b>Stek</b> — \"hali ko'rilmaganlar\" ro'yxati.</td></tr><tr><td>6</td><td><code>stek.extend(x)</code></td><td>Ro'yxat chiqsa, ichidagilarni stekka qo'shamiz — o'zimizni chaqirmaymiz.</td></tr><tr><td>13</td><td><code><span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(5000):</code></td><td>5000 qavatli ro'yxat! Rekursiv variant <code>RecursionError</code> berardi, bu esa bemalol.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">21 1</pre></details>\n<table><thead><tr><th>Vaziyat</th><th>Tanlov</th></tr></thead><tbody><tr><td>Oddiy takrorlash, sanash, yig'ish</td><td>Sikl</td></tr><tr><td>Ichma-ich tuzilma (papka, JSON, izohlar)</td><td>Rekursiya</td></tr><tr><td>Juda chuqur bo'lishi mumkin</td><td>Stek bilan sikl</td></tr><tr><td>Bir xil qiymat qayta-qayta hisoblanadi</td><td><code>lru_cache</code> yoki sikl</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Tuzilmada <b>halqa</b> bo'lsa (ro'yxat o'zini o'z ichiga olsa), rekursiya ham, stek ham to'xtamaydi — ko'rilganlarni <code>set</code> da eslab qolish kerak.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Sodda rekursiv Fibonachchi — takroriy hisob; yechim: <code>lru_cache</code> yoki sikl.</li><li>Chuqurlik chegarasi odatda 1000.</li><li>Ichma-ich, chuqurligi noma'lum tuzilmada rekursiya tabiiy.</li><li>Juda chuqur bo'lsa — o'z stekingiz.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(r):\n    <span class=\"k\">return</span> <span class=\"t\">sum</span>(f(x) <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(x, <span class=\"t\">list</span>) <span class=\"k\">else</span> x <span class=\"k\">for</span> x <span class=\"k\">in</span> r)\n<span class=\"t\">print</span>(f([1, [2, [3]]]))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(n):\n    <span class=\"k\">return</span> n <span class=\"k\">if</span> n &lt; 2 <span class=\"k\">else</span> f(n - 1) + f(n - 2)\n<span class=\"t\">print</span>(f(7))</pre>"
+  },
+  {
+   "q": "Natijalarni eslab qoluvchi tayyor dekorator? (<code>functools</code> dan)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sodda rekursiv <code>fib(40)</code> nega sekin?",
+   "options": [
+    "Bir xil qiymatlar qayta hisoblanadi",
+    "Xotira yo'q",
+    "print ko'p",
+    "Son katta"
+   ]
+  },
+  {
+   "q": "<code>lru_cache</code> nima qiladi?",
+   "options": [
+    "Natijalarni eslab qoladi",
+    "Chegarani oshiradi",
+    "Siklga aylantiradi",
+    "Xatoni yashiradi"
+   ]
+  },
+  {
+   "q": "Standart chuqurlik chegarasi?",
+   "options": [
+    "Cheksiz",
+    "10",
+    "1000 atrofida",
+    "1 000 000"
+   ]
+  },
+  {
+   "q": "Papkalar daraxtini ko'rsatish uchun?",
+   "options": [
+    "lambda",
+    "map",
+    "Rekursiya tabiiy",
+    "Faqat for"
+   ]
+  },
+  {
+   "q": "Stek bilan sikl qachon?",
+   "options": [
+    "Har doim",
+    "Hech qachon",
+    "Juda chuqur tuzilmada",
+    "Faqat sonlarda"
+   ]
+  },
+  {
+   "q": "1 dan n gacha yig'indi uchun?",
+   "options": [
+    "lru_cache",
+    "Sikl yoki sum",
+    "Rekursiya shart",
+    "Stek"
+   ]
+  },
+  {
+   "q": "Halqali tuzilmada nima kerak?",
+   "options": [
+    "Ko'proq xotira",
+    "global",
+    "Hech narsa",
+    "Ko'rilganlar to'plami"
+   ]
+  }
+ ]
+}

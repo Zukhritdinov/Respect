@@ -1,0 +1,62 @@
+{
+ "id": "39.2",
+ "topic": 39,
+ "title": "To'liq tizim: /token JWT beradi, joriy_foydalanuvchi uni tekshiradi",
+ "html": "<p>Endi 36–38-mavzulardagi bo'laklarni bitta tizimga yig'amiz. O'zgaradigan joylar faqat ikkita: <code>/token</code> soxta matn o'rniga JWT qaytaradi, <code>joriy_foydalanuvchi</code> esa jadval o'rniga JWT'ni tekshiradi. Endpoint'lar umuman o'zgarmaydi — 37-mavzuda aytilgan \"almashtirish osonligi\" shu. Token har safar yangi vaqt bilan yaratilgani uchun, natijada token matni emas, so'rovlar natijasi chop etiladi:</p>\n<pre><span class=\"k\">from</span> datetime <span class=\"k\">import</span> datetime, timedelta, timezone\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">import</span> jwt\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException, status\n<span class=\"k\">from</span> fastapi.security <span class=\"k\">import</span> OAuth2PasswordBearer, OAuth2PasswordRequestForm\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pwdlib <span class=\"k\">import</span> PasswordHash\n\nMAXFIY_KALIT = <span class=\"s\">\"misol-kaliti-haqiqiy-loyihada-muhit-ozgaruvchisidan-olinadi\"</span>\nALGORITM = <span class=\"s\">\"HS256\"</span>\nMUDDAT = timedelta(minutes=30)\n\napp = FastAPI()\noauth2_sxema = OAuth2PasswordBearer(tokenUrl=<span class=\"s\">\"token\"</span>)\nxesher = PasswordHash.recommended()\nBAZA = {<span class=\"s\">\"aziz\"</span>: {<span class=\"s\">\"login\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Aziz Karimov\"</span>, <span class=\"s\">\"parol_xesh\"</span>: xesher.<span class=\"t\">hash</span>(<span class=\"s\">\"maxfiy123\"</span>)}}\n\nXATO_401 = HTTPException(\n    status_code=status.HTTP_401_UNAUTHORIZED,\n    detail=<span class=\"s\">\"Token yaroqsiz yoki muddati o'tgan\"</span>,\n    headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>},\n)\n\n\n<span class=\"k\">def</span> token_yarat(login: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    yuk = {<span class=\"s\">\"sub\"</span>: login, <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) + MUDDAT}\n    <span class=\"k\">return</span> jwt.encode(yuk, MAXFIY_KALIT, algorithm=ALGORITM)\n\n\n@app.post(<span class=\"s\">\"/token\"</span>)\n<span class=\"k\">def</span> token(forma: Annotated[OAuth2PasswordRequestForm, Depends()]):\n    f = BAZA.get(forma.username)\n    <span class=\"k\">if</span> f <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> <span class=\"k\">not</span> xesher.verify(forma.password, f[<span class=\"s\">\"parol_xesh\"</span>]):\n        <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Login yoki parol noto'g'ri\"</span>, headers={<span class=\"s\">\"WWW-Authenticate\"</span>: <span class=\"s\">\"Bearer\"</span>})\n    <span class=\"k\">return</span> {<span class=\"s\">\"access_token\"</span>: token_yarat(f[<span class=\"s\">\"login\"</span>]), <span class=\"s\">\"token_type\"</span>: <span class=\"s\">\"bearer\"</span>}\n\n\n<span class=\"k\">def</span> joriy_foydalanuvchi(token: Annotated[<span class=\"t\">str</span>, Depends(oauth2_sxema)]) -&gt; <span class=\"t\">dict</span>:\n    <span class=\"k\">try</span>:\n        yuk = jwt.decode(token, MAXFIY_KALIT, algorithms=[ALGORITM], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"exp\"</span>, <span class=\"s\">\"sub\"</span>]})\n    <span class=\"k\">except</span> jwt.InvalidTokenError:\n        <span class=\"k\">raise</span> XATO_401\n    f = BAZA.get(yuk[<span class=\"s\">\"sub\"</span>])\n    <span class=\"k\">if</span> f <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        <span class=\"k\">raise</span> XATO_401\n    <span class=\"k\">return</span> f\n\n\n@app.get(<span class=\"s\">\"/men\"</span>)\n<span class=\"k\">def</span> men(f: Annotated[<span class=\"t\">dict</span>, Depends(joriy_foydalanuvchi)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: f[<span class=\"s\">\"login\"</span>], <span class=\"s\">\"ism\"</span>: f[<span class=\"s\">\"ism\"</span>]}\n\n\nmijoz = TestClient(app)\njavob = mijoz.post(<span class=\"s\">\"/token\"</span>, data={<span class=\"s\">\"username\"</span>: <span class=\"s\">\"aziz\"</span>, <span class=\"s\">\"password\"</span>: <span class=\"s\">\"maxfiy123\"</span>}).json()\n<span class=\"t\">print</span>(<span class=\"s\">\"token turi:\"</span>, javob[<span class=\"s\">\"token_type\"</span>], <span class=\"s\">\"| qismlar:\"</span>, <span class=\"t\">len</span>(javob[<span class=\"s\">\"access_token\"</span>].split(<span class=\"s\">\".\"</span>)))\n\nsarlavha = {<span class=\"s\">\"Authorization\"</span>: <span class=\"s\">f\"Bearer {javob['access_token']}\"</span>}\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/men\"</span>, headers=sarlavha).json())\n\nsoxta = javob[<span class=\"s\">\"access_token\"</span>][:-3] + <span class=\"s\">\"abc\"</span>\nr = mijoz.get(<span class=\"s\">\"/men\"</span>, headers={<span class=\"s\">\"Authorization\"</span>: <span class=\"s\">f\"Bearer {soxta}\"</span>})\n<span class=\"t\">print</span>(r.status_code, r.json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>MAXFIY_KALIT = <span class=\"s\">\"misol-kaliti-haqiqiy-loyihada-muhit-ozgaruvchisidan-olinadi\"</span></code></td><td>Haqiqiy loyihada bu qiymat kodda emas, <code>.env</code> va <code>pydantic-settings</code> orqali olinadi (39.3-dars oxiridagi jadval).</td></tr><tr><td>27</td><td><code>yuk = {<span class=\"s\">\"sub\"</span>: login, <span class=\"s\">\"exp\"</span>: datetime.now(timezone.utc) + MUDDAT}</code></td><td>Token yuki: kim (<code>sub</code>) va qachongacha (<code>exp</code>). Vaqt doim UTC'da — serverlar turli vaqt mintaqalarida bo'lishi mumkin.</td></tr><tr><td>34</td><td><code><span class=\"k\">if</span> f <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">or</span> <span class=\"k\">not</span> xesher.verify(forma.password, f[<span class=\"s\">\"parol_xesh\"</span>]):</code></td><td>Parol tekshiruvi 38-mavzudagidek; xato login va xato parolga bitta javob.</td></tr><tr><td>41</td><td><code>yuk = jwt.decode(token, MAXFIY_KALIT, algorithms=[ALGORITM], options={<span class=\"s\">\"require\"</span>: [<span class=\"s\">\"exp\"</span>, <span class=\"s\">\"sub\"</span>]})</code></td><td><code>options={\"require\": [...]}</code> — <code>exp</code> yoki <code>sub</code> bo'lmagan tokenni ham rad etadi. Muddatsiz token abadiy amal qilardi.</td></tr><tr><td>42</td><td><code><span class=\"k\">except</span> jwt.InvalidTokenError:</code></td><td>Har qanday JWT xatosi (imzo, muddat, format) — bitta 401 javobi. Tafsilotni mijozga aytmaymiz.</td></tr><tr><td>44</td><td><code>f = BAZA.get(yuk[<span class=\"s\">\"sub\"</span>])</code></td><td>Imzo to'g'ri, lekin foydalanuvchi bazadan o'chirilgan bo'lishi mumkin — shuning uchun bazani baribir tekshiramiz.</td></tr><tr><td>62</td><td><code>soxta = javob[<span class=\"s\">\"access_token\"</span>][:-3] + <span class=\"s\">\"abc\"</span></code></td><td>Tokenning oxirgi uch belgisini (imzo qismi) o'zgartiramiz — server buni darhol sezadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">token turi: bearer | qismlar: 3\n{'login': 'aziz', 'ism': 'Aziz Karimov'}\n401 {'detail': \"Token yaroqsiz yoki muddati o'tgan\"}</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>/docs</code> sahifasida <b>Authorize</b> tugmasini bosib, <code>aziz</code> / <code>maxfiy123</code> kiritsangiz, brauzer <code>/token</code> dan JWT olib, keyingi so'rovlarga o'zi qo'shadi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"39.2\"><div class=\"card\"><b>🧪 Simulyator — qadamlar:</b> kod qaysi tartibda ishlaydi?<div id=\"s8s\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>/token</code> — parol tekshiruvi, keyin <code>jwt.encode({\"sub\", \"exp\"})</code>.</li><li><code>joriy_foydalanuvchi</code> — <code>jwt.decode</code> + <code>require</code> + bazadan foydalanuvchini topish.</li><li>Har qanday token xatosi — bitta 401 + <code>WWW-Authenticate: Bearer</code>.</li><li>Endpoint'lar token turiga bog'liq emas — faqat bog'liqlik o'zgardi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Token muddatini qo'shish uchun yukka qaysi kalit yoziladi?"
+  },
+  {
+   "q": "<code>exp</code> va <code>sub</code> bo'lmagan tokenlarni rad etish uchun <code>jwt.decode</code> ga beriladigan argument? (<code>options={\"...\": [...]}</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JWT ga o'tganda endpoint'lar o'zgaradimi?",
+   "options": [
+    "Ha, hammasi",
+    "Faqat GET lar",
+    "Faqat /token",
+    "Yo'q, faqat token yaratish va joriy_foydalanuvchi"
+   ]
+  },
+  {
+   "q": "Nega <code>exp</code> vaqti UTC'da?",
+   "options": [
+    "Serverlar turli vaqt mintaqalarida bo'lishi mumkin",
+    "Tezroq",
+    "Qisqaroq",
+    "JWT talabi emas"
+   ]
+  },
+  {
+   "q": "Imzo to'g'ri, foydalanuvchi o'chirilgan?",
+   "options": [
+    "401",
+    "403",
+    "200",
+    "404"
+   ]
+  },
+  {
+   "q": "Muddatsiz (<code>exp</code> siz) token xavfi?",
+   "options": [
+    "Abadiy amal qiladi",
+    "Xavf yo'q",
+    "Sekin",
+    "Ishlamaydi"
+   ]
+  },
+  {
+   "q": "Token xatosi turlariga turli xabar berish kerakmi?",
+   "options": [
+    "500",
+    "Ha, har biriga",
+    "Faqat muddat uchun",
+    "Yo'q, bitta 401"
+   ]
+  }
+ ]
+}

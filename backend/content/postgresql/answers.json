@@ -1,0 +1,437 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [
+    {
+     "sql": "SELECT * FROM oqituvchilar"
+    },
+    {
+     "sql": "SELECT * FROM sinflar"
+    }
+   ],
+   "quiz": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "explain": [
+    "Qator — bitta obyekt haqidagi ma'lumot.",
+    "Yulduzcha — hamma ustunlar.",
+    "Qo'sh tirnoq — nomlar uchun.",
+    "Odatiy uslub — KATTA kalit so'zlar.",
+    "Grafik mijoz — pgAdmin.",
+    "NULL — 0 ham, '' ham emas.",
+    "Asosiy kalit takrorlanmaydi.",
+    "Nuqtali vergul."
+   ]
+  },
+  "1.2": {
+   "exercises": [
+    [
+     "4"
+    ],
+    {
+     "sql": "SELECT nomi FROM fanlar"
+    },
+    {
+     "sql": "SELECT familiya, maosh AS oylik FROM oqituvchilar"
+    },
+    {
+     "sql": "SELECT nomi, soat * 4 FROM fanlar"
+    },
+    {
+     "sql": "SELECT DISTINCT xona FROM sinflar"
+    }
+   ],
+   "quiz": [
+    1,
+    1,
+    0,
+    3,
+    1,
+    2,
+    0,
+    0
+   ],
+   "explain": [
+    "Faqat sanalganlari.",
+    "Jadval o'zgarmaydi.",
+    "Butun bo'lish.",
+    "PostgreSQL'da concat() funksiyasi ham bor.",
+    "<code>CAST(7 AS numeric)</code> bilan bir xil.",
+    "Har xil qiymat bir martadan.",
+    "Standart — qo'sh tirnoq.",
+    "Natija ham barqaror."
+   ]
+  },
+  "2.1": {
+   "exercises": [
+    {
+     "sql": "SELECT ism, familiya FROM oquvchilar WHERE shahar = 'Buxoro'"
+    },
+    {
+     "sql": "SELECT familiya, maosh FROM oqituvchilar WHERE maosh < 6000000"
+    },
+    {
+     "sql": "SELECT oquvchi_id, fan_id, sana FROM baholar WHERE baho = 5"
+    },
+    {
+     "sql": "SELECT ism, shahar FROM oquvchilar WHERE shahar <> 'Toshkent'"
+    }
+   ],
+   "quiz": [
+    3,
+    0,
+    3,
+    0,
+    3,
+    2,
+    1
+   ],
+   "explain": [
+    "Elak.",
+    "<code>!=</code> ham keng ishlaydi.",
+    "Qiymatlar farq qiladi.",
+    "Tutuq ikki marta.",
+    "<code>&gt;=</code> — chegara bilan.",
+    "Aniq yozuv: DATE '2019-01-01'.",
+    "Tur himoya qiladi."
+   ]
+  },
+  "2.2": {
+   "exercises": [
+    {
+     "sql": "SELECT ism, familiya FROM oquvchilar WHERE shahar = 'Toshkent' AND jins = 'E'"
+    },
+    {
+     "sql": "SELECT familiya FROM oqituvchilar WHERE fan_id = 1 OR fan_id = 4"
+    },
+    {
+     "sql": "SELECT oquvchi_id, baho FROM baholar WHERE fan_id = 1 AND (baho = 2 OR baho = 3)"
+    }
+   ],
+   "quiz": [
+    1,
+    1,
+    3,
+    3,
+    1,
+    2
+   ],
+   "explain": [
+    "Hammasi.",
+    "Ko'paytirishga o'xshab.",
+    "AND kuchliroq.",
+    "Teskarisi.",
+    "Aniq va xavfsiz.",
+    "Bitta qiymat ikki xil bo'la olmaydi."
+   ]
+  },
+  "3.1": {
+   "exercises": [
+    {
+     "sql": "SELECT nomi FROM fanlar ORDER BY nomi",
+     "ordered": true
+    },
+    {
+     "sql": "SELECT familiya, ishga_kirgan FROM oqituvchilar ORDER BY ishga_kirgan DESC LIMIT 2",
+     "ordered": true
+    },
+    {
+     "sql": "SELECT ism, tugilgan_sana FROM oquvchilar ORDER BY tugilgan_sana DESC LIMIT 3",
+     "ordered": true
+    },
+    {
+     "sql": "SELECT id, ism FROM oquvchilar ORDER BY id LIMIT 10 OFFSET 20",
+     "ordered": true
+    }
+   ],
+   "quiz": [
+    1,
+    3,
+    0,
+    2,
+    1,
+    1,
+    1,
+    3
+   ],
+   "explain": [
+    "Tartib — faqat ORDER BY bilan.",
+    "ASC yozilmasa ham.",
+    "Har ustun o'z yo'nalishi bilan.",
+    "(4 − 1) × 10.",
+    "Tartib yo'q.",
+    "NULL — eng katta.",
+    "NULLS LAST bilan tuzatiladi.",
+    "O'sish tartibi."
+   ]
+  },
+  "4.1": {
+   "exercises": [
+    {
+     "sql": "SELECT ism, familiya FROM oquvchilar WHERE ism LIKE 'M%'"
+    },
+    {
+     "sql": "SELECT ism FROM oquvchilar WHERE ism LIKE '%a'"
+    },
+    {
+     "sql": "SELECT nomi FROM fanlar WHERE nomi LIKE '%tili%'"
+    },
+    {
+     "sql": "SELECT familiya FROM oquvchilar WHERE familiya NOT LIKE '%ov'"
+    },
+    {
+     "sql": "SELECT ism FROM oquvchilar WHERE ism ILIKE '%z%'"
+    }
+   ],
+   "quiz": [
+    0,
+    2,
+    3,
+    1,
+    3,
+    2
+   ],
+   "explain": [
+    "% — keyin istalgan narsa.",
+    "% esa istalgan son.",
+    "Uch harf, oxiri li.",
+    "PostgreSQL'ga xos.",
+    "ILIKE yoki lower() kerak.",
+    "Ikkala tomonda %."
+   ]
+  },
+  "4.2": {
+   "exercises": [
+    {
+     "sql": "SELECT ism, shahar FROM oquvchilar WHERE shahar IN ('Samarqand', 'Farg''ona')"
+    },
+    {
+     "sql": "SELECT nomi FROM fanlar WHERE soat BETWEEN 3 AND 5"
+    },
+    {
+     "sql": "SELECT ism, tugilgan_sana FROM oquvchilar WHERE tugilgan_sana BETWEEN '2011-01-01' AND '2011-12-31'"
+    },
+    {
+     "sql": "SELECT ism FROM oquvchilar WHERE sinf_id NOT IN (1, 2, 3)"
+    }
+   ],
+   "quiz": [
+    3,
+    3,
+    0,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "OR zanjiri.",
+    "Ikkala chegara kiradi.",
+    "x &gt;= 10 AND x &lt;= 5.",
+    "Ichki so'rov ham.",
+    "Oxirgi kun soatlari ham kiradi.",
+    "Ro'yxatda yo'qlar."
+   ]
+  },
+  "5.1": {
+   "exercises": [
+    [
+     "NULL"
+    ],
+    {
+     "sql": "SELECT familiya, telefon FROM oqituvchilar WHERE telefon IS NOT NULL"
+    },
+    {
+     "sql": "SELECT ism, familiya FROM oquvchilar WHERE sinf_id IS NULL"
+    },
+    {
+     "sql": "SELECT nomi, coalesce(rahbar_id, 0) FROM sinflar"
+    }
+   ],
+   "quiz": [
+    3,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    3
+   ],
+   "explain": [
+    "Uchinchi holat.",
+    "= NULL hech qachon rost emas.",
+    "NULL yuqumli.",
+    "Birinchi NULL emasi.",
+    "coalesce standart.",
+    "concat NULL ni tashlab ketadi.",
+    "Nolga bo'linmaydi.",
+    "NULL bilan taqqoslab bo'lmaydi."
+   ]
+  },
+  "6.1": {
+   "exercises": [
+    {
+     "sql": "SELECT count(*) FROM oquvchilar"
+    },
+    {
+     "sql": "SELECT count(telefon) FROM oqituvchilar"
+    },
+    {
+     "sql": "SELECT sum(soat) FROM fanlar"
+    },
+    {
+     "sql": "SELECT min(sana), max(sana) FROM baholar"
+    },
+    {
+     "sql": "SELECT round(avg(baho), 2) FROM baholar WHERE fan_id = 3"
+    }
+   ],
+   "quiz": [
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1
+   ],
+   "explain": [
+    "Yulduzcha — qatorlar.",
+    "count esa 0.",
+    "Na yig'indi, na son.",
+    "DISTINCT qavs ichida.",
+    "Butun bo'lish.",
+    "Avval filtr.",
+    "count(jins = 'A') hammasini sanaydi — false ham NULL emas.",
+    "Yaxlitlash."
+   ]
+  },
+  "7.1": {
+   "exercises": [
+    {
+     "sql": "SELECT jins, count(*) FROM oquvchilar GROUP BY jins"
+    },
+    {
+     "sql": "SELECT baho, count(*) FROM baholar GROUP BY baho"
+    },
+    {
+     "sql": "SELECT oquvchi_id, round(avg(baho), 2) FROM baholar GROUP BY oquvchi_id"
+    },
+    {
+     "sql": "SELECT fan_id, count(*) FROM oqituvchilar GROUP BY fan_id"
+    }
+   ],
+   "quiz": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "Har guruhga bitta.",
+    "Standart qoida.",
+    "ism guruhlanmagan.",
+    "Har kombinatsiya.",
+    "Guruhlashda NULL lar birlashadi.",
+    "Bo'sh guruh bo'lmaydi; buning uchun LEFT JOIN kerak."
+   ]
+  },
+  "7.2": {
+   "exercises": [
+    {
+     "sql": "SELECT shahar, count(*) FROM oquvchilar GROUP BY shahar HAVING count(*) >= 7"
+    },
+    {
+     "sql": "SELECT fan_id, round(avg(baho), 2) FROM baholar GROUP BY fan_id HAVING avg(baho) > 4"
+    },
+    {
+     "sql": "SELECT oquvchi_id, count(*) FROM baholar WHERE baho = 2 GROUP BY oquvchi_id"
+    },
+    {
+     "sql": "SELECT oquvchi_id FROM baholar WHERE fan_id = 1 GROUP BY oquvchi_id HAVING avg(baho) >= 4.5"
+    }
+   ],
+   "quiz": [
+    3,
+    0,
+    2,
+    0,
+    1,
+    3,
+    2
+   ],
+   "explain": [
+    "Guruhlarni filtrlaydi.",
+    "Agregat — HAVING da.",
+    "Shuning uchun WHERE taxallusni bilmaydi.",
+    "SELECT dan keyin bajariladi.",
+    "Qator sharti.",
+    "HAVING ixtiyoriy.",
+    "Masalan: HAVING count(*) &gt; 100."
+   ]
+  }
+ },
+ "extra": {
+  "1": [
+   2,
+   2,
+   3,
+   1,
+   0,
+   0
+  ],
+  "2": [
+   2,
+   0,
+   2,
+   3,
+   2
+  ],
+  "3": [
+   1,
+   0,
+   3,
+   3,
+   0
+  ],
+  "4": [
+   0,
+   2,
+   1,
+   1,
+   0
+  ],
+  "5": [
+   3,
+   0,
+   0,
+   3,
+   3,
+   1
+  ],
+  "6": [
+   2,
+   0,
+   0,
+   2,
+   2
+  ],
+  "7": [
+   3,
+   1,
+   0,
+   2,
+   1
+  ]
+ }
+}

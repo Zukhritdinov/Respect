@@ -1,0 +1,62 @@
+{
+ "id": "76.1",
+ "topic": 76,
+ "title": "Tashqi xizmat, foydalanuvchi va baza sessiyasini almashtirish",
+ "html": "<p>50.2-darsda <code>app.dependency_overrides</code> bilan bitta bog'liqlikni almashtirdik. Haqiqiy ilovada odatda uchta narsa almashtiriladi: <b>tashqi xizmat</b> (to'lov, SMS — testda haqiqiy pul yechilmasin), <b>joriy foydalanuvchi</b> (har testda login qilmaslik uchun) va <b>baza sessiyasi</b> (haqiqiy bazani buzmaslik uchun). Hammasi bitta misolda:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, HTTPException\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> sqlalchemy.pool <span class=\"k\">import</span> StaticPool\n<span class=\"k\">from</span> sqlmodel <span class=\"k\">import</span> Field, Session, SQLModel, create_engine, select\n\n\n<span class=\"k\">class</span> Buyurtma(SQLModel, table=<span class=\"k\">True</span>):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span> | <span class=\"k\">None</span> = Field(default=<span class=\"k\">None</span>, primary_key=<span class=\"k\">True</span>)\n    egasi: <span class=\"t\">str</span>\n    summa: <span class=\"t\">int</span>\n\n\nhaqiqiy_engine = create_engine(<span class=\"s\">\"sqlite:///haqiqiy.db\"</span>)\n\n\n<span class=\"k\">def</span> sessiya_olish():\n    <span class=\"k\">with</span> Session(haqiqiy_engine) <span class=\"k\">as</span> s:\n        <span class=\"k\">yield</span> s\n\n\n<span class=\"k\">def</span> joriy_foydalanuvchi() -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">raise</span> HTTPException(status_code=401, detail=<span class=\"s\">\"Token kerak\"</span>)\n\n\n<span class=\"k\">class</span> TolovXizmati:\n    <span class=\"k\">def</span> yech(self, summa: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n        <span class=\"k\">raise</span> <span class=\"t\">RuntimeError</span>(<span class=\"s\">\"Haqiqiy bankka ulanish — testda bo'lmasligi kerak!\"</span>)\n\n\n<span class=\"k\">def</span> tolov_xizmati() -&gt; TolovXizmati:\n    <span class=\"k\">return</span> TolovXizmati()\n\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/buyurtma\"</span>)\n<span class=\"k\">def</span> buyurtma(\n    summa: <span class=\"t\">int</span>,\n    login: Annotated[<span class=\"t\">str</span>, Depends(joriy_foydalanuvchi)],\n    s: Annotated[Session, Depends(sessiya_olish)],\n    tolov: Annotated[TolovXizmati, Depends(tolov_xizmati)],\n):\n    chek = tolov.yech(summa)\n    b = Buyurtma(egasi=login, summa=summa)\n    s.add(b)\n    s.commit()\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: b.<span class=\"t\">id</span>, <span class=\"s\">\"chek\"</span>: chek}\n\n\n<span class=\"c\"># ---------------- testlar ----------------</span>\ntest_engine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)\nSQLModel.metadata.create_all(test_engine)\n\n\n<span class=\"k\">def</span> test_sessiya():\n    <span class=\"k\">with</span> Session(test_engine) <span class=\"k\">as</span> s:\n        <span class=\"k\">yield</span> s\n\n\n<span class=\"k\">class</span> SoxtaTolov:\n    <span class=\"k\">def</span> __init__(self):\n        self.yechilgan = []\n\n    <span class=\"k\">def</span> yech(self, summa: <span class=\"t\">int</span>) -&gt; <span class=\"t\">str</span>:\n        self.yechilgan.append(summa)\n        <span class=\"k\">return</span> <span class=\"s\">f\"TEST-{summa}\"</span>\n\n\nsoxta = SoxtaTolov()\napp.dependency_overrides[sessiya_olish] = test_sessiya\napp.dependency_overrides[joriy_foydalanuvchi] = <span class=\"k\">lambda</span>: <span class=\"s\">\"test_aziz\"</span>\napp.dependency_overrides[tolov_xizmati] = <span class=\"k\">lambda</span>: soxta\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.post(<span class=\"s\">\"/buyurtma?summa=150000\"</span>).json())\n<span class=\"t\">print</span>(mijoz.post(<span class=\"s\">\"/buyurtma?summa=89000\"</span>).json())\n<span class=\"t\">print</span>(<span class=\"s\">\"soxta to'lovlar:\"</span>, soxta.yechilgan)\n<span class=\"k\">with</span> Session(test_engine) <span class=\"k\">as</span> s:\n    <span class=\"t\">print</span>(<span class=\"s\">\"test bazasida:\"</span>, [(b.egasi, b.summa) <span class=\"k\">for</span> b <span class=\"k\">in</span> s.<span class=\"t\">exec</span>(select(Buyurtma))])\napp.dependency_overrides.clear()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>haqiqiy_engine = create_engine(<span class=\"s\">\"sqlite:///haqiqiy.db\"</span>)</code></td><td>Haqiqiy baza fayli. Almashtirish tufayli testlar unga umuman tegmaydi.</td></tr><tr><td>27</td><td><code><span class=\"k\">class</span> TolovXizmati:</code></td><td>Haqiqiy to'lov xizmati — testda chaqirilsa, ataylab xato beradi.</td></tr><tr><td>54</td><td><code>test_engine = create_engine(<span class=\"s\">\"sqlite://\"</span>, connect_args={<span class=\"s\">\"check_same_thread\"</span>: <span class=\"k\">False</span>}, poolclass=StaticPool)</code></td><td>Test bazasi — xotirada; har ishga tushirishda toza. <code>StaticPool</code> — barcha sessiyalar bitta ulanishni ishlatadi (42-mavzu).</td></tr><tr><td>60</td><td><code><span class=\"k\">yield</span> s</code></td><td>Almashtiruvchi bog'liqlik ham <code>yield</code> li bo'lishi mumkin — sessiya testdan keyin yopiladi.</td></tr><tr><td>65</td><td><code>self.yechilgan = []</code></td><td>Soxta xizmat chaqiruvlarni yozib boradi — test \"to'lov aynan qancha so'm uchun so'raldi\" ni tekshira oladi.</td></tr><tr><td>75</td><td><code>app.dependency_overrides[tolov_xizmati] = <span class=\"k\">lambda</span>: soxta</code></td><td>Uchala bog'liqlik almashtirildi; endpoint kodi o'zgarmadi.</td></tr><tr><td>83</td><td><code>app.dependency_overrides.clear()</code></td><td>Testlar oxirida almashtirishlarni tozalaymiz (75-mavzudagi fixture'da — <code>yield</code> dan keyin).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'id': 1, 'chek': 'TEST-150000'}\n{'id': 2, 'chek': 'TEST-89000'}\nsoxta to'lovlar: [150000, 89000]\ntest bazasida: [('test_aziz', 150000), ('test_aziz', 89000)]</pre></details>\n<p>Haqiqiy to'lov xizmati bir marta ham chaqirilmadi (aks holda <code>RuntimeError</code> chiqardi), buyurtmalar test bazasiga yozildi va soxta xizmat qaysi summalar so'ralganini eslab qoldi. Shu tuzilish tufayli testlar tez, internetsiz va xavfsiz ishlaydi.</p>\n<table><thead><tr><th>Nimani almashtirish</th><th>Nima bilan</th><th>Nega</th></tr></thead><tbody><tr><td>Baza sessiyasi</td><td>Xotiradagi SQLite sessiyasi</td><td>Haqiqiy ma'lumot buzilmasin, testlar tez va mustaqil</td></tr><tr><td>Joriy foydalanuvchi</td><td>Tayyor qiymat qaytaruvchi funksiya</td><td>Har testda token olmaslik</td></tr><tr><td>Tashqi xizmat (to'lov, SMS, email)</td><td>Chaqiruvlarni yozib boruvchi soxta klass</td><td>Haqiqiy pul/xat ketmasin, nima so'ralganini tekshirish</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ba'zi testlar haqiqiy bog'liqlikni ham sinashi kerak: masalan, token bo'lmasa haqiqatan 401 qaytishini. Hamma narsani almashtirib yuborsangiz, xavfsizlik tekshiruvi umuman testlanmay qoladi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"76.1\"><div class=\"card\"><b>🧪 Simulyator — override yoqilgan/o'chirilgan.</b> <label><input type=\"checkbox\" id=\"td_o\" checked onchange=\"tdA()\"> app.dependency_overrides[common_parameters] = override_dependency</label><br>\nURL: /items/?q=<input id=\"td_q\" value=\"foo\" size=\"5\" oninput=\"tdA()\">&amp;skip=<input id=\"td_s\" value=\"100\" size=\"4\" oninput=\"tdA()\">&amp;limit=<input id=\"td_l\" value=\"200\" size=\"4\" oninput=\"tdA()\">\n<pre id=\"td_out\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>app.dependency_overrides[asl] = soxta</code> — baza, foydalanuvchi, tashqi xizmat uchun.</li><li>Test bazasi: <code>create_engine(\"sqlite://\", poolclass=StaticPool)</code> + <code>create_all</code>.</li><li>Soxta xizmat chaqiruvlarni yozib, tekshirish imkonini beradi.</li><li>Har testdan keyin <code>dependency_overrides.clear()</code>; xavfsizlikni almashtirmasdan testlaydigan testlar ham bo'lsin.</li><li>Keyingi mavzu: asinxron testlar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Xotiradagi SQLite ulanish manzili?"
+  },
+  {
+   "q": "Bog'liqlik almashtirishlarini tozalaydigan chaqiruv? (<code>app.dependency_overrides....()</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Testda to'lov xizmatini almashtirish sababi?",
+   "options": [
+    "Haqiqiy pul yechilmasligi uchun",
+    "Majburiy",
+    "Tezlik faqat",
+    "Kesh uchun"
+   ]
+  },
+  {
+   "q": "Almashtiruvchi bog'liqlik yield bilan bo'ladimi?",
+   "options": [
+    "Yo'q",
+    "Faqat klass",
+    "Ha",
+    "Faqat async"
+   ]
+  },
+  {
+   "q": "Xotiradagi bazada StaticPool nega?",
+   "options": [
+    "Majburiy emas",
+    "Tezlik",
+    "Barcha sessiyalar bitta ulanishni ko'rishi uchun",
+    "Xavfsizlik"
+   ]
+  },
+  {
+   "q": "Hamma bog'liqlikni almashtirsak xavf?",
+   "options": [
+    "Testlar sekinlashadi",
+    "Xato",
+    "Xavfsizlik tekshiruvi testlanmay qoladi",
+    "Hech qanday"
+   ]
+  },
+  {
+   "q": "Endpoint kodi almashtirish uchun o'zgaradimi?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Faqat import",
+    "Faqat dekorator"
+   ]
+  }
+ ]
+}

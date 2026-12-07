@@ -1,0 +1,65 @@
+{
+ "id": "78.1",
+ "topic": 78,
+ "title": "BaseSettings: muhit o'zgaruvchilari va .env",
+ "html": "<p>Kurs davomida bir necha marta \"kalitni kodda emas, muhit o'zgaruvchisida saqlang\" dedik (39, 41, 64). Endi buni to'g'ri qilamiz. <b>pydantic-settings</b> (<code>pip install pydantic-settings</code>) Pydantic modeliga o'xshash <code>BaseSettings</code> klassini beradi: maydonlar muhit o'zgaruvchilaridan va <code>.env</code> faylidan o'qiladi va <b>turi tekshiriladi</b>:</p>\n<p class=\"ex-title\">📄 .env</p><pre class=\"out\">MAXFIY_KALIT=env-faylidagi-uzun-kalit-32-baytdan-ham-uzun\nADMIN_EMAIL=admin@misol.uz\nDEBUG=true\nRUXSAT_ETILGAN_ORIGINLAR=[\"https://respect.uz\",\"http://localhost:5173\"]</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> os\n\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> SecretStr\n<span class=\"k\">from</span> pydantic_settings <span class=\"k\">import</span> BaseSettings, SettingsConfigDict\n\n\n<span class=\"k\">class</span> Sozlamalar(BaseSettings):\n    model_config = SettingsConfigDict(env_file=<span class=\"s\">\".env\"</span>)\n\n    ilova_nomi: <span class=\"t\">str</span> = <span class=\"s\">\"Respect School API\"</span>\n    maxfiy_kalit: SecretStr\n    admin_email: <span class=\"t\">str</span>\n    debug: <span class=\"t\">bool</span> = <span class=\"k\">False</span>\n    tokenning_muddati_daqiqa: <span class=\"t\">int</span> = 30\n    ruxsat_etilgan_originlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n\n\nos.environ[<span class=\"s\">\"TOKENNING_MUDDATI_DAQIQA\"</span>] = <span class=\"s\">\"15\"</span>\ns = Sozlamalar()\n\n<span class=\"t\">print</span>(s.ilova_nomi, <span class=\"s\">\"|\"</span>, s.admin_email, <span class=\"s\">\"|\"</span>, s.debug, <span class=\"t\">type</span>(s.debug).<span class=\"t\">__name__</span>)\n<span class=\"t\">print</span>(s.tokenning_muddati_daqiqa, <span class=\"t\">type</span>(s.tokenning_muddati_daqiqa).<span class=\"t\">__name__</span>)\n<span class=\"t\">print</span>(s.ruxsat_etilgan_originlar)\n<span class=\"t\">print</span>(s.maxfiy_kalit, <span class=\"s\">\"|\"</span>, <span class=\"t\">len</span>(s.maxfiy_kalit.get_secret_value()), <span class=\"s\">\"belgi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>model_config = SettingsConfigDict(env_file=<span class=\"s\">\".env\"</span>)</code></td><td><code>env_file=\".env\"</code> — muhit o'zgaruvchilari bilan birga shu fayldan ham o'qiladi. Muhit o'zgaruvchisi <code>.env</code> dagidan <b>ustun</b> turadi.</td></tr><tr><td>10</td><td><code>ilova_nomi: <span class=\"t\">str</span> = <span class=\"s\">\"Respect School API\"</span></code></td><td>Standart qiymatli maydon — o'zgaruvchi bo'lmasa, standart ishlatiladi.</td></tr><tr><td>11</td><td><code>maxfiy_kalit: SecretStr</code></td><td>Standart qiymatsiz — majburiy. Topilmasa, ilova ishga tushmasdanoq <code>ValidationError</code> beradi (xatoni darhol ko'rasiz).</td></tr><tr><td>13</td><td><code>debug: <span class=\"t\">bool</span> = <span class=\"k\">False</span></code></td><td><code>DEBUG=true</code> matni <code>bool</code> ga aylantirildi — odatdagi Pydantic tekshiruvi.</td></tr><tr><td>15</td><td><code>ruxsat_etilgan_originlar: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []</code></td><td>Ro'yxat muhit o'zgaruvchisida JSON ko'rinishida yoziladi.</td></tr><tr><td>18</td><td><code>os.environ[<span class=\"s\">\"TOKENNING_MUDDATI_DAQIQA\"</span>] = <span class=\"s\">\"15\"</span></code></td><td>Muhit o'zgaruvchisi nomi maydon nomining katta harfli ko'rinishi (katta-kichik harf farqlanmaydi). Serverda bu o'zgaruvchilar Docker, systemd yoki hosting panelida beriladi.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(s.maxfiy_kalit, <span class=\"s\">\"|\"</span>, <span class=\"t\">len</span>(s.maxfiy_kalit.get_secret_value()), <span class=\"s\">\"belgi\"</span>)</code></td><td><code>SecretStr</code> — chop etilganda yoki log'ga tushganda <code>**********</code> ko'rinadi; haqiqiy qiymat faqat <code>get_secret_value()</code> bilan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Respect School API | admin@misol.uz | True bool\n15 int\n['https://respect.uz', 'http://localhost:5173']\n********** | 44 belgi</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>.env</code> faylini <b>hech qachon</b> git'ga qo'shmang — uni <code>.gitignore</code> ga yozing. Repozitoriyga o'rniga <code>.env.example</code> qo'yiladi: o'sha kalitlar, lekin soxta qiymatlar bilan.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"78.1\"><div class=\"card\"><b>🧪 Simulyator — muhit o'zgaruvchilari.</b> Har qatorga <code>KEY=value</code> yozing:<br>\n<textarea id=\"sa2_t\" rows=\"4\" style=\"width:100%\" oninput=\"stA()\">ADMIN_EMAIL=deadpool@example.com\nAPP_NAME=ChimichangApp</textarea>\n<pre id=\"sa2_o\" style=\"min-height:180px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>class Sozlamalar(BaseSettings)</code> — maydonlar muhit o'zgaruvchilaridan (nom katta harfda) va <code>.env</code> dan.</li><li>Turlar tekshiriladi; majburiy maydon yo'q bo'lsa, ilova ishga tushmaydi.</li><li>Muhit o'zgaruvchisi <code>.env</code> dan ustun.</li><li>Maxfiy qiymatlar — <code>SecretStr</code>; <code>.env</code> git'ga tushmasin.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Muhit o'zgaruvchilaridan o'qiladigan sozlamalar klassi qaysi klassdan meros oladi?"
+  },
+  {
+   "q": "Chop etilganda yashiriladigan maxfiy matn turi?"
+  },
+  {
+   "q": "<code>.env</code> faylini ko'rsatadigan <code>SettingsConfigDict</code> parametri?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>maxfiy_kalit</code> maydoni qaysi muhit o'zgaruvchisidan o'qiladi?",
+   "options": [
+    "SECRET",
+    "MaxfiyKalit",
+    "MAXFIY_KALIT",
+    "maxfiy-kalit"
+   ]
+  },
+  {
+   "q": "Muhit o'zgaruvchisi va .env ikkalasida bo'lsa?",
+   "options": [
+    ".env ustun",
+    "Xato",
+    "Birinchi uchragan",
+    "Muhit o'zgaruvchisi ustun"
+   ]
+  },
+  {
+   "q": "Majburiy sozlama yo'q bo'lsa?",
+   "options": [
+    "Birinchi so'rovda xato",
+    "Bo'sh matn",
+    "Ilova ishga tushmaydi (ValidationError)",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>SecretStr</code> print qilinsa?",
+   "options": [
+    "None",
+    "Haqiqiy qiymat",
+    "**********",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>.env</code> git'ga?",
+   "options": [
+    "Farqi yo'q",
+    "Qo'shiladi",
+    "Qo'shilmaydi — .env.example qo'shiladi",
+    "Shifrlab qo'shiladi"
+   ]
+  }
+ ]
+}

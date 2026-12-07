@@ -1,0 +1,62 @@
+{
+ "id": "17.1",
+ "topic": 17,
+ "title": "Cookie'larni modelga yig'ish",
+ "html": "<p>9-mavzuda query parametrlarini modelga yig'gan edik. Cookie'lar uchun ham xuddi shu usul ishlaydi (FastAPI 0.115+): bir nechta cookie bitta modelda tasvirlanadi, parametr esa <code>Cookie()</code> bilan belgilanadi. Bu ayniqsa bir xil cookie'lar to'plami ko'p endpoint'larda kerak bo'lganda qulay.</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated, Literal\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Sozlamalar(BaseModel):\n    sessiya: <span class=\"t\">str</span>\n    til: Literal[<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"ru\"</span>, <span class=\"s\">\"en\"</span>] = <span class=\"s\">\"uz\"</span>\n    tema: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.get(<span class=\"s\">\"/sahifa\"</span>)\n<span class=\"k\">def</span> sahifa(c: Annotated[Sozlamalar, Cookie()]):\n    <span class=\"k\">return</span> c</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>sessiya: <span class=\"t\">str</span></code></td><td>Model maydonlari — cookie nomlari. Qoidalar avvalgidek: standart qiymatsiz — majburiy, <code>Literal</code> — ruxsat etilgan qiymatlar.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> sahifa(c: Annotated[Sozlamalar, Cookie()]):</code></td><td>Tur — model, belgi — <code>Cookie()</code>. Usiz model body deb tushunilardi.</td></tr><tr><td>17</td><td><code><span class=\"k\">return</span> c</code></td><td>Funksiya ichida <code>c.sessiya</code>, <code>c.til</code> kabi murojaat qilinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /sahifa\n  Cookie: sessiya=abc; til=ru\n← 200\n{\"sessiya\": \"abc\", \"til\": \"ru\", \"tema\": null}\n\n→ GET /sahifa\n  Cookie: til=de\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"cookie\", \"sessiya\"], \"msg\": \"Field required\", \"input\": {\"til\": \"de\"}}, {\"type\": \"literal_error\", \"loc\": [\"cookie\", \"til\"], \"msg\": \"Input should be 'uz', 'ru' or 'en'\", \"input\": \"de\", \"ctx\": {\"expected\": \"'uz', 'ru' or 'en'\"}}]}</pre></details>\n<p>Xato javobida <code>missing</code> xatosining <code>input</code> iga qarang: u yerda <b>kelgan barcha cookie'lar</b> lug'at ko'rinishida — <code>{\"til\": \"de\"}</code>. Model darajasidagi xatolarda Pydantic butun kirish ma'lumotini ko'rsatadi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"17.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>Cookie:</code> <input id=\"u1c\" value=\"session_id=abc; fatebook_tracker=x1\" size=\"42\" oninput=\"cm('u1')\">\n<label style=\"margin-left:8px\"><input type=\"checkbox\" id=\"u1f\" onchange=\"cm('u1')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"u1m\" value=\"cookies\">\n<div class=\"chips\"><span onclick=\"$('#u1c').value='fatebook_tracker=x1';cm('u1')\">session_id yo'q</span><span onclick=\"$('#u1c').value='session_id=abc; santa_tracker=good-list-please';cm('u1')\">santa_tracker</span><span onclick=\"$('#u1c').value='session_id=abc';cm('u1')\">faqat session_id</span></div>\n<pre id=\"u1o\" style=\"min-height:120px\"></pre></div></div>\n<div data-sim=\"17.3\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>Cookie:</code> <input id=\"u3c\" value=\"theme=dark; locale=uz\" size=\"34\" oninput=\"cm('u3')\"><input type=\"hidden\" id=\"u3m\" value=\"pref\">\n<div class=\"chips\"><span onclick=\"$('#u3c').value='';cm('u3')\">cookie yo'q</span><span onclick=\"$('#u3c').value='theme=dark';cm('u3')\">faqat theme</span><span onclick=\"$('#u3c').value='theme=dark; locale=uz';cm('u3')\">ikkalasi</span></div>\n<pre id=\"u3o\" style=\"min-height:100px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Cookie modeli: <code>c: Annotated[Model, Cookie()]</code>.</li><li>Maydon nomlari — cookie nomlari; <code>Field</code>, <code>Literal</code> qoidalari ishlaydi.</li><li>Xatolarda <code>loc: [\"cookie\", nom]</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic modeli cookie'lardan o'qilishi uchun <code>Annotated</code> ichida qaysi belgi yoziladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> C(BaseModel):\n    a: <span class=\"t\">int</span> = 1\n    b: <span class=\"t\">int</span> = 1\napp = FastAPI()\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(c: Annotated[C, Cookie()]): <span class=\"k\">return</span> c.a + c.b\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/x\"</span>, headers={<span class=\"s\">\"Cookie\"</span>: <span class=\"s\">\"b=9\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(c: Sozlamalar)</code> (<code>Cookie()</code> siz) — <code>c</code> qayerdan o'qiladi?",
+   "options": [
+    "Cookie",
+    "Query",
+    "Body",
+    "Header"
+   ]
+  },
+  {
+   "q": "Cookie modelida <code>til: Literal[\"uz\", \"ru\"]</code> va cookie <code>til=de</code>?",
+   "options": [
+    "422 literal_error",
+    "til=\"uz\"",
+    "200",
+    "til=None"
+   ]
+  },
+  {
+   "q": "Cookie modelining asosiy foydasi?",
+   "options": [
+    "Swagger'da ishlaydi",
+    "Xavfsizlik avtomatik oshadi",
+    "Bir xil cookie'lar to'plami ko'p endpoint'da qayta ishlatiladi",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Majburiy cookie yo'q bo'lsa, <code>missing</code> xatosining <code>input</code> ida nima bo'ladi?",
+   "options": [
+    "Faqat nom",
+    "Kelgan barcha cookie'lar lug'ati",
+    "Bo'sh matn",
+    "null"
+   ]
+  },
+  {
+   "q": "Cookie modellari qaysi versiyadan bor?",
+   "options": [
+    "FastAPI 0.115",
+    "Har doim bo'lgan",
+    "0.50",
+    "1.0"
+   ]
+  }
+ ]
+}

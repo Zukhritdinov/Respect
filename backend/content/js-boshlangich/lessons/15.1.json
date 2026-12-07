@@ -1,0 +1,56 @@
+{
+ "id": "15.1",
+ "topic": 15,
+ "title": "map metodi",
+ "html": "<div class=\"theory\">\n<p><code>arr.map(callback)</code> har bir elementga callback'ni qo'llab, natijalardan <b>yangi massiv</b> qaytaradi. Asl massiv o'zgarmaydi.</p>\n<p>Callback'ga uchta argument beriladi: <code>(elem, index, arr)</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Elementlarni ikki baravar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>];\n<span class=\"k\">let</span> res = arr.map(<span class=\"k\">function</span>(elem) {\n  <span class=\"k\">return</span> elem * <span class=\"n\">2</span>;\n});\nconsole.log(res);   <span class=\"c\">// [2, 4, 6, 8]</span>\nconsole.log(arr);   <span class=\"c\">// [1, 2, 3, 4] — o'zgarmadi</span>\n\n<span class=\"k\">let</span> res2 = arr.map((elem, i) =&gt; elem * i);   <span class=\"c\">// indeks bilan</span>\nconsole.log(res2);  <span class=\"c\">// [0, 2, 6, 12]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4];\\nlet res = arr.map(function(elem) {\\n  return elem * 2;\\n});\\nconsole.log(res);   // [2, 4, 6, 8]\\nconsole.log(arr);   // [1, 2, 3, 4] — o&#x27;zgarmadi\\n\\nlet res2 = arr.map((elem, i) =&gt; elem * i);   // indeks bilan\\nconsole.log(res2);  // [0, 2, 6, 12]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Sonlar massivi elementlarining kvadrat ildizlaridan yangi massiv yasang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">4</span>, <span class=\"n\">9</span>, <span class=\"n\">16</span>, <span class=\"n\">25</span>];\n<span class=\"k\">let</span> res = arr.map(elem =&gt; Math.sqrt(elem));\nconsole.log(res);   <span class=\"c\">// [2, 3, 4, 5]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [4, 9, 16, 25];\\nlet res = arr.map(elem =&gt; Math.sqrt(elem));\\nconsole.log(res);   // [2, 3, 4, 5]&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Satrlar massivining har bir elementi oxiriga <code>'!'</code> qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>];\nconsole.log(arr.map(str =&gt; str + <span class=\"s\">'!'</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;];\\nconsole.log(arr.map(str =&gt; str + &#x27;!&#x27;));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">Har bir satrning belgilarini teskari tartibga keltiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'abc'</span>, <span class=\"s\">'def'</span>];\nconsole.log(arr.map(str =&gt; str.split(<span class=\"s\">''</span>).reverse().join(<span class=\"s\">''</span>)));  <span class=\"c\">// ['cba', 'fed']</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;abc&#x27;, &#x27;def&#x27;];\\nconsole.log(arr.map(str =&gt; str.split(&#x27;&#x27;).reverse().join(&#x27;&#x27;)));  // [&#x27;cba&#x27;, &#x27;fed&#x27;]&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\"><code>['123', '456', '789']</code> → <code>[[1,2,3],[4,5,6],[7,8,9]]</code>.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'123'</span>, <span class=\"s\">'456'</span>, <span class=\"s\">'789'</span>];\n<span class=\"k\">let</span> res = arr.map(str =&gt; str.split(<span class=\"s\">''</span>).map(Number));\nconsole.log(res);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;123&#x27;, &#x27;456&#x27;, &#x27;789&#x27;];\\nlet res = arr.map(str =&gt; str.split(&#x27;&#x27;).map(Number));\\nconsole.log(res);&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">5-mashq</p>\n<div class=\"task-q\">Har bir elementni uning indeksiga ko'paytiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">5</span>, <span class=\"n\">5</span>, <span class=\"n\">5</span>, <span class=\"n\">5</span>];\nconsole.log(arr.map((elem, i) =&gt; elem * i));  <span class=\"c\">// [0, 5, 10, 15]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [5, 5, 5, 5];\\nconsole.log(arr.map((elem, i) =&gt; elem * i));  // [0, 5, 10, 15]&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>map</code> nima qaytaradi?",
+   "options": [
+    "Bitta qiymat",
+    "Asl massivni",
+    "Hech narsa",
+    "Callback natijalaridan yangi massiv"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3, 4].map(e =&gt; e * 2)</code>?",
+   "options": [
+    "<code>[3, 4, 5, 6]</code>",
+    "<code>[2, 4, 6, 8]</code>",
+    "20",
+    "<code>[1, 2, 3, 4]</code>"
+   ]
+  },
+  {
+   "q": "map asl massivni o'zgartiradimi?",
+   "options": [
+    "Faqat sonlarni",
+    "Ha",
+    "Faqat bo'sh bo'lsa",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3, 4].map((e, i) =&gt; e * i)</code>?",
+   "options": [
+    "<code>[1, 2, 3, 4]</code>",
+    "<code>[0, 1, 2, 3]</code>",
+    "<code>[1, 4, 9, 16]</code>",
+    "<code>[0, 2, 6, 12]</code>"
+   ]
+  },
+  {
+   "q": "map callback'iga qanday argumentlar beriladi?",
+   "options": [
+    "<code>(elem, index, arr)</code>",
+    "<code>(arr, elem)</code>",
+    "Faqat <code>elem</code>",
+    "<code>(index, elem)</code>"
+   ]
+  }
+ ],
+ "source_n": 280
+}

@@ -1,0 +1,62 @@
+{
+ "id": "19.3",
+ "topic": 19,
+ "title": "Javob tekshiruvi va ro'yxatlar, mavzu xulosasi",
+ "html": "<p>Javob modeli faqat filtrlamaydi, <b>tekshiradi</b> ham. Funksiya modelga mos kelmaydigan narsa qaytarsa — bu mijozning emas, <b>serverning</b> xatosi. Shuning uchun mijoz 422 emas, 500 oladi, terminalda esa <code>ResponseValidationError</code> chiqadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Foydalanuvchi(BaseModel):\n    login: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/men\"</span>, response_model=Foydalanuvchi)\n<span class=\"k\">def</span> men():\n    <span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Aziz\"</span>}\n\n\nTestClient(app).get(<span class=\"s\">\"/men\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"Aziz\"</span>}</code></td><td>Xato: modelda <code>login</code> majburiy, biz esa <code>ism</code> qaytardik. Bunday holat odatda baza tuzilmasi o'zgarganda yoki maydon nomi xato yozilganda bo'ladi.</td></tr><tr><td>17</td><td><code>TestClient(app).get(<span class=\"s\">\"/men\"</span>)</code></td><td>Server ishga tushganda mijoz 500 oladi. Xato xabarida <code>loc: ('response', 'login')</code> — muammo <b>javobda</b>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nResponseValidationError: 1 validation error:\n  {'type': 'missing', 'loc': ('response', 'login'), 'msg': 'Field required', 'input': {'ism': 'Aziz'}}\n\n  Endpoint: GET /men</pre></details>\n<p>Bu foydali himoya: noto'g'ri yoki to'liq bo'lmagan ma'lumot mijozga jimgina ketib qolmaydi, xato darhol ko'rinadi va testlarda ushlanadi (50-mavzu).</p>\n<h2>Ro'yxat va boshqa turlar</h2>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar\"</span>)\n<span class=\"k\">def</span> kitoblar() -&gt; <span class=\"t\">list</span>[Kitob]:\n    <span class=\"k\">return</span> [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>, <span class=\"s\">\"muallif\"</span>: <span class=\"s\">\"Qahhor\"</span>}, {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Kecha va kunduz\"</span>}]\n\n\n@app.get(<span class=\"s\">\"/narxlar\"</span>)\n<span class=\"k\">def</span> narxlar() -&gt; <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">float</span>]:\n    <span class=\"k\">return</span> {<span class=\"s\">\"olma\"</span>: 12000, <span class=\"s\">\"nok\"</span>: 15000.5}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">def</span> kitoblar() -&gt; <span class=\"t\">list</span>[Kitob]:</code></td><td><code>list[Kitob]</code> — har bir element filtrlanadi: <code>muallif</code> olib tashlandi.</td></tr><tr><td>17</td><td><code><span class=\"k\">def</span> narxlar() -&gt; <span class=\"t\">dict</span>[<span class=\"t\">str</span>, <span class=\"t\">float</span>]:</code></td><td><code>dict[str, float]</code> — qiymatlar <code>float</code> ga o'giriladi: <code>12000</code> → <code>12000.0</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kitoblar\n← 200\n[{\"nom\": \"Sarob\"}, {\"nom\": \"Kecha va kunduz\"}]\n\n→ GET /narxlar\n← 200\n{\"olma\": 12000.0, \"nok\": 15000.5}</pre></details>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Model qaytaraman</td><td><code>def f() -&gt; Javob:</code></td></tr><tr><td>Lug'at/baza obyekti qaytaraman</td><td><code>@app.get(..., response_model=Javob)</code> + <code>-&gt; Any</code></td></tr><tr><td>Ro'yxat</td><td><code>-&gt; list[Javob]</code></td></tr><tr><td>Faqat berilgan maydonlar</td><td><code>response_model_exclude_unset=True</code></td></tr><tr><td>Javob tekshiruvini o'chirish</td><td><code>response_model=None</code> (masalan, <code>Response</code> qaytarganda)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"19.5\"><div class=\"card\"><b>🧪 Simulyator.</b> Mahsulot: <select id=\"pr_p\" onchange=\"prA()\"><option value=\"0\">Choynak (hamma maydon bor)</option><option value=\"1\">Piyola (tags berilmagan)</option></select>\nModel: <select id=\"pr_m\" onchange=\"prA()\"><option value=\"0\">Product (ichki)</option><option value=\"1\" selected>ProductPublic</option></select>\n<label><input type=\"checkbox\" id=\"pr_u\" onchange=\"prA()\"> exclude_unset</label> <label><input type=\"checkbox\" id=\"pr_n\" onchange=\"prA()\"> exclude_none</label>\n<pre id=\"pr_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Javob modelga mos kelmasa — 500 va <code>ResponseValidationError</code> (<code>loc</code> da <code>response</code>).</li><li><code>list[Model]</code>, <code>dict[str, T]</code> kabi turlar ham filtrlanadi va o'giriladi.</li><li>Keyingi mavzu: bir nechta bog'liq modellarni (kirish, chiqish, baza) toza tashkil qilish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Javob modelga mos kelmasa, mijoz qaysi status kodini oladi?"
+  },
+  {
+   "q": "Bunday holatda terminalda qaysi xato turi chiqadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Javob modelga mos kelmasa — kimning xatosi?",
+   "options": [
+    "Serverning (500)",
+    "Mijozning (422)",
+    "Brauzerning",
+    "Tarmoqning"
+   ]
+  },
+  {
+   "q": "<code>ResponseValidationError</code> dagi <code>loc</code> ning birinchi elementi?",
+   "options": [
+    "body",
+    "response",
+    "query",
+    "path"
+   ]
+  },
+  {
+   "q": "<code>-&gt; list[Kitob]</code> va elementda ortiqcha maydon?",
+   "options": [
+    "500",
+    "Har bir elementdan olib tashlanadi",
+    "422",
+    "Qoladi"
+   ]
+  },
+  {
+   "q": "Javob tekshiruvining foydasi?",
+   "options": [
+    "Noto'g'ri ma'lumot jimgina ketmaydi",
+    "Kamroq kod",
+    "Tezlik",
+    "Kesh"
+   ]
+  },
+  {
+   "q": "<code>Response</code> obyektini qaytarganda javob modelini o'chirish?",
+   "options": [
+    "Mumkin emas",
+    "<code>-&gt; None</code>",
+    "<code>response_model=None</code>",
+    "<code>response_model=False</code>"
+   ]
+  }
+ ]
+}

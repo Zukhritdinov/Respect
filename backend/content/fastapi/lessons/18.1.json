@@ -1,0 +1,62 @@
+{
+ "id": "18.1",
+ "topic": 18,
+ "title": "Sarlavhalarni modelga yig'ish",
+ "html": "<p>Header modeli — cookie va query modellarining aynan o'zi, faqat manba boshqa. 16-mavzudagi barcha qoidalar model maydonlariga ham taalluqli: <code>_</code> → <code>-</code> o'girilishi, katta-kichik harf farqsizligi, ro'yxat turi bilan takroriy sarlavhalar.</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel, Field\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Umumiy(BaseModel):\n    user_agent: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n    x_til: <span class=\"t\">str</span> = <span class=\"s\">\"uz\"</span>\n    x_teg: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []\n    x_api_kalit: <span class=\"t\">str</span> = Field(min_length=5)\n\n\n@app.get(<span class=\"s\">\"/malumot\"</span>)\n<span class=\"k\">def</span> malumot(h: Annotated[Umumiy, Header()]):\n    <span class=\"k\">return</span> h\n\n\nmijoz = TestClient(app)\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/malumot\"</span>, headers=[(<span class=\"s\">\"X-Api-Kalit\"</span>, <span class=\"s\">\"k-12345\"</span>), (<span class=\"s\">\"X-Teg\"</span>, <span class=\"s\">\"a\"</span>), (<span class=\"s\">\"X-Teg\"</span>, <span class=\"s\">\"b\"</span>)]).json())\n<span class=\"t\">print</span>(mijoz.get(<span class=\"s\">\"/malumot\"</span>, headers={<span class=\"s\">\"X-Api-Kalit\"</span>: <span class=\"s\">\"k1\"</span>}).json()[<span class=\"s\">\"detail\"</span>][0][<span class=\"s\">\"loc\"</span>])\nparametrlar = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/malumot\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"parameters\"</span>]\n<span class=\"t\">print</span>(json.dumps([(p[<span class=\"s\">\"name\"</span>], p[<span class=\"s\">\"in\"</span>]) <span class=\"k\">for</span> p <span class=\"k\">in</span> parametrlar]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>user_agent: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span></code></td><td><code>user_agent</code> maydoni <code>User-Agent</code> sarlavhasidan o'qiladi — nom o'girilishi model ichida ham ishlaydi.</td></tr><tr><td>14</td><td><code>x_teg: <span class=\"t\">list</span>[<span class=\"t\">str</span>] = []</code></td><td>Ro'yxat maydoni takroriy sarlavhaning barcha qiymatlarini oladi; model ichida alohida <code>Header()</code> kerak emas.</td></tr><tr><td>15</td><td><code>x_api_kalit: <span class=\"t\">str</span> = Field(min_length=5)</code></td><td>Maydon qoidalari: kalit kamida 5 belgi.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> h</code></td><td>Tur — model, belgi — <code>Header()</code>.</td></tr><tr><td>26</td><td><code>parametrlar = mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>][<span class=\"s\">\"/malumot\"</span>][<span class=\"s\">\"get\"</span>][<span class=\"s\">\"parameters\"</span>]</code></td><td>OpenAPI'da model maydonlari alohida sarlavha parametrlari bo'lib, chiziqchali nomlar bilan ko'rinadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'user_agent': 'testclient', 'x_til': 'uz', 'x_teg': ['a', 'b'], 'x_api_kalit': 'k-12345'}\n['header', 'x-api-kalit']\n[[\"user-agent\", \"header\"], [\"x-til\", \"header\"], [\"x-teg\", \"header\"], [\"x-api-kalit\", \"header\"]]</pre></details>\n<p>Bu misolda HTTP so'rovlarini yuborib, natijani o'zimiz chop etdik. Javob lug'at bo'lib (Python ko'rinishida) chiqdi. <code>/docs</code> uchun esa model to'rtta alohida sarlavha parametriga aylandi.</p>\n<p><code>convert_underscores=False</code> ham modelga qo'llanadi: <code>Annotated[Model, Header(convert_underscores=False)]</code> — shunda barcha maydonlar nomdagi pastki chiziq bilan qidiriladi (16.2-darsdagi ogohlantirish bu yerda ham amal qiladi).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"18.1\"><div class=\"card\"><b>🧪 Simulyator:</b> so'rov headerlari (har qatorda bittadan)<input type=\"hidden\" id=\"g1m\" value=\"common\">\n<textarea id=\"g1h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g1')\">Host: 127.0.0.1:8000\nSave-Data: true\nX-Tag: foo\nX-Tag: bar</textarea>\n<div class=\"chips\"><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nX-Tag: foo';hm('g1')\">Save-Data yo'q</span><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nSave-Data: maybe';hm('g1')\">Save-Data: maybe</span><span onclick=\"$('#g1h').value='Host: 127.0.0.1:8000\\nSave-Data: on\\nTraceparent: 00-abc';hm('g1')\">on + traceparent</span></div>\n<pre id=\"g1o\" style=\"min-height:130px\"></pre>\n<small>Xato <code>loc</code> nomlari va matnlari taxminiy.</small></div></div>\n<div data-sim=\"18.3\"><div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"g3c\" checked onchange=\"hm('g3')\"> convert_underscores (default: True)</label><input type=\"hidden\" id=\"g3m\" value=\"common\">\n<textarea id=\"g3h\" rows=\"6\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"hm('g3')\">Host: 127.0.0.1:8000\nSave-Data: true</textarea>\n<div class=\"chips\"><span onclick=\"$('#g3h').value='Host: 127.0.0.1:8000\\nsave_data: true';hm('g3')\">save_data (pastki chiziq)</span><span onclick=\"$('#g3h').value='Host: 127.0.0.1:8000\\nSave-Data: true';hm('g3')\">Save-Data (defis)</span></div>\n<pre id=\"g3o\" style=\"min-height:130px\"></pre></div></div>\n<div data-sim=\"18.5\"><div class=\"card\"><b>🧪 Simulyator — headerlar (har qatorda bittadan).</b>\n<textarea id=\"hm_h\" rows=\"6\" style=\"width:100%\" oninput=\"hmA()\">Host: example.com\nSave-Data: true\nX-Request-ID: abc-1\nX-Tag: a\nX-Tag: b</textarea><label><input type=\"checkbox\" id=\"hm_u\" onchange=\"hmA()\"> convert_underscores=False (Save_Data deb yozish kerak)</label>\n<pre id=\"hm_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Header modeli: <code>h: Annotated[Model, Header()]</code>.</li><li>Maydon nomlari sarlavhalarga <code>_</code> → <code>-</code> qoidasi bilan bog'lanadi.</li><li>Ro'yxat maydoni — takroriy sarlavha; <code>Field</code> qoidalari ishlaydi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Header modelidagi <code>x_request_id</code> maydoni qaysi sarlavhaga mos keladi? (kichik harflar)"
+  },
+  {
+   "q": "Header modeli uchun <code>Annotated</code> ichidagi belgi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Header modelida <code>user_agent</code> maydoni?",
+   "options": [
+    "Body'dan",
+    "User-Agent sarlavhasidan o'qiladi",
+    "user_agent sarlavhasidan",
+    "Query'dan"
+   ]
+  },
+  {
+   "q": "Takroriy sarlavha uchun model maydoni?",
+   "options": [
+    "Mumkin emas",
+    "<code>x_teg: set</code>",
+    "<code>x_teg: list[str] = []</code>",
+    "<code>x_teg: str</code>"
+   ]
+  },
+  {
+   "q": "OpenAPI'da header modeli qanday ko'rinadi?",
+   "options": [
+    "Body",
+    "Bitta JSON",
+    "Har bir maydon alohida header parametri",
+    "Ko'rinmaydi"
+   ]
+  },
+  {
+   "q": "<code>Header(convert_underscores=False)</code> modelga qo'llansa?",
+   "options": [
+    "Xato beradi",
+    "Faqat birinchisi",
+    "Barcha maydonlar pastki chiziqli nom bilan qidiriladi",
+    "Ta'siri yo'q"
+   ]
+  },
+  {
+   "q": "<code>x_api_kalit: str = Field(min_length=5)</code> va <code>k1</code>?",
+   "options": [
+    "403",
+    "401",
+    "200",
+    "422, loc: [\"header\", \"x-api-kalit\"]"
+   ]
+  }
+ ]
+}

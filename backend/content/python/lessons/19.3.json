@@ -1,0 +1,83 @@
+{
+ "id": "19.3",
+ "topic": 19,
+ "title": "CSV va JSON",
+ "html": "<p><b>CSV</b> — jadval: har qator bir yozuv, ustunlar vergul bilan. Excel ham ochadi. <b>JSON</b> — lug'at va ro'yxatlardan iborat ma'lumot; saytlar bir-biri bilan shu tilda gaplashadi.</p>\n<h2>CSV</h2>\n<pre><span class=\"k\">import</span> csv\n\nqatorlar = [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"narx\"</span>: 4000}, {<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sut, 1 l\"</span>, <span class=\"s\">\"narx\"</span>: 12000}]\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"narx.csv\"</span>, <span class=\"s\">\"w\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>, newline=<span class=\"s\">\"\"</span>) <span class=\"k\">as</span> f:\n    yozuvchi = csv.DictWriter(f, fieldnames=[<span class=\"s\">\"nom\"</span>, <span class=\"s\">\"narx\"</span>])\n    yozuvchi.writeheader()\n    yozuvchi.writerows(qatorlar)\n<span class=\"t\">print</span>(<span class=\"t\">open</span>(<span class=\"s\">\"narx.csv\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>).read())\n<span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"narx.csv\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>, newline=<span class=\"s\">\"\"</span>) <span class=\"k\">as</span> f:\n    oqilgan = <span class=\"t\">list</span>(csv.DictReader(f))\n<span class=\"t\">print</span>(oqilgan[1])\n<span class=\"t\">print</span>(<span class=\"t\">sum</span>(<span class=\"t\">int</span>(q[<span class=\"s\">\"narx\"</span>]) <span class=\"k\">for</span> q <span class=\"k\">in</span> oqilgan))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">with</span> <span class=\"t\">open</span>(<span class=\"s\">\"narx.csv\"</span>, <span class=\"s\">\"w\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>, newline=<span class=\"s\">\"\"</span>) <span class=\"k\">as</span> f:</code></td><td><code>newline=\"\"</code> — csv qatorlarni o'zi boshqaradi; busiz Windows'da bo'sh qatorlar paydo bo'ladi.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(<span class=\"t\">open</span>(<span class=\"s\">\"narx.csv\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>).read())</code></td><td>Ichida vergul bor qiymat o'zi qo'shtirnoqqa olindi. <code>split(\",\")</code> bilan o'qiganingizda bu buzilardi — shuning uchun <code>csv</code> moduli.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(oqilgan[1])</code></td><td>Har qator — lug'at. Lekin <b>hamma</b> qiymat matn!</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sum</span>(<span class=\"t\">int</span>(q[<span class=\"s\">\"narx\"</span>]) <span class=\"k\">for</span> q <span class=\"k\">in</span> oqilgan))</code></td><td>Sonni o'zimiz <code>int</code> ga aylantiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">nom,narx\nNon,4000\n\"Sut, 1 l\",12000\n\n{'nom': 'Sut, 1 l', 'narx': '12000'}\n16000</pre></details>\n<h2>JSON</h2>\n<pre><span class=\"k\">import</span> json\n\nodam = {<span class=\"s\">\"ism\"</span>: <span class=\"s\">\"O'ktam\"</span>, <span class=\"s\">\"yosh\"</span>: 20, <span class=\"s\">\"tillar\"</span>: [<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"ru\"</span>], <span class=\"s\">\"faol\"</span>: <span class=\"k\">True</span>, <span class=\"s\">\"ish\"</span>: <span class=\"k\">None</span>}\nmatn = json.dumps(odam, ensure_ascii=<span class=\"k\">False</span>)\n<span class=\"t\">print</span>(matn)\nqaytdi = json.loads(matn)\n<span class=\"t\">print</span>(qaytdi == odam, <span class=\"t\">type</span>(qaytdi).<span class=\"t\">__name__</span>)\n<span class=\"t\">print</span>(json.dumps({1: (1, 2)}), json.loads(json.dumps({1: (1, 2)})))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>matn = json.dumps(odam, ensure_ascii=<span class=\"k\">False</span>)</code></td><td><code>dumps</code> — obyektdan matnga. <code>ensure_ascii=False</code> — kirill va o'zbek harflari o'zicha qolsin.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(matn)</code></td><td><code>True</code> → <code>true</code>, <code>None</code> → <code>null</code>: JSON o'z yozuviga ega.</td></tr><tr><td>6</td><td><code>qaytdi = json.loads(matn)</code></td><td><code>loads</code> — matndan obyektga.</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(json.dumps({1: (1, 2)}), json.loads(json.dumps({1: (1, 2)})))</code></td><td>Diqqat: JSON'da kalitlar doim <b>matn</b>, kortej esa <b>ro'yxat</b> bo'lib qaytadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\"ism\": \"O'ktam\", \"yosh\": 20, \"tillar\": [\"uz\", \"ru\"], \"faol\": true, \"ish\": null}\nTrue dict\n{\"1\": [1, 2]} {'1': [1, 2]}</pre></details>\n<h2>Faylda saqlash</h2>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">import</span> os\n<span class=\"k\">from</span> datetime <span class=\"k\">import</span> date\n<span class=\"k\">from</span> pathlib <span class=\"k\">import</span> Path\n\nFAYL = Path(<span class=\"s\">\"baza.json\"</span>)\n\n\n<span class=\"k\">def</span> yukla():\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> json.loads(FAYL.read_text(encoding=<span class=\"s\">\"utf-8\"</span>))\n    <span class=\"k\">except</span> <span class=\"t\">FileNotFoundError</span>:\n        <span class=\"k\">return</span> []\n    <span class=\"k\">except</span> json.JSONDecodeError <span class=\"k\">as</span> x:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Fayl buzilgan:\"</span>, x.lineno, <span class=\"s\">\"-qator\"</span>)\n        <span class=\"k\">return</span> []\n\n\n<span class=\"k\">def</span> saqla(baza):\n    vaqtincha = FAYL.with_suffix(<span class=\"s\">\".tmp\"</span>)\n    vaqtincha.write_text(json.dumps(baza, ensure_ascii=<span class=\"k\">False</span>, indent=2, default=<span class=\"t\">str</span>), encoding=<span class=\"s\">\"utf-8\"</span>)\n    os.replace(vaqtincha, FAYL)\n\n\n<span class=\"t\">print</span>(yukla())\nsaqla([{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Non\"</span>, <span class=\"s\">\"sana\"</span>: date(2026, 1, 5)}])\n<span class=\"t\">print</span>(yukla())\nFAYL.write_text(<span class=\"s\">\"[{buzuq\"</span>, encoding=<span class=\"s\">\"utf-8\"</span>)\n<span class=\"t\">print</span>(yukla())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code><span class=\"k\">except</span> <span class=\"t\">FileNotFoundError</span>:</code></td><td>Birinchi ishga tushishda fayl yo'q — bo'sh ro'yxat.</td></tr><tr><td>14</td><td><code><span class=\"k\">except</span> json.JSONDecodeError <span class=\"k\">as</span> x:</code></td><td>Buzilgan JSON — alohida xato turi.</td></tr><tr><td>21</td><td><code>vaqtincha.write_text(json.dumps(baza, ensure_ascii=<span class=\"k\">False</span>, indent=2, default=<span class=\"t\">str</span>), encoding=<span class=\"s\">\"utf-8\"</span>)</code></td><td><code>indent=2</code> — odam o'qiydigan ko'rinish. <code>default=str</code> — JSON bilmaydigan tur (sana) matnga aylansin, aks holda <code>TypeError</code>.</td></tr><tr><td>22</td><td><code>os.replace(vaqtincha, FAYL)</code></td><td>Avval yangi faylga yozib, keyin almashtiramiz: yozish o'rtasida dastur o'chsa, eski fayl <b>butun</b> qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[]\n[{'nom': 'Non', 'sana': '2026-01-05'}]\nFayl buzilgan: 1 -qator\n[]</pre></details>\n<table><thead><tr><th></th><th>CSV</th><th>JSON</th></tr></thead><tbody><tr><td>Tuzilishi</td><td>Tekis jadval</td><td>Ichma-ich</td></tr><tr><td>Turlar</td><td>Hammasi matn</td><td>Son, matn, bool, null saqlanadi</td></tr><tr><td>Qachon</td><td>Excel, jadval almashish</td><td>API, sozlama, murakkab ma'lumot</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>CSV: <code>DictWriter</code>, <code>DictReader</code>, <code>newline=\"\"</code>; qiymatlar matn.</li><li>JSON: <code>dumps</code>/<code>loads</code>, <code>ensure_ascii=False</code>, <code>indent</code>.</li><li>Kalitlar matn, kortej ro'yxat bo'lib qaytadi.</li><li>Xavfsiz saqlash: vaqtinchalik fayl + <code>os.replace</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> json\n<span class=\"t\">print</span>(json.loads(<span class=\"s\">\"[1, true, null]\"</span>))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">import</span> json\n<span class=\"t\">print</span>(json.dumps({<span class=\"s\">\"a\"</span>: [1, 2]}))</pre>"
+  },
+  {
+   "q": "CSV'dan o'qilgan sonlar qaysi turda keladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>json.dumps</code> nima qiladi?",
+   "options": [
+    "Obyekt → matn",
+    "Saralaydi",
+    "Fayl o'qiydi",
+    "Matn → obyekt"
+   ]
+  },
+  {
+   "q": "<code>json.dumps({1: 2})</code>?",
+   "options": [
+    "Xato",
+    "'{\"1\": 2}'",
+    "'{1: 2}'",
+    "'[1, 2]'"
+   ]
+  },
+  {
+   "q": "CSV'da vergulli qiymat?",
+   "options": [
+    "O'chadi",
+    "Xato",
+    "Qo'shtirnoqqa olinadi",
+    "Bo'linib ketadi"
+   ]
+  },
+  {
+   "q": "<code>newline=\"\"</code> nega?",
+   "options": [
+    "Tezlik",
+    "Bo'sh qatorlar chiqmasin",
+    "Kodlash",
+    "Majburiy emas"
+   ]
+  },
+  {
+   "q": "JSON'da <code>date</code> obyekti?",
+   "options": [
+    "0",
+    "TypeError (default bo'lmasa)",
+    "Sana bo'ladi",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>os.replace</code> nega ishlatildi?",
+   "options": [
+    "Yozish uzilsa eski fayl butun qolsin",
+    "Nom uchun",
+    "Tez yozish",
+    "O'chirish"
+   ]
+  },
+  {
+   "q": "Excel bilan almashish uchun?",
+   "options": [
+    "CSV",
+    "JSON",
+    "pickle",
+    "txt"
+   ]
+  }
+ ]
+}

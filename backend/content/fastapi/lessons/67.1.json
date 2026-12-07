@@ -1,0 +1,65 @@
+{
+ "id": "67.1",
+ "topic": 67,
+ "title": "TrustedHost, GZip va HTTPSRedirect",
+ "html": "<p>40-mavzuda <code>@app.middleware(\"http\")</code> bilan o'z middleware'imizni yozdik, 41-mavzuda tayyor <code>CORSMiddleware</code> ni qo'shdik. FastAPI (Starlette) yana bir nechta tayyor middleware beradi — ular <code>app.add_middleware(Klass, ...)</code> bilan ulanadi. Uchtasini ko'ramiz:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.middleware.gzip <span class=\"k\">import</span> GZipMiddleware\n<span class=\"k\">from</span> fastapi.middleware.trustedhost <span class=\"k\">import</span> TrustedHostMiddleware\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\napp.add_middleware(GZipMiddleware, minimum_size=500)\napp.add_middleware(TrustedHostMiddleware, allowed_hosts=[<span class=\"s\">\"respect.uz\"</span>, <span class=\"s\">\"*.respect.uz\"</span>, <span class=\"s\">\"testserver\"</span>])\n\n\n@app.get(<span class=\"s\">\"/kichik\"</span>)\n<span class=\"k\">def</span> kichik():\n    <span class=\"k\">return</span> {<span class=\"s\">\"salom\"</span>: <span class=\"s\">\"dunyo\"</span>}\n\n\n@app.get(<span class=\"s\">\"/katta\"</span>)\n<span class=\"k\">def</span> katta():\n    <span class=\"k\">return</span> {<span class=\"s\">\"darslar\"</span>: [<span class=\"s\">f\"{i}-dars: FastAPI asoslari\"</span> <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(100)]}\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/katta\"</span>, <span class=\"s\">\"/kichik\"</span>]:\n    r = mijoz.get(yol, headers={<span class=\"s\">\"Accept-Encoding\"</span>: <span class=\"s\">\"gzip\"</span>})\n    <span class=\"t\">print</span>(yol, r.status_code, r.headers.get(<span class=\"s\">\"content-encoding\"</span>), <span class=\"s\">\"| tarmoqdagi hajm:\"</span>, r.num_bytes_downloaded, <span class=\"s\">\"| asl hajm:\"</span>, <span class=\"t\">len</span>(r.content))\n\n<span class=\"k\">for</span> host <span class=\"k\">in</span> [<span class=\"s\">\"api.respect.uz\"</span>, <span class=\"s\">\"yomon-sayt.com\"</span>]:\n    r = mijoz.get(<span class=\"s\">\"/kichik\"</span>, headers={<span class=\"s\">\"Host\"</span>: host})\n    <span class=\"t\">print</span>(host, r.status_code, r.text)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>app.add_middleware(GZipMiddleware, minimum_size=500)</code></td><td><code>GZipMiddleware</code> — mijoz <code>Accept-Encoding: gzip</code> yuborsa, <code>minimum_size</code> baytdan katta javoblarni siqadi. Matnli JSON odatda bir necha marta kichrayadi.</td></tr><tr><td>8</td><td><code>app.add_middleware(TrustedHostMiddleware, allowed_hosts=[<span class=\"s\">\"respect.uz\"</span>, <span class=\"s\">\"*.respect.uz\"</span>, <span class=\"s\">\"testserver\"</span>])</code></td><td><code>TrustedHostMiddleware</code> — faqat ro'yxatdagi domenlarga kelgan so'rovlarni qabul qiladi (<code>*.</code> — barcha subdomenlar). <code>testserver</code> — <code>TestClient</code> ning standart domeni.</td></tr><tr><td>18</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"darslar\"</span>: [<span class=\"s\">f\"{i}-dars: FastAPI asoslari\"</span> <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(100)]}</code></td><td>100 qatorli ro'yxat — 500 baytdan katta, shuning uchun siqiladi.</td></tr><tr><td>24</td><td><code><span class=\"t\">print</span>(yol, r.status_code, r.headers.get(<span class=\"s\">\"content-encoding\"</span>), <span class=\"s\">\"| tarmoqdagi hajm:\"</span>, r.num_bytes_downloaded, <span class=\"s\">\"| asl hajm:\"</span>, <span class=\"t\">len</span>(r.content))</code></td><td><code>num_bytes_downloaded</code> — tarmoq orqali kelgan (siqilgan) baytlar, <code>len(r.content)</code> — ochilgandan keyingi asl hajm.</td></tr><tr><td>27</td><td><code>r = mijoz.get(<span class=\"s\">\"/kichik\"</span>, headers={<span class=\"s\">\"Host\"</span>: host})</code></td><td><code>Host</code> header'ini qo'lda almashtirib, soxta domendan kelgan so'rovni taqlid qilamiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/katta 200 gzip | tarmoqdagi hajm: 292 | asl hajm: 2803\n/kichik 200 None | tarmoqdagi hajm: 17 | asl hajm: 17\napi.respect.uz 200 {\"salom\":\"dunyo\"}\nyomon-sayt.com 400 Invalid host header</pre></details>\n<p>Natijada: katta javob <code>content-encoding: gzip</code> bilan keldi va tarmoqda bir necha marta kichik hajmni egalladi (<code>TestClient</code> uni o'zi ochdi), kichigi esa siqilmadi — kichik javobni siqish foyda bermaydi. <code>yomon-sayt.com</code> domeni bilan kelgan so'rov 400 oldi. Bu <b>Host header hujumlari</b>dan himoya: masalan, parolni tiklash xatidagi havola <code>request.url</code> dan yasalsa, hujumchi soxta <code>Host</code> bilan havolani o'z saytiga yo'naltira olardi.</p>\n<p>Uchinchi tayyor middleware — <code>HTTPSRedirectMiddleware</code>: barcha <code>http://</code> so'rovlarni <code>https://</code> ga yo'naltiradi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.middleware.httpsredirect <span class=\"k\">import</span> HTTPSRedirectMiddleware\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\napp.add_middleware(HTTPSRedirectMiddleware)\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>]\n\n\nr = TestClient(app, follow_redirects=<span class=\"k\">False</span>).get(<span class=\"s\">\"/kurslar?sahifa=2\"</span>)\n<span class=\"t\">print</span>(r.status_code, r.headers[<span class=\"s\">\"location\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>app.add_middleware(HTTPSRedirectMiddleware)</code></td><td>Har bir <code>http</code> so'rovini <code>https</code> ga yo'naltiradi; yo'l va query saqlanadi.</td></tr><tr><td>14</td><td><code>r = TestClient(app, follow_redirects=<span class=\"k\">False</span>).get(<span class=\"s\">\"/kurslar?sahifa=2\"</span>)</code></td><td>307 — metod va tana saqlanadigan vaqtincha yo'naltirish (57-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">307 https://testserver/kurslar?sahifa=2</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Ko'pincha HTTPS'ni ilova emas, uning oldidagi proksi-server (Nginx, Traefik) yoki bulut balanslagichi hal qiladi. Bunday holda <code>HTTPSRedirectMiddleware</code> kerak emas — aksincha, proksi ilovaga oddiy <code>http</code> bilan murojaat qilsa, cheksiz yo'naltirish halqasi paydo bo'lishi mumkin (69-mavzu).</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"67.1\"><div class=\"card\"><b>🧪 Simulyator 1 — GZip.</b> Javob hajmi <input id=\"gz_s\" type=\"range\" min=\"100\" max=\"20000\" value=\"2500\" oninput=\"gzA()\"> <b id=\"gz_sl\"></b> B; minimum_size <input id=\"gz_m\" value=\"1000\" size=\"5\" oninput=\"gzA()\"> compresslevel <select id=\"gz_l\" onchange=\"gzA()\"><option>1</option><option>5</option><option selected>9</option></select> <label><input type=\"checkbox\" id=\"gz_a\" checked onchange=\"gzA()\"> Accept-Encoding: gzip</label>\n<pre id=\"gz_o\" style=\"min-height:130px\"></pre></div>\n<div class=\"card\"><b>🧪 Simulyator 2 — TrustedHost + HTTPS.</b> Host: <input id=\"th_h\" value=\"api.example.com\" oninput=\"thA()\"> sxema <select id=\"th_s\" onchange=\"thA()\"><option>http</option><option>https</option></select> <label><input type=\"checkbox\" id=\"th_r\" checked onchange=\"thA()\"> HTTPSRedirectMiddleware</label> allowed_hosts = [\"example.com\", \"*.example.com\"]\n<pre id=\"th_o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>GZipMiddleware(minimum_size=...)</code> — katta javoblarni siqish.</li><li><code>TrustedHostMiddleware(allowed_hosts=[...])</code> — soxta <code>Host</code> header'li so'rovlarni 400 bilan rad etish.</li><li><code>HTTPSRedirectMiddleware</code> — http → https (307); proksi HTTPS'ni hal qilsa kerak emas.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Katta javoblarni siqadigan middleware?"
+  },
+  {
+   "q": "Ruxsat etilmagan domenga kelgan so'rovlarni rad etadigan middleware?"
+  },
+  {
+   "q": "Ruxsat etilmagan <code>Host</code> bilan kelgan so'rov qaysi status kodni oladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "GZip qachon siqadi?",
+   "options": [
+    "Mijoz gzip'ni qabul qilsa va javob minimum_size dan katta bo'lsa",
+    "Hech qachon",
+    "Faqat rasmlarni",
+    "Har doim"
+   ]
+  },
+  {
+   "q": "TrustedHostMiddleware nimadan himoya qiladi?",
+   "options": [
+    "Host header hujumlaridan",
+    "XSS dan",
+    "SQL injection dan",
+    "CSRF dan"
+   ]
+  },
+  {
+   "q": "<code>*.respect.uz</code> nimani bildiradi?",
+   "options": [
+    "Barcha subdomenlar",
+    "Faqat respect.uz",
+    "Barcha domenlar",
+    "Xato"
+   ]
+  },
+  {
+   "q": "HTTPSRedirect status kodi?",
+   "options": [
+    "302",
+    "301",
+    "307",
+    "200"
+   ]
+  },
+  {
+   "q": "Proksi HTTPS'ni hal qilsa HTTPSRedirectMiddleware?",
+   "options": [
+    "Xavfsizlikni oshiradi doim",
+    "Odatda kerak emas, halqa xavfi",
+    "Tezlashtiradi",
+    "Majburiy"
+   ]
+  }
+ ]
+}

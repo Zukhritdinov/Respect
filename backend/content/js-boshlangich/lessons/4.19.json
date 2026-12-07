@@ -1,0 +1,56 @@
+{
+ "id": "4.19",
+ "topic": 4,
+ "title": "Umumiy qisqa tekshirish",
+ "html": "<div class=\"theory\"><p><code>if (test)</code> faqat <code>true</code> uchun emas: <b>har qanday</b> truthy qiymat (noldan farqli son, bo'sh bo'lmagan satr, massiv, obyekt) shartni bajaradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Turli qiymatlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> values = [<span class=\"n\">3</span>, <span class=\"n\">0</span>, <span class=\"s\">'abc'</span>, <span class=\"s\">''</span>, <span class=\"k\">null</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> v <span class=\"k\">of</span> values) {\n  <span class=\"k\">if</span> (v) {\n    console.log(v, <span class=\"s\">'— truthy'</span>);\n  } <span class=\"k\">else</span> {\n    console.log(v, <span class=\"s\">'— falsy'</span>);\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let values = [3, 0, &#x27;abc&#x27;, &#x27;&#x27;, null];\\nfor (let v of values) {\\n  if (v) {\\n    console.log(v, &#x27;— truthy&#x27;);\\n  } else {\\n    console.log(v, &#x27;— falsy&#x27;);\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod nima chiqarishini aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> test = <span class=\"s\">'0'</span>;\n<span class=\"k\">if</span> (test) {\n  console.log(<span class=\"s\">'+++'</span>);   <span class=\"c\">// '0' — bo'sh bo'lmagan satr, truthy</span>\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'---'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let test = &#x27;0&#x27;;\\nif (test) {\\n  console.log(&#x27;+++&#x27;);   // &#x27;0&#x27; — bo&#x27;sh bo&#x27;lmagan satr, truthy\\n} else {\\n  console.log(&#x27;---&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>if (test)</code> qachon bajariladi?",
+   "options": [
+    "Doim",
+    "Faqat test son bo'lsa",
+    "test har qanday truthy qiymat bo'lsa",
+    "Faqat test === true bo'lsa"
+   ]
+  },
+  {
+   "q": "<code>let t = '0'; if (t) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Hech biri",
+    "Xato",
+    "else",
+    "if"
+   ]
+  },
+  {
+   "q": "<code>if ([]) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "Xato",
+    "Hech biri",
+    "else",
+    "if"
+   ]
+  },
+  {
+   "q": "Quyidagilardan qaysi biri truthy?",
+   "options": [
+    "<code>0</code>",
+    "<code>undefined</code>",
+    "<code>''</code>",
+    "<code>{}</code>"
+   ]
+  },
+  {
+   "q": "<code>if (NaN) ...</code> qaysi blok ishlaydi?",
+   "options": [
+    "else",
+    "if",
+    "Ikkalasi",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 121
+}

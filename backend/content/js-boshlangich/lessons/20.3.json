@@ -1,0 +1,56 @@
+{
+ "id": "20.3",
+ "topic": 20,
+ "title": "DOM elementlarini olish (querySelector)",
+ "html": "<div class=\"theory\">\n<p>Element bilan ishlash uchun avval unga <b>havola</b> olish kerak. Buning uchun butun sahifani ifodalovchi <code>document</code> obyektining <code>querySelector</code> metodi ishlatiladi.</p>\n<p><code>document.querySelector('selektor')</code> parametr sifatida <b>CSS selektor</b> oladi. U shu selektorga mos keladigan <b>birinchi</b> elementni qaytaradi.</p>\n<table class=\"tbl\">\n  <tr><th>Selektor</th><th>Nimani topadi</th></tr>\n  <tr><td><code>'#button'</code></td><td>id=\"button\" bo'lgan tegni</td></tr>\n  <tr><td><code>'.www'</code></td><td>class=\"www\" bo'lgan birinchi tegni</td></tr>\n  <tr><td><code>'p'</code></td><td>birinchi &lt;p&gt; tegini</td></tr>\n</table>\n<div class=\"warn\">Selektorga mos element topilmasa, <code>querySelector</code> <code>null</code> qaytaradi. Keyin <code>null.textContent</code> ga murojaat qilinsa, xato chiqadi.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Elementni id bo'yicha olish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"c\">&lt;!-- type=\"submit\" bo'lgan input tugma ko'rinishida chiqadi --&gt;</span>\n<span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span> <span class=\"t\">type</span>=<span class=\"s\">\"submit\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// '#button' — CSS dagi kabi: # belgisi id bo'yicha qidirishni bildiradi</span>\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n\nconsole.log(button); <span class=\"c\">// topilgan elementning o'zi konsolga chiqadi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;!-- type=\\&quot;submit\\&quot; bo&#x27;lgan input tugma ko&#x27;rinishida chiqadi --&gt;\\n&lt;input id=\\&quot;button\\&quot; type=\\&quot;submit\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// &#x27;#button&#x27; — CSS dagi kabi: # belgisi id bo&#x27;yicha qidirishni bildiradi\\nlet button = document.querySelector(&#x27;#button&#x27;);\\n\\nconsole.log(button); // topilgan elementning o&#x27;zi konsolga chiqadi&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. Element topilmasa — null</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = document.querySelector(<span class=\"s\">'#elem'</span>);  <span class=\"c\">// bunday id bor, element topiladi</span>\n<span class=\"k\">let</span> b = document.querySelector(<span class=\"s\">'#yoq'</span>);   <span class=\"c\">// bunday id yo'q, natija null</span>\n\nconsole.log(a); <span class=\"c\">// &lt;p id=\"elem\"&gt;text&lt;/p&gt;</span>\nconsole.log(b); <span class=\"c\">// null</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;text&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = document.querySelector(&#x27;#elem&#x27;);  // bunday id bor, element topiladi\\nlet b = document.querySelector(&#x27;#yoq&#x27;);   // bunday id yo&#x27;q, natija null\\n\\nconsole.log(a); // &lt;p id=\\&quot;elem\\&quot;&gt;text&lt;/p&gt;\\nconsole.log(b); // null&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Uchta abzats berilgan: <code>&lt;p id=\"elem1\"&gt;1&lt;/p&gt; &lt;p id=\"elem2\"&gt;2&lt;/p&gt; &lt;p id=\"elem3\"&gt;3&lt;/p&gt;</code>. Har bir abzatsga havolani alohida o'zgaruvchiga yozing va har bir o'zgaruvchini konsolga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem1\"</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- birinchi abzats --&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem2\"</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- ikkinchi abzats --&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem3\"</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- uchinchi abzats --&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem1 = document.querySelector(<span class=\"s\">'#elem1'</span>); <span class=\"c\">// 1-abzatsni olamiz</span>\n<span class=\"k\">let</span> elem2 = document.querySelector(<span class=\"s\">'#elem2'</span>); <span class=\"c\">// 2-abzatsni olamiz</span>\n<span class=\"k\">let</span> elem3 = document.querySelector(<span class=\"s\">'#elem3'</span>); <span class=\"c\">// 3-abzatsni olamiz</span>\n\nconsole.log(elem1); <span class=\"c\">// &lt;p id=\"elem1\"&gt;1&lt;/p&gt;</span>\nconsole.log(elem2); <span class=\"c\">// &lt;p id=\"elem2\"&gt;2&lt;/p&gt;</span>\nconsole.log(elem3); <span class=\"c\">// &lt;p id=\"elem3\"&gt;3&lt;/p&gt;</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem1\\&quot;&gt;1&lt;/p&gt;   &lt;!-- birinchi abzats --&gt;\\n&lt;p id=\\&quot;elem2\\&quot;&gt;2&lt;/p&gt;   &lt;!-- ikkinchi abzats --&gt;\\n&lt;p id=\\&quot;elem3\\&quot;&gt;3&lt;/p&gt;   &lt;!-- uchinchi abzats --&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem1 = document.querySelector(&#x27;#elem1&#x27;); // 1-abzatsni olamiz\\nlet elem2 = document.querySelector(&#x27;#elem2&#x27;); // 2-abzatsni olamiz\\nlet elem3 = document.querySelector(&#x27;#elem3&#x27;); // 3-abzatsni olamiz\\n\\nconsole.log(elem1); // &lt;p id=\\&quot;elem1\\&quot;&gt;1&lt;/p&gt;\\nconsole.log(elem2); // &lt;p id=\\&quot;elem2\\&quot;&gt;2&lt;/p&gt;\\nconsole.log(elem3); // &lt;p id=\\&quot;elem3\\&quot;&gt;3&lt;/p&gt;&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "querySelector parametr sifatida nima oladi?",
+   "options": [
+    "Teg matni",
+    "Raqam",
+    "Funksiya",
+    "CSS selektor"
+   ]
+  },
+  {
+   "q": "<code>#</code> selektorda nimani bildiradi?",
+   "options": [
+    "id bo'yicha qidirish",
+    "Klass bo'yicha",
+    "Izoh",
+    "Teg nomi bo'yicha"
+   ]
+  },
+  {
+   "q": "Element topilmasa querySelector nima qaytaradi?",
+   "options": [
+    "Xato",
+    "<code>null</code>",
+    "<code>undefined</code>",
+    "Bo'sh satr"
+   ]
+  },
+  {
+   "q": "querySelector qaysi obyektning metodi?",
+   "options": [
+    "<code>String</code>",
+    "<code>Math</code>",
+    "<code>window.console</code>",
+    "<code>document</code>"
+   ]
+  },
+  {
+   "q": "<code>document.querySelector('#yoq').textContent</code> (element yo'q) nima bo'ladi?",
+   "options": [
+    "<code>''</code>",
+    "<code>undefined</code>",
+    "Xato: null ning xossasini o'qib bo'lmaydi",
+    "<code>null</code>"
+   ]
+  }
+ ],
+ "source_n": 341
+}

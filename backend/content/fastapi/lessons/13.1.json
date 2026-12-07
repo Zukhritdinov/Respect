@@ -1,0 +1,62 @@
+{
+ "id": "13.1",
+ "topic": 13,
+ "title": "Model darajasida misol",
+ "html": "<p><code>/docs</code> sahifasida \"Try it out\" tugmasini bossangiz, body maydoni avtomatik to'ldiriladi. Standart holatda u <code>\"string\"</code>, <code>0</code> kabi ma'nosiz qiymatlar bilan to'ladi. Haqiqiy misol bersangiz, API'dan foydalanuvchi dasturchi nima yuborish kerakligini birinchi qarashdayoq tushunadi va bitta bosish bilan sinab ko'radi.</p>\n<p>Misolni uch darajada berish mumkin: <b>model</b>, <b>maydon</b> va <b>endpoint</b>. Model darajasidan boshlaymiz — misol butun model uchun, u qayerda ishlatilmasin:</p>\n<pre><span class=\"k\">import</span> json\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n    tavsif: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n    model_config = {\n        <span class=\"s\">\"json_schema_extra\"</span>: {\n            <span class=\"s\">\"examples\"</span>: [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Qizil olma\"</span>, <span class=\"s\">\"narx\"</span>: 12000, <span class=\"s\">\"tavsif\"</span>: <span class=\"s\">\"Namangan, 1-nav\"</span>}]\n        }\n    }\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(m: Mahsulot):\n    <span class=\"k\">return</span> m\n\n\nsxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>][<span class=\"s\">\"Mahsulot\"</span>]\n<span class=\"t\">print</span>(json.dumps(sxema[<span class=\"s\">\"examples\"</span>], ensure_ascii=<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code>model_config = {</code></td><td><code>model_config</code> — 9.2-darsda <code>extra</code> uchun ishlatgan sozlamalar lug'atining o'zi.</td></tr><tr><td>16</td><td><code>\"json_schema_extra\": {</code></td><td><code>json_schema_extra</code> — \"modelning JSON sxemasiga shuni qo'shib qo'y\". Ichidagi kalitlar sxemaga o'zgarishsiz qo'shiladi.</td></tr><tr><td>17</td><td><code><span class=\"s\">\"examples\"</span>: [{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Qizil olma\"</span>, <span class=\"s\">\"narx\"</span>: 12000, <span class=\"s\">\"tavsif\"</span>: <span class=\"s\">\"Namangan, 1-nav\"</span>}]</code></td><td><code>examples</code> — JSON Schema standartidagi kalit: misollar <b>ro'yxati</b>. Bitta misol bo'lsa ham ro'yxat ichida.</td></tr><tr><td>27</td><td><code>sxema = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"components\"</span>][<span class=\"s\">\"schemas\"</span>][<span class=\"s\">\"Mahsulot\"</span>]</code></td><td>Sxemadan misolni o'qiymiz — <code>/docs</code> aynan shu ma'lumotdan foydalanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[{\"narx\": 12000, \"nom\": \"Qizil olma\", \"tavsif\": \"Namangan, 1-nav\"}]</pre></details>\n<p>Natijada kalitlar tartibi o'zgarganiga e'tibor bering: <code>narx</code> endi <code>nom</code> dan oldin. Pydantic <code>json_schema_extra</code> dagi lug'atlarning kalitlarini sxemada alifbo tartibida saralaydi. JSON obyektida kalitlar tartibi ma'noga ta'sir qilmaydi, shuning uchun bu xato emas.</p>\n<p>Maydon darajasidagi misolni 11.2-darsda ko'rgan edik: <code>Field(examples=[...])</code>. U har bir maydon uchun alohida; model darajasidagisi esa butun obyekt uchun yaxlit va o'zaro mos misol beradi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eski kodlarda <code>class Config: schema_extra = {\"example\": {...}}</code> ko'rinishini uchratasiz. Bu Pydantic v1 usuli: <code>class Config</code> → <code>model_config</code>, <code>schema_extra</code> → <code>json_schema_extra</code>, <code>example</code> (birlik) → <code>examples</code> (ro'yxat). Eski nomlar bilan yozilgan misol hujjatda ko'rinmasligi yoki ogohlantirish berishi mumkin.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"13.1\"><div class=\"card\"><b>🧪 JSON Schema qanday o'zgaradi?</b> Usulni tanlang:<br>\n<label><input type=\"radio\" name=\"sxm\" value=\"1\" checked onchange=\"scx()\"> model_config / json_schema_extra</label> &nbsp; <label><input type=\"radio\" name=\"sxm\" value=\"2\" onchange=\"scx()\"> Field(examples=...)</label><br>\n<code>name</code> misoli: <input id=\"sxn\" value=\"Foo\" size=\"8\" oninput=\"scx()\"> &nbsp; <code>price</code> misoli: <input id=\"sxp\" value=\"35.4\" size=\"6\" oninput=\"scx()\">\n<pre id=\"sxo\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Model darajasidagi misol: <code>model_config = {\"json_schema_extra\": {\"examples\": [{...}]}}</code>.</li><li><code>examples</code> — doim ro'yxat.</li><li>Misol faqat hujjat uchun; so'rovlarni tekshirishga ta'sir qilmaydi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Model JSON sxemasiga qo'shimcha ma'lumot qo'shadigan <code>model_config</code> kaliti?"
+  },
+  {
+   "q": "Misollar JSON Schema'da qaysi kalit ostida turadi? (ko'plikda)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Model darajasidagi misol qayerda yoziladi?",
+   "options": [
+    "<code>/docs</code> sahifasida qo'lda",
+    "Dekoratorda",
+    "<code>Field(examples=...)</code> da",
+    "<code>model_config</code> ichidagi <code>json_schema_extra</code> da"
+   ]
+  },
+  {
+   "q": "Pydantic v1 dagi <code>class Config: schema_extra</code> o'rniga?",
+   "options": [
+    "O'zgarmagan",
+    "<code>Config.examples</code>",
+    "<code>class Meta</code>",
+    "<code>model_config = {\"json_schema_extra\": ...}</code>"
+   ]
+  },
+  {
+   "q": "<code>examples</code> qiymati qanday tuzilmada?",
+   "options": [
+    "Matn",
+    "Son",
+    "Ro'yxat",
+    "Bitta obyekt"
+   ]
+  },
+  {
+   "q": "Misol so'rov tekshiruviga ta'sir qiladimi?",
+   "options": [
+    "Ha",
+    "Faqat 422 da",
+    "Faqat body uchun",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Misollarning foydasi?",
+   "options": [
+    "/docs da \"Try it out\" ma'noli qiymatlar bilan to'ladi",
+    "Server tezlashadi",
+    "Majburiy talab",
+    "Xatolar yo'qoladi"
+   ]
+  }
+ ]
+}

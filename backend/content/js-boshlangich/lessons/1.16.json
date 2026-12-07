@@ -1,0 +1,56 @@
+{
+ "id": "1.16",
+ "topic": 1,
+ "title": "Bitta o'zgaruvchiga bir necha let",
+ "html": "<div class=\"theory\">\n<p>Bitta o'zgaruvchini <code>let</code> bilan <b>ikki marta</b> e'lon qilib bo'lmaydi, bu xatoga olib keladi.</p>\n<p>Yechimlari: ikki xil nomli o'zgaruvchi ishlating yoki o'zgaruvchini bir marta e'lon qilib, keyin unga faqat qiymat yozing.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Xato: let ikki marta</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">1</span>;\nalert(a);\n<span class=\"k\">let</span> a = <span class=\"n\">2</span>;   <span class=\"c\">// XATO: a allaqachon e'lon qilingan</span>\nalert(a);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 1;\\nalert(a);\\nlet a = 2;   // XATO: a allaqachon e&#x27;lon qilingan\\nalert(a);&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. To'g'risi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = <span class=\"n\">1</span>;   <span class=\"c\">// bir marta e'lon</span>\nalert(a);\na = <span class=\"n\">2</span>;       <span class=\"c\">// keyin faqat qiymat yozamiz</span>\nalert(a);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = 1;   // bir marta e&#x27;lon\\nalert(a);\\na = 2;       // keyin faqat qiymat yozamiz\\nalert(a);&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>let a = 1; let a = 2;</code> yozilsa nima bo'ladi?",
+   "options": [
+    "a = 3 bo'ladi",
+    "a = 1 bo'lib qoladi",
+    "Xato: a allaqachon e'lon qilingan",
+    "a = 2 bo'ladi"
+   ]
+  },
+  {
+   "q": "Yuqoridagi xatoni qanday tuzatish mumkin?",
+   "options": [
+    "Qatorlar o'rnini almashtirish",
+    "Ikkinchi qatordan let ni olib tashlash",
+    "Ikkinchi let ni const ga almashtirish",
+    "Ikkala let ni ham o'chirish"
+   ]
+  },
+  {
+   "q": "Yana bir yechim qaysi?",
+   "options": [
+    "let o'rniga = = yozish",
+    "Ikkinchisini izohga yozish va ishlatish",
+    "Ikkinchisiga boshqa nom berish",
+    "Ikkinchisini qo'shtirnoqqa olish"
+   ]
+  },
+  {
+   "q": "Qaysi kod xatosiz ishlaydi?",
+   "options": [
+    "<code>let a = 1; a = 2;</code>",
+    "<code>let a = 1; let a = 2;</code>",
+    "<code>let let a = 1;</code>",
+    "<code>let a = 1, a = 2;</code>"
+   ]
+  },
+  {
+   "q": "let bilan e'lon qilish necha marta bo'lishi kerak?",
+   "options": [
+    "Har bir o'zgaruvchi uchun bir marta",
+    "Har alert oldidan",
+    "Har qiymat yozilganda",
+    "Har qator boshida"
+   ]
+  }
+ ],
+ "source_n": 15
+}

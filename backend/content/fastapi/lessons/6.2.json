@@ -1,0 +1,65 @@
+{
+ "id": "6.2",
+ "topic": 6,
+ "title": "Model bilan ishlash: atributlar va model_dump",
+ "html": "<p>Funksiya ichida model — oddiy Python obyekti. Uning maydonlariga nuqta orqali murojaat qilinadi va muharrir (editor) ularni avtomatik taklif qiladi, chunki har bir maydonning turi ma'lum. Lug'atga aylantirish uchun <code>model_dump()</code> metodi bor.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n    soni: <span class=\"t\">int</span> = 1\n    soliq: <span class=\"t\">float</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.post(<span class=\"s\">\"/buyurtmalar\"</span>)\n<span class=\"k\">def</span> buyurtma(b: Buyurtma):\n    malumot = b.model_dump()\n    jami = b.narx * b.soni\n    <span class=\"k\">if</span> b.soliq <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        jami += jami * b.soliq / 100\n    malumot[<span class=\"s\">\"jami\"</span>] = jami\n    <span class=\"k\">return</span> malumot</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>soni: <span class=\"t\">int</span> = 1</code></td><td><code>soni</code> standart qiymatli: yuborilmasa 1 dona deb hisoblanadi.</td></tr><tr><td>11</td><td><code>soliq: <span class=\"t\">float</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span></code></td><td><code>soliq</code> foizda va ixtiyoriy: berilmasa soliq qo'shilmaydi.</td></tr><tr><td>16</td><td><code>malumot = b.model_dump()</code></td><td><code>model_dump()</code> — modeldagi barcha maydonlardan oddiy lug'at yasaydi. Unga yangi kalit qo'shish mumkin.</td></tr><tr><td>17</td><td><code>jami = b.narx * b.soni</code></td><td>Maydonlarga nuqta orqali murojaat: <code>b.narx</code>, <code>b.soni</code>. Ular allaqachon to'g'ri turda — <code>float</code> va <code>int</code>.</td></tr><tr><td>19</td><td><code>jami += jami * b.soliq / 100</code></td><td>Soliq faqat berilganda qo'shiladi: 10000 + 10000 × 12 / 100 = 11200.</td></tr><tr><td>20</td><td><code>malumot[<span class=\"s\">\"jami\"</span>] = jami</code></td><td>Hisoblangan qiymatni lug'atga qo'shib, uni javob sifatida qaytaramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /buyurtmalar\n  body: {\"nom\": \"Daftar\", \"narx\": 5000, \"soni\": 3}\n← 200\n{\"nom\": \"Daftar\", \"narx\": 5000.0, \"soni\": 3, \"soliq\": null, \"jami\": 15000.0}\n\n→ POST /buyurtmalar\n  body: {\"nom\": \"Ruchka\", \"narx\": 2000, \"soni\": 5, \"soliq\": 12}\n← 200\n{\"nom\": \"Ruchka\", \"narx\": 2000.0, \"soni\": 5, \"soliq\": 12.0, \"jami\": 11200.0}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Eski darsliklar va maqolalarda <code>b.dict()</code> ko'rinishini uchratasiz. Bu Pydantic v1 usuli; Pydantic v2 da u <b>eskirgan</b> (deprecated) — o'rniga <code>b.model_dump()</code> ishlatiladi. Xuddi shunday <code>b.json()</code> o'rniga <code>b.model_dump_json()</code>.</div>\n<p><code>model_dump()</code> ning foydali sozlamalari bor. Masalan, faqat mijoz haqiqatan yuborgan maydonlarni olish:</p>\n<pre><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    nom: <span class=\"t\">str</span>\n    soni: <span class=\"t\">int</span> = 1\n    soliq: <span class=\"t\">float</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\nb = Buyurtma(nom=<span class=\"s\">\"Daftar\"</span>, soliq=12)\n<span class=\"t\">print</span>(b.model_dump())\n<span class=\"t\">print</span>(b.model_dump(exclude_unset=<span class=\"k\">True</span>))\n<span class=\"t\">print</span>(b.model_dump(exclude_none=<span class=\"k\">True</span>))\n<span class=\"t\">print</span>(b.model_dump(include={<span class=\"s\">\"nom\"</span>}))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>b = Buyurtma(nom=<span class=\"s\">\"Daftar\"</span>, soliq=12)</code></td><td>Modelni FastAPI'siz ham yasash mumkin — kalit so'zli argumentlar bilan. <code>soni</code> berilmadi.</td></tr><tr><td>11</td><td><code><span class=\"t\">print</span>(b.model_dump())</code></td><td>Oddiy holat: barcha maydonlar, standart qiymatlar ham (<code>soni: 1</code>).</td></tr><tr><td>12</td><td><code><span class=\"t\">print</span>(b.model_dump(exclude_unset=<span class=\"k\">True</span>))</code></td><td><code>exclude_unset=True</code> — faqat aniq berilgan maydonlar. <code>soni</code> berilmagani uchun tushib qoldi; 29-mavzuda qisman yangilashda (PATCH) aynan shu kerak bo'ladi.</td></tr><tr><td>13</td><td><code><span class=\"t\">print</span>(b.model_dump(exclude_none=<span class=\"k\">True</span>))</code></td><td><code>exclude_none=True</code> — qiymati <code>None</code> bo'lgan maydonlarni tashlaydi. Bu yerda <code>None</code> yo'q, shuning uchun hammasi qoldi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(b.model_dump(include={<span class=\"s\">\"nom\"</span>}))</code></td><td><code>include</code> — faqat ko'rsatilgan maydonlar (to'plam ko'rinishida).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'nom': 'Daftar', 'soni': 1, 'soliq': 12.0}\n{'nom': 'Daftar', 'soliq': 12.0}\n{'nom': 'Daftar', 'soni': 1, 'soliq': 12.0}\n{'nom': 'Daftar'}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"6.3\"><div class=\"card\"><button class=\"b\" onclick=\"fl63()\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f63\"><div class=\"st\">1. Body'ni <b>JSON</b> sifatida o'qiydi</div><div class=\"st\">2. Tiplarni o'giradi</div><div class=\"st\">3. Tekshiradi (xato bo'lsa aniq xabar)</div><div class=\"st\">4. <code>item</code> parametriga beradi</div><div class=\"st\">5. JSON Schema yaratadi</div><div class=\"st\">6. Hujjatga qo'shadi</div></div></div>\n<div class=\"card\"><b>🧪 Simulyator:</b> <code>POST /items/</code> <small>(<code>create_item(item: Item)</code>)</small><input type=\"hidden\" id=\"b3e\" value=\"create\"><input type=\"hidden\" id=\"b3u\" value=\"/items/\">\n<textarea id=\"b3b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b3')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b3',0)\">to'liq</span><span onclick=\"bset('b3',1)\">minimal</span><span onclick=\"bset('b3',2)\">price yo'q</span><span onclick=\"bset('b3',3)\">price=\"abc\"</span><span onclick=\"bset('b3',4)\">name=123</span><span onclick=\"bset('b3',5)\">buzuq JSON</span></div>\n<pre id=\"b3o\" style=\"min-height:150px\"></pre></div></div>\n<div data-sim=\"6.4\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>POST /items/</code> <small>(narx + soliq hisoblanadi)</small><input type=\"hidden\" id=\"b4e\" value=\"use\"><input type=\"hidden\" id=\"b4u\" value=\"/items/\">\n<textarea id=\"b4b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b4')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b4',0)\">tax bilan</span><span onclick=\"bset('b4',1)\">tax'siz</span><span onclick=\"bset('b4',6)\">tax: null</span></div>\n<pre id=\"b4o\" style=\"min-height:150px\"></pre></div></div>\n<div data-sim=\"6.8\"><div class=\"card\"><b>🧪 Simulyator.</b> name <input id=\"sd_n\" value=\"Choynak\" oninput=\"sdA()\" style=\"width:90px\"> price <input id=\"sd_p\" type=\"number\" value=\"50\" oninput=\"sdA()\" style=\"width:70px\"> tax <input id=\"sd_t\" type=\"number\" placeholder=\"yo'q\" value=\"5\" oninput=\"sdA()\" style=\"width:70px\">\n<pre id=\"sd_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Model maydonlariga nuqta orqali murojaat qilinadi; ular allaqachon kerakli turda.</li><li><code>model_dump()</code> — lug'atga aylantirish; eski <code>.dict()</code> Pydantic v2 da eskirgan.</li><li><code>exclude_unset</code>, <code>exclude_none</code>, <code>include</code>, <code>exclude</code> — lug'atga nima tushishini boshqaradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Pydantic v2 da modelni lug'atga aylantiradigan metod nomi? (qavslarsiz)"
+  },
+  {
+   "q": "Faqat aniq berilgan maydonlarni olish uchun <code>model_dump</code> ga qaysi argument beriladi? (<code>...=True</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    a: <span class=\"t\">int</span> = 1\n    b: <span class=\"t\">int</span> = 2\n<span class=\"t\">print</span>(M(b=5).model_dump(exclude_unset=<span class=\"k\">True</span>))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>b.dict()</code> Pydantic v2 da?",
+   "options": [
+    "Xato beradi va ishlamaydi",
+    "Eskirgan, <code>model_dump()</code> ishlatiladi",
+    "Asosiy usul",
+    "Faqat FastAPI ichida ishlaydi"
+   ]
+  },
+  {
+   "q": "Model maydoniga qanday murojaat qilinadi?",
+   "options": [
+    "<code>b.get(\"narx\")</code>",
+    "<code>b.narx</code>",
+    "<code>b[\"narx\"]</code>",
+    "<code>narx(b)</code>"
+   ]
+  },
+  {
+   "q": "<code>exclude_none=True</code> nima qiladi?",
+   "options": [
+    "Qiymati None maydonlarni tashlaydi",
+    "Hammasini tashlaydi",
+    "Berilmagan maydonlarni tashlaydi",
+    "None'ni 0 ga almashtiradi"
+   ]
+  },
+  {
+   "q": "<code>soni: int = 1</code> va body'da <code>soni</code> yo'q — <code>b.soni</code>?",
+   "options": [
+    "422",
+    "None",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "q": "Funksiya lug'at qaytarsa, FastAPI uni?",
+   "options": [
+    "Matn sifatida yuboradi",
+    "Faylga yozadi",
+    "Rad etadi",
+    "JSON'ga aylantiradi"
+   ]
+  }
+ ]
+}

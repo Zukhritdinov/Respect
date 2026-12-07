@@ -1,0 +1,74 @@
+{
+ "id": "22.1",
+ "topic": 22,
+ "title": "Public, _protected va __private",
+ "html": "<p><b>Inkapsulyatsiya</b> — ma'lumotni va u bilan ishlash qoidalarini bitta joyda saqlash, ichki tafsilotlarni esa <b>yashirish</b>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Bankomat: siz tugmalarni bosasiz (ochiq), lekin ichidagi pul qutisiga qo'l tiqolmaysiz. Balans faqat <b>qoidalar orqali</b> o'zgaradi.</div>\n<p class=\"ex-title\">🧪 Muammo: hamma narsa ochiq</p>\n<pre><span class=\"k\">class</span> Hisob:\n    <span class=\"k\">def</span> __init__(self, balans):\n        self.balans = balans\n\n\nh = Hisob(100)\nh.balans = -999_999\n<span class=\"t\">print</span>(h.balans)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code>h.balans = -999_999</code></td><td>Hech qanday tekshiruvsiz manfiy balans. Bitta imlo xatosi — buzuq ma'lumot.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-999999</pre></details>\n<table><thead><tr><th>Yozilishi</th><th>Nomi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>balans</code></td><td>public</td><td>Hamma foydalanadi</td></tr><tr><td><code>_balans</code></td><td>protected</td><td>\"Ichki narsa, tegmang\" — <b>kelishuv</b>, Python to'smaydi</td></tr><tr><td><code>__balans</code></td><td>private</td><td>Nomi o'zgartiriladi: <code>_Klass__balans</code></td></tr></tbody></table>\n<pre><span class=\"k\">class</span> Hisob:\n    <span class=\"k\">def</span> __init__(self, balans):\n        self._balans = balans\n        self.__pin = <span class=\"s\">\"1234\"</span>\n\n    <span class=\"k\">def</span> yech(self, summa):\n        <span class=\"k\">if</span> <span class=\"k\">not</span> 0 &lt; summa &lt;= self._balans:\n            <span class=\"k\">return</span> <span class=\"k\">False</span>\n        self._balans -= summa\n        <span class=\"k\">return</span> <span class=\"k\">True</span>\n\n    <span class=\"k\">def</span> tekshir(self, pin):\n        <span class=\"k\">return</span> pin == self.__pin\n\n\nh = Hisob(100)\n<span class=\"t\">print</span>(h.yech(500), h.yech(30), h._balans, h.tekshir(<span class=\"s\">\"1234\"</span>))\n<span class=\"t\">print</span>([a <span class=\"k\">for</span> a <span class=\"k\">in</span> <span class=\"t\">vars</span>(h)])\n<span class=\"t\">print</span>(h._Hisob__pin)\n<span class=\"t\">print</span>(h.__pin)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"k\">def</span> yech(self, summa):</code></td><td>Balans faqat shu eshikdan o'zgaradi — qoida bir joyda.</td></tr><tr><td>17</td><td><code><span class=\"t\">print</span>(h.yech(500), h.yech(30), h._balans, h.tekshir(<span class=\"s\">\"1234\"</span>))</code></td><td><code>_balans</code> ni o'qisa bo'ladi: pastki chiziq — odamlar orasidagi kelishuv, qulf emas.</td></tr><tr><td>18</td><td><code><span class=\"t\">print</span>([a <span class=\"k\">for</span> a <span class=\"k\">in</span> <span class=\"t\">vars</span>(h)])</code></td><td><code>__pin</code> ichkarida <code>_Hisob__pin</code> bo'lib saqlangan (<b>name mangling</b>).</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(h._Hisob__pin)</code></td><td>Istasangiz, baribir topasiz. Demak bu <b>xavfsizlik emas</b>, adashishdan himoya.</td></tr><tr><td>20</td><td><code><span class=\"t\">print</span>(h.__pin)</code></td><td>Oddiy nom bilan esa topilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False True 70 True\n['_balans', '_Hisob__pin']\n1234\nTraceback (most recent call last):\n  ...\nAttributeError: 'Hisob' object has no attribute '__pin'</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>__nom</code> — parolni yashirish vositasi emas! Haqiqiy himoya: xeshlash, server tomonda saqlash, ruxsatlar.</div>\n<h2>__ aslida nima uchun?</h2>\n<p>Merosda nomlar <b>to'qnashmasligi</b> uchun: ota va bolada bir xil ichki nom bo'lsa, bir-birini buzmaydi:</p>\n<pre><span class=\"k\">class</span> Ota:\n    <span class=\"k\">def</span> __init__(self):\n        self.__holat = <span class=\"s\">\"ota\"</span>\n\n    <span class=\"k\">def</span> ota_holati(self):\n        <span class=\"k\">return</span> self.__holat\n\n\n<span class=\"k\">class</span> Bola(Ota):\n    <span class=\"k\">def</span> __init__(self):\n        <span class=\"t\">super</span>().__init__()\n        self.__holat = <span class=\"s\">\"bola\"</span>\n\n    <span class=\"k\">def</span> bola_holati(self):\n        <span class=\"k\">return</span> self.__holat\n\n\nb = Bola()\n<span class=\"t\">print</span>(b.ota_holati(), b.bola_holati(), <span class=\"t\">sorted</span>(<span class=\"t\">vars</span>(b)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>self.__holat = <span class=\"s\">\"bola\"</span></code></td><td>Bola otasining ichki <code>__holat</code> ini bilmasdan xuddi shu nomni ishlatdi.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(b.ota_holati(), b.bola_holati(), <span class=\"t\">sorted</span>(<span class=\"t\">vars</span>(b)))</code></td><td>Ikkalasi ham butun: <code>_Ota__holat</code> va <code>_Bola__holat</code> — alohida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ota bola ['_Bola__holat', '_Ota__holat']</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>nom</code> — ochiq, <code>_nom</code> — ichki (kelishuv), <code>__nom</code> — nomi o'zgaradi.</li><li>Python hech narsani qattiq to'smaydi; bu xavfsizlik emas.</li><li>O'zgarish metod orqali, tekshiruv bilan bo'lsin.</li><li><code>__</code> merosda nom to'qnashuvidan saqlaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>class A</code> ichidagi <code>__x</code> aslida qanday nom bilan saqlanadi?"
+  },
+  {
+   "q": "\"Ichki, tegmang\" kelishuvi necha pastki chiziq? (raqam)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __init__(self):\n        self.__x = 5\n    <span class=\"k\">def</span> oqi(self):\n        <span class=\"k\">return</span> self.__x\n<span class=\"t\">print</span>(A().oqi())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>_balans</code> ni tashqaridan o'qish?",
+   "options": [
+    "None",
+    "AttributeError",
+    "Mumkin, lekin kelishuvga zid",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "<code>h.__pin</code> (tashqaridan)?",
+   "options": [
+    "Ogohlantirish",
+    "Qiymat",
+    "None",
+    "AttributeError"
+   ]
+  },
+  {
+   "q": "<code>__pin</code> parolni himoya qiladimi?",
+   "options": [
+    "Shifrlaydi",
+    "Yo'q",
+    "Faqat Windows'da",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Inkapsulyatsiya maqsadi?",
+   "options": [
+    "Ma'lumot faqat qoidalar orqali o'zgarsin",
+    "Kod qisqarsin",
+    "Tezlik",
+    "Meros"
+   ]
+  },
+  {
+   "q": "<code>__</code> ning asl vazifasi?",
+   "options": [
+    "Merosda nom to'qnashmasin",
+    "Tezlik",
+    "Konstanta",
+    "Shifrlash"
+   ]
+  },
+  {
+   "q": "<code>__init__</code> private'mi?",
+   "options": [
+    "Yo'q, maxsus metod",
+    "Protected",
+    "Xato",
+    "Ha"
+   ]
+  }
+ ]
+}

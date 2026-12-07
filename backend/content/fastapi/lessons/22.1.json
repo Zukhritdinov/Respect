@@ -1,0 +1,74 @@
+{
+ "id": "22.1",
+ "topic": 22,
+ "title": "Form(): HTML formadan ma'lumot olish",
+ "html": "<p>Hozirgacha body doim JSON edi. Lekin oddiy HTML forma (<code>&lt;form method=\"post\"&gt;</code>) ma'lumotni JSON'da emas, boshqa formatda yuboradi: <code>login=aziz&amp;parol=maxfiy123</code> — query satriga o'xshash, faqat body ichida. Bu format <b><code>application/x-www-form-urlencoded</code></b> deyiladi.</p>\n<p>Bunday maydonlarni qabul qilish uchun <code>Form()</code> ishlatiladi. Oldin paketni o'rnatish kerak — FastAPI formani o'qish uchun undan foydalanadi:</p>\n<pre class=\"shell\">pip install python-multipart</pre>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n\napp = FastAPI()\n\n\n@app.post(<span class=\"s\">\"/kirish\"</span>)\n<span class=\"k\">def</span> kirish(login: Annotated[<span class=\"t\">str</span>, Form()], parol: Annotated[<span class=\"t\">str</span>, Form(min_length=8)]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"login\"</span>: login, <span class=\"s\">\"parol_uzunligi\"</span>: <span class=\"t\">len</span>(parol)}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form</code></td><td><code>Form</code> — FastAPI'dan import qilinadi, xuddi <code>Query</code>, <code>Body</code> kabi.</td></tr><tr><td>9</td><td><code><span class=\"k\">def</span> kirish(login: Annotated[<span class=\"t\">str</span>, Form()], parol: Annotated[<span class=\"t\">str</span>, Form(min_length=8)]):</code></td><td>Har bir forma maydoni — alohida parametr, <code>Form()</code> bilan belgilangan. <code>min_length</code> kabi qoidalar ham ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kirish\n  forma: login=aziz, parol=maxfiy123\n← 200\n{\"login\": \"aziz\", \"parol_uzunligi\": 9}\n\n→ POST /kirish\n  forma: login=aziz\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"parol\"], \"msg\": \"Field required\", \"input\": null}]}\n\n→ POST /kirish\n  body: {\"login\": \"aziz\", \"parol\": \"maxfiy123\"}\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"login\"], \"msg\": \"Field required\", \"input\": null}, {\"type\": \"missing\", \"loc\": [\"body\", \"parol\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Uchinchi so'rovga e'tibor bering: xuddi shu ma'lumot <b>JSON</b> bo'lib yuborilganda FastAPI uni topa olmadi — <code>login</code> ham, <code>parol</code> ham \"yo'q\". Forma endpoint'i faqat forma formatini o'qiydi. Xatoda <code>loc</code> baribir <code>body</code> — forma ham so'rov tanasida keladi.</p>\n<table><thead><tr><th></th><th>JSON body</th><th>Forma</th></tr></thead><tbody><tr><td>Content-Type</td><td><code>application/json</code></td><td><code>application/x-www-form-urlencoded</code> yoki <code>multipart/form-data</code></td></tr><tr><td>Ko'rinishi</td><td><code>{\"login\": \"aziz\"}</code></td><td><code>login=aziz&amp;parol=...</code></td></tr><tr><td>FastAPI'da</td><td>Pydantic modeli yoki <code>Body()</code></td><td><code>Form()</code></td></tr><tr><td>Kim yuboradi</td><td>JavaScript (fetch), mobil ilovalar</td><td>HTML forma, OAuth2 login (38-mavzu)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bitta endpoint'da <code>Form()</code> va JSON body'ni aralashtirib bo'lmaydi: so'rov tanasi yo JSON, yo forma bo'ladi, ikkalasi birdaniga emas. Bu FastAPI'ning emas, HTTP'ning cheklovi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"22.1\"><div class=\"card\"><b>🧪 Simulyator:</b> login formasi (<code>username: Form, password: Form</code>)\n<input id=\"f1u\" placeholder=\"username\" oninput=\"fm1()\" value=\"ali\"> <input id=\"f1p\" placeholder=\"password\" oninput=\"fm1()\" value=\"secret\">\n<div class=\"chips\"><span onclick=\"$('#f1u').value='';$('#f1p').value='x';fm1()\">username yo'q</span><span onclick=\"$('#f1u').value='ali';$('#f1p').value='';fm1()\">password bo'sh</span></div>\n<pre id=\"f1o\" style=\"min-height:110px\"></pre></div></div>\n<div data-sim=\"22.3\"><div class=\"card\"><b>🧪 Simulyator — xom so'rov.</b> Format: <select id=\"fj_t\" onchange=\"fjA()\"><option value=\"json\">JSON</option><option value=\"form\">Forma (urlencoded)</option><option value=\"multi\">multipart</option></select> username <input id=\"fj_u\" value=\"ali\" oninput=\"fjA()\" style=\"width:80px\"> password <input id=\"fj_p\" value=\"a&amp;b=1\" oninput=\"fjA()\" style=\"width:80px\">\n<pre id=\"fj_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>HTML forma ma'lumoti JSON emas — <code>application/x-www-form-urlencoded</code>.</li><li>Qabul qilish: <code>login: Annotated[str, Form()]</code>; <code>python-multipart</code> paketi kerak.</li><li>Forma endpoint'iga JSON yuborilsa — maydonlar topilmaydi (422).</li><li>Forma va JSON body bitta endpoint'da aralashmaydi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Forma maydonlarini o'qish uchun FastAPI vositasi?"
+  },
+  {
+   "q": "FastAPI formani o'qishi uchun o'rnatiladigan paket nomi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\napp = FastAPI()\n@app.post(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> f(a: Annotated[<span class=\"t\">int</span>, Form()], b: Annotated[<span class=\"t\">int</span>, Form()]): <span class=\"k\">return</span> a * b\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/x\"</span>, data={<span class=\"s\">\"a\"</span>: <span class=\"s\">\"6\"</span>, <span class=\"s\">\"b\"</span>: <span class=\"s\">\"7\"</span>}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Oddiy HTML forma ma'lumotni qanday formatda yuboradi?",
+   "options": [
+    "XML",
+    "text/plain",
+    "application/json",
+    "application/x-www-form-urlencoded"
+   ]
+  },
+  {
+   "q": "Forma endpoint'iga JSON yuborilsa?",
+   "options": [
+    "415",
+    "422 — maydonlar topilmaydi",
+    "Avtomatik o'giriladi",
+    "200"
+   ]
+  },
+  {
+   "q": "<code>Form()</code> ishlatish uchun qaysi paket kerak?",
+   "options": [
+    "requests",
+    "python-multipart",
+    "httpx",
+    "jinja2"
+   ]
+  },
+  {
+   "q": "Forma va JSON body'ni bitta endpoint'da aralashtirish mumkinmi?",
+   "options": [
+    "Faqat GET da",
+    "Faqat PUT da",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Forma maydoni xatosida <code>loc</code> birinchi elementi?",
+   "options": [
+    "body",
+    "query",
+    "header",
+    "form"
+   ]
+  },
+  {
+   "q": "OAuth2 login odatda qaysi formatda yuboriladi?",
+   "options": [
+    "Forma",
+    "Header",
+    "Query",
+    "JSON"
+   ]
+  }
+ ]
+}

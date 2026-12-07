@@ -1,0 +1,56 @@
+{
+ "id": "26.6",
+ "topic": 26,
+ "title": "Bandlar massiv sifatida",
+ "html": "<div class=\"theory\"><p><code>select.options</code> ni <code>for-of</code> bilan aylanish yoki <code>Array.from()</code> bilan massivga aylantirib, massiv metodlarini qo'llash mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Barcha matnlar</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>Bir<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"2\"</span> selected<span class=\"k\">&gt;</span>Ikki<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>Uch<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> select = document.querySelector(<span class=\"s\">'#select'</span>);\n<span class=\"k\">let</span> texts = Array.<span class=\"k\">from</span>(select.options).map(opt =&gt; opt.text);\nconsole.log(texts);   <span class=\"c\">// ['Bir', 'Ikki', 'Uch']</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;\\n  &lt;option value=\\&quot;1\\&quot;&gt;Bir&lt;/option&gt;\\n  &lt;option value=\\&quot;2\\&quot; selected&gt;Ikki&lt;/option&gt;\\n  &lt;option value=\\&quot;3\\&quot;&gt;Uch&lt;/option&gt;\\n&lt;/select&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let select = document.querySelector(&#x27;#select&#x27;);\\nlet texts = Array.from(select.options).map(opt =&gt; opt.text);\\nconsole.log(texts);   // [&#x27;Bir&#x27;, &#x27;Ikki&#x27;, &#x27;Uch&#x27;]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Har bir band matni oxiriga uning value qiymatini qavsda qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;select</span> <span class=\"t\">id</span>=<span class=\"s\">\"select\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"1\"</span><span class=\"k\">&gt;</span>Bir<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"2\"</span> selected<span class=\"k\">&gt;</span>Ikki<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;option</span> <span class=\"t\">value</span>=<span class=\"s\">\"3\"</span><span class=\"k\">&gt;</span>Uch<span class=\"k\">&lt;/option</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/select</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> opt <span class=\"k\">of</span> document.querySelector(<span class=\"s\">'#select'</span>).options) {\n  opt.text += <span class=\"s\">' ('</span> + opt.value + <span class=\"s\">')'</span>;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;select id=\\&quot;select\\&quot;&gt;\\n  &lt;option value=\\&quot;1\\&quot;&gt;Bir&lt;/option&gt;\\n  &lt;option value=\\&quot;2\\&quot; selected&gt;Ikki&lt;/option&gt;\\n  &lt;option value=\\&quot;3\\&quot;&gt;Uch&lt;/option&gt;\\n&lt;/select&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let opt of document.querySelector(&#x27;#select&#x27;).options) {\\n  opt.text += &#x27; (&#x27; + opt.value + &#x27;)&#x27;;\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "options ni massivga aylantirish?",
+   "options": [
+    "<code>[select.options]</code>",
+    "<code>Array.from(select.options)</code>",
+    "<code>select.options.toArray()</code>",
+    "<code>Array(select.options)</code>"
+   ]
+  },
+  {
+   "q": "Nega aylantirish kerak?",
+   "options": [
+    "Kerak emas",
+    "Tezlik uchun",
+    "map, filter kabi massiv metodlarini qo'llash uchun",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>Array.from(select.options).map(o =&gt; o.text)</code> (Bir, Ikki, Uch)?",
+   "options": [
+    "<code>['1', '2', '3']</code>",
+    "<code>['Bir', 'Ikki', 'Uch']</code>",
+    "3",
+    "Xato"
+   ]
+  },
+  {
+   "q": "options ni for-of bilan aylanish mumkinmi?",
+   "options": [
+    "Faqat while",
+    "Yo'q",
+    "Faqat Array.from dan keyin",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>[...select.options]</code> ham ishlaydimi?",
+   "options": [
+    "Xato",
+    "Ha",
+    "Faqat bitta element",
+    "Yo'q"
+   ]
+  }
+ ],
+ "source_n": 412
+}

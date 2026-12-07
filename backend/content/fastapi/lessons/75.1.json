@@ -1,0 +1,62 @@
+{
+ "id": "75.1",
+ "topic": 75,
+ "title": "with TestClient va fixture",
+ "html": "<p>50.2-darsda ko'rdik: <code>lifespan</code> faqat <code>with TestClient(app)</code> ichida ishlaydi. Agar endpoint'lar lifespan bergan resursga tayansa (<code>request.state</code>), lifespan'siz testlar server xatosi bilan yiqiladi. Har testda <code>with</code> yozmaslik uchun pytest <b>fixture</b> ishlatiladi: u <code>yield</code> dan oldin mijozni ochadi va testdan keyin yopadi (35-mavzudagi <code>yield</code> g'oyasi):</p>\n<p class=\"ex-title\">📄 ilova.py</p><pre class=\"\"><span class=\"k\">from</span> contextlib <span class=\"k\">import</span> asynccontextmanager\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n\nJURNAL = []\n\n\n@asynccontextmanager\n<span class=\"k\">async</span> <span class=\"k\">def</span> lifespan(app: FastAPI):\n    JURNAL.append(<span class=\"s\">\"ishga tushdi\"</span>)\n    <span class=\"k\">yield</span> {<span class=\"s\">\"kesh\"</span>: {<span class=\"s\">\"python\"</span>: 79, <span class=\"s\">\"fastapi\"</span>: 109}}\n    JURNAL.append(<span class=\"s\">\"to'xtadi\"</span>)\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(<span class=\"s\">\"/darslar/{kurs}\"</span>)\n<span class=\"k\">def</span> darslar(kurs: <span class=\"t\">str</span>, request: Request):\n    <span class=\"k\">return</span> {<span class=\"s\">\"kurs\"</span>: kurs, <span class=\"s\">\"soni\"</span>: request.state.kesh.get(kurs, 0)}</pre>\n<p class=\"ex-title\">📄 test_ilova.py</p><pre class=\"\"><span class=\"k\">import</span> pytest\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n<span class=\"k\">from</span> ilova <span class=\"k\">import</span> JURNAL, app\n\n\n@pytest.fixture\n<span class=\"k\">def</span> mijoz():\n    <span class=\"k\">with</span> TestClient(app) <span class=\"k\">as</span> m:\n        <span class=\"k\">yield</span> m\n\n\n<span class=\"k\">def</span> test_kesh_lifespandan(mijoz):\n    <span class=\"k\">assert</span> mijoz.get(<span class=\"s\">\"/darslar/fastapi\"</span>).json() == {<span class=\"s\">\"kurs\"</span>: <span class=\"s\">\"fastapi\"</span>, <span class=\"s\">\"soni\"</span>: 109}\n    <span class=\"k\">assert</span> JURNAL[-1] == <span class=\"s\">\"ishga tushdi\"</span>\n\n\n<span class=\"k\">def</span> test_lifespansiz_xato():\n    m = TestClient(app, raise_server_exceptions=<span class=\"k\">False</span>)\n    <span class=\"k\">assert</span> m.get(<span class=\"s\">\"/darslar/fastapi\"</span>).status_code == 500</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> test_ilova\n<span class=\"k\">from</span> ilova <span class=\"k\">import</span> JURNAL\n\nfixture = test_ilova.mijoz.__wrapped__()\nmijoz = <span class=\"t\">next</span>(fixture)\ntest_ilova.test_kesh_lifespandan(mijoz)\n<span class=\"t\">print</span>(<span class=\"s\">\"OK  test_kesh_lifespandan\"</span>)\n<span class=\"t\">next</span>(fixture, <span class=\"k\">None</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"jurnal:\"</span>, JURNAL)\n\ntest_ilova.test_lifespansiz_xato()\n<span class=\"t\">print</span>(<span class=\"s\">\"OK  test_lifespansiz_xato\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>fixture = test_ilova.mijoz.__wrapped__()</code></td><td>pytest fixture'ni o'zi chaqiradi; misolda uning asl generator funksiyasini (<code>__wrapped__</code>) qo'lda ishlatamiz.</td></tr><tr><td>5</td><td><code>mijoz = <span class=\"t\">next</span>(fixture)</code></td><td><code>next</code> — <code>yield</code> gacha bajariladi: <code>with TestClient(app)</code> ochiladi, lifespan ishga tushadi.</td></tr><tr><td>6</td><td><code>test_ilova.test_kesh_lifespandan(mijoz)</code></td><td>pytest testga fixture'ni nomi bo'yicha (<code>mijoz</code> parametri) beradi.</td></tr><tr><td>8</td><td><code><span class=\"t\">next</span>(fixture, <span class=\"k\">None</span>)</code></td><td>Test tugagach generator davom ettiriladi: <code>with</code> yopiladi va lifespan'ning to'xtash qismi ishlaydi.</td></tr><tr><td>11</td><td><code>test_ilova.test_lifespansiz_xato()</code></td><td>Lifespan'siz mijoz: <code>request.state.kesh</code> yo'q — 500. Bu test lifespan haqiqatan kerakligini hujjatlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK  test_kesh_lifespandan\njurnal: ['ishga tushdi', \"to'xtadi\"]\nOK  test_lifespansiz_xato</pre></details>\n<p><code>test_ilova.py</code> da fixture shunday yozilgan:</p>\n<pre class=\"shell\">@pytest.fixture\ndef mijoz():\n    with TestClient(app) as m:\n        yield m          # test shu yerda bajariladi\n\ndef test_kesh_lifespandan(mijoz):   # pytest fixture'ni nomi bo'yicha beradi\n    ...</pre>\n<div class=\"tip\"><b>📌 Eslatma:</b> Fixture'ni <code>conftest.py</code> fayliga qo'ysangiz, u papkadagi barcha test fayllarida importsiz ishlaydi. Bog'liqliklarni almashtirish (50.2, <code>dependency_overrides</code>) ham fixture'da qulay: <code>yield</code> dan oldin o'rnatiladi, keyin <code>app.dependency_overrides.clear()</code>.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"75.1\"><div class=\"card\"><b>🧪 Simulyator — with bor/yo'q.</b> <select id=\"te_m\" onchange=\"teA()\"><option value=\"with\">with TestClient(app) as client</option><option value=\"no\">client = TestClient(app)   (with'siz)</option></select>\n<pre id=\"te_o\" style=\"min-height:200px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Lifespan resurslariga tayangan endpoint'lar faqat <code>with TestClient(app)</code> ichida ishlaydi.</li><li>pytest fixture: <code>with TestClient(app) as m: yield m</code> — har test uchun ochish va yopish.</li><li>Fixture'lar <code>conftest.py</code> da umumiy bo'ladi.</li><li>Keyingi mavzu: asinxron testlar (<code>AsyncClient</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "pytest'da test uchun resurs tayyorlaydigan funksiya dekoratori? (<code>@pytest....</code>)"
+  },
+  {
+   "q": "Barcha test fayllari uchun umumiy fixture'lar yoziladigan fayl nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Fixture'dagi <code>yield</code> dan keyingi kod qachon?",
+   "options": [
+    "Testdan oldin",
+    "Har assert'da",
+    "Hech qachon",
+    "Test tugagandan keyin"
+   ]
+  },
+  {
+   "q": "Lifespan resursiga tayangan endpoint, with siz TestClient?",
+   "options": [
+    "Xato (500)",
+    "Ishlaydi",
+    "404",
+    "422"
+   ]
+  },
+  {
+   "q": "pytest fixture'ni testga qanday beradi?",
+   "options": [
+    "Header orqali",
+    "Import orqali",
+    "Parametr nomi bo'yicha",
+    "Global o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "conftest.py foydasi?",
+   "options": [
+    "Konfiguratsiya YAML",
+    "Majburiy",
+    "Tezlik",
+    "Fixture'lar importsiz hamma testlarda"
+   ]
+  },
+  {
+   "q": "dependency_overrides tozalash fixture'da qayerda?",
+   "options": [
+    "Kerak emas",
+    "yield dan keyin",
+    "Test ichida",
+    "yield dan oldin"
+   ]
+  }
+ ]
+}

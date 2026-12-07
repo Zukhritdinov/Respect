@@ -1,0 +1,56 @@
+{
+ "id": "31.14",
+ "topic": 31,
+ "title": "Elementlar guruhini tahrirlash",
+ "html": "<div class=\"theory\"><p>Tahrirlash funksiyasini bitta elementga emas, bir nechta elementga ulash uchun uni <code>this</code> orqali umumiy qilamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Har bir li tahrirlanadi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>bir<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>ikki<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>uch<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> edit() {\n  <span class=\"k\">let</span> li = <span class=\"k\">this</span>;\n  <span class=\"k\">let</span> input = document.createElement(<span class=\"s\">'input'</span>);\n  input.value = li.textContent;\n  li.textContent = <span class=\"s\">''</span>;\n  li.appendChild(input);\n  input.focus();\n  li.removeEventListener(<span class=\"s\">'click'</span>, edit);\n  input.addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {\n    li.textContent = <span class=\"k\">this</span>.value;\n    li.addEventListener(<span class=\"s\">'click'</span>, edit);\n  });\n}\n<span class=\"k\">for</span> (<span class=\"k\">let</span> li <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'li'</span>)) li.addEventListener(<span class=\"s\">'click'</span>, edit);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;&lt;li&gt;bir&lt;/li&gt;&lt;li&gt;ikki&lt;/li&gt;&lt;li&gt;uch&lt;/li&gt;&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function edit() {\\n  let li = this;\\n  let input = document.createElement(&#x27;input&#x27;);\\n  input.value = li.textContent;\\n  li.textContent = &#x27;&#x27;;\\n  li.appendChild(input);\\n  input.focus();\\n  li.removeEventListener(&#x27;click&#x27;, edit);\\n  input.addEventListener(&#x27;blur&#x27;, function() {\\n    li.textContent = this.value;\\n    li.addEventListener(&#x27;click&#x27;, edit);\\n  });\\n}\\nfor (let li of document.querySelectorAll(&#x27;li&#x27;)) li.addEventListener(&#x27;click&#x27;, edit);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Jadval katakchalarini xuddi shunday tahrirlanadigan qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>1<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>2<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>3<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>4<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; <span class=\"t\">min-width</span>: 40px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> edit() {\n  <span class=\"k\">let</span> td = <span class=\"k\">this</span>;\n  <span class=\"k\">let</span> input = document.createElement(<span class=\"s\">'input'</span>);\n  input.size = <span class=\"n\">4</span>;\n  input.value = td.textContent;\n  td.textContent = <span class=\"s\">''</span>;\n  td.appendChild(input);\n  input.focus();\n  td.removeEventListener(<span class=\"s\">'click'</span>, edit);\n  input.addEventListener(<span class=\"s\">'blur'</span>, <span class=\"k\">function</span>() {\n    td.textContent = <span class=\"k\">this</span>.value;\n    td.addEventListener(<span class=\"s\">'click'</span>, edit);\n  });\n}\n<span class=\"k\">for</span> (<span class=\"k\">let</span> td <span class=\"k\">of</span> document.querySelectorAll(<span class=\"s\">'td'</span>)) td.addEventListener(<span class=\"s\">'click'</span>, edit);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 3px 8px; min-width: 40px; }&quot;, &quot;js&quot;: &quot;function edit() {\\n  let td = this;\\n  let input = document.createElement(&#x27;input&#x27;);\\n  input.size = 4;\\n  input.value = td.textContent;\\n  td.textContent = &#x27;&#x27;;\\n  td.appendChild(input);\\n  input.focus();\\n  td.removeEventListener(&#x27;click&#x27;, edit);\\n  input.addEventListener(&#x27;blur&#x27;, function() {\\n    td.textContent = this.value;\\n    td.addEventListener(&#x27;click&#x27;, edit);\\n  });\\n}\\nfor (let td of document.querySelectorAll(&#x27;td&#x27;)) td.addEventListener(&#x27;click&#x27;, edit);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Tahrirlash funksiyasini ko'p elementga ulash uchun?",
+   "options": [
+    "Funksiya ichida this ishlatish",
+    "Iloji yo'q",
+    "Har biriga alohida funksiya",
+    "Global o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "<code>let li = this;</code> nimaga?",
+   "options": [
+    "Xato",
+    "this ni o'chirish",
+    "Ichki ishlovchilarda li ni ishlatish uchun",
+    "Majburiy sintaksis"
+   ]
+  },
+  {
+   "q": "removeEventListener ishlashi uchun?",
+   "options": [
+    "Strelkali bo'lishi kerak",
+    "Hech narsa kerak emas",
+    "Nomli funksiya (edit) bo'lishi kerak",
+    "Anonim funksiya yetarli"
+   ]
+  },
+  {
+   "q": "Saqlagandan keyin edit qayta ulanmasa?",
+   "options": [
+    "Hammasi ishlaydi",
+    "Sahifa qotadi",
+    "Xato",
+    "Element ikkinchi marta tahrirlanmaydi"
+   ]
+  },
+  {
+   "q": "Bitta edit funksiyasi bilan 10 ta li?",
+   "options": [
+    "Hammasi alohida tahrirlanadi",
+    "Faqat birinchisi",
+    "Hech biri",
+    "Faqat oxirgisi"
+   ]
+  }
+ ],
+ "source_n": 479
+}

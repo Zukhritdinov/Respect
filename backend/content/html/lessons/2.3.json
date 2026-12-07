@@ -1,0 +1,56 @@
+{
+ "id": "2.3",
+ "topic": 2,
+ "title": "Ro'yxatlar: ul, ol va dl",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Tartibsiz, tartibli va ta'riflar ro'yxatini yaratish, ol atributlari (start, reversed, type) va ichma-ich ro'yxatlardan foydalanish.</p>\n<div class=\"theory\"><p>Ro'yxatlar hamma joyda: menyu, xarid ro'yxati, ko'rsatma qadamlari, lug'at. HTML da uch xil ro'yxat bor.</p>\n<h2>ul — tartibsiz ro'yxat</h2>\n<p>Tartib muhim bo'lmaganda (xaridlar, xususiyatlar). Har band — <code>&lt;li&gt;</code> (list item). Brauzer boshiga nuqta qo'yadi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li&gt;Non&lt;/li&gt;\\n  &lt;li&gt;Sut&lt;/li&gt;\\n  &lt;li&gt;Olma&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 150, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>ol — tartibli ro'yxat</h2>\n<p>Tartib muhim bo'lganda (qadamlar, reyting). Brauzer raqamlarni o'zi qo'yadi — bandni o'chirsangiz yoki qo'shsangiz, raqamlar avtomatik yangilanadi.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ol&gt;\\n  &lt;li&gt;Suvni qaynating&lt;/li&gt;\\n  &lt;li&gt;Choyni soling&lt;/li&gt;\\n  &lt;li&gt;5 daqiqa damlang&lt;/li&gt;\\n&lt;/ol&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 150, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p><code>ol</code> atributlari:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Atribut</th><th>Vazifasi</th><th>Misol</th></tr></thead><tbody><tr><td><code>start</code></td><td>qaysi raqamdan boshlash</td><td><code>start=\"5\"</code></td></tr><tr><td><code>reversed</code></td><td>teskari sanash</td><td>3, 2, 1</td></tr><tr><td><code>type</code></td><td>belgi turi</td><td><code>1</code>, <code>a</code>, <code>A</code>, <code>i</code>, <code>I</code></td></tr></tbody></table></div></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ol start=\\&quot;3\\&quot;&gt;\\n  &lt;li&gt;uchinchi&lt;/li&gt;\\n  &lt;li&gt;to&#x27;rtinchi&lt;/li&gt;\\n&lt;/ol&gt;\\n&lt;ol type=\\&quot;A\\&quot; reversed&gt;\\n  &lt;li&gt;C dan boshlanadi&lt;/li&gt;\\n  &lt;li&gt;keyin B&lt;/li&gt;\\n  &lt;li&gt;oxiri A&lt;/li&gt;\\n&lt;/ol&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><div class=\"callout callout-warn\"><div class=\"callout-title\">li dan boshqa narsa yo'q</div><p><code>&lt;ul&gt;</code> va <code>&lt;ol&gt;</code> ning bevosita ichida faqat <code>&lt;li&gt;</code> bo'ladi. Matn, sarlavha yoki rasm <code>&lt;li&gt;</code> <strong>ichiga</strong> yoziladi.</p></div>\n<h2>Ichma-ich ro'yxat</h2>\n<p>Ro'yxat ichida ro'yxat — ichki ro'yxat <strong><code>&lt;li&gt;</code> ichiga</strong> yoziladi:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li&gt;Frontend\\n    &lt;ul&gt;\\n      &lt;li&gt;HTML&lt;/li&gt;\\n      &lt;li&gt;CSS&lt;/li&gt;\\n    &lt;/ul&gt;\\n  &lt;/li&gt;\\n  &lt;li&gt;Backend\\n    &lt;ul&gt;\\n      &lt;li&gt;Python&lt;/li&gt;\\n    &lt;/ul&gt;\\n  &lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>dl — ta'riflar ro'yxati</h2>\n<p>Atama va uning izohi juftligi uchun (lug'at, savol-javob): <code>&lt;dl&gt;</code> ichida <code>&lt;dt&gt;</code> — atama, <code>&lt;dd&gt;</code> — izoh.</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;dl&gt;\\n  &lt;dt&gt;HTML&lt;/dt&gt;\\n  &lt;dd&gt;Sahifa tuzilmasini belgilash tili.&lt;/dd&gt;\\n  &lt;dt&gt;CSS&lt;/dt&gt;\\n  &lt;dd&gt;Sahifa ko&#x27;rinishini belgilash tili.&lt;/dd&gt;\\n&lt;/dl&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Xarid ro&#x27;yxati</p><div class=\"task-q\"><p>Matnni tartibsiz ro'yxatga aylantiring: <code>&lt;ul&gt;</code> ichida 4 ta <code>&lt;li&gt;</code>.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;Guruch\\nSabzi\\nPiyoz\\nGo&#x27;sht&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;ul &gt; li&quot;, &quot;@soni&quot;, &quot;4&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;ul&gt;\\n  &lt;li&gt;Guruch&lt;/li&gt;\\n  &lt;li&gt;Sabzi&lt;/li&gt;\\n  &lt;li&gt;Piyoz&lt;/li&gt;\\n  &lt;li&gt;Go&#x27;sht&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Reyting</p><div class=\"task-q\"><p>Tartibli ro'yxat 10 dan boshlansin (<code>start</code>) va teskari sanalsin (<code>reversed</code>).</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ol&gt;\\n  &lt;li&gt;O&#x27;ninchi o&#x27;rin&lt;/li&gt;\\n  &lt;li&gt;To&#x27;qqizinchi o&#x27;rin&lt;/li&gt;\\n  &lt;li&gt;Sakkizinchi o&#x27;rin&lt;/li&gt;\\n&lt;/ol&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;ol&quot;, &quot;@attr:start&quot;, &quot;=10&quot;], [&quot;ol&quot;, &quot;@attr:reversed&quot;, &quot;!yo&#x27;q&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;ol start=\\&quot;10\\&quot; reversed&gt;\\n  &lt;li&gt;O&#x27;ninchi o&#x27;rin&lt;/li&gt;\\n  &lt;li&gt;To&#x27;qqizinchi o&#x27;rin&lt;/li&gt;\\n  &lt;li&gt;Sakkizinchi o&#x27;rin&lt;/li&gt;\\n&lt;/ol&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Kurs dasturi</p><div class=\"task-q\"><p>Kurs dasturini ichma-ich ro'yxat bilan yozamiz.</p><ol class=\"steps\"><li><p>Tartibli ro'yxat (<code>&lt;ol&gt;</code>) yarating, unda 3 ta modul: <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>.</p></li><li><p>\"HTML\" bandi ichiga tartibsiz ro'yxat (<code>&lt;ul&gt;</code>) qo'shing: <strong>Teglar</strong>, <strong>Formalar</strong>.</p></li><li><p>Ro'yxat ostiga ta'riflar ro'yxati (<code>&lt;dl&gt;</code>) yozing: bitta <code>&lt;dt&gt;</code> va bitta <code>&lt;dd&gt;</code>.</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;h2&gt;Kurs dasturi&lt;/h2&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;ol &gt; li&quot;, &quot;@soni&quot;, &quot;3&quot;]], [[&quot;ol &gt; li ul &gt; li&quot;, &quot;@soni&quot;, &quot;2&quot;]], [[&quot;dl dt&quot;, &quot;@bor&quot;, &quot;ha&quot;], [&quot;dl dd&quot;, &quot;@bor&quot;, &quot;ha&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h2&gt;Kurs dasturi&lt;/h2&gt;\\n&lt;ol&gt;\\n  &lt;li&gt;HTML\\n    &lt;ul&gt;\\n      &lt;li&gt;Teglar&lt;/li&gt;\\n      &lt;li&gt;Formalar&lt;/li&gt;\\n    &lt;/ul&gt;\\n  &lt;/li&gt;\\n  &lt;li&gt;CSS&lt;/li&gt;\\n  &lt;li&gt;JavaScript&lt;/li&gt;\\n&lt;/ol&gt;\\n&lt;dl&gt;\\n  &lt;dt&gt;Modul&lt;/dt&gt;\\n  &lt;dd&gt;Kursning katta bo&#x27;limi.&lt;/dd&gt;\\n&lt;/dl&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Lists\" target=\"_blank\" rel=\"noopener\">Lists</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/ul\" target=\"_blank\" rel=\"noopener\">ul</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/ol\" target=\"_blank\" rel=\"noopener\">ol</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/dl\" target=\"_blank\" rel=\"noopener\">dl</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Tartib muhim bo'lgan ro'yxat uchun qaysi element?</p>",
+   "options": [
+    "<code>&lt;ul&gt;</code>",
+    "<code>&lt;li&gt;</code> yolg'iz",
+    "<code>&lt;ol&gt;</code>",
+    "<code>&lt;dl&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Ro'yxat bandi qaysi element bilan yoziladi?</p>",
+   "options": [
+    "<code>&lt;li&gt;</code>",
+    "<code>&lt;p&gt;</code>",
+    "<code>&lt;item&gt;</code>",
+    "<code>&lt;dt&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Ichki ro'yxat qayerga yoziladi?</p>",
+   "options": [
+    "<code>&lt;head&gt;</code> ga",
+    "<code>&lt;ul&gt;</code> dan keyin",
+    "Ota <code>&lt;li&gt;</code> ning ichiga",
+    "Ikki <code>&lt;li&gt;</code> orasiga, <code>&lt;li&gt;</code> dan tashqarida"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;ol start=\"5\"&gt;</code> birinchi band raqami?</p>",
+   "options": [
+    "0",
+    "1",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "q": "<p><code>&lt;dt&gt;</code> va <code>&lt;dd&gt;</code> qaysi ro'yxatda ishlatiladi?</p>",
+   "options": [
+    "<code>&lt;dl&gt;</code>",
+    "<code>&lt;table&gt;</code>",
+    "<code>&lt;ol&gt;</code>",
+    "<code>&lt;ul&gt;</code>"
+   ]
+  }
+ ],
+ "source": "05-royxatlar"
+}

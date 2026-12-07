@@ -1,0 +1,56 @@
+{
+ "id": "2.11",
+ "topic": 2,
+ "title": "delete operatori",
+ "html": "<div class=\"theory\"><p><code>delete arr[i]</code> elementni o'chiradi, lekin uning o'rnida <b>bo'sh joy</b> qoladi va <code>length</code> o'zgarmaydi. Shuning uchun massivlarda bu usul kam ishlatiladi (to'g'ri usullar keyin o'tiladi).</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. delete teshik qoldiradi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>];\ndelete arr[<span class=\"n\">1</span>];\nconsole.log(arr[<span class=\"n\">1</span>]);      <span class=\"c\">// undefined</span>\nconsole.log(arr.length);  <span class=\"c\">// 3 — uzunlik o'zgarmadi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;];\\ndelete arr[1];\\nconsole.log(arr[1]);      // undefined\\nconsole.log(arr.length);  // 3 — uzunlik o&#x27;zgarmadi&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>delete arr[1]</code> nima qiladi?",
+   "options": [
+    "Massivni o'chiradi",
+    "Elementni o'chirib, qolganlarini suradi",
+    "Elementni o'chiradi, lekin o'rnida bo'sh joy qoladi",
+    "Xato beradi"
+   ]
+  },
+  {
+   "q": "<code>let arr = ['a', 'b', 'c']; delete arr[1];</code> dan keyin arr.length?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "2"
+   ]
+  },
+  {
+   "q": "Yuqoridagi koddan keyin arr[1]?",
+   "options": [
+    "null",
+    "'c'",
+    "undefined",
+    "'b'"
+   ]
+  },
+  {
+   "q": "Nega massivlarda delete kam ishlatiladi?",
+   "options": [
+    "U faqat obyektlarda bor",
+    "U xato beradi",
+    "U juda sekin",
+    "Bo'sh joy qoladi va length o'zgarmaydi"
+   ]
+  },
+  {
+   "q": "delete dan keyin massiv qanday bo'lib qoladi?",
+   "options": [
+    "Saralangan",
+    "Siyrak",
+    "Teskari",
+    "Bo'sh"
+   ]
+  }
+ ],
+ "source_n": 77
+}

@@ -1,0 +1,56 @@
+{
+ "id": "23.3",
+ "topic": 23,
+ "title": "Barcha ota-onalarni qidirish",
+ "html": "<div class=\"theory\"><p><code>parentElement</code> ni siklda qo'llab, elementning barcha ajdodlarini <code>html</code> gacha aylanib chiqish mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Ajdodlar zanjiri</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"a\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;section</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"c\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;span</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>span<span class=\"k\">&lt;/span</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/section</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> parent = elem.parentElement;\n<span class=\"k\">while</span> (parent) {\n  console.log(parent.tagName);    <span class=\"c\">// P, SECTION, DIV, BODY, HTML</span>\n  parent = parent.parentElement;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;a\\&quot;&gt;&lt;section id=\\&quot;b\\&quot;&gt;&lt;p id=\\&quot;c\\&quot;&gt;&lt;span id=\\&quot;elem\\&quot;&gt;span&lt;/span&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet parent = elem.parentElement;\\nwhile (parent) {\\n  console.log(parent.tagName);    // P, SECTION, DIV, BODY, HTML\\n  parent = parent.parentElement;\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Elementning nechta ajdodi borligini hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>!<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> p = document.querySelector(<span class=\"s\">'#elem'</span>).parentElement;\n<span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">while</span> (p) {\n  count++;\n  p = p.parentElement;\n}\nconsole.log(count);   <span class=\"c\">// li, ul, div, body, html = 5</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;b id=\\&quot;elem\\&quot;&gt;!&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let p = document.querySelector(&#x27;#elem&#x27;).parentElement;\\nlet count = 0;\\nwhile (p) {\\n  count++;\\n  p = p.parentElement;\\n}\\nconsole.log(count);   // li, ul, div, body, html = 5&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Barcha ajdodlarni aylanish usuli?",
+   "options": [
+    "children sikli",
+    "querySelectorAll",
+    "parentElement ni siklda qo'llash",
+    "closest('*') bir marta"
+   ]
+  },
+  {
+   "q": "Ajdodlar zanjiri qayerda tugaydi?",
+   "options": [
+    "html elementida (keyin null)",
+    "div da",
+    "body da",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<code>while (parent) { ...; parent = parent.parentElement; }</code> qachon to'xtaydi?",
+   "options": [
+    "parent null bo'lganda",
+    "10 marta aylangach",
+    "body da",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "p → section → div → body → html bo'lsa, p dan boshlab nechta ajdod?",
+   "options": [
+    "3",
+    "1",
+    "5",
+    "4"
+   ]
+  },
+  {
+   "q": "<code>document.documentElement.parentElement</code>?",
+   "options": [
+    "Xato",
+    "body",
+    "<code>null</code>",
+    "document"
+   ]
+  }
+ ],
+ "source_n": 387
+}

@@ -1,0 +1,74 @@
+{
+ "id": "29.1",
+ "topic": 29,
+ "title": "collections: Counter, defaultdict, deque",
+ "html": "<p><code>collections</code> — kundalik masalalar uchun tayyor, tez to'plamlar.</p>\n<h2>Counter — sanovchi</h2>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> Counter\n\nc = Counter(<span class=\"s\">\"banan mangal\"</span>)\n<span class=\"t\">print</span>(c[<span class=\"s\">\"a\"</span>], c[<span class=\"s\">\"yoq\"</span>], c.most_common(2))\nsavdo = Counter({<span class=\"s\">\"non\"</span>: 10, <span class=\"s\">\"sut\"</span>: 3})\nsavdo.update([<span class=\"s\">\"non\"</span>, <span class=\"s\">\"non\"</span>, <span class=\"s\">\"choy\"</span>])\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(savdo), savdo.total())\nombor = Counter(non=5, sut=3)\n<span class=\"t\">print</span>(ombor - Counter(non=2, sut=3), Counter(<span class=\"s\">\"olma\"</span>) &amp; Counter(<span class=\"s\">\"mola\"</span>) == Counter(<span class=\"s\">\"olma\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>c = Counter(<span class=\"s\">\"banan mangal\"</span>)</code></td><td>Istalgan ketma-ketlikni sanaydi (11.3 dagi sikl o'rniga).</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(c[<span class=\"s\">\"a\"</span>], c[<span class=\"s\">\"yoq\"</span>], c.most_common(2))</code></td><td>Yo'q kalit — xato emas, 0. <code>most_common(2)</code> — eng ko'p uchragan 2 tasi.</td></tr><tr><td>6</td><td><code>savdo.update([<span class=\"s\">\"non\"</span>, <span class=\"s\">\"non\"</span>, <span class=\"s\">\"choy\"</span>])</code></td><td><code>update</code> sonlarni <b>qo'shadi</b>, almashtirmaydi.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(ombor - Counter(non=2, sut=3), Counter(<span class=\"s\">\"olma\"</span>) &amp; Counter(<span class=\"s\">\"mola\"</span>) == Counter(<span class=\"s\">\"olma\"</span>))</code></td><td>Ayirish (manfiylar tashlanadi) va kesishma: bu yerda ikki so'z bir xil harflardan iborat (anagramma).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 0 [('a', 4), ('n', 3)]\n{'non': 12, 'sut': 3, 'choy': 1} 16\nCounter({'non': 3}) True</pre></details>\n<h2>defaultdict — o'zi to'ldiradi</h2>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> defaultdict\n\nguruh = defaultdict(<span class=\"t\">list</span>)\n<span class=\"k\">for</span> ism, sinf <span class=\"k\">in</span> [(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"9A\"</span>), (<span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"9B\"</span>), (<span class=\"s\">\"Bek\"</span>, <span class=\"s\">\"9A\"</span>)]:\n    guruh[sinf].append(ism)\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(guruh))\nsoni = defaultdict(<span class=\"t\">int</span>)\n<span class=\"k\">for</span> harf <span class=\"k\">in</span> <span class=\"s\">\"aab\"</span>:\n    soni[harf] += 1\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(soni), <span class=\"s\">\"z\"</span> <span class=\"k\">in</span> soni, soni[<span class=\"s\">\"z\"</span>], <span class=\"s\">\"z\"</span> <span class=\"k\">in</span> soni)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>guruh = defaultdict(<span class=\"t\">list</span>)</code></td><td>Yo'q kalit so'ralsa, <code>list()</code> — bo'sh ro'yxat yaratiladi. <code>setdefault</code> kerak emas.</td></tr><tr><td>7</td><td><code>soni = defaultdict(<span class=\"t\">int</span>)</code></td><td>Yo'q kalitga <code>int()</code> qiymati, ya'ni 0 beriladi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(<span class=\"t\">dict</span>(soni), <span class=\"s\">\"z\"</span> <span class=\"k\">in</span> soni, soni[<span class=\"s\">\"z\"</span>], <span class=\"s\">\"z\"</span> <span class=\"k\">in</span> soni)</code></td><td>Diqqat: shunchaki <b>o'qish</b> ham kalit qo'shib qo'ydi! Tekshirish uchun <code>in</code> yoki <code>get</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'9A': ['Ali', 'Bek'], '9B': ['Lola']}\n{'a': 2, 'b': 1} False 0 True</pre></details>\n<h2>deque — ikki tomonli navbat</h2>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> ChainMap, deque\n\nnavbat = deque([<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Lola\"</span>])\nnavbat.append(<span class=\"s\">\"Bek\"</span>)\nnavbat.appendleft(<span class=\"s\">\"VIP\"</span>)\n<span class=\"t\">print</span>(navbat.popleft(), navbat.pop(), <span class=\"t\">list</span>(navbat))\noxirgi = deque(maxlen=3)\n<span class=\"k\">for</span> x <span class=\"k\">in</span> <span class=\"t\">range</span>(6):\n    oxirgi.append(x)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(oxirgi))\nnavbat.extend(<span class=\"s\">\"xyz\"</span>)\nnavbat.rotate(1)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(navbat))\n<span class=\"t\">print</span>(ChainMap({<span class=\"s\">\"til\"</span>: <span class=\"s\">\"en\"</span>}, {<span class=\"s\">\"til\"</span>: <span class=\"s\">\"uz\"</span>, <span class=\"s\">\"tema\"</span>: <span class=\"s\">\"oq\"</span>})[<span class=\"s\">\"til\"</span>])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"t\">print</span>(navbat.popleft(), navbat.pop(), <span class=\"t\">list</span>(navbat))</code></td><td>Boshidan olish ham tez. Ro'yxatda <code>pop(0)</code> sekin edi (8.4).</td></tr><tr><td>7</td><td><code>oxirgi = deque(maxlen=3)</code></td><td><code>maxlen</code> — faqat oxirgi 3 tasini saqlaydi: \"oxirgi amallar\" tarixi.</td></tr><tr><td>12</td><td><code>navbat.rotate(1)</code></td><td>Aylantirish: oxirgisi boshiga o'tdi.</td></tr><tr><td>14</td><td><code><span class=\"t\">print</span>(ChainMap({<span class=\"s\">\"til\"</span>: <span class=\"s\">\"en\"</span>}, {<span class=\"s\">\"til\"</span>: <span class=\"s\">\"uz\"</span>, <span class=\"s\">\"tema\"</span>: <span class=\"s\">\"oq\"</span>})[<span class=\"s\">\"til\"</span>])</code></td><td>Bir nechta lug'at ustma-ust: avval birinchisidan qidiradi (sozlamalar uchun).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">VIP Bek ['Ali', 'Lola']\n[3, 4, 5]\n['z', 'Ali', 'Lola', 'x', 'y']\nen</pre></details>\n<h2>heapq va bisect — tartib</h2>\n<pre><span class=\"k\">import</span> heapq\n<span class=\"k\">from</span> bisect <span class=\"k\">import</span> bisect, insort\n\nvazifalar = []\n<span class=\"k\">for</span> muhimlik, nom <span class=\"k\">in</span> [(3, <span class=\"s\">\"dam\"</span>), (1, <span class=\"s\">\"imtihon\"</span>), (2, <span class=\"s\">\"dars\"</span>)]:\n    heapq.heappush(vazifalar, (muhimlik, nom))\n<span class=\"t\">print</span>(heapq.heappop(vazifalar), heapq.nlargest(2, [5, 1, 9, 7]))\nballar = [40, 60, 90]\ninsort(ballar, 75)\n<span class=\"t\">print</span>(ballar, <span class=\"s\">\"FDCBA\"</span>[bisect([60, 70, 80, 90], 75)])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>heapq.heappush(vazifalar, (muhimlik, nom))</code></td><td>Uyum: eng kichigi doim boshida — <b>muhimlik</b> navbati.</td></tr><tr><td>9</td><td><code>insort(ballar, 75)</code></td><td>Saralangan ro'yxatga tartibni buzmay qo'shish.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>(ballar, <span class=\"s\">\"FDCBA\"</span>[bisect([60, 70, 80, 90], 75)])</code></td><td>Ball qaysi oraliqda? <code>bisect</code> o'rnini beradi — <code>if</code> zanjirisiz baho.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">(1, 'imtihon') [9, 7]\n[40, 60, 75, 90] C</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>Counter</code> — sanash, <code>most_common</code>.</li><li><code>defaultdict(list)</code> — guruhlash; o'qish ham kalit qo'shadi.</li><li><code>deque</code> — tez navbat, <code>maxlen</code>; <code>heapq</code> — muhimlik navbati.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> collections <span class=\"k\">import</span> Counter\n<span class=\"t\">print</span>(Counter(<span class=\"s\">\"aab\"</span>)[<span class=\"s\">\"a\"</span>])</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> collections <span class=\"k\">import</span> deque\nd = deque([1, 2], maxlen=2)\nd.append(3)\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(d))</pre>"
+  },
+  {
+   "q": "Yo'q kalitga bo'sh ro'yxat beradigan lug'at: <code>defaultdict(____)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Counter()[\"yoq\"]</code>?",
+   "options": [
+    "KeyError",
+    "1",
+    "0",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>defaultdict(int)[\"x\"]</code> ni o'qish?",
+   "options": [
+    "KeyError",
+    "Faqat 0 beradi",
+    "Kalitni qo'shadi",
+    "None"
+   ]
+  },
+  {
+   "q": "Boshidan tez olish uchun?",
+   "options": [
+    "list",
+    "deque",
+    "tuple",
+    "str"
+   ]
+  },
+  {
+   "q": "<code>most_common(3)</code>?",
+   "options": [
+    "Birinchi 3 ta",
+    "Eng ko'p 3 ta",
+    "3-element",
+    "Eng kam 3 ta"
+   ]
+  },
+  {
+   "q": "Muhimlik navbati uchun?",
+   "options": [
+    "deque",
+    "set",
+    "Counter",
+    "heapq"
+   ]
+  },
+  {
+   "q": "<code>deque(maxlen=5)</code> to'lganda?",
+   "options": [
+    "Qo'shilmaydi",
+    "Eski tomondan o'chadi",
+    "Xato",
+    "Kengayadi"
+   ]
+  }
+ ]
+}

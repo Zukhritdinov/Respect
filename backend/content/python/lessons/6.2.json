@@ -1,0 +1,83 @@
+{
+ "id": "6.2",
+ "topic": 6,
+ "title": "elif va murakkab shartlar",
+ "html": "<p>Variantlar ikkitadan ko'p bo'lsa, <code>elif</code> (\"else if\" — \"aks holda, agar\") ishlatiladi. Python shartlarni <b>yuqoridan pastga</b> tekshiradi va <b>birinchi</b> rost chiqqan shartning blokini bajaradi — qolganlariga umuman qaramaydi.</p>\n<p class=\"ex-title\">🧪 Baho qo'yish</p>\n<pre>ball = 78\n<span class=\"k\">if</span> ball &gt;= 86:\n    baho = 5\n<span class=\"k\">elif</span> ball &gt;= 71:\n    baho = 4\n<span class=\"k\">elif</span> ball &gt;= 56:\n    baho = 3\n<span class=\"k\">else</span>:\n    baho = 2\n<span class=\"t\">print</span>(<span class=\"s\">\"Baho:\"</span>, baho)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> ball &gt;= 86:</code></td><td>78 ≥ 86? Yo'q — keyingi shartga o'tamiz.</td></tr><tr><td>4</td><td><code><span class=\"k\">elif</span> ball &gt;= 71:</code></td><td>78 ≥ 71? Ha! Shu blok bajariladi.</td></tr><tr><td>5</td><td><code>baho = 4</code></td><td>Shu shart rost chiqqani uchun <code>baho</code> 4 ga teng bo'ldi.</td></tr><tr><td>6</td><td><code><span class=\"k\">elif</span> ball &gt;= 56:</code></td><td>Oldingi shart bajarilgani uchun bu shart <b>tekshirilmaydi ham</b>: zanjirda faqat bitta blok ishlaydi.</td></tr><tr><td>8</td><td><code><span class=\"k\">else</span>:</code></td><td><code>else</code> — yuqoridagilarning hech biri rost bo'lmaganda. Bu safar u ham o'tkazib yuboriladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Baho: 4</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Shartlar <b>tartibi</b> muhim! Agar <code>ball &gt;= 56</code> birinchi tursa, 95 ball ham 3 baho olardi — chunki birinchi rost shart g'olib bo'ladi.</div>\n<p class=\"ex-title\">🧪 Noto'g'ri tartib</p>\n<pre>ball = 95\n<span class=\"k\">if</span> ball &gt;= 56:\n    <span class=\"t\">print</span>(<span class=\"s\">\"3\"</span>)\n<span class=\"k\">elif</span> ball &gt;= 86:\n    <span class=\"t\">print</span>(<span class=\"s\">\"5\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> ball &gt;= 56:</code></td><td>95 ≥ 56 — rost, birinchi shart g'olib bo'ldi va zanjir shu yerda tugadi.</td></tr><tr><td>4</td><td><code><span class=\"k\">elif</span> ball &gt;= 86:</code></td><td>Bu shart ham rost edi, lekin unga navbat kelmadi. Qoida: kattaroq chegaralardan kichigiga qarab yozing.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3</pre></details>\n<h2>and / or bilan shartlar</h2>\n<pre>yosh = 15\nboy = 145\n<span class=\"k\">if</span> yosh &gt;= 12 <span class=\"k\">and</span> boy &gt;= 140:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Attraksionga kirish mumkin\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Kechirasiz, mumkin emas\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">if</span> yosh &gt;= 12 <span class=\"k\">and</span> boy &gt;= 140:</code></td><td>Ikkala talab ham bajarilishi kerak — shuning uchun <code>and</code> (3.2-dars). 15 ≥ 12 va 145 ≥ 140 — ikkalasi rost.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Attraksionga kirish mumkin</pre></details>\n<pre>kun = <span class=\"s\">\"shanba\"</span>\n<span class=\"k\">if</span> kun == <span class=\"s\">\"shanba\"</span> <span class=\"k\">or</span> kun == <span class=\"s\">\"yakshanba\"</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Dam olish kuni\"</span>)\n<span class=\"k\">if</span> kun <span class=\"k\">in</span> (<span class=\"s\">\"shanba\"</span>, <span class=\"s\">\"yakshanba\"</span>):\n    <span class=\"t\">print</span>(<span class=\"s\">\"Xuddi shu, qisqaroq\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> kun == <span class=\"s\">\"shanba\"</span> <span class=\"k\">or</span> kun == <span class=\"s\">\"yakshanba\"</span>:</code></td><td>Ikki variantdan biri bo'lsa yetarli — <code>or</code>.</td></tr><tr><td>4</td><td><code><span class=\"k\">if</span> kun <span class=\"k\">in</span> (<span class=\"s\">\"shanba\"</span>, <span class=\"s\">\"yakshanba\"</span>):</code></td><td>Bir nechta qiymatdan biri ekanini tekshirishning qisqa usuli: <code>in</code> va qavs ichidagi variantlar ro'yxati. Variantlar ko'p bo'lsa, ayniqsa qulay.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Dam olish kuni\nXuddi shu, qisqaroq</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>if kun == \"shanba\" or \"yakshanba\":</code> — XATO mantiq! Python buni <code>(kun == \"shanba\") or \"yakshanba\"</code> deb o'qiydi, <code>\"yakshanba\"</code> esa bo'sh bo'lmagan matn — doim rost. Natijada shart <b>har doim</b> bajariladi. Har bir solishtirishni to'liq yozing yoki <code>in</code> ishlating.</div>\n<h2>Ichma-ich shartlar</h2>\n<pre>login = <span class=\"s\">\"admin\"</span>\nparol = <span class=\"s\">\"12345\"</span>\n<span class=\"k\">if</span> login == <span class=\"s\">\"admin\"</span>:\n    <span class=\"k\">if</span> parol == <span class=\"s\">\"12345\"</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Xush kelibsiz!\"</span>)\n    <span class=\"k\">else</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Parol noto'g'ri\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Bunday foydalanuvchi yo'q\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">if</span> login == <span class=\"s\">\"admin\"</span>:</code></td><td>Tashqi shart: avval login tekshiriladi.</td></tr><tr><td>4</td><td><code><span class=\"k\">if</span> parol == <span class=\"s\">\"12345\"</span>:</code></td><td>Ichki shart tashqi blok ichida — 4 ta bo'sh joy bilan. U faqat login to'g'ri bo'lganda tekshiriladi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Xush kelibsiz!\"</span>)</code></td><td>Ikki daraja ichkarida — 8 ta bo'sh joy.</td></tr><tr><td>6</td><td><code><span class=\"k\">else</span>:</code></td><td>Bu <code>else</code> ichki <code>if</code> ga tegishli — chunki u bilan bir xil surilgan.</td></tr><tr><td>8</td><td><code><span class=\"k\">else</span>:</code></td><td>Bu <code>else</code> esa tashqi <code>if</code> ga tegishli. Qaysi <code>else</code> qaysi <code>if</code> niki ekanini faqat surilish belgilaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Xush kelibsiz!</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> 3–4 darajadan chuqur ichma-ich shartlar o'qishni qiyinlashtiradi. Ko'pincha ularni <code>and</code> yoki <code>elif</code> bilan tekislash mumkin.</div>\n<h2>Ko'p variantli tanlov uchun lug'at</h2>\n<p>Agar har bir variant shunchaki bitta qiymatga mos kelsa, uzun <code>if</code>/<code>elif</code> zanjiri o'rniga <b>lug'at</b> (11-mavzu) ishlatish qulay. Hozircha bu usulni tanib qo'ying:</p>\n<pre>oy = 3\nnomlar = {1: <span class=\"s\">\"yanvar\"</span>, 2: <span class=\"s\">\"fevral\"</span>, 3: <span class=\"s\">\"mart\"</span>}\n<span class=\"t\">print</span>(nomlar.get(oy, <span class=\"s\">\"noma'lum oy\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>nomlar = {1: <span class=\"s\">\"yanvar\"</span>, 2: <span class=\"s\">\"fevral\"</span>, 3: <span class=\"s\">\"mart\"</span>}</code></td><td>Lug'at — \"kalit: qiymat\" juftliklari: har bir oy raqamiga uning nomi mos keladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(nomlar.get(oy, <span class=\"s\">\"noma'lum oy\"</span>))</code></td><td><code>get</code> kalit bo'yicha qiymatni topadi; topilmasa — ikkinchi argumentni qaytaradi. Bu bir qator 4 ta <code>if</code>/<code>elif</code>/<code>else</code> o'rnini bosdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mart</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>elif</code> — qo'shimcha shart; birinchi rost shartning bloki bajariladi, qolganlari tekshirilmaydi.</li><li>Shartlar tartibi natijani o'zgartiradi — kattasidan kichigiga yozing.</li><li>Bir nechta qiymat: <code>x in (\"a\", \"b\")</code>; <code>x == \"a\" or \"b\"</code> — xato mantiq, har doim rost.</li><li>Ichma-ich <code>if</code> — har daraja yana 4 ta bo'sh joy; <code>else</code> qaysi <code>if</code> niki ekanini surilish belgilaydi.</li><li>Oddiy \"qiymat → natija\" tanlovida lug'at qulay muqobil.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">t = 25\n<span class=\"k\">if</span> t &gt; 30:\n    <span class=\"t\">print</span>(<span class=\"s\">\"issiq\"</span>)\n<span class=\"k\">elif</span> t &gt; 15:\n    <span class=\"t\">print</span>(<span class=\"s\">\"iliq\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"sovuq\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">x = 0\n<span class=\"k\">if</span> x &gt; 0:\n    <span class=\"t\">print</span>(<span class=\"s\">\"musbat\"</span>)\n<span class=\"k\">elif</span> x &lt; 0:\n    <span class=\"t\">print</span>(<span class=\"s\">\"manfiy\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"nol\"</span>)</pre>"
+  },
+  {
+   "q": "<code>else if</code> ning Python'dagi qisqa yozuvi qanday?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>ball = 90</code> bo'lsa, baho kodida (86 → 5, 71 → 4, ...) nima chiqadi?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "2"
+   ]
+  },
+  {
+   "q": "Bir nechta <code>elif</code> rost bo'lsa nima bo'ladi?",
+   "options": [
+    "Oxirgisi bajariladi",
+    "Xato beradi",
+    "Hammasi bajariladi",
+    "Faqat birinchi rost shartning bloki bajariladi"
+   ]
+  },
+  {
+   "q": "<code>kun == \"shanba\" or \"yakshanba\"</code> sharti qachon rost?",
+   "options": [
+    "Har doim",
+    "Faqat shanba kuni",
+    "Hech qachon",
+    "Faqat yakshanba"
+   ]
+  },
+  {
+   "q": "Bir nechta qiymatdan biri ekanini tekshirishning qisqa usuli?",
+   "options": [
+    "<code>x in (\"a\", \"b\", \"c\")</code>",
+    "<code>x = (\"a\", \"b\")</code>",
+    "<code>x.find(\"a\", \"b\")</code>",
+    "<code>x == \"a\", \"b\", \"c\"</code>"
+   ]
+  },
+  {
+   "q": "<code>else</code> bloki qachon bajariladi?",
+   "options": [
+    "Faqat <code>elif</code> bo'lmasa",
+    "Birinchi shart rost bo'lsa",
+    "Har doim",
+    "Undan oldingi barcha shartlar yolg'on bo'lsa"
+   ]
+  },
+  {
+   "q": "Ichma-ich <code>if</code> da qaysi <code>else</code> qaysi <code>if</code> ga tegishli ekanini nima belgilaydi?",
+   "options": [
+    "Yozilish tartibi",
+    "Surilish (bo'sh joy) darajasi",
+    "Izohlar",
+    "Qavslar"
+   ]
+  },
+  {
+   "q": "<code>yosh &gt;= 12 and boy &gt;= 140</code> — yosh 15, bo'y 130. Natija?",
+   "options": [
+    "True",
+    "None",
+    "Xato",
+    "False"
+   ]
+  }
+ ]
+}

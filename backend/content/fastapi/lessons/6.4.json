@@ -1,0 +1,65 @@
+{
+ "id": "6.4",
+ "topic": 6,
+ "title": "Body xatolarini o'qish va mavzu xulosasi",
+ "html": "<p>Body bilan ishlaganda mijoz xato qilishi mumkin bo'lgan joylar ko'p: maydonni unutish, noto'g'ri tur, umuman JSON yubormaslik. Har biriga FastAPI 422 qaytaradi, lekin <code>type</code> va <code>loc</code> har xil — ularni o'qishni o'rgansangiz, xatoni bir qarashda topasiz.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n@app.post(<span class=\"s\">\"/mahsulotlar\"</span>)\n<span class=\"k\">def</span> yarat(mahsulot: Mahsulot):\n    <span class=\"k\">return</span> mahsulot</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>nom: <span class=\"t\">str</span></code></td><td>Ikkala maydon ham majburiy — shuning uchun birinchi so'rovda <code>narx</code> yo'qligi xato.</td></tr><tr><td>13</td><td><code><span class=\"k\">def</span> yarat(mahsulot: Mahsulot):</code></td><td>Funksiya to'rt so'rovning hech birida chaqirilmaydi: hamma xato undan oldin ushlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /mahsulotlar\n  body: {\"nom\": \"Olma\"}\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Field required\", \"input\": {\"nom\": \"Olma\"}}]}\n\n→ POST /mahsulotlar\n  body: {\"nom\": \"Olma\", \"narx\": \"arzon\"}\n← 422\n{\"detail\": [{\"type\": \"float_parsing\", \"loc\": [\"body\", \"narx\"], \"msg\": \"Input should be a valid number, unable to parse string as a number\", \"input\": \"arzon\"}]}\n\n→ POST /mahsulotlar\n  body (JSON emas): salom\n← 422\n{\"detail\": [{\"type\": \"model_attributes_type\", \"loc\": [\"body\"], \"msg\": \"Input should be a valid dictionary or object to extract fields from\", \"input\": \"salom\"}]}\n\n→ POST /mahsulotlar\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"body\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<table><thead><tr><th>So'rov</th><th><code>type</code></th><th><code>loc</code></th><th>Ma'nosi</th></tr></thead><tbody><tr><td><code>narx</code> yo'q</td><td><code>missing</code></td><td><code>[\"body\", \"narx\"]</code></td><td>Majburiy maydon yuborilmagan; <code>input</code> — kelgan butun obyekt</td></tr><tr><td><code>narx: \"arzon\"</code></td><td><code>float_parsing</code></td><td><code>[\"body\", \"narx\"]</code></td><td>Maydon bor, lekin songa o'girib bo'lmadi</td></tr><tr><td>Oddiy matn</td><td><code>model_attributes_type</code></td><td><code>[\"body\"]</code></td><td>Body JSON obyekt emas — maydon ajratib bo'lmaydi</td></tr><tr><td>Body umuman yo'q</td><td><code>missing</code></td><td><code>[\"body\"]</code></td><td>Butun body majburiy, lekin kelmadi</td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>loc</code> da ikki element bo'lsa (<code>[\"body\", \"narx\"]</code>), muammo aniq bir maydonda. Bitta element bo'lsa (<code>[\"body\"]</code>), muammo butun body'da — odatda frontend JSON o'rniga boshqa narsa yuborgan yoki <code>Content-Type: application/json</code> sarlavhasini qo'ymagan.</div>\n<p>Bir nechta maydonda xato bo'lsa, FastAPI ularni <b>bittada</b> qaytaradi — <code>detail</code> ro'yxatida har bir xato alohida element. Mijoz birinchisini tuzatib, keyingisini kutib o'tirmaydi.</p>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Body qolipi</td><td><code>class Mahsulot(BaseModel): nom: str; narx: float</code></td></tr><tr><td>Ixtiyoriy maydon</td><td><code>tavsif: str | None = None</code></td></tr><tr><td>Body'ni qabul qilish</td><td><code>def f(m: Mahsulot)</code></td></tr><tr><td>Lug'atga aylantirish</td><td><code>m.model_dump()</code> (eski <code>.dict()</code> emas)</td></tr><tr><td>Path + body + query</td><td><code>def f(id: int, m: Mahsulot, q: str | None = None)</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"6.7\"><div class=\"card\"><b>🧪 Simulyator — body variantini tanlang.</b> <select id=\"bd_v\" onchange=\"bdA()\"><option value=\"0\">to'g'ri</option><option value=\"1\">price yo'q</option><option value=\"2\">price = \"abc\"</option><option value=\"3\">name = null</option><option value=\"4\">JSON sintaksis xato (ortiqcha vergul)</option><option value=\"5\">bo'sh body</option><option value=\"6\">ortiqcha maydon (color)</option></select>\n<pre id=\"bd_o\" style=\"min-height:260px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Body xatolari ham 422; <code>type</code> — nima bo'ldi, <code>loc</code> — qayerda.</li><li><code>[\"body\", maydon]</code> — bitta maydonda muammo; <code>[\"body\"]</code> — butun body'da.</li><li>Bir nechta xato bitta javobda, <code>detail</code> ro'yxatida qaytadi.</li><li>Keyingi mavzularda maydonlarga chegaralar (<code>Field</code>), ichma-ich modellar va misol ma'lumotlar qo'shamiz.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Majburiy body maydoni yuborilmasa, xato turi (<code>type</code>) nima?"
+  },
+  {
+   "q": "Body JSON obyekt emas (oddiy matn) bo'lsa, <code>loc</code> nechta elementdan iborat bo'ladi? (son bilan)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    a: <span class=\"t\">int</span>\n    b: <span class=\"t\">int</span>\napp = FastAPI()\n@app.post(<span class=\"s\">\"/m\"</span>)\n<span class=\"k\">def</span> f(m: M): <span class=\"k\">return</span> m\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(TestClient(app).post(<span class=\"s\">\"/m\"</span>, json={}).json()[<span class=\"s\">\"detail\"</span>]))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>loc: [\"body\", \"narx\"]</code>, <code>type: float_parsing</code> — muammo?",
+   "options": [
+    "<code>narx</code> yuborilmagan",
+    "Server xatosi",
+    "<code>narx</code> maydoni songa o'girilmadi",
+    "Body yo'q"
+   ]
+  },
+  {
+   "q": "<code>loc: [\"body\"]</code> (bitta element) odatda nimani bildiradi?",
+   "options": [
+    "Bitta maydon xato",
+    "Butun body'da muammo (JSON emas yoki yo'q)",
+    "Query xato",
+    "Path xato"
+   ]
+  },
+  {
+   "q": "Ikki maydon xato bo'lsa, javobda nechta xato qaytadi?",
+   "options": [
+    "Hech biri, faqat 500",
+    "Ikkalasi bitta javobda",
+    "Faqat birinchisi",
+    "Faqat oxirgisi"
+   ]
+  },
+  {
+   "q": "Body xatosida funksiya chaqiriladimi?",
+   "options": [
+    "Yarmigacha",
+    "Ha",
+    "Faqat GET da",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Frontend JSON yuborsa-yu <code>loc: [\"body\"]</code> xatosi chiqsa, nimani tekshirish kerak?",
+   "options": [
+    "Brauzer keshini",
+    "<code>Content-Type: application/json</code> sarlavhasi va JSON formati",
+    "Python versiyasini",
+    "Server portini"
+   ]
+  }
+ ]
+}

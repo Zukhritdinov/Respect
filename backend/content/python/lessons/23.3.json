@@ -1,0 +1,74 @@
+{
+ "id": "23.3",
+ "topic": 23,
+ "title": "Python'da \"method overloading\"",
+ "html": "<p>Java va C++ da bir xil nomli, turli parametrli bir nechta metod yozsa bo'ladi (<b>overloading</b>). Python'da esa oxirgisi oldingilarini <b>bosib ketadi</b>:</p>\n<p class=\"ex-title\">🧪 Oxirgisi qoladi</p>\n<pre><span class=\"k\">class</span> Hisob:\n    <span class=\"k\">def</span> qosh(self, a, b):\n        <span class=\"k\">return</span> a + b\n\n    <span class=\"k\">def</span> qosh(self, a, b, c):\n        <span class=\"k\">return</span> a + b + c\n\n\n<span class=\"t\">print</span>(Hisob().qosh(1, 2, 3))\n<span class=\"t\">print</span>(Hisob().qosh(1, 2))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">def</span> qosh(self, a, b, c):</code></td><td>Ikkinchi <code>def</code> xuddi shu nomga yangi funksiyani bog'ladi. Birinchisi yo'qoldi — <code>x = 1</code>, keyin <code>x = 2</code> kabi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">6\nTraceback (most recent call last):\n  ...\nTypeError: Hisob.qosh() missing 1 required positional argument: 'c'</pre></details>\n<h2>1 va 2-usul: standart qiymat va *args</h2>\n<pre><span class=\"k\">class</span> Hisob:\n    <span class=\"k\">def</span> yuza(self, a, b=<span class=\"k\">None</span>):\n        <span class=\"k\">return</span> a * a <span class=\"k\">if</span> b <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> a * b\n\n    <span class=\"k\">def</span> yigindi(self, *sonlar):\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(sonlar)\n\n\nh = Hisob()\n<span class=\"t\">print</span>(h.yuza(4), h.yuza(4, 5), h.yigindi(1, 2), h.yigindi(1, 2, 3, 4))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">def</span> yuza(self, a, b=<span class=\"k\">None</span>):</code></td><td>Bitta argument — kvadrat, ikkita — to'rtburchak.</td></tr><tr><td>5</td><td><code><span class=\"k\">def</span> yigindi(self, *sonlar):</code></td><td>Istalgan sondagi argument (13.3).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">16 20 3 10</pre></details>\n<h2>3-usul: turga qarab — singledispatch</h2>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> singledispatch\n\n\n@singledispatch\n<span class=\"k\">def</span> korsat(x):\n    <span class=\"k\">return</span> <span class=\"s\">f\"noma'lum: {x!r}\"</span>\n\n\n@korsat.register\n<span class=\"k\">def</span> _(x: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> <span class=\"s\">f\"butun son {x}\"</span>\n\n\n@korsat.register(<span class=\"t\">list</span>)\n<span class=\"k\">def</span> _(x):\n    <span class=\"k\">return</span> <span class=\"s\">f\"{len(x)} ta element: \"</span> + <span class=\"s\">\", \"</span>.join(korsat(e) <span class=\"k\">for</span> e <span class=\"k\">in</span> x)\n\n\n@korsat.register\n<span class=\"k\">def</span> _(x: <span class=\"t\">bool</span>):\n    <span class=\"k\">return</span> <span class=\"s\">\"ha\"</span> <span class=\"k\">if</span> x <span class=\"k\">else</span> <span class=\"s\">\"yo'q\"</span>\n\n\n<span class=\"t\">print</span>(korsat(5), <span class=\"s\">\"|\"</span>, korsat(<span class=\"k\">True</span>), <span class=\"s\">\"|\"</span>, korsat(3.5))\n<span class=\"t\">print</span>(korsat([1, <span class=\"k\">False</span>]))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>@singledispatch</code></td><td>Asosiy variant: boshqa hech biri mos kelmasa.</td></tr><tr><td>9</td><td><code>@korsat.register</code></td><td>Birinchi argumentning <b>turiga</b> qarab tanlanadi; tur izohidan o'qiydi. Nomi muhim emas — <code>_</code>.</td></tr><tr><td>14</td><td><code>@korsat.register(<span class=\"t\">list</span>)</code></td><td>Tur izohisiz — qavsda ko'rsatiladi.</td></tr><tr><td>19</td><td><code>@korsat.register</code></td><td>Eng aniq tur yutadi: <code>True</code> ham <code>int</code>, lekin <code>bool</code> aniqroq.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">butun son 5 | ha | noma'lum: 3.5\n2 ta element: butun son 1, yo'q</pre></details>\n<p>To'rtinchi usul — <code>match</code> bilan tuzilmaga qarab tanlash: uni 6.3 va 11.3-darslarda ko'rdik.</p>\n<table><thead><tr><th>Vaziyat</th><th>Usul</th></tr></thead><tbody><tr><td>Argumentlar soni har xil</td><td>Standart qiymat, <code>*args</code></td></tr><tr><td>Argument turi har xil</td><td><code>singledispatch</code> yoki <code>match</code></td></tr><tr><td>Obyekt turi har xil</td><td>Polimorfizm (23.1) — eng yaxshisi</td></tr><tr><td>Yaratish usullari har xil</td><td><code>@classmethod</code> (25.1)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Python'da klassik overloading yo'q — oxirgi <code>def</code> qoladi.</li><li>O'rniga: standart qiymat, <code>*args</code>, <code>singledispatch</code>, <code>match</code>.</li><li>Ko'pincha eng to'g'risi — polimorfizm.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(): <span class=\"k\">return</span> 1\n<span class=\"k\">def</span> f(): <span class=\"k\">return</span> 2\n<span class=\"t\">print</span>(f())</pre>"
+  },
+  {
+   "q": "Turga qarab funksiya tanlaydigan dekorator (<code>functools</code>)?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(a, b=<span class=\"k\">None</span>):\n    <span class=\"k\">return</span> a <span class=\"k\">if</span> b <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> a + b\n<span class=\"t\">print</span>(f(1), f(1, 2))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bir klassda ikki bir xil nomli metod?",
+   "options": [
+    "Birinchisi qoladi",
+    "Oxirgisi qoladi",
+    "Ikkalasi ishlaydi",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "Argumentlar soni har xil bo'lsa?",
+   "options": [
+    "global",
+    "*args yoki standart qiymat",
+    "Ikki def",
+    "Ikki klass"
+   ]
+  },
+  {
+   "q": "<code>singledispatch</code> nimaga qaraydi?",
+   "options": [
+    "Nomiga",
+    "Argumentlar soniga",
+    "Birinchi argument turiga",
+    "Natijaga"
+   ]
+  },
+  {
+   "q": "Mos tur topilmasa?",
+   "options": [
+    "Oxirgisi",
+    "TypeError",
+    "None",
+    "Asosiy variant ishlaydi"
+   ]
+  },
+  {
+   "q": "<code>True</code> uchun <code>int</code> va <code>bool</code> variantlari bo'lsa?",
+   "options": [
+    "Xato",
+    "Ikkalasi",
+    "bool",
+    "int"
+   ]
+  },
+  {
+   "q": "Overriding va overloading farqi?",
+   "options": [
+    "Farqi yo'q",
+    "Overloading — meros",
+    "Overriding — merosda qayta yozish",
+    "Ikkalasi Python'da yo'q"
+   ]
+  }
+ ]
+}

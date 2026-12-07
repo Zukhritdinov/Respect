@@ -1,0 +1,56 @@
+{
+ "id": "33.8",
+ "topic": 33,
+ "title": "O'zgaruvchi va funksiyalarni eksport qilish",
+ "html": "<div class=\"theory\"><p>Moduldan tashqariga ba'zi narsalarni chiqarish (eksport) uchun ularni <code>window</code> ga yozish mumkin: <code>window.func = func;</code>. Qolganlari yashirin qoladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. window orqali eksport</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">;(<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> secret = <span class=\"s\">'yashirin'</span>;\n  <span class=\"k\">function</span> hello() {\n    <span class=\"k\">return</span> <span class=\"s\">'salom'</span>;\n  }\n  window.hello = hello;      <span class=\"c\">// faqat shu tashqariga chiqadi</span>\n})();\nconsole.log(hello());              <span class=\"c\">// 'salom'</span>\nconsole.log(<span class=\"k\">typeof</span> secret);        <span class=\"c\">// 'undefined'</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;;(function() {\\n  let secret = &#x27;yashirin&#x27;;\\n  function hello() {\\n    return &#x27;salom&#x27;;\\n  }\\n  window.hello = hello;      // faqat shu tashqariga chiqadi\\n})();\\nconsole.log(hello());              // &#x27;salom&#x27;\\nconsole.log(typeof secret);        // &#x27;undefined&#x27;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Moduldan bitta o'zgaruvchi va ikkita funksiyani tashqariga eksport qiling.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\">;(<span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> str1 = <span class=\"s\">'modul o\\'zgaruvchisi 1'</span>;\n  <span class=\"k\">let</span> str2 = <span class=\"s\">'modul o\\'zgaruvchisi 2'</span>;\n  <span class=\"k\">function</span> func1() { <span class=\"k\">return</span> <span class=\"s\">'func1'</span>; }\n  <span class=\"k\">function</span> func2() { <span class=\"k\">return</span> <span class=\"s\">'func2'</span>; }\n  <span class=\"k\">function</span> func3() { <span class=\"k\">return</span> <span class=\"s\">'func3'</span>; }\n\n  window.str1 = str1;\n  window.func1 = func1;\n  window.func2 = func2;\n})();\nconsole.log(str1, func1(), func2());</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;;(function() {\\n  let str1 = &#x27;modul o\\\\&#x27;zgaruvchisi 1&#x27;;\\n  let str2 = &#x27;modul o\\\\&#x27;zgaruvchisi 2&#x27;;\\n  function func1() { return &#x27;func1&#x27;; }\\n  function func2() { return &#x27;func2&#x27;; }\\n  function func3() { return &#x27;func3&#x27;; }\\n\\n  window.str1 = str1;\\n  window.func1 = func1;\\n  window.func2 = func2;\\n})();\\nconsole.log(str1, func1(), func2());&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Moduldan tashqariga chiqarish (eksport) oddiy usuli?",
+   "options": [
+    "<code>export</code> IIFE ichida",
+    "<code>return</code> IIFE dan har doim",
+    "Iloji yo'q",
+    "<code>window.func = func</code>"
+   ]
+  },
+  {
+   "q": "Eksport qilinmagan secret tashqarida?",
+   "options": [
+    "Xato",
+    "Ko'rinadi",
+    "<code>typeof secret === 'undefined'</code>",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>window.hello = hello</code> dan keyin <code>hello()</code> chaqirish mumkinmi?",
+   "options": [
+    "Faqat modul ichida",
+    "Faqat window.hello()",
+    "Yo'q",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Nima eksport qilinishini kim belgilaydi?",
+   "options": [
+    "Modul muallifi",
+    "Foydalanuvchi",
+    "Avtomatik hammasi",
+    "Brauzer"
+   ]
+  },
+  {
+   "q": "Eksport qilingan funksiya secret ga kira oladimi?",
+   "options": [
+    "Xato",
+    "Yo'q",
+    "Faqat global bo'lsa",
+    "Ha, yopilma orqali"
+   ]
+  }
+ ],
+ "source_n": 503
+}

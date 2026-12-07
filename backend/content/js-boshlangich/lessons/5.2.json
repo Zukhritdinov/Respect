@@ -1,0 +1,56 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "for-of sikli",
+ "html": "<div class=\"theory\"><p><code>for (let elem of arr) { ... }</code> massiv (yoki satr) elementlarini <b>birma-bir</b> aylanib chiqadi. Har iteratsiyada <code>elem</code> ga navbatdagi element yoziladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Massiv elementlari</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {   <span class=\"c\">// elem: 'a', keyin 'b', keyin 'c'</span>\n  console.log(elem);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;];\\nfor (let elem of arr) {   // elem: &#x27;a&#x27;, keyin &#x27;b&#x27;, keyin &#x27;c&#x27;\\n  console.log(elem);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>['a', 'b', 'c', 'd', 'e']</code> massivi elementlarini ustun qilib chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>, <span class=\"s\">'d'</span>, <span class=\"s\">'e'</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  console.log(elem);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;];\\nfor (let elem of arr) {\\n  console.log(elem);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>'salom'</code> satrining har bir harfini alohida chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">for</span> (<span class=\"k\">let</span> ch <span class=\"k\">of</span> <span class=\"s\">'salom'</span>) {   <span class=\"c\">// satr ham aylanadi</span>\n  console.log(ch);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let ch of &#x27;salom&#x27;) {   // satr ham aylanadi\\n  console.log(ch);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "for-of nimani aylanib chiqadi?",
+   "options": [
+    "Funksiyalarni",
+    "Faqat sonlarni",
+    "Massiv (yoki satr) elementlarini",
+    "Obyekt kalitlarini"
+   ]
+  },
+  {
+   "q": "<code>for (let elem of ['a', 'b']) console.log(elem)</code> nima chiqaradi?",
+   "options": [
+    "ab",
+    "0, keyin 1",
+    "a, keyin b",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>for (let ch of 'salom')</code> necha marta aylanadi?",
+   "options": [
+    "0",
+    "1",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "q": "for-of da elem ga nima yoziladi?",
+   "options": [
+    "Navbatdagi element qiymati",
+    "Massiv uzunligi",
+    "Kalit nomi",
+    "Indeks"
+   ]
+  },
+  {
+   "q": "<code>let s = 0; for (let x of [1, 2, 3]) s += x;</code> dan keyin s?",
+   "options": [
+    "3",
+    "6",
+    "123",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 143
+}

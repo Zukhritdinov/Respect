@@ -1,0 +1,86 @@
+{
+ "id": "8.2",
+ "topic": 8,
+ "title": "Ro'yxat metodlari: qo'shish va o'chirish",
+ "html": "<p>Satr metodlari har doim <b>yangi</b> satr qaytarardi. Ro'yxat metodlarining ko'pi esa <b>ro'yxatning o'zini</b> o'zgartiradi va <code>None</code> qaytaradi. Bu farq eng ko'p xatoga sabab bo'ladi.</p>\n<h2>Qo'shish</h2>\n<pre>navbat = [<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Lola\"</span>]\nnavbat.append(<span class=\"s\">\"Jasur\"</span>)\nnavbat.insert(0, <span class=\"s\">\"Malika\"</span>)\nnavbat.extend([<span class=\"s\">\"Bek\"</span>, <span class=\"s\">\"Zarina\"</span>])\n<span class=\"t\">print</span>(navbat)\na = [1, 2]\na.append([3, 4])\nb = [1, 2]\nb.extend([3, 4])\n<span class=\"t\">print</span>(a, <span class=\"t\">len</span>(a), <span class=\"s\">\"|\"</span>, b, <span class=\"t\">len</span>(b))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>navbat.append(<span class=\"s\">\"Jasur\"</span>)</code></td><td><code>append</code> — oxiriga <b>bitta</b> element.</td></tr><tr><td>3</td><td><code>navbat.insert(0, <span class=\"s\">\"Malika\"</span>)</code></td><td><code>insert(o'rin, qiymat)</code> — o'sha o'ringa qo'yadi, qolganlari o'ngga suriladi.</td></tr><tr><td>4</td><td><code>navbat.extend([<span class=\"s\">\"Bek\"</span>, <span class=\"s\">\"Zarina\"</span>])</code></td><td><code>extend</code> — boshqa ro'yxatning elementlarini <b>birma-bir</b> qo'shadi.</td></tr><tr><td>7</td><td><code>a.append([3, 4])</code></td><td><code>append</code> ga ro'yxat bersak, u butunligicha bitta element bo'ldi: uzunlik 3.</td></tr><tr><td>9</td><td><code>b.extend([3, 4])</code></td><td><code>extend</code> esa 3 va 4 ni alohida qo'shdi: uzunlik 4.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['Malika', 'Ali', 'Lola', 'Jasur', 'Bek', 'Zarina']\n[1, 2, [3, 4]] 3 | [1, 2, 3, 4] 4</pre></details>\n<h2>O'chirish</h2>\n<pre>v = [<span class=\"s\">\"dars\"</span>, <span class=\"s\">\"sport\"</span>, <span class=\"s\">\"kitob\"</span>, <span class=\"s\">\"sport\"</span>]\nv.remove(<span class=\"s\">\"sport\"</span>)\n<span class=\"t\">print</span>(v)\noxirgi = v.pop()\nbirinchi = v.pop(0)\n<span class=\"t\">print</span>(oxirgi, birinchi, v)\nv.clear()\n<span class=\"t\">print</span>(v)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>v.remove(<span class=\"s\">\"sport\"</span>)</code></td><td><code>remove(qiymat)</code> — <b>birinchi</b> uchraganini o'chiradi. Bo'lmasa — <code>ValueError</code>.</td></tr><tr><td>4</td><td><code>oxirgi = v.pop()</code></td><td><code>pop()</code> — oxirgisini olib tashlaydi <b>va qaytaradi</b>.</td></tr><tr><td>5</td><td><code>birinchi = v.pop(0)</code></td><td><code>pop(0)</code> — 0-o'rindagisini. Ro'yxat uzun bo'lsa sekin: qolganlari hammasi suriladi.</td></tr><tr><td>7</td><td><code>v.clear()</code></td><td>Ro'yxatni bo'shatadi, lekin o'sha ro'yxatning o'zi qoladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['dars', 'kitob', 'sport']\nsport dars ['kitob']\n[]</pre></details>\n<table><thead><tr><th>Vazifa</th><th>Yozilishi</th></tr></thead><tbody><tr><td>O'rni ma'lum, qiymati kerak</td><td><code>x = a.pop(i)</code></td></tr><tr><td>O'rni ma'lum, qiymati kerak emas</td><td><code>del a[i]</code></td></tr><tr><td>Qiymati ma'lum</td><td><code>a.remove(x)</code></td></tr><tr><td>Hammasi</td><td><code>a.clear()</code></td></tr></tbody></table>\n<h2>Qidirish va sanash</h2>\n<pre>ranglar = [<span class=\"s\">\"qizil\"</span>, <span class=\"s\">\"yashil\"</span>, <span class=\"s\">\"ko'k\"</span>, <span class=\"s\">\"yashil\"</span>]\n<span class=\"t\">print</span>(ranglar.index(<span class=\"s\">\"yashil\"</span>), ranglar.count(<span class=\"s\">\"yashil\"</span>))\n<span class=\"k\">if</span> <span class=\"s\">\"sariq\"</span> <span class=\"k\">in</span> ranglar:\n    <span class=\"t\">print</span>(ranglar.index(<span class=\"s\">\"sariq\"</span>))\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"sariq yo'q\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(ranglar.index(<span class=\"s\">\"yashil\"</span>), ranglar.count(<span class=\"s\">\"yashil\"</span>))</code></td><td><code>index</code> — birinchi uchragan o'rni, <code>count</code> — nechta.</td></tr><tr><td>3</td><td><code><span class=\"k\">if</span> <span class=\"s\">\"sariq\"</span> <span class=\"k\">in</span> ranglar:</code></td><td><code>index</code> topa olmasa <code>ValueError</code> beradi, shuning uchun avval <code>in</code> bilan tekshiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 2\nsariq yo'q</pre></details>\n<h2>Eng ko'p uchraydigan xato: None</h2>\n<pre>sonlar = [3, 1, 2]\nnatija = sonlar.append(4)\n<span class=\"t\">print</span>(natija)\n<span class=\"t\">print</span>(sonlar)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>natija = sonlar.append(4)</code></td><td><code>append</code> ro'yxatni joyida o'zgartirdi va <code>None</code> qaytardi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(natija)</code></td><td><code>natija</code> da <code>None</code>. <code>sonlar = sonlar.append(4)</code> deb yozilganda ro'yxat <b>yo'qolgan</b> bo'lardi!</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">None\n[3, 1, 2, 4]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>append</code> — bitta, <code>extend</code> — bir nechta, <code>insert</code> — o'ringa.</li><li><code>pop</code> — olib qaytaradi, <code>remove</code> — qiymat bo'yicha, <code>del</code> — o'rin bo'yicha.</li><li>O'zgartiruvchi metodlar <code>None</code> qaytaradi: <code>a = a.append(x)</code> yozmang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [1]\na.append([2, 3])\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(a))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [5, 6, 7]\nx = a.pop(0)\n<span class=\"t\">print</span>(x, a)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">a = [2, 1]\n<span class=\"t\">print</span>(a.append(3))</pre>"
+  },
+  {
+   "q": "Ro'yxat oxiriga bitta element qo'shuvchi metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>a.extend([4, 5])</code> nechta element qo'shadi?",
+   "options": [
+    "2",
+    "Xato",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>a.append([4, 5])</code>?",
+   "options": [
+    "1 ta element (ro'yxat)",
+    "Xato",
+    "0",
+    "2 ta"
+   ]
+  },
+  {
+   "q": "<code>pop()</code> nima qaytaradi?",
+   "options": [
+    "Ro'yxat",
+    "O'chirilgan element",
+    "None",
+    "Indeks"
+   ]
+  },
+  {
+   "q": "<code>remove(\"x\")</code>, <code>x</code> yo'q bo'lsa?",
+   "options": [
+    "IndexError",
+    "ValueError",
+    "Jim turadi",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>a = a.sort()</code> dan keyin <code>a</code>?",
+   "options": [
+    "Bo'sh",
+    "None",
+    "Xato",
+    "Saralangan"
+   ]
+  },
+  {
+   "q": "Ro'yxatning boshiga qo'shish?",
+   "options": [
+    "a.append(x)",
+    "a.insert(0, x)",
+    "a.extend(x)",
+    "a.push(x)"
+   ]
+  },
+  {
+   "q": "<code>a.remove(5)</code> 5 uch marta bo'lsa?",
+   "options": [
+    "Birinchisini o'chiradi",
+    "Xato",
+    "Oxirgisini",
+    "Hammasini"
+   ]
+  }
+ ]
+}

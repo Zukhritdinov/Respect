@@ -1,0 +1,62 @@
+{
+ "id": "13.2",
+ "topic": 13,
+ "title": "Endpoint darajasida misol: Body(examples)",
+ "html": "<p>Bitta model bir nechta endpoint'da ishlatilishi mumkin, va har birida boshqacha misol mantiqliroq bo'ladi. Masalan, <code>Mahsulot</code> modeli \"non qo'shish\" va \"meva qo'shish\" endpoint'larida. Bunday holatda misol endpoint parametriga <code>Body(examples=[...])</code> bilan beriladi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Body, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n@app.post(<span class=\"s\">\"/novvoyxona\"</span>)\n<span class=\"k\">def</span> non_qosh(m: Annotated[Mahsulot, Body(examples=[{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Patir non\"</span>, <span class=\"s\">\"narx\"</span>: 6000}])]):\n    <span class=\"k\">return</span> m\n\n\n@app.post(<span class=\"s\">\"/meva\"</span>)\n<span class=\"k\">def</span> meva_qosh(m: Annotated[Mahsulot, Body(examples=[{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Anor\"</span>, <span class=\"s\">\"narx\"</span>: 18000}])]):\n    <span class=\"k\">return</span> m\n\n\nyollar = TestClient(app).get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]\n<span class=\"k\">for</span> yol <span class=\"k\">in</span> [<span class=\"s\">\"/novvoyxona\"</span>, <span class=\"s\">\"/meva\"</span>]:\n    sxema = yollar[yol][<span class=\"s\">\"post\"</span>][<span class=\"s\">\"requestBody\"</span>][<span class=\"s\">\"content\"</span>][<span class=\"s\">\"application/json\"</span>][<span class=\"s\">\"schema\"</span>]\n    <span class=\"t\">print</span>(yol, json.dumps(sxema, ensure_ascii=<span class=\"k\">False</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>17</td><td><code><span class=\"k\">def</span> non_qosh(m: Annotated[Mahsulot, Body(examples=[{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Patir non\"</span>, <span class=\"s\">\"narx\"</span>: 6000}])]):</code></td><td><code>Body(examples=[...])</code> — misol faqat shu endpoint uchun. Model o'zgarmagan.</td></tr><tr><td>22</td><td><code><span class=\"k\">def</span> meva_qosh(m: Annotated[Mahsulot, Body(examples=[{<span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Anor\"</span>, <span class=\"s\">\"narx\"</span>: 18000}])]):</code></td><td>Xuddi shu model, boshqa misol.</td></tr><tr><td>29</td><td><code><span class=\"t\">print</span>(yol, json.dumps(sxema, ensure_ascii=<span class=\"k\">False</span>))</code></td><td>Sxemada <code>$ref</code> — \"<code>Mahsulot</code> modeliga qarang\" havolasi, yonida esa shu endpoint'ning o'z misoli.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/novvoyxona {\"$ref\": \"#/components/schemas/Mahsulot\", \"examples\": [{\"nom\": \"Patir non\", \"narx\": 6000}]}\n/meva {\"$ref\": \"#/components/schemas/Mahsulot\", \"examples\": [{\"nom\": \"Anor\", \"narx\": 18000}]}</pre></details>\n<p><code>$ref</code> (reference — havola) OpenAPI'da modelni har safar qayta yozmaslik uchun ishlatiladi: model bir marta <code>components/schemas</code> da tasvirlanadi, endpoint'lar esa unga havola beradi.</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>Query()</code>, <code>Path()</code>, <code>Header()</code> va <code>Cookie()</code> ham <code>examples=[...]</code> argumentini qabul qiladi — query va path parametrlari uchun ham misol berish mumkin.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Endpoint darajasidagi misol: <code>Annotated[Model, Body(examples=[{...}])]</code>.</li><li>Bitta model har xil endpoint'da har xil misolga ega bo'lishi mumkin.</li><li><code>$ref</code> — OpenAPI'da modelga havola.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Endpoint darajasida body misolini qaysi vosita orqali beramiz? (<code>...(examples=[...])</code>)"
+  },
+  {
+   "q": "OpenAPI sxemasida modelga havola qaysi kalit bilan yoziladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bitta model ikki endpoint'da turli misol bilan ko'rsatilishi uchun?",
+   "options": [
+    "Har bir endpoint'da <code>Body(examples=...)</code>",
+    "<code>model_config</code> ni ikki marta yozish",
+    "Ikki xil model yozish shart",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "<code>$ref: \"#/components/schemas/Mahsulot\"</code> nimani bildiradi?",
+   "options": [
+    "URL manzil",
+    "Xato",
+    "Fayl yo'li",
+    "Model ta'rifiga havola"
+   ]
+  },
+  {
+   "q": "Query parametriga misol berish mumkinmi?",
+   "options": [
+    "Yo'q",
+    "Ha, <code>Query(examples=[...])</code>",
+    "Faqat path uchun",
+    "Faqat body uchun"
+   ]
+  },
+  {
+   "q": "Eski <code>Body(example=...)</code> (birlik) o'rniga?",
+   "options": [
+    "<code>Body(examples=[...])</code>",
+    "<code>Body(sample=...)</code>",
+    "O'zgarmagan",
+    "<code>Body(demo=...)</code>"
+   ]
+  },
+  {
+   "q": "Endpoint misoli modelni o'zgartiradimi?",
+   "options": [
+    "Faqat nomini",
+    "Ha",
+    "Faqat turini",
+    "Yo'q"
+   ]
+  }
+ ]
+}

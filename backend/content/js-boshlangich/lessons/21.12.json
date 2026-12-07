@@ -1,0 +1,56 @@
+{
+ "id": "21.12",
+ "topic": 21,
+ "title": "CSS klassni almashtirib turish (classList.toggle)",
+ "html": "<div class=\"theory\">\n<p><code>elem.classList.toggle('klass')</code> klass <b>yo'q</b> bo'lsa uni qo'shadi, <b>bor</b> bo'lsa olib tashlaydi. Ya'ni har chaqirilganda holatni teskarisiga o'zgartiradi (\"yoqish/o'chirish\" tugmasi kabi).</p>\n<p>U <code>contains</code> + <code>add</code> + <code>remove</code> uchligini bitta qatorga almashtiradi:</p>\n<p><code>if (elem.classList.contains('a')) { elem.classList.remove('a'); } else { elem.classList.add('a'); }</code><br>\n↓ xuddi shu narsa:<br>\n<code>elem.classList.toggle('a');</code></p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Tungi rejim tugmasi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"box\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Bu matn rejimga qarab rangini o'zgartiradi.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Rejimni almashtirish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">#box</span><span class=\"k\"> </span>{\n  <span class=\"t\">padding</span>: 12px;\n  <span class=\"t\">border-radius</span>: 8px;\n  <span class=\"t\">transition</span>: .3s;           <span class=\"c\">/* rang silliq o'zgarsin */</span>\n}\n<span class=\"k\">.dark</span><span class=\"k\"> </span>{\n  <span class=\"t\">background</span>: #0f172a;       <span class=\"c\">/* to'q fon */</span>\n  <span class=\"t\">color</span>: #f8fafc;            <span class=\"c\">/* oq yozuv */</span>\n}</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> box = document.querySelector(<span class=\"s\">'#box'</span>);\n<span class=\"k\">let</span> btn = document.querySelector(<span class=\"s\">'#btn'</span>);\n\nbtn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  box.classList.toggle(<span class=\"s\">'dark'</span>);                   <span class=\"c\">// bor bo'lsa o'chadi, yo'q bo'lsa qo'shiladi</span>\n  console.log(box.classList.contains(<span class=\"s\">'dark'</span>));    <span class=\"c\">// true / false navbat bilan</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;\\n  &lt;p&gt;Bu matn rejimga qarab rangini o&#x27;zgartiradi.&lt;/p&gt;\\n  &lt;button id=\\&quot;btn\\&quot;&gt;Rejimni almashtirish&lt;/button&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;#box {\\n  padding: 12px;\\n  border-radius: 8px;\\n  transition: .3s;           /* rang silliq o&#x27;zgarsin */\\n}\\n.dark {\\n  background: #0f172a;       /* to&#x27;q fon */\\n  color: #f8fafc;            /* oq yozuv */\\n}&quot;, &quot;js&quot;: &quot;let box = document.querySelector(&#x27;#box&#x27;);\\nlet btn = document.querySelector(&#x27;#btn&#x27;);\\n\\nbtn.addEventListener(&#x27;click&#x27;, function() {\\n  box.classList.toggle(&#x27;dark&#x27;);                   // bor bo&#x27;lsa o&#x27;chadi, yo&#x27;q bo&#x27;lsa qo&#x27;shiladi\\n  console.log(box.classList.contains(&#x27;dark&#x27;));    // true / false navbat bilan\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Element berilgan. Unda <code>www</code> klassi bo'lmasa, uni qo'shing. Bo'lsa, olib tashlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">class</span>=<span class=\"s\">\"ggg zzz\"</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>toggle('www')<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">.www</span><span class=\"k\"> </span>{ <span class=\"t\">background</span>: #bbf7d0; }   <span class=\"c\">/* www bor paytda yashil fon */</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> btn = document.querySelector(<span class=\"s\">'#btn'</span>);\n\nbtn.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  elem.classList.toggle(<span class=\"s\">'www'</span>);   <span class=\"c\">// har bosishda qo'shiladi / olib tashlanadi</span>\n  console.log(elem.className);    <span class=\"c\">// 'ggg zzz www' / 'ggg zzz'</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot; class=\\&quot;ggg zzz\\&quot;&gt;text&lt;/p&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;toggle(&#x27;www&#x27;)&lt;/button&gt;&quot;, &quot;css&quot;: &quot;.www { background: #bbf7d0; }   /* www bor paytda yashil fon */&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet btn = document.querySelector(&#x27;#btn&#x27;);\\n\\nbtn.addEventListener(&#x27;click&#x27;, function() {\\n  elem.classList.toggle(&#x27;www&#x27;);   // har bosishda qo&#x27;shiladi / olib tashlanadi\\n  console.log(elem.className);    // &#x27;ggg zzz www&#x27; / &#x27;ggg zzz&#x27;\\n});&quot;}\"></div>\n</div>\n<div class=\"note\">Masalada tugma yo'q. Natijani bir necha marta ko'rish uchun <code>toggle</code> tugma bosilganda chaqiriladi. Asosiy yechim bitta qator: <code>elem.classList.toggle('www');</code></div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>classList.toggle('dark')</code> nima qiladi?",
+   "options": [
+    "Yo'q bo'lsa qo'shadi, bor bo'lsa olib tashlaydi",
+    "Doim qo'shadi",
+    "Xato",
+    "Doim o'chiradi"
+   ]
+  },
+  {
+   "q": "toggle qaysi kodni bitta qatorga almashtiradi?",
+   "options": [
+    "getAttribute + setAttribute",
+    "querySelector + sikl",
+    "contains + add + remove",
+    "if + for"
+   ]
+  },
+  {
+   "q": "toggle nima qaytaradi?",
+   "options": [
+    "Hech narsa",
+    "Klass nomi",
+    "classList",
+    "Klass endi bor bo'lsa <code>true</code>, yo'q bo'lsa <code>false</code>"
+   ]
+  },
+  {
+   "q": "Klass yo'q holatda toggle ni ikki marta chaqirsa?",
+   "options": [
+    "Klass bor",
+    "Klass yana yo'q",
+    "Xato",
+    "Ikki marta qo'shiladi"
+   ]
+  },
+  {
+   "q": "toggle uchun tipik misol?",
+   "options": [
+    "Tun/kun rejimi tugmasi",
+    "Massiv tartiblash",
+    "Sana hisoblash",
+    "Sahifa yuklash"
+   ]
+  }
+ ],
+ "source_n": 378
+}

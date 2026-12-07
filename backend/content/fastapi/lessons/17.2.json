@@ -1,0 +1,62 @@
+{
+ "id": "17.2",
+ "topic": 17,
+ "title": "extra=\"forbid\" va boshqa cookie'lar, mavzu xulosasi",
+ "html": "<p>9.2-darsdagi <code>extra=\"forbid\"</code> cookie modellarida ham ishlaydi: modelda yo'q cookie kelsa — 422. Lekin cookie'lar bilan bu yerda bitta muhim farq bor:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Cookie, FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Sessiya(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n    sessiya: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/kabinet\"</span>)\n<span class=\"k\">def</span> kabinet(c: Annotated[Sessiya, Cookie()]):\n    <span class=\"k\">return</span> {<span class=\"s\">\"sessiya\"</span>: c.sessiya}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}</code></td><td>Modelda faqat <code>sessiya</code> bor va boshqa cookie'lar taqiqlangan.</td></tr><tr><td>15</td><td><code><span class=\"k\">def</span> kabinet(c: Annotated[Sessiya, Cookie()]):</code></td><td>Funksiya ikkinchi so'rovda umuman chaqirilmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /kabinet\n  Cookie: sessiya=abc\n← 200\n{\"sessiya\": \"abc\"}\n\n→ GET /kabinet\n  Cookie: sessiya=abc; _ga=GA1.1.123\n← 422\n{\"detail\": [{\"type\": \"extra_forbidden\", \"loc\": [\"cookie\", \"_ga\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"GA1.1.123\"}]}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Brauzer saytga <b>o'sha domen uchun saqlangan barcha cookie'larni</b> yuboradi — faqat sizning API'ingizniki emas. Google Analytics (<code>_ga</code>), reklama, chat vidjetlari va boshqa skriptlar o'z cookie'larini qo'yadi. <code>extra=\"forbid\"</code> bilan bunday foydalanuvchilar to'satdan 422 oladi. Cookie modellarida <code>forbid</code> ni faqat API alohida domenda ishlasa va boshqa cookie'lar bo'lmasligiga ishonchingiz komil bo'lsa ishlating.</div>\n<h2>Mavzu xulosasi</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Cookie modeli</td><td><code>c: Annotated[Model, Cookie()]</code></td></tr><tr><td>Majburiy cookie</td><td><code>sessiya: str</code> (standart qiymatsiz)</td></tr><tr><td>Ruxsat etilgan qiymatlar</td><td><code>til: Literal[\"uz\", \"ru\"] = \"uz\"</code></td></tr><tr><td>Ortiqcha cookie'larni taqiqlash</td><td><code>model_config = {\"extra\": \"forbid\"}</code> — ehtiyotkorlik bilan</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"17.4\"><div class=\"card\"><b>🧪 Simulyator — Cookie headerini yozing.</b> Cookie: <input id=\"cm_c\" value=\"session_id=abc; tracker_a=1\" oninput=\"cmA()\" style=\"width:100%\"> <label><input type=\"checkbox\" id=\"cm_f\" onchange=\"cmA()\"> extra=\"forbid\"</label>\n<pre id=\"cm_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Cookie modellari query modellari bilan bir xil ishlaydi.</li><li><code>forbid</code> cookie'larda xavfli: brauzer domenning boshqa cookie'larini ham yuboradi.</li><li>Cookie qiymatlariga baribir ishonib bo'lmaydi (15.3-dars) — model faqat formatni tekshiradi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Modelda yo'q cookie'ni taqiqlaganda xato turi?"
+  },
+  {
+   "q": "Google Analytics qo'yadigan cookie nomi qaysi belgi bilan boshlanadi? (<code>_ga</code> dagi birinchi belgi)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Brauzer saytga qaysi cookie'larni yuboradi?",
+   "options": [
+    "Faqat HttpOnly'larni",
+    "O'sha domen uchun saqlangan barchasini",
+    "Faqat API kutganlarini",
+    "Hech birini"
+   ]
+  },
+  {
+   "q": "Cookie modelida <code>forbid</code> ning xavfi?",
+   "options": [
+    "Hujjat buziladi",
+    "Analitika/reklama cookie'lari bor foydalanuvchilar 422 oladi",
+    "Sekinlik",
+    "Xavfi yo'q"
+   ]
+  },
+  {
+   "q": "Cookie modeli qiymatlarning to'g'riligini kafolatlaydimi (masalan sessiya haqiqiyligini)?",
+   "options": [
+    "Ha",
+    "Faqat forbid bilan",
+    "Faqat HTTPS da",
+    "Yo'q, faqat formatni tekshiradi"
+   ]
+  },
+  {
+   "q": "<code>extra=\"forbid\"</code> qachon xavfsizroq?",
+   "options": [
+    "API alohida domenda, boshqa cookie'lar yo'q bo'lganda",
+    "Doim",
+    "Faqat GET da",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "Funksiya 422 holatida chaqiriladimi?",
+   "options": [
+    "Yarim",
+    "Yo'q",
+    "Faqat bir marta",
+    "Ha"
+   ]
+  }
+ ]
+}

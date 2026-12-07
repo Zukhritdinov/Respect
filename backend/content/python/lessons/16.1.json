@@ -1,0 +1,74 @@
+{
+ "id": "16.1",
+ "topic": 16,
+ "title": "Rekursiya nima?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Matryoshkani ochasiz — ichida kichikrog'i, uning ichida yana kichikrog'i... Eng kichigi ochilmaydi — <b>to'xtaysiz</b>. Rekursiya ham shunday: funksiya masalani <b>kichikroq</b> qilib, o'zini qayta chaqiradi.</div>\n<p>Har rekursiyada ikki qism bo'lishi <b>shart</b>: <b>asosiy holat</b> (to'xtash) va <b>rekursiv qadam</b> (kichikroq masala).</p>\n<pre><span class=\"k\">def</span> sanash(n):\n    <span class=\"k\">if</span> n == 0:\n        <span class=\"t\">print</span>(<span class=\"s\">\"Start!\"</span>)\n        <span class=\"k\">return</span>\n    <span class=\"t\">print</span>(n)\n    sanash(n - 1)\n\n\nsanash(3)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> n == 0:</code></td><td>Asosiy holat: 0 bo'lganda to'xtaymiz.</td></tr><tr><td>6</td><td><code>sanash(n - 1)</code></td><td>Rekursiv qadam: o'sha funksiya, lekin <b>kichikroq</b> son bilan. 3 → 2 → 1 → 0.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n2\n1\nStart!</pre></details>\n<h2>Faktorial: qaytish yo'li</h2>\n<p><code>5! = 5 × 4 × 3 × 2 × 1</code>. E'tibor bering: <code>5! = 5 × 4!</code>. Ya'ni <code>n! = n × (n−1)!</code>, <code>0! = 1</code>. Chaqiruvlarni chuqurligi bilan chiqaramiz:</p>\n<pre><span class=\"k\">def</span> faktorial(n, daraja=0):\n    bosh = <span class=\"s\">\"  \"</span> * daraja\n    <span class=\"k\">if</span> n &lt;= 1:\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{bosh}faktorial({n}) = 1\"</span>)\n        <span class=\"k\">return</span> 1\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{bosh}faktorial({n}) = {n} * faktorial({n - 1}) ...\"</span>)\n    natija = n * faktorial(n - 1, daraja + 1)\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{bosh}faktorial({n}) = {natija}\"</span>)\n    <span class=\"k\">return</span> natija\n\n\n<span class=\"t\">print</span>(faktorial(4))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">if</span> n &lt;= 1:</code></td><td>Asosiy holat <code>n &lt;= 1</code>: 0 uchun ham, 1 uchun ham to'xtaydi. <code>n == 1</code> deb yozilsa, <code>faktorial(0)</code> hech qachon to'xtamasdi.</td></tr><tr><td>7</td><td><code>natija = n * faktorial(n - 1, daraja + 1)</code></td><td>Bu yerda funksiya <b>kutib turadi</b>: ichki chaqiruv javob bergandan keyin ko'paytiradi. Har chaqiruvning o'z <code>n</code> i bor (14.1).</td></tr><tr><td>8</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{bosh}faktorial({n}) = {natija}\"</span>)</code></td><td>Qaytish yo'li: ichkaridan tashqariga, 1 → 2 → 6 → 24.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">faktorial(4) = 4 * faktorial(3) ...\n  faktorial(3) = 3 * faktorial(2) ...\n    faktorial(2) = 2 * faktorial(1) ...\n      faktorial(1) = 1\n    faktorial(2) = 2\n  faktorial(3) = 6\nfaktorial(4) = 24\n24</pre></details>\n<p class=\"ex-title\">🧪 Asosiy holat unutilsa</p>\n<pre><span class=\"k\">def</span> cheksiz(n):\n    <span class=\"k\">return</span> cheksiz(n + 1)\n\n\ncheksiz(1)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">return</span> cheksiz(n + 1)</code></td><td>To'xtash yo'q, har chaqiruv xotiradan joy oladi. Python chegaraga yetganda o'zi to'xtatadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nRecursionError: maximum recursion depth exceeded</pre></details>\n<h2>Ro'yxat ustida</h2>\n<pre><span class=\"k\">def</span> yigindi(sonlar):\n    <span class=\"k\">if</span> <span class=\"k\">not</span> sonlar:\n        <span class=\"k\">return</span> 0\n    birinchi, *qolgan = sonlar\n    <span class=\"k\">return</span> birinchi + yigindi(qolgan)\n\n\n<span class=\"k\">def</span> teskari(matn):\n    <span class=\"k\">return</span> matn <span class=\"k\">if</span> <span class=\"t\">len</span>(matn) &lt;= 1 <span class=\"k\">else</span> teskari(matn[1:]) + matn[0]\n\n\n<span class=\"t\">print</span>(yigindi([3, 5, 2, 10]), teskari(<span class=\"s\">\"salom\"</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">if</span> <span class=\"k\">not</span> sonlar:</code></td><td>Eng kichik masala — bo'sh ro'yxat: yig'indisi 0.</td></tr><tr><td>4</td><td><code>birinchi, *qolgan = sonlar</code></td><td>\"Birinchisi va qolganlari\" — ro'yxat rekursiyasining odatiy ajratilishi (9.2).</td></tr><tr><td>9</td><td><code><span class=\"k\">return</span> matn <span class=\"k\">if</span> <span class=\"t\">len</span>(matn) &lt;= 1 <span class=\"k\">else</span> teskari(matn[1:]) + matn[0]</code></td><td>\"Qolganining teskarisi + birinchi harf\". (Amalda <code>matn[::-1]</code> yozasiz — bu mashq uchun.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">20 molas</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Rekursiya — funksiya o'zini kichikroq masala bilan chaqiradi.</li><li>Asosiy holat shart, aks holda <code>RecursionError</code>.</li><li>Har chaqiruvning o'z lokal o'zgaruvchilari bor; natija ichkaridan qaytadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(n):\n    <span class=\"k\">return</span> 0 <span class=\"k\">if</span> n == 0 <span class=\"k\">else</span> n + f(n - 1)\n<span class=\"t\">print</span>(f(4))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f(s):\n    <span class=\"k\">return</span> <span class=\"s\">\"\"</span> <span class=\"k\">if</span> <span class=\"k\">not</span> s <span class=\"k\">else</span> f(s[1:]) + s[0]\n<span class=\"t\">print</span>(f(<span class=\"s\">\"abc\"</span>))</pre>"
+  },
+  {
+   "q": "To'xtash sharti rekursiyada nima deyiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rekursiyada nima shart?",
+   "options": [
+    "Asosiy holat",
+    "Global",
+    "lambda",
+    "Sikl"
+   ]
+  },
+  {
+   "q": "Asosiy holat bo'lmasa?",
+   "options": [
+    "None",
+    "Cheksiz kutish",
+    "RecursionError",
+    "0"
+   ]
+  },
+  {
+   "q": "Har chaqiruvdagi <code>n</code>?",
+   "options": [
+    "Alohida",
+    "Umumiy",
+    "O'zgarmas",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>faktorial(0)</code> nimaga teng?",
+   "options": [
+    "Xato",
+    "None",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "q": "Rekursiv qadam qanday bo'lishi kerak?",
+   "options": [
+    "O'zgartirmasligi",
+    "Sikl ochishi",
+    "Masalani kichraytirishi",
+    "Kattalashtirishi"
+   ]
+  },
+  {
+   "q": "<code>print</code> rekursiv chaqiruvdan KEYIN turgan bo'lsa?",
+   "options": [
+    "Teskari tartibda chiqadi",
+    "Xato",
+    "Bir xil tartib",
+    "Chiqmaydi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Tip ko'rsatmasi nima va uni kim tekshiradi?",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Qutiga \"SHISHA — ehtiyot bo'ling\" yorlig'i yopishtirilgan. Yorliq qutini o'zgartirmaydi, lekin uni ko'targan odam nima bilan ishlayotganini <b>oldindan</b> biladi.</div>\n<p>Python'da funksiya parametri yoniga ikki nuqta bilan turini yozish mumkin. Bu <b>tip ko'rsatmasi</b> (type hint) deyiladi. Qaytadigan qiymat turi esa strelka <code>-&gt;</code> bilan yoziladi:</p>\n<pre><span class=\"k\">def</span> toliq_ism(ism: <span class=\"t\">str</span>, familiya: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> ism.title() + <span class=\"s\">\" \"</span> + familiya.title()\n\n\n<span class=\"t\">print</span>(toliq_ism(<span class=\"s\">\"ali\"</span>, <span class=\"s\">\"valiyev\"</span>))\n<span class=\"t\">print</span>(toliq_ism.__annotations__)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">def</span> toliq_ism(ism: <span class=\"t\">str</span>, familiya: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:</code></td><td><code>ism: str</code> — \"ism matn bo'ladi\". <code>-&gt; str</code> — \"funksiya matn qaytaradi\".</td></tr><tr><td>2</td><td><code><span class=\"k\">return</span> ism.title() + <span class=\"s\">\" \"</span> + familiya.title()</code></td><td><code>title()</code> — har so'zning birinchi harfini katta qiladi. Muharrir <code>ism</code> matn ekanini bilgani uchun <code>ism.</code> deb yozganda matn metodlarini taklif qiladi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(toliq_ism.__annotations__)</code></td><td>Python ko'rsatmalarni funksiyada saqlab qo'yadi. Dasturlar (FastAPI ham) ularni <b>o'qiy oladi</b> — butun kursning siri shu.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali Valiyev\n{'ism': &lt;class 'str'&gt;, 'familiya': &lt;class 'str'&gt;, 'return': &lt;class 'str'&gt;}</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>ism: str</code> va <code>ism = \"ali\"</code> — boshqa-boshqa narsa. Ikki nuqta — <b>turi</b>, tenglik — <b>standart qiymati</b>. Ikkalasi birga ham bo'ladi: <code>ism: str = \"ali\"</code>.</div>\n<h3>Python tipni tekshiradimi?</h3>\n<p>Yo'q! Bu eng ko'p adashiladigan joy. Ko'rsatma yolg'on bo'lsa ham Python indamaydi:</p>\n<pre><span class=\"k\">def</span> ikki_baravar(son: <span class=\"t\">int</span>) -&gt; <span class=\"t\">int</span>:\n    <span class=\"k\">return</span> son * 2\n\n\n<span class=\"t\">print</span>(ikki_baravar(21))\n<span class=\"t\">print</span>(ikki_baravar(<span class=\"s\">\"ha\"</span>))\n\n\n<span class=\"k\">def</span> salom(ism: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    <span class=\"k\">return</span> ism.title()\n\n\n<span class=\"k\">try</span>:\n    salom(5)\n<span class=\"k\">except</span> <span class=\"t\">AttributeError</span> <span class=\"k\">as</span> e:\n    <span class=\"t\">print</span>(<span class=\"s\">\"AttributeError:\"</span>, e)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code><span class=\"t\">print</span>(ikki_baravar(<span class=\"s\">\"ha\"</span>))</code></td><td>Son o'rniga matn berdik. Python xato bermadi: matnni ikki marta takrorladi. Dastur <b>jimgina noto'g'ri</b> ishladi.</td></tr><tr><td>14</td><td><code>salom(5)</code></td><td>Bu yerda xato chiqdi, lekin tip uchun emas — sonda <code>title</code> metodi yo'qligi uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">42\nhaha\nAttributeError: 'int' object has no attribute 'title'</pre></details>\n<table><thead><tr><th>Kim</th><th>Qachon tekshiradi</th></tr></thead><tbody><tr><td>Muharrir (PyCharm, VS Code)</td><td>Kod yozayotganda — qizil yoki sariq chiziq</td></tr><tr><td><code>mypy</code>, <code>pyright</code></td><td>Buyruq berilganda, kod ishga tushmasdan (1.2)</td></tr><tr><td>Pydantic va FastAPI</td><td>Dastur ishlayotganda — kelgan ma'lumotni (1.7)</td></tr><tr><td>Python'ning o'zi</td><td>Tekshirmaydi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.1\"><div class=\"card\"><b>🧪 Simulyator — kim tekshiradi?</b> Chaqiruv: <select id=\"ty1_c\" onchange=\"tpA()\"><option value=\"0\">get_full_name(\"john\", \"doe\")</option><option value=\"1\">get_full_name(5, 7)</option></select>\n<pre id=\"ty1_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>parametr: tip</code> va <code>-&gt; tip</code> — tip ko'rsatmalari.</li><li>Python ularni saqlaydi, lekin tekshirmaydi.</li><li>Tekshiruvchilar: muharrir, mypy, Pydantic/FastAPI.</li><li>Keyingi dars: xatoni ishga tushirmasdan topish.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Funksiya butun son qaytarishini ko'rsating: <code>def yosh() ____ :</code>"
+  },
+  {
+   "q": "<code>narx</code> parametri kasr son ekanini yozing: <code>def tolov(narx____):</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>def f(x: int)</code> ga matn berilsa, Python?",
+   "options": [
+    "Ogohlantiradi",
+    "Tekshirmaydi",
+    "O'giradi",
+    "TypeError beradi"
+   ]
+  },
+  {
+   "q": "<code>ism: str = \"ali\"</code> da <code>\"ali\"</code> nima?",
+   "options": [
+    "Tip",
+    "Standart qiymat",
+    "Xato",
+    "Izoh"
+   ]
+  },
+  {
+   "q": "Qaytish turi qanday yoziladi?",
+   "options": [
+    "-&gt; str",
+    "return str",
+    ": str",
+    "= str"
+   ]
+  },
+  {
+   "q": "Tip ko'rsatmalari qayerda saqlanadi?",
+   "options": [
+    "Saqlanmaydi",
+    "Bazada",
+    "Alohida faylda",
+    "funksiyaning __annotations__ ida"
+   ]
+  },
+  {
+   "q": "Dastur ishlayotganda kelgan ma'lumotni kim tekshiradi?",
+   "options": [
+    "Python",
+    "print",
+    "Muharrir",
+    "Pydantic/FastAPI"
+   ]
+  }
+ ]
+}

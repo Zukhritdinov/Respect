@@ -1,0 +1,56 @@
+{
+ "id": "4.36",
+ "topic": 4,
+ "title": "Misol: son raqamlarini tekshirish",
+ "html": "<div class=\"theory\"><p>Son raqamlarini tekshirish uchun uni <code>String()</code> bilan satrga aylantirib, belgilarini olamiz.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Birinchi raqam</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">12345</span>;\n<span class=\"k\">let</span> str = String(num);\n<span class=\"k\">if</span> (str[<span class=\"n\">0</span>] == <span class=\"s\">'1'</span>) {\n  console.log(<span class=\"s\">'1 bilan boshlanadi'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 12345;\\nlet str = String(num);\\nif (str[0] == &#x27;1&#x27;) {\\n  console.log(&#x27;1 bilan boshlanadi&#x27;);\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Uch xonali sonning birinchi va oxirgi raqamlari tengmi — tekshiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">353</span>;\n<span class=\"k\">let</span> str = String(num);\n<span class=\"k\">if</span> (str[<span class=\"n\">0</span>] == str[str.length - <span class=\"n\">1</span>]) {\n  console.log(<span class=\"s\">'teng'</span>);       <span class=\"c\">// 3 va 3</span>\n} <span class=\"k\">else</span> {\n  console.log(<span class=\"s\">'teng emas'</span>);\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 353;\\nlet str = String(num);\\nif (str[0] == str[str.length - 1]) {\\n  console.log(&#x27;teng&#x27;);       // 3 va 3\\n} else {\\n  console.log(&#x27;teng emas&#x27;);\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Son raqamini tekshirish uchun avval nima qilinadi?",
+   "options": [
+    "Number() bilan",
+    "Hech narsa",
+    "String() bilan satrga aylantiriladi",
+    "parseInt bilan"
+   ]
+  },
+  {
+   "q": "<code>let n = 353; let s = String(n); s[0] == s[s.length - 1]</code> natijasi?",
+   "options": [
+    "true",
+    "false",
+    "Xato",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>String(12345)[0] == '1'</code> natijasi?",
+   "options": [
+    "Xato",
+    "true",
+    "1",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>String(784)[1]</code> natijasi?",
+   "options": [
+    "8",
+    "'8'",
+    "'7'",
+    "'4'"
+   ]
+  },
+  {
+   "q": "<code>let n = 120; String(n)[2] == 0</code> natijasi?",
+   "options": [
+    "Xato",
+    "'0'",
+    "false",
+    "true"
+   ]
+  }
+ ],
+ "source_n": 138
+}

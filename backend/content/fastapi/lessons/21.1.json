@@ -1,0 +1,65 @@
+{
+ "id": "21.1",
+ "topic": 21,
+ "title": "status_code: 201 va 204",
+ "html": "<p>Hozirgacha muvaffaqiyatli javoblarimiz doim <b>200 OK</b> edi. Lekin HTTP'da \"muvaffaqiyat\"ning turlari bor: yangi narsa yaratilganda — <b>201 Created</b>, javobda qaytaradigan hech narsa bo'lmasa (masalan, o'chirishda) — <b>204 No Content</b>. To'g'ri kod mijozga natija haqida qo'shimcha aniq ma'lumot beradi.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, status\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\nKITOBLAR: <span class=\"t\">dict</span>[<span class=\"t\">int</span>, <span class=\"t\">str</span>] = {}\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    nom: <span class=\"t\">str</span>\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>, status_code=status.HTTP_201_CREATED)\n<span class=\"k\">def</span> yarat(k: Kitob):\n    kid = <span class=\"t\">len</span>(KITOBLAR) + 1\n    KITOBLAR[kid] = k.nom\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: kid, <span class=\"s\">\"nom\"</span>: k.nom}\n\n\n@app.delete(<span class=\"s\">\"/kitoblar/{kid}\"</span>, status_code=status.HTTP_204_NO_CONTENT)\n<span class=\"k\">def</span> ochir(kid: <span class=\"t\">int</span>):\n    KITOBLAR.pop(kid, <span class=\"k\">None</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, status</code></td><td><code>status</code> — barcha status kodlari nomli konstantalar ko'rinishida. <code>201</code> raqami o'rniga <code>status.HTTP_201_CREATED</code> yozish o'qishni osonlashtiradi va muharrir avtomatik to'ldiradi.</td></tr><tr><td>13</td><td><code>@app.post(<span class=\"s\">\"/kitoblar\"</span>, status_code=status.HTTP_201_CREATED)</code></td><td><code>status_code=</code> — muvaffaqiyatli javob kodi. Bu dekorator parametri, funksiya parametri emas.</td></tr><tr><td>20</td><td><code>@app.delete(<span class=\"s\">\"/kitoblar/{kid}\"</span>, status_code=status.HTTP_204_NO_CONTENT)</code></td><td>204 — \"bajarildi, qaytaradigan narsa yo'q\". Javobda tana bo'lmaydi.</td></tr><tr><td>22</td><td><code>KITOBLAR.pop(kid, <span class=\"k\">None</span>)</code></td><td>Funksiya hech narsa qaytarmaydi (<code>None</code>) — 204 uchun aynan shu kerak.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /kitoblar\n  body: {\"nom\": \"Sarob\"}\n← 201\n{\"id\": 1, \"nom\": \"Sarob\"}\n\n→ DELETE /kitoblar/1\n← 204</pre></details>\n<p>204 javobida tana umuman yo'q — natijada <code>←</code> qatoridan keyin hech narsa chiqmadi. <code>/docs</code> ham har bir endpoint uchun ko'rsatilgan kodni hujjatda yozadi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>status_code</code> faqat <b>muvaffaqiyatli</b> javob kodini belgilaydi. Xato bo'lganda (masalan, kitob topilmasa) boshqa kod qaytarish uchun <code>HTTPException</code> kerak — 26-mavzu. Funksiya ichida kodni o'zgartirish usuli — 61-mavzuda.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"21.1\"><div class=\"card\"><b>🧪 Simulyator:</b> vaziyatni tanlang\n<select id=\"s1v\" onchange=\"st2()\"><option value=\"0\">Yangi element yaratildi</option><option value=\"1\">Element o'chirildi, javob bo'sh</option><option value=\"2\">Element topilmadi</option><option value=\"3\">So'rovda xato (klient aybi)</option><option value=\"4\">Server ichida kutilmagan xato</option><option value=\"5\">Hammasi yaxshi (GET)</option></select>\n<pre id=\"s1o\" style=\"min-height:90px\"></pre></div></div>\n<div data-sim=\"21.3\"><div class=\"card\"><b>🧪 Simulyator — so'rov yuboring.</b> <select id=\"tk_a\" onchange=\"tkA()\"><option value=\"POST\">POST /todos {\"title\":\"Non olish\"}</option><option value=\"GET1\">GET /todos/1</option><option value=\"GET9\">GET /todos/9</option><option value=\"DEL1\">DELETE /todos/1</option><option value=\"DEL1b\">DELETE /todos/1 (qayta)</option><option value=\"POSTbad\">POST /todos {} (title yo'q)</option></select> <button class=\"b\" onclick=\"tkA(1)\">Yuborish</button> <button class=\"b\" onclick=\"tkA(2)\">Tozalash</button>\n<pre id=\"tk_o\" style=\"min-height:190px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@app.post(..., status_code=status.HTTP_201_CREATED)</code> — yaratishda 201.</li><li><code>status_code=204</code> — tanasiz javob; funksiya <code>None</code> qaytaradi.</li><li><code>from fastapi import status</code> — nomli konstantalar, raqamlardan ko'ra tushunarli.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Yangi resurs yaratilganda qaytariladigan status kodi?"
+  },
+  {
+   "q": "Tanasiz muvaffaqiyatli javob kodi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> status\n<span class=\"t\">print</span>(status.HTTP_404_NOT_FOUND)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "POST bilan yangi kitob yaratildi — eng to'g'ri kod?",
+   "options": [
+    "201",
+    "204",
+    "202",
+    "200"
+   ]
+  },
+  {
+   "q": "DELETE muvaffaqiyatli, qaytaradigan narsa yo'q?",
+   "options": [
+    "200",
+    "204",
+    "201",
+    "404"
+   ]
+  },
+  {
+   "q": "<code>status_code=</code> qayerda yoziladi?",
+   "options": [
+    "Dekoratorda",
+    "Funksiya parametrida",
+    "Return'da",
+    "Modelda"
+   ]
+  },
+  {
+   "q": "<code>status.HTTP_201_CREATED</code> ning qiymati?",
+   "options": [
+    "\"Created\"",
+    "201",
+    "200",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>status_code</code> xato holatlari kodini ham belgilaydimi?",
+   "options": [
+    "Faqat 404",
+    "Faqat 500",
+    "Ha",
+    "Yo'q, faqat muvaffaqiyatli javob"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "13.7",
+ "topic": 13,
+ "title": "Yashirin xavflar",
+ "html": "<div class=\"theory\"><p>Oldingi qator oxirida <code>;</code> qo'yilmasa, IIFE qavsi oldingi ifodaga <b>argument</b> sifatida yopishib qoladi va kutilmagan xato chiqadi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. ; tushib qolgan</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1</span>;       <span class=\"c\">// shu yerda ; bo'lmasa: 1(function...)() — xato</span>\n(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1;       // shu yerda ; bo&#x27;lmasa: 1(function...)() — xato\\n(function() {\\n  console.log(&#x27;!&#x27;);\\n})();&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kod <code>TypeError</code> beradi. Sababini toping.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Xatoli kod</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'abc'</span>\n(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;abc&#x27;\\n(function() {\\n  console.log(&#x27;!&#x27;);\\n})();&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> str = <span class=\"s\">'abc'</span>;   <span class=\"c\">// ; qo'yildi — aks holda 'abc'(...) chaqiruvi bo'lardi</span>\n(<span class=\"k\">function</span>() {\n  console.log(<span class=\"s\">'!'</span>);\n})();</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let str = &#x27;abc&#x27;;   // ; qo&#x27;yildi — aks holda &#x27;abc&#x27;(...) chaqiruvi bo&#x27;lardi\\n(function() {\\n  console.log(&#x27;!&#x27;);\\n})();&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Oldingi qatorda <code>;</code> unutilsa, IIFE bilan nima bo'lishi mumkin?",
+   "options": [
+    "Hech narsa",
+    "IIFE o'tkazib yuboriladi",
+    "IIFE ikki marta ishlaydi",
+    "Qavs oldingi ifodaga chaqiruv sifatida yopishadi"
+   ]
+  },
+  {
+   "q": "<code>let str = 'abc'</code> (<code>;</code> siz) va keyingi qatorda IIFE — qanday xato?",
+   "options": [
+    "TypeError: satr funksiya emas",
+    "Xato yo'q",
+    "SyntaxError",
+    "ReferenceError"
+   ]
+  },
+  {
+   "q": "Nega JS ikki qatorni birlashtiradi?",
+   "options": [
+    "Probel tufayli",
+    "Bu xato",
+    "Qavs oldingi ifodaning davomi bo'lishi mumkin",
+    "Har doim shunday"
+   ]
+  },
+  {
+   "q": "Bu xatoni oldini olishning eng oddiy usuli?",
+   "options": [
+    "IIFE ishlatmaslik shart",
+    "Izoh yozish",
+    "Qator oxiriga <code>;</code> qo'yish",
+    "Probel qo'shish"
+   ]
+  },
+  {
+   "q": "<code>let num = 1</code> (<code>;</code> siz) va keyin <code>(function(){})()</code> — JS uni qanday o'qiydi?",
+   "options": [
+    "<code>let num = (function(){})()</code>",
+    "Ikki alohida buyruq",
+    "Faqat birinchi qator",
+    "<code>let num = 1(function(){})()</code>"
+   ]
+  }
+ ],
+ "source_n": 271
+}

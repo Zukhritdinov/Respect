@@ -1,0 +1,74 @@
+{
+ "id": "122.1",
+ "topic": 122,
+ "title": "Abort va progress",
+ "html": "<p>Foydalanuvchi boshqa sahifaga o'tdi yoki yangi so'z yozdi — eski so'rov kerak emas. <code>AbortController</code> uni to'xtatadi.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> b = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();\n<span class=\"t\">setTimeout</span>(() =&gt; b.abort(), 100);\n\n<span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/sekin\"</span>, { signal: b.signal })\n  .<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.name));\n\n<span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/sekin\"</span>, { signal: AbortSignal.timeout(100) })\n  .<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.name));</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">setTimeout</span>(() =&gt; b.abort(), 100);</code></td><td>100 ms dan keyin bekor qilamiz (server 1,5 soniya kutadi).</td></tr><tr><td>4</td><td><code><span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/sekin\"</span>, { signal: b.signal })</code></td><td>Signal so'rovga bog'landi. Bitta signal bir nechta so'rovni ham to'xtatadi.</td></tr><tr><td>5</td><td><code>.<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.name));</code></td><td><code>AbortError</code> — bu xato emas, <b>bizning qarorimiz</b>: foydalanuvchiga \"xato\" deb ko'rsatmang.</td></tr><tr><td>7</td><td><code><span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/sekin\"</span>, { signal: AbortSignal.timeout(100) })</code></td><td>Tayyor vaqt chegarasi. Xato nomi boshqa: <code>TimeoutError</code> — buni ko'rsatsa bo'ladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">AbortError\nTimeoutError</pre></details>\n<h2>Eskirgan javob muammosi</h2>\n<p>\"o\" deb so'radik — sekin keldi, \"olma\" deb so'radik — tez keldi. Keyin \"o\" ning javobi kelib, to'g'ri natijani <b>bosib</b> ketadi. Yechim: yangi so'rovda eskisini bekor qilish.</p>\n<pre><span class=\"k\">const</span> server = (s, ms, signal) =&gt; <span class=\"k\">new</span> <span class=\"t\">Promise</span>((hal, rad) =&gt; {\n  <span class=\"k\">const</span> t = <span class=\"t\">setTimeout</span>(() =&gt; hal(<span class=\"s\">\"natija: \"</span> + s), ms);\n  signal?.addEventListener(<span class=\"s\">\"abort\"</span>, () =&gt; {\n    <span class=\"t\">clearTimeout</span>(t);\n    rad(signal.reason);\n  });\n});\n\n<span class=\"k\">let</span> ekran = <span class=\"s\">\"\"</span>;\n<span class=\"k\">let</span> oldingi;\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> xavfsizQidir(s, ms) {\n  oldingi?.abort();\n  oldingi = <span class=\"k\">new</span> <span class=\"t\">AbortController</span>();\n  <span class=\"k\">try</span> {\n    ekran = <span class=\"k\">await</span> server(s, ms, oldingi.signal);\n  } <span class=\"k\">catch</span> (x) {\n    <span class=\"k\">if</span> (x.name !== <span class=\"s\">\"AbortError\"</span>) <span class=\"k\">throw</span> x;\n  }\n}\n<span class=\"k\">async</span> <span class=\"k\">function</span> xatoQidir(s, ms) {\n  ekran = <span class=\"k\">await</span> server(s, ms);\n}\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> qidir <span class=\"k\">of</span> [xatoQidir, xavfsizQidir]) {\n  <span class=\"k\">await</span> <span class=\"t\">Promise</span>.all([qidir(<span class=\"s\">\"o\"</span>, 60), qidir(<span class=\"s\">\"olma\"</span>, 20)]);\n  <span class=\"t\">console</span>.log(qidir.name, <span class=\"s\">\"-&gt;\"</span>, ekran);\n}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code>rad(signal.reason);</code></td><td>O'z asinxron funksiyangizni ham bekor qilinadigan qilsa bo'ladi: <code>signal</code> ni tinglang.</td></tr><tr><td>13</td><td><code>oldingi?.abort();</code></td><td>Yangi so'rov — eskisi bekor.</td></tr><tr><td>18</td><td><code><span class=\"k\">if</span> (x.name !== <span class=\"s\">\"AbortError\"</span>) <span class=\"k\">throw</span> x;</code></td><td>Bekor qilish xatosini jimgina yutamiz, boshqasini — yo'q.</td></tr><tr><td>27</td><td><code><span class=\"t\">console</span>.log(qidir.name, <span class=\"s\">\"-&gt;\"</span>, ekran);</code></td><td>Xato variantda ekranda eski \"o\" qoldi, xavfsizida — \"olma\".</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">xatoQidir -&gt; natija: o\nxavfsizQidir -&gt; natija: olma</pre></details>\n<h2>Yuklash foizi</h2>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;progress&gt;&lt;/progress&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">const</span> javob = <span class=\"k\">await</span> <span class=\"t\">fetch</span>(<span class=\"s\">\"/api/matn\"</span>);\n<span class=\"k\">const</span> jami = +javob.headers.<span class=\"k\">get</span>(<span class=\"s\">\"content-length\"</span>);\n<span class=\"k\">const</span> bolaklar = [];\n<span class=\"k\">let</span> keldi = 0;\n\n<span class=\"k\">for</span> <span class=\"k\">await</span> (<span class=\"k\">const</span> b <span class=\"k\">of</span> javob.body) {\n  keldi += b.length;\n  bolaklar.push(b);\n  <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"progress\"</span>).value = keldi / jami;\n}\n<span class=\"k\">const</span> matn = <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Blob</span>(bolaklar).text();\n<span class=\"t\">console</span>.log(keldi === jami, matn.length, <span class=\"t\">document</span>.querySelector(<span class=\"s\">\"progress\"</span>).value);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">const</span> jami = +javob.headers.<span class=\"k\">get</span>(<span class=\"s\">\"content-length\"</span>);</code></td><td>Umumiy hajm. Server aytmasligi yoki siqilgan bo'lishi mumkin — unda foiz emas, \"keldi\" ni ko'rsating.</td></tr><tr><td>6</td><td><code><span class=\"k\">for</span> <span class=\"k\">await</span> (<span class=\"k\">const</span> b <span class=\"k\">of</span> javob.body) {</code></td><td><code>body</code> — oqim: bo'laklar (<code>Uint8Array</code>) kelishi bilan o'qiymiz.</td></tr><tr><td>11</td><td><code><span class=\"k\">const</span> matn = <span class=\"k\">await</span> <span class=\"k\">new</span> <span class=\"t\">Blob</span>(bolaklar).text();</code></td><td>Bo'laklarni yig'ib, matnga aylantirdik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true 12000 1</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Yuborish (upload) foizi uchun <code>fetch</code> hali noqulay — eski <code>XMLHttpRequest</code> da <code>xhr.upload.onprogress</code> bor.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>AbortController</code> + <code>{signal}</code>; <code>AbortSignal.timeout(ms)</code>.</li><li><code>AbortError</code> — ko'rsatilmaydi, <code>TimeoutError</code> — ko'rsatiladi.</li><li>Yangi qidiruvda eski so'rovni bekor qiling.</li><li>Foiz: <code>body</code> oqimi + <code>content-length</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "So'rovni bekor qiluvchi klass?"
+  },
+  {
+   "q": "Tayyor vaqt chegarasi: <code>AbortSignal.____(ms)</code>"
+  },
+  {
+   "q": "Bekor qilingandagi xato nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eskirgan javob nima?",
+   "options": [
+    "Oldingi so'rov keyin kelib bosib ketadi",
+    "Bo'sh",
+    "Keshdan kelgan",
+    "404"
+   ]
+  },
+  {
+   "q": "Bitta signal nechta so'rovga?",
+   "options": [
+    "0",
+    "Istagancha",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "q": "<code>AbortError</code> ni foydalanuvchiga?",
+   "options": [
+    "Ko'rsatilmaydi",
+    "reload",
+    "alert",
+    "Ko'rsatiladi"
+   ]
+  },
+  {
+   "q": "<code>javob.body</code>?",
+   "options": [
+    "Obyekt",
+    "Oqim",
+    "Satr",
+    "Blob"
+   ]
+  },
+  {
+   "q": "<code>content-length</code> yo'q bo'lsa?",
+   "options": [
+    "Xato",
+    "0",
+    "Foiz emas, keldi ko'rsatiladi",
+    "Bekor"
+   ]
+  },
+  {
+   "q": "Upload foizi?",
+   "options": [
+    "Worker",
+    "fetch",
+    "XMLHttpRequest",
+    "FormData"
+   ]
+  }
+ ]
+}

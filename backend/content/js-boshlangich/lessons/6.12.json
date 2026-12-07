@@ -1,0 +1,56 @@
+{
+ "id": "6.12",
+ "topic": 6,
+ "title": "Ko'p o'lchovli tuzilmalarni aylanish",
+ "html": "<div class=\"theory\"><p>Har bir daraja o'z turiga mos sikl bilan aylaniladi: obyekt — <code>for-in</code>, massiv — <code>for-of</code>.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Obyekt + massiv</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> data = {\n  fruits: [<span class=\"s\">'olma'</span>, <span class=\"s\">'nok'</span>],\n  vegs: [<span class=\"s\">'sabzi'</span>, <span class=\"s\">'piyoz'</span>],\n};\n<span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">in</span> data) {           <span class=\"c\">// obyekt</span>\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> item <span class=\"k\">of</span> data[key]) {   <span class=\"c\">// massiv</span>\n    console.log(key + <span class=\"s\">': '</span> + item);\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let data = {\\n  fruits: [&#x27;olma&#x27;, &#x27;nok&#x27;],\\n  vegs: [&#x27;sabzi&#x27;, &#x27;piyoz&#x27;],\\n};\\nfor (let key in data) {           // obyekt\\n  for (let item of data[key]) {   // massiv\\n    console.log(key + &#x27;: &#x27; + item);\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>{a: [1, 2], b: [3, 4, 5]}</code> tuzilmasidagi barcha sonlar yig'indisini toping.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: [<span class=\"n\">1</span>, <span class=\"n\">2</span>], b: [<span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>]};\n<span class=\"k\">let</span> sum = <span class=\"n\">0</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">in</span> obj) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> num <span class=\"k\">of</span> obj[key]) {\n    sum += num;\n  }\n}\nconsole.log(sum);  <span class=\"c\">// 15</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: [1, 2], b: [3, 4, 5]};\\nlet sum = 0;\\nfor (let key in obj) {\\n  for (let num of obj[key]) {\\n    sum += num;\\n  }\\n}\\nconsole.log(sum);  // 15&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Obyekt darajasi qaysi sikl bilan aylaniladi?",
+   "options": [
+    "<code>while</code>",
+    "<code>for-in</code>",
+    "<code>for-of</code>",
+    "Faqat <code>for</code>"
+   ]
+  },
+  {
+   "q": "Massiv darajasi qaysi sikl bilan qulay aylaniladi?",
+   "options": [
+    "<code>for-of</code>",
+    "<code>for-in</code>",
+    "<code>switch</code>",
+    "<code>if</code>"
+   ]
+  },
+  {
+   "q": "<code>{a: [1, 2], b: [3, 4, 5]}</code> dagi sonlar yig'indisi?",
+   "options": [
+    "5",
+    "10",
+    "3",
+    "15"
+   ]
+  },
+  {
+   "q": "Ichki sikl yozilishi: <code>for (let item of ___)</code>",
+   "options": [
+    "<code>data[key]</code>",
+    "<code>data</code>",
+    "<code>key</code>",
+    "<code>data.key</code>"
+   ]
+  },
+  {
+   "q": "<code>for (let key in data)</code> da <code>key</code> nima?",
+   "options": [
+    "Kalit nomi (satr)",
+    "Indeks raqami",
+    "Qiymat",
+    "Massiv"
+   ]
+  }
+ ],
+ "source_n": 180
+}

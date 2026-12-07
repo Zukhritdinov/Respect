@@ -1,0 +1,56 @@
+{
+ "id": "30.10",
+ "topic": 30,
+ "title": "Elementlarni klonlash",
+ "html": "<div class=\"theory\"><p><code>elem.cloneNode(true)</code> — elementning ichidagilari bilan to'liq nusxasi. <code>false</code> — faqat elementning o'zi (ichisiz). Ishlovchilar nusxalanmaydi!</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Nusxa olish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"card\"</span> <span class=\"t\">style</span>=<span class=\"s\">\"border:1px solid;padding:5px;margin:3px\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>Kartochka<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span> <span class=\"k\">&lt;i</span><span class=\"k\">&gt;</span>matni<span class=\"k\">&lt;/i</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"btn\"</span><span class=\"k\">&gt;</span>Nusxalash<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> card = document.querySelector(<span class=\"s\">'#card'</span>);\ndocument.querySelector(<span class=\"s\">'#btn'</span>).addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  <span class=\"k\">let</span> clone = card.cloneNode(<span class=\"k\">true</span>);\n  clone.removeAttribute(<span class=\"s\">'id'</span>);       <span class=\"c\">// id takrorlanmasin</span>\n  <span class=\"k\">this</span>.before(clone);\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;card\\&quot; style=\\&quot;border:1px solid;padding:5px;margin:3px\\&quot;&gt;&lt;b&gt;Kartochka&lt;/b&gt; &lt;i&gt;matni&lt;/i&gt;&lt;/div&gt;\\n&lt;button id=\\&quot;btn\\&quot;&gt;Nusxalash&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let card = document.querySelector(&#x27;#card&#x27;);\\ndocument.querySelector(&#x27;#btn&#x27;).addEventListener(&#x27;click&#x27;, function() {\\n  let clone = card.cloneNode(true);\\n  clone.removeAttribute(&#x27;id&#x27;);       // id takrorlanmasin\\n  this.before(clone);\\n});&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ro'yxatning birinchi <code>li</code> sini 3 marta klonlab, ro'yxat oxiriga qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;ul</span> <span class=\"t\">id</span>=<span class=\"s\">\"list\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>namuna<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span> band<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> list = document.querySelector(<span class=\"s\">'#list'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; <span class=\"n\">3</span>; i++) {\n  list.appendChild(list.firstElementChild.cloneNode(<span class=\"k\">true</span>));\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul id=\\&quot;list\\&quot;&gt;&lt;li&gt;&lt;b&gt;namuna&lt;/b&gt; band&lt;/li&gt;&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let list = document.querySelector(&#x27;#list&#x27;);\\nfor (let i = 0; i &lt; 3; i++) {\\n  list.appendChild(list.firstElementChild.cloneNode(true));\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>elem.cloneNode(true)</code>?",
+   "options": [
+    "Ishlovchilar bilan nusxa",
+    "Faqat elementning o'zi",
+    "Elementni ko'chiradi",
+    "Ichidagilari bilan to'liq nusxa"
+   ]
+  },
+  {
+   "q": "<code>cloneNode(false)</code>?",
+   "options": [
+    "null",
+    "Faqat element, ichisiz",
+    "Xato",
+    "To'liq nusxa"
+   ]
+  },
+  {
+   "q": "addEventListener ishlovchilari nusxalanadimi?",
+   "options": [
+    "Ha",
+    "Faqat true bilan",
+    "Faqat click",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Klondan id ni olib tashlash nimaga?",
+   "options": [
+    "Stil uchun",
+    "Majburiy, aks holda xato",
+    "id sahifada takrorlanmasligi uchun",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "Klon avtomatik sahifaga qo'shiladimi?",
+   "options": [
+    "Ha, asl element yoniga",
+    "Ba'zan",
+    "Ha, body oxiriga",
+    "Yo'q"
+   ]
+  }
+ ],
+ "source_n": 464
+}

@@ -1,0 +1,62 @@
+{
+ "id": "1.3",
+ "topic": 1,
+ "title": "Oddiy tiplar va Any",
+ "html": "<p>Eng ko'p ishlatiladigan beshta oddiy tip va \"istalgan narsa\" degan <code>Any</code>:</p>\n<table><thead><tr><th>Tip</th><th>Nima</th><th>Misol</th></tr></thead><tbody><tr><td><code>str</code></td><td>Matn</td><td><code>\"salom\"</code></td></tr><tr><td><code>int</code></td><td>Butun son</td><td><code>42</code></td></tr><tr><td><code>float</code></td><td>Kasr son</td><td><code>3.14</code></td></tr><tr><td><code>bool</code></td><td>Ha yoki yo'q</td><td><code>True</code>, <code>False</code></td></tr><tr><td><code>bytes</code></td><td>Baytlar (fayl, tarmoq)</td><td><code>b\"abc\"</code></td></tr><tr><td><code>Any</code></td><td>Istalgan narsa — tekshirma</td><td>hammasi</td></tr></tbody></table>\n<p>Bu tiplarda uch qiziq joy bor. Ularni hozir bilib qo'ysangiz, keyin ko'p vaqt tejaysiz:</p>\n<pre><span class=\"k\">from</span> decimal <span class=\"k\">import</span> Decimal\n\n<span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>), <span class=\"k\">True</span> + <span class=\"k\">True</span>)\n<span class=\"t\">print</span>(0.1 + 0.2, 0.1 + 0.2 == 0.3)\n<span class=\"t\">print</span>(Decimal(<span class=\"s\">\"0.1\"</span>) + Decimal(<span class=\"s\">\"0.2\"</span>), 2 ** 70)\n<span class=\"t\">print</span>(<span class=\"s\">\"salom\"</span>.encode(), <span class=\"s\">b\"abc\"</span>[0], <span class=\"t\">len</span>(<span class=\"s\">\"o'zbek\"</span>), <span class=\"t\">len</span>(<span class=\"s\">\"ёш\"</span>.encode()))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"t\">isinstance</span>(<span class=\"k\">True</span>, <span class=\"t\">int</span>), <span class=\"k\">True</span> + <span class=\"k\">True</span>)</code></td><td><code>bool</code> aslida <code>int</code> ning turi: <code>True</code> — 1. Shuning uchun \"son keldimi?\" tekshiruvidan <code>True</code> ham o'tib ketadi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(0.1 + 0.2, 0.1 + 0.2 == 0.3)</code></td><td>Kasrlar kompyuterda aniq saqlanmaydi. Pul uchun <code>float</code> ishlatmang.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(Decimal(<span class=\"s\">\"0.1\"</span>) + Decimal(<span class=\"s\">\"0.2\"</span>), 2 ** 70)</code></td><td>Pul uchun <code>Decimal</code> (14.3) yoki butun son (so'm, tiyin). Butun sonning esa chegarasi yo'q.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"salom\"</span>.encode(), <span class=\"s\">b\"abc\"</span>[0], <span class=\"t\">len</span>(<span class=\"s\">\"o'zbek\"</span>), <span class=\"t\">len</span>(<span class=\"s\">\"ёш\"</span>.encode()))</code></td><td>Matn va baytlar boshqa-boshqa: <code>encode()</code> matnni baytlarga aylantiradi. Kirill harfi ikki bayt egallaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True 2\n0.30000000000000004 False\n0.3 1180591620717411303424\nb'salom' 97 6 4</pre></details>\n<h3>Any — tekshiruvni o'chirish</h3>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Any\n\n\n<span class=\"k\">def</span> chiqar(narsa: Any) -&gt; <span class=\"k\">None</span>:\n    <span class=\"t\">print</span>(<span class=\"t\">type</span>(narsa).<span class=\"t\">__name__</span>, narsa)\n\n\n<span class=\"k\">for</span> x <span class=\"k\">in</span> [5, <span class=\"s\">\"matn\"</span>, <span class=\"k\">None</span>, [1, 2], {<span class=\"s\">\"a\"</span>: 1}]:\n    chiqar(x)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">def</span> chiqar(narsa: Any) -&gt; <span class=\"k\">None</span>:</code></td><td><code>-&gt; None</code> — funksiya hech narsa qaytarmaydi. <code>Any</code> — muharrir ham, mypy ham bu parametrni <b>tekshirmaydi</b> va yordam bermaydi.</td></tr><tr><td>9</td><td><code>chiqar(x)</code></td><td>Hammasi o'tdi. <code>Any</code> ni faqat haqiqatan har xil ma'lumot kelganda ishlating.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">int 5\nstr matn\nNoneType None\nlist [1, 2]\ndict {'a': 1}</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"1.3\"><div class=\"card\"><b>🧪 Interaktiv: qiymat qaysi tip?</b><br>Qiymat yozing yoki chipni bosing:\n <div class=\"chips\" id=\"chips\"><span>42</span><span>3.14</span><span>True</span><span>\"salom\"</span><span>b\"abc\"</span><span>None</span></div>\n <input id=\"tv\" placeholder='masalan: 7' oninput=\"typeOf()\"> <span class=\"fb\" id=\"tvr\"></span></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Oddiy tiplar: <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>, <code>bytes</code>.</li><li><code>True</code> — bu 1; pul uchun <code>float</code> emas.</li><li><code>Any</code> tekshiruvni o'chiradi — kam ishlating.</li><li>Keyingi dars: ro'yxat va lug'at tiplari.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "\"Istalgan tip\" degan ko'rsatma nomi (<code>typing</code> dan)?"
+  },
+  {
+   "q": "Hech narsa qaytarmaydigan funksiya: <code>def f() -&gt; ____:</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>isinstance(True, int)</code>?",
+   "options": [
+    "None",
+    "True",
+    "False",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Pul uchun yaramaydigan tip?",
+   "options": [
+    "Hammasi yaraydi",
+    "int",
+    "Decimal",
+    "float"
+   ]
+  },
+  {
+   "q": "<code>Any</code> parametrda muharrir yordami?",
+   "options": [
+    "Faqat matn uchun",
+    "To'liq",
+    "Faqat son uchun",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>b\"abc\"</code> qaysi tip?",
+   "options": [
+    "list",
+    "str",
+    "bool",
+    "bytes"
+   ]
+  },
+  {
+   "q": "Python'da eng katta <code>int</code>?",
+   "options": [
+    "2**63",
+    "Chegara yo'q",
+    "999999999",
+    "2 147 483 647"
+   ]
+  }
+ ]
+}

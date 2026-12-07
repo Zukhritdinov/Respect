@@ -1,0 +1,74 @@
+{
+ "id": "139.1",
+ "topic": 139,
+ "title": "Node asoslari",
+ "html": "<p><b>Node.js</b> — JavaScript'ni brauzersiz ishga tushiradi: server, buyruq qatori dasturlari, yig'uvchi vositalar (Vite ham Node'da ishlaydi). <code>document</code>, <code>window</code> <b>yo'q</b>, o'rniga fayl, tarmoq, jarayon bilan ishlash bor.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Brauzer — akvarium: baliq (kod) xavfsiz, lekin tashqariga chiqolmaydi. Node — ochiq daryo: imkoniyat ko'p, ehtiyotkorlik ham.</div>\n<h2>Uch turdagi modul</h2>\n<p class=\"ex-title\">📄 mat.mjs</p><pre class=\"out\">export const PI = 3.14;\nexport const qosh = (a, b) =&gt; a + b;</pre>\n<p class=\"ex-title\">📄 eski.cjs</p><pre class=\"out\">function kopaytir(a, b) {\n  return a * b;\n}\nmodule.exports = { kopaytir };</pre>\n<p class=\"ex-title\">📄 salom.txt</p><pre class=\"out\">Salom, Node!</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { readFileSync } <span class=\"k\">from</span> <span class=\"s\">\"node:fs\"</span>;\n<span class=\"k\">import</span> { qosh, PI } <span class=\"k\">from</span> <span class=\"s\">\"./mat.mjs\"</span>;\n<span class=\"k\">import</span> eski <span class=\"k\">from</span> <span class=\"s\">\"./eski.cjs\"</span>;\n\n<span class=\"t\">console</span>.log(qosh(2, 3), PI, eski.kopaytir(2, 3));\n<span class=\"t\">console</span>.log(readFileSync(<span class=\"s\">\"salom.txt\"</span>, <span class=\"s\">\"utf8\"</span>).trim());\n<span class=\"t\">console</span>.log(<span class=\"k\">import</span>.meta.url.endsWith(<span class=\"s\">\"misol.mjs\"</span>), <span class=\"k\">typeof</span> <span class=\"t\">document</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> { readFileSync } <span class=\"k\">from</span> <span class=\"s\">\"node:fs\"</span>;</code></td><td><b>Ichki</b> modul — <code>node:</code> old qo'shimchasi bilan: npm paketi bilan adashmaydi.</td></tr><tr><td>2</td><td><code><span class=\"k\">import</span> { qosh, PI } <span class=\"k\">from</span> <span class=\"s\">\"./mat.mjs\"</span>;</code></td><td><b>O'zimizniki</b> — <code>./</code> va kengaytma <b>shart</b> (brauzerdagi kabi).</td></tr><tr><td>3</td><td><code><span class=\"k\">import</span> eski <span class=\"k\">from</span> <span class=\"s\">\"./eski.cjs\"</span>;</code></td><td>Eski uslub (CommonJS): <code>module.exports</code> / <code>require</code>. Kitoblarda ko'p uchraydi; yangi kodda — <code>import</code>.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log(<span class=\"k\">import</span>.meta.url.endsWith(<span class=\"s\">\"misol.mjs\"</span>), <span class=\"k\">typeof</span> <span class=\"t\">document</span>);</code></td><td>Joriy fayl manzili; DOM yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5 3.14 6\nSalom, Node!\ntrue undefined</pre></details>\n<h2>Fayllar va yo'llar</h2>\n<pre><span class=\"k\">import</span> { readFile, writeFile, mkdir, readdir, rm } <span class=\"k\">from</span> <span class=\"s\">\"node:fs/promises\"</span>;\n<span class=\"k\">import</span> { join, extname, basename, resolve, sep } <span class=\"k\">from</span> <span class=\"s\">\"node:path\"</span>;\n\n<span class=\"k\">await</span> mkdir(<span class=\"s\">\"data/rasm\"</span>, { recursive: <span class=\"k\">true</span> });\n<span class=\"k\">await</span> writeFile(<span class=\"s\">\"data/a.json\"</span>, <span class=\"t\">JSON</span>.stringify({ son: 1 }));\n<span class=\"k\">await</span> writeFile(<span class=\"s\">\"data/b.txt\"</span>, <span class=\"s\">\"bir\\nikki\\n\"</span>);\n<span class=\"t\">console</span>.log((<span class=\"k\">await</span> readdir(<span class=\"s\">\"data\"</span>)).sort());\n\n<span class=\"k\">const</span> obyekt = <span class=\"t\">JSON</span>.parse(<span class=\"k\">await</span> readFile(<span class=\"s\">\"data/a.json\"</span>, <span class=\"s\">\"utf8\"</span>));\n<span class=\"t\">console</span>.log(obyekt.son + 1);\n\n<span class=\"t\">console</span>.log(extname(<span class=\"s\">\"foto.tar.gz\"</span>), basename(<span class=\"s\">\"/uy/foto.png\"</span>, <span class=\"s\">\".png\"</span>), join(<span class=\"s\">\"a\"</span>, <span class=\"s\">\"..\"</span>, <span class=\"s\">\"b\"</span>).replaceAll(sep, <span class=\"s\">\"/\"</span>));\n\n<span class=\"k\">const</span> asos = resolve(<span class=\"s\">\"data\"</span>);\n<span class=\"k\">const</span> xavfsiz = (nom) =&gt; resolve(asos, nom).startsWith(asos + sep);\n<span class=\"t\">console</span>.log(xavfsiz(<span class=\"s\">\"a.json\"</span>), xavfsiz(<span class=\"s\">\"../sir.txt\"</span>));\n\n<span class=\"k\">await</span> readFile(<span class=\"s\">\"yoq.txt\"</span>).<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.code));\n<span class=\"k\">await</span> rm(<span class=\"s\">\"data\"</span>, { recursive: <span class=\"k\">true</span> });</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> { readFile, writeFile, mkdir, readdir, rm } <span class=\"k\">from</span> <span class=\"s\">\"node:fs/promises\"</span>;</code></td><td><code>fs/promises</code> — kutishda dasturni <b>to'xtatmaydi</b>. <code>readFileSync</code> esa serverda hammani kuttiradi.</td></tr><tr><td>7</td><td><code><span class=\"t\">console</span>.log((<span class=\"k\">await</span> readdir(<span class=\"s\">\"data\"</span>)).sort());</code></td><td>Tartib kafolatlanmagan — saralab olamiz.</td></tr><tr><td>12</td><td><code><span class=\"t\">console</span>.log(extname(<span class=\"s\">\"foto.tar.gz\"</span>), basename(<span class=\"s\">\"/uy/foto.png\"</span>, <span class=\"s\">\".png\"</span>), join(<span class=\"s\">\"a\"</span>, <span class=\"s\">\"..\"</span>, <span class=\"s\">\"b\"</span>).replaceAll(sep, <span class=\"s\">\"/\"</span>));</code></td><td>Yo'lni qo'lda <code>+</code> bilan ulamang: Windows'da <code>\\</code>, Linux'da <code>/</code>.</td></tr><tr><td>15</td><td><code><span class=\"k\">const</span> xavfsiz = (nom) =&gt; resolve(asos, nom).startsWith(asos + sep);</code></td><td>Foydalanuvchi bergan fayl nomi papkadan <b>chiqib ketmasin</b> (path traversal).</td></tr><tr><td>18</td><td><code><span class=\"k\">await</span> readFile(<span class=\"s\">\"yoq.txt\"</span>).<span class=\"k\">catch</span>((x) =&gt; <span class=\"t\">console</span>.log(x.code));</code></td><td>Xato turi <code>code</code> da: <code>ENOENT</code> — fayl yo'q.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'a.json', 'b.txt', 'rasm' ]\n2\n.gz foto b\ntrue false\nENOENT</pre></details>\n<h2>process: muhit va argumentlar</h2>\n<pre><span class=\"k\">import</span> { parseArgs } <span class=\"k\">from</span> <span class=\"s\">\"node:util\"</span>;\n\n<span class=\"k\">const</span> { values, positionals } = parseArgs({\n  args: [<span class=\"s\">\"salom\"</span>, <span class=\"s\">\"--til\"</span>, <span class=\"s\">\"uz\"</span>, <span class=\"s\">\"-k\"</span>],\n  options: { til: { type: <span class=\"s\">\"string\"</span> }, katta: { type: <span class=\"s\">\"boolean\"</span>, short: <span class=\"s\">\"k\"</span> } },\n  allowPositionals: <span class=\"k\">true</span>,\n});\n<span class=\"t\">console</span>.log(values.til, values.katta, positionals);\n\n<span class=\"t\">console</span>.log(process.env.YOQ ?? <span class=\"s\">\"standart\"</span>, process.argv.length &gt;= 2);\nprocess.on(<span class=\"s\">\"exit\"</span>, (kod) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"chiqish kodi:\"</span>, kod));\nprocess.exitCode = 0;</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">const</span> { values, positionals } = parseArgs({</code></td><td>Buyruq qatorini o'zimiz bo'laklamaymiz. Haqiqiy dasturda <code>args</code> yozilmaydi — o'zi oladi.</td></tr><tr><td>10</td><td><code><span class=\"t\">console</span>.log(process.env.YOQ ?? <span class=\"s\">\"standart\"</span>, process.argv.length &gt;= 2);</code></td><td>Maxfiy kalitlar koddan emas, <b>muhitdan</b> (<code>process.env</code>) olinadi.</td></tr><tr><td>12</td><td><code>process.exitCode = 0;</code></td><td><code>process.exit()</code> o'rniga <code>exitCode</code>: yozilayotgan fayl uzilib qolmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">uz true [ 'salom' ]\nstandart true\nchiqish kodi: 0</pre></details>\n<h2>npm va package.json</h2>\n<pre class=\"shell\">npm init -y\nnpm install express\nnpm install -D vite\nnpm run dev\nnpx cowsay salom</pre>\n<table><thead><tr><th>Narsa</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>dependencies</code></td><td>Dasturga kerak</td></tr><tr><td><code>devDependencies</code></td><td>Faqat ishlab chiqishda</td></tr><tr><td><code>scripts</code></td><td><code>npm run nom</code> buyruqlari</td></tr><tr><td><code>\"type\": \"module\"</code></td><td><code>.js</code> fayllar ESM</td></tr><tr><td><code>package-lock.json</code></td><td>Aniq versiyalar — git'ga qo'shiladi; serverda <code>npm ci</code></td></tr><tr><td><code>^1.2.3</code></td><td>1.x ichida yangilansa bo'ladi; <code>~1.2.3</code> — 1.2.x</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Node — brauzersiz JS; DOM yo'q, fs/tarmoq bor.</li><li><code>node:</code> ichki modul, <code>./fayl.mjs</code>, npm paketi; ESM va CommonJS.</li><li><code>fs/promises</code>, <code>path</code>; foydalanuvchi yo'lini tekshiring.</li><li><code>process.env</code>, <code>parseArgs</code>, <code>package.json</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ichki modul old qo'shimchasi?"
+  },
+  {
+   "q": "Fayl yo'q xatosi kodi?"
+  },
+  {
+   "q": "Eski modul tizimida eksport: <code>module.____</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Node'da <code>document</code>?",
+   "options": [
+    "import qilinadi",
+    "Yo'q",
+    "Bor",
+    "Faqat Windows"
+   ]
+  },
+  {
+   "q": "Serverda <code>readFileSync</code>?",
+   "options": [
+    "Hammani kuttiradi",
+    "Majburiy",
+    "Tezroq",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>\"type\": \"module\"</code>?",
+   "options": [
+    "TypeScript",
+    ".js — ESM",
+    "Test",
+    "CommonJS"
+   ]
+  },
+  {
+   "q": "Maxfiy kalit?",
+   "options": [
+    "process.env",
+    "package.json",
+    "README",
+    "Kodda"
+   ]
+  },
+  {
+   "q": "Path traversal?",
+   "options": [
+    "Papkadan chiqib ketish",
+    "Xato kengaytma",
+    "Sekin yo'l",
+    "Arxiv"
+   ]
+  },
+  {
+   "q": "package-lock.json git'da?",
+   "options": [
+    "Farqsiz",
+    "Ha",
+    "Yo'q",
+    "Faqat CI'da"
+   ]
+  }
+ ]
+}

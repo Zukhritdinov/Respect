@@ -1,0 +1,62 @@
+{
+ "id": "61.1",
+ "topic": 61,
+ "title": "response.status_code va 53–61 xulosasi",
+ "html": "<p>55-mavzuda <code>response.status_code</code> bilan upsert'ni ko'rdik. Yana bir tipik holat — <b>202 Accepted</b>: so'rov qabul qilindi, lekin natija hali tayyor emas (masalan, uzoq hisobot navbatga qo'yildi). Natija tayyor bo'lsa — 200, hali tayyorlanayotgan bo'lsa — 202 va holat:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, HTTPException, Response, status\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\nHISOBOTLAR = {<span class=\"s\">\"h1\"</span>: <span class=\"s\">\"tayyor\"</span>, <span class=\"s\">\"h2\"</span>: <span class=\"s\">\"tayyorlanmoqda\"</span>}\n\n\n<span class=\"k\">class</span> Holat(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">str</span>\n    holat: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/hisobot/{hid}\"</span>, response_model=Holat)\n<span class=\"k\">def</span> hisobot(hid: <span class=\"t\">str</span>, response: Response):\n    <span class=\"k\">if</span> hid <span class=\"k\">not</span> <span class=\"k\">in</span> HISOBOTLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Hisobot topilmadi\"</span>)\n    <span class=\"k\">if</span> HISOBOTLAR[hid] != <span class=\"s\">\"tayyor\"</span>:\n        response.status_code = status.HTTP_202_ACCEPTED\n        response.headers[<span class=\"s\">\"Retry-After\"</span>] = <span class=\"s\">\"30\"</span>\n    <span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: hid, <span class=\"s\">\"holat\"</span>: HISOBOTLAR[hid], <span class=\"s\">\"ichki_navbat\"</span>: <span class=\"s\">\"worker-3\"</span>}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code><span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Hisobot topilmadi\"</span>)</code></td><td>Xato holat — <code>HTTPException</code> (26-mavzu): bajarilish to'xtaydi, javob tanasi xato xabari bo'ladi.</td></tr><tr><td>18</td><td><code>response.status_code = status.HTTP_202_ACCEPTED</code></td><td>Muvaffaqiyatli, lekin boshqa status — <code>response.status_code</code>: bajarilish davom etadi va odatdagi javob qaytadi.</td></tr><tr><td>19</td><td><code>response.headers[<span class=\"s\">\"Retry-After\"</span>] = <span class=\"s\">\"30\"</span></code></td><td><code>Retry-After</code> — mijozga \"30 soniyadan keyin qayta so'ra\" degan standart header.</td></tr><tr><td>20</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"id\"</span>: hid, <span class=\"s\">\"holat\"</span>: HISOBOTLAR[hid], <span class=\"s\">\"ichki_navbat\"</span>: <span class=\"s\">\"worker-3\"</span>}</code></td><td><code>ichki_navbat</code> <code>response_model</code> filtridan o'tmaydi — status o'zgarsa ham filtr ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /hisobot/h1\n← 200\n{\"id\": \"h1\", \"holat\": \"tayyor\"}\n\n→ GET /hisobot/h2\n← 202\n  retry-after: 30\n{\"id\": \"h2\", \"holat\": \"tayyorlanmoqda\"}\n\n→ GET /hisobot/h9\n← 404\n{\"detail\": \"Hisobot topilmadi\"}</pre></details>\n<table><thead><tr><th>Usul</th><th>Bajarilish</th><th>Tana</th><th>Qachon</th></tr></thead><tbody><tr><td><code>status_code=</code> dekoratorda</td><td>—</td><td>Odatdagi</td><td>Har doim bir xil kod</td></tr><tr><td><code>response.status_code = ...</code></td><td>Davom etadi</td><td>Odatdagi (filtr bilan)</td><td>Muvaffaqiyatli, lekin holatga qarab (200/201/202)</td></tr><tr><td><code>raise HTTPException(...)</code></td><td>To'xtaydi</td><td>Xato xabari</td><td>Xato (4xx)</td></tr><tr><td><code>return JSONResponse(status_code=...)</code></td><td>—</td><td>O'zingizniki (filtrsiz)</td><td>Javobni to'liq o'zingiz boshqarasiz</td></tr></tbody></table>\n<h2>Bo'lim xulosasi (53–61): javobni boshqarish</h2>\n<table><thead><tr><th>Kerak</th><th>Vosita</th><th>Mavzu</th></tr></thead><tbody><tr><td>Oqim, fayl</td><td><code>StreamingResponse</code>, <code>FileResponse</code></td><td>53</td></tr><tr><td>Hujjatdagi nom va qo'shimchalar</td><td><code>operation_id</code>, <code>openapi_extra</code></td><td>54</td></tr><tr><td>Holatga qarab status</td><td><code>response.status_code</code></td><td>55, 61</td></tr><tr><td>Istalgan format</td><td><code>Response(content, media_type)</code></td><td>56</td></tr><tr><td>HTML, matn, yo'naltirish</td><td><code>response_class=...</code>, <code>RedirectResponse</code></td><td>57</td></tr><tr><td>Qo'shimcha javoblar hujjati</td><td><code>responses={...}</code></td><td>58</td></tr><tr><td>Cookie</td><td><code>response.set_cookie(...)</code></td><td>59</td></tr><tr><td>Header</td><td><code>response.headers[...]</code></td><td>60</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"61.1\"><div class=\"card\"><b>🧪 Simulyator.</b> task_id: <select id=\"sh_i\"><option>foo</option><option>bar</option><option>new</option></select> <button class=\"b\" onclick=\"stC()\">PUT yuborish</button> <button class=\"b\" onclick=\"stC(1)\">↺ tiklash</button>\n<pre id=\"sh_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>response.status_code = ...</code> — muvaffaqiyatli javobning statusini holatga qarab o'zgartirish; <code>response_model</code> saqlanadi.</li><li>Xato uchun — <code>HTTPException</code>, holat uchun — <code>response.status_code</code>.</li><li>202 Accepted + <code>Retry-After</code> — uzoq ishlar uchun.</li><li>Keyingi mavzu: ilg'or bog'liqliklar.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "\"Qabul qilindi, natija hali tayyor emas\" status kodi?"
+  },
+  {
+   "q": "Mijozga qachon qayta so'rash kerakligini aytadigan header?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>response.status_code</code> dan keyin bajarilish?",
+   "options": [
+    "Davom etadi",
+    "Qayta boshlanadi",
+    "To'xtaydi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Xato holat uchun?",
+   "options": [
+    "response.status_code",
+    "print",
+    "HTTPException",
+    "return None"
+   ]
+  },
+  {
+   "q": "<code>response.status_code</code> va response_model?",
+   "options": [
+    "Xato",
+    "Faqat 200 da",
+    "Filtr ishlaydi",
+    "Filtr o'chadi"
+   ]
+  },
+  {
+   "q": "202 qachon?",
+   "options": [
+    "O'chirildi",
+    "Yaratildi",
+    "Topilmadi",
+    "Ish navbatga qo'yilib, natija hali yo'q"
+   ]
+  },
+  {
+   "q": "Bir xil kod har doim bo'lsa?",
+   "options": [
+    "HTTPException",
+    "Dekoratorda status_code=",
+    "response.status_code",
+    "JSONResponse"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "7.4",
+ "topic": 7,
+ "title": "Ichma-ich sikllar, enumerate, zip va tuzoqlar",
+ "html": "<h2>Ichma-ich sikllar</h2>\n<p>Sikl ichida sikl bo'lishi mumkin. Tashqi siklning <b>har bir</b> aylanishida ichki sikl <b>to'liq</b> aylanadi — soat va daqiqa mili kabi:</p>\n<pre><span class=\"k\">for</span> qator <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 4):\n    <span class=\"k\">for</span> ustun <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 6):\n        <span class=\"t\">print</span>(<span class=\"s\">f\"{qator * ustun:&gt;3}\"</span>, end=<span class=\"s\">\"\"</span>)\n    <span class=\"t\">print</span>()</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> ustun <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 6):</code></td><td>Har qator uchun 5 ta ustun: ichki <code>print</code> jami 3 × 5 = 15 marta bajariladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{qator * ustun:&gt;3}\"</span>, end=<span class=\"s\">\"\"</span>)</code></td><td><code>:&gt;3</code> — uch xonaga o'ngdan tekislash (5.5), ustunlar chiroyli tursin.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>()</code></td><td>Bu qator ichki sikldan tashqarida, tashqisining ichida: har qator tugagach yangi qatorga o'tadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">  1  2  3  4  5\n  2  4  6  8 10\n  3  6  9 12 15</pre></details>\n<h2>enumerate — tartib raqami bilan</h2>\n<pre>oquvchilar = [<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"Jasur\"</span>]\n<span class=\"k\">for</span> raqam, ism <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(oquvchilar, start=1):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{raqam}. {ism}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">for</span> raqam, ism <span class=\"k\">in</span> <span class=\"t\">enumerate</span>(oquvchilar, start=1):</code></td><td><code>enumerate</code> har qadamda ikkita qiymat beradi: raqam va element. <code>start=1</code> bo'lmasa, 0 dan sanaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1. Ali\n2. Lola\n3. Jasur</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> Boshqa tillardan kelganlar <code>for i in range(len(oquvchilar)):</code> deb, keyin <code>oquvchilar[i]</code> yozishadi. Ishlaydi, lekin Python'da odatda kerak emas: element kerak bo'lsa — oddiy <code>for</code>, raqam ham kerak bo'lsa — <code>enumerate</code>.</div>\n<h2>zip — bir nechta ro'yxat bo'ylab birga</h2>\n<pre>ismlar = [<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Lola\"</span>, <span class=\"s\">\"Jasur\"</span>]\nballar = [85, 92]\n<span class=\"k\">for</span> ism, ball <span class=\"k\">in</span> <span class=\"t\">zip</span>(ismlar, ballar):\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{ism}: {ball}\"</span>)\n<span class=\"k\">try</span>:\n    <span class=\"t\">list</span>(<span class=\"t\">zip</span>(ismlar, ballar, strict=<span class=\"k\">True</span>))\n<span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> xato:\n    <span class=\"t\">print</span>(<span class=\"s\">\"ValueError:\"</span>, xato)\n<span class=\"t\">print</span>(<span class=\"t\">dict</span>(<span class=\"t\">zip</span>(ismlar, ballar)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">for</span> ism, ball <span class=\"k\">in</span> <span class=\"t\">zip</span>(ismlar, ballar):</code></td><td>Har ikki ro'yxatdan bittadan oladi. Eng <b>qisqasi</b> tugaganda to'xtaydi: Jasur jimgina tushib qoldi!</td></tr><tr><td>6</td><td><code><span class=\"t\">list</span>(<span class=\"t\">zip</span>(ismlar, ballar, strict=<span class=\"k\">True</span>))</code></td><td><code>strict=True</code> — uzunliklar teng bo'lmasa xato bersin. Ma'lumot yo'qolmasin desangiz, shuni yozing.</td></tr><tr><td>9</td><td><code><span class=\"t\">print</span>(<span class=\"t\">dict</span>(<span class=\"t\">zip</span>(ismlar, ballar)))</code></td><td><code>zip</code> natijasidan lug'at yasash — juda ko'p ishlatiladigan usul (11-mavzu).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali: 85\nLola: 92\nValueError: zip() argument 2 is shorter than argument 1\n{'Ali': 85, 'Lola': 92}</pre></details>\n<p>Yuqoridagi <code>try</code>/<code>except</code> — xatoni ushlash; uni 17-mavzuda o'rganamiz. Hozircha: xato chiqsa, dastur yiqilmay, xabarini chiqaradi.</p>\n<h2>Ichma-ich sikldan chiqish</h2>\n<p><code>break</code> faqat <b>o'zi turgan</b> siklni to'xtatadi. Ikkalasidan chiqish uchun tashqi sikl ham tekshirishi kerak:</p>\n<pre>jadval = [[3, 8], [5, 7], [9, 1]]\ntopildi = <span class=\"k\">False</span>\n<span class=\"k\">for</span> qator <span class=\"k\">in</span> jadval:\n    <span class=\"k\">for</span> son <span class=\"k\">in</span> qator:\n        <span class=\"k\">if</span> son == 7:\n            topildi = <span class=\"k\">True</span>\n            <span class=\"k\">break</span>\n    <span class=\"k\">if</span> topildi:\n        <span class=\"t\">print</span>(<span class=\"s\">\"7 shu qatorda:\"</span>, qator)\n        <span class=\"k\">break</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>topildi = <span class=\"k\">False</span></code></td><td>Bayroq o'zgaruvchi: \"topildimi?\" degan savolning javobi.</td></tr><tr><td>7</td><td><code><span class=\"k\">break</span></code></td><td>Ichki sikldan chiqdik, lekin tashqisi hali davom etmoqda.</td></tr><tr><td>8</td><td><code><span class=\"k\">if</span> topildi:</code></td><td>Bayroqni tekshirib, tashqi sikldan ham chiqamiz. (Funksiya ichida <code>return</code> bilan bu yanada oson — 13-mavzu.)</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">7 shu qatorda: [5, 7]</pre></details>\n<h2>Tuzoq: yurib turib o'chirish</h2>\n<pre>sonlar = [2, 4, 5, 6]\n<span class=\"k\">for</span> s <span class=\"k\">in</span> sonlar:\n    <span class=\"k\">if</span> s % 2 == 0:\n        sonlar.remove(s)\n<span class=\"t\">print</span>(sonlar)\nsonlar = [2, 4, 5, 6]\n<span class=\"k\">for</span> s <span class=\"k\">in</span> sonlar[:]:\n    <span class=\"k\">if</span> s % 2 == 0:\n        sonlar.remove(s)\n<span class=\"t\">print</span>(sonlar)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>sonlar.remove(s)</code></td><td>Elementlar chapga suriladi, sikl esa keyingi o'ringa o'tadi — 4 <b>tekshirilmay qoldi</b>.</td></tr><tr><td>7</td><td><code><span class=\"k\">for</span> s <span class=\"k\">in</span> sonlar[:]:</code></td><td><code>sonlar[:]</code> — nusxa. Nusxa bo'ylab yuramiz, aslidan o'chiramiz: hammasi to'g'ri. Bundan ham toza usul 12-mavzuda (comprehension).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[4, 5]\n[5]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ichki sikl tashqisining har aylanishida to'liq bajariladi.</li><li><code>enumerate(r, start=1)</code> — raqam va element; <code>zip(a, b)</code> — juft-juft.</li><li><code>zip</code> eng qisqasida to'xtaydi; <code>strict=True</code> — xato beradi.</li><li>Ro'yxat bo'ylab yurayotganda uni o'zgartirmang — nusxa bo'ylab yuring.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(2):\n    <span class=\"k\">for</span> j <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n        <span class=\"t\">print</span>(<span class=\"s\">\"*\"</span>, end=<span class=\"s\">\"\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima? <code>print(list(enumerate(\"ab\")))</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(list(zip([1, 2, 3], \"xy\")))</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Tashqi 4, ichki 5 marta aylansa, ichki tana jami?",
+   "options": [
+    "9",
+    "20",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>enumerate([\"a\", \"b\"], start=1)</code> birinchi juftligi?",
+   "options": [
+    "(1, \"a\")",
+    "1",
+    "(0, \"a\")",
+    "(\"a\", 1)"
+   ]
+  },
+  {
+   "q": "<code>zip([1, 2, 3], [\"a\", \"b\"])</code> nechta juft?",
+   "options": [
+    "2",
+    "5",
+    "Xato",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>zip(..., strict=True)</code> uzunlik teng bo'lmasa?",
+   "options": [
+    "Jim turadi",
+    "ValueError",
+    "None qo'shadi",
+    "Qisqasi bo'yicha"
+   ]
+  },
+  {
+   "q": "Ro'yxat bo'ylab yurib, undan o'chirish?",
+   "options": [
+    "Elementlar o'tkazib yuborilishi mumkin",
+    "Tezroq",
+    "Har doim xato",
+    "Xavfsiz"
+   ]
+  },
+  {
+   "q": "Ichki <code>break</code> tashqi siklni to'xtatadimi?",
+   "options": [
+    "Faqat for'da",
+    "Faqat while'da",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Raqam va element birga kerak. Eng toza usul?",
+   "options": [
+    "<code>zip</code>",
+    "<code>enumerate</code>",
+    "<code>while</code>",
+    "<code>range(len())</code>"
+   ]
+  }
+ ]
+}

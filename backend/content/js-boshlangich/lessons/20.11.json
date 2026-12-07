@@ -1,0 +1,56 @@
+{
+ "id": "20.11",
+ "topic": 20,
+ "title": "Elementning HTML kodi (innerHTML)",
+ "html": "<div class=\"theory\">\n<p><code>innerHTML</code> xossasi teg ichidagi <b>HTML kodni</b> saqlaydi, ichki teglari bilan birga.</p>\n<table class=\"tbl\">\n  <tr><th></th><th><code>textContent</code></th><th><code>innerHTML</code></th></tr>\n  <tr><td>O'qiganda</td><td>faqat matn: <code>text</code></td><td>teglari bilan: <code>&lt;b&gt;text&lt;/b&gt;</code></td></tr>\n  <tr><td>Yozganda</td><td>teglar <b>oddiy matn</b> bo'lib ko'rinadi</td><td>teglar <b>ishlaydi</b> (brauzer ularni HTML deb o'qiydi)</td></tr>\n</table>\n<div class=\"warn\">Foydalanuvchi kiritgan matnni <code>innerHTML</code> ga yozmang, chunki u ichiga zararli kod yozib qo'yishi mumkin. Oddiy matn uchun <code>textContent</code> xavfsizroq.</div></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. HTML kodni o'qish va yozish</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>text<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n\nconsole.log(elem.innerHTML);  <span class=\"c\">// '&lt;b&gt;text&lt;/b&gt;' — teglari bilan</span>\nelem.innerHTML = <span class=\"s\">'&lt;i&gt;!!!&lt;/i&gt;'</span>; <span class=\"c\">// &lt;i&gt; tegi ishlaydi — yozuv qiya bo'ladi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;&lt;b&gt;text&lt;/b&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\n\\nconsole.log(elem.innerHTML);  // &#x27;&lt;b&gt;text&lt;/b&gt;&#x27; — teglari bilan\\nelem.innerHTML = &#x27;&lt;i&gt;!!!&lt;/i&gt;&#x27;; // &lt;i&gt; tegi ishlaydi — yozuv qiya bo&#x27;ladi&quot;}\"></div>\n</div>\n<div class=\"demo\">\n<p class=\"ex-title\">2-misol. textContent va innerHTML farqi</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"a\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"b\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> a = document.querySelector(<span class=\"s\">'#a'</span>);\n<span class=\"k\">let</span> b = document.querySelector(<span class=\"s\">'#b'</span>);\n\na.textContent = <span class=\"s\">'&lt;b&gt;qalin?&lt;/b&gt;'</span>; <span class=\"c\">// teglar oddiy belgilar bo'lib ko'rinadi</span>\nb.innerHTML   = <span class=\"s\">'&lt;b&gt;qalin!&lt;/b&gt;'</span>; <span class=\"c\">// teg ishlaydi, matn qalin bo'ladi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;a\\&quot;&gt;&lt;/p&gt;\\n&lt;p id=\\&quot;b\\&quot;&gt;&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let a = document.querySelector(&#x27;#a&#x27;);\\nlet b = document.querySelector(&#x27;#b&#x27;);\\n\\na.textContent = &#x27;&lt;b&gt;qalin?&lt;/b&gt;&#x27;; // teglar oddiy belgilar bo&#x27;lib ko&#x27;rinadi\\nb.innerHTML   = &#x27;&lt;b&gt;qalin!&lt;/b&gt;&#x27;; // teg ishlaydi, matn qalin bo&#x27;ladi&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Abzats va tugma berilgan. Tugma bosilganda abzatsning HTML kodini o'qib, konsolga chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>Oddiy va <span class=\"k\">&lt;b</span><span class=\"k\">&gt;</span>qalin<span class=\"k\">&lt;/b</span><span class=\"k\">&gt;</span> va <span class=\"k\">&lt;i</span><span class=\"k\">&gt;</span>qiya<span class=\"k\">&lt;/i</span><span class=\"k\">&gt;</span> matn<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span><span class=\"k\">&gt;</span>HTML ni o'qish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n\nbutton.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  console.log(elem.innerHTML); <span class=\"c\">// ichki teglar bilan birga chiqadi</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;Oddiy va &lt;b&gt;qalin&lt;/b&gt; va &lt;i&gt;qiya&lt;/i&gt; matn&lt;/p&gt;\\n&lt;button id=\\&quot;button\\&quot;&gt;HTML ni o&#x27;qish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet button = document.querySelector(&#x27;#button&#x27;);\\n\\nbutton.addEventListener(&#x27;click&#x27;, function() {\\n  console.log(elem.innerHTML); // ichki teglar bilan birga chiqadi\\n});&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Abzats va tugma berilgan. Tugma bosilganda abzatsga <b>qalin</b> bo'lib ko'rinadigan yangi matn yozing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;p</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span><span class=\"k\">&gt;</span>Eski matn<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;button</span> <span class=\"t\">id</span>=<span class=\"s\">\"button\"</span><span class=\"k\">&gt;</span>Qalin matn yozish<span class=\"k\">&lt;/button</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\n<span class=\"k\">let</span> button = document.querySelector(<span class=\"s\">'#button'</span>);\n\nbutton.addEventListener(<span class=\"s\">'click'</span>, <span class=\"k\">function</span>() {\n  elem.innerHTML = <span class=\"s\">'&lt;b&gt;Yangi qalin matn&lt;/b&gt;'</span>; <span class=\"c\">// &lt;b&gt; tegi tufayli qalin</span>\n});</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p id=\\&quot;elem\\&quot;&gt;Eski matn&lt;/p&gt;\\n&lt;button id=\\&quot;button\\&quot;&gt;Qalin matn yozish&lt;/button&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.querySelector(&#x27;#elem&#x27;);\\nlet button = document.querySelector(&#x27;#button&#x27;);\\n\\nbutton.addEventListener(&#x27;click&#x27;, function() {\\n  elem.innerHTML = &#x27;&lt;b&gt;Yangi qalin matn&lt;/b&gt;&#x27;; // &lt;b&gt; tegi tufayli qalin\\n});&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "innerHTML nima saqlaydi?",
+   "options": [
+    "Faqat matnni",
+    "Stilni",
+    "Teg ichidagi HTML kodni (ichki teglar bilan)",
+    "Teg nomini"
+   ]
+  },
+  {
+   "q": "<code>&lt;p&gt;&lt;b&gt;text&lt;/b&gt;&lt;/p&gt;</code> uchun <code>innerHTML</code>?",
+   "options": [
+    "<code>'text'</code>",
+    "<code>'&lt;b&gt;text&lt;/b&gt;'</code>",
+    "<code>'&lt;p&gt;&lt;b&gt;text&lt;/b&gt;&lt;/p&gt;'</code>",
+    "<code>'b'</code>"
+   ]
+  },
+  {
+   "q": "Shu abzats uchun <code>textContent</code>?",
+   "options": [
+    "<code>'b'</code>",
+    "<code>'&lt;b&gt;text&lt;/b&gt;'</code>",
+    "<code>'text'</code>",
+    "<code>''</code>"
+   ]
+  },
+  {
+   "q": "<code>elem.textContent = '&lt;b&gt;qalin&lt;/b&gt;'</code> sahifada qanday ko'rinadi?",
+   "options": [
+    "Bo'sh",
+    "Qalin matn",
+    "Teglar oddiy belgilar bo'lib ko'rinadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Foydalanuvchi kiritgan matnni chiqarishda nega textContent xavfsizroq?",
+   "options": [
+    "Qisqaroq",
+    "Kiritilgan teglar/skriptlar ishlamaydi",
+    "Farqi yo'q",
+    "Tezroq"
+   ]
+  }
+ ],
+ "source_n": 349
+}

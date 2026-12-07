@@ -1,0 +1,74 @@
+{
+ "id": "4.1",
+ "topic": 4,
+ "title": "Path parametrlari va turlar",
+ "html": "<p>Do'kondagi har bir mahsulot uchun alohida funksiya yozib bo'lmaydi: <code>/products/1</code>, <code>/products/2</code>, ... minglab manzil. Buning o'rniga path'ning <b>o'zgaruvchi qismi</b> e'lon qilinadi — u <b>path parametri</b> deyiladi.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)\n<span class=\"k\">def</span> mahsulot(mahsulot_id):\n    <span class=\"k\">return</span> {<span class=\"s\">\"mahsulot_id\"</span>: mahsulot_id}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>6</td><td><code>@app.get(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)</code></td><td>Jingalak qavs ichidagi <code>mahsulot_id</code> — path parametri: URL'ning shu qismiga nima yozilsa, u o'zgaruvchiga tushadi.</td></tr><tr><td>7</td><td><code><span class=\"k\">def</span> mahsulot(mahsulot_id):</code></td><td>Funksiya parametrining nomi path'dagi nom bilan <b>aynan bir xil</b> bo'lishi kerak — FastAPI ularni nom bo'yicha bog'laydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /mahsulotlar/15\n← 200\n{\"mahsulot_id\": \"15\"}\n\n→ GET /mahsulotlar/olma\n← 200\n{\"mahsulot_id\": \"olma\"}</pre></details>\n<p>Natijaga qarang: <code>15</code> qo'shtirnoqda qaytdi, ya'ni u <b>matn</b>. URL'dagi hamma narsa aslida matn. Va <code>olma</code> ham hech qanday e'tirozsiz qabul qilindi — bu bizga kerak emas.</p>\n<h2>Tur izohi — o'girish va tekshirish</h2>\n<p>Parametrga tur izohi yozsak, FastAPI ikki ish qiladi: qiymatni shu turga <b>o'giradi</b> va o'girib bo'lmasa, so'rovni <b>rad etadi</b>:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)\n<span class=\"k\">def</span> mahsulot(mahsulot_id: <span class=\"t\">int</span>):\n    <span class=\"k\">return</span> {<span class=\"s\">\"mahsulot_id\"</span>: mahsulot_id, <span class=\"s\">\"keyingisi\"</span>: mahsulot_id + 1}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>7</td><td><code><span class=\"k\">def</span> mahsulot(mahsulot_id: <span class=\"t\">int</span>):</code></td><td><code>: int</code> — bitta tur izohi. Endi <code>mahsulot_id</code> funksiyaga allaqachon <b>son</b> bo'lib keladi.</td></tr><tr><td>8</td><td><code><span class=\"k\">return</span> {<span class=\"s\">\"mahsulot_id\"</span>: mahsulot_id, <span class=\"s\">\"keyingisi\"</span>: mahsulot_id + 1}</code></td><td>Shuning uchun u bilan hisoblash mumkin: 15 + 1 = 16. Tur izohisiz bu qator <code>TypeError</code> berardi (matnga son qo'shib bo'lmaydi).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /mahsulotlar/15\n← 200\n{\"mahsulot_id\": 15, \"keyingisi\": 16}\n\n→ GET /mahsulotlar/olma\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"path\", \"mahsulot_id\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"olma\"}]}</pre></details>\n<h2>422 xatosini o'qish</h2>\n<p><code>olma</code> so'roviga FastAPI funksiyani umuman chaqirmadi — <b>422 Unprocessable Entity</b> (\"ma'lumotni qayta ishlab bo'lmaydi\") qaytardi. Javob tuzilishi doim bir xil:</p>\n<table><thead><tr><th>Maydon</th><th>Ma'nosi</th><th>Bizning misolda</th></tr></thead><tbody><tr><td><code>type</code></td><td>Xato turi (mashina uchun)</td><td><code>int_parsing</code> — butun songa o'girib bo'lmadi</td></tr><tr><td><code>loc</code></td><td>Xato <b>qayerda</b>: manba va maydon nomi</td><td><code>[\"path\", \"mahsulot_id\"]</code> — path'dagi <code>mahsulot_id</code></td></tr><tr><td><code>msg</code></td><td>Odam uchun tushuntirish</td><td>\"Input should be a valid integer...\"</td></tr><tr><td><code>input</code></td><td>Mijoz aslida nima yubordi</td><td><code>\"olma\"</code></td></tr></tbody></table>\n<div class=\"tip\"><b>📌 Eslatma:</b> Bu tekshiruvni <b>Pydantic</b> bajaradi (1.7-dars). Siz bitta <code>int</code> yozdingiz — tekshirish, xato xabari va hujjatdagi \"integer\" belgisi avtomatik paydo bo'ldi. Kasr son (<code>4.2</code>) ham <code>int</code> uchun rad etiladi.</div>\n<p>Boshqa turlar ham xuddi shunday ishlaydi: <code>float</code>, <code>str</code>, <code>bool</code>, <code>UUID</code>, <code>date</code> va boshqalar (14-mavzu).</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"4.1\"><div class=\"card\"><b>🧪 Interaktiv: URL → funksiya</b><br>\n<code>/items/</code><input id=\"p1i\" value=\"3\" size=\"8\" oninput=\"pp1()\"> tip: <select id=\"p1t\" onchange=\"pp1()\"><option value=\"s\">tip e'lon qilinmagan: item_id</option><option value=\"i\">item_id: int</option></select>\n<div class=\"flow\" style=\"margin-top:10px\"><div class=\"st\">URL<br><small id=\"p1u\"></small></div><span class=\"ar\">→</span><div class=\"st hot\">read_item(item_id=<span id=\"p1a\"></span>)</div><span class=\"ar\">→</span><div class=\"st\">Javob<br><small id=\"p1r\"></small></div></div></div></div>\n<div data-sim=\"4.2\"><div class=\"card\"><b>🧪 Validatsiya laboratoriyasi</b><br>\n<code>/items/</code><input id=\"vi\" value=\"3\" size=\"8\" oninput=\"pv()\"> tip: <select id=\"vt\" onchange=\"pv()\"><option>int</option><option>float</option><option>str</option></select>\n<div class=\"chips\"><span onclick=\"$('#vi').value='3';pv()\">3</span><span onclick=\"$('#vi').value='foo';pv()\">foo</span><span onclick=\"$('#vi').value='4.2';pv()\">4.2</span><span onclick=\"$('#vi').value='-7';pv()\">-7</span></div>\n<pre id=\"vo\" style=\"min-height:120px\"></pre><div class=\"fb\" id=\"vs\"></div></div></div>\n<div data-sim=\"4.3\"><div class=\"card\"><b>🎬 Bitta e'londan nimalar chiqadi?</b> <button class=\"b\" onclick=\"fl4a()\" style=\"margin-left:8px\">▶ Ko'rsatish</button>\n<div class=\"flow\" id=\"f4\"><div class=\"st\">item_id: int</div><span class=\"ar\">→</span><div class=\"st\">✏️ Muharrir yordami</div><div class=\"st\">🔄 Parsing</div><div class=\"st\">✅ Validatsiya</div><div class=\"st\">📚 Swagger UI</div><div class=\"st\">📗 ReDoc</div></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Path parametri: <code>@app.get(\"/mahsulotlar/{mahsulot_id}\")</code> + funksiyada xuddi shu nomli parametr.</li><li>URL'dagi qiymat aslida matn; tur izohi (<code>: int</code>) uni o'giradi.</li><li>O'girib bo'lmasa — funksiya chaqirilmaydi, mijoz 422 oladi.</li><li>422 javobida <code>loc</code> — xato qayerda, <code>msg</code> — nima uchun, <code>input</code> — nima yuborilgan.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Path parametri path ichida qanday qavslar bilan yoziladi? (masalan <code>/x/{id}</code> dagi qavs belgilari)"
+  },
+  {
+   "q": "<code>mahsulot_id: int</code> bo'lsa, <code>/mahsulotlar/abc</code> so'rovi qaysi status kodini oladi?"
+  },
+  {
+   "q": "422 javobidagi qaysi maydon xato <b>qayerda</b> ekanini ko'rsatadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Tur izohisiz path parametri funksiyaga qaysi turda keladi?",
+   "options": [
+    "bool",
+    "int",
+    "str",
+    "float"
+   ]
+  },
+  {
+   "q": "<code>item_id: int</code> va so'rov <code>/items/7</code> — funksiyaga nima keladi?",
+   "options": [
+    "<code>7</code> (son)",
+    "Xato",
+    "<code>\"7\"</code> (matn)",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>item_id: int</code> va so'rov <code>/items/4.5</code> — natija?",
+   "options": [
+    "200, item_id=4.5",
+    "500",
+    "200, item_id=4",
+    "422"
+   ]
+  },
+  {
+   "q": "422 xatosida funksiya chaqiriladimi?",
+   "options": [
+    "Faqat bir marta",
+    "Ikki marta",
+    "Ha",
+    "Yo'q, FastAPI so'rovni oldinroq rad etadi"
+   ]
+  },
+  {
+   "q": "Funksiya parametri nomi path'dagi nomdan farq qilsa nima bo'ladi?",
+   "options": [
+    "Server ishga tushmaydi",
+    "Nom avtomatik moslashadi",
+    "Hammasi ishlaydi",
+    "FastAPI ularni bog'lay olmaydi — parametr query sifatida kutiladi"
+   ]
+  },
+  {
+   "q": "Tekshiruvni FastAPI ichida qaysi kutubxona bajaradi?",
+   "options": [
+    "Starlette",
+    "SQLAlchemy",
+    "Uvicorn",
+    "Pydantic"
+   ]
+  }
+ ]
+}

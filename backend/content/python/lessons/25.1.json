@@ -1,0 +1,74 @@
+{
+ "id": "25.1",
+ "topic": 25,
+ "title": "@classmethod va @staticmethod",
+ "html": "<p>Oddiy metod <b>obyekt</b> bilan ishlaydi (<code>self</code>). Ba'zi ishlar esa obyektga emas, <b>klassga</b> tegishli — masalan, obyektni boshqa ma'lumotdan yasash.</p>\n<table><thead><tr><th>Metod</th><th>Birinchi parametr</th><th>Vazifasi</th></tr></thead><tbody><tr><td>Oddiy</td><td><code>self</code> — obyekt</td><td>Obyekt ma'lumoti bilan</td></tr><tr><td><code>@classmethod</code></td><td><code>cls</code> — klass</td><td>Muqobil yaratish, klass ma'lumoti</td></tr><tr><td><code>@staticmethod</code></td><td>Yo'q</td><td>Yordamchi funksiya, mazmunan shu klassga yaqin</td></tr></tbody></table>\n<pre><span class=\"k\">class</span> Sana:\n    <span class=\"k\">def</span> __init__(self, kun, oy, yil):\n        self.kun, self.oy, self.yil = kun, oy, yil\n\n    <span class=\"k\">def</span> __repr__(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"{type(self).__name__}({self.kun:02}.{self.oy:02}.{self.yil})\"</span>\n\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> matndan(cls, matn):\n        <span class=\"k\">return</span> cls(*<span class=\"t\">map</span>(<span class=\"t\">int</span>, matn.split(<span class=\"s\">\".\"</span>)))\n\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> yil_boshi(cls, yil):\n        <span class=\"k\">return</span> cls(1, 1, yil)\n\n    @<span class=\"t\">staticmethod</span>\n    <span class=\"k\">def</span> kabisa(yil):\n        <span class=\"k\">return</span> yil % 4 == 0 <span class=\"k\">and</span> (yil % 100 != 0 <span class=\"k\">or</span> yil % 400 == 0)\n\n\n<span class=\"k\">class</span> Bayram(Sana):\n    <span class=\"k\">pass</span>\n\n\n<span class=\"t\">print</span>(Sana.matndan(<span class=\"s\">\"21.03.2026\"</span>), Sana.yil_boshi(2027))\n<span class=\"t\">print</span>(Bayram.matndan(<span class=\"s\">\"01.09.2026\"</span>))\n<span class=\"t\">print</span>(Sana.kabisa(2024), Sana.kabisa(1900), Sana(1, 1, 2000).kabisa(2000))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code><span class=\"k\">def</span> matndan(cls, matn):</code></td><td><code>cls</code> — chaqirilgan <b>klassning o'zi</b>. <code>__init__</code> bitta, lekin yaratishning bir necha yo'li bo'ldi.</td></tr><tr><td>10</td><td><code><span class=\"k\">return</span> cls(*<span class=\"t\">map</span>(<span class=\"t\">int</span>, matn.split(<span class=\"s\">\".\"</span>)))</code></td><td><code>Sana(...)</code> emas, <code>cls(...)</code>: bola klassda chaqirilsa, bolani yasaydi.</td></tr><tr><td>16</td><td><code>@<span class=\"t\">staticmethod</span></code></td><td>Statik: na obyekt, na klass kerak. Oddiy funksiya bo'lishi ham mumkin edi, lekin mazmunan shu yerda.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(Bayram.matndan(<span class=\"s\">\"01.09.2026\"</span>))</code></td><td><code>Bayram</code> obyekti qaytdi — <code>cls</code> ning foydasi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Sana(21.03.2026) Sana(01.01.2027)\nBayram(01.09.2026)\nTrue False True</pre></details>\n<h2>Klass ma'lumoti bilan</h2>\n<pre><span class=\"k\">class</span> Sozlama:\n    _til = <span class=\"s\">\"uz\"</span>\n\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> til_ozgartir(cls, til):\n        <span class=\"k\">if</span> til <span class=\"k\">not</span> <span class=\"k\">in</span> {<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"ru\"</span>, <span class=\"s\">\"en\"</span>}:\n            <span class=\"k\">raise</span> <span class=\"t\">ValueError</span>(til)\n        cls._til = til\n\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> til(cls):\n        <span class=\"k\">return</span> cls._til\n\n\nSozlama.til_ozgartir(<span class=\"s\">\"en\"</span>)\n<span class=\"t\">print</span>(Sozlama.til())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>cls._til = til</code></td><td>Klass atributini tekshiruv bilan o'zgartiramiz (20.2). Obyekt yaratish shart emas.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">en</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>@classmethod</code> — <code>cls</code> bilan; muqobil konstruktor.</li><li><code>cls(...)</code> yozing — bolalarda ham to'g'ri ishlaydi.</li><li><code>@staticmethod</code> — mustaqil yordamchi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>@classmethod</code> ning birinchi parametri odatda?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    @<span class=\"t\">staticmethod</span>\n    <span class=\"k\">def</span> f(x): <span class=\"k\">return</span> x + 1\n<span class=\"t\">print</span>(A.f(4))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    @<span class=\"t\">classmethod</span>\n    <span class=\"k\">def</span> f(cls): <span class=\"k\">return</span> cls.<span class=\"t\">__name__</span>\n<span class=\"k\">class</span> B(A): <span class=\"k\">pass</span>\n<span class=\"t\">print</span>(B.f())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Muqobil konstruktor uchun?",
+   "options": [
+    "@classmethod",
+    "@property",
+    "@staticmethod",
+    "Ikki __init__"
+   ]
+  },
+  {
+   "q": "<code>cls</code> nima?",
+   "options": [
+    "Modul",
+    "Klassning o'zi",
+    "Obyekt",
+    "Ota klass"
+   ]
+  },
+  {
+   "q": "Statik metod <code>self</code> ga muhtojmi?",
+   "options": [
+    "Ha",
+    "Faqat cls",
+    "Yo'q",
+    "Ba'zan"
+   ]
+  },
+  {
+   "q": "<code>Sana(...)</code> o'rniga <code>cls(...)</code> nega?",
+   "options": [
+    "Farqi yo'q",
+    "Qisqa",
+    "Bola klassda bolani yasaydi",
+    "Tez"
+   ]
+  },
+  {
+   "q": "<code>A.f()</code> ni obyektsiz chaqirish?",
+   "options": [
+    "Mumkin emas",
+    "Faqat property",
+    "class/static metodda mumkin",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>Sana.matndan(\"1.2.2026\")</code> nima qaytaradi?",
+   "options": [
+    "Matn",
+    "None",
+    "Tuple",
+    "Sana obyekti"
+   ]
+  }
+ ]
+}

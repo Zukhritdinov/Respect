@@ -1,0 +1,74 @@
+{
+ "id": "17.2",
+ "topic": 17,
+ "title": "Bir nechta except, else va finally",
+ "html": "<pre><span class=\"k\">def</span> oqi(baza, kalit):\n    <span class=\"k\">try</span>:\n        qiymat = baza[kalit]\n        natija = 100 / qiymat\n    <span class=\"k\">except</span> <span class=\"t\">KeyError</span>:\n        <span class=\"k\">return</span> <span class=\"s\">\"kalit yo'q\"</span>\n    <span class=\"k\">except</span> <span class=\"t\">ZeroDivisionError</span>:\n        <span class=\"k\">return</span> <span class=\"s\">\"nolga bo'lish\"</span>\n    <span class=\"k\">except</span> <span class=\"t\">Exception</span> <span class=\"k\">as</span> xato:\n        <span class=\"k\">return</span> <span class=\"s\">f\"boshqa xato: {type(xato).__name__}\"</span>\n    <span class=\"k\">else</span>:\n        <span class=\"k\">return</span> <span class=\"s\">f\"natija {natija}\"</span>\n    <span class=\"k\">finally</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"[tekshirildi]\"</span>, end=<span class=\"s\">\" \"</span>)\n\n\nbaza = {<span class=\"s\">\"a\"</span>: 4, <span class=\"s\">\"b\"</span>: 0, <span class=\"s\">\"c\"</span>: <span class=\"s\">\"matn\"</span>}\n<span class=\"k\">for</span> k <span class=\"k\">in</span> <span class=\"s\">\"abcd\"</span>:\n    <span class=\"t\">print</span>(oqi(baza, k))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>5</td><td><code><span class=\"k\">except</span> <span class=\"t\">KeyError</span>:</code></td><td>Python <code>except</code> larni <b>yuqoridan pastga</b> ko'radi va birinchi moslikda to'xtaydi.</td></tr><tr><td>9</td><td><code><span class=\"k\">except</span> <span class=\"t\">Exception</span> <span class=\"k\">as</span> xato:</code></td><td><code>Exception</code> — deyarli hamma xatolarning otasi. Shuning uchun <b>oxirida</b> turadi, aks holda hammasini o'zi olib qo'yadi.</td></tr><tr><td>11</td><td><code><span class=\"k\">else</span>:</code></td><td><code>else</code> — <code>try</code> xatosiz tugaganda.</td></tr><tr><td>13</td><td><code><span class=\"k\">finally</span>:</code></td><td><code>finally</code> — <b>har doim</b>: xato bo'lsa ham, <code>return</code> bo'lsa ham. Yopish va tozalash uchun.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[tekshirildi] natija 25.0\n[tekshirildi] nolga bo'lish\n[tekshirildi] boshqa xato: TypeError\n[tekshirildi] kalit yo'q</pre></details>\n<table><thead><tr><th>Blok</th><th>Qachon bajariladi</th></tr></thead><tbody><tr><td><code>try</code></td><td>Har doim boshlanadi</td></tr><tr><td><code>except</code></td><td>Mos xato bo'lsa</td></tr><tr><td><code>else</code></td><td>Xato <b>bo'lmasa</b></td></tr><tr><td><code>finally</code></td><td><b>Har doim</b>, eng oxirida</td></tr></tbody></table>\n<h2>Nega else kerak?</h2>\n<p><code>try</code> ichida faqat <b>xavfli</b> qator tursin. Qolganini <code>else</code> ga yozsangiz, undagi boshqa xato tasodifan ushlanib qolmaydi — sabab yashirinmaydi.</p>\n<h2>Hammasini ushlash — xavfli</h2>\n<pre><span class=\"k\">def</span> xavfli(narxlar):\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(narxlr.values())\n    <span class=\"k\">except</span> <span class=\"t\">Exception</span>:\n        <span class=\"k\">return</span> 0\n\n\n<span class=\"k\">def</span> halol(narxlar):\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> <span class=\"t\">sum</span>(narxlar.values())\n    <span class=\"k\">except</span> <span class=\"t\">AttributeError</span>:\n        <span class=\"k\">return</span> 0\n\n\n<span class=\"t\">print</span>(xavfli({<span class=\"s\">\"non\"</span>: 4000}))\n<span class=\"t\">print</span>(halol({<span class=\"s\">\"non\"</span>: 4000}), halol(<span class=\"k\">None</span>))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"k\">return</span> <span class=\"t\">sum</span>(narxlr.values())</code></td><td>Nomda <b>imlo xatosi</b> bor: <code>narxlr</code>. Bu <code>NameError</code> — dasturchining xatosi.</td></tr><tr><td>4</td><td><code><span class=\"k\">except</span> <span class=\"t\">Exception</span>:</code></td><td>Lekin keng <code>except</code> uni ham yutib, jimgina 0 qaytardi. Bunday xatoni kunlab qidirasiz.</td></tr><tr><td>11</td><td><code><span class=\"k\">except</span> <span class=\"t\">AttributeError</span>:</code></td><td>Faqat kutilgan xatoni ushlaymiz; imlo xatosi bo'lsa, dastur darrov aytadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\n4000 0</pre></details>\n<h2>Xato yuqoriga ko'tariladi</h2>\n<pre><span class=\"k\">def</span> ichki():\n    <span class=\"k\">return</span> <span class=\"t\">int</span>(<span class=\"s\">\"x\"</span>)\n\n\n<span class=\"k\">def</span> orta():\n    <span class=\"k\">return</span> ichki() + 1\n\n\n<span class=\"k\">try</span>:\n    orta()\n<span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> xato:\n    <span class=\"t\">print</span>(<span class=\"s\">\"Eng yuqorida ushlandi:\"</span>, xato)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"k\">return</span> <span class=\"t\">int</span>(<span class=\"s\">\"x\"</span>)</code></td><td>Xato shu yerda chiqdi, bu yerda ushlanmadi.</td></tr><tr><td>6</td><td><code><span class=\"k\">return</span> ichki() + 1</code></td><td>Chaqirgan funksiyaga ko'tarildi, u ham ushlamadi — uning qolgan qismi bajarilmadi.</td></tr><tr><td>11</td><td><code><span class=\"k\">except</span> <span class=\"t\">ValueError</span> <span class=\"k\">as</span> xato:</code></td><td>Kim nima qilishni <b>biladi</b>, o'sha ushlasin: odatda bu eng yuqori daraja (foydalanuvchiga xabar).</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Eng yuqorida ushlandi: invalid literal for int() with base 10: 'x'</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>except</code> lar aniqdan umumiyga; <code>Exception</code> oxirida.</li><li><code>else</code> — xato bo'lmasa, <code>finally</code> — har doim.</li><li>Keng <code>except</code> dasturchi xatosini yashiradi.</li><li>Ushlanmagan xato chaqirgan funksiyaga ko'tariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">try</span>:\n    x = 1\n<span class=\"k\">except</span> <span class=\"t\">ValueError</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"A\"</span>)\n<span class=\"k\">else</span>:\n    <span class=\"t\">print</span>(<span class=\"s\">\"B\"</span>)</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">def</span> f():\n    <span class=\"k\">try</span>:\n        <span class=\"k\">return</span> 1\n    <span class=\"k\">finally</span>:\n        <span class=\"t\">print</span>(<span class=\"s\">\"F\"</span>, end=<span class=\"s\">\" \"</span>)\n<span class=\"t\">print</span>(f())</pre>"
+  },
+  {
+   "q": "Har doim bajariladigan blok?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>except Exception</code> qayerda turishi kerak?",
+   "options": [
+    "Oxirida",
+    "Boshida",
+    "O'rtada",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>else</code> bloki qachon?",
+   "options": [
+    "Hech qachon",
+    "Xato bo'lsa",
+    "Har doim",
+    "Xato bo'lmasa"
+   ]
+  },
+  {
+   "q": "<code>return</code> bo'lsa <code>finally</code>?",
+   "options": [
+    "Baribir bajariladi",
+    "Xato",
+    "Bajarilmaydi",
+    "return bekor"
+   ]
+  },
+  {
+   "q": "Keng <code>except</code> ning yomonligi?",
+   "options": [
+    "Sekin",
+    "Taqiqlangan",
+    "Yomon emas",
+    "Imlo xatosini ham yashiradi"
+   ]
+  },
+  {
+   "q": "Ichki funksiyadagi ushlanmagan xato?",
+   "options": [
+    "Qaytadan uriniladi",
+    "Chaqirganga ko'tariladi",
+    "None bo'ladi",
+    "Yo'qoladi"
+   ]
+  },
+  {
+   "q": "<code>finally</code> odatda nima uchun?",
+   "options": [
+    "Natija qaytarish",
+    "Sikl",
+    "Xatoni yashirish",
+    "Yopish, tozalash"
+   ]
+  }
+ ]
+}

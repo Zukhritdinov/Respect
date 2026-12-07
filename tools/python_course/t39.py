@@ -1,0 +1,61 @@
+"""39-mavzu: 8-loyiha: Vazifalar menejeri (SQLite).
+
+STYLE = 2. Amaliy loyiha; yakuniy kod va testlar haqiqatan ishga tushiriladi.
+"""
+
+STYLE = 2
+
+TOPIC = {
+    "id": 39,
+    "group": "5-daraja: Amaliy loyihalar",
+    "title": "8-loyiha: Vazifalar menejeri (SQLite)",
+    "emoji": "✅",
+    "description": "SQLite bazasi, CHECK cheklovlari, xavfsiz so'rovlar, tartiblash va pytest — kursning yakuniy loyihasi."
+}
+
+LESSONS = [
+    {
+        "id": "39.1",
+        "title": "Loyiha: kod, testlar va kengaytirish",
+        "body": [
+            ('p', "Yakuniy loyiha: vazifalar **haqiqiy bazada**. Dastur o'chsa ham saqlanadi, minglab yozuvda ham tez, qoidalar esa bazaning o'zida ham turadi."),
+            ('life', 'JSON fayl — daftar, baza — kartoteka: kerakli kartani topish, tartiblash va bir vaqtda yozish uchun qulay.'),
+            ('steps', ['Jadval va qoidalar.', "Qo'shish, bajarish, ro'yxat.", 'Qidirish va kechikkanlar.', 'Testlar.', 'Kurs yakuni.']),
+            ("code", {
+                "files": {'vazifa.py': 'import sqlite3\nfrom contextlib import closing\nfrom dataclasses import dataclass\nfrom datetime import date\n\n\nclass VazifaXatosi(Exception):\n    pass\n\n\n@dataclass(frozen=True)\nclass Vazifa:\n    id: int\n    nom: str\n    muhim: int\n    muddat: date | None\n    bajarildi: bool\n\n\nclass Ombor:\n    def __init__(self, fayl):\n        self._baza = sqlite3.connect(fayl)\n        self._baza.row_factory = sqlite3.Row\n        with self._baza:\n            self._baza.execute(\n                "CREATE TABLE IF NOT EXISTS vazifa (id INTEGER PRIMARY KEY, nom TEXT NOT NULL CHECK (length(nom) > 0), "\n                "muhim INTEGER NOT NULL CHECK (muhim BETWEEN 1 AND 3), muddat TEXT, bajarildi INTEGER NOT NULL DEFAULT 0)"\n            )\n\n    def yop(self):\n        self._baza.close()\n\n    def qosh(self, nom, muhim=2, muddat=None):\n        try:\n            with self._baza:\n                k = self._baza.execute(\n                    "INSERT INTO vazifa (nom, muhim, muddat) VALUES (?, ?, ?)", (nom.strip(), muhim, muddat and muddat.isoformat())\n                )\n        except sqlite3.IntegrityError as x:\n            raise VazifaXatosi("nom bo\'sh yoki muhimlik 1-3 emas") from x\n        return k.lastrowid\n\n    def bajar(self, vid):\n        with self._baza:\n            k = self._baza.execute("UPDATE vazifa SET bajarildi = 1 WHERE id = ? AND bajarildi = 0", (vid,))\n        if k.rowcount == 0:\n            raise VazifaXatosi(f"{vid}: yo\'q yoki allaqachon bajarilgan")\n\n    def royxat(self, hammasi=False, izla=""):\n        shart = "" if hammasi else "AND bajarildi = 0"\n        qatorlar = self._baza.execute(\n            f"SELECT * FROM vazifa WHERE nom LIKE ? ESCAPE \'!\' {shart} ORDER BY bajarildi, muhim, muddat IS NULL, muddat, id",\n            ("%" + izla.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%",),\n        )\n        return [Vazifa(q["id"], q["nom"], q["muhim"], q["muddat"] and date.fromisoformat(q["muddat"]), bool(q["bajarildi"])) for q in qatorlar]\n\n    def kechikkan(self, bugun):\n        return [v for v in self.royxat() if v.muddat and v.muddat < bugun]\n'},
+                "code": 'from datetime import date\n\nfrom vazifa import Ombor, VazifaXatosi\n\no = Ombor("vazifalar.db")\no.qosh("Uy vazifasi", 1, date(2026, 1, 8))\nnon = o.qosh("Non olish", muddat=date(2026, 1, 5))\no.qosh("Kitob o\'qish", 3)\no.bajar(non)\nfor xato in [lambda: o.bajar(non), lambda: o.qosh("  "), lambda: o.qosh("x", 9)]:\n    try:\n        xato()\n    except VazifaXatosi as x:\n        print("Rad:", x)\nfor v in o.royxat(hammasi=True):\n    print("x" if v.bajarildi else " ", "!" * (4 - v.muhim), v.nom, v.muddat or "")\nprint([v.nom for v in o.kechikkan(date(2026, 1, 10))], [v.nom for v in o.royxat(izla="kitob")])\no.yop()',
+                "out": '''Rad: 2: yo'q yoki allaqachon bajarilgan
+Rad: nom bo'sh yoki muhimlik 1-3 emas
+Rad: nom bo'sh yoki muhimlik 1-3 emas
+  !!! Uy vazifasi 2026-01-08
+  ! Kitob o'qish 
+x !! Non olish 2026-01-05
+['Uy vazifasi'] ["Kitob o'qish"]''',
+                "lines": [(6, "Sana bazada matn (ISO ko'rinishida) saqlanadi — alifbo tartibi vaqt tartibi bilan bir xil."), (9, "Bajarish — `UPDATE ... WHERE bajarildi = 0`: ikki marta bajarib bo'lmaydi."), (10, "Bo'sh nom va noto'g'ri muhimlikni **baza** rad etdi (`CHECK`)."), (17, "Muddati o'tgan va bajarilmaganlar. `LIKE` katta-kichik harfni farqlamadi.")],
+            }),
+            ('h', 'Testlar va ularni sinash'),
+            ("code", {
+                "files": {'vazifa.py': 'import sqlite3\nfrom contextlib import closing\nfrom dataclasses import dataclass\nfrom datetime import date\n\n\nclass VazifaXatosi(Exception):\n    pass\n\n\n@dataclass(frozen=True)\nclass Vazifa:\n    id: int\n    nom: str\n    muhim: int\n    muddat: date | None\n    bajarildi: bool\n\n\nclass Ombor:\n    def __init__(self, fayl):\n        self._baza = sqlite3.connect(fayl)\n        self._baza.row_factory = sqlite3.Row\n        with self._baza:\n            self._baza.execute(\n                "CREATE TABLE IF NOT EXISTS vazifa (id INTEGER PRIMARY KEY, nom TEXT NOT NULL CHECK (length(nom) > 0), "\n                "muhim INTEGER NOT NULL CHECK (muhim BETWEEN 1 AND 3), muddat TEXT, bajarildi INTEGER NOT NULL DEFAULT 0)"\n            )\n\n    def yop(self):\n        self._baza.close()\n\n    def qosh(self, nom, muhim=2, muddat=None):\n        try:\n            with self._baza:\n                k = self._baza.execute(\n                    "INSERT INTO vazifa (nom, muhim, muddat) VALUES (?, ?, ?)", (nom.strip(), muhim, muddat and muddat.isoformat())\n                )\n        except sqlite3.IntegrityError as x:\n            raise VazifaXatosi("nom bo\'sh yoki muhimlik 1-3 emas") from x\n        return k.lastrowid\n\n    def bajar(self, vid):\n        with self._baza:\n            k = self._baza.execute("UPDATE vazifa SET bajarildi = 1 WHERE id = ? AND bajarildi = 0", (vid,))\n        if k.rowcount == 0:\n            raise VazifaXatosi(f"{vid}: yo\'q yoki allaqachon bajarilgan")\n\n    def royxat(self, hammasi=False, izla=""):\n        shart = "" if hammasi else "AND bajarildi = 0"\n        qatorlar = self._baza.execute(\n            f"SELECT * FROM vazifa WHERE nom LIKE ? ESCAPE \'!\' {shart} ORDER BY bajarildi, muhim, muddat IS NULL, muddat, id",\n            ("%" + izla.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%",),\n        )\n        return [Vazifa(q["id"], q["nom"], q["muhim"], q["muddat"] and date.fromisoformat(q["muddat"]), bool(q["bajarildi"])) for q in qatorlar]\n\n    def kechikkan(self, bugun):\n        return [v for v in self.royxat() if v.muddat and v.muddat < bugun]\n', 'test_vazifa.py': 'from datetime import date\n\nimport pytest\n\nfrom vazifa import Ombor, VazifaXatosi\n\n\n@pytest.fixture\ndef o(tmp_path):\n    x = Ombor(tmp_path / "v.db")\n    yield x\n    x.yop()\n\n\ndef test_saqlanib_qoladi(tmp_path):\n    a = Ombor(tmp_path / "x.db")\n    a.qosh("Non olish", muddat=date(2026, 1, 5))\n    a.yop()\n    b = Ombor(tmp_path / "x.db")\n    v = b.royxat()[0]\n    b.yop()\n    assert (v.nom, v.muddat, v.bajarildi) == ("Non olish", date(2026, 1, 5), False)\n\n\ndef test_tartib(o):\n    o.qosh("oddiy")\n    o.qosh("shoshilinch", 1)\n    o.qosh("muddatli", 2, date(2026, 5, 1))\n    assert [v.nom for v in o.royxat()] == ["shoshilinch", "muddatli", "oddiy"]\n\n\n@pytest.mark.parametrize(("nom", "muhim"), [("", 2), ("   ", 2), ("a", 0), ("a", 4)])\ndef test_yaroqsiz(o, nom, muhim):\n    with pytest.raises(VazifaXatosi):\n        o.qosh(nom, muhim)\n    assert o.royxat(hammasi=True) == []\n\n\ndef test_bajarish(o):\n    vid = o.qosh("a")\n    o.bajar(vid)\n    assert o.royxat() == [] and o.royxat(hammasi=True)[0].bajarildi\n    for yomon in (vid, 999):\n        with pytest.raises(VazifaXatosi):\n            o.bajar(yomon)\n\n\ndef test_izlash_maxsus_belgilar(o):\n    o.qosh("100% tayyor")\n    o.qosh("100 ta mashq")\n    o.qosh("oddiy")\n    assert [v.nom for v in o.royxat(izla="0%")] == ["100% tayyor"]\n    assert o.royxat(izla="\' OR 1=1 --") == []\n\n\ndef test_kechikkan(o):\n    o.qosh("eski", muddat=date(2026, 1, 1))\n    o.qosh("bugungi", muddat=date(2026, 1, 10))\n    o.qosh("muddatsiz")\n    assert [v.nom for v in o.kechikkan(date(2026, 1, 10))] == ["eski"]\n'},
+                "code": 'import re\nimport subprocess\nimport sys\nfrom pathlib import Path\n\n\ndef pytest():\n    p = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-W", "ignore"], capture_output=True, text=True, encoding="utf8")\n    return re.sub(r" in .*", "", p.stdout.strip().splitlines()[-1]), [x.split("[")[0] for x in re.findall(r"^FAILED \\S+::(\\S+)", p.stdout, re.M)]\n\n\nprint(pytest()[0])\nasl = Path("vazifa.py").read_text(encoding="utf8")\nfor nom, eski, yangi in [("CHECK yo\'q", \' CHECK (length(nom) > 0)\', \'\'), ("strip yo\'q", \'nom.strip()\', \'nom\'), (\'ikki marta bajarish\', \' AND bajarildi = 0", (vid,)\', \'", (vid,)\'), (\'tartib\', \'muddat IS NULL, muddat, id\', \'id\'), (\'% ekranlanmagan\', \'.replace("%", "!%")\', \'\'), (\'bugun ham kechikkan\', \'v.muddat < bugun\', \'v.muddat <= bugun\')]:\n    assert eski in asl\n    Path("vazifa.py").write_text(asl.replace(eski, yangi), encoding="utf8")\n    print(nom, "->", sorted(set(pytest()[1])))',
+                "out": '''9 passed
+CHECK yo'q -> ['test_yaroqsiz']
+strip yo'q -> ['test_yaroqsiz']
+ikki marta bajarish -> ['test_bajarish']
+tartib -> ['test_tartib']
+% ekranlanmagan -> ['test_izlash_maxsus_belgilar']
+bugun ham kechikkan -> ['test_kechikkan']''',
+                "lines": [(12, "Asl kod: hamma test o'tadi — solishtirish asosi."), (16, "Kodni ataylab buzamiz; tegishli test yiqilsa, u haqiqatan qo'riqlayapti (30.1).")],
+            }),
+            ('h', 'Kurs yakuni'),
+            ('p', "Siz `print` dan boshlab, bazali va testli dasturgacha keldingiz. Keyingi yo'l: **FastAPI** kursi — shu dasturni internetga chiqarish; **aiogram** — Telegram bot; **PostgreSQL** — katta bazalar."),
+            ('list', ["Har dasturda so'rang: bo'sh, manfiy, juda katta, takror kelsa-chi?", 'Mantiqni ekrandan ajrating.', 'Har xatoga test yozing va testni buzib sinang.', "O'z g'oyangizdagi dasturni yozing — eng ko'p o'sha o'rgatadi."]),
+            ('summary', ['SQLite — baza bitta faylda; qiymatlar faqat `?` bilan.', '`CHECK` — bazadagi qoidalar.', '`LIKE` da `%`/`_` ni ekranlash.', 'Tabriklaymiz — Python kursi tugadi! 🎓']),
+        ],
+        "exercises": [("SQL'da qiymat o'rniga qo'yiladigan belgi?", ['?']), ("Bazadagi qoida kalit so'zi (masalan, muhimlik 1-3)?", ['CHECK']), ("O'zgargan qatorlar soni atributi?", ['rowcount'])],
+        "quiz": [("Nega f-string bilan qiymat qo'yilmaydi?", ["SQL in'eksiya", 'Sekin', 'Xato beradi', 'Uzun'], '? ishlating.'), ('`UPDATE ... AND bajarildi = 0` nega?', ['Ikki marta bajarilmasin', 'Tezlik', 'Tartib', 'Majburiy'], 'rowcount.'), ('Sana qanday saqlandi?', ['ISO matn', 'Son', 'Pickle', 'Saqlanmadi'], "Tartibi to'g'ri."), ('`LIKE` da foydalanuvchi `%`?', ['Ekranlanadi', "Muammo yo'q", 'Taqiqlanadi', "O'chiriladi"], 'ESCAPE.'), ('`row_factory = sqlite3.Row`?', ["Ustun nomi bilan o'qish", 'Tezlik', 'Xavfsizlik', 'Saralash'], 'q["nom"].'), ('Qoidalar nega bazada ham?', ["Kodda xato bo'lsa ham himoya", 'Tezlik', 'Majburiy', 'Chiroy'], 'Oxirgi chiziq.')],
+    },
+]
+
+HOMEWORK = ["1) Teglar: ikkinchi jadval va bog'lanish (bir vazifa — ko'p teg).", '2) `argparse` bilan buyruqlar: `qosh`, `royxat`, `bajar`, `kechikkan`.', "3) Statistika: haftada nechta bajarildi, o'rtacha necha kunda.", "4) **Yakuniy:** o'z g'oyangizdagi dasturni yozing — kamida 3 modul, baza yoki fayl, 10+ test."]
+
+EXTRA = [('`with self._baza:` nima beradi?', ['Tranzaksiya: xatoda qaytaradi', 'Yopadi', 'Tezlashtiradi', 'Nusxalaydi'], 'commit/rollback.'), ('`lastrowid`?', ['Yangi yozuv id si', 'Qatorlar soni', 'Oxirgi xato', 'Versiya'], 'INSERT dan keyin.'), ('`muddat IS NULL` tartibda nega?', ['Muddatsizlar oxirida tursin', 'Xato', 'Tezlik', 'Majburiy'], 'ORDER BY.'), ("`yield x; x.yop()` fixture'da?", ['Testdan keyin tozalash', 'Generator xatosi', 'Ikki test', 'Kesh'], 'Teardown.'), ("JSON o'rniga baza qachon?", ["Ko'p yozuv, qidirish, tartiblash", 'Har doim', 'Hech qachon', 'Faqat internetda'], 'Kartoteka.')]

@@ -1,0 +1,86 @@
+{
+ "id": "7.1",
+ "topic": 7,
+ "title": "for sikli va range()",
+ "html": "<p>30 o'quvchiga salom berish uchun 30 ta <code>print</code> yozmaysiz-ku? Bir xil ishni ko'p marta bajarish uchun <b>sikl</b> bor.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> O'qituvchi jurnalni ochib, ro'yxatdagi <b>har bir</b> o'quvchining ismini o'qiydi. U har biri uchun alohida qoida yozmaydi: \"har bir o'quvchi uchun — ismini ayt\".</div>\n<h2>for — har bir element uchun</h2>\n<pre>mevalar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"uzum\"</span>]\n<span class=\"k\">for</span> meva <span class=\"k\">in</span> mevalar:\n    <span class=\"t\">print</span>(<span class=\"s\">f\"Menga {meva} yoqadi\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Tugadi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>mevalar = [<span class=\"s\">\"olma\"</span>, <span class=\"s\">\"anor\"</span>, <span class=\"s\">\"uzum\"</span>]</code></td><td>Uchta matndan iborat ro'yxat. Ro'yxatlarni 8-mavzuda batafsil o'rganamiz.</td></tr><tr><td>2</td><td><code><span class=\"k\">for</span> meva <span class=\"k\">in</span> mevalar:</code></td><td>\"<code>mevalar</code> dagi har bir <code>meva</code> uchun\" deb o'qing. <code>meva</code> — biz o'ylab topgan nom: har aylanishda unga navbatdagi element beriladi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"Menga {meva} yoqadi\"</span>)</code></td><td>Sikl tanasi — surilgan qator. Uch element bor, demak u uch marta bajariladi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Tugadi\"</span>)</code></td><td>Surilmagan — sikldan tashqarida. Sikl tugagach, bir marta bajariladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Menga olma yoqadi\nMenga anor yoqadi\nMenga uzum yoqadi\nTugadi</pre></details>\n<p>Har bir aylanish <b>iteratsiya</b> deyiladi. <code>for</code> ro'yxatdan tashqari matn bo'ylab ham yuradi: <code>for harf in \"ok\":</code> — avval <code>o</code>, keyin <code>k</code>.</p>\n<h2>range() — sonlar ketma-ketligi</h2>\n<table><thead><tr><th>Yozuv</th><th>Beradigan sonlar</th><th>Qoida</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>0 dan boshlanadi, 5 <b>kirmaydi</b></td></tr><tr><td><code>range(2, 6)</code></td><td>2, 3, 4, 5</td><td>Boshi kiradi, oxiri kirmaydi</td></tr><tr><td><code>range(1, 10, 2)</code></td><td>1, 3, 5, 7, 9</td><td>Uchinchi son — qadam</td></tr><tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td><td>Manfiy qadam — orqaga</td></tr></tbody></table>\n<pre><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n    <span class=\"t\">print</span>(<span class=\"s\">\"Salom\"</span>, i)\n<span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(10, 0, -3):\n    <span class=\"t\">print</span>(i, end=<span class=\"s\">\" \"</span>)\n<span class=\"t\">print</span>()\n<span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">range</span>(2, 6)), <span class=\"t\">len</span>(<span class=\"t\">range</span>(100)))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):</code></td><td><code>range(3)</code> — 0, 1, 2. \"3 marta takrorla\" degani ham shu.</td></tr><tr><td>3</td><td><code><span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(10, 0, -3):</code></td><td>10 dan boshlab 3 tadan kamayadi va 0 ga yetmasdan to'xtaydi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(i, end=<span class=\"s\">\" \"</span>)</code></td><td><code>end=\" \"</code> — yangi qatorga o'tmasdan, bo'sh joy qo'yadi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(<span class=\"t\">list</span>(<span class=\"t\">range</span>(2, 6)), <span class=\"t\">len</span>(<span class=\"t\">range</span>(100)))</code></td><td><code>range</code> ning ichini ko'rish uchun uni <code>list</code> ga aylantiramiz. 100 ta son xotirada turmaydi, kerak bo'lganda hisoblanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom 0\nSalom 1\nSalom 2\n10 7 4 1 \n[2, 3, 4, 5] 100</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>range(1, 10)</code> 10 ni o'z ichiga <b>olmaydi</b>. 1 dan 10 gacha (10 ham) kerak bo'lsa — <code>range(1, 11)</code>.</div>\n<h2>Yig'uvchi o'zgaruvchi — eng muhim namuna</h2>\n<pre>jami = 0\n<span class=\"k\">for</span> son <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 101):\n    jami += son\n<span class=\"t\">print</span>(<span class=\"s\">\"1 dan 100 gacha yig'indi:\"</span>, jami)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>jami = 0</code></td><td>Yig'uvchi sikldan <b>oldin</b> ochiladi. Ichkarida bo'lsa, har aylanishda nolga qaytib ketardi.</td></tr><tr><td>3</td><td><code>jami += son</code></td><td>Har sonni yig'uvchiga qo'shamiz: 0+1, 1+2, 3+3, ...</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"1 dan 100 gacha yig'indi:\"</span>, jami)</code></td><td>Natija sikldan <b>keyin</b>, bir marta chiqariladi. Surib qo'yilsa, 100 marta chiqardi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 dan 100 gacha yig'indi: 5050</pre></details>\n<p>Xuddi shu namuna bilan eng kattani topish ham mumkin: birinchi elementni \"hozircha eng katta\" deb olamiz va har biri bilan solishtiramiz:</p>\n<pre>ballar = [72, 95, 88, 61]\neng_katta = ballar[0]\n<span class=\"k\">for</span> ball <span class=\"k\">in</span> ballar:\n    <span class=\"k\">if</span> ball &gt; eng_katta:\n        eng_katta = ball\n<span class=\"t\">print</span>(eng_katta, <span class=\"t\">max</span>(ballar))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>eng_katta = ballar[0]</code></td><td>0 dan boshlamadik: hamma ball manfiy bo'lsa, natija noto'g'ri chiqardi.</td></tr><tr><td>4</td><td><code><span class=\"k\">if</span> ball &gt; eng_katta:</code></td><td>Kattarog'i uchrasa, \"hozircha eng katta\" yangilanadi.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(eng_katta, <span class=\"t\">max</span>(ballar))</code></td><td>Python'da tayyor <code>max</code> bor. Lekin uning ichida ham shunday sikl ishlaydi — algoritmni bilish foydali.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">95 95</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>for x in to'plam:</code> — har bir element uchun surilgan blokni bajaradi.</li><li><code>range(n)</code> — 0 dan n−1 gacha; <code>range(a, b, qadam)</code>; oxiri kirmaydi.</li><li>Yig'uvchi sikldan oldin ochiladi, natija sikldan keyin chiqariladi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(list(range(4)))</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">s = 0\n<span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 5):\n    s += i\n<span class=\"t\">print</span>(s)</pre>"
+  },
+  {
+   "q": "<code>range(2, 20, 5)</code> qaysi sonlarni beradi? Vergul bilan yozing."
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">for</span> c <span class=\"k\">in</span> <span class=\"s\">\"abc\"</span>:\n    <span class=\"t\">print</span>(c * 2, end=<span class=\"s\">\"\"</span>)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>for i in range(5):</code> necha marta aylanadi?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "Cheksiz"
+   ]
+  },
+  {
+   "q": "<code>range(3, 7)</code> qaysi sonlarni beradi?",
+   "options": [
+    "3, 4, 5, 6",
+    "3, 4, 5, 6, 7",
+    "4, 5, 6, 7",
+    "3, 7"
+   ]
+  },
+  {
+   "q": "<code>range(10, 0, -2)</code> ning oxirgi qiymati?",
+   "options": [
+    "2",
+    "-2",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "q": "1 dan 10 gacha (10 ham) sonlar?",
+   "options": [
+    "<code>range(0, 10)</code>",
+    "<code>range(1, 10)</code>",
+    "<code>range(10)</code>",
+    "<code>range(1, 11)</code>"
+   ]
+  },
+  {
+   "q": "<code>jami = 0</code> sikl ichida yozilsa?",
+   "options": [
+    "Har aylanishda nolga qaytadi",
+    "Tezroq ishlaydi",
+    "Xato beradi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<code>for x in \"\":</code> tanasi necha marta bajariladi?",
+   "options": [
+    "0",
+    "Cheksiz",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>meva</code> (<code>for meva in mevalar</code>) nima?",
+   "options": [
+    "Tayyor buyruq",
+    "Har aylanishda navbatdagi elementni oladigan nom",
+    "Ro'yxat uzunligi",
+    "Indeks"
+   ]
+  }
+ ]
+}

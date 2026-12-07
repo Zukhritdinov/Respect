@@ -1,0 +1,56 @@
+{
+ "id": "7.3",
+ "topic": 7,
+ "title": "Maxsus belgilar, izohlar va kod sifati",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> HTML maxsus belgilar (entity) bilan ishlash, izoh yozish, kodni toza va to'g'ri yozish qoidalari va validator bilan tekshirish.</p>\n<div class=\"theory\"><h2>Maxsus belgilar (entity)</h2>\n<p><code>&lt;</code> va <code>&gt;</code> belgilari HTML da teg boshlanishi va oxiri. Agar matnda ularni <strong>ko'rsatmoqchi</strong> bo'lsangiz, brauzer adashadi. Buning uchun maxsus yozuvlar — <strong>entity</strong> (belgi havolalari) bor: <code>&amp;</code> bilan boshlanib, <code>;</code> bilan tugaydi.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Ko'rinadi</th><th>Yoziladi</th><th>Izoh</th></tr></thead><tbody><tr><td><code>&lt;</code></td><td><code>&amp;lt;</code></td><td>less than</td></tr><tr><td><code>&gt;</code></td><td><code>&amp;gt;</code></td><td>greater than</td></tr><tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td>ampersand</td></tr><tr><td><code>\"</code></td><td><code>&amp;quot;</code></td><td>atribut ichida qo'shtirnoq</td></tr><tr><td>(bo'shliq)</td><td><code>&amp;nbsp;</code></td><td>ajralmas bo'shliq</td></tr><tr><td>©</td><td><code>&amp;copy;</code></td><td></td></tr><tr><td>→</td><td><code>&amp;rarr;</code></td><td></td></tr></tbody></table></div></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Teg shunday yoziladi: &amp;lt;p&amp;gt;Matn&amp;lt;/p&amp;gt;&lt;/p&gt;\\n&lt;p&gt;Tom &amp;amp; Jerry · &amp;copy; 2026 · Keyingi &amp;rarr;&lt;/p&gt;\\n&lt;p&gt;100&amp;nbsp;000&amp;nbsp;so&#x27;m — bu raqamlar qator oxirida bo&#x27;linmaydi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><p><code>&amp;nbsp;</code> — ajralmas bo'shliq: uning ikki tomonidagi so'zlar qator oxirida ajralib ketmaydi (\"100 000\", \"5 kg\"). Bo'shliq ko'paytirish uchun ishlatmang — buning uchun CSS bor.</p>\n<p>UTF-8 da ©, →, emoji kabi belgilarni to'g'ridan-to'g'ri yozsa ham bo'ladi. Entity faqat <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> (va atribut ichidagi <code>\"</code>) uchun shart.</p>\n<h2>Izohlar</h2>\n<pre class=\"code-html\"><span class=\"c\">&lt;!-- Bu izoh: brauzer uni ko'rsatmaydi --&gt;</span>\n<span class=\"c\">&lt;!-- TODO: aloqa formasini qo'shish --&gt;</span></pre>\n<p>Izoh kodni tushuntirish yoki vaqtincha o'chirib qo'yish uchun. Lekin u sahifa kodida <strong>hammaga ko'rinadi</strong> (Ctrl+U) — parol yoki maxfiy ma'lumot yozmang.</p>\n<h2>Toza kod qoidalari</h2>\n<ul><li>Teglar va atributlarni <strong>kichik harf</strong> bilan yozing.</li><li>Atribut qiymatlarini doim <strong>qo'shtirnoqqa</strong> oling.</li><li>Ichki elementlarni <strong>chekinish</strong> (2 yoki 4 bo'shliq) bilan yozing — tuzilma ko'rinib tursin.</li><li>Har ochilgan tegni yoping (bo'sh elementlardan tashqari), teglar kesishmasin.</li><li><code>id</code> takrorlanmasin; <code>alt</code> va <code>label</code> ni unutmang.</li><li>Ko'rinish uchun eski atributlar (<code>border</code>, <code>align</code>, <code>bgcolor</code>, <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>) emas — CSS.</li></ul></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;ul&gt;\\n&lt;li&gt;Chekinishsiz kodni o&#x27;qish qiyin&lt;li&gt;Bu yerda li yopilmagan\\n&lt;/ul&gt;\\n&lt;p&gt;Brauzer xatolarni \\&quot;tuzatib\\&quot; ko&#x27;rsatishga harakat qiladi — lekin har doim siz o&#x27;ylagandek emas.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 200, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"theory\"><h2>Validator</h2>\n<p>Brauzerlar HTML xatolarini kechiradi — sahifa baribir ochiladi, shuning uchun xato ko'zga tashlanmaydi. Uni topish uchun <strong>validator</strong> bor: <a href=\"https://validator.w3.org/\" target=\"_blank\" rel=\"noopener\">validator.w3.org</a> — faylni yoki kodni joylab, xatolar ro'yxatini olasiz. Brauzerning dasturchi vositalari (F12 → Elements) ham brauzer kodingizni qanday \"tushunganini\" ko'rsatadi.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">O'zingizni tekshiring</div><p>Oldingi darslarda yozgan sahifangizni validator'da tekshiring. Eng ko'p uchraydigan xatolar: yopilmagan teg, takrorlangan <code>id</code>, <code>alt</code> siz rasm, <code>li</code> ning <code>ul</code> dan tashqarida turishi.</p></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 1-mashq. Kodni ko&#x27;rsatish</p><div class=\"task-q\"><p>Paragrafda HTML kodi ko'rinishi kerak, lekin brauzer uni teg deb tushunyapti. <code>&lt;</code> va <code>&gt;</code> ni <code>&amp;lt;</code> va <code>&amp;gt;</code> bilan almashtiring, shunda matnda <strong>&amp;lt;br&amp;gt;</strong> so'zi ko'rinsin.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Qator ko&#x27;chirish uchun &lt;br&gt; tegi ishlatiladi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;p&quot;, &quot;@matn&quot;, &quot;~&lt;br&gt;&quot;], [&quot;p br&quot;, &quot;@bor&quot;, &quot;yo&#x27;q&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Qator ko&#x27;chirish uchun &amp;lt;br&amp;gt; tegi ishlatiladi.&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task\"><p class=\"task-head\">✍️ 2-mashq. Ajralmas bo&#x27;shliq</p><div class=\"task-q\"><p>Narx qator oxirida bo'linib ketmasin: \"250\" va \"000\" orasidagi, \"000\" va \"so'm\" orasidagi bo'shliqlarni <code>&amp;nbsp;</code> bilan almashtiring.</p></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Kurs narxi: 250 000 so&#x27;m&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 170, &quot;steps&quot;: [[[&quot;p&quot;, &quot;@matn&quot;, &quot;~250&quot;], [&quot;p&quot;, &quot;@matn&quot;, &quot;!Kurs narxi: 250 000 so&#x27;m&quot;]]], &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;p&gt;Kurs narxi: 250&amp;nbsp;000&amp;nbsp;so&#x27;m&lt;/p&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<div class=\"task practice\"><p class=\"task-head\">🛠️ Amaliyot: Kodni tozalash</p><div class=\"task-q\"><p>Quyidagi eski uslubdagi kodni zamonaviy va to'g'ri qilamiz.</p><ol class=\"steps\"><li><p><code>&lt;center&gt;</code> ni olib tashlang (markazlash CSS bilan qilinadi), sarlavha qolsin.</p></li><li><p><code>&amp;</code> belgisini <code>&amp;amp;</code> bilan yozing — matnda \"Tom &amp; Jerry\" ko'rinib tursin — va qolgan teglarni kichik harf bilan yozing.</p><p class=\"muted\">👀 Bu qadamni natijaga qarab o'zingiz tekshirasiz.</p></li><li><p>Ro'yxat bandlarini to'g'ri yoping va ro'yxatga yana bitta band qo'shing (jami 3 ta).</p></li></ol></div><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;CENTER&gt;&lt;H1&gt;Do&#x27;kon&lt;/H1&gt;&lt;/CENTER&gt;\\n&lt;P&gt;Tom &amp; Jerry o&#x27;yinchoqlari&lt;/P&gt;\\n&lt;ul&gt;\\n&lt;li&gt;Mushuk\\n&lt;li&gt;Sichqon\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;h&quot;: 260, &quot;steps&quot;: [[[&quot;center&quot;, &quot;@bor&quot;, &quot;yo&#x27;q&quot;], [&quot;h1&quot;, &quot;@matn&quot;, &quot;=Do&#x27;kon&quot;]], [], [[&quot;ul &gt; li&quot;, &quot;@soni&quot;, &quot;3&quot;]]], &quot;practice&quot;: true, &quot;sol&quot;: {&quot;html&quot;: &quot;&lt;h1&gt;Do&#x27;kon&lt;/h1&gt;\\n&lt;p&gt;Tom &amp;amp; Jerry o&#x27;yinchoqlari&lt;/p&gt;\\n&lt;ul&gt;\\n  &lt;li&gt;Mushuk&lt;/li&gt;\\n  &lt;li&gt;Sichqon&lt;/li&gt;\\n  &lt;li&gt;Kuchukcha&lt;/li&gt;\\n&lt;/ul&gt;&quot;, &quot;css&quot;: &quot;&quot;}, &quot;first&quot;: &quot;html&quot;}\"></div></div>\n<p class=\"mdn muted\">📚 MDN: <a href=\"https://developer.mozilla.org/ru/docs/Glossary/Character_reference\" target=\"_blank\" rel=\"noopener\">Character reference</a>, <a href=\"https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML\" target=\"_blank\" rel=\"noopener\">Debugging HTML</a>, <a href=\"https://developer.mozilla.org/ru/docs/Web/HTML/Element/meta\" target=\"_blank\" rel=\"noopener\">meta</a></p>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>&lt;</code> belgisini matnda ko'rsatish uchun nima yoziladi?</p>",
+   "options": [
+    "<code>&amp;amp;</code>",
+    "<code>&amp;lt;</code>",
+    "<code>&amp;gt;</code>",
+    "<code>\\&lt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>&amp;nbsp;</code> nima?</p>",
+   "options": [
+    "Bo'sh paragraf",
+    "Yangi qator",
+    "Tab belgisi",
+    "Ajralmas bo'shliq — ikki tomonidagi so'zlar ajralmaydi"
+   ]
+  },
+  {
+   "q": "<p>HTML izohi qanday yoziladi?</p>",
+   "options": [
+    "<code># izoh</code>",
+    "<code>/* izoh */</code>",
+    "<code>// izoh</code>",
+    "<code>&lt;!-- izoh --&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Izohga parol yozish xavfsizmi?</p>",
+   "options": [
+    "Faqat https da xavfsiz",
+    "Yo'q — izoh sahifa kodida hammaga ko'rinadi",
+    "Ha, brauzer uni ko'rsatmaydi",
+    "Ha, agar <code>&lt;head&gt;</code> da bo'lsa"
+   ]
+  },
+  {
+   "q": "<p>HTML xatolarini topish uchun qaysi vosita?</p>",
+   "options": [
+    "Antivirus",
+    "Brauzer tarixi",
+    "validator.w3.org",
+    "Kalkulyator"
+   ]
+  }
+ ],
+ "source": "20-belgilar-sifat"
+}

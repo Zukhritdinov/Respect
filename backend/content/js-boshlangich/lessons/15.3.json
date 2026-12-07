@@ -1,0 +1,56 @@
+{
+ "id": "15.3",
+ "topic": 15,
+ "title": "filter metodi",
+ "html": "<div class=\"theory\"><p><code>arr.filter(callback)</code> callback <code>true</code> qaytargan elementlardan <b>yangi massiv</b> yasaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Juft sonlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>, <span class=\"n\">6</span>];\n<span class=\"k\">let</span> res = arr.filter(elem =&gt; elem % <span class=\"n\">2</span> === <span class=\"n\">0</span>);\nconsole.log(res);   <span class=\"c\">// [2, 4, 6]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5, 6];\\nlet res = arr.filter(elem =&gt; elem % 2 === 0);\\nconsole.log(res);   // [2, 4, 6]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivda faqat musbat sonlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">3</span>, -<span class=\"n\">1</span>, <span class=\"n\">5</span>, -<span class=\"n\">7</span>, <span class=\"n\">0</span>, <span class=\"n\">2</span>];\nconsole.log(arr.filter(n =&gt; n &gt; <span class=\"n\">0</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [3, -1, 5, -7, 0, 2];\\nconsole.log(arr.filter(n =&gt; n &gt; 0));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\">Faqat manfiy sonlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">3</span>, -<span class=\"n\">1</span>, <span class=\"n\">5</span>, -<span class=\"n\">7</span>, <span class=\"n\">0</span>, <span class=\"n\">2</span>];\nconsole.log(arr.filter(n =&gt; n &lt; <span class=\"n\">0</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [3, -1, 5, -7, 0, 2];\\nconsole.log(arr.filter(n =&gt; n &lt; 0));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">0 dan katta va 10 dan kichik sonlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [-<span class=\"n\">5</span>, <span class=\"n\">3</span>, <span class=\"n\">12</span>, <span class=\"n\">7</span>, <span class=\"n\">0</span>, <span class=\"n\">9</span>];\nconsole.log(arr.filter(n =&gt; n &gt; <span class=\"n\">0</span> &amp;&amp; n &lt; <span class=\"n\">10</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [-5, 3, 12, 7, 0, 9];\\nconsole.log(arr.filter(n =&gt; n &gt; 0 &amp;&amp; n &lt; 10));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">4-mashq</p>\n<div class=\"task-q\">Uzunligi 5 dan katta satrlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'salom'</span>, <span class=\"s\">'dunyo!'</span>, <span class=\"s\">'JavaScript'</span>, <span class=\"s\">'css'</span>];\nconsole.log(arr.filter(s =&gt; s.length &gt; <span class=\"n\">5</span>));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;salom&#x27;, &#x27;dunyo!&#x27;, &#x27;JavaScript&#x27;, &#x27;css&#x27;];\\nconsole.log(arr.filter(s =&gt; s.length &gt; 5));&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">5-mashq</p>\n<div class=\"task-q\">Indeksiga ko'paytmasi 30 dan kichik sonlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">10</span>, <span class=\"n\">10</span>, <span class=\"n\">10</span>, <span class=\"n\">10</span>, <span class=\"n\">10</span>];\nconsole.log(arr.filter((n, i) =&gt; n * i &lt; <span class=\"n\">30</span>));  <span class=\"c\">// [10, 10, 10]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [10, 10, 10, 10, 10];\\nconsole.log(arr.filter((n, i) =&gt; n * i &lt; 30));  // [10, 10, 10]&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">6-mashq</p>\n<div class=\"task-q\"><code>[1, 2, [3, 4], 5, [6, 7]]</code> dan faqat oddiy elementlarni qoldiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, [<span class=\"n\">3</span>, <span class=\"n\">4</span>], <span class=\"n\">5</span>, [<span class=\"n\">6</span>, <span class=\"n\">7</span>]];\nconsole.log(arr.filter(elem =&gt; !Array.isArray(elem)));  <span class=\"c\">// [1, 2, 5]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, [3, 4], 5, [6, 7]];\\nconsole.log(arr.filter(elem =&gt; !Array.isArray(elem)));  // [1, 2, 5]&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">7-mashq</p>\n<div class=\"task-q\">Massivdagi manfiy sonlar sonini hisoblang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">3</span>, -<span class=\"n\">1</span>, <span class=\"n\">5</span>, -<span class=\"n\">7</span>, -<span class=\"n\">2</span>];\nconsole.log(arr.filter(n =&gt; n &lt; <span class=\"n\">0</span>).length);  <span class=\"c\">// 3</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [3, -1, 5, -7, -2];\\nconsole.log(arr.filter(n =&gt; n &lt; 0).length);  // 3&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>filter</code> qaysi elementlarni oladi?",
+   "options": [
+    "Hammasini",
+    "Callback <code>false</code> qaytarganlarini",
+    "Callback <code>true</code> qaytarganlarini",
+    "Birinchisini"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3, 4, 5, 6].filter(e =&gt; e % 2 === 0)</code>?",
+   "options": [
+    "<code>[1, 3, 5]</code>",
+    "<code>[2, 4, 6]</code>",
+    "<code>[true, false, ...]</code>",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>[3, -1, 5, -7, 0, 2].filter(n =&gt; n &gt; 0)</code>?",
+   "options": [
+    "<code>[3, 5, 0, 2]</code>",
+    "<code>[3, 5, 2]</code>",
+    "3",
+    "<code>[-1, -7]</code>"
+   ]
+  },
+  {
+   "q": "<code>[-5, 3, 12, 7, 0, 9].filter(n =&gt; n &gt; 0 &amp;&amp; n &lt; 10)</code>?",
+   "options": [
+    "<code>[3, 12, 7, 9]</code>",
+    "<code>[3, 7, 9]</code>",
+    "<code>[-5, 0]</code>",
+    "<code>[3, 7, 0, 9]</code>"
+   ]
+  },
+  {
+   "q": "Hech biri mos kelmasa filter nima qaytaradi?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>null</code>",
+    "<code>[]</code>",
+    "Xato"
+   ]
+  }
+ ],
+ "source_n": 282
+}

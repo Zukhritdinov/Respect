@@ -1,0 +1,62 @@
+{
+ "id": "74.1",
+ "topic": 74,
+ "title": "websocket_connect bilan testlar",
+ "html": "<p>71-mavzuda WebSocket'larni <code>TestClient.websocket_connect</code> bilan sinab ko'rdik. Endi ularni haqiqiy pytest testlariga aylantiramiz: muvaffaqiyatli almashinuv, ruxsatsiz ulanishning rad etilishi va server ulanishni o'zi yopishi. Ilova va testlar alohida fayllarda:</p>\n<p class=\"ex-title\">📄 ilova.py</p><pre class=\"\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, WebSocket, WebSocketDisconnect, WebSocketException, status\n\napp = FastAPI()\n\n\n@app.websocket(<span class=\"s\">\"/echo\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> echo(websocket: WebSocket, token: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    <span class=\"k\">if</span> token != <span class=\"s\">\"maxfiy\"</span>:\n        <span class=\"k\">raise</span> WebSocketException(code=status.WS_1008_POLICY_VIOLATION, reason=<span class=\"s\">\"Token kerak\"</span>)\n    <span class=\"k\">await</span> websocket.accept()\n    <span class=\"k\">await</span> websocket.send_json({<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ulandi\"</span>})\n    <span class=\"k\">try</span>:\n        <span class=\"k\">while</span> <span class=\"k\">True</span>:\n            matn = <span class=\"k\">await</span> websocket.receive_text()\n            <span class=\"k\">if</span> matn == <span class=\"s\">\"/chiqish\"</span>:\n                <span class=\"k\">await</span> websocket.close(code=1000, reason=<span class=\"s\">\"Xayr\"</span>)\n                <span class=\"k\">return</span>\n            <span class=\"k\">await</span> websocket.send_text(matn.upper())\n    <span class=\"k\">except</span> WebSocketDisconnect:\n        <span class=\"k\">pass</span></pre>\n<p class=\"ex-title\">📄 test_ilova.py</p><pre class=\"\"><span class=\"k\">import</span> pytest\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> starlette.websockets <span class=\"k\">import</span> WebSocketDisconnect\n\n<span class=\"k\">from</span> ilova <span class=\"k\">import</span> app\n\nmijoz = TestClient(app)\n\n\n<span class=\"k\">def</span> test_salomlashish_va_echo():\n    <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/echo?token=maxfiy\"</span>) <span class=\"k\">as</span> ws:\n        <span class=\"k\">assert</span> ws.receive_json() == {<span class=\"s\">\"holat\"</span>: <span class=\"s\">\"ulandi\"</span>}\n        ws.send_text(<span class=\"s\">\"salom\"</span>)\n        <span class=\"k\">assert</span> ws.receive_text() == <span class=\"s\">\"SALOM\"</span>\n\n\n<span class=\"k\">def</span> test_tokensiz_rad_etiladi():\n    <span class=\"k\">with</span> pytest.raises(WebSocketDisconnect) <span class=\"k\">as</span> xato:\n        <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/echo\"</span>) <span class=\"k\">as</span> ws:\n            ws.receive_json()\n    <span class=\"k\">assert</span> xato.value.code == 1008\n    <span class=\"k\">assert</span> xato.value.reason == <span class=\"s\">\"Token kerak\"</span>\n\n\n<span class=\"k\">def</span> test_server_yopadi():\n    <span class=\"k\">with</span> mijoz.websocket_connect(<span class=\"s\">\"/echo?token=maxfiy\"</span>) <span class=\"k\">as</span> ws:\n        ws.receive_json()\n        ws.send_text(<span class=\"s\">\"/chiqish\"</span>)\n        <span class=\"k\">with</span> pytest.raises(WebSocketDisconnect) <span class=\"k\">as</span> xato:\n            ws.receive_text()\n    <span class=\"k\">assert</span> xato.value.code == 1000</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> test_ilova\n\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> [<span class=\"s\">\"test_salomlashish_va_echo\"</span>, <span class=\"s\">\"test_tokensiz_rad_etiladi\"</span>, <span class=\"s\">\"test_server_yopadi\"</span>]:\n    <span class=\"t\">getattr</span>(test_ilova, nom)()\n    <span class=\"t\">print</span>(<span class=\"s\">\"OK \"</span>, nom)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"t\">getattr</span>(test_ilova, nom)()</code></td><td>pytest'dagi kabi har test funksiyasini chaqiramiz; <code>assert</code> bajarilmasa, xato chiqadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK  test_salomlashish_va_echo\nOK  test_tokensiz_rad_etiladi\nOK  test_server_yopadi</pre></details>\n<p><code>test_ilova.py</code> dagi asosiy usullar:</p>\n<ul><li><code>with mijoz.websocket_connect(\"/yol?query\") as ws:</code> — ulanish; <code>with</code> tugaganda mijoz ulanishni yopadi.</li><li><code>ws.send_text(...)</code> / <code>ws.send_json(...)</code> va <code>ws.receive_text()</code> / <code>ws.receive_json()</code> — xabar almashinuvi; <code>receive_*</code> keyingi xabar kelguncha kutadi.</li><li>Rad etilgan yoki server yopgan ulanish mijozda <code>WebSocketDisconnect</code> sifatida ko'tariladi — uni <code>pytest.raises</code> bilan kutamiz va <code>code</code>, <code>reason</code> ni tekshiramiz.</li></ul>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>ilova.py</code> dagi <code>except WebSocketDisconnect</code> muhim. Birinchi testda mijoz <code>with</code> blokidan chiqib ulanishni yopadi — serverdagi <code>receive_text()</code> shu paytda <code>WebSocketDisconnect</code> ko'taradi. Uni ushlamasangiz, <code>TestClient</code> bu xatoni <code>with</code> tugaganda testga qaytaradi va test yiqiladi. Kursni tayyorlashda aynan shunday bo'ldi: test ilovadagi haqiqiy kamchilikni ushladi.</div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Server hech narsa yubormasa, <code>ws.receive_text()</code> testni <b>abadiy</b> kutishga majbur qiladi. Testda faqat albatta keladigan xabarni kuting; server javob bermasligi kerak bo'lgan holatlarni boshqacha (masalan, keyingi xabar orqali) tekshiring.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"74.1\"><div class=\"card\"><b>🧪 Simulyator — server nima yuboradi?</b> Server <code>send_json</code> qiymati: <input id=\"tw_s\" value='{\"msg\": \"Hello WebSocket\"}' size=\"30\" oninput=\"twA()\">\n<pre id=\"tw_o\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>with TestClient(app).websocket_connect(url) as ws:</code> — WebSocket testi.</li><li><code>send_*</code> / <code>receive_*</code> bilan almashinuv va <code>assert</code>.</li><li>Rad etish va yopilish — <code>pytest.raises(WebSocketDisconnect)</code>, keyin <code>code</code> va <code>reason</code>.</li><li>Keyingi mavzu: lifespan hodisalarini testlash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "TestClient'da WebSocket ulanishini ochadigan metod?"
+  },
+  {
+   "q": "Rad etilgan WebSocket ulanishini testda kutish uchun pytest konstruksiyasi? (<code>with pytest....(WebSocketDisconnect)</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rad etilgan ulanish mijozda?",
+   "options": [
+    "None qaytadi",
+    "WebSocketDisconnect ko'tariladi",
+    "Hech narsa",
+    "HTTP 403"
+   ]
+  },
+  {
+   "q": "<code>ws.receive_text()</code> server hech narsa yubormasa?",
+   "options": [
+    "Abadiy kutadi",
+    "None qaytaradi",
+    "Bo'sh matn",
+    "Xato beradi darhol"
+   ]
+  },
+  {
+   "q": "Yopilish kodini qayerdan tekshiramiz?",
+   "options": [
+    "response.code",
+    "ws.close_code har doim",
+    "ws.status",
+    "xato.value.code"
+   ]
+  },
+  {
+   "q": "<code>with</code> blokidan chiqilganda?",
+   "options": [
+    "Server yopadi",
+    "Mijoz ulanishni yopadi",
+    "Ulanish ochiq qoladi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "JSON xabarni qabul qilish?",
+   "options": [
+    "ws.get()",
+    "ws.receive_json()",
+    "ws.read()",
+    "ws.json()"
+   ]
+  }
+ ]
+}

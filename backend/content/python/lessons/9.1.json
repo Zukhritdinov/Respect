@@ -1,0 +1,86 @@
+{
+ "id": "9.1",
+ "topic": 9,
+ "title": "Tuple — o'zgarmas ro'yxat",
+ "html": "<p><b>Tuple</b> (kortej) ro'yxatga juda o'xshaydi, lekin yaratilgach <b>o'zgarmaydi</b>.</p>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Tug'ilgan sana — kun, oy, yil — birga yuradi va hech qachon o'zgarmaydi. Uni bexosdan o'zgartirib qo'ymaslik uchun qulflab qo'yish kerak. Tuple — qulflangan ro'yxat.</div>\n<pre>sana = (7, 11, 2026)\nranglar = <span class=\"s\">\"qizil\"</span>, <span class=\"s\">\"yashil\"</span>\n<span class=\"t\">print</span>(sana[2], sana[:2], <span class=\"t\">len</span>(sana), 11 <span class=\"k\">in</span> sana)\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(ranglar).<span class=\"t\">__name__</span>, ranglar + (<span class=\"s\">\"ko'k\"</span>,), (0,) * 3)\n<span class=\"t\">print</span>(sana.count(7), sana.index(2026))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>sana = (7, 11, 2026)</code></td><td>Dumaloq qavs. Indeks, kesma, <code>len</code>, <code>in</code> — hammasi ro'yxatdagidek.</td></tr><tr><td>2</td><td><code>ranglar = <span class=\"s\">\"qizil\"</span>, <span class=\"s\">\"yashil\"</span></code></td><td>Qavssiz ham tuple! Tuple'ni <b>vergul</b> yasaydi, qavs faqat o'qishni osonlashtiradi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"t\">type</span>(ranglar).<span class=\"t\">__name__</span>, ranglar + (<span class=\"s\">\"ko'k\"</span>,), (0,) * 3)</code></td><td><code>+</code> va <code>*</code> yangi tuple beradi, eskisini o'zgartirmaydi.</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(sana.count(7), sana.index(2026))</code></td><td>Faqat ikki metodi bor: sanash va qidirish. <code>append</code>, <code>sort</code> yo'q — o'zgarmas-ku.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2026 (7, 11) 3 True\ntuple ('qizil', 'yashil', \"ko'k\") (0, 0, 0)\n1 2</pre></details>\n<h2>Bitta elementli tuple — tuzoq</h2>\n<pre>a = (5)\nb = (5,)\nc = ()\n<span class=\"t\">print</span>(<span class=\"t\">type</span>(a).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(b).<span class=\"t\">__name__</span>, <span class=\"t\">type</span>(c).<span class=\"t\">__name__</span>)\nnarx = 5000,\n<span class=\"t\">print</span>(narx)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>a = (5)</code></td><td>Bu oddiy son: qavs matematikadagidek guruhlash xolos.</td></tr><tr><td>2</td><td><code>b = (5,)</code></td><td><b>Vergul</b> bo'lgani uchun tuple.</td></tr><tr><td>5</td><td><code>narx = 5000,</code></td><td>Adashib qo'yilgan vergul sonni tuple'ga aylantirib yubordi. Keyin <code>narx + 1</code> xato beradi — sababini topish qiyin.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">int tuple tuple\n(5000,)</pre></details>\n<h2>O'zgartirib bo'lmaydi</h2>\n<pre>sana = (7, 11, 2026)\nyangi = (8,) + sana[1:]\n<span class=\"t\">print</span>(yangi, sana)\nsana[0] = 8</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>yangi = (8,) + sana[1:]</code></td><td>O'zgartirish o'rniga kerakli bo'laklardan <b>yangi</b> tuple yasaymiz — xuddi satrdagidek.</td></tr><tr><td>4</td><td><code>sana[0] = 8</code></td><td>To'g'ridan-to'g'ri o'zgartirishga urinish — <code>TypeError</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">(8, 11, 2026) (7, 11, 2026)\nTraceback (most recent call last):\n  ...\nTypeError: 'tuple' object does not support item assignment</pre></details>\n<p>Tuple'ning ichidagi <b>ro'yxat</b> esa o'zgaraveradi: tuple faqat \"qaysi obyektlar turibdi\" degan ro'yxatni qulflaydi, obyektlarning ichini emas:</p>\n<pre>t = ([1, 2], 3)\nt[0].append(99)\n<span class=\"t\">print</span>(t)\nxarita = {(41.3, 69.2): <span class=\"s\">\"Toshkent\"</span>}\n<span class=\"t\">print</span>(xarita[(41.3, 69.2)])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>t[0].append(99)</code></td><td>Tuple elementini almashtirmadik, o'sha ro'yxatning ichini o'zgartirdik.</td></tr><tr><td>4</td><td><code>xarita = {(41.3, 69.2): <span class=\"s\">\"Toshkent\"</span>}</code></td><td>O'zgarmas bo'lgani uchun tuple lug'at <b>kaliti</b> bo'la oladi (11-mavzu). Ro'yxat bo'la olmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">([1, 2, 99], 3)\nToshkent</pre></details>\n<h2>namedtuple — nomli tuple</h2>\n<p><code>sana[2]</code> — bu yilmi, oymi? Raqamlar chalkashtiradi. <code>namedtuple</code> o'sha tuple'ning o'zi, lekin maydonlariga <b>nom</b> beradi:</p>\n<pre><span class=\"k\">from</span> collections <span class=\"k\">import</span> namedtuple\n\nTalaba = namedtuple(<span class=\"s\">\"Talaba\"</span>, [<span class=\"s\">\"ism\"</span>, <span class=\"s\">\"yosh\"</span>, <span class=\"s\">\"sinf\"</span>])\nt = Talaba(<span class=\"s\">\"Lola\"</span>, 15, <span class=\"s\">\"9-A\"</span>)\n<span class=\"t\">print</span>(t)\n<span class=\"t\">print</span>(t.ism, t[1], <span class=\"t\">len</span>(t))\nkatta = t._replace(yosh=16)\n<span class=\"t\">print</span>(katta.yosh, t.yosh)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code>Talaba = namedtuple(<span class=\"s\">\"Talaba\"</span>, [<span class=\"s\">\"ism\"</span>, <span class=\"s\">\"yosh\"</span>, <span class=\"s\">\"sinf\"</span>])</code></td><td>Yangi tur yaratamiz: nomi va maydonlari.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(t.ism, t[1], <span class=\"t\">len</span>(t))</code></td><td>Nom bilan ham, indeks bilan ham murojaat qilsa bo'ladi — u baribir tuple.</td></tr><tr><td>7</td><td><code>katta = t._replace(yosh=16)</code></td><td><code>_replace</code> o'zgartirmaydi, <b>yangi</b> nusxa qaytaradi. Asl <code>t</code> joyida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Talaba(ism='Lola', yosh=15, sinf='9-A')\nLola 15 3\n16 15</pre></details>\n<table><thead><tr><th></th><th>list</th><th>tuple</th></tr></thead><tbody><tr><td>O'zgaradimi?</td><td>Ha</td><td>Yo'q</td></tr><tr><td>Lug'at kaliti bo'ladimi?</td><td>Yo'q</td><td>Ha (ichi ham o'zgarmas bo'lsa)</td></tr><tr><td>Odatda</td><td>Bir xil narsalar, soni o'zgaradi: ballar</td><td>Har o'rni o'z ma'nosiga ega: (kun, oy, yil)</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Tuple — o'zgarmas ketma-ketlik; uni <b>vergul</b> yasaydi.</li><li>Bitta elementli: <code>(5,)</code>.</li><li>Ichidagi ro'yxat o'zgarishi mumkin.</li><li><code>namedtuple</code> — maydonlarga nom beradi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(type((5)).__name__)</code>"
+  },
+  {
+   "q": "Bitta 5 dan iborat tuple yozing."
+  },
+  {
+   "q": "Natija nima? <code>print((1, 2) + (3,))</code>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\">t = ([1], 2)\nt[0].append(5)\n<span class=\"t\">print</span>(t)</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Tuple'ni nima yasaydi?",
+   "options": [
+    "Vergul",
+    "Qavs",
+    "Nuqta",
+    "tuple so'zi"
+   ]
+  },
+  {
+   "q": "<code>t = (1, 2); t[0] = 5</code>?",
+   "options": [
+    "TypeError",
+    "None",
+    "[5, 2]",
+    "(5, 2)"
+   ]
+  },
+  {
+   "q": "<code>x = 10,</code> dan keyin <code>x</code>?",
+   "options": [
+    "\"10,\"",
+    "(10,)",
+    "10",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Qaysi biri lug'at kaliti bo'la oladi?",
+   "options": [
+    "{1, 2}",
+    "[1, 2]",
+    "(1, 2)",
+    "Hech biri"
+   ]
+  },
+  {
+   "q": "Tuple'da qaysi metod bor?",
+   "options": [
+    "pop",
+    "sort",
+    "append",
+    "count"
+   ]
+  },
+  {
+   "q": "<code>t._replace(yosh=16)</code> nima qiladi?",
+   "options": [
+    "Xato",
+    "None",
+    "Yangi namedtuple qaytaradi",
+    "t ni o'zgartiradi"
+   ]
+  },
+  {
+   "q": "Kun, oy, yil uchun qaysi biri tabiiyroq?",
+   "options": [
+    "str",
+    "set",
+    "list",
+    "tuple"
+   ]
+  }
+ ]
+}

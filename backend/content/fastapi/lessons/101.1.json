@@ -1,0 +1,62 @@
+{
+ "id": "101.1",
+ "topic": 101,
+ "title": "Swagger UI va ReDoc fayllarini o'zingiz berish",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Kitobni har safar boshqa shahar kutubxonasidan olib kelish (CDN) o'rniga, nusxasini o'z javoningizga qo'yish: yo'l yopilsa ham o'qiysiz.</div>\n<p><code>/docs</code> sahifasi — kichik HTML, asosiy kod (JavaScript, CSS) esa <b>CDN</b>dan — chet serverdan yuklanadi. Internet yo'q, yopiq tarmoq yoki CDN bloklangan bo'lsa, sahifa oq bo'lib qoladi. Sahifa qayerga murojaat qilishini ko'ramiz:</p>\n<pre><span class=\"k\">import</span> re\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">def</span> tashqi_manzillar(html: <span class=\"t\">str</span>) -&gt; <span class=\"t\">list</span>[<span class=\"t\">str</span>]:\n    <span class=\"k\">return</span> <span class=\"t\">sorted</span>(<span class=\"t\">set</span>(re.findall(<span class=\"s\">r'(?:src|href)=\"(https?://[^\"]+)\"'</span>, html)))\n\n\nmijoz = TestClient(FastAPI())\n<span class=\"k\">for</span> sahifa <span class=\"k\">in</span> [<span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>]:\n    <span class=\"t\">print</span>(sahifa)\n    <span class=\"k\">for</span> m <span class=\"k\">in</span> tashqi_manzillar(mijoz.get(sahifa).text):\n        <span class=\"t\">print</span>(<span class=\"s\">\"   \"</span>, m)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">return</span> <span class=\"t\">sorted</span>(<span class=\"t\">set</span>(re.findall(<span class=\"s\">r'(?:src|href)=\"(https?://[^\"]+)\"'</span>, html)))</code></td><td>Sahifadagi barcha tashqi <code>src</code> va <code>href</code> manzillari.</td></tr><tr><td>14</td><td><code><span class=\"k\">for</span> m <span class=\"k\">in</span> tashqi_manzillar(mijoz.get(sahifa).text):</code></td><td>Swagger UI va ReDoc kodi, belgi (favicon) va shrift — hammasi tashqaridan.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/docs\n    https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\n    https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\n    https://fastapi.tiangolo.com/img/favicon.png\n/redoc\n    https://cdn.jsdelivr.net/npm/redoc@2/bundles/redoc.standalone.js\n    https://fastapi.tiangolo.com/img/favicon.png\n    https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700</pre></details>\n<h3>O'z papkamizdan berish</h3>\n<p>Uch fayl kerak: <code>swagger-ui-bundle.js</code>, <code>swagger-ui.css</code> va <code>redoc.standalone.js</code>. Ularni yuqoridagi manzillardan <b>bir marta</b> yuklab, <code>static/</code> papkasiga qo'yasiz (versiyani ham yozib qo'ying). Keyin tayyor sahifalarni o'chirib, o'zimiznikini yozamiz:</p>\n<p class=\"ex-title\">📄 static/swagger-ui-bundle.js</p><pre class=\"out\">/* bu yerda haqiqiy fayl bo'ladi */</pre>\n<p class=\"ex-title\">📄 static/swagger-ui.css</p><pre class=\"out\">/* css */</pre>\n<p class=\"ex-title\">📄 static/redoc.standalone.js</p><pre class=\"out\">/* redoc */</pre>\n<p class=\"ex-title\">📄 static/belgi.svg</p><pre class=\"out\">&lt;svg xmlns=\"http://www.w3.org/2000/svg\"/&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> re\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.openapi.docs <span class=\"k\">import</span> get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html\n<span class=\"k\">from</span> fastapi.staticfiles <span class=\"k\">import</span> StaticFiles\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>, docs_url=<span class=\"k\">None</span>, redoc_url=<span class=\"k\">None</span>)\napp.mount(<span class=\"s\">\"/static\"</span>, StaticFiles(directory=<span class=\"s\">\"static\"</span>), name=<span class=\"s\">\"static\"</span>)\n\n\n@app.get(<span class=\"s\">\"/docs\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> swagger():\n    <span class=\"k\">return</span> get_swagger_ui_html(\n        openapi_url=app.openapi_url,\n        title=<span class=\"s\">f\"{app.title} — hujjat\"</span>,\n        oauth2_redirect_url=app.swagger_ui_oauth2_redirect_url,\n        swagger_js_url=<span class=\"s\">\"/static/swagger-ui-bundle.js\"</span>,\n        swagger_css_url=<span class=\"s\">\"/static/swagger-ui.css\"</span>,\n        swagger_favicon_url=<span class=\"s\">\"/static/belgi.svg\"</span>,\n    )\n\n\n@app.get(app.swagger_ui_oauth2_redirect_url, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> swagger_qaytish():\n    <span class=\"k\">return</span> get_swagger_ui_oauth2_redirect_html()\n\n\n@app.get(<span class=\"s\">\"/redoc\"</span>, include_in_schema=<span class=\"k\">False</span>)\n<span class=\"k\">def</span> redoc():\n    <span class=\"k\">return</span> get_redoc_html(\n        openapi_url=app.openapi_url,\n        title=<span class=\"s\">f\"{app.title} — ReDoc\"</span>,\n        redoc_js_url=<span class=\"s\">\"/static/redoc.standalone.js\"</span>,\n        redoc_favicon_url=<span class=\"s\">\"/static/belgi.svg\"</span>,\n        with_google_fonts=<span class=\"k\">False</span>,\n    )\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> []\n\n\nmijoz = TestClient(app)\n<span class=\"k\">for</span> sahifa <span class=\"k\">in</span> [<span class=\"s\">\"/docs\"</span>, <span class=\"s\">\"/redoc\"</span>]:\n    html = mijoz.get(sahifa).text\n    fayllar = re.findall(<span class=\"s\">r'(?:src|href)=\"([^\"]+)\"'</span>, html)\n    <span class=\"t\">print</span>(sahifa, <span class=\"s\">\"tashqi:\"</span>, [f <span class=\"k\">for</span> f <span class=\"k\">in</span> fayllar <span class=\"k\">if</span> f.startswith(<span class=\"s\">\"http\"</span>)], <span class=\"s\">\"| mahalliy:\"</span>, {f: mijoz.get(f).status_code <span class=\"k\">for</span> f <span class=\"k\">in</span> fayllar})\n<span class=\"t\">print</span>(<span class=\"s\">\"sxemada:\"</span>, <span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]), <span class=\"s\">\"| qaytish sahifasi:\"</span>, mijoz.get(<span class=\"s\">\"/docs/oauth2-redirect\"</span>).status_code)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code>app = FastAPI(title=<span class=\"s\">\"Respect School API\"</span>, docs_url=<span class=\"k\">None</span>, redoc_url=<span class=\"k\">None</span>)</code></td><td>Tayyor sahifalar o'chiriladi — aks holda bir xil manzilda ikki sahifa to'qnashadi. <code>openapi_url</code> esa qoladi: sxema kerak.</td></tr><tr><td>17</td><td><code>oauth2_redirect_url=app.swagger_ui_oauth2_redirect_url,</code></td><td>OAuth2 provayderi (masalan Google) orqali kirishda Swagger shu sahifaga qaytadi. Uni unutsangiz, Authorize oynasi ishlamay qoladi.</td></tr><tr><td>36</td><td><code>with_google_fonts=<span class=\"k\">False</span>,</code></td><td>ReDoc standart holatda Google shriftlarini ham yuklaydi — o'chiramiz.</td></tr><tr><td>50</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"sxemada:\"</span>, <span class=\"t\">list</span>(mijoz.get(<span class=\"s\">\"/openapi.json\"</span>).json()[<span class=\"s\">\"paths\"</span>]), <span class=\"s\">\"| qaytish sahifasi:\"</span>, mijoz.get(<span class=\"s\">\"/docs/oauth2-redirect\"</span>).status_code)</code></td><td>Tekshiruv: tashqi manzil qolmadi va barcha mahalliy fayllar 200. Buni testga aylantiring.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">/docs tashqi: [] | mahalliy: {'/static/swagger-ui.css': 200, '/static/belgi.svg': 200, '/static/swagger-ui-bundle.js': 200}\n/redoc tashqi: [] | mahalliy: {'/static/belgi.svg': 200, '/static/redoc.standalone.js': 200}\nsxemada: ['/kurslar'] | qaytish sahifasi: 200</pre></details>\n<p>CDN'ni boshqasiga almashtirish kerak bo'lsa, xuddi shu funksiyalarga boshqa manzil beriladi, masalan <code>swagger_js_url=\"https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js\"</code>.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>title</code> HTML'ga <b>ekranlanmasdan</b> qo'yiladi. Unga foydalanuvchi kiritgan matnni bermang — XSS (57.1).</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> CDN'dagi <code>@5</code> — \"5-versiyaning eng yangisi\": fayl vaqt o'tishi bilan o'zgaradi. O'zingizda saqlangan nusxa esa siz yangilamaguningizcha o'zgarmaydi.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"101.1\"><div class=\"card\"><b>🧪 Simulyator — fayllar qayerdan?</b> <select id=\"ui_m\" onchange=\"uiA()\"><option value=\"d\">Standart (CDN)</option><option value=\"u\">unpkg CDN</option><option value=\"s\">Self-hosting (/static)</option></select> <label><input type=\"checkbox\" id=\"ui_o\" onchange=\"uiA()\"> internet uzilgan</label>\n<pre id=\"ui_out\" style=\"min-height:140px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart <code>/docs</code> va <code>/redoc</code> kodni CDN'dan yuklaydi.</li><li><code>docs_url=None, redoc_url=None</code> + <code>get_swagger_ui_html</code> / <code>get_redoc_html</code> + <code>StaticFiles</code>.</li><li>OAuth2 qaytish sahifasini ham qo'shing; ReDoc'da <code>with_google_fonts=False</code>.</li><li>Tashqi manzil qolmaganini testda tekshiring.</li><li>Keyingi mavzu: Swagger UI ko'rinishini sozlash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Swagger UI sahifasini yasaydigan funksiya?"
+  },
+  {
+   "q": "ReDoc'ning Google shriftlarini o'chiradigan parametr? (<code>...=False</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Standart /docs kodi qayerdan?",
+   "options": [
+    "Brauzer keshidan",
+    "FastAPI ichidan",
+    "CDN'dan",
+    "Bazadan"
+   ]
+  },
+  {
+   "q": "Nega <code>docs_url=None</code>?",
+   "options": [
+    "Tezlik",
+    "Majburiy emas",
+    "Xavfsizlik",
+    "Tayyor sahifa bilan to'qnashmaslik"
+   ]
+  },
+  {
+   "q": "OAuth2 qaytish sahifasi unutilsa?",
+   "options": [
+    "Sxema yo'qoladi",
+    "Provayder orqali Authorize ishlamaydi",
+    "404 /docs",
+    "Hammasi ishlaydi"
+   ]
+  },
+  {
+   "q": "Yopiq tarmoqda hujjat?",
+   "options": [
+    "Ishlamaydi",
+    "VPN majburiy",
+    "ReDoc faqat",
+    "O'z static papkangizdan"
+   ]
+  },
+  {
+   "q": "<code>title</code> ga foydalanuvchi matni?",
+   "options": [
+    "Avtomatik ekranlanadi",
+    "Majburiy",
+    "Berilmaydi — XSS",
+    "Xavfsiz"
+   ]
+  }
+ ]
+}

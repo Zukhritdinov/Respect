@@ -1,0 +1,62 @@
+{
+ "id": "33.1",
+ "topic": 33,
+ "title": "dependencies=[...]: faqat tekshiruv uchun",
+ "html": "<p>Ba'zi bog'liqliklar hech qanday foydali qiymat qaytarmaydi — ular faqat <b>tekshiradi</b>: kalit to'g'rimi, so'rovlar chegarasi oshmadimi. Bunday bog'liqlikni endpoint parametri qilsangiz, ishlatilmaydigan parametr paydo bo'ladi va muharrir \"o'zgaruvchi ishlatilmadi\" deb ogohlantiradi. Buning o'rniga bog'liqlikni dekoratorning <code>dependencies</code> ro'yxatiga yozish mumkin:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\n<span class=\"k\">def</span> kalit_tekshir(x_kalit: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">if</span> x_kalit != <span class=\"s\">\"maxfiy-kalit\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=403, detail=<span class=\"s\">\"Kalit noto'g'ri\"</span>)\n    <span class=\"k\">return</span> <span class=\"s\">\"bu qiymat hech qayerga bormaydi\"</span>\n\n\n<span class=\"k\">def</span> versiya_tekshir(x_versiya: Annotated[<span class=\"t\">int</span>, Header()] = 1):\n    <span class=\"k\">if</span> x_versiya &lt; 2:\n        <span class=\"k\">raise</span> HTTPException(status_code=426, detail=<span class=\"s\">\"Ilovani yangilang\"</span>)\n\n\n@app.get(<span class=\"s\">\"/hisobot\"</span>, dependencies=[Depends(kalit_tekshir), Depends(versiya_tekshir)])\n<span class=\"k\">def</span> hisobot():\n    <span class=\"k\">return</span> {<span class=\"s\">\"daromad\"</span>: 1250000}</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">return</span> <span class=\"s\">\"bu qiymat hech qayerga bormaydi\"</span></code></td><td>Qaytgan qiymat dekoratordagi bog'liqlikda <b>tashlab yuboriladi</b> — endpoint uni olmaydi. Shuning uchun bunday funksiyalar odatda hech narsa qaytarmaydi.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> versiya_tekshir(x_versiya: Annotated[<span class=\"t\">int</span>, Header()] = 1):</code></td><td>Ikkinchi tekshiruv — o'z header'i va standart qiymati bilan. Parametrlar oddiy bog'liqlikdagidek o'qiladi va tekshiriladi.</td></tr><tr><td>19</td><td><code>@app.get(<span class=\"s\">\"/hisobot\"</span>, dependencies=[Depends(kalit_tekshir), Depends(versiya_tekshir)])</code></td><td><code>dependencies</code> — <code>Depends(...)</code> lar ro'yxati. Ular ro'yxatdagi tartibda bajariladi va endpoint'dan oldin ishlaydi.</td></tr><tr><td>20</td><td><code><span class=\"k\">def</span> hisobot():</code></td><td>Endpoint parametrlarsiz va toza: tekshiruv uning imzosida ko'rinmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ GET /hisobot\n  X-Kalit: maxfiy-kalit\n  X-Versiya: 2\n← 200\n{\"daromad\": 1250000}\n\n→ GET /hisobot\n  X-Kalit: maxfiy-kalit\n← 426\n{\"detail\": \"Ilovani yangilang\"}\n\n→ GET /hisobot\n  X-Kalit: boshqa\n  X-Versiya: 3\n← 403\n{\"detail\": \"Kalit noto'g'ri\"}\n\n→ GET /hisobot\n  X-Versiya: 3\n← 422\n{\"detail\": [{\"type\": \"missing\", \"loc\": [\"header\", \"x-kalit\"], \"msg\": \"Field required\", \"input\": null}]}</pre></details>\n<p>Natijalar bo'yicha: bog'liqliklarning <code>HTTPException</code> lari, header tekshiruvi (422) — hammasi oddiy bog'liqlikdagidek ishlaydi. Yagona farq — qaytgan qiymat endpoint'ga berilmaydi. Bunday bog'liqliklar ham ichma-ich zanjirga ega bo'lishi va <code>/docs</code> hujjatida o'z parametrlarini (bu yerda <code>x-kalit</code>, <code>x-versiya</code>) ko'rsatishi mumkin.</p>\n<table><thead><tr><th>Qaerda</th><th>Qiymat endpoint'ga keladimi</th><th>Qachon ishlatiladi</th></tr></thead><tbody><tr><td>Parametrda: <code>u: Annotated[T, Depends(f)]</code></td><td>Ha</td><td>Natija kerak (foydalanuvchi, sessiya)</td></tr><tr><td>Dekoratorda: <code>dependencies=[Depends(f)]</code></td><td>Yo'q</td><td>Faqat tekshiruv (kalit, chegara)</td></tr><tr><td>Ilova/router'da: <code>FastAPI(dependencies=[...])</code></td><td>Yo'q</td><td>Barcha endpoint'lar uchun (34-mavzu)</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"33.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>GET /items/</code> — header: X-Token = <input id=\"d6t\" value=\"example-token\" style=\"width:150px\" oninput=\"dp6()\">\n<pre id=\"d6o\" style=\"min-height:110px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>dependencies=[Depends(f), ...]</code> — natijasi kerak bo'lmagan tekshiruvlar uchun.</li><li>Qaytgan qiymat tashlab yuboriladi; xatolar va tekshiruvlar odatdagidek ishlaydi.</li><li>Bog'liqliklar ro'yxat tartibida, endpoint'dan oldin bajariladi.</li><li>Keyingi mavzu: bog'liqlikni butun ilovaga qo'llash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Dekoratorda bog'liqliklar ro'yxati beriladigan parametr nomi?"
+  },
+  {
+   "q": "Dekoratordagi bog'liqlik qaytargan qiymat endpoint'ga keladimi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Dekoratordagi bog'liqlik <code>HTTPException</code> ko'tarsa?",
+   "options": [
+    "E'tiborsiz qoldiriladi",
+    "Endpoint baribir ishlaydi",
+    "500",
+    "Endpoint chaqirilmaydi, xato qaytadi"
+   ]
+  },
+  {
+   "q": "Dekoratordagi bog'liqlik qachon mos?",
+   "options": [
+    "Har doim",
+    "Faqat tekshiruv kerak, natija emas",
+    "Hech qachon",
+    "Natija kerak bo'lsa"
+   ]
+  },
+  {
+   "q": "<code>dependencies=[...]</code> ichidagi bog'liqliklar tartibi?",
+   "options": [
+    "Teskari",
+    "Alifbo bo'yicha",
+    "Tasodifiy",
+    "Ro'yxat tartibida"
+   ]
+  },
+  {
+   "q": "Dekoratordagi bog'liqlik parametrlari /docs da?",
+   "options": [
+    "Faqat tags bilan",
+    "Ko'rinmaydi",
+    "Faqat summary bilan",
+    "Ko'rinadi"
+   ]
+  },
+  {
+   "q": "Majburiy header'li dekorator bog'liqligi, header yo'q?",
+   "options": [
+    "404",
+    "422",
+    "200",
+    "403"
+   ]
+  }
+ ]
+}

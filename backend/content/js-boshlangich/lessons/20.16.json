@@ -1,0 +1,56 @@
+{
+ "id": "20.16",
+ "topic": 20,
+ "title": "Metod va xossalar zanjiri",
+ "html": "<div class=\"theory\">\n<p>Elementni avval o'zgaruvchiga yozish shart emas. Nuqtalar orqali <b>zanjir</b> qilib yozish mumkin:</p>\n<p><code>document.querySelector('#elem').value</code></p>\n<p>Bu yerda <code>querySelector</code> elementni qaytaradi va shu zahoti uning <code>.value</code> xossasiga murojaat qilinadi. Shu yo'l bilan xossaga yozish ham mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. O'zgaruvchi bilan va zanjir bilan</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;input</span> <span class=\"t\">id</span>=<span class=\"s\">\"elem\"</span> <span class=\"t\">value</span>=<span class=\"s\">\"text\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// 1-usul: o'zgaruvchi orqali</span>\n<span class=\"k\">let</span> elem = document.querySelector(<span class=\"s\">'#elem'</span>);\nconsole.log(elem.value);                              <span class=\"c\">// 'text'</span>\n\n<span class=\"c\">// 2-usul: zanjir orqali (o'zgaruvchisiz)</span>\nconsole.log(document.querySelector(<span class=\"s\">'#elem'</span>).value);  <span class=\"c\">// 'text'</span>\n\n<span class=\"c\">// zanjir orqali yozish ham mumkin</span>\ndocument.querySelector(<span class=\"s\">'#elem'</span>).value = <span class=\"s\">'www'</span>;</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;input id=\\&quot;elem\\&quot; value=\\&quot;text\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// 1-usul: o&#x27;zgaruvchi orqali\\nlet elem = document.querySelector(&#x27;#elem&#x27;);\\nconsole.log(elem.value);                              // &#x27;text&#x27;\\n\\n// 2-usul: zanjir orqali (o&#x27;zgaruvchisiz)\\nconsole.log(document.querySelector(&#x27;#elem&#x27;).value);  // &#x27;text&#x27;\\n\\n// zanjir orqali yozish ham mumkin\\ndocument.querySelector(&#x27;#elem&#x27;).value = &#x27;www&#x27;;&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Quyidagi kodni <code>image</code> o'zgaruvchisisiz, zanjir yordamida qayta yozing.</div>\n<div class=\"demo given\">\n<p class=\"ex-title\">Berilgan kod</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">id</span>=<span class=\"s\">\"image\"</span> <span class=\"t\">src</span>=<span class=\"s\">\"/media/js-boshlangich/rasm1.svg\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> image = document.querySelector(<span class=\"s\">'#image'</span>);\nconsole.log(image.src);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img id=\\&quot;image\\&quot; src=\\&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTYwIDEwMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzgiIHI9IjE2IiBmaWxsPSIjZmRlMDQ3Ii8+PHBhdGggZD0iTTAgMTAwIEw1NSA1MCBMOTUgODUgTDEyMCA2MiBMMTYwIDEwMCBaIiBmaWxsPSIjMWUzYThhIi8+PHRleHQgeD0iMTUwIiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9ImVuZCI+MTwvdGV4dD48L3N2Zz4K\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let image = document.querySelector(&#x27;#image&#x27;);\\nconsole.log(image.src);&quot;}\"></div>\n</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;img</span> <span class=\"t\">id</span>=<span class=\"s\">\"image\"</span> <span class=\"t\">src</span>=<span class=\"s\">\"/media/js-boshlangich/rasm1.svg\"</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"c\">// o'zgaruvchi kerak emas: element olinadi va darhol .src o'qiladi</span>\nconsole.log(document.querySelector(<span class=\"s\">'#image'</span>).src);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;img id=\\&quot;image\\&quot; src=\\&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTYwIDEwMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzgiIHI9IjE2IiBmaWxsPSIjZmRlMDQ3Ii8+PHBhdGggZD0iTTAgMTAwIEw1NSA1MCBMOTUgODUgTDEyMCA2MiBMMTYwIDEwMCBaIiBmaWxsPSIjMWUzYThhIi8+PHRleHQgeD0iMTUwIiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9ImVuZCI+MTwvdGV4dD48L3N2Zz4K\\&quot;&gt;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;// o&#x27;zgaruvchi kerak emas: element olinadi va darhol .src o&#x27;qiladi\\nconsole.log(document.querySelector(&#x27;#image&#x27;).src);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>document.querySelector('#elem').value</code> — bu nima?",
+   "options": [
+    "Xato",
+    "Metod va xossa zanjiri",
+    "Ikkita alohida buyruq",
+    "Funksiya e'loni"
+   ]
+  },
+  {
+   "q": "Zanjir orqali yozish mumkinmi: <code>document.querySelector('#elem').value = 'x'</code>?",
+   "options": [
+    "Faqat let bilan",
+    "Faqat o'qish mumkin",
+    "Ha",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Zanjirda querySelector nimani qaytaradi?",
+   "options": [
+    "Satrni",
+    "Elementni, keyin uning xossasi olinadi",
+    "<code>true</code>",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Zanjir qaysi holatda qulay?",
+   "options": [
+    "Hech qachon",
+    "Faqat sikl ichida",
+    "Ko'p marta ishlanganda",
+    "Element bilan bir marta ishlanganda"
+   ]
+  },
+  {
+   "q": "Zanjirda element topilmasa?",
+   "options": [
+    "Bo'sh satr",
+    "Xato: null ning xossasi",
+    "Hech narsa",
+    "<code>undefined</code>"
+   ]
+  }
+ ],
+ "source_n": 354
+}

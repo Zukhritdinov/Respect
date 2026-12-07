@@ -1,0 +1,65 @@
+{
+ "id": "50.1",
+ "topic": 50,
+ "title": "TestClient va pytest: birinchi testlar",
+ "html": "<p>Har o'zgarishdan keyin barcha endpoint'larni brauzerda qo'lda tekshirib chiqish — sekin va ishonchsiz. <b>Avtomatik testlar</b> buni bir soniyada qiladi. Butun kurs davomida misollarda ishlatgan <code>TestClient</code> aynan shu uchun yaratilgan: u serverni ishga tushirmasdan ilovaga to'g'ridan-to'g'ri so'rov yuboradi. Testlarni esa <b>pytest</b> topib ishga tushiradi (<code>pip install pytest</code>). Odatiy tuzilish — ilova va testlar alohida fayllarda:</p>\n<p class=\"ex-title\">📄 ilova.py</p><pre class=\"\"><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Header, HTTPException\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\nKITOBLAR = {<span class=\"s\">\"k1\"</span>: {<span class=\"s\">\"id\"</span>: <span class=\"s\">\"k1\"</span>, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>}}\n\n\n<span class=\"k\">class</span> Kitob(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">str</span>\n    nom: <span class=\"t\">str</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> bitta(kid: <span class=\"t\">str</span>, x_token: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">if</span> x_token != <span class=\"s\">\"maxfiy\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">\"X-Token noto'g'ri\"</span>)\n    <span class=\"k\">if</span> kid <span class=\"k\">not</span> <span class=\"k\">in</span> KITOBLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=404, detail=<span class=\"s\">\"Kitob topilmadi\"</span>)\n    <span class=\"k\">return</span> KITOBLAR[kid]\n\n\n@app.post(<span class=\"s\">\"/kitoblar\"</span>, status_code=201)\n<span class=\"k\">def</span> yarat(kitob: Kitob, x_token: Annotated[<span class=\"t\">str</span>, Header()]):\n    <span class=\"k\">if</span> x_token != <span class=\"s\">\"maxfiy\"</span>:\n        <span class=\"k\">raise</span> HTTPException(status_code=400, detail=<span class=\"s\">\"X-Token noto'g'ri\"</span>)\n    <span class=\"k\">if</span> kitob.<span class=\"t\">id</span> <span class=\"k\">in</span> KITOBLAR:\n        <span class=\"k\">raise</span> HTTPException(status_code=409, detail=<span class=\"s\">\"Bunday kitob bor\"</span>)\n    KITOBLAR[kitob.<span class=\"t\">id</span>] = kitob.model_dump()\n    <span class=\"k\">return</span> kitob</pre>\n<p class=\"ex-title\">📄 test_ilova.py</p><pre class=\"\"><span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n<span class=\"k\">from</span> ilova <span class=\"k\">import</span> app\n\nmijoz = TestClient(app)\n\n\n<span class=\"k\">def</span> test_kitob_olish():\n    javob = mijoz.get(<span class=\"s\">\"/kitoblar/k1\"</span>, headers={<span class=\"s\">\"X-Token\"</span>: <span class=\"s\">\"maxfiy\"</span>})\n    <span class=\"k\">assert</span> javob.status_code == 200\n    <span class=\"k\">assert</span> javob.json() == {<span class=\"s\">\"id\"</span>: <span class=\"s\">\"k1\"</span>, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Sarob\"</span>}\n\n\n<span class=\"k\">def</span> test_notogri_token():\n    javob = mijoz.get(<span class=\"s\">\"/kitoblar/k1\"</span>, headers={<span class=\"s\">\"X-Token\"</span>: <span class=\"s\">\"boshqa\"</span>})\n    <span class=\"k\">assert</span> javob.status_code == 400\n    <span class=\"k\">assert</span> javob.json() == {<span class=\"s\">\"detail\"</span>: <span class=\"s\">\"X-Token noto'g'ri\"</span>}\n\n\n<span class=\"k\">def</span> test_yoq_kitob():\n    javob = mijoz.get(<span class=\"s\">\"/kitoblar/k9\"</span>, headers={<span class=\"s\">\"X-Token\"</span>: <span class=\"s\">\"maxfiy\"</span>})\n    <span class=\"k\">assert</span> javob.status_code == 404\n\n\n<span class=\"k\">def</span> test_yaratish_va_takror():\n    yangi = {<span class=\"s\">\"id\"</span>: <span class=\"s\">\"k2\"</span>, <span class=\"s\">\"nom\"</span>: <span class=\"s\">\"Ufq\"</span>}\n    birinchi = mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers={<span class=\"s\">\"X-Token\"</span>: <span class=\"s\">\"maxfiy\"</span>}, json=yangi)\n    <span class=\"k\">assert</span> birinchi.status_code == 201\n    takror = mijoz.post(<span class=\"s\">\"/kitoblar\"</span>, headers={<span class=\"s\">\"X-Token\"</span>: <span class=\"s\">\"maxfiy\"</span>}, json=yangi)\n    <span class=\"k\">assert</span> takror.status_code == 409\n\n\n<span class=\"k\">def</span> test_token_yoq():\n    javob = mijoz.get(<span class=\"s\">\"/kitoblar/k1\"</span>)\n    <span class=\"k\">assert</span> javob.status_code == 422</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> test_ilova\n\ntestlar = [nom <span class=\"k\">for</span> nom <span class=\"k\">in</span> <span class=\"t\">dir</span>(test_ilova) <span class=\"k\">if</span> nom.startswith(<span class=\"s\">\"test_\"</span>)]\n<span class=\"k\">for</span> nom <span class=\"k\">in</span> testlar:\n    <span class=\"t\">getattr</span>(test_ilova, nom)()\n    <span class=\"t\">print</span>(<span class=\"s\">\"OK \"</span>, nom)\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(testlar), <span class=\"s\">\"ta test o'tdi\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"k\">import</span> test_ilova</code></td><td>Misolda testlarni qo'lda chaqiramiz — pytest ham xuddi shunday qiladi: <code>test_</code> bilan boshlanadigan funksiyalarni topib, bittadan chaqiradi.</td></tr><tr><td>5</td><td><code><span class=\"t\">getattr</span>(test_ilova, nom)()</code></td><td><code>assert</code> bajarilmasa, funksiya <code>AssertionError</code> bilan to'xtaydi — test \"yiqildi\". Xatosiz tugasa — o'tdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK  test_kitob_olish\nOK  test_notogri_token\nOK  test_token_yoq\nOK  test_yaratish_va_takror\nOK  test_yoq_kitob\n5 ta test o'tdi</pre></details>\n<p>Test faylidagi qoidalar:</p>\n<ul><li>Fayl nomi <code>test_*.py</code>, funksiya nomi <code>test_*</code> — pytest ularni shu nom bo'yicha topadi.</li><li>Har test <b>bitta</b> holatni tekshiradi va nomi shu holatni aytadi: <code>test_yoq_kitob</code> yiqilsa, nima buzilgani darhol tushunarli.</li><li>Faqat muvaffaqiyatni emas, <b>xato holatlarni</b> ham testlang: noto'g'ri token (400), yo'q yozuv (404), takror (409), yetishmayotgan header (422).</li><li>Test funksiyalari oddiy <code>def</code> — <code>TestClient</code> ichida asinxron ilovani o'zi boshqaradi.</li></ul>\n<p>Terminalda <code>pytest</code> buyrug'i shu papkadagi barcha testlarni topadi. Bitta test yiqilsa, chiqish taxminan shunday bo'ladi (vaqt va tafsilotlar har safar biroz farq qiladi):</p>\n<pre class=\"shell\">$ pytest -q\n....F                                                        [100%]\n=========================== FAILURES ===========================\n_______________________ test_token_yoq _________________________\n&gt;       assert javob.status_code == 401\nE       assert 422 == 401\nFAILED test_ilova.py::test_token_yoq - assert 422 == 401\n1 failed, 4 passed in 0.41s</pre>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"50.1\"><div class=\"card\"><b>🧪 Test hayot sikli:</b><div id=\"st501\"></div></div></div>\n<div data-sim=\"50.2\"><div class=\"card\"><b>🧪 Simulyator — mini pytest.</b> Ilovadagi sir tokenini o'zgartiring yoki \"xato kiritib\" testlar qanday yiqilishini ko'ring:<br>\nfake_secret_token <input id=\"ts_tok\" value=\"coneofsilence\" oninput=\"ts1()\">\nXato <select id=\"ts_bug\" onchange=\"ts1()\"><option value=\"none\">yo'q (to'g'ri kod)</option><option value=\"notoken\">token tekshiruvini unutdim</option><option value=\"no409\">409 tekshiruvi yo'q</option><option value=\"code\">404 o'rniga 400 qaytaryapti</option></select>\n<pre id=\"ts_o\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>TestClient(app)</code> — serversiz so'rovlar; <code>pytest</code> — <code>test_*</code> funksiyalarni topib ishga tushiradi.</li><li>Javobni tekshirish: <code>assert javob.status_code == ...</code>, <code>assert javob.json() == ...</code>.</li><li>Xato holatlarni ham testlang: 400, 404, 409, 422.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "pytest test funksiyalarini qanday nom boshlanishi bo'yicha topadi?"
+  },
+  {
+   "q": "Testda shart bajarilmasa xato beradigan kalit so'z?"
+  },
+  {
+   "q": "Test fayllarini topib ishga tushiradigan buyruq?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>TestClient</code> serverni ishga tushiradimi?",
+   "options": [
+    "Yo'q, ilovaga to'g'ridan-to'g'ri so'rov yuboradi",
+    "Faqat portda",
+    "Ha, uvicorn'ni",
+    "Faqat Docker'da"
+   ]
+  },
+  {
+   "q": "pytest qaysi fayllarni topadi?",
+   "options": [
+    "Hammasini",
+    "*.test",
+    "test_*.py",
+    "tests.json"
+   ]
+  },
+  {
+   "q": "Xato holatlarni testlash kerakmi?",
+   "options": [
+    "Faqat 500",
+    "Yo'q",
+    "Ha — 400, 404, 409, 422",
+    "Faqat 200"
+   ]
+  },
+  {
+   "q": "<code>assert</code> bajarilmasa?",
+   "options": [
+    "O'tkazib yuboriladi",
+    "Test yiqiladi",
+    "Hech narsa",
+    "Ogohlantirish"
+   ]
+  },
+  {
+   "q": "Test funksiyasi async bo'lishi shartmi (TestClient bilan)?",
+   "options": [
+    "Faqat pytest-asyncio bilan",
+    "Faqat POST uchun",
+    "Ha",
+    "Yo'q, oddiy def"
+   ]
+  }
+ ]
+}

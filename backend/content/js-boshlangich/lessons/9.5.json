@@ -1,0 +1,56 @@
+{
+ "id": "9.5",
+ "topic": 9,
+ "title": "Global o'zgaruvchilar va parametrlar",
+ "html": "<div class=\"theory\"><p>Parametr — funksiyaning lokal o'zgaruvchisi. Global o'zgaruvchini argument qilib bersak, funksiyaga uning <b>nusxasi</b> (qiymati) tushadi — parametrni o'zgartirish globalga ta'sir qilmaydi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qiymat nusxalanadi</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1</span>;\n<span class=\"k\">function</span> func(n) {\n  n = <span class=\"n\">2</span>;                <span class=\"c\">// faqat lokal n o'zgaradi</span>\n}\nfunc(num);\nconsole.log(num);       <span class=\"c\">// 1</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1;\\nfunction func(n) {\\n  n = 2;                // faqat lokal n o&#x27;zgaradi\\n}\\nfunc(num);\\nconsole.log(num);       // 1&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Kodni ishga tushirmasdan nima chiqishini aniqlang va sababini tushuntiring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">5</span>;\n<span class=\"k\">function</span> func(num) {\n  num = num * <span class=\"n\">10</span>;\n  <span class=\"k\">return</span> num;\n}\nconsole.log(func(num));\nconsole.log(num);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 5;\\nfunction func(num) {\\n  num = num * 10;\\n  return num;\\n}\\nconsole.log(func(num));\\nconsole.log(num);&quot;}\"></div>\n</div>\n<div class=\"note\"><code>50</code>, keyin <code>5</code>.</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Parametr qanday o'zgaruvchi?",
+   "options": [
+    "Konstanta",
+    "Global o'zgaruvchi",
+    "Funksiyaning lokal o'zgaruvchisi",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "Son argumenti uzatilganda funksiyaga nima tushadi?",
+   "options": [
+    "Havola",
+    "Hech narsa",
+    "Qiymatning nusxasi",
+    "O'zgaruvchining o'zi"
+   ]
+  },
+  {
+   "q": "<code>let num = 1; function f(n) { n = 2; } f(num); console.log(num);</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "1",
+    "2",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>let num = 5; function f(num) { num = num * 10; return num; } console.log(f(num));</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "5",
+    "50",
+    "500"
+   ]
+  },
+  {
+   "q": "Shundan keyin <code>console.log(num)</code>?",
+   "options": [
+    "0",
+    "5",
+    "<code>undefined</code>",
+    "50"
+   ]
+  }
+ ],
+ "source_n": 221
+}

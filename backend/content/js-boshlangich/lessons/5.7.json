@@ -1,0 +1,56 @@
+{
+ "id": "5.7",
+ "topic": 5,
+ "title": "Sikllar ichida shartlar",
+ "html": "<div class=\"theory\"><p>Sikl ichida <code>if</code> yozib, faqat ma'lum elementlarni qayta ishlash mumkin.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Faqat juft elementlar</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>, <span class=\"n\">6</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">if</span> (elem % <span class=\"n\">2</span> == <span class=\"n\">0</span>) {\n    console.log(elem);   <span class=\"c\">// 2, 4, 6</span>\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5, 6];\\nfor (let elem of arr) {\\n  if (elem % 2 == 0) {\\n    console.log(elem);   // 2, 4, 6\\n  }\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivdan faqat 0 dan katta va 10 dan kichik elementlarni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">2</span>, <span class=\"n\">5</span>, <span class=\"n\">9</span>, <span class=\"n\">15</span>, <span class=\"n\">0</span>, <span class=\"n\">4</span>, -<span class=\"n\">3</span>];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> elem <span class=\"k\">of</span> arr) {\n  <span class=\"k\">if</span> (elem &gt; <span class=\"n\">0</span> &amp;&amp; elem &lt; <span class=\"n\">10</span>) {\n    console.log(elem);\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [2, 5, 9, 15, 0, 4, -3];\\nfor (let elem of arr) {\\n  if (elem &gt; 0 &amp;&amp; elem &lt; 10) {\\n    console.log(elem);\\n  }\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>{a: 1, b: 2, c: 3, d: 4}</code> obyektidan faqat toq qiymatlarni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> obj = {a: <span class=\"n\">1</span>, b: <span class=\"n\">2</span>, c: <span class=\"n\">3</span>, d: <span class=\"n\">4</span>};\n<span class=\"k\">for</span> (<span class=\"k\">let</span> key <span class=\"k\">in</span> obj) {\n  <span class=\"k\">if</span> (obj[key] % <span class=\"n\">2</span> != <span class=\"n\">0</span>) {\n    console.log(obj[key]);   <span class=\"c\">// 1, 3</span>\n  }\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let obj = {a: 1, b: 2, c: 3, d: 4};\\nfor (let key in obj) {\\n  if (obj[key] % 2 != 0) {\\n    console.log(obj[key]);   // 1, 3\\n  }\\n}&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>for (let e of [1, 2, 3, 4]) if (e % 2 == 0) console.log(e)</code> nima chiqaradi?",
+   "options": [
+    "Hech narsa",
+    "2, 4",
+    "1, 2, 3, 4",
+    "1, 3"
+   ]
+  },
+  {
+   "q": "Sikl ichida if nima uchun ishlatiladi?",
+   "options": [
+    "Indeksni hisoblash uchun",
+    "Sikl o'rniga",
+    "Siklni tezlashtirish uchun",
+    "Faqat ma'lum elementlarni qayta ishlash uchun"
+   ]
+  },
+  {
+   "q": "[2, 5, 15, 0, -3] dan <code>e &gt; 0 &amp;&amp; e &lt; 10</code> shartiga mos elementlar?",
+   "options": [
+    "2, 5",
+    "2, 5, 15",
+    "2, 5, 0",
+    "15"
+   ]
+  },
+  {
+   "q": "{a: 1, b: 2, c: 3} dan toq qiymatlar?",
+   "options": [
+    "a, c",
+    "1, 2, 3",
+    "2",
+    "1, 3"
+   ]
+  },
+  {
+   "q": "<code>let c = 0; for (let e of [3, -1, 4, -2]) if (e &lt; 0) c++;</code> dan keyin c?",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "0"
+   ]
+  }
+ ],
+ "source_n": 148
+}

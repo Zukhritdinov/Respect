@@ -1,0 +1,86 @@
+{
+ "id": "3.3",
+ "topic": 3,
+ "title": "Biriktirish operatorlari",
+ "html": "<p>Dasturlashda \"qiymatni biroz o'zgartirib, yana o'sha nomga bog'lash\" juda ko'p uchraydi: ballni oshirish, balansdan ayirish, hisoblagichni bittaga ko'paytirish. Buni qisqa yozish uchun <b>biriktirish operatorlari</b> bor:</p>\n<table><thead><tr><th>Qisqa yozuv</th><th>To'liq ma'nosi</th><th>x = 10 bo'lsa natija</th></tr></thead><tbody><tr><td><code>x += 3</code></td><td><code>x = x + 3</code></td><td><code>13</code></td></tr><tr><td><code>x -= 3</code></td><td><code>x = x - 3</code></td><td><code>7</code></td></tr><tr><td><code>x *= 3</code></td><td><code>x = x * 3</code></td><td><code>30</code></td></tr><tr><td><code>x /= 4</code></td><td><code>x = x / 4</code></td><td><code>2.5</code></td></tr><tr><td><code>x //= 4</code></td><td><code>x = x // 4</code></td><td><code>2</code></td></tr><tr><td><code>x %= 4</code></td><td><code>x = x % 4</code></td><td><code>2</code></td></tr><tr><td><code>x **= 2</code></td><td><code>x = x ** 2</code></td><td><code>100</code></td></tr></tbody></table>\n<p class=\"ex-title\">🧪 O'yin hisobi</p>\n<pre>ball = 0\nball += 10\nball += 25\nball -= 5\nball *= 2\n<span class=\"t\">print</span>(<span class=\"s\">\"Yakuniy ball:\"</span>, ball)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>ball += 10</code></td><td>Tanga yig'di: 0 + 10 = 10. Bu <code>ball = ball + 10</code> ning qisqa yozuvi.</td></tr><tr><td>4</td><td><code>ball -= 5</code></td><td>Xato qilgani uchun ball kamayadi: 35 − 5 = 30. Bu <code>ball = ball - 5</code> ning qisqa yozuvi.</td></tr><tr><td>5</td><td><code>ball *= 2</code></td><td>Bonus — ikki baravar: 30 × 2 = 60.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Yakuniy ball: 60</pre></details>\n<h2>Matnlar bilan ham ishlaydi</h2>\n<pre>xabar = <span class=\"s\">\"Salom\"</span>\nxabar += <span class=\"s\">\", dunyo\"</span>\nxabar += <span class=\"s\">\"!\"</span>\n<span class=\"t\">print</span>(xabar)\nchiziq = <span class=\"s\">\"-\"</span>\nchiziq *= 8\n<span class=\"t\">print</span>(chiziq)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>xabar += <span class=\"s\">\", dunyo\"</span></code></td><td>Matnning oxiriga yangi qism yopishtiriladi va natija yana <code>xabar</code> ga bog'lanadi.</td></tr><tr><td>6</td><td><code>chiziq *= 8</code></td><td>Matn 8 marta takrorlanadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, dunyo!\n--------</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Python'da <code>x++</code> va <code>x--</code> <b>yo'q</b> (C, Java, JavaScript'dagidek). Ularning o'rniga <code>x += 1</code> va <code>x -= 1</code> yoziladi.</div>\n<pre>x = 5\nx++</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code>x++</code></td><td>Python bunday operatorni bilmaydi va kodni umuman ishga tushirmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">    x++\n       ^\nSyntaxError: invalid syntax</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>x /= 2</code> dan keyin <code>x</code> doim <code>float</code> bo'ladi, hatto u avval butun son bo'lsa ham — chunki <code>/</code> doim kasr son qaytaradi.</div>\n<h2>Avval nom bo'lishi kerak</h2>\n<pre>jami += 5</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code>jami += 5</code></td><td><code>jami += 5</code> aslida <code>jami = jami + 5</code> degani: avval <code>jami</code> ning hozirgi qiymatini olish kerak. Lekin <code>jami</code> hali yo'q — qo'shadigan narsa yo'q. Shuning uchun hisoblagichlarga doim oldindan boshlang'ich qiymat beriladi: <code>jami = 0</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Traceback (most recent call last):\n  ...\nNameError: name 'jami' is not defined</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>x += n</code> — <code>x = x + n</code> ning qisqa yozuvi; shunga o'xshash <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>**=</code>.</li><li>Matnlarda <code>+=</code> oxiriga qo'shadi, <code>*=</code> takrorlaydi.</li><li><code>x++</code> Python'da yo'q — <code>x += 1</code> yozing.</li><li>Biriktirishdan oldin nom boshlang'ich qiymat olgan bo'lishi kerak.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>x = 7</code> keyin <code>x += 3</code> keyin <code>print(x)</code>"
+  },
+  {
+   "q": "Natija nima? <code>x = 20</code> keyin <code>x //= 6</code> keyin <code>print(x)</code>"
+  },
+  {
+   "q": "Natija nima? <code>x = 9</code> keyin <code>x /= 3</code> keyin <code>print(x)</code>"
+  },
+  {
+   "q": "<code>hisob</code> ni 1 ga oshiradigan qisqa yozuvni yozing:"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>x = 4; x *= 3</code> dan keyin <code>x</code>?",
+   "options": [
+    "7",
+    "12",
+    "43",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>x += 1</code> ning to'liq ko'rinishi?",
+   "options": [
+    "<code>x + 1 = x</code>",
+    "<code>x = x + 1</code>",
+    "<code>x == x + 1</code>",
+    "<code>x = 1</code>"
+   ]
+  },
+  {
+   "q": "<code>x = 10; x %= 3</code> dan keyin <code>x</code>?",
+   "options": [
+    "1",
+    "3.33",
+    "0",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>x++</code> Python'da nima beradi?",
+   "options": [
+    "SyntaxError",
+    "Hech narsa",
+    "x ni 1 ga oshiradi",
+    "x ni 2 ga oshiradi"
+   ]
+  },
+  {
+   "q": "<code>s = \"ab\"; s *= 2</code> dan keyin <code>s</code>?",
+   "options": [
+    "ab2",
+    "Xato",
+    "abab",
+    "aabb"
+   ]
+  },
+  {
+   "q": "<code>x = 8; x /= 2</code> dan keyin <code>type(x)</code>?",
+   "options": [
+    "str",
+    "int",
+    "float",
+    "bool"
+   ]
+  },
+  {
+   "q": "<code>summa += 100</code> xato berdi: <code>NameError</code>. Sababi?",
+   "options": [
+    "<code>summa</code> oldin yaratilmagan",
+    "<code>+=</code> matnlar uchun",
+    "100 juda katta son",
+    "Bo'sh joy noto'g'ri"
+   ]
+  }
+ ]
+}

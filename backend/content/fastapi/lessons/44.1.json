@@ -1,0 +1,65 @@
+{
+ "id": "44.1",
+ "topic": 44,
+ "title": "yield qiluvchi endpoint: application/jsonl",
+ "html": "<p>Oddiy endpoint butun javobni tayyorlab, keyin bir martada yuboradi. 100 000 ta yozuvli eksport yoki sekin hisoblanadigan natijalarda bu yomon: mijoz hamma narsa tayyor bo'lguncha kutadi, server esa butun ro'yxatni xotirada ushlaydi. <b>JSON Lines</b> formatida har bir element alohida qatorda yuboriladi va mijoz ularni kelishi bilan o'qiy boshlaydi. FastAPI'da buning uchun endpoint <code>return</code> o'rniga <code>yield</code> qiladi:</p>\n<pre><span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> Iterable\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Buyurtma(BaseModel):\n    <span class=\"t\">id</span>: <span class=\"t\">int</span>\n    summa: <span class=\"t\">int</span>\n\n\n<span class=\"k\">def</span> bazadan_oqish():\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(1, 4):\n        <span class=\"t\">print</span>(<span class=\"s\">f\"bazadan {i}-yozuv o'qildi\"</span>)\n        <span class=\"k\">yield</span> {<span class=\"s\">\"id\"</span>: i, <span class=\"s\">\"summa\"</span>: i * 15000}\n\n\n@app.get(<span class=\"s\">\"/eksport\"</span>)\n<span class=\"k\">def</span> eksport() -&gt; Iterable[Buyurtma]:\n    <span class=\"k\">for</span> yozuv <span class=\"k\">in</span> bazadan_oqish():\n        <span class=\"k\">yield</span> Buyurtma(**yozuv)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>14</td><td><code><span class=\"k\">def</span> bazadan_oqish():</code></td><td>Ma'lumot manbai ham generator: yozuvlar bittadan o'qiladi, hammasi birdaniga xotiraga yuklanmaydi.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> eksport() -&gt; Iterable[Buyurtma]:</code></td><td>Tur izohi <code>Iterable[Buyurtma]</code> — FastAPI har bir elementni <code>Buyurtma</code> sifatida tekshiradi va hujjatga yozadi. Asinxron manba bo'lsa: <code>async def</code> + <code>AsyncIterable[...]</code>.</td></tr><tr><td>23</td><td><code><span class=\"k\">yield</span> Buyurtma(**yozuv)</code></td><td><code>yield</code> — element tayyor bo'lishi bilan mijozga ketadi. Javob <code>application/jsonl</code> turida, har element — bitta qator JSON.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">bazadan 1-yozuv o'qildi\nbazadan 2-yozuv o'qildi\nbazadan 3-yozuv o'qildi\n→ GET /eksport\n← 200\n  content-type: application/jsonl\n{\"id\":1,\"summa\":15000}\n{\"id\":2,\"summa\":30000}\n{\"id\":3,\"summa\":45000}</pre></details>\n<p>Javob tanasi — uchta mustaqil JSON qatori, umumiy <code>[...]</code> qavssiz. Shuning uchun mijoz oxirini kutmasdan har qatorni alohida <code>json.loads</code> qila oladi. Har element tur izohi bo'yicha tekshiriladi: modelga mos kelmaydigan qiymat <code>yield</code> qilinsa, oqim server xatosi bilan uziladi (19-mavzudagi <code>ResponseValidationError</code> kabi).</p>\n<h3>Mijoz tomonida: qatorlab o'qish</h3>\n<p><code>httpx</code> (va <code>TestClient</code>) bilan oqimni <code>stream</code> + <code>iter_lines</code> orqali o'qish mumkin — har qator kelishi bilan qayta ishlanadi:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">from</span> collections.abc <span class=\"k\">import</span> Iterable\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n@app.get(<span class=\"s\">\"/sonlar\"</span>)\n<span class=\"k\">def</span> sonlar() -&gt; Iterable[<span class=\"t\">int</span>]:\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(3):\n        <span class=\"k\">yield</span> i * i\n\n\n<span class=\"k\">with</span> TestClient(app).stream(<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/sonlar\"</span>) <span class=\"k\">as</span> javob:\n    <span class=\"k\">for</span> qator <span class=\"k\">in</span> javob.iter_lines():\n        <span class=\"t\">print</span>(<span class=\"s\">\"keldi:\"</span>, json.loads(qator))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code><span class=\"k\">with</span> TestClient(app).stream(<span class=\"s\">\"GET\"</span>, <span class=\"s\">\"/sonlar\"</span>) <span class=\"k\">as</span> javob:</code></td><td><code>stream(...)</code> — javobni to'liq kutmasdan, oqim sifatida ochadi.</td></tr><tr><td>17</td><td><code><span class=\"k\">for</span> qator <span class=\"k\">in</span> javob.iter_lines():</code></td><td><code>iter_lines()</code> — har bir qatorni kelishi bilan beradi; har biri — alohida JSON.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">keldi: 0\nkeldi: 1\nkeldi: 4</pre></details>\n<table><thead><tr><th></th><th>Oddiy JSON</th><th>JSON Lines</th></tr></thead><tbody><tr><td>Endpoint</td><td><code>return royxat</code></td><td><code>yield element</code></td></tr><tr><td>Content-Type</td><td><code>application/json</code></td><td><code>application/jsonl</code></td></tr><tr><td>Tana</td><td><code>[{...}, {...}]</code></td><td><code>{...}\\n{...}\\n</code></td></tr><tr><td>Mijoz</td><td>hammasini kutadi</td><td>har qatorni darhol o'qiydi</td></tr><tr><td>Server xotirasi</td><td>butun ro'yxat</td><td>bitta element</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"44.1\"><div class=\"card\"><b>🎬 Animatsiya:</b> oddiy <code>return</code> list va <code>yield</code> oqim — qaysi biri birinchi natijani oldinroq beradi?\nelement oralig'i: <input id=\"l1d\" type=\"range\" min=\"200\" max=\"1200\" value=\"600\"> <button class=\"b\" onclick=\"jlA()\">▶ boshlash</button>\n<div id=\"l1v\" style=\"margin:10px 0;font-size:14px;min-height:130px\"></div></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>yield</code> qiluvchi endpoint javobni JSON Lines oqimi sifatida yuboradi (<code>application/jsonl</code>).</li><li>Tur izohi <code>Iterable[Model]</code> (yoki <code>AsyncIterable[Model]</code>) — har element tekshiriladi.</li><li>Mijoz: <code>stream(...)</code> + <code>iter_lines()</code>.</li><li>Keyingi mavzu: brauzer uchun oqim — Server-Sent Events.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "JSON Lines oqimining Content-Type qiymati?"
+  },
+  {
+   "q": "Oqim endpoint'ida har bir element qaysi kalit so'z bilan yuboriladi?"
+  },
+  {
+   "q": "Javobni qatorlab o'qiydigan httpx metodi? (<code>javob....()</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JSON Lines tanasi qanday?",
+   "options": [
+    "CSV",
+    "XML",
+    "Har qatorda alohida JSON",
+    "Bitta katta ro'yxat"
+   ]
+  },
+  {
+   "q": "<code>Iterable[Buyurtma]</code> tur izohi nima beradi?",
+   "options": [
+    "Javob ro'yxatga aylanadi",
+    "Hech narsa",
+    "Kesh",
+    "Har element tekshiriladi va hujjatlanadi"
+   ]
+  },
+  {
+   "q": "Oqimning asosiy foydasi?",
+   "options": [
+    "Mijoz kutmaydi, server xotirasi tejaladi",
+    "Shifrlash",
+    "Siqish",
+    "Xavfsizlik"
+   ]
+  },
+  {
+   "q": "Asinxron manba uchun tur izohi?",
+   "options": [
+    "Iterable",
+    "list[Model]",
+    "AsyncIterable[Model]",
+    "Awaitable"
+   ]
+  },
+  {
+   "q": "Modelga mos kelmaydigan element yield qilinsa?",
+   "options": [
+    "Matnga aylanadi",
+    "E'tiborsiz qoldiriladi",
+    "Oqim server xatosi bilan uziladi",
+    "422"
+   ]
+  }
+ ]
+}

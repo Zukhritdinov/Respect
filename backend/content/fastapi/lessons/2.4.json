@@ -1,0 +1,71 @@
+{
+ "id": "2.4",
+ "topic": 2,
+ "title": "I/O va CPU ishlari: oqim, jarayon, async",
+ "html": "<p>Python'da uch xil \"bir vaqtda\" bor: <b>async</b>, <b>oqim</b> (thread) va <b>jarayon</b> (process). Qaysi biri qachon foyda berishini o'lchaymiz. Odatdagi Python'da <b>GIL</b> qulfi bor: bir vaqtda faqat <b>bitta oqim</b> Python kodini bajaradi. Kutayotgan oqim esa qulfni bo'shatadi:</p>\n<p class=\"ex-title\">📄 ishlar.py</p><pre class=\"\"><span class=\"k\">import</span> time\n\n\n<span class=\"k\">def</span> kutish(_=<span class=\"k\">None</span>) -&gt; <span class=\"k\">None</span>:\n    time.sleep(0.4)\n\n\n<span class=\"k\">def</span> hisoblash(_=<span class=\"k\">None</span>) -&gt; <span class=\"t\">int</span>:\n    n = 0\n    <span class=\"k\">for</span> i <span class=\"k\">in</span> <span class=\"t\">range</span>(12_000_000):\n        n += i % 7\n    <span class=\"k\">return</span> n</pre>\n<p class=\"ex-title\">📄 olchov.py</p><pre class=\"\"><span class=\"k\">import</span> time\n<span class=\"k\">from</span> concurrent.futures <span class=\"k\">import</span> ProcessPoolExecutor, ThreadPoolExecutor\n\n<span class=\"k\">from</span> ishlar <span class=\"k\">import</span> hisoblash, kutish\n\n\n<span class=\"k\">def</span> vaqt(pool, ish) -&gt; <span class=\"t\">float</span>:\n    <span class=\"k\">if</span> pool <span class=\"k\">is</span> <span class=\"k\">None</span>:\n        boshi = time.perf_counter()\n        <span class=\"k\">for</span> _ <span class=\"k\">in</span> <span class=\"t\">range</span>(2):\n            ish()\n        <span class=\"k\">return</span> time.perf_counter() - boshi\n    <span class=\"k\">with</span> pool(2) <span class=\"k\">as</span> p:\n        <span class=\"t\">list</span>(p.<span class=\"t\">map</span>(<span class=\"t\">abs</span>, [1, 2]))\n        boshi = time.perf_counter()\n        <span class=\"t\">list</span>(p.<span class=\"t\">map</span>(ish, <span class=\"t\">range</span>(2)))\n        <span class=\"k\">return</span> time.perf_counter() - boshi\n\n\n<span class=\"k\">if</span> <span class=\"t\">__name__</span> == <span class=\"s\">\"__main__\"</span>:\n    <span class=\"k\">for</span> ish <span class=\"k\">in</span> [kutish, hisoblash]:\n        ketma_ket = vaqt(<span class=\"k\">None</span>, ish)\n        <span class=\"k\">for</span> nom, pool <span class=\"k\">in</span> [(<span class=\"s\">\"oqim\"</span>, ThreadPoolExecutor), (<span class=\"s\">\"jarayon\"</span>, ProcessPoolExecutor)]:\n            <span class=\"k\">if</span> ish <span class=\"k\">is</span> kutish <span class=\"k\">and</span> nom == <span class=\"s\">\"jarayon\"</span>:\n                <span class=\"k\">continue</span>\n            <span class=\"t\">print</span>(ish.<span class=\"t\">__name__</span>, <span class=\"s\">\"|\"</span>, nom, <span class=\"s\">\"| tezlashdimi:\"</span>, vaqt(pool, ish) &lt; 0.8 * ketma_ket)</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> subprocess\n<span class=\"k\">import</span> sys\n\np = subprocess.run([sys.executable, <span class=\"s\">\"olchov.py\"</span>], capture_output=<span class=\"k\">True</span>, text=<span class=\"k\">True</span>, encoding=<span class=\"s\">\"utf8\"</span>)\n<span class=\"t\">print</span>(p.stdout.strip() <span class=\"k\">or</span> p.stderr)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>p = subprocess.run([sys.executable, <span class=\"s\">\"olchov.py\"</span>], capture_output=<span class=\"k\">True</span>, text=<span class=\"k\">True</span>, encoding=<span class=\"s\">\"utf8\"</span>)</code></td><td>O'lchov alohida dasturda: jarayonlar hovuzi <code>if __name__ == \"__main__\"</code> ni talab qiladi (Windows'da har jarayon faylni qayta o'qiydi).</td></tr><tr><td>5</td><td><code><span class=\"t\">print</span>(p.stdout.strip() <span class=\"k\">or</span> p.stderr)</code></td><td>Kutishda ikki oqim yordam berdi. <b>Hisoblashda oqim foyda bermadi</b> — GIL; ikki jarayon esa haqiqatan tezlashtirdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kutish | oqim | tezlashdimi: True\nhisoblash | oqim | tezlashdimi: False\nhisoblash | jarayon | tezlashdimi: True</pre></details>\n<table><thead><tr><th>Ish</th><th>async</th><th>Oqim</th><th>Jarayon</th></tr></thead><tbody><tr><td>Kutish (tarmoq, baza)</td><td>✅ eng yengil</td><td>✅ ishlaydi</td><td>ortiqcha og'ir</td></tr><tr><td>Hisoblash (Python kodi)</td><td>❌</td><td>❌ (GIL)</td><td>✅</td></tr><tr><td>Og'ir C kutubxonasi (Argon2, Pillow, NumPy)</td><td>❌</td><td>✅ ko'pi GIL'ni bo'shatadi</td><td>✅</td></tr></tbody></table>\n<p>Veb ilovada bu nimani anglatadi?</p>\n<ul><li>Oddiy API (baza, boshqa xizmatlar) — <b>async</b> yoki <code>def</code> (oqim) yetadi.</li><li>Og'ir hisob (video, model o'qitish) — alohida jarayon yoki navbat (Celery, ARQ), server ichida emas.</li><li>Protsessor yadrolaridan foydalanish — bir nechta <b>worker</b> (92-mavzu).</li></ul>\n<div class=\"tip\"><b>📌 Eslatma:</b> Python 3.13 dan boshlab GIL'siz (free-threaded) alohida yig'ma ham bor. Biz va ko'pchilik serverlar odatdagisini ishlatamiz — bu darsdagi natija o'shaniki.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Kutish — async yoki oqim; hisoblash — jarayon.</li><li>GIL: bir vaqtda bitta oqim Python kodini bajaradi.</li><li>Og'ir hisobni veb serverdan tashqariga chiqaring.</li><li>Keyingi dars: await va korutina.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Bir vaqtda faqat bitta oqim Python kodini bajarishini ta'minlovchi qulf?"
+  },
+  {
+   "q": "Sof Python hisobini tezlashtirish uchun oqimmi yoki jarayon?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Videoni kodlash qaysi tur?",
+   "options": [
+    "CPU ishi",
+    "Hech biri",
+    "I/O ishi",
+    "Kutish"
+   ]
+  },
+  {
+   "q": "Tashqi API javobini kutish?",
+   "options": [
+    "Jarayon",
+    "GIL",
+    "I/O ishi",
+    "CPU ishi"
+   ]
+  },
+  {
+   "q": "Ikki oqim sof Python hisobini tezlashtiradimi (GIL bilan)?",
+   "options": [
+    "Yo'q",
+    "2 baravar",
+    "4 baravar",
+    "Har doim"
+   ]
+  },
+  {
+   "q": "Nega kutishda oqim yordam beradi?",
+   "options": [
+    "Kutayotgan oqim GIL'ni bo'shatadi",
+    "Yordam bermaydi",
+    "Jarayonga aylanadi",
+    "Tezroq kutadi"
+   ]
+  },
+  {
+   "q": "Og'ir hisob veb ilovada?",
+   "options": [
+    "async def ichida",
+    "Endpoint ichida",
+    "Alohida jarayon/navbat",
+    "Middleware'da"
+   ]
+  },
+  {
+   "q": "Ko'p yadrodan foydalanish?",
+   "options": [
+    "time.sleep",
+    "Bir nechta worker",
+    "await",
+    "gather"
+   ]
+  }
+ ]
+}

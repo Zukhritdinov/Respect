@@ -1,0 +1,65 @@
+{
+ "id": "73.1",
+ "topic": 73,
+ "title": "Trace va span: so'rov ichida nima qancha vaqt oldi",
+ "html": "<p>Serverda \"sayt sekin ishlayapti\" degan shikoyat kelganda, sababni topish uchun ilova ichida nima bo'layotganini <b>ko'rish</b> kerak: qaysi so'rov, qaysi bosqich, qancha vaqt. Buning standart vositasi — <b>OpenTelemetry</b> (OTel). Uchta asosiy tushuncha:</p>\n<table><thead><tr><th>Tushuncha</th><th>Ma'nosi</th><th>Misol</th></tr></thead><tbody><tr><td><b>Trace</b></td><td>Bitta so'rovning to'liq yo'li</td><td><code>GET /kitoblar/5</code> boshidan oxirigacha</td></tr><tr><td><b>Span</b></td><td>Trace ichidagi bitta bosqich, boshlanish va tugash vaqti bilan</td><td>bog'liqliklar, endpoint, bazaga so'rov</td></tr><tr><td><b>Metrika</b></td><td>Vaqt bo'yicha sonlar</td><td>soniyadagi so'rovlar, javob vaqti</td></tr></tbody></table>\n<p>FastAPI 0.162 da OpenTelemetry <b>ichiga qurilgan</b>: <code>opentelemetry-sdk</code> sozlangan bo'lsa, har bir so'rov uchun span'lar avtomatik yaratiladi. Misolda span'lar tashqi tizimga emas, xotiraga yig'iladi — ularni ko'rish uchun (<code>pip install opentelemetry-sdk</code>):</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> opentelemetry <span class=\"k\">import</span> trace\n<span class=\"k\">from</span> opentelemetry.sdk.trace <span class=\"k\">import</span> TracerProvider\n<span class=\"k\">from</span> opentelemetry.sdk.trace.export <span class=\"k\">import</span> SimpleSpanProcessor\n<span class=\"k\">from</span> opentelemetry.sdk.trace.export.in_memory_span_exporter <span class=\"k\">import</span> InMemorySpanExporter\n\neksporter = InMemorySpanExporter()\nprovayder = TracerProvider()\nprovayder.add_span_processor(SimpleSpanProcessor(eksporter))\ntracer = provayder.get_tracer(<span class=\"s\">\"dokon\"</span>)\n\napp = FastAPI(telemetry={<span class=\"s\">\"tracer_provider\"</span>: provayder, <span class=\"s\">\"metrics\"</span>: <span class=\"k\">False</span>, <span class=\"s\">\"logs\"</span>: <span class=\"k\">False</span>})\n\n\n<span class=\"k\">def</span> sessiya():\n    <span class=\"k\">return</span> <span class=\"s\">\"sessiya\"</span>\n\n\n@app.get(<span class=\"s\">\"/kitoblar/{kid}\"</span>)\n<span class=\"k\">def</span> kitob(kid: <span class=\"t\">int</span>, s: Annotated[<span class=\"t\">str</span>, Depends(sessiya)]):\n    <span class=\"k\">with</span> tracer.start_as_current_span(<span class=\"s\">\"bazadan_oqish\"</span>) <span class=\"k\">as</span> span:\n        span.set_attribute(<span class=\"s\">\"kitob.id\"</span>, kid)\n        nom = <span class=\"s\">\"Sarob\"</span>\n    <span class=\"k\">return</span> {<span class=\"s\">\"kid\"</span>: kid, <span class=\"s\">\"nom\"</span>: nom}\n\n\nTestClient(app).get(<span class=\"s\">\"/kitoblar/5\"</span>)\n<span class=\"k\">for</span> s <span class=\"k\">in</span> eksporter.get_finished_spans():\n    ota = <span class=\"s\">\"ildiz\"</span> <span class=\"k\">if</span> s.parent <span class=\"k\">is</span> <span class=\"k\">None</span> <span class=\"k\">else</span> <span class=\"s\">\"ichki\"</span>\n    attr = {k: v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> s.attributes.items() <span class=\"k\">if</span> k <span class=\"k\">in</span> (<span class=\"s\">\"http.route\"</span>, <span class=\"s\">\"http.response.status_code\"</span>, <span class=\"s\">\"kitob.id\"</span>)}\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{s.name:&lt;22} {s.kind.name:&lt;8} {ota:&lt;6} {attr}\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>eksporter = InMemorySpanExporter()</code></td><td>Eksporter — span'lar qayerga ketadi. Bu yerda xotira; serverda — Jaeger, Grafana Tempo kabi tizimga OTLP orqali.</td></tr><tr><td>13</td><td><code>tracer = provayder.get_tracer(<span class=\"s\">\"dokon\"</span>)</code></td><td>O'z span'larimiz uchun tracer — kod ichidagi muhim joylarni o'lchash.</td></tr><tr><td>15</td><td><code>app = FastAPI(telemetry={<span class=\"s\">\"tracer_provider\"</span>: provayder, <span class=\"s\">\"metrics\"</span>: <span class=\"k\">False</span>, <span class=\"s\">\"logs\"</span>: <span class=\"k\">False</span>})</code></td><td><code>telemetry={...}</code> — FastAPI'ning ichki OTel sozlamalari. Provayder berilmasa, global provayder ishlatiladi.</td></tr><tr><td>24</td><td><code><span class=\"k\">with</span> tracer.start_as_current_span(<span class=\"s\">\"bazadan_oqish\"</span>) <span class=\"k\">as</span> span:</code></td><td>O'z span'imiz: <code>with</code> bloki qancha davom etsa, span shuncha vaqtni o'lchaydi. Atributlar — qidirish uchun teglar.</td></tr><tr><td>31</td><td><code><span class=\"k\">for</span> s <span class=\"k\">in</span> eksporter.get_finished_spans():</code></td><td>So'rovdan keyin yig'ilgan span'lar: tugash tartibida chiqadi — ichkilari oldin, ildiz span oxirida.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">fastapi.dependencies   INTERNAL ichki  {}\nbazadan_oqish          INTERNAL ichki  {'kitob.id': 5}\nfastapi.endpoint       INTERNAL ichki  {}\nfastapi.serialization  INTERNAL ichki  {}\nGET /kitoblar/{kid}    SERVER   ildiz  {'http.route': '/kitoblar/{kid}', 'http.response.status_code': 200}</pre></details>\n<p>Bitta so'rov uchun span'lar daraxti hosil bo'ldi: ildiz — <code>GET /kitoblar/{kid}</code> (<code>SERVER</code> turi, yo'l andozasi va status bilan), uning ichida FastAPI'ning bosqichlari — bog'liqliklarni yechish, endpoint, javobni seriyalash — va endpoint ichida bizning <code>bazadan_oqish</code> span'imiz. Trace ko'ruvchi tizimda bularning har biri vaqt chizig'ida ko'rinadi va sekin bosqich darhol topiladi.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"73.1\"><div class=\"card\"><b>🧪 Simulyator — nima yoziladi?</b> So'rov: <select id=\"ot_p\"  onchange=\"otA()\"><option value=\"/items/1\">GET /items/1</option><option value=\"/health\">GET /health</option><option value=\"/items/abc\">GET /items/abc (422)</option><option value=\"/boom\">GET /boom (500)</option></select>\n<label><input type=\"checkbox\" id=\"ot_t\" checked onchange=\"otA()\"> tracing</label> <label><input type=\"checkbox\" id=\"ot_m\" checked onchange=\"otA()\"> metrics</label> <label><input type=\"checkbox\" id=\"ot_l\" checked onchange=\"otA()\"> logs</label> <label><input type=\"checkbox\" id=\"ot_o\" checked onchange=\"otA()\"> operation_spans</label> <label><input type=\"checkbox\" id=\"ot_e\" onchange=\"otA()\"> exclude /health</label>\n<pre id=\"ot_o2\" style=\"min-height:230px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Trace — so'rovning to'liq yo'li, span — undagi bosqich, metrika — vaqt bo'yicha sonlar.</li><li>FastAPI 0.162: OpenTelemetry ichiga qurilgan; <code>FastAPI(telemetry={...})</code> bilan sozlanadi.</li><li>Avtomatik span'lar: so'rov, bog'liqliklar, endpoint, seriyalash.</li><li>O'z span'ingiz: <code>tracer.start_as_current_span(\"nom\")</code>.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Trace ichidagi bitta o'lchangan bosqich nima deyiladi?"
+  },
+  {
+   "q": "FastAPI'ning ichki OpenTelemetry sozlamalari beriladigan <code>FastAPI(...)</code> parametri?"
+  },
+  {
+   "q": "O'z span'ingizni ochadigan tracer metodi? (<code>tracer....(\"nom\")</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Trace nima?",
+   "options": [
+    "Log fayli",
+    "Metrika",
+    "Bitta funksiya",
+    "Bitta so'rovning to'liq yo'li"
+   ]
+  },
+  {
+   "q": "Ildiz span turi (HTTP so'rov)?",
+   "options": [
+    "INTERNAL",
+    "SERVER",
+    "PRODUCER",
+    "CLIENT"
+   ]
+  },
+  {
+   "q": "<code>http.route</code> atributida?",
+   "options": [
+    "IP",
+    "Status",
+    "Yo'l andozasi (/kitoblar/{kid})",
+    "To'liq URL"
+   ]
+  },
+  {
+   "q": "Span'lar serverda qayerga yuboriladi?",
+   "options": [
+    "Hech qayerga",
+    "Bazaga",
+    "Brauzerga",
+    "Jaeger/Tempo kabi tizimga (OTLP)"
+   ]
+  },
+  {
+   "q": "<code>opentelemetry-sdk</code> sozlanmasa?",
+   "options": [
+    "Ilova ishlamaydi",
+    "Xato",
+    "Span'lar yozilmaydi (NoOp)",
+    "Faylga yoziladi"
+   ]
+  }
+ ]
+}

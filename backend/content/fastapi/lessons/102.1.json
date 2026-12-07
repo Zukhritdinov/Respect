@@ -1,0 +1,62 @@
+{
+ "id": "102.1",
+ "topic": 102,
+ "title": "swagger_ui_parameters",
+ "html": "<p>Swagger UI'ning o'nlab sozlamasi bor. FastAPI ularni <code>swagger_ui_parameters</code> lug'ati orqali sahifaga JSON qilib yozadi. O'zingiz bergan qiymat standartining ustidan yoziladi. Sahifaga nima tushganini o'qib ko'ramiz:</p>\n<pre><span class=\"k\">import</span> json\n<span class=\"k\">import</span> re\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.openapi.docs <span class=\"k\">import</span> swagger_ui_default_parameters\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\n\n<span class=\"k\">def</span> sahifadagi(app: FastAPI) -&gt; <span class=\"t\">dict</span>:\n    html = TestClient(app).get(<span class=\"s\">\"/docs\"</span>).text\n    juftlar = re.findall(<span class=\"s\">r'^\"(\\w+)\": (.+),$'</span>, html, flags=re.M)\n    <span class=\"k\">return</span> {k: json.loads(v) <span class=\"k\">for</span> k, v <span class=\"k\">in</span> juftlar}\n\n\n<span class=\"t\">print</span>(<span class=\"s\">\"standart:\"</span>, swagger_ui_default_parameters)\n\napp = FastAPI(swagger_ui_parameters={\n    <span class=\"s\">\"docExpansion\"</span>: <span class=\"s\">\"none\"</span>,\n    <span class=\"s\">\"persistAuthorization\"</span>: <span class=\"k\">True</span>,\n    <span class=\"s\">\"filter\"</span>: <span class=\"k\">True</span>,\n    <span class=\"s\">\"displayRequestDuration\"</span>: <span class=\"k\">True</span>,\n    <span class=\"s\">\"deepLinking\"</span>: <span class=\"k\">False</span>,\n    <span class=\"s\">\"syntaxHighlight\"</span>: {<span class=\"s\">\"theme\"</span>: <span class=\"s\">\"obsidian\"</span>},\n})\nbor = sahifadagi(app)\n<span class=\"t\">print</span>(<span class=\"s\">\"o'zgargan:\"</span>, {k: v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> bor.items() <span class=\"k\">if</span> swagger_ui_default_parameters.get(k) != v})</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>15</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"standart:\"</span>, swagger_ui_default_parameters)</code></td><td>FastAPI'ning o'z standartlari.</td></tr><tr><td>18</td><td><code><span class=\"s\">\"docExpansion\"</span>: <span class=\"s\">\"none\"</span>,</code></td><td><code>docExpansion: none</code> — barcha bo'limlar yig'iq; ko'p endpoint'li API'da qulay.</td></tr><tr><td>19</td><td><code><span class=\"s\">\"persistAuthorization\"</span>: <span class=\"k\">True</span>,</code></td><td><code>persistAuthorization</code> — sahifani yangilasangiz ham token saqlanadi. Sinashda eng foydalisi.</td></tr><tr><td>22</td><td><code><span class=\"s\">\"deepLinking\"</span>: <span class=\"k\">False</span>,</code></td><td>Standart qiymatni almashtirish: <code>deepLinking</code> <code>True</code> edi.</td></tr><tr><td>26</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"o'zgargan:\"</span>, {k: v <span class=\"k\">for</span> k, v <span class=\"k\">in</span> bor.items() <span class=\"k\">if</span> swagger_ui_default_parameters.get(k) != v})</code></td><td>Qiymatlar JSON'ga o'giriladi: Python <code>True</code> → <code>true</code>.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">standart: {'dom_id': '#swagger-ui', 'layout': 'BaseLayout', 'deepLinking': True, 'showExtensions': True, 'showCommonExtensions': True}\no'zgargan: {'deepLinking': False, 'docExpansion': 'none', 'persistAuthorization': True, 'filter': True, 'displayRequestDuration': True, 'syntaxHighlight': {'theme': 'obsidian'}}</pre></details>\n<table><thead><tr><th>Sozlama</th><th>Vazifasi</th></tr></thead><tbody><tr><td><code>docExpansion</code>: <code>\"none\"</code>, <code>\"list\"</code>, <code>\"full\"</code></td><td>Bo'limlar yig'iq / ro'yxat / hammasi ochiq</td></tr><tr><td><code>persistAuthorization</code></td><td>Tokenni sahifa yangilanganda saqlash</td></tr><tr><td><code>filter</code></td><td>Teg bo'yicha qidiruv maydoni</td></tr><tr><td><code>displayRequestDuration</code></td><td>So'rov qancha vaqt olganini ko'rsatish</td></tr><tr><td><code>tryItOutEnabled</code></td><td>\"Try it out\" darhol yoqilgan</td></tr><tr><td><code>defaultModelsExpandDepth</code>: <code>-1</code></td><td>Pastdagi modellar bo'limini yashirish</td></tr><tr><td><code>syntaxHighlight</code>: <code>False</code> yoki <code>{\"theme\": ...}</code></td><td>Rang berish (o'chirilsa, katta javoblar tezroq)</td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>persistAuthorization</code> tokenni brauzer xotirasida (localStorage) saqlaydi. Umumiy kompyuterda va ishlab chiqarish hujjatida yoqmang.</div>\n<h3>OAuth2 formasi va JavaScript sozlamalari</h3>\n<p>Authorize oynasidagi <code>client_id</code> va scope'larni oldindan to'ldirish uchun alohida parametr bor — <code>swagger_ui_init_oauth</code>. Ba'zi Swagger sozlamalari esa JavaScript <b>funksiyasi</b> (masalan, <code>requestInterceptor</code>) — ularni Python lug'ati orqali berib bo'lmaydi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI(swagger_ui_init_oauth={<span class=\"s\">\"clientId\"</span>: <span class=\"s\">\"respect-docs\"</span>, <span class=\"s\">\"scopes\"</span>: <span class=\"s\">\"kitob:oqish\"</span>, <span class=\"s\">\"usePkceWithAuthorizationCodeGrant\"</span>: <span class=\"k\">True</span>})\nhtml = TestClient(app).get(<span class=\"s\">\"/docs\"</span>).text\n<span class=\"t\">print</span>([q.strip() <span class=\"k\">for</span> q <span class=\"k\">in</span> html.splitlines() <span class=\"k\">if</span> <span class=\"s\">\"initOAuth\"</span> <span class=\"k\">in</span> q])\n\napp2 = FastAPI(swagger_ui_parameters={<span class=\"s\">\"requestInterceptor\"</span>: <span class=\"k\">lambda</span> sorov: sorov})\nhtml = TestClient(app2).get(<span class=\"s\">\"/docs\"</span>).text\n<span class=\"t\">print</span>([q <span class=\"k\">for</span> q <span class=\"k\">in</span> html.splitlines() <span class=\"k\">if</span> <span class=\"s\">\"requestInterceptor\"</span> <span class=\"k\">in</span> q])</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code>app = FastAPI(swagger_ui_init_oauth={<span class=\"s\">\"clientId\"</span>: <span class=\"s\">\"respect-docs\"</span>, <span class=\"s\">\"scopes\"</span>: <span class=\"s\">\"kitob:oqish\"</span>, <span class=\"s\">\"usePkceWithAuthorizationCodeGrant\"</span>: <span class=\"k\">True</span>})</code></td><td>Sahifaga <code>ui.initOAuth(...)</code> chaqiruvi sifatida yoziladi. Bu yerga <b>client_secret yozmang</b> — sahifa kodida hamma ko'radi.</td></tr><tr><td>10</td><td><code><span class=\"t\">print</span>([q <span class=\"k\">for</span> q <span class=\"k\">in</span> html.splitlines() <span class=\"k\">if</span> <span class=\"s\">\"requestInterceptor\"</span> <span class=\"k\">in</span> q])</code></td><td>Xato chiqmadi, lekin funksiya o'rniga <b>bo'sh <code>{}</code></b> yozildi — sozlama jimgina yo'qoldi. Bunday sozlama uchun sahifani 101-mavzudagidek o'zingiz yasab, JavaScript'ni qo'lda yozasiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">['ui.initOAuth({\"clientId\": \"respect-docs\", \"scopes\": \"kitob:oqish\", \"usePkceWithAuthorizationCodeGrant\": true})']\n['\"requestInterceptor\": {},']</pre></details>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"102.1\"><div class=\"card\"><b>🧪 Simulyator — parametr konstruktori.</b> <label><input type=\"checkbox\" id=\"sw_h\" checked onchange=\"swA()\"> syntaxHighlight yoqilgan</label> theme: <select id=\"sw_t\" onchange=\"swA()\"><option value=\"\">(standart)</option><option>obsidian</option><option>agate</option><option>monokai</option></select> <label><input type=\"checkbox\" id=\"sw_d\" checked onchange=\"swA()\"> deepLinking</label> <label><input type=\"checkbox\" id=\"sw_f\" onchange=\"swA()\"> docExpansion=none</label>\n<pre id=\"sw_o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>FastAPI(swagger_ui_parameters={...})</code> — standartlar ustidan yoziladi.</li><li>Foydalilari: <code>docExpansion</code>, <code>persistAuthorization</code>, <code>filter</code>, <code>displayRequestDuration</code>.</li><li><code>swagger_ui_init_oauth</code> — Authorize formasini to'ldirish (sirsiz!).</li><li>JavaScript funksiyalari uchun sahifani o'zingiz yasang (101).</li><li>Keyingi mavzu: bazani testlash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Swagger UI sozlamalari beriladigan <code>FastAPI(...)</code> parametri?"
+  },
+  {
+   "q": "Tokenni sahifa yangilanganda saqlaydigan sozlama?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "O'zingiz bergan sozlama?",
+   "options": [
+    "Xato",
+    "E'tiborsiz",
+    "Faqat ReDoc",
+    "Standart ustidan yoziladi"
+   ]
+  },
+  {
+   "q": "Barcha bo'limlar yig'iq?",
+   "options": [
+    "theme",
+    "filter: true",
+    "docExpansion: none",
+    "deepLinking"
+   ]
+  },
+  {
+   "q": "JavaScript funksiyasini lug'atda berish?",
+   "options": [
+    "Jimgina {} bo'lib qoladi",
+    "Ishlaydi",
+    "Ilova ishga tushmaydi",
+    "Matn bo'ladi"
+   ]
+  },
+  {
+   "q": "<code>swagger_ui_init_oauth</code> ga client_secret?",
+   "options": [
+    "Yozilmaydi — hamma ko'radi",
+    "Xavfsiz",
+    "Majburiy",
+    "Shifrlanadi"
+   ]
+  },
+  {
+   "q": "<code>persistAuthorization</code> xavfi?",
+   "options": [
+    "Yo'q",
+    "CORS",
+    "Sekin",
+    "Token brauzerda saqlanadi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "35.3",
+ "topic": 35,
+ "title": "Tozalash qachon: scope=\"request\" va \"function\", mavzu xulosasi",
+ "html": "<p><code>yield</code> dan keyingi kod aynan qachon ishlaydi — javob yuborilishidan <b>oldinmi</b> yoki <b>keyinmi</b>? Standart holatda — <b>keyin</b>: resurs javob mijozga ketguncha ochiq turadi (bu, masalan, oqimli javoblar uchun kerak). <code>Depends(..., scope=\"function\")</code> esa tozalashni endpoint funksiyasi tugashi bilanoq, javobdan oldin bajaradi. Farqni ko'rish uchun middleware (40-mavzu) qo'shamiz — u javob yuborilishi chegarasini belgilaydi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> Depends, FastAPI, Request\n\napp = FastAPI()\n\n\n@app.middleware(<span class=\"s\">\"http\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> chegara(request: Request, call_next):\n    javob = <span class=\"k\">await</span> call_next(request)\n    <span class=\"t\">print</span>(<span class=\"s\">\"--- javob tayyor, mijozga ketyapti ---\"</span>)\n    <span class=\"k\">return</span> javob\n\n\n<span class=\"k\">def</span> sorov_doirasi():\n    <span class=\"t\">print</span>(<span class=\"s\">\"request: ochildi\"</span>)\n    <span class=\"k\">yield</span>\n    <span class=\"t\">print</span>(<span class=\"s\">\"request: yopildi\"</span>)\n\n\n<span class=\"k\">def</span> funksiya_doirasi():\n    <span class=\"t\">print</span>(<span class=\"s\">\"function: ochildi\"</span>)\n    <span class=\"k\">yield</span>\n    <span class=\"t\">print</span>(<span class=\"s\">\"function: yopildi\"</span>)\n\n\n@app.get(<span class=\"s\">\"/x\"</span>)\n<span class=\"k\">def</span> x(\n    a: Annotated[<span class=\"k\">None</span>, Depends(sorov_doirasi)],\n    b: Annotated[<span class=\"k\">None</span>, Depends(funksiya_doirasi, scope=<span class=\"s\">\"function\"</span>)],\n):\n    <span class=\"t\">print</span>(<span class=\"s\">\"endpoint\"</span>)\n    <span class=\"k\">return</span> <span class=\"s\">\"ok\"</span></pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>javob = <span class=\"k\">await</span> call_next(request)</code></td><td>Middleware: <code>call_next</code> qaytganda javob tayyor bo'ladi va mijozga yuboriladi.</td></tr><tr><td>29</td><td><code>a: Annotated[<span class=\"k\">None</span>, Depends(sorov_doirasi)],</code></td><td>Standart (<code>scope=\"request\"</code>): tozalash javob yuborilgandan <b>keyin</b> — chegaradan pastda.</td></tr><tr><td>30</td><td><code>b: Annotated[<span class=\"k\">None</span>, Depends(funksiya_doirasi, scope=<span class=\"s\">\"function\"</span>)],</code></td><td><code>scope=\"function\"</code>: tozalash endpoint tugashi bilan — javob hali yuborilmasdan.</td></tr><tr><td>32</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"endpoint\"</span>)</code></td><td>Endpoint ikkala doiraning o'rtasida ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">request: ochildi\nfunction: ochildi\nendpoint\nfunction: yopildi\n--- javob tayyor, mijozga ketyapti ---\nrequest: yopildi\n→ GET /x\n← 200\n\"ok\"</pre></details>\n<p>Qachon <code>scope=\"function\"</code> kerak? Masalan, bog'liqlik bazada qulf (lock) ushlab tursa va uni javob sekin tarmoqda mijozga borguncha ushlab turish shart bo'lmasa. Ko'p hollarda standart holat to'g'ri ishlaydi. <code>scope</code> parametri FastAPI'ga nisbatan yaqinda qo'shilgan — eski versiyalarda u yo'q.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Standart holatda tozalash javobdan <b>keyin</b> ishlagani uchun, <code>yield</code> dan keyingi koddan <code>HTTPException</code> ko'tarish foydasiz — javob allaqachon ketgan. Mijozga xato qaytarish kerak bo'lsa, buni <code>yield</code> dan oldin yoki <code>except</code> blokida qiling.</div>\n<h2>Mavzu xulosasi (30–35-mavzular)</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Takrorlanuvchi parametrlar</td><td><code>def f(...)</code> + <code>Annotated[T, Depends(f)]</code></td></tr><tr><td>Obyekt bilan</td><td>klass yoki <code>__call__</code> li obyekt</td></tr><tr><td>Zanjir</td><td>bog'liqlik ichida <code>Depends</code></td></tr><tr><td>Faqat tekshiruv</td><td><code>dependencies=[Depends(f)]</code> (dekorator, router, ilova)</td></tr><tr><td>Resursni ochib-yopish</td><td><code>yield</code> + <code>try/finally</code></td></tr><tr><td>Endpoint xatosiga javob</td><td><code>except ...: raise</code></td></tr><tr><td>Tozalashni javobdan oldin</td><td><code>Depends(f, scope=\"function\")</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"35.3\"><div class=\"card\"><b>⏱️ Taqqoslash:</b> <button class=\"b\" onclick=\"dp12('function')\">scope=function</button> <button class=\"b\" onclick=\"dp12('request')\">scope=request</button>\n<pre id=\"d12o\" style=\"min-height:150px\"></pre></div></div>\n<div data-sim=\"62.2\"><div class=\"card\"><b>🧪 Simulyator — chiqish kodi qachon ishlaydi?</b> <select id=\"dv_m\" onchange=\"dpV()\"><option value=\"req\">scope=\"request\" (default, 0.118+)</option><option value=\"fn\">scope=\"function\" (0.121+)</option><option value=\"old\">0.106–0.117 (eski xatti-harakat)</option></select>\n<div id=\"dv_v\"></div><pre id=\"dv_o\" style=\"min-height:120px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Standart: tozalash javob yuborilgandan keyin (<code>scope=\"request\"</code>).</li><li><code>scope=\"function\"</code> — tozalash endpoint tugashi bilan, javobdan oldin.</li><li><code>yield</code> dan keyin <code>HTTPException</code> ko'tarmang — javob ketib bo'lgan.</li><li>Keyingi mavzu: xavfsizlik — tokenni qabul qilish (<code>OAuth2PasswordBearer</code>).</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Tozalashni javobdan oldin bajarish uchun <code>Depends</code> ga beriladigan argument? (<code>scope=...</code>)"
+  },
+  {
+   "q": "Standart holatda <code>yield</code> dan keyingi kod javob yuborilishidan oldin ishlaydimi yoki keyinmi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Standart <code>scope</code> qiymati?",
+   "options": [
+    "request",
+    "function",
+    "session",
+    "app"
+   ]
+  },
+  {
+   "q": "<code>scope=\"function\"</code> da tozalash qachon?",
+   "options": [
+    "Endpoint tugashi bilan, javobdan oldin",
+    "Javobdan keyin",
+    "Hech qachon",
+    "Ilova to'xtaganda"
+   ]
+  },
+  {
+   "q": "<code>yield</code> dan keyin <code>HTTPException</code> (standart scope)?",
+   "options": [
+    "Javob o'zgaradi",
+    "Majburiy",
+    "Mijoz 4xx oladi",
+    "Foydasiz — javob ketgan"
+   ]
+  },
+  {
+   "q": "Nega standart holatda resurs javobgacha ochiq?",
+   "options": [
+    "Xavfsizlik",
+    "Tezlik uchun",
+    "Xato",
+    "Oqimli javoblar resursdan foydalanishi mumkin"
+   ]
+  },
+  {
+   "q": "Middleware'dagi <code>call_next</code> qaytgani nimani anglatadi?",
+   "options": [
+    "Ilova to'xtadi",
+    "Xato",
+    "Javob tayyor",
+    "So'rov boshlandi"
+   ]
+  }
+ ]
+}

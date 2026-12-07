@@ -1,0 +1,56 @@
+{
+ "id": "31.4",
+ "topic": 31,
+ "title": "Jadvalni ketma-ket to'ldirish",
+ "html": "<div class=\"theory\"><p>Katakchalarga ketma-ket sonlar yozish uchun sikllardan tashqarida umumiy hisoblagich ishlatiladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 1 dan 12 gacha</p>\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #999; <span class=\"t\">padding</span>: 3px 8px; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n<span class=\"k\">let</span> k = <span class=\"n\">1</span>;\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; <span class=\"n\">3</span>; i++) {\n  <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">0</span>; j &lt; <span class=\"n\">4</span>; j++) {\n    <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n    td.textContent = k++;\n    tr.appendChild(td);\n  }\n  table.appendChild(tr);\n}\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(table);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #999; padding: 3px 8px; }&quot;, &quot;js&quot;: &quot;let table = document.createElement(&#x27;table&#x27;);\\nlet k = 1;\\nfor (let i = 0; i &lt; 3; i++) {\\n  let tr = document.createElement(&#x27;tr&#x27;);\\n  for (let j = 0; j &lt; 4; j++) {\\n    let td = document.createElement(&#x27;td&#x27;);\\n    td.textContent = k++;\\n    tr.appendChild(td);\\n  }\\n  table.appendChild(tr);\\n}\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(table);&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ko'paytirish jadvali (1–9) ni yarating: katakchada <code>i * j</code>.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-html\">HTML</p><pre class=\"code-html\"><span class=\"k\">&lt;div</span> <span class=\"t\">id</span>=<span class=\"s\">\"parent\"</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span></pre>\n<p class=\"code-label b-css\">CSS</p><pre class=\"code-css\"><span class=\"k\">td</span><span class=\"k\"> </span>{ <span class=\"t\">border</span>: 1px solid #ccc; <span class=\"t\">padding</span>: 2px 6px; <span class=\"t\">text-align</span>: right; }</pre>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> table = document.createElement(<span class=\"s\">'table'</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">1</span>; i &lt;= <span class=\"n\">9</span>; i++) {\n  <span class=\"k\">let</span> tr = document.createElement(<span class=\"s\">'tr'</span>);\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> j = <span class=\"n\">1</span>; j &lt;= <span class=\"n\">9</span>; j++) {\n    <span class=\"k\">let</span> td = document.createElement(<span class=\"s\">'td'</span>);\n    td.textContent = i * j;\n    tr.appendChild(td);\n  }\n  table.appendChild(tr);\n}\ndocument.querySelector(<span class=\"s\">'#parent'</span>).appendChild(table);</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;parent\\&quot;&gt;&lt;/div&gt;&quot;, &quot;css&quot;: &quot;td { border: 1px solid #ccc; padding: 2px 6px; text-align: right; }&quot;, &quot;js&quot;: &quot;let table = document.createElement(&#x27;table&#x27;);\\nfor (let i = 1; i &lt;= 9; i++) {\\n  let tr = document.createElement(&#x27;tr&#x27;);\\n  for (let j = 1; j &lt;= 9; j++) {\\n    let td = document.createElement(&#x27;td&#x27;);\\n    td.textContent = i * j;\\n    tr.appendChild(td);\\n  }\\n  table.appendChild(tr);\\n}\\ndocument.querySelector(&#x27;#parent&#x27;).appendChild(table);&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Katakchalarga 1,2,3... ketma-ket yozish uchun hisoblagich qayerda?",
+   "options": [
+    "Ikkala sikldan tashqarida",
+    "td ichida",
+    "Ichki sikl ichida",
+    "Tashqi sikl ichida"
+   ]
+  },
+  {
+   "q": "<code>td.textContent = k++</code> (k=1) — td ga nima yoziladi?",
+   "options": [
+    "2",
+    "undefined",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "q": "3×4 jadvalda oxirgi katakcha?",
+   "options": [
+    "11",
+    "13",
+    "4",
+    "12"
+   ]
+  },
+  {
+   "q": "Hisoblagich tashqi sikl ichida e'lon qilinsa?",
+   "options": [
+    "1..12 bo'ladi",
+    "Hammasi 1",
+    "Har qatorda 1 dan boshlanadi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>i*4 + j + 1</code> formula (4 ustun) nimani beradi?",
+   "options": [
+    "Ustun raqamini",
+    "Xuddi shu ketma-ket sonni",
+    "Doim 1",
+    "Qator raqamini"
+   ]
+  }
+ ],
+ "source_n": 469
+}

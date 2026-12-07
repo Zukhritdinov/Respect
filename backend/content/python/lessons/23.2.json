@@ -1,0 +1,86 @@
+{
+ "id": "23.2",
+ "topic": 23,
+ "title": "Maxsus (dunder) metodlar",
+ "html": "<p><code>a + b</code> yozganingizda Python <code>a.__add__(b)</code> ni chaqiradi. Ikki tomonida ikki chiziq bor metodlar (<b>dunder</b>) orqali klassingiz <code>+</code>, <code>==</code>, <code>len()</code>, <code>in</code>, <code>for</code> bilan ishlay oladi.</p>\n<table><thead><tr><th>Yozuv</th><th>Metod</th></tr></thead><tbody><tr><td><code>a + b</code>, <code>a - b</code>, <code>a * 2</code></td><td><code>__add__</code>, <code>__sub__</code>, <code>__mul__</code></td></tr><tr><td><code>2 * a</code>, <code>sum([...])</code></td><td><code>__rmul__</code>, <code>__radd__</code></td></tr><tr><td><code>a == b</code>, <code>a &lt; b</code></td><td><code>__eq__</code>, <code>__lt__</code></td></tr><tr><td><code>len(a)</code>, <code>a[i]</code>, <code>x in a</code></td><td><code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code></td></tr><tr><td><code>if a:</code></td><td><code>__bool__</code> (bo'lmasa <code>__len__</code>)</td></tr><tr><td><code>a()</code></td><td><code>__call__</code></td></tr></tbody></table>\n<pre><span class=\"k\">from</span> functools <span class=\"k\">import</span> total_ordering\n\n\n@total_ordering\n<span class=\"k\">class</span> Pul:\n    <span class=\"k\">def</span> __init__(self, som):\n        self.som = som\n\n    <span class=\"k\">def</span> __repr__(self):\n        <span class=\"k\">return</span> <span class=\"s\">f\"Pul({self.som})\"</span>\n\n    <span class=\"k\">def</span> __add__(self, boshqa):\n        <span class=\"k\">if</span> <span class=\"t\">isinstance</span>(boshqa, <span class=\"t\">int</span>):\n            boshqa = Pul(boshqa)\n        <span class=\"k\">if</span> <span class=\"k\">not</span> <span class=\"t\">isinstance</span>(boshqa, Pul):\n            <span class=\"k\">return</span> <span class=\"t\">NotImplemented</span>\n        <span class=\"k\">return</span> Pul(self.som + boshqa.som)\n\n    __radd__ = __add__\n\n    <span class=\"k\">def</span> __eq__(self, boshqa):\n        <span class=\"k\">return</span> <span class=\"t\">isinstance</span>(boshqa, Pul) <span class=\"k\">and</span> self.som == boshqa.som\n\n    <span class=\"k\">def</span> __lt__(self, boshqa):\n        <span class=\"k\">return</span> self.som &lt; boshqa.som\n\n    <span class=\"k\">def</span> __hash__(self):\n        <span class=\"k\">return</span> <span class=\"t\">hash</span>(self.som)\n\n\na, b = Pul(5000), Pul(3000)\n<span class=\"t\">print</span>(a + b, a + 100, <span class=\"t\">sum</span>([a, b]), a == Pul(5000), a &gt;= b)\n<span class=\"t\">print</span>(<span class=\"t\">sorted</span>([a, b]), <span class=\"t\">max</span>(a, b), <span class=\"t\">len</span>({a, Pul(5000)}))\n<span class=\"t\">print</span>(a + <span class=\"s\">\"matn\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>16</td><td><code><span class=\"k\">return</span> <span class=\"t\">NotImplemented</span></code></td><td>\"Men bilmayman\" — Python boshqa tomonni so'rab ko'radi, u ham bilmasa, <code>TypeError</code>.</td></tr><tr><td>19</td><td><code>__radd__ = __add__</code></td><td><code>sum</code> <code>0 + a</code> dan boshlaydi: son chapda turadi, shunda <b>o'ng</b> tomonning <code>__radd__</code> i ishlaydi.</td></tr><tr><td>21</td><td><code><span class=\"k\">def</span> __eq__(self, boshqa):</code></td><td>Yozilmasa, <code>==</code> faqat <b>ayni bir obyekt</b> ekanini tekshirardi.</td></tr><tr><td>24</td><td><code><span class=\"k\">def</span> __lt__(self, boshqa):</code></td><td><code>@total_ordering</code> <code>&lt;</code> va <code>==</code> dan qolgan <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> ni yasaydi.</td></tr><tr><td>27</td><td><code><span class=\"k\">def</span> __hash__(self):</code></td><td><code>__eq__</code> yozilsa, <code>set</code>/lug'at kaliti bo'lish uchun <code>__hash__</code> ham kerak: teng obyektlar xeshi <b>teng</b>.</td></tr><tr><td>33</td><td><code><span class=\"t\">print</span>(<span class=\"t\">sorted</span>([a, b]), <span class=\"t\">max</span>(a, b), <span class=\"t\">len</span>({a, Pul(5000)}))</code></td><td>Teng ikki <code>Pul</code> to'plamda bitta bo'ldi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pul(8000) Pul(5100) Pul(8000) True True\n[Pul(3000), Pul(5000)] Pul(5000) 1\nTraceback (most recent call last):\n  ...\nTypeError: unsupported operand type(s) for +: 'Pul' and 'str'</pre></details>\n<h2>To'plamga o'xshash klass</h2>\n<pre><span class=\"k\">class</span> Sinf:\n    <span class=\"k\">def</span> __init__(self, *ismlar):\n        self._ismlar = <span class=\"t\">list</span>(ismlar)\n\n    <span class=\"k\">def</span> __len__(self):\n        <span class=\"k\">return</span> <span class=\"t\">len</span>(self._ismlar)\n\n    <span class=\"k\">def</span> __getitem__(self, i):\n        <span class=\"k\">return</span> self._ismlar[i]\n\n    <span class=\"k\">def</span> __contains__(self, ism):\n        <span class=\"k\">return</span> ism.lower() <span class=\"k\">in</span> (x.lower() <span class=\"k\">for</span> x <span class=\"k\">in</span> self._ismlar)\n\n    <span class=\"k\">def</span> __call__(self, ism):\n        self._ismlar.append(ism)\n        <span class=\"k\">return</span> self\n\n\ns = Sinf(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Lola\"</span>)\ns(<span class=\"s\">\"Bek\"</span>)(<span class=\"s\">\"Zara\"</span>)\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(s), s[0], s[-2:], <span class=\"s\">\"LOLA\"</span> <span class=\"k\">in</span> s, <span class=\"t\">bool</span>(Sinf()))\n<span class=\"t\">print</span>([x <span class=\"k\">for</span> x <span class=\"k\">in</span> s], *<span class=\"t\">reversed</span>(s))</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>8</td><td><code><span class=\"k\">def</span> __getitem__(self, i):</code></td><td><code>s[0]</code> va kesmalar. Bundan tashqari <code>for</code> va <code>reversed</code> ham shu orqali ishlaydi!</td></tr><tr><td>11</td><td><code><span class=\"k\">def</span> __contains__(self, ism):</code></td><td><code>in</code> — o'z qoidamiz: katta-kichik harf farqsiz.</td></tr><tr><td>14</td><td><code><span class=\"k\">def</span> __call__(self, ism):</code></td><td>Obyektni funksiyadek chaqirish. <code>self</code> qaytarsa — zanjir.</td></tr><tr><td>21</td><td><code><span class=\"t\">print</span>(<span class=\"t\">len</span>(s), s[0], s[-2:], <span class=\"s\">\"LOLA\"</span> <span class=\"k\">in</span> s, <span class=\"t\">bool</span>(Sinf()))</code></td><td><code>__bool__</code> yo'q, <code>__len__</code> 0 — demak yolg'on.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4 Ali ['Bek', 'Zara'] True False\n['Ali', 'Lola', 'Bek', 'Zara'] Zara Bek Lola Ali</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Amallarga <b>kutilgan</b> ma'no bering: <code>+</code> qo'shish bo'lsin, fayl o'chirish emas. Tushunarsiz bo'lsa, oddiy nomli metod yozing.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Dunder metodlar klassni Python amallariga ulaydi.</li><li>Notanish turda <code>NotImplemented</code> qaytaring.</li><li><code>__eq__</code> bilan birga <code>__hash__</code>; <code>total_ordering</code> — solishtirishlar.</li><li><code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code> — to'plamga o'xshatish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>a + b</code> qaysi metodni chaqiradi?"
+  },
+  {
+   "q": "<code>len(a)</code> qaysi metodni chaqiradi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __len__(self): <span class=\"k\">return</span> 3\n<span class=\"t\">print</span>(<span class=\"t\">len</span>(A()), <span class=\"t\">bool</span>(A()))</pre>"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">class</span> A:\n    <span class=\"k\">def</span> __call__(self, x): <span class=\"k\">return</span> x * 2\n<span class=\"t\">print</span>(A()(5))</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>__eq__</code> yozilmasa <code>==</code>?",
+   "options": [
+    "Atributlarni solishtiradi",
+    "True",
+    "Ayni obyektmi deb tekshiradi",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>NotImplemented</code> nima beradi?",
+   "options": [
+    "0",
+    "None",
+    "Xatoni yashiradi",
+    "Python boshqa tomonni so'raydi"
+   ]
+  },
+  {
+   "q": "<code>__eq__</code> bor, <code>__hash__</code> yo'q. <code>set</code> ga solish?",
+   "options": [
+    "Ikki nusxa",
+    "TypeError",
+    "Ishlaydi",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>sum([a, b])</code> nega <code>__radd__</code> so'raydi?",
+   "options": [
+    "0 + a dan boshlaydi",
+    "Xato",
+    "So'ramaydi",
+    "Teskari qo'shadi"
+   ]
+  },
+  {
+   "q": "<code>total_ordering</code> uchun nima kerak?",
+   "options": [
+    "Hech narsa",
+    "__len__",
+    "__eq__ va bitta solishtirish",
+    "Hammasi"
+   ]
+  },
+  {
+   "q": "<code>s[0]</code> metodi?",
+   "options": [
+    "__contains__",
+    "__index__",
+    "__list__",
+    "__getitem__"
+   ]
+  },
+  {
+   "q": "<code>obj()</code> metodi?",
+   "options": [
+    "__run__",
+    "__exec__",
+    "__call__",
+    "__init__"
+   ]
+  }
+ ]
+}

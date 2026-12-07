@@ -1,0 +1,65 @@
+{
+ "id": "6.3",
+ "topic": 6,
+ "title": "Body, path va query birga",
+ "html": "<p>Mavjud mahsulotni yangilashda uchala manba ham kerak bo'lishi mumkin: path — <b>qaysi</b> mahsulot, body — <b>yangi</b> ma'lumotlar, query — qo'shimcha sozlama.</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Mahsulot(BaseModel):\n    nom: <span class=\"t\">str</span>\n    narx: <span class=\"t\">float</span>\n\n\n@app.put(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)\n<span class=\"k\">def</span> yangila(mahsulot_id: <span class=\"t\">int</span>, mahsulot: Mahsulot, izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    natija = {<span class=\"s\">\"id\"</span>: mahsulot_id, **mahsulot.model_dump()}\n    <span class=\"k\">if</span> izoh:\n        natija[<span class=\"s\">\"izoh\"</span>] = izoh\n    <span class=\"k\">return</span> natija</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>12</td><td><code>@app.put(<span class=\"s\">\"/mahsulotlar/{mahsulot_id}\"</span>)</code></td><td><code>PUT</code> — mavjud resursni yangi ma'lumot bilan almashtirish metodi (3.3-dars).</td></tr><tr><td>13</td><td><code><span class=\"k\">def</span> yangila(mahsulot_id: <span class=\"t\">int</span>, mahsulot: Mahsulot, izoh: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td>Uch parametr, uch manba: <code>mahsulot_id</code> — path'da bor; <code>mahsulot</code> — Pydantic modeli, ya'ni body; <code>izoh</code> — oddiy tur, path'da yo'q, ya'ni query.</td></tr><tr><td>14</td><td><code>natija = {<span class=\"s\">\"id\"</span>: mahsulot_id, **mahsulot.model_dump()}</code></td><td><code>**</code> — lug'atni boshqa lug'at ichiga yoyish: id va model maydonlari bitta lug'atga yig'iladi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /mahsulotlar/7?izoh=aksiya\n  body: {\"nom\": \"Olma\", \"narx\": 10500}\n← 200\n{\"id\": 7, \"nom\": \"Olma\", \"narx\": 10500.0, \"izoh\": \"aksiya\"}\n\n→ PUT /mahsulotlar/olma\n  body: {\"nom\": \"Olma\", \"narx\": 10500}\n← 422\n{\"detail\": [{\"type\": \"int_parsing\", \"loc\": [\"path\", \"mahsulot_id\"], \"msg\": \"Input should be a valid integer, unable to parse string as an integer\", \"input\": \"olma\"}]}</pre></details>\n<p>Ikkinchi so'rovda body to'g'ri bo'lsa ham, path xato — va <code>loc</code> aynan <code>path</code> ni ko'rsatadi. FastAPI barcha manbalarni tekshiradi va har bir xatoning joyini aniq aytadi.</p>\n<h2>Qoidalar jadvali</h2>\n<table><thead><tr><th>Funksiya parametri</th><th>FastAPI uni qayerdan o'qiydi</th><th>Xatodagi <code>loc</code></th></tr></thead><tbody><tr><td>Nomi path'da <code>{...}</code> ichida</td><td>Path</td><td><code>[\"path\", nom]</code></td></tr><tr><td>Oddiy tur (<code>int</code>, <code>str</code>, <code>float</code>, <code>bool</code>, ...)</td><td>Query satri</td><td><code>[\"query\", nom]</code></td></tr><tr><td>Pydantic modeli</td><td>So'rov tanasi (JSON)</td><td><code>[\"body\", maydon]</code></td></tr></tbody></table>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>GET</code> so'rovi bilan body yuborish HTTP standartida ma'nosiz deb hisoblanadi: ko'p proksi-serverlar va kutubxonalar uni tashlab yuboradi. Ma'lumot olish uchun — <code>GET</code> + path/query; yuborish uchun — <code>POST</code>/<code>PUT</code>/<code>PATCH</code> + body.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"6.5\"><div class=\"card\"><b>🧪 Simulyator:</b> <code>PUT</code> <input type=\"hidden\" id=\"b5e\" value=\"upd\"><input id=\"b5u\" value=\"/items/5?q=yangi\" size=\"26\" oninput=\"bsim('b5')\">\n<textarea id=\"b5b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"bsim('b5')\"></textarea>\n<div class=\"chips\"><span onclick=\"bset('b5',0)\">to'liq</span><span onclick=\"$('#b5u').value='/items/abc';bsim('b5')\">item_id=abc</span><span onclick=\"$('#b5u').value='/items/5';bsim('b5')\">q'siz</span><span onclick=\"bset('b5',2)\">price yo'q</span></div>\n<pre id=\"b5o\" style=\"min-height:150px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitta endpoint'da path, query va body erkin birlashadi.</li><li>Manbani parametr turi va path belgilaydi, funksiyadagi tartib emas.</li><li>Xato qaysi manbada ekanini <code>loc</code> ning birinchi elementi aytadi: <code>path</code>, <code>query</code> yoki <code>body</code>.</li><li>Body faqat <code>POST</code>, <code>PUT</code>, <code>PATCH</code> (va kerak bo'lsa <code>DELETE</code>) bilan yuboriladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "<code>def f(uid: int, m: Model, q: str = \"\")</code> va path <code>/x/{uid}</code> — <code>q</code> qayerdan olinadi?"
+  },
+  {
+   "q": "Body xatosida <code>loc</code> ning birinchi elementi nima bo'ladi?"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    n: <span class=\"t\">int</span>\napp = FastAPI()\n@app.put(<span class=\"s\">\"/a/{i}\"</span>)\n<span class=\"k\">def</span> f(i: <span class=\"t\">int</span>, m: M, k: <span class=\"t\">int</span> = 1): <span class=\"k\">return</span> i + m.n * k\n<span class=\"t\">print</span>(TestClient(app).put(<span class=\"s\">\"/a/1?k=3\"</span>, json={<span class=\"s\">\"n\"</span>: 2}).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>@app.put(\"/u/{uid}\")</code>, <code>def f(uid: int, u: User, xabar: bool = False)</code> — <code>u</code> qayerdan?",
+   "options": [
+    "Body",
+    "Header",
+    "Query",
+    "Path"
+   ]
+  },
+  {
+   "q": "Ma'lumot olish uchun body bilan GET yuborish?",
+   "options": [
+    "Tavsiya etilmaydi — proksi va kutubxonalar tashlab yuborishi mumkin",
+    "Faqat FastAPI'da ishlaydi",
+    "Majburiy",
+    "Eng to'g'ri usul"
+   ]
+  },
+  {
+   "q": "<code>**model.model_dump()</code> nima qiladi?",
+   "options": [
+    "Modelni o'chiradi",
+    "Xato beradi",
+    "Lug'atni boshqa lug'at ichiga yoyadi",
+    "JSON matn yasaydi"
+   ]
+  },
+  {
+   "q": "Path xato, body to'g'ri — javob?",
+   "options": [
+    "422, loc: [\"body\", ...]",
+    "200",
+    "422, loc: [\"path\", ...]",
+    "404"
+   ]
+  },
+  {
+   "q": "Funksiyadagi parametrlar tartibi manbaga ta'sir qiladimi?",
+   "options": [
+    "Yo'q",
+    "Ha, birinchisi doim path",
+    "Ha, oxirgisi doim body",
+    "Faqat PUT da"
+   ]
+  }
+ ]
+}

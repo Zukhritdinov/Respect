@@ -1,0 +1,65 @@
+{
+ "id": "142.1",
+ "topic": 142,
+ "title": "Loyihalash va model",
+ "html": "<p>Birinchi to'liq ilova. Avval <b>kod emas, talab</b>: nima qila olishi kerak?</p>\n<ul><li>Vazifa qo'shish (bo'sh bo'lmasin, 200 belgigacha), bajarildi, o'chirish.</li><li>Filtr: hammasi / faol / bajarilgan; nechta qoldi.</li><li>Sahifa yopilsa ham saqlanib qolsin.</li><li>Klaviatura va ekran o'quvchi bilan ishlasin.</li></ul>\n<div class=\"life\"><b>🔍 Hayotiy misol:</b> Restoranda oshxona (model) va zal (ko'rinish) alohida. Ofitsiant almashsa ham, taom bir xil.</div>\n<p><b>Model</b> DOM haqida hech narsa bilmaydi: shuning uchun uni Node'da, brauzersiz test qilamiz. Ombor (<code>localStorage</code>) tashqaridan beriladi — testda soxtasi.</p>\n<p class=\"ex-title\">📄 model.mjs</p><pre class=\"out\">export class Vazifalar extends EventTarget {\n  #royxat;\n  #ombor;\n\n  constructor(ombor) {\n    super();\n    this.#ombor = ombor;\n    this.#royxat = this.#yukla();\n  }\n\n  #yukla() {\n    try {\n      const m = JSON.parse(this.#ombor.getItem(\"vazifalar\") ?? \"[]\");\n      return Array.isArray(m) ? m.filter((v) =&gt; typeof v?.matn === \"string\") : [];\n    } catch {\n      return [];\n    }\n  }\n\n  #saqla() {\n    try {\n      this.#ombor.setItem(\"vazifalar\", JSON.stringify(this.#royxat));\n    } catch {\n      // joy yo'q yoki taqiqlangan: ilova saqlamasdan ishlayveradi\n    }\n    this.dispatchEvent(new Event(\"ozgardi\"));\n  }\n\n  qosh(matn) {\n    const toza = matn.trim().replace(/\\s+/g, \" \");\n    if (!toza) return null;\n    const v = { id: crypto.randomUUID(), matn: toza.slice(0, 200), bajarildi: false };\n    this.#royxat = [...this.#royxat, v];\n    this.#saqla();\n    return v.id;\n  }\n\n  almashtir(id) {\n    this.#royxat = this.#royxat.map((v) =&gt; (v.id === id ? { ...v, bajarildi: !v.bajarildi } : v));\n    this.#saqla();\n  }\n\n  ochir(id) {\n    this.#royxat = this.#royxat.filter((v) =&gt; v.id !== id);\n    this.#saqla();\n  }\n\n  tozala() {\n    this.#royxat = this.#royxat.filter((v) =&gt; !v.bajarildi);\n    this.#saqla();\n  }\n\n  ol(filtr = \"hammasi\") {\n    if (filtr === \"faol\") return this.#royxat.filter((v) =&gt; !v.bajarildi);\n    if (filtr === \"bajarilgan\") return this.#royxat.filter((v) =&gt; v.bajarildi);\n    return this.#royxat;\n  }\n\n  get qoldi() {\n    return this.ol(\"faol\").length;\n  }\n}</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> assert <span class=\"k\">from</span> <span class=\"s\">\"node:assert/strict\"</span>;\n<span class=\"k\">import</span> { Vazifalar } <span class=\"k\">from</span> <span class=\"s\">\"./model.mjs\"</span>;\n\n<span class=\"k\">const</span> soxta = (bosh) =&gt; ({ m: bosh, getItem() { <span class=\"k\">return</span> <span class=\"k\">this</span>.m ?? <span class=\"k\">null</span>; }, setItem(_, v) { <span class=\"k\">this</span>.m = v; } });\n\n<span class=\"k\">const</span> ombor = soxta();\n<span class=\"k\">const</span> v = <span class=\"k\">new</span> Vazifalar(ombor);\n<span class=\"k\">let</span> hodisa = 0;\nv.addEventListener(<span class=\"s\">\"ozgardi\"</span>, () =&gt; hodisa++);\n\n<span class=\"k\">const</span> a = v.qosh(<span class=\"s\">\"  Non   olish \"</span>);\n<span class=\"k\">const</span> b = v.qosh(<span class=\"s\">\"Dars\"</span>);\nassert.equal(v.qosh(<span class=\"s\">\"   \"</span>), <span class=\"k\">null</span>);\nv.almashtir(a);\nassert.deepEqual(v.ol().map((x) =&gt; [x.matn, x.bajarildi]), [[<span class=\"s\">\"Non olish\"</span>, <span class=\"k\">true</span>], [<span class=\"s\">\"Dars\"</span>, <span class=\"k\">false</span>]]);\nassert.equal(v.qoldi, 1);\nassert.equal(v.ol(<span class=\"s\">\"bajarilgan\"</span>)[0].id, a);\nassert.equal(hodisa, 3);\n\nassert.equal(<span class=\"k\">new</span> Vazifalar(ombor).ol().length, 2);\nassert.deepEqual(<span class=\"k\">new</span> Vazifalar(soxta(<span class=\"s\">\"{buzuq\"</span>)).ol(), []);\nassert.deepEqual(<span class=\"k\">new</span> Vazifalar(soxta(<span class=\"s\">'[{\"matn\":5},null]'</span>)).ol(), []);\n\nv.tozala();\nv.ochir(b);\nassert.deepEqual(v.ol(), []);\n<span class=\"k\">const</span> toliq = <span class=\"k\">new</span> Vazifalar({ getItem: () =&gt; <span class=\"k\">null</span>, setItem() { <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"joy yo'q\"</span>); } });\ntoliq.qosh(<span class=\"s\">\"saqlanmasa ham ishlaydi\"</span>);\nassert.equal(toliq.qoldi, 1);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"hamma tekshiruv o'tdi\"</span>);</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>4</td><td><code><span class=\"k\">const</span> soxta = (bosh) =&gt; ({ m: bosh, getItem() { <span class=\"k\">return</span> <span class=\"k\">this</span>.m ?? <span class=\"k\">null</span>; }, setItem(_, v) { <span class=\"k\">this</span>.m = v; } });</code></td><td>Soxta ombor: <code>localStorage</code> ning ikki metodi yetadi.</td></tr><tr><td>11</td><td><code><span class=\"k\">const</span> a = v.qosh(<span class=\"s\">\"  Non   olish \"</span>);</code></td><td>Ortiqcha bo'sh joylar tozalanadi.</td></tr><tr><td>18</td><td><code>assert.equal(hodisa, 3);</code></td><td>Bo'sh vazifa hodisa chiqarmadi: 2 qo'shish + 1 almashtirish = 3.</td></tr><tr><td>20</td><td><code>assert.equal(<span class=\"k\">new</span> Vazifalar(ombor).ol().length, 2);</code></td><td>Xuddi shu ombordan yangi model — sahifa qayta ochilgandek.</td></tr><tr><td>21</td><td><code>assert.deepEqual(<span class=\"k\">new</span> Vazifalar(soxta(<span class=\"s\">\"{buzuq\"</span>)).ol(), []);</code></td><td>Buzuq yoki begona ma'lumot ilovani qulatmaydi.</td></tr><tr><td>27</td><td><code><span class=\"k\">const</span> toliq = <span class=\"k\">new</span> Vazifalar({ getItem: () =&gt; <span class=\"k\">null</span>, setItem() { <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"joy yo'q\"</span>); } });</code></td><td>Saqlash ishlamasa ham ilova ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">hamma tekshiruv o'tdi</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Avval talab, keyin kod.</li><li>Model DOM'ni bilmaydi; ombor tashqaridan beriladi.</li><li>O'zgarish — hodisa (<code>EventTarget</code>).</li><li>Buzuq ma'lumot va saqlash xatosi qulatmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Model o'zgarishni bildirish uchun nimadan meros oladi?"
+  },
+  {
+   "q": "Noyob id beruvchi: <code>crypto.____()</code>"
+  },
+  {
+   "q": "Testda localStorage o'rniga nima beriladi (bir so'z)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega model DOM'ni bilmaydi?",
+   "options": [
+    "Majburiy",
+    "Brauzersiz test va qayta ishlatish",
+    "Xavfsizlik",
+    "Tezlik"
+   ]
+  },
+  {
+   "q": "Ombor nega parametr?",
+   "options": [
+    "Chiroyli",
+    "Tezroq",
+    "Almashtirish/test uchun",
+    "Yashirish"
+   ]
+  },
+  {
+   "q": "Buzuq JSON?",
+   "options": [
+    "Bo'sh ro'yxat",
+    "alert",
+    "reload",
+    "Qulaydi"
+   ]
+  },
+  {
+   "q": "<code>crypto.randomUUID</code>?",
+   "options": [
+    "Shifr",
+    "Parol",
+    "Noyob id",
+    "Vaqt"
+   ]
+  },
+  {
+   "q": "<code>#royxat</code> nima?",
+   "options": [
+    "id selektor",
+    "Xususiy maydon",
+    "Rang",
+    "Izoh"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "5.4",
+ "topic": 5,
+ "title": "while sikli",
+ "html": "<div class=\"theory\">\n<p><code>while (shart) { ... }</code> shart <b>to'g'ri</b> bo'lgan vaqtgacha takrorlanadi. Sikl ichida shartga ta'sir qiluvchi o'zgaruvchini o'zgartirishni unutmang — aks holda <b>cheksiz sikl</b> bo'ladi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. 1 dan 5 gacha</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">1</span>;\n<span class=\"k\">while</span> (i &lt;= <span class=\"n\">5</span>) {      <span class=\"c\">// i 5 dan oshguncha</span>\n  console.log(i);\n  i++;                <span class=\"c\">// muhim: hisoblagichni oshiramiz</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 1;\\nwhile (i &lt;= 5) {      // i 5 dan oshguncha\\n  console.log(i);\\n  i++;                // muhim: hisoblagichni oshiramiz\\n}&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\"><code>while</code> bilan 1 dan 10 gacha sonlarni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">1</span>;\n<span class=\"k\">while</span> (i &lt;= <span class=\"n\">10</span>) {\n  console.log(i);\n  i++;\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 1;\\nwhile (i &lt;= 10) {\\n  console.log(i);\\n  i++;\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">2-mashq</p>\n<div class=\"task-q\"><code>while</code> bilan 10 dan 1 gacha sonlarni chiqaring.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> i = <span class=\"n\">10</span>;\n<span class=\"k\">while</span> (i &gt;= <span class=\"n\">1</span>) {\n  console.log(i);\n  i--;              <span class=\"c\">// kamaytiramiz</span>\n}</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let i = 10;\\nwhile (i &gt;= 1) {\\n  console.log(i);\\n  i--;              // kamaytiramiz\\n}&quot;}\"></div>\n</div>\n</details>\n</div>\n<div class=\"task\"><p class=\"task-head\">3-mashq</p>\n<div class=\"task-q\">1000 sonini 2 ga necha marta bo'lish kerakki, natija 50 dan kichik bo'lsin?</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> num = <span class=\"n\">1000</span>;\n<span class=\"k\">let</span> count = <span class=\"n\">0</span>;\n<span class=\"k\">while</span> (num &gt;= <span class=\"n\">50</span>) {\n  num = num / <span class=\"n\">2</span>;\n  count++;\n}\nconsole.log(count);  <span class=\"c\">// 5 (1000→500→250→125→62.5→31.25)</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let num = 1000;\\nlet count = 0;\\nwhile (num &gt;= 50) {\\n  num = num / 2;\\n  count++;\\n}\\nconsole.log(count);  // 5 (1000→500→250→125→62.5→31.25)&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "while sikli qachongacha takrorlanadi?",
+   "options": [
+    "Shart to'g'ri bo'lgan vaqtgacha",
+    "Bir marta",
+    "Shart yolg'on bo'lgan vaqtgacha",
+    "Aniq 10 marta"
+   ]
+  },
+  {
+   "q": "while ichida hisoblagich oshirilmasa nima bo'ladi?",
+   "options": [
+    "Cheksiz sikl",
+    "Xato chiqadi",
+    "Sikl bir marta ishlaydi",
+    "Sikl ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>let i = 1; while (i &lt;= 3) { console.log(i); i++; }</code> nima chiqaradi?",
+   "options": [
+    "1, 2, 3",
+    "0, 1, 2",
+    "Cheksiz",
+    "1, 2"
+   ]
+  },
+  {
+   "q": "<code>let i = 10; while (i &gt;= 8) { i--; }</code> dan keyin i?",
+   "options": [
+    "7",
+    "0",
+    "10",
+    "8"
+   ]
+  },
+  {
+   "q": "1000 ni 2 ga necha marta bo'lgach natija 50 dan kichik bo'ladi?",
+   "options": [
+    "4",
+    "6",
+    "20",
+    "5"
+   ]
+  }
+ ],
+ "source_n": 145
+}

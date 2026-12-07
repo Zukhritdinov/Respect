@@ -1,0 +1,62 @@
+{
+ "id": "2.8",
+ "topic": 2,
+ "title": "Qaysi birini yozaman? 10 vaziyat va xulosa",
+ "html": "<div class=\"life\"><b>🔍 Hayotiy misol:</b> Yo'l belgilarini yodlash yetmaydi — chorrahada <b>qaror</b> qabul qilish kerak. Har vaziyatda o'zingizga ikki savol bering: \"Nimadir kutiladimi?\" va \"<code>await</code> bilanmi?\"</div>\n<table><thead><tr><th>Vaziyat</th><th>Javob</th><th>Sabab</th></tr></thead><tbody><tr><td><code>httpx.AsyncClient</code> bilan tashqi API</td><td><code>async def</code></td><td><code>await</code> bor</td></tr><tr><td><code>requests.get()</code></td><td><code>def</code></td><td><code>await</code> siz kutadi</td></tr><tr><td>SQLModel oddiy <code>Session</code></td><td><code>def</code></td><td>Sinxron drayver</td></tr><tr><td><code>AsyncSession</code>, <code>asyncpg</code></td><td><code>async def</code></td><td>Async drayver</td></tr><tr><td><code>open()</code> bilan katta fayl</td><td><code>def</code></td><td>Disk kutadi, <code>await</code> siz</td></tr><tr><td><code>{\"ok\": True}</code> qaytarish</td><td><code>async def</code></td><td>Hech narsa kutmaydi</td></tr><tr><td>Rasmni Pillow bilan kichraytirish</td><td><code>def</code></td><td>Hisob; og'ir bo'lsa navbat</td></tr><tr><td><code>redis.asyncio</code></td><td><code>async def</code></td><td><code>await</code> bor</td></tr><tr><td><code>UploadFile</code> ni <code>await fayl.read()</code></td><td><code>async def</code></td><td><code>await</code> bor (24-mavzu)</td></tr><tr><td>Notanish kutubxona</td><td><code>def</code></td><td>Xavfsiz tanlov</td></tr></tbody></table>\n<p>Aralash holat ko'p uchraydi: bir endpoint'da ham async API, ham sinxron kutubxona. <code>async def</code> yozib, sinxron qismini oqimga yuboramiz:</p>\n<pre><span class=\"k\">import</span> asyncio\n<span class=\"k\">import</span> time\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.concurrency <span class=\"k\">import</span> run_in_threadpool\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n\napp = FastAPI()\n\n\n<span class=\"k\">async</span> <span class=\"k\">def</span> valyuta_api() -&gt; <span class=\"t\">float</span>:\n    <span class=\"k\">await</span> asyncio.sleep(0.15)\n    <span class=\"k\">return</span> 12_650.5\n\n\n<span class=\"k\">def</span> pdf_yasa(mijoz: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:\n    time.sleep(0.15)\n    <span class=\"k\">return</span> <span class=\"s\">f\"{mijoz}.pdf\"</span>\n\n\n@app.get(<span class=\"s\">\"/hisobot/{mijoz}\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> hisobot(mijoz: <span class=\"t\">str</span>):\n    boshi = time.perf_counter()\n    kurs, fayl = <span class=\"k\">await</span> asyncio.gather(valyuta_api(), run_in_threadpool(pdf_yasa, mijoz))\n    <span class=\"k\">return</span> {<span class=\"s\">\"kurs\"</span>: kurs, <span class=\"s\">\"fayl\"</span>: fayl, <span class=\"s\">\"birga\"</span>: time.perf_counter() - boshi &lt; 0.28}\n\n\n<span class=\"t\">print</span>(TestClient(app).get(<span class=\"s\">\"/hisobot/ali\"</span>).json())</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>11</td><td><code><span class=\"k\">async</span> <span class=\"k\">def</span> valyuta_api() -&gt; <span class=\"t\">float</span>:</code></td><td>Async qism — <code>await</code> bilan.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> pdf_yasa(mijoz: <span class=\"t\">str</span>) -&gt; <span class=\"t\">str</span>:</code></td><td>Sinxron, sekin qism: PDF yasovchi oddiy kutubxona.</td></tr><tr><td>24</td><td><code>kurs, fayl = <span class=\"k\">await</span> asyncio.gather(valyuta_api(), run_in_threadpool(pdf_yasa, mijoz))</code></td><td>Ikkalasini <b>birga</b> kutamiz: bittasi loop'da, bittasi oqimda.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{'kurs': 12650.5, 'fayl': 'ali.pdf', 'birga': True}</pre></details>\n<h3>Mavzu xulosasi</h3>\n<table><thead><tr><th>Savol</th><th>Javob</th></tr></thead><tbody><tr><td>Asinxronlik nima?</td><td>Kutish vaqtida boshqa ishni bajarish</td></tr><tr><td>Nimani tezlashtirmaydi?</td><td>Hisoblashni</td></tr><tr><td><code>async def</code> qayerda bajariladi?</td><td>Event loop'da</td></tr><tr><td><code>def</code> qayerda?</td><td>Oqimlar hovuzida (40)</td></tr><tr><td>Eng katta xato?</td><td><code>async def</code> ichida bloklovchi kod</td></tr><tr><td>Birga kutish?</td><td><code>gather</code>, <code>TaskGroup</code></td></tr><tr><td>Bilmasam?</td><td><code>def</code></td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"2.8\"><div class=\"card\"><b>🧪 Simulyator — vaziyat tanlang, javob ko'ring.</b> <select id=\"dg_s\" onchange=\"dgA()\"><option value=\"0\">httpx.AsyncClient bilan tashqi API</option><option value=\"1\">requests.get() bilan tashqi API</option><option value=\"2\">SQLAlchemy sinxron session</option><option value=\"3\">asyncpg / async SQLAlchemy</option><option value=\"4\">faylni oddiy open() bilan o'qish</option><option value=\"5\">faqat dict qaytaradigan \"ping\"</option><option value=\"6\">rasmni PIL bilan qayta ishlash (CPU)</option><option value=\"7\">Redis (redis.asyncio)</option><option value=\"8\">time.sleep(2) bilan \"imitatsiya\"</option><option value=\"9\">bilmayman nima chaqirilyapti</option></select>\n<pre id=\"dg_o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ikki savol: kutadimi? <code>await</code> bilanmi?</li><li>Aralash holat: <code>async def</code> + <code>run_in_threadpool</code> + <code>gather</code>.</li><li>Shubha bo'lsa — <code>def</code>.</li><li>Keyingi mavzu: birinchi FastAPI ilovasi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Oddiy SQLModel <code>Session</code> ishlatadigan endpoint: <code>def</code> yoki <code>async def</code>?"
+  },
+  {
+   "q": "<code>await fayl.read()</code> ishlatadigan endpoint: <code>def</code> yoki <code>async def</code>?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>redis.asyncio</code> bilan?",
+   "options": [
+    "Farqi yo'q",
+    "async def",
+    "Jarayon",
+    "def"
+   ]
+  },
+  {
+   "q": "Pillow bilan rasm kichraytirish?",
+   "options": [
+    "await bilan",
+    "gather bilan",
+    "def",
+    "async def"
+   ]
+  },
+  {
+   "q": "Faqat lug'at qaytaradigan endpoint?",
+   "options": [
+    "Navbat",
+    "Faqat def",
+    "Jarayon",
+    "async def (yoki def)"
+   ]
+  },
+  {
+   "q": "Aralash endpoint'da sinxron qism?",
+   "options": [
+    "time.sleep",
+    "run_in_threadpool",
+    "Alohida endpoint shart",
+    "To'g'ridan chaqirish"
+   ]
+  },
+  {
+   "q": "Notanish kutubxona?",
+   "options": [
+    "await",
+    "async def",
+    "def",
+    "Ishlatmaslik"
+   ]
+  }
+ ]
+}

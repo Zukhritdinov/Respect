@@ -1,0 +1,86 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Taqqoslash va mantiqiy operatorlar",
+ "html": "<p>Dasturlar doim nimanidir solishtiradi: \"foydalanuvchi 18 yoshdan kattami?\", \"parol to'g'rimi?\". Taqqoslash natijasi doim <code>True</code> yoki <code>False</code> bo'ladi — va aynan shu qiymatlar keyingi mavzudagi shartlarda dasturning qaysi yo'ldan borishini hal qiladi.</p>\n<h2>Taqqoslash operatorlari</h2>\n<table><thead><tr><th>Operator</th><th>Ma'nosi</th><th>Misol</th><th>Natija</th></tr></thead><tbody><tr><td><code>==</code></td><td>teng</td><td><code>5 == 5</code></td><td><code>True</code></td></tr><tr><td><code>!=</code></td><td>teng emas</td><td><code>5 != 3</code></td><td><code>True</code></td></tr><tr><td><code>&gt;</code></td><td>katta</td><td><code>5 &gt; 8</code></td><td><code>False</code></td></tr><tr><td><code>&lt;</code></td><td>kichik</td><td><code>5 &lt; 8</code></td><td><code>True</code></td></tr><tr><td><code>&gt;=</code></td><td>katta yoki teng</td><td><code>5 &gt;= 5</code></td><td><code>True</code></td></tr><tr><td><code>&lt;=</code></td><td>kichik yoki teng</td><td><code>4 &lt;= 3</code></td><td><code>False</code></td></tr></tbody></table>\n<pre>yosh = 16\n<span class=\"t\">print</span>(yosh &gt;= 18)\n<span class=\"t\">print</span>(yosh == 16)\n<span class=\"t\">print</span>(13 &lt;= yosh &lt; 18)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(yosh &gt;= 18)</code></td><td>Voyaga yetganmi degan savol: 16 ≥ 18 emas, shuning uchun javob <code>False</code>.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(13 &lt;= yosh &lt; 18)</code></td><td><b>Zanjirli taqqoslash</b>: matematikadagidek \"13 dan 18 gacha\" deb yozish mumkin. Python buni <code>13 &lt;= yosh and yosh &lt; 18</code> deb tushunadi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False\nTrue\nTrue</pre></details>\n<p>Zanjir har doim \"qo'shni juftliklar\" bo'yicha tekshiriladi. Shuning uchun ba'zan natija kutilmagan bo'ladi:</p>\n<pre><span class=\"t\">print</span>(1 == 2 &lt; 3)\n<span class=\"t\">print</span>((1 == 2) &lt; 3)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>1</td><td><code><span class=\"t\">print</span>(1 == 2 &lt; 3)</code></td><td>Bu <code>1 == 2 and 2 &lt; 3</code> degani. Birinchi qism yolg'on — demak butun ifoda <code>False</code>.</td></tr><tr><td>2</td><td><code><span class=\"t\">print</span>((1 == 2) &lt; 3)</code></td><td>Qavs qo'yilsa, avval <code>1 == 2</code> → <code>False</code> (ya'ni 0) hisoblanadi, keyin <code>0 &lt; 3</code> → <code>True</code>. Qavs ma'noni butunlay o'zgartirdi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False\nTrue</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>=</code> va <code>==</code> ni adashtirmang. <code>=</code> — qiymatni nomga bog'laydi, <code>==</code> — tenglikni tekshiradi. Shart ichida <code>=</code> yozsangiz, Python <code>SyntaxError</code> beradi.</div>\n<h2>Matnlarni taqqoslash</h2>\n<pre><span class=\"t\">print</span>(<span class=\"s\">\"olma\"</span> == <span class=\"s\">\"olma\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Olma\"</span> == <span class=\"s\">\"olma\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"anor\"</span> &lt; <span class=\"s\">\"banan\"</span>)\n<span class=\"t\">print</span>(<span class=\"s\">\"Zebra\"</span> &lt; <span class=\"s\">\"anor\"</span>)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Olma\"</span> == <span class=\"s\">\"olma\"</span>)</code></td><td>Katta-kichik harf farq qiladi, shuning uchun bu ikki matn teng emas.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"anor\"</span> &lt; <span class=\"s\">\"banan\"</span>)</code></td><td>Matnlar lug'atdagidek, harfma-harf solishtiriladi: <code>a</code> <code>b</code> dan oldin keladi.</td></tr><tr><td>4</td><td><code><span class=\"t\">print</span>(<span class=\"s\">\"Zebra\"</span> &lt; <span class=\"s\">\"anor\"</span>)</code></td><td>Qiziq: \"Z\" \"a\" dan oldin! Python harflarni ularning kodlari bo'yicha solishtiradi va barcha katta harflarning kodi kichik harflarnikidan kichik.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nFalse\nTrue\nTrue</pre></details>\n<h2>Mantiqiy operatorlar: and, or, not</h2>\n<p>Bir nechta shartni birlashtirish kerak bo'lsa, mantiqiy operatorlar ishlatiladi:</p>\n<table><thead><tr><th>Operator</th><th>Qachon True?</th><th>Hayotiy misol</th></tr></thead><tbody><tr><td><code>and</code></td><td>Ikkala shart ham rost bo'lsa</td><td>Kinoga kirish: chipta bor <b>va</b> 12 yoshdan katta</td></tr><tr><td><code>or</code></td><td>Kamida bittasi rost bo'lsa</td><td>Chegirma: talaba <b>yoki</b> pensioner</td></tr><tr><td><code>not</code></td><td>Shartni teskarisiga aylantiradi</td><td>Hisob <b>bloklanmagan</b></td></tr></tbody></table>\n<pre>yosh = 14\nchipta_bor = <span class=\"k\">True</span>\n<span class=\"t\">print</span>(chipta_bor <span class=\"k\">and</span> yosh &gt;= 12)\ntalaba = <span class=\"k\">False</span>\npensioner = <span class=\"k\">True</span>\n<span class=\"t\">print</span>(talaba <span class=\"k\">or</span> pensioner)\n<span class=\"t\">print</span>(<span class=\"k\">not</span> chipta_bor)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>3</td><td><code><span class=\"t\">print</span>(chipta_bor <span class=\"k\">and</span> yosh &gt;= 12)</code></td><td>Chipta bor (rost) <b>va</b> 14 ≥ 12 (rost) — ikkalasi rost bo'lgani uchun <code>True</code>.</td></tr><tr><td>6</td><td><code><span class=\"t\">print</span>(talaba <span class=\"k\">or</span> pensioner)</code></td><td>Talaba emas, lekin pensioner — kamida bittasi rost, shuning uchun <code>True</code>.</td></tr><tr><td>7</td><td><code><span class=\"t\">print</span>(<span class=\"k\">not</span> chipta_bor)</code></td><td><code>not</code> rostni yolg'onga aylantiradi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">True\nTrue\nFalse</pre></details>\n<h2>Haqiqat jadvali</h2>\n<table><thead><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr></thead><tbody><tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr></tbody></table>\n<h2>Qisqa tutashuv (short-circuit)</h2>\n<p>Python ortiqcha ish qilmaydi. <code>and</code> da birinchi shart yolg'on bo'lsa, ikkinchisi <b>umuman tekshirilmaydi</b> — chunki natija baribir yolg'on. <code>or</code> da esa birinchisi rost bo'lsa, ikkinchisi tekshirilmaydi. Bu xususiyatdan xatolarning oldini olishda foydalaniladi:</p>\n<pre>x = 0\n<span class=\"t\">print</span>(x != 0 <span class=\"k\">and</span> 10 / x &gt; 1)\n<span class=\"t\">print</span>(x == 0 <span class=\"k\">or</span> 10 / x &gt; 1)</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>2</td><td><code><span class=\"t\">print</span>(x != 0 <span class=\"k\">and</span> 10 / x &gt; 1)</code></td><td><code>x != 0</code> yolg'on, shuning uchun <code>10 / x</code> umuman bajarilmaydi — nolga bo'lish xatosi ham chiqmaydi.</td></tr><tr><td>3</td><td><code><span class=\"t\">print</span>(x == 0 <span class=\"k\">or</span> 10 / x &gt; 1)</code></td><td><code>x == 0</code> rost — <code>or</code> ikkinchi qismga qaramaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">False\nTrue</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>and</code> va <code>or</code> aslida <code>True</code>/<code>False</code> emas, operandlardan birini qaytaradi: <code>\"\" or \"Mehmon\"</code> → <code>\"Mehmon\"</code>. Bu \"standart qiymat\" berishning qulay usuli. Batafsil — 4.2-darsda.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Taqqoslash: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> — natija <code>True</code> yoki <code>False</code>.</li><li>Zanjir: <code>13 &lt;= yosh &lt; 18</code> = <code>13 &lt;= yosh and yosh &lt; 18</code>.</li><li>Matnlar harf kodlari bo'yicha solishtiriladi: katta harflar kichiklardan oldin.</li><li><code>and</code> — hammasi rost, <code>or</code> — kamida bittasi rost, <code>not</code> — teskarisi.</li><li>Short-circuit: natija aniq bo'lsa, qolgan qism bajarilmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Natija nima? <code>print(10 != 10)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(5 &gt; 3 and 2 &gt; 4)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(5 &gt; 3 or 2 &gt; 4)</code>"
+  },
+  {
+   "q": "Natija nima? <code>print(1 &lt; 5 &lt; 3)</code>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>7 &gt;= 7</code> natijasi?",
+   "options": [
+    "False",
+    "Xato",
+    "7",
+    "True"
+   ]
+  },
+  {
+   "q": "<code>True and False</code> natijasi?",
+   "options": [
+    "True",
+    "Xato",
+    "False",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>False or True</code> natijasi?",
+   "options": [
+    "Xato",
+    "True",
+    "False",
+    "None"
+   ]
+  },
+  {
+   "q": "<code>1 &lt; 5 &lt; 3</code> natijasi?",
+   "options": [
+    "3",
+    "Xato",
+    "True",
+    "False"
+   ]
+  },
+  {
+   "q": "<code>\"Zebra\" &lt; \"anor\"</code> natijasi?",
+   "options": [
+    "False",
+    "None",
+    "True",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>x = 0</code> bo'lsa, <code>x != 0 and 5 / x &gt; 1</code> nima beradi?",
+   "options": [
+    "False",
+    "ZeroDivisionError",
+    "True",
+    "None"
+   ]
+  },
+  {
+   "q": "12 yoshdan katta VA bo'yi 140 sm dan baland bo'lishi kerak. To'g'ri yozuv?",
+   "options": [
+    "<code>yosh &gt; 12 and boy &gt; 140</code>",
+    "<code>yosh and boy &gt; 12, 140</code>",
+    "<code>not yosh &gt; 12</code>",
+    "<code>yosh &gt; 12 or boy &gt; 140</code>"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "3.22",
+ "topic": 3,
+ "title": "Obyekt konstantalari",
+ "html": "<div class=\"theory\"><p><code>const</code> bilan e'lon qilingan obyektga <b>boshqa obyekt</b> yozib bo'lmaydi, lekin uning <b>ichidagi</b> elementlarini o'zgartirish mumkin. Chunki <code>const</code> faqat havolani qotiradi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. const obyekt</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">const</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>];\narr[<span class=\"n\">0</span>] = <span class=\"s\">'!'</span>;         <span class=\"c\">// mumkin — ichini o'zgartirdik</span>\nconsole.log(arr);     <span class=\"c\">// ['!', 2, 3]</span>\narr = [<span class=\"n\">4</span>, <span class=\"n\">5</span>];         <span class=\"c\">// XATO — yangi massiv yozib bo'lmaydi</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const arr = [1, 2, 3];\\narr[0] = &#x27;!&#x27;;         // mumkin — ichini o&#x27;zgartirdik\\nconsole.log(arr);     // [&#x27;!&#x27;, 2, 3]\\narr = [4, 5];         // XATO — yangi massiv yozib bo&#x27;lmaydi&quot;}\"></div>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>const arr = [1, 2]; arr[0] = '!';</code> nima bo'ladi?",
+   "options": [
+    "Faqat ogohlantirish",
+    "Ishlaydi: ichini o'zgartirish mumkin",
+    "arr o'chadi",
+    "Xato: const"
+   ]
+  },
+  {
+   "q": "<code>const arr = [1]; arr = [2];</code> nima bo'ladi?",
+   "options": [
+    "arr = [2]",
+    "Hech narsa",
+    "arr = [1, 2]",
+    "Xato: yangi massiv yozib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "const obyektda nimani qotiradi?",
+   "options": [
+    "Faqat birinchi xossani",
+    "Havolani (qaysi obyektga ishora qilishini)",
+    "Hech narsani",
+    "Hamma xossalarni"
+   ]
+  },
+  {
+   "q": "<code>const o = {a: 1}; o.b = 2;</code> dan keyin o?",
+   "options": [
+    "{a: 1, b: 2}",
+    "{a: 1}",
+    "Xato",
+    "{b: 2}"
+   ]
+  },
+  {
+   "q": "<code>const arr = []; arr.push(5);</code> ishlaydimi?",
+   "options": [
+    "Faqat bir marta",
+    "Faqat let bilan",
+    "Yo'q, const",
+    "Ha"
+   ]
+  }
+ ],
+ "source_n": 100
+}

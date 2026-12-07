@@ -1,0 +1,56 @@
+{
+ "id": "14.6",
+ "topic": 14,
+ "title": "Tuzilmalar bilan amallar",
+ "html": "<div class=\"theory\"><p>Rekursiya bilan tuzilmani <b>o'zgartirish</b> ham mumkin: masalan, barcha sonlarni kvadratga ko'tarish yoki satrlarga belgi qo'shish.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Hamma sonlarni kvadratga</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> squareAll(arr) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n    <span class=\"k\">if</span> (Array.isArray(arr[i])) {\n      squareAll(arr[i]);\n    } <span class=\"k\">else</span> {\n      arr[i] = arr[i] ** <span class=\"n\">2</span>;\n    }\n  }\n}\n<span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, [<span class=\"n\">2</span>, <span class=\"n\">3</span>], [<span class=\"n\">4</span>, [<span class=\"n\">5</span>]]];\nsquareAll(arr);\nconsole.log(JSON.stringify(arr));   <span class=\"c\">// [1,[4,9],[16,[25]]]</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function squareAll(arr) {\\n  for (let i = 0; i &lt; arr.length; i++) {\\n    if (Array.isArray(arr[i])) {\\n      squareAll(arr[i]);\\n    } else {\\n      arr[i] = arr[i] ** 2;\\n    }\\n  }\\n}\\nlet arr = [1, [2, 3], [4, [5]]];\\nsquareAll(arr);\\nconsole.log(JSON.stringify(arr));   // [1,[4,9],[16,[25]]]&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Ko'p o'lchovli massivdagi har bir satr oxiriga <code>'!'</code> qo'shing.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">function</span> addMark(arr) {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = <span class=\"n\">0</span>; i &lt; arr.length; i++) {\n    <span class=\"k\">if</span> (Array.isArray(arr[i])) {\n      addMark(arr[i]);\n    } <span class=\"k\">else</span> {\n      arr[i] += <span class=\"s\">'!'</span>;\n    }\n  }\n}\n<span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, [<span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>], [<span class=\"s\">'d'</span>, [<span class=\"s\">'e'</span>]]];\naddMark(arr);\nconsole.log(JSON.stringify(arr));</pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function addMark(arr) {\\n  for (let i = 0; i &lt; arr.length; i++) {\\n    if (Array.isArray(arr[i])) {\\n      addMark(arr[i]);\\n    } else {\\n      arr[i] += &#x27;!&#x27;;\\n    }\\n  }\\n}\\nlet arr = [&#x27;a&#x27;, [&#x27;b&#x27;, &#x27;c&#x27;], [&#x27;d&#x27;, [&#x27;e&#x27;]]];\\naddMark(arr);\\nconsole.log(JSON.stringify(arr));&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "Rekursiya bilan tuzilmani o'zgartirish mumkinmi?",
+   "options": [
+    "Ha",
+    "Faqat obyektlarni",
+    "Yo'q, faqat o'qish",
+    "Faqat bir darajani"
+   ]
+  },
+  {
+   "q": "<code>squareAll([1, [2, 3]])</code> dan keyin massiv?",
+   "options": [
+    "<code>[1, [4, 9]]</code>",
+    "<code>[2, [4, 6]]</code>",
+    "<code>[1, 4, 9]</code>",
+    "<code>[1, [2, 3]]</code>"
+   ]
+  },
+  {
+   "q": "squareAll yangi massiv qaytaradimi?",
+   "options": [
+    "Faqat ichki massivlarni",
+    "Satr qaytaradi",
+    "Ha",
+    "Yo'q, asl massivni joyida o'zgartiradi"
+   ]
+  },
+  {
+   "q": "Nega ichki massiv ham o'zgaradi?",
+   "options": [
+    "Nusxa olinadi",
+    "Tasodifan",
+    "Global",
+    "U havola orqali uzatiladi"
+   ]
+  },
+  {
+   "q": "<code>addMark(['a', ['b']])</code> dan keyin?",
+   "options": [
+    "<code>['a!', ['b']]</code>",
+    "<code>['!a', ['!b']]</code>",
+    "<code>['a', ['b']]</code>",
+    "<code>['a!', ['b!']]</code>"
+   ]
+  }
+ ],
+ "source_n": 279
+}

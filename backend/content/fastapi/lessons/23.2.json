@@ -1,0 +1,62 @@
+{
+ "id": "23.2",
+ "topic": 23,
+ "title": "Ortiqcha maydonlarni taqiqlash va mavzu xulosasi",
+ "html": "<p>Formalarda <code>extra=\"forbid\"</code> ayniqsa foydali va (cookie va header'dan farqli) xavfsiz: forma tanasida faqat formaning o'z maydonlari bo'ladi, brauzer u yerga hech narsa qo'shmaydi. Bu esa hujumchining formaga \"yashirin\" maydon qo'shishiga yo'l qo'ymaydi:</p>\n<pre><span class=\"k\">from</span> typing <span class=\"k\">import</span> Annotated\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Form\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Profil(BaseModel):\n    model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}\n    ism: <span class=\"t\">str</span>\n    shahar: <span class=\"t\">str</span> | <span class=\"k\">None</span> = <span class=\"k\">None</span>\n\n\n@app.post(<span class=\"s\">\"/profil\"</span>)\n<span class=\"k\">def</span> profil(p: Annotated[Profil, Form()]):\n    <span class=\"k\">return</span> p</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>10</td><td><code>model_config = {<span class=\"s\">\"extra\"</span>: <span class=\"s\">\"forbid\"</span>}</code></td><td>Formada faqat modelda e'lon qilingan maydonlar bo'lishi mumkin.</td></tr><tr><td>16</td><td><code><span class=\"k\">def</span> profil(p: Annotated[Profil, Form()]):</code></td><td><code>admin=1</code> qo'shilgan so'rov funksiyaga yetib kelmaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ POST /profil\n  forma: ism=Aziz, shahar=Toshkent\n← 200\n{\"ism\": \"Aziz\", \"shahar\": \"Toshkent\"}\n\n→ POST /profil\n  forma: ism=Aziz, admin=1\n← 422\n{\"detail\": [{\"type\": \"extra_forbidden\", \"loc\": [\"body\", \"admin\"], \"msg\": \"Extra inputs are not permitted\", \"input\": \"1\"}]}</pre></details>\n<h2>Mavzu xulosasi (22–23-mavzular)</h2>\n<table><thead><tr><th>Kerak</th><th>Yozilishi</th></tr></thead><tbody><tr><td>Bitta forma maydoni</td><td><code>login: Annotated[str, Form()]</code></td></tr><tr><td>Checkbox</td><td><code>obuna: Annotated[bool, Form()] = False</code></td></tr><tr><td>Ko'p tanlov</td><td><code>fanlar: Annotated[list[str], Form()] = []</code></td></tr><tr><td>Forma modeli</td><td><code>f: Annotated[Model, Form()]</code></td></tr><tr><td>Ortiqcha maydonni rad etish</td><td><code>model_config = {\"extra\": \"forbid\"}</code> — formalarda tavsiya etiladi</td></tr></tbody></table>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"23.2\"><div class=\"card\"><b>🧪 Simulyator:</b> <label><input type=\"checkbox\" id=\"m2c\" checked onchange=\"$('#m2f').value=this.checked?1:0;fm3('m2')\"> extra=\"forbid\"</label><input type=\"hidden\" id=\"m2f\" value=\"1\">\n<textarea id=\"m2b\" rows=\"4\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"fm3('m2')\">username=ali\npassword=secret\nextra=Extra</textarea>\n<pre id=\"m2o\" style=\"min-height:120px\"></pre></div></div>\n<div data-sim=\"23.5\"><div class=\"card\"><b>🧪 Simulyator — forma tanasini yozing.</b> Body: <input id=\"lg_b\" value=\"username=ali&password=secret\" oninput=\"lgA()\" style=\"width:100%\"> <label><input type=\"checkbox\" id=\"lg_f\" onchange=\"lgA()\"> extra=\"forbid\"</label>\n<pre id=\"lg_o\" style=\"min-height:170px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Formalarda <code>extra=\"forbid\"</code> xavfsiz va foydali — yashirin maydonlarni rad etadi.</li><li>Keyingi mavzu: forma orqali <b>fayl</b> yuklash.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Formalarda ortiqcha maydonni rad etganda xato turi?"
+  },
+  {
+   "q": "Forma modelida <code>forbid</code> cookie modelidagidan nega xavfsizroq? (bir so'z: brauzer formaga hech narsa ...)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Forma modelida <code>forbid</code> va <code>admin=1</code> qo'shilgan so'rov?",
+   "options": [
+    "422 extra_forbidden",
+    "admin e'tiborsiz",
+    "403",
+    "200"
+   ]
+  },
+  {
+   "q": "Nega formalarda <code>forbid</code> xavfsiz?",
+   "options": [
+    "Formalar shifrlangan",
+    "Brauzer forma tanasiga o'zidan maydon qo'shmaydi",
+    "Majburiy",
+    "FastAPI tekshirmaydi"
+   ]
+  },
+  {
+   "q": "Header modelida <code>forbid</code> bilan farqi?",
+   "options": [
+    "Formada ishlamaydi",
+    "Header'larni mijoz o'zi qo'shadi, formaga esa yo'q",
+    "Farqi yo'q",
+    "Header'da ishlamaydi"
+   ]
+  },
+  {
+   "q": "<code>forbid</code> nimadan himoya qiladi?",
+   "options": [
+    "XSS dan",
+    "SQL injection dan",
+    "Yashirin maydonlar orqali huquqni oshirishdan",
+    "DDoS dan"
+   ]
+  },
+  {
+   "q": "Funksiya 422 holatida chaqiriladimi?",
+   "options": [
+    "Faqat async",
+    "Yo'q",
+    "Ha",
+    "Faqat bir marta"
+   ]
+  }
+ ]
+}

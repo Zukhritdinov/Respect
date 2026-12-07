@@ -1,0 +1,56 @@
+{
+ "id": "7.14",
+ "topic": 7,
+ "title": "Massivlarda qidirish: indexOf, includes",
+ "html": "<div class=\"theory\"><p><code>arr.indexOf(x)</code> — elementning birinchi indeksi (yo'q bo'lsa <code>-1</code>). <code>arr.includes(x)</code> — bor-yo'qligi.</p></div>\n<h2>🧪 Misollar</h2>\n<div class=\"demo\">\n<p class=\"ex-title\">1-misol. Qidirish</p>\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'c'</span>, <span class=\"s\">'b'</span>];\nconsole.log(arr.indexOf(<span class=\"s\">'b'</span>));    <span class=\"c\">// 1</span>\nconsole.log(arr.indexOf(<span class=\"s\">'x'</span>));    <span class=\"c\">// -1</span>\nconsole.log(arr.includes(<span class=\"s\">'c'</span>));   <span class=\"c\">// true</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;b&#x27;];\\nconsole.log(arr.indexOf(&#x27;b&#x27;));    // 1\\nconsole.log(arr.indexOf(&#x27;x&#x27;));    // -1\\nconsole.log(arr.includes(&#x27;c&#x27;));   // true&quot;}\"></div>\n</div>\n<h2>✍️ Mashqlar va yechimlar</h2>\n<div class=\"task\"><p class=\"task-head\">1-mashq</p>\n<div class=\"task-q\">Massivda 3 soni bor-yo'qligini <code>includes</code> bilan, uning o'rnini <code>indexOf</code> bilan aniqlang.</div>\n<details class=\"sol\"><summary>💡 Yechimni ko'rish</summary>\n<div class=\"demo\">\n<p class=\"code-label b-js\">JavaScript</p><pre class=\"code-js\"><span class=\"k\">let</span> arr = [<span class=\"n\">1</span>, <span class=\"n\">2</span>, <span class=\"n\">3</span>, <span class=\"n\">4</span>, <span class=\"n\">5</span>];\nconsole.log(arr.includes(<span class=\"n\">3</span>));  <span class=\"c\">// true</span>\nconsole.log(arr.indexOf(<span class=\"n\">3</span>));   <span class=\"c\">// 2</span></pre>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;let arr = [1, 2, 3, 4, 5];\\nconsole.log(arr.includes(3));  // true\\nconsole.log(arr.indexOf(3));   // 2&quot;}\"></div>\n</div>\n</details>\n</div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<code>['a','b','c','b'].indexOf('b')</code>?",
+   "options": [
+    "3",
+    "<code>[1, 3]</code>",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3].indexOf(5)</code>?",
+   "options": [
+    "<code>undefined</code>",
+    "<code>false</code>",
+    "-1",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3].includes(3)</code>?",
+   "options": [
+    "3",
+    "2",
+    "<code>false</code>",
+    "<code>true</code>"
+   ]
+  },
+  {
+   "q": "Element borligini tekshirishning ikki usuli?",
+   "options": [
+    "<code>in</code> yoki <code>of</code>",
+    "<code>has(x)</code> yoki <code>find(x)</code>",
+    "<code>push</code> yoki <code>pop</code>",
+    "<code>includes(x)</code> yoki <code>indexOf(x) !== -1</code>"
+   ]
+  },
+  {
+   "q": "<code>[1, 2, 3].includes('2')</code>?",
+   "options": [
+    "<code>false</code>",
+    "-1",
+    "<code>true</code>",
+    "1"
+   ]
+  }
+ ],
+ "source_n": 198
+}

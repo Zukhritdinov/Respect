@@ -1,0 +1,62 @@
+{
+ "id": "10.1",
+ "topic": 10,
+ "title": "Ixtiyoriy body",
+ "html": "<p>6-mavzuda body doim majburiy edi. Lekin ba'zan body ixtiyoriy bo'ladi: masalan, buyurtma holatini o'zgartirishda izoh qo'shish shart emas. Model turidagi parametr ham oddiy parametrlar kabi <code>| None = None</code> bilan ixtiyoriy qilinadi:</p>\n<pre><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n\napp = FastAPI()\n\n\n<span class=\"k\">class</span> Izoh(BaseModel):\n    matn: <span class=\"t\">str</span>\n    muallif: <span class=\"t\">str</span>\n\n\n@app.put(<span class=\"s\">\"/buyurtmalar/{buyurtma_id}/holat\"</span>)\n<span class=\"k\">def</span> holat(buyurtma_id: <span class=\"t\">int</span>, yangi: <span class=\"t\">str</span>, izoh: Izoh | <span class=\"k\">None</span> = <span class=\"k\">None</span>):\n    natija = {<span class=\"s\">\"id\"</span>: buyurtma_id, <span class=\"s\">\"holat\"</span>: yangi}\n    <span class=\"k\">if</span> izoh <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:\n        natija[<span class=\"s\">\"izoh\"</span>] = <span class=\"s\">f\"{izoh.muallif}: {izoh.matn}\"</span>\n    <span class=\"k\">return</span> natija</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>13</td><td><code><span class=\"k\">def</span> holat(buyurtma_id: <span class=\"t\">int</span>, yangi: <span class=\"t\">str</span>, izoh: Izoh | <span class=\"k\">None</span> = <span class=\"k\">None</span>):</code></td><td>Uch manba: <code>buyurtma_id</code> — path, <code>yangi</code> — query (majburiy), <code>izoh</code> — body, lekin ixtiyoriy (<code>| None = None</code>).</td></tr><tr><td>15</td><td><code><span class=\"k\">if</span> izoh <span class=\"k\">is</span> <span class=\"k\">not</span> <span class=\"k\">None</span>:</code></td><td>Body yuborilmagan bo'lsa <code>izoh</code> — <code>None</code>; shuning uchun undan foydalanishdan oldin tekshiramiz.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">→ PUT /buyurtmalar/12/holat?yangi=yetkazildi\n← 200\n{\"id\": 12, \"holat\": \"yetkazildi\"}\n\n→ PUT /buyurtmalar/12/holat?yangi=bekor\n  body: {\"matn\": \"Mijoz rad etdi\", \"muallif\": \"Kuryer\"}\n← 200\n{\"id\": 12, \"holat\": \"bekor\", \"izoh\": \"Kuryer: Mijoz rad etdi\"}</pre></details>\n<p>E'tibor bering: body ixtiyoriy bo'lsa ham, yuborilgan body <b>to'liq tekshiriladi</b>. <code>{\"matn\": \"...\"}</code> (muallifsiz) yuborilsa — 422, chunki model ichida <code>muallif</code> majburiy. \"Ixtiyoriy\" degani \"butunlay yubormaslik mumkin\", \"yarmini yuborish mumkin\" emas.</p>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"10.1\"><div class=\"card\"><b>🧪 Simulyator:</b> <input type=\"hidden\" id=\"m1e\" value=\"opt\"><code>PUT </code><input id=\"m1u\" value=\"/items/5?q=yangi\" size=\"26\" oninput=\"mbs('m1')\">\n<textarea id=\"m1b\" rows=\"5\" style=\"width:100%;margin:8px 0;background:var(--code);color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px;font:14px ui-monospace,monospace\" oninput=\"mbs('m1')\"></textarea>\n<div class=\"chips\"><span onclick=\"mset('m1',0)\">item bilan</span><span onclick=\"mset('m1',1)\">body'siz</span><span onclick=\"$('#m1u').value='/items/5000';mbs('m1')\">item_id=5000</span><span onclick=\"mset('m1',2)\">price yo'q</span></div>\n<pre id=\"m1o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ixtiyoriy body: <code>izoh: Model | None = None</code>.</li><li>Body yuborilmasa — <code>None</code>; yuborilsa — model qoidalari bo'yicha to'liq tekshiriladi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Body'ni ixtiyoriy qilish uchun <code>izoh: Izoh</code> dan keyin nima qo'shiladi? (<code>| ...</code>)"
+  },
+  {
+   "q": "Natija nima?<pre class=\"ex-code\"><span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI\n<span class=\"k\">from</span> fastapi.testclient <span class=\"k\">import</span> TestClient\n<span class=\"k\">from</span> pydantic <span class=\"k\">import</span> BaseModel\n<span class=\"k\">class</span> M(BaseModel):\n    x: <span class=\"t\">int</span>\napp = FastAPI()\n@app.post(<span class=\"s\">\"/m\"</span>)\n<span class=\"k\">def</span> f(m: M | <span class=\"k\">None</span> = <span class=\"k\">None</span>): <span class=\"k\">return</span> m <span class=\"k\">is</span> <span class=\"k\">None</span>\n<span class=\"t\">print</span>(TestClient(app).post(<span class=\"s\">\"/m\"</span>).json())</pre>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>izoh: Izoh | None = None</code> va body yuborilmadi — <code>izoh</code>?",
+   "options": [
+    "{}",
+    "None",
+    "Bo'sh model",
+    "422"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy body'ning yarmi yuborilsa (majburiy maydon yo'q)?",
+   "options": [
+    "200, qolganlari None",
+    "422",
+    "Body e'tiborsiz qoldiriladi",
+    "500"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy body bilan ishlashda nima qilish kerak?",
+   "options": [
+    "try/except bilan o'rash",
+    "<code>is not None</code> bilan tekshirib, keyin foydalanish",
+    "Hech narsa",
+    "Darhol <code>izoh.matn</code> ni o'qish"
+   ]
+  },
+  {
+   "q": "<code>yangi: str</code> (path'da yo'q, oddiy tur) qayerdan?",
+   "options": [
+    "Body",
+    "Header",
+    "Query",
+    "Path"
+   ]
+  },
+  {
+   "q": "Ixtiyoriy body qachon foydali?",
+   "options": [
+    "Hech qachon",
+    "Body'ni tekshirmaslik uchun",
+    "Qo'shimcha ma'lumot (izoh kabi) har doim ham kerak bo'lmaganda",
+    "GET so'rovlarida"
+   ]
+  }
+ ]
+}

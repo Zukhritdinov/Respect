@@ -1,0 +1,62 @@
+{
+ "id": "40.1",
+ "topic": 40,
+ "title": "@app.middleware: har bir so'rovning darvozaboni",
+ "html": "<p>Bog'liqliklar endpoint'ga ulanadi. Lekin ba'zi ishlar <b>har bir</b> so'rov uchun, hatto mavjud bo'lmagan yo'l (404) uchun ham kerak: so'rov vaqtini o'lchash, har so'rovga identifikator berish, log yozish. Buning uchun <b>middleware</b> bor — u so'rovni endpoint'dan oldin ushlaydi va javobni mijozga ketishdan oldin ko'radi:</p>\n<pre><span class=\"k\">import</span> time\n<span class=\"k\">import</span> uuid\n\n<span class=\"k\">from</span> fastapi <span class=\"k\">import</span> FastAPI, Request\n\napp = FastAPI()\n\n\n@app.middleware(<span class=\"s\">\"http\"</span>)\n<span class=\"k\">async</span> <span class=\"k\">def</span> vaqt_va_id(request: Request, call_next):\n    sorov_id = request.headers.get(<span class=\"s\">\"x-request-id\"</span>) <span class=\"k\">or</span> uuid.uuid4().<span class=\"t\">hex</span>[:8]\n    boshlanish = time.perf_counter()\n\n    javob = <span class=\"k\">await</span> call_next(request)\n\n    sarflandi = time.perf_counter() - boshlanish\n    javob.headers[<span class=\"s\">\"X-Request-Id\"</span>] = sorov_id\n    javob.headers[<span class=\"s\">\"X-Vaqt-Ms\"</span>] = <span class=\"s\">f\"{sarflandi * 1000:.1f}\"</span>\n    <span class=\"t\">print</span>(<span class=\"s\">f\"{request.method} {request.url.path} -&gt; {javob.status_code} [{sorov_id}]\"</span>)\n    <span class=\"k\">return</span> javob\n\n\n@app.get(<span class=\"s\">\"/kurslar\"</span>)\n<span class=\"k\">def</span> kurslar():\n    <span class=\"k\">return</span> [<span class=\"s\">\"Python\"</span>, <span class=\"s\">\"FastAPI\"</span>]</pre>\n<table class=\"lines\"><thead><tr><th>Qator</th><th>Kod</th><th>Nima qiladi</th></tr></thead><tbody><tr><td>9</td><td><code>@app.middleware(<span class=\"s\">\"http\"</span>)</code></td><td><code>@app.middleware(\"http\")</code> — funksiya har bir HTTP so'rovda chaqiriladi. U <code>async def</code> bo'lishi shart.</td></tr><tr><td>11</td><td><code>sorov_id = request.headers.get(<span class=\"s\">\"x-request-id\"</span>) <span class=\"k\">or</span> uuid.uuid4().<span class=\"t\">hex</span>[:8]</code></td><td>Mijoz o'z identifikatorini yuborgan bo'lsa, o'shani olamiz; aks holda yangisini yaratamiz. Log'larda bitta so'rovning izini topish uchun qulay.</td></tr><tr><td>14</td><td><code>javob = <span class=\"k\">await</span> call_next(request)</code></td><td><code>call_next(request)</code> — so'rovni ichkariga (keyingi middleware yoki endpoint'ga) uzatadi va tayyor javobni qaytaradi. Bu qatordan oldingi kod — so'rovgacha, keyingisi — javobdan keyin.</td></tr><tr><td>17</td><td><code>javob.headers[<span class=\"s\">\"X-Request-Id\"</span>] = sorov_id</code></td><td>Javobga o'z header'larimizni qo'shamiz. Bu endpoint'lar kodiga tegmasdan barcha javoblarga qo'llanadi.</td></tr><tr><td>19</td><td><code><span class=\"t\">print</span>(<span class=\"s\">f\"{request.method} {request.url.path} -&gt; {javob.status_code} [{sorov_id}]\"</span>)</code></td><td>Middleware 404 ni ham ko'rdi: u yo'llar tekshirilishidan <b>oldin</b> ishlaydi.</td></tr></tbody></table>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">GET /kurslar -&gt; 200 [abc123]\nGET /yoq-sahifa -&gt; 404 [def456]\n→ GET /kurslar\n  X-Request-Id: abc123\n← 200\n  x-request-id: abc123\n[\"Python\", \"FastAPI\"]\n\n→ GET /yoq-sahifa\n  X-Request-Id: def456\n← 404\n  x-request-id: def456\n{\"detail\": \"Not Found\"}</pre></details>\n<p>Vaqt (<code>X-Vaqt-Ms</code>) har ishga tushirishda boshqacha bo'lgani uchun natijada faqat <code>X-Request-Id</code> ko'rsatildi. E'tibor bering: <code>/yoq-sahifa</code> endpoint'i yo'q, lekin middleware uni ham ushladi va javobga identifikator qo'shdi.</p>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Middleware'da so'rov tanasini (<code>await request.body()</code>) o'qish va katta ishlar qilishdan saqlaning: u <b>har bir</b> so'rovda, statik fayllar va <code>/docs</code> uchun ham ishlaydi. Faqat ba'zi endpoint'larga kerak bo'lgan ishni bog'liqlikka qo'ying.</div>\n<section class=\"sims\"><h2>🧪 Sinab ko'ring</h2>\n<div data-sim=\"40.1\"><div class=\"card\"><b>🧪 Simulyator:</b> endpoint qancha ishlaydi? <input id=\"m1t\" type=\"range\" min=\"1\" max=\"500\" value=\"120\" oninput=\"mwA()\"> <b id=\"m1l\"></b> ms\n<pre id=\"m1o\" style=\"min-height:130px\"></pre></div></div>\n</section>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Middleware — har bir so'rov atrofida ishlaydigan <code>async</code> funksiya.</li><li><code>await call_next(request)</code> dan oldin — so'rovgacha, keyin — javob ustida ishlash.</li><li>404 kabi endpoint'ga yetmagan so'rovlar ham middleware'dan o'tadi.</li></ul></div>",
+ "hasInit": true,
+ "exercises": [
+  {
+   "q": "Middleware'da so'rovni ichkariga uzatib, javobni oladigan funksiya nomi (odatda)?"
+  },
+  {
+   "q": "HTTP middleware e'lon qiluvchi dekorator? (<code>@app....(\"http\")</code>)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Middleware qachon ishlaydi?",
+   "options": [
+    "Faqat xatoda",
+    "Faqat GET larda",
+    "Har bir so'rovda",
+    "Ilova yuklanganda"
+   ]
+  },
+  {
+   "q": "<code>call_next</code> dan keyingi kod?",
+   "options": [
+    "Hech qachon",
+    "So'rovdan oldin",
+    "Javob tayyor bo'lgandan keyin",
+    "Faqat 404 da"
+   ]
+  },
+  {
+   "q": "Mavjud bo'lmagan yo'lga so'rov middleware'dan o'tadimi?",
+   "options": [
+    "Yo'q",
+    "Faqat async",
+    "Faqat POST",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Middleware funksiyasi qanday bo'lishi kerak?",
+   "options": [
+    "def",
+    "lambda",
+    "klass",
+    "async def"
+   ]
+  },
+  {
+   "q": "Faqat ba'zi endpoint'larga kerak ish qayerda?",
+   "options": [
+    "Global o'zgaruvchida",
+    "Bog'liqlikda",
+    "Frontendda",
+    "Middleware'da"
+   ]
+  }
+ ]
+}
