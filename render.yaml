@@ -1,0 +1,63 @@
+# Render Blueprint: backend (Docker) + frontend (statik sayt), ikkalasi ham tekin rejada.
+# Bazalar Render'da emas — Neon'da (Render'ning tekin bazasi 30 kunda o'chadi). Yo'riqnoma: docs/serverga-chiqarish.md
+#
+# sync: false — qiymat Render panelida so'raladi va bu faylga (GitHub'ga) yozilmaydi.
+services:
+  - type: web
+    name: respect-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: prod
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true          # Render o'zi uzun tasodifiy qator yaratadi
+      - key: DATABASE_URL            # Neon: respect-app loyihasi manzili (pooler'siz)
+        sync: false
+      - key: PG_SANDBOX_DSN          # Neon: respect-maktab loyihasi, oquvchi roli (neon_setup.py chiqaradi)
+        sync: false
+      - key: FRONTEND_URL            # masalan https://respect.onrender.com
+        sync: false
+      - key: CORS_ORIGINS            # FRONTEND_URL bilan bir xil
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RESEND_API_KEY          # ixtiyoriy: bo'lmasa parol tiklash xati faqat logga yoziladi
+        sync: false
+
+  - type: web
+    name: respect
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # /api so'rovlari backendga uzatiladi — brauzer uchun bitta sayt (CORS kerak emas).
+      # Backend manzili boshqacha chiqsa (nom band bo'lsa Render qo'shimcha qo'shadi), shu qatorni to'g'rilang.
+      - type: rewrite
+        source: /api/*
+        destination: https://respect-api.onrender.com/api/*
+      # SPA: qolgan barcha yo'llar index.html ga
+      - type: rewrite
+        source: /*
+        destination: /index.html

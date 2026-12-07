@@ -36,6 +36,8 @@ npm run dev        # :5173, /api avtomatik :8000 ga yo'naltiriladi
 Testlar: `cd backend && pytest`.  Frontend tekshiruv: `npm run build` (tsc + vite).
 
 ## Serverga chiqarish (tavsiya: avval Render/Railway, keyin VPS)
+**Tekin variant (tayyor):** Render (backend + statik frontend, `render.yaml`) va Neon (ikki baza) — qadamma-qadam: [docs/serverga-chiqarish.md](docs/serverga-chiqarish.md). `DATABASE_URL` ga Neon/Render bergan `postgresql://...?sslmode=require` manzilini to'g'ridan-to'g'ri qo'yish mumkin (`app/config.py` → `db_url()` drayverga moslaydi). O'quv bazasi: `tools/postgresql_course/neon_setup.py`.
+
 1. `backend/.env.example` ni `backend/.env` qilib nusxalang va to'ldiring (`SECRET_KEY`, `ADMIN_*`, `DATABASE_URL`, `FRONTEND_URL`, `CORS_ORIGINS`).
 2. **Backend:** `backend/Dockerfile` (ishga tushishda `alembic upgrade head` o'zi bajariladi). Postgres kerak. `docker-compose.yml` — backend + Postgres.
 3. **Frontend:** `npm run build` → `dist/` ni statik hostingga (Render Static / Netlify / Nginx). Barcha yo'llarni `index.html` ga qaytaring (SPA). `/api` so'rovlarini backendga proksi qiling (Nginx `location /api`), yoki frontendni build qilishdan oldin `src/api.ts` dagi `/api` prefiksini to'liq URL qiling.

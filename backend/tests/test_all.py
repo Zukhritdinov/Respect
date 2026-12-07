@@ -301,3 +301,15 @@ async def test_postgresql_sandbox(client):
     assert (await run("x" * 5000)).status_code == 422
     s = (await client.get("/api/sql/schema")).json()["tables"]
     assert [t["name"] for t in s] == ["fanlar", "oqituvchilar", "sinflar", "oquvchilar", "baholar"]
+
+
+def test_db_url_hosting_formats():
+    """Neon/Render manzili (sslmode, channel_binding) asyncpg va psycopg2 uchun to'g'ri moslanadi."""
+    from app.config import db_url
+
+    neon = "postgresql://u:p%40x@ep-1.neon.tech/neondb?sslmode=require&channel_binding=require"
+    assert db_url(neon, "asyncpg") == "postgresql+asyncpg://u:p%40x@ep-1.neon.tech/neondb?ssl=require"
+    assert db_url(neon, "psycopg2") == "postgresql+psycopg2://u:p%40x@ep-1.neon.tech/neondb?sslmode=require&channel_binding=require"
+    assert db_url("postgres://u:p@h:5432/db", "asyncpg") == "postgresql+asyncpg://u:p@h:5432/db"
+    assert db_url("postgresql+asyncpg://r:r@db:5432/r", "psycopg2") == "postgresql+psycopg2://r:r@db:5432/r"
+    assert db_url("sqlite+aiosqlite:///./x.db", "asyncpg") == "sqlite+aiosqlite:///./x.db"

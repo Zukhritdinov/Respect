@@ -30,8 +30,45 @@ class Settings(BaseSettings):
     content_dir: Path = Path(__file__).resolve().parent.parent / "content"
 
     @property
+    def async_database_url(self) -> str:
+        """Ilova uchun (asyncpg). Neon/Render beradigan `postgresql://...?sslmode=require` ham qabul qilinadi."""
+        return db_url(self.database_url, "asyncpg")
+
+    @property
+    def sync_database_url(self) -> str:
+        """alembic uchun (psycopg2)."""
+        return db_url(self.database_url, "psycopg2")
+
+    @property
     def origins(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+def db_url(url: str, driver: str) -> str:
+    """Baza manzilini kerakli drayverga moslash.
+
+    Hosting (Neon, Render) manzilni `postgres://` yoki `postgresql://` ko'rinishida, libpq parametrlari bilan
+    (`sslmode=require&channel_binding=require`) beradi. psycopg2 (libpq) ularni tushunadi; asyncpg esa
+    `sslmode` ni bilmaydi — unga `ssl=require` kerak, `channel_binding` esa olib tashlanadi.
+    SQLite manzili o'zgarmaydi.
+    """
+    if url.startswith("sqlite"):
+        return url
+    scheme, sep, rest = url.partition("://")
+    if not sep or scheme.split("+")[0] not in ("postgres", "postgresql"):
+        return url
+    base, _, query = rest.partition("?")
+    params = [p for p in query.split("&") if p]
+    if driver == "asyncpg":
+        moslangan = []
+        for p in params:
+            key, _, val = p.partition("=")
+            if key == "sslmode":
+                moslangan.append(f"ssl={val}")
+            elif key != "channel_binding":
+                moslangan.append(p)
+        params = moslangan
+    return f"postgresql+{driver}://{base}" + ("?" + "&".join(params) if params else "")
 
 
 @lru_cache
