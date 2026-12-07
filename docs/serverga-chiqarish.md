@@ -41,7 +41,7 @@ oxirida **PG_SANDBOX_DSN** qatorini chiqaradi — uni 3-qadamda Render'ga qo'yas
 4. **Apply**. Backend birinchi marta 5–10 daqiqa yig'iladi; ishga tushishda jadvallar o'zi yaratiladi (`alembic upgrade head`).
 
 ## 4. Tekshirish
-- `https://respect-api.onrender.com/health` → `{"status":"ok"}`
+- `https://respect-api-yjoi.onrender.com/health` → `{"status":"ok"}`
 - `https://respect.onrender.com` → sayt ochiladi, kurslar ro'yxati chiqadi, admin bilan kirish ishlaydi.
 - PostgreSQL kursida «▶ Ishga tushirish» natija qaytaradi.
 
