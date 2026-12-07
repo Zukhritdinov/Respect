@@ -34,7 +34,7 @@ oxirida **PG_SANDBOX_DSN** qatorini chiqaradi — uni 3-qadamda Render'ga qo'yas
    |---|---|
    | `DATABASE_URL` | Neon `respect-app` manzili |
    | `PG_SANDBOX_DSN` | 2-qadam chiqargan qator |
-   | `FRONTEND_URL`, `CORS_ORIGINS` | `https://respect.onrender.com` (frontend manzili) |
+   | `FRONTEND_URL`, `CORS_ORIGINS` | frontend manzili (hozir `https://respect-iy7y.onrender.com`) |
    | `ADMIN_EMAIL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` | birinchi admin (kuchli parol!) |
    | `RESEND_API_KEY` | hozircha bo'sh qoldirsa bo'ladi |
    `SECRET_KEY` ni Render o'zi yaratadi.
@@ -42,7 +42,7 @@ oxirida **PG_SANDBOX_DSN** qatorini chiqaradi — uni 3-qadamda Render'ga qo'yas
 
 ## 4. Tekshirish
 - `https://respect-api-yjoi.onrender.com/health` → `{"status":"ok"}`
-- `https://respect.onrender.com` → sayt ochiladi, kurslar ro'yxati chiqadi, admin bilan kirish ishlaydi.
+- `https://respect-iy7y.onrender.com` → sayt ochiladi, kurslar ro'yxati chiqadi, admin bilan kirish ishlaydi.
 - PostgreSQL kursida «▶ Ishga tushirish» natija qaytaradi.
 
 **Nom band bo'lsa:** Render manzilga qo'shimcha qo'shadi (masalan `respect-api-x1y2.onrender.com`). Unda `render.yaml` dagi
