@@ -49,7 +49,9 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     s = get_settings()
-    app = FastAPI(title="Respect School API", version="1.0.0", lifespan=lifespan)
+    # Prod'da API hujjatlari yopiladi (butun sxema internetda ochilmasin); dev'da ochiq qoladi.
+    docs = {"docs_url": None, "redoc_url": None, "openapi_url": None} if s.env == "prod" else {}
+    app = FastAPI(title="Respect School API", version="1.0.0", lifespan=lifespan, **docs)
     app.add_middleware(
         CORSMiddleware, allow_origins=s.origins, allow_credentials=False,
         allow_methods=["*"], allow_headers=["*"],
