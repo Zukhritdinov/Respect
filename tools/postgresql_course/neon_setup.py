@@ -109,6 +109,9 @@ def main() -> None:
     soni = cur.fetchone()[0]
     cur.execute("SHOW statement_timeout")
     timeout = cur.fetchone()[0]
+    cur.execute("SELECT has_function_privilege('pg_catalog.set_config(text, text, boolean)', 'EXECUTE')")
+    if cur.fetchone()[0]:
+        ogohlantirishlar.append("set_config() o'quvchiga ochiq qoldi (superuser yo'q) — vaqtni sqlrun.py dagi umumiy soat cheklaydi")
     con.close()
     try:
         psycopg2.connect(make_dsn(sandbox_dsn, dbname=admin_baza)).close()
