@@ -471,16 +471,21 @@ async def leave(enrollment_id: int, data: LeaveIn, request: Request, session: Se
 
 
 # ---------------------------------------------------------------- o'quvchining o'zi
+async def student_groups(session, student_id: int) -> list[dict]:
+    """O'quvchining faol guruhlari (kabinet/ota-ona uchun)."""
+    rows = (await session.exec(select(Group).join(Enrollment, col(Enrollment.group_id) == Group.id)
+                               .where(Enrollment.student_id == student_id, Enrollment.status == "active"))).all()
+    out = []
+    for g in rows:
+        o = await _group_out(session, g)
+        out.append({k: o[k] for k in ("id", "name", "course", "teacher", "room", "days", "start_time", "duration_min", "start_date", "status")})
+    return out
+
+
 @router.get("/my-groups")
 async def my_groups(user: CurrentUser, session: SessionDep):
     """Saytdagi o'quvchi o'z guruhlarini kabinetida ko'radi (profil akkauntga bog'langan bo'lsa)."""
     s = (await session.exec(select(StudentProfile).where(StudentProfile.user_id == user.id))).first()
     if not s:
         return []
-    rows = (await session.exec(select(Group).join(Enrollment, col(Enrollment.group_id) == Group.id)
-                               .where(Enrollment.student_id == s.id, Enrollment.status == "active"))).all()
-    out = []
-    for g in rows:
-        o = await _group_out(session, g)
-        out.append({k: o[k] for k in ("id", "name", "course", "teacher", "room", "days", "start_time", "duration_min", "start_date", "status")})
-    return out
+    return await student_groups(session, s.id)

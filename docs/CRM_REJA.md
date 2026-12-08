@@ -94,7 +94,7 @@ Har bosqich oxirida: testlar o'tadi, saytda tekshiriladi, shu reja yangilanadi. 
 | 3 ✅ | **To'lovlar va qarzdorlik** | Oylik hisoblash, chegirma, to'lov qabul qilish, chek (PDF), storno, qarzdorlar ro'yxati, kassa hisoboti | 2–3 hafta |
 | 4 ✅ | **Arizalar** | Saytda «Ariza qoldirish» formasi (ism, telefon, kurs), arizalar ro'yxati (4 holat: yangi → bog'lanildi → o'quvchi bo'ldi / rad etdi), izohlar tarixi, arizani o'quvchiga aylantirish; bildirishnoma faqat CRM panelida. Sinov darsi alohida qilinmadi (qaror: qisqa holatlar) | 1–2 hafta |
 | 5 ✅ | **O'qituvchi maoshi** | Tushumdan foiz (FIFO taqsim: har o'quvchining to'lovi eng eski qarzdan boshlab oylarga bo'linadi), foiz tarixi, oylik hisob, to'lov belgisi (bir oyga bir marta), o'qituvchiga o'z maoshi guruhlar kesimida ko'rinadi | 1–2 hafta |
-| 6 | **Ota-ona kabineti va Telegram bot** | Ota-ona kirishi; botga ulanish; eslatmalar: to'lov kuni, qarz, darsga kelmadi, yangi baho | 2–3 hafta |
+| 6 | **Ota-ona kabineti va Telegram bot** | **6A ✅** Ota-ona kabineti (veb): menejer ota-ona akkauntini farzandga biriktiradi (`ParentLink`), ota-ona kabinetida faqat o'z farzandining davomati, bahosi, to'lovi va qarzini ko'radi. **6B** Telegram bot: botga ulanish, eslatmalar (to'lov kuni, qarz, darsga kelmadi, yangi baho) — navbatda | 2–3 hafta |
 | 7 | **Hisobotlar va ishga tushirish** | Direktor paneli (tushum, qarz, davomat, arizalar konversiyasi), zaxira nusxa, serverga chiqarish, ma'lumot importi | 1–2 hafta |
 
 Tartib sababi: to'lov va davomat guruh va o'quvchisiz ishlamaydi; arizalarni keyinroq qo'shish oson;

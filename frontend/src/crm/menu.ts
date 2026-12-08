@@ -48,4 +48,6 @@ export const ACTION_NAMES: Record<string, string> = {
   "lead.convert": "Ariza o'quvchiga aylandi",
   "salary.rate": "Maosh foizi o'zgardi",
   "salary.payout": "Maosh to'landi",
+  "parent.link": "Ota-ona biriktirildi",
+  "parent.unlink": "Ota-ona ajratildi",
 };

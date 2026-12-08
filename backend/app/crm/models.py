@@ -244,3 +244,18 @@ class SalaryPayout(SQLModel, table=True):
     note: str | None = Field(default=None, max_length=200)
     paid_by: int = Field(foreign_key="user.id")
     created_at: datetime
+
+
+# ---------------------------------------------------------------- 6-bosqich: ota-ona kabineti
+class ParentLink(SQLModel, table=True):
+    """Ota-ona (akkaunt) ↔ farzand (o'quvchi). Bir ota-onada bir nechta farzand, bir farzandda
+    bir nechta ota-ona bo'lishi mumkin. Menejer biriktiradi."""
+
+    __tablename__ = "parent_link"
+    __table_args__ = (UniqueConstraint("parent_id", "student_id", name="uq_parent_link"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    parent_id: int = Field(foreign_key="user.id", index=True)
+    student_id: int = Field(foreign_key="student_profile.id", index=True)
+    created_by: int | None = Field(default=None, foreign_key="user.id")
+    created_at: datetime
