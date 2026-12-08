@@ -3,12 +3,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../api";
 import { Msg, send, type Student } from "./ui";
+import { Donut, StatCard } from "./charts";
+
+type Stats = { active: number; archived: number; with_account: number; no_group: number; new_this_month: number };
 
 export default function CrmStudents() {
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("active");
   const { data } = useQuery({ queryKey: ["crm-students", q, status], queryFn: () => api<{ total: number; items: Student[] }>(`/crm/students?q=${encodeURIComponent(q)}&status=${status}`) });
+  const { data: stats } = useQuery({ queryKey: ["crm-students-stats"], queryFn: () => api<Stats>("/crm/students/stats") });
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ full_name: "", phone: "", parent_name: "", parent_phone: "", birth_date: "" });
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
@@ -42,6 +46,39 @@ export default function CrmStudents() {
           <button className="btn green">Profil ochish</button>
           <Msg m={msg} />
         </form>
+      )}
+      {stats && stats.active + stats.archived > 0 && (
+        <>
+          <div className="kpi-row">
+            <StatCard tone="green" label="Faol o'quvchilar" value={stats.active}
+              hint={stats.new_this_month ? `+${stats.new_this_month} shu oy` : undefined} />
+            <StatCard tone="plain" label="Akkaunt bog'langan" value={stats.with_account}
+              hint={stats.active ? `${Math.round((100 * stats.with_account) / stats.active)}%` : undefined} />
+            <StatCard tone="coral" label="Guruhsiz o'quvchilar" value={stats.no_group}
+              hint={stats.no_group ? "biriktirish kerak" : "hammasi guruhda"} />
+            <StatCard tone="yellow" label="Arxivda" value={stats.archived} />
+          </div>
+          {stats.active > 0 && (
+            <div className="chart-grid">
+              <div className="chart-card">
+                <h3>Guruhga biriktirilganlik</h3>
+                <p className="cc-sub">Faol o'quvchilar</p>
+                <Donut center={String(stats.active)} sub="faol" slices={[
+                  { label: "Guruhda", value: stats.active - stats.no_group, color: "var(--green)" },
+                  { label: "Guruhsiz", value: stats.no_group, color: "var(--coral)" },
+                ]} />
+              </div>
+              <div className="chart-card">
+                <h3>Sayt akkaunti</h3>
+                <p className="cc-sub">Faol o'quvchilar</p>
+                <Donut center={`${Math.round((100 * stats.with_account) / stats.active)}%`} sub="bog'langan" slices={[
+                  { label: "Akkaunt bor", value: stats.with_account, color: "var(--green)" },
+                  { label: "Yo'q", value: stats.active - stats.with_account, color: "var(--line-strong)" },
+                ]} />
+              </div>
+            </div>
+          )}
+        </>
       )}
       <div className="crm-filters">
         <input className="search" id="s-q" placeholder="Ism yoki telefon bo'yicha qidirish" value={q} onChange={(e) => setQ(e.target.value)} />

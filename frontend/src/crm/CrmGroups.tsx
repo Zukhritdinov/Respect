@@ -4,6 +4,21 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import type { CrmMe } from "./CrmLayout";
 import { DAYS, GROUP_STATUS, Msg, daysText, endTime, send, today, type Course, type Group, type Room, type Teacher } from "./ui";
+import { Donut, HBars, StatCard } from "./charts";
+
+// Guruhlar ro'yxatidan boshqaruv ko'rsatkichlarini hisoblaydi (menejer/direktor uchun)
+function overview(all: Group[]) {
+  const active = all.filter((g) => g.status === "active");
+  const students = all.reduce((s, g) => s + g.members, 0);
+  const cap = active.reduce((s, g) => s + g.capacity, 0);
+  const fill = cap ? Math.round((100 * active.reduce((s, g) => s + g.members, 0)) / cap) : 0;
+  const byStatus: Record<string, number> = {};
+  all.forEach((g) => { byStatus[g.status] = (byStatus[g.status] ?? 0) + 1; });
+  const byCourse: Record<string, number> = {};
+  active.forEach((g) => { byCourse[g.course.name] = (byCourse[g.course.name] ?? 0) + g.members; });
+  const courses = Object.entries(byCourse).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  return { total: all.length, active: active.length, students, fill, byStatus, courses };
+}
 
 const empty = () => ({ course_id: 0, teacher_id: 0, room_id: 0, name: "", days: [1, 3, 5], start_time: "18:00", duration_min: 90, start_date: today(), capacity: 12, status: "planned" });
 
@@ -13,6 +28,7 @@ export default function CrmGroups() {
   const qc = useQueryClient();
   const [status, setStatus] = useState("");
   const { data: groups } = useQuery({ queryKey: ["crm-groups", status], queryFn: () => api<Group[]>(`/crm/groups?status=${status}`) });
+  const { data: allGroups } = useQuery({ queryKey: ["crm-groups", ""], queryFn: () => api<Group[]>("/crm/groups?status="), enabled: canManage });
   const { data: courses } = useQuery({ queryKey: ["crm-courses"], queryFn: () => api<Course[]>("/crm/courses"), enabled: canManage });
   const { data: rooms } = useQuery({ queryKey: ["crm-rooms"], queryFn: () => api<Room[]>("/crm/rooms"), enabled: canManage });
   const { data: teachers } = useQuery({ queryKey: ["crm-teachers"], queryFn: () => api<Teacher[]>("/crm/teachers"), enabled: canManage });
@@ -69,6 +85,38 @@ export default function CrmGroups() {
         </form>
       )}
       <Msg m={msg} />
+
+      {canManage && allGroups && allGroups.length > 0 && (() => {
+        const ov = overview(allGroups);
+        const ST: [string, string, string][] = [
+          ["active", "Faol", "var(--green)"], ["planned", "Rejada", "var(--yellow)"],
+          ["finished", "Tugagan", "var(--line-strong)"], ["cancelled", "Bekor", "var(--muted)"],
+        ];
+        return (
+          <>
+            <div className="kpi-row">
+              <StatCard tone="green" label="Faol guruhlar" value={ov.active} hint={`jami ${ov.total}`} />
+              <StatCard tone="plain" label="O'quvchilar" value={ov.students} hint="barcha guruhlarda" />
+              <StatCard tone="yellow" label="To'ldirilganlik" value={`${ov.fill}%`} hint="faol guruhlar sig'imi" />
+            </div>
+            <div className="chart-grid">
+              <div className="chart-card">
+                <h3>Guruhlar holati</h3>
+                <p className="cc-sub">Jami {ov.total} guruh</p>
+                <Donut center={String(ov.total)} sub="guruh"
+                  slices={ST.map(([k, label, color]) => ({ label, value: ov.byStatus[k] ?? 0, color })).filter((s) => s.value > 0)} />
+              </div>
+              <div className="chart-card">
+                <h3>Kurslar bo'yicha o'quvchilar</h3>
+                <p className="cc-sub">Faol guruhlar</p>
+                {ov.courses.length > 0
+                  ? <HBars rows={ov.courses.map(([name, n]) => ({ label: name, value: n, color: "var(--green)" }))} />
+                  : <p className="muted">Faol guruhda o'quvchi yo'q.</p>}
+              </div>
+            </div>
+          </>
+        );
+      })()}
 
       <div className="crm-filters">
         {["", "planned", "active", "finished"].map((s) => (

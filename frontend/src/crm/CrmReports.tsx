@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../api";
 import { som, uzMonth } from "./ui";
+import { AreaChart, Donut, Gauge, HBars, StatCard, somShort } from "./charts";
 
 type Rep = {
   month: string;
@@ -10,61 +11,77 @@ type Rep = {
   leads: { counts: Record<string, number>; total: number; conversion: number | null };
 };
 
-const ATT: [string, string][] = [["present", "keldi"], ["late", "kechikdi"], ["absent", "kelmadi"], ["excused", "sababli"]];
-const LEAD: [string, string][] = [["new", "Yangi"], ["contacted", "Bog'lanildi"], ["student", "O'quvchi bo'ldi"], ["rejected", "Rad etildi"]];
+const ATT: { k: string; label: string; color: string }[] = [
+  { k: "present", label: "Keldi", color: "var(--green)" },
+  { k: "late", label: "Kechikdi", color: "var(--yellow)" },
+  { k: "absent", label: "Kelmadi", color: "var(--bad)" },
+  { k: "excused", label: "Sababli", color: "var(--muted)" },
+];
+const LEAD: { k: string; label: string; color: string }[] = [
+  { k: "new", label: "Yangi", color: "var(--yellow)" },
+  { k: "contacted", label: "Bog'lanildi", color: "var(--coral)" },
+  { k: "student", label: "O'quvchi bo'ldi", color: "var(--green)" },
+  { k: "rejected", label: "Rad etildi", color: "var(--line-strong)" },
+];
 
 export default function CrmReports() {
   const { data } = useQuery({ queryKey: ["crm-reports"], queryFn: () => api<Rep>("/crm/reports") });
   if (!data) return <p className="muted">Yuklanmoqda…</p>;
-  const max = Math.max(1, ...data.revenue_by_month.map((r) => r.amount));
+
+  const rev = data.revenue_by_month;
+  const cur = rev[rev.length - 1]?.amount ?? 0;
+  const prev = rev[rev.length - 2]?.amount ?? 0;
+  const delta = prev > 0 ? Math.round(((cur - prev) / prev) * 100) : null;
+  const revPoints = rev.map((r) => ({ label: uzMonth(r.month).slice(0, 3), value: r.amount }));
+  const att = data.attendance;
 
   return (
     <>
       <p className="crm-eyebrow">Boshqaruv</p>
       <h1>Hisobotlar <span className="muted">· {uzMonth(data.month)}</span></h1>
 
-      <h2 className="sec">Tushum</h2>
-      <dl className="crm-facts money">
-        <div><dt>Bugungi tushum</dt><dd>{som(data.finance.today)}</dd></div>
-        <div><dt>Shu oy tushumi</dt><dd>{som(data.finance.month)}</dd></div>
-        <div><dt>Jami qarz ({data.finance.debtors} o'quvchi)</dt><dd className={data.finance.debt_total ? "err" : ""}>{som(data.finance.debt_total)}</dd></div>
-      </dl>
-      <p className="muted small">So'nggi 6 oy tushumi:</p>
-      <div className="rep-bars">
-        {data.revenue_by_month.map((r) => (
-          <div key={r.month} className="rep-row">
-            <span className="muted small rep-label">{uzMonth(r.month)}</span>
-            <span className="rep-track"><i style={{ width: `${Math.round((100 * r.amount) / max)}%` }} /></span>
-            <b className="small rep-val">{som(r.amount)}</b>
-          </div>
-        ))}
+      <div className="kpi-row">
+        <StatCard tone="green" label="Shu oy tushumi" value={som(data.finance.month)}
+          delta={delta !== null ? { pct: delta } : null} spark={rev.map((r) => r.amount)} />
+        <StatCard tone="plain" label="Bugungi tushum" value={som(data.finance.today)} />
+        <StatCard tone="coral" label={`Jami qarz · ${data.finance.debtors} o'quvchi`} value={som(data.finance.debt_total)}
+          hint={data.finance.debt_total ? "to'lanmagan" : "qarzdor yo'q"} />
+        <StatCard tone="yellow" label="Shu oy davomati" value={att.percent === null ? "—" : `${att.percent}%`}
+          hint={att.total ? `${att.total} belgi` : "dars yo'q"} />
       </div>
 
-      <h2 className="sec">Davomat <span className="muted">· shu oy</span></h2>
-      {data.attendance.total === 0 ? <p className="muted">Shu oyda belgilangan dars yo'q.</p> : (
-        <dl className="crm-facts">
-          <div><dt>Umumiy davomat</dt><dd className="good">{data.attendance.percent}%</dd></div>
-          {ATT.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>{data.attendance.counts[k] ?? 0}</dd></div>)}
-        </dl>
-      )}
+      <div className="chart-grid">
+        <div className="chart-card">
+          <h3>Tushum dinamikasi</h3>
+          <p className="cc-sub">So'nggi {rev.length} oy · so'm</p>
+          <AreaChart points={revPoints} fmt={somShort} />
+        </div>
+        <div className="chart-card">
+          <h3>Davomat taqsimoti</h3>
+          <p className="cc-sub">Shu oy · {att.total} ta belgi</p>
+          {att.total === 0 ? <p className="muted">Shu oyda belgilangan dars yo'q.</p> : (
+            <Donut center={att.percent === null ? "—" : `${att.percent}%`} sub="keldi"
+              slices={ATT.map((a) => ({ label: a.label, value: att.counts[a.k] ?? 0, color: a.color }))} />
+          )}
+        </div>
+      </div>
 
-      <h2 className="sec">Arizalar konversiyasi</h2>
-      {data.leads.total === 0 ? <p className="muted">Hali ariza yo'q.</p> : (
-        <dl className="crm-facts">
-          {LEAD.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>{data.leads.counts[k] ?? 0}</dd></div>)}
-          <div><dt>Konversiya</dt><dd className="good">{data.leads.conversion === null ? "—" : `${data.leads.conversion}%`}</dd></div>
-        </dl>
-      )}
-      <p className="muted small">Konversiya = o'quvchi bo'lganlar ÷ bog'lanilgan arizalar (yangilardan tashqari).</p>
-
-      <style>{`
-        .rep-bars { margin: 8px 0 4px; }
-        .rep-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 10px; align-items: center; margin: 5px 0; }
-        .rep-track { background: var(--bg-soft, #eef0f2); border-radius: 6px; height: 18px; overflow: hidden; }
-        .rep-track > i { display: block; height: 100%; background: var(--green, #16a34a); border-radius: 6px; min-width: 2px; }
-        .rep-val { white-space: nowrap; }
-        @media (max-width: 520px) { .rep-row { grid-template-columns: 84px 1fr; } .rep-val { grid-column: 2; text-align: right; } }
-      `}</style>
+      <div className="chart-grid">
+        <div className="chart-card">
+          <h3>Arizalar konversiyasi</h3>
+          <p className="cc-sub">Qaysi bosqichda nechta ariza</p>
+          {data.leads.total === 0 ? <p className="muted">Hali ariza yo'q.</p> : (
+            <HBars rows={LEAD.map((l) => ({ label: l.label, value: data.leads.counts[l.k] ?? 0, color: l.color }))} />
+          )}
+        </div>
+        <div className="chart-card" style={{ display: "flex", gap: "18px", alignItems: "center", flexWrap: "wrap" }}>
+          <Gauge pct={data.leads.conversion ?? 0} label="Konversiya" />
+          <p className="muted small" style={{ flex: "1 1 160px", margin: 0 }}>
+            Konversiya = o'quvchi bo'lganlar ÷ bog'lanilgan arizalar (yangilardan tashqari).
+            {data.leads.conversion === null && " Hozircha hisoblab bo'lmaydi."}
+          </p>
+        </div>
+      </div>
     </>
   );
 }

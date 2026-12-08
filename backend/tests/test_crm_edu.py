@@ -67,6 +67,24 @@ async def test_kurs_xona_guruh(client):
     assert courses[0]["groups"] == 2
 
 
+async def test_oquvchilar_statistikasi(client):
+    h, tid, ht, sardor_id, hs = await _setup(client)
+    cid = (await client.post("/api/crm/courses", headers=h, json={"name": "Python", "monthly_price": 500000})).json()["id"]
+    gid = (await client.post("/api/crm/groups", headers=h, json=_group(cid, tid, capacity=5))).json()["id"]
+    s1 = await client.post("/api/crm/students", headers=h, json={"full_name": "Sardor Karimov", "user_id": sardor_id})
+    await client.post("/api/crm/students", headers=h, json={"full_name": "Malika Aliyeva"})   # akkauntsiz, guruhsiz
+    await client.post("/api/crm/students", headers=h, json={"full_name": "Jasur Nazarov"})     # akkauntsiz, guruhsiz
+    await client.post(f"/api/crm/groups/{gid}/members", headers=h, json={"student_id": s1.json()["id"], "start_date": "2026-12-01"})
+
+    st = (await client.get("/api/crm/students/stats", headers=h)).json()
+    assert st["active"] == 3 and st["archived"] == 0
+    assert st["with_account"] == 1           # faqat sardor
+    assert st["no_group"] == 2               # Malika va Jasur guruhsiz
+    assert st["new_this_month"] == 3         # hammasi hozir yaratildi
+    # o'qituvchi statistikani ko'ra olmaydi
+    assert (await client.get("/api/crm/students/stats", headers=ht)).status_code == 403
+
+
 async def test_oquvchi_va_yozilish(client):
     h, tid, ht, sardor_id, hs = await _setup(client)
     cid = (await client.post("/api/crm/courses", headers=h, json={"name": "Python", "monthly_price": 500000})).json()["id"]

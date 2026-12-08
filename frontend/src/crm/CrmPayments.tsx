@@ -5,6 +5,10 @@ import { api } from "../api";
 import type { CrmMe } from "./CrmLayout";
 import { BalanceBadge, METHODS, PaymentsList, type Balance, type Pay } from "./finance";
 import { Msg, send, som, today, type Student } from "./ui";
+import { Donut, StatCard, somShort } from "./charts";
+
+// To'lov usullari uchun kategorik palitra (validator: yashil/ko'k/coral/binafsha — hammasi PASS)
+const MC: Record<string, string> = { cash: "var(--green)", card: "#2563A8", click: "var(--coral)", payme: "#7C3AED" };
 
 type Kassa = { from: string; to: string; items: Pay[]; total: number; by_method: Record<string, number>; count: number };
 
@@ -102,10 +106,19 @@ export default function CrmPayments() {
             <label htmlFor="k-to" className="inline">gacha <input id="k-to" type="date" value={to} min={from} max={today()} onChange={(e) => setTo(e.target.value)} /></label>
           </div>
           {kassa && (
-            <dl className="crm-facts">
-              <div><dt>Jami ({kassa.count} ta)</dt><dd>{som(kassa.total)}</dd></div>
-              {METHODS.map(([k, t]) => <div key={k}><dt>{t}</dt><dd>{som(kassa.by_method[k] ?? 0)}</dd></div>)}
-            </dl>
+            <>
+              <div className="kpi-row">
+                <StatCard tone="green" label={`Jami · ${kassa.count} ta to'lov`} value={som(kassa.total)} />
+              </div>
+              {kassa.total > 0 ? (
+                <div className="chart-card" style={{ marginTop: "12px" }}>
+                  <h3>To'lov usullari</h3>
+                  <p className="cc-sub">Tanlangan davr</p>
+                  <Donut center={somShort(kassa.total)} sub="jami" fmt={somShort}
+                    slices={METHODS.map(([k, t]) => ({ label: t, value: kassa.by_method[k] ?? 0, color: MC[k] })).filter((s) => s.value > 0)} />
+                </div>
+              ) : <p className="muted">Bu davrda to'lov qabul qilinmagan.</p>}
+            </>
           )}
         </div>
       </div>
