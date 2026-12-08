@@ -366,6 +366,20 @@ async def students(session: SessionDep, _: StudentsManage, q: str = Query("", ma
     return {"total": total, "items": items}
 
 
+@router.get("/students/stats")
+async def students_stats(session: SessionDep, _: StudentsManage):
+    async def n(*where):
+        return (await session.exec(select(func.count()).select_from(StudentProfile).where(*where))).one()
+    active = await n(StudentProfile.status == "active")
+    archived = await n(StudentProfile.status == "archived")
+    with_account = await n(StudentProfile.status == "active", col(StudentProfile.user_id).is_not(None))
+    enrolled = select(Enrollment.student_id).where(Enrollment.status == "active").distinct()
+    no_group = await n(StudentProfile.status == "active", col(StudentProfile.id).not_in(enrolled))
+    month_start = now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    new_this_month = await n(StudentProfile.status == "active", StudentProfile.created_at >= month_start)
+    return {"active": active, "archived": archived, "with_account": with_account, "no_group": no_group, "new_this_month": new_this_month}
+
+
 @router.post("/students", status_code=201)
 async def create_student(data: StudentIn, request: Request, session: SessionDep, actor: StudentsManage):
     await _check_link(session, data.user_id)

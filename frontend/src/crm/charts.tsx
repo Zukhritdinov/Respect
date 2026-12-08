@@ -104,8 +104,8 @@ export function AreaChart({ points, fmt = String, color = "var(--green)", height
 }
 
 /* ---------- donut (ulushlar) ---------- */
-export function Donut({ slices, center, sub }: {
-  slices: { label: string; value: number; color: string }[]; center?: string; sub?: string;
+export function Donut({ slices, center, sub, fmt = String }: {
+  slices: { label: string; value: number; color: string }[]; center?: string; sub?: string; fmt?: (n: number) => string;
 }) {
   const [hi, setHi] = useState<number | null>(null);
   const total = slices.reduce((s, x) => s + x.value, 0);
@@ -137,7 +137,7 @@ export function Donut({ slices, center, sub }: {
           <li key={i} className={hi === i ? "on" : ""} onPointerEnter={() => setHi(i)} onPointerLeave={() => setHi(null)}>
             <i style={{ background: s.color }} />
             <span>{s.label}</span>
-            <b>{s.value}{total > 0 && <small> · {Math.round((s.value / total) * 100)}%</small>}</b>
+            <b>{fmt(s.value)}{total > 0 && <small> · {Math.round((s.value / total) * 100)}%</small>}</b>
           </li>
         ))}
       </ul>
