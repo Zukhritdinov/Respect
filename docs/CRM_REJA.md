@@ -1,6 +1,6 @@
 # Respect School CRM — reja
 
-> Holat: **0–5-bosqichlar tayyor** (5-bosqich 2026-12-08), navbatda 6-bosqich (ota-ona kabineti va Telegram bot). Jarayon xaritasi: `docs/arxitektura.html` → https://claude.ai/artifact/KTZfy27eyGNi5axRiYKt8d
+> Holat: **0–5, 6A va 7 (hisobotlar) tayyor** (2026-12-09). Qoldi: 6B (Telegram bot — keyinga qoldirildi) va 7-ning qolgani (zaxira nusxa, ma'lumot importi). Jarayon xaritasi: `docs/arxitektura.html` → https://claude.ai/artifact/KTZfy27eyGNi5axRiYKt8d
 > Belgilar: ✅ qaror qabul qilingan · ❓ ochiq savol · ⚠️ xavf yoki taxmin.
 
 ## 1. Maqsad
@@ -95,7 +95,7 @@ Har bosqich oxirida: testlar o'tadi, saytda tekshiriladi, shu reja yangilanadi. 
 | 4 ✅ | **Arizalar** | Saytda «Ariza qoldirish» formasi (ism, telefon, kurs), arizalar ro'yxati (4 holat: yangi → bog'lanildi → o'quvchi bo'ldi / rad etdi), izohlar tarixi, arizani o'quvchiga aylantirish; bildirishnoma faqat CRM panelida. Sinov darsi alohida qilinmadi (qaror: qisqa holatlar) | 1–2 hafta |
 | 5 ✅ | **O'qituvchi maoshi** | Tushumdan foiz (FIFO taqsim: har o'quvchining to'lovi eng eski qarzdan boshlab oylarga bo'linadi), foiz tarixi, oylik hisob, to'lov belgisi (bir oyga bir marta), o'qituvchiga o'z maoshi guruhlar kesimida ko'rinadi | 1–2 hafta |
 | 6 | **Ota-ona kabineti va Telegram bot** | **6A ✅** Ota-ona kabineti (veb): menejer ota-ona akkauntini farzandga biriktiradi (`ParentLink`), ota-ona kabinetida faqat o'z farzandining davomati, bahosi, to'lovi va qarzini ko'radi. **6B** Telegram bot: botga ulanish, eslatmalar (to'lov kuni, qarz, darsga kelmadi, yangi baho) — navbatda | 2–3 hafta |
-| 7 | **Hisobotlar va ishga tushirish** | Direktor paneli (tushum, qarz, davomat, arizalar konversiyasi), zaxira nusxa, serverga chiqarish, ma'lumot importi | 1–2 hafta |
+| 7 | **Hisobotlar va ishga tushirish** | **✅** Direktor hisobotlari (`/crm/hisobotlar`): so'nggi 6 oy tushumi, qarz, shu oy davomati, arizalar konversiyasi. **✅** Serverga chiqarish (Render + Neon). Qoldi: zaxira nusxa, ma'lumot importi | 1–2 hafta |
 
 Tartib sababi: to'lov va davomat guruh va o'quvchisiz ishlamaydi; arizalarni keyinroq qo'shish oson;
 bot hamma ma'lumot tayyor bo'lgandagina foydali.
