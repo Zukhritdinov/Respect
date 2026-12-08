@@ -16,6 +16,7 @@ from app.crm import edu as crm_edu
 from app.crm import finance as crm_fin
 from app.crm import leads as crm_leads
 from app.crm import router as crm
+from app.crm import salary as crm_salary
 from app.routers import admin, auth, courses, progress, quiz, sql
 from app.security import now, password_hash
 
@@ -56,7 +57,7 @@ def create_app() -> FastAPI:
         CORSMiddleware, allow_origins=s.origins, allow_credentials=False,
         allow_methods=["*"], allow_headers=["*"],
     )
-    for r in (auth, courses, quiz, progress, admin, sql, crm, crm_edu, crm_att, crm_fin, crm_leads):
+    for r in (auth, courses, quiz, progress, admin, sql, crm, crm_edu, crm_att, crm_fin, crm_leads, crm_salary):
         app.include_router(r.router)
 
     @app.get("/health", tags=["Tizim"])

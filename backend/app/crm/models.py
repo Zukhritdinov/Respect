@@ -213,3 +213,34 @@ class LeadNote(SQLModel, table=True):
     author_id: int | None = Field(default=None, foreign_key="user.id")  # None — tizim (masalan, qayta ariza)
     text: str = Field(max_length=500)
     created_at: datetime
+
+
+# ---------------------------------------------------------------- 5-bosqich: o'qituvchi maoshi
+class SalaryRate(SQLModel, table=True):
+    """O'qituvchining maosh foizi (tushumdan). Tarix bilan: foiz o'zgarsa yangi qator qo'shiladi,
+    eski oylar o'sha paytdagi foiz bilan hisoblanadi (o'zgarmaydi)."""
+
+    __tablename__ = "salary_rate"
+
+    id: int | None = Field(default=None, primary_key=True)
+    teacher_id: int = Field(foreign_key="user.id", index=True)
+    percent: int = Field(ge=0, le=100)          # tushumdan %
+    effective_from: date                        # shu sanadan boshlab amal qiladi
+    created_by: int | None = Field(default=None, foreign_key="user.id")
+    created_at: datetime
+
+
+class SalaryPayout(SQLModel, table=True):
+    """O'qituvchiga maosh berilgani (oylik). O'chirilmaydi (audit). Bir o'qituvchiga bir oyga — bitta yozuv."""
+
+    __tablename__ = "salary_payout"
+    __table_args__ = (UniqueConstraint("teacher_id", "month", name="uq_salary_payout_month"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    teacher_id: int = Field(foreign_key="user.id", index=True)
+    month: str = Field(max_length=7)            # "YYYY-MM"
+    amount: int = Field(sa_column=Column(BigInteger, nullable=False))  # so'm
+    paid_at: date
+    note: str | None = Field(default=None, max_length=200)
+    paid_by: int = Field(foreign_key="user.id")
+    created_at: datetime

@@ -13,6 +13,8 @@ def test_huquqlar_matritsasi_rejaga_mos():
         "payments.accept": {"admin", "manager"},
         "payments.storno": {"admin"},
         "salary.view_all": {"admin"},
+        "salary.view_own": {"admin", "teacher"},
+        "salary.pay": {"admin"},
         "roles.manage": {"admin"},
         "audit.view": {"admin"},
     }
