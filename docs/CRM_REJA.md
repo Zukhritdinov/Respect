@@ -1,6 +1,6 @@
 # Respect School CRM — reja
 
-> Holat: **0–4-bosqichlar tayyor** (4-bosqich 2026-12-07), navbatda 5-bosqich (o'qituvchi maoshi). Jarayon xaritasi: `docs/arxitektura.html` → https://claude.ai/artifact/KTZfy27eyGNi5axRiYKt8d
+> Holat: **0–5-bosqichlar tayyor** (5-bosqich 2026-12-08), navbatda 6-bosqich (ota-ona kabineti va Telegram bot). Jarayon xaritasi: `docs/arxitektura.html` → https://claude.ai/artifact/KTZfy27eyGNi5axRiYKt8d
 > Belgilar: ✅ qaror qabul qilingan · ❓ ochiq savol · ⚠️ xavf yoki taxmin.
 
 ## 1. Maqsad
@@ -93,8 +93,8 @@ Har bosqich oxirida: testlar o'tadi, saytda tekshiriladi, shu reja yangilanadi. 
 | 2 ✅ | **Davomat va o'qituvchi kabineti** | Jadvaldan darslar avtomatik; davomat va baho; o'qituvchi o'z guruhi o'quvchilarining onlayn o'zlashtirishini ko'radi | 2 hafta |
 | 3 ✅ | **To'lovlar va qarzdorlik** | Oylik hisoblash, chegirma, to'lov qabul qilish, chek (PDF), storno, qarzdorlar ro'yxati, kassa hisoboti | 2–3 hafta |
 | 4 ✅ | **Arizalar** | Saytda «Ariza qoldirish» formasi (ism, telefon, kurs), arizalar ro'yxati (4 holat: yangi → bog'lanildi → o'quvchi bo'ldi / rad etdi), izohlar tarixi, arizani o'quvchiga aylantirish; bildirishnoma faqat CRM panelida. Sinov darsi alohida qilinmadi (qaror: qisqa holatlar) | 1–2 hafta |
-| 5 | **O'qituvchi maoshi** | Maosh qoidalari, oylik hisob, to'lov belgisi, o'qituvchiga ko'rinishi | 1–2 hafta |
-| 6 | **Ota-ona kabineti va Telegram bot** | Ota-ona kirishi; botga ulanish; eslatmalar: to'lov kuni, qarz, darsga kelmadi, yangi baho | 2–3 hafta |
+| 5 ✅ | **O'qituvchi maoshi** | Tushumdan foiz (FIFO taqsim: har o'quvchining to'lovi eng eski qarzdan boshlab oylarga bo'linadi), foiz tarixi, oylik hisob, to'lov belgisi (bir oyga bir marta), o'qituvchiga o'z maoshi guruhlar kesimida ko'rinadi | 1–2 hafta |
+| 6 | **Ota-ona kabineti va Telegram bot** | **6A ✅** Ota-ona kabineti (veb): menejer ota-ona akkauntini farzandga biriktiradi (`ParentLink`), ota-ona kabinetida faqat o'z farzandining davomati, bahosi, to'lovi va qarzini ko'radi. **6B** Telegram bot: botga ulanish, eslatmalar (to'lov kuni, qarz, darsga kelmadi, yangi baho) — navbatda | 2–3 hafta |
 | 7 | **Hisobotlar va ishga tushirish** | Direktor paneli (tushum, qarz, davomat, arizalar konversiyasi), zaxira nusxa, serverga chiqarish, ma'lumot importi | 1–2 hafta |
 
 Tartib sababi: to'lov va davomat guruh va o'quvchisiz ishlamaydi; arizalarni keyinroq qo'shish oson;
@@ -113,7 +113,7 @@ bot hamma ma'lumot tayyor bo'lgandagina foydali.
 1. ✅ Filial: hozir bitta, keyin bo'lishi mumkin — `branch` jadvali qo'shildi.
 2. ✅ Oylik to'lov davomatga qarab: (narx − chegirma) × qatnashgan darslar ÷ oyning darslari. «Sababli» uchun ham to'lanmaydi; bekor qilingan darslar maxrajga kirmaydi (2026-11-28 tasdiqlangan).
 3. ✅ Chegirma — belgilangan summa (so'm/oy).
-4. O'qituvchi maoshi formulasi: belgilangan, tushumdan foiz, o'quvchi yoki dars boshiga?
+4. ✅ O'qituvchi maoshi — tushumdan foiz: guruhiga haqiqatan to'langan puldan foiz (hisoblangan qarzdan emas). To'lov o'quvchiga bog'langani uchun FIFO bilan oylarga taqsimlanadi; foiz tarix bilan saqlanadi, eski oylar o'zgarmaydi (2026-12-08 tasdiqlangan).
 5. ✅ O'quvchi saytda o'zi ro'yxatdan o'tadi, menejer CRM'da akkauntini bog'laydi. Ota-ona — 6-bosqichda.
 6. ✅ Onlayn kurslar hammaga ochiq qoladi.
 7. Hozir ma'lumotlar qayerda (Excel, daftar, boshqa CRM)? Import kerakmi?

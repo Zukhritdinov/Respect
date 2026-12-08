@@ -23,6 +23,55 @@ function DiscountEdit({ eid, value, onSaved }: { eid: number; value: number; onS
   );
 }
 
+type Acc = { id: number; username: string; email: string };
+
+// Menejer: ota-ona akkauntini farzandga biriktiradi/ajratadi. Ota-ona kabinetida farzandining ma'lumotini ko'radi.
+function ParentsBox({ studentId }: { studentId: string }) {
+  const qc = useQueryClient();
+  const { data: parents } = useQuery({ queryKey: ["crm-parents", studentId], queryFn: () => api<Acc[]>(`/crm/students/${studentId}/parents`) });
+  const [q, setQ] = useState("");
+  const [m, setM] = useState<{ ok: boolean; t: string } | null>(null);
+  const { data: users } = useQuery({ queryKey: ["crm-parent-pick", q], enabled: q.length >= 2, queryFn: () => api<Acc[]>(`/crm/site-users?q=${encodeURIComponent(q)}`) });
+  const refresh = () => qc.invalidateQueries({ queryKey: ["crm-parents", studentId] });
+  const linkedIds = new Set(parents?.map((p) => p.id));
+
+  async function link(login: string, name: string) {
+    try { await send(`/crm/students/${studentId}/parents`, "POST", { login }); setM({ ok: true, t: `${name} biriktirildi` }); setQ(""); refresh(); }
+    catch (err) { setM({ ok: false, t: (err as Error).message }); }
+  }
+  async function unlink(pid: number, name: string) {
+    if (!window.confirm(`${name}ni farzanddan ajratamizmi?`)) return;
+    try { await api(`/crm/students/${studentId}/parents/${pid}`, { method: "DELETE" }); setM({ ok: true, t: `${name} ajratildi` }); refresh(); }
+    catch (err) { setM({ ok: false, t: (err as Error).message }); }
+  }
+
+  return (
+    <div className="crm-form">
+      <h3>Ota-onalar</h3>
+      {parents && parents.length > 0 ? (
+        <ul className="crm-pick">
+          {parents.map((p) => (
+            <li key={p.id}><span><b>{p.username}</b> <span className="muted small">{p.email}</span></span>
+              <button className="btn ghost small" onClick={() => unlink(p.id, p.username)}>Ajratish</button></li>
+          ))}
+        </ul>
+      ) : <p className="muted small">Hali ota-ona biriktirilmagan.</p>}
+      <p className="muted small">Ota-ona saytda ro'yxatdan o'tgan bo'lsa, akkauntini topib biriktiring. U kabinetida farzandining davomati, bahosi va qarzini ko'radi.</p>
+      <label htmlFor="sd-par">Login yoki email<input id="sd-par" value={q} onChange={(e) => setQ(e.target.value)} placeholder="kamida 2 harf" /></label>
+      {q.length >= 2 && (
+        <ul className="crm-pick">
+          {users?.filter((u) => !linkedIds.has(u.id)).map((u) => (
+            <li key={u.id}><span><b>{u.username}</b> <span className="muted small">{u.email}</span></span>
+              <button className="btn green small" onClick={() => link(u.username, u.username)}>Biriktirish</button></li>
+          ))}
+          {users?.filter((u) => !linkedIds.has(u.id)).length === 0 && <li className="muted">Bunday akkaunt topilmadi.</li>}
+        </ul>
+      )}
+      <Msg m={m} />
+    </div>
+  );
+}
+
 type Form = { full_name: string; phone: string; birth_date: string; parent_name: string; parent_phone: string; note: string; status: string };
 const toForm = (s: Student): Form => ({ full_name: s.full_name, phone: s.phone ?? "", birth_date: s.birth_date ?? "", parent_name: s.parent_name ?? "", parent_phone: s.parent_phone ?? "", note: s.note ?? "", status: s.status });
 
@@ -31,6 +80,7 @@ export default function CrmStudentDetail() {
   const qc = useQueryClient();
   const me = useOutletContext<CrmMe>();
   const canPay = me.permissions.includes("payments.accept");
+  const canManage = me.permissions.includes("students.manage");
   const seeMoney = canPay || me.permissions.includes("debts.view");
   const { data: s, error } = useQuery({ queryKey: ["crm-student", id], queryFn: () => api<Student>(`/crm/students/${id}`) });
   const { data: bal } = useQuery({ queryKey: ["crm-balance", Number(id)], enabled: seeMoney, queryFn: () => api<Balance>(`/crm/students/${id}/balance`) });
@@ -92,6 +142,7 @@ export default function CrmStudentDetail() {
               </>
             )}
           </div>
+          {canManage && <ParentsBox studentId={id!} />}
           <h2 className="sec">Guruhlari</h2>
           <ul className="crm-later">
             {s.enrollments?.map((e) => (

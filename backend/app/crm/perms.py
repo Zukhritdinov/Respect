@@ -36,6 +36,7 @@ PERMS: dict[str, frozenset[str]] = {
     "debts.view": frozenset({"admin", "manager"}),
     "salary.view_all": frozenset({"admin"}),
     "salary.view_own": frozenset({"admin", "teacher"}),
+    "salary.pay": frozenset({"admin"}),
     "reports.view": frozenset({"admin"}),
     "roles.manage": frozenset({"admin"}),
     "audit.view": frozenset({"admin"}),

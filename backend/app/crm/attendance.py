@@ -256,18 +256,14 @@ async def online(group_id: int, session: SessionDep, actor: Annotated[Actor, Dep
     return {"slugs": slugs, "students": out}
 
 
-@router.get("/my-attendance")
-async def my_attendance(user: CurrentUser, session: SessionDep):
-    """O'quvchining o'z davomati va baholari (kabinet uchun)."""
-    s = (await session.exec(select(StudentProfile).where(StudentProfile.user_id == user.id))).first()
-    if not s:
-        return []
+async def attendance_summary(session, student_id: int) -> list[dict]:
+    """O'quvchining guruhlar kesimida davomati va baholari (kabinet/ota-ona uchun)."""
     out = []
     enrollments = (await session.exec(select(Enrollment, Group).join(Group, col(Group.id) == Enrollment.group_id)
-                                      .where(Enrollment.student_id == s.id, Enrollment.status == "active"))).all()
+                                      .where(Enrollment.student_id == student_id, Enrollment.status == "active"))).all()
     for e, g in enrollments:
         rows = (await session.exec(select(Attendance, LessonSession).join(LessonSession, col(LessonSession.id) == Attendance.session_id)
-                                   .where(Attendance.student_id == s.id, LessonSession.group_id == g.id)
+                                   .where(Attendance.student_id == student_id, LessonSession.group_id == g.id)
                                    .order_by(col(LessonSession.date).desc()))).all()
         cnt = dict.fromkeys(STATUSES, 0)
         grades = []
@@ -281,3 +277,12 @@ async def my_attendance(user: CurrentUser, session: SessionDep):
                     "avg_grade": round(sum(grades) / len(grades), 1) if grades else None,
                     "recent": [{"date": ls.date.isoformat(), "status": a.status, "grade": a.grade, "topic": ls.topic} for a, ls in rows[:8]]})
     return out
+
+
+@router.get("/my-attendance")
+async def my_attendance(user: CurrentUser, session: SessionDep):
+    """O'quvchining o'z davomati va baholari (kabinet uchun)."""
+    s = (await session.exec(select(StudentProfile).where(StudentProfile.user_id == user.id))).first()
+    if not s:
+        return []
+    return await attendance_summary(session, s.id)

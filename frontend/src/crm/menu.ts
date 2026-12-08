@@ -1,7 +1,7 @@
 // CRM menyusi: har bo'lim qaysi huquq bilan ko'rinadi va qaysi bosqichda ochiladi (docs/CRM_REJA.md).
 // Huquqni server ham tekshiradi — bu yerda faqat menyuni rolga moslash.
 // Tugagan bosqich: shu bosqichgacha bo'lgan bo'limlar ochiq, keyingilari "N-bosqich" bilan yopiq turadi.
-export const DONE_PHASE = 4;
+export const DONE_PHASE = 5;
 
 export type MenuItem = { to: string; label: string; perm: string; phase: number; group: string };
 
@@ -46,4 +46,8 @@ export const ACTION_NAMES: Record<string, string> = {
   "lead.create": "Ariza tushdi",
   "lead.update": "Ariza o'zgardi",
   "lead.convert": "Ariza o'quvchiga aylandi",
+  "salary.rate": "Maosh foizi o'zgardi",
+  "salary.payout": "Maosh to'landi",
+  "parent.link": "Ota-ona biriktirildi",
+  "parent.unlink": "Ota-ona ajratildi",
 };
