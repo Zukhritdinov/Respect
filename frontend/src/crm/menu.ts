@@ -1,7 +1,7 @@
 // CRM menyusi: har bo'lim qaysi huquq bilan ko'rinadi va qaysi bosqichda ochiladi (docs/CRM_REJA.md).
 // Huquqni server ham tekshiradi — bu yerda faqat menyuni rolga moslash.
 // Tugagan bosqich: shu bosqichgacha bo'lgan bo'limlar ochiq, keyingilari "N-bosqich" bilan yopiq turadi.
-export const DONE_PHASE = 5;
+export const DONE_PHASE = 7;
 
 export type MenuItem = { to: string; label: string; perm: string; phase: number; group: string };
 
