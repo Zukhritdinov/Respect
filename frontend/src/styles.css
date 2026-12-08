@@ -429,3 +429,54 @@ code,pre,kbd,samp,textarea,.sqlres,.jscourse code,.jscourse pre,.jscourse textar
 .lesson .callout-warn{border-color:#d97706;background:#fffbeb}.lesson .callout-check{border-color:#7c3aed;background:#f5f3ff}
 .lesson .callout-error{border-color:#dc2626;background:#fef2f2}
 .lesson .table-wrap{overflow-x:auto}
+
+/* CRM: diagrammalar va KPI kartalar (crm/charts.tsx) */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.stat{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.stat:hover{box-shadow:0 1px 2px #22160c0f,0 6px 18px #22160c12;border-color:var(--line-strong)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--line-strong)}
+.stat.tone-green::before{background:var(--green)}.stat.tone-coral::before{background:var(--coral)}
+.stat.tone-yellow::before{background:var(--yellow)}
+.stat-label{display:block;font:600 .74rem/1.2 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat-value{display:block;font:700 1.9rem/1.15 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;margin:.2em 0 .1em;overflow-wrap:anywhere}
+.stat.tone-green .stat-value{color:var(--green-d)}.stat.tone-coral .stat-value{color:#9A3412}
+.stat-foot{display:flex;align-items:center;gap:8px;min-height:22px}
+.stat-delta{font:700 .78rem/1 var(--body);padding:3px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.stat-delta.up{background:var(--green-l);color:var(--green)}.stat-delta.down{background:var(--bad-l);color:var(--bad)}
+.stat-hint{font-size:.8rem;color:var(--muted)}
+.stat .spark{margin-left:auto}
+
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:12px 0 20px;align-items:start}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.chart-card h3{margin:0 0 2px;font-size:1.02rem}
+.chart-card .cc-sub{margin:0 0 10px;color:var(--muted);font-size:.85rem}
+.chartbox{position:relative}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-svg .grid{stroke:var(--line);stroke-width:1}
+.chart-svg .axis-y{fill:var(--muted);font:500 10px var(--body);text-anchor:end}
+.chart-svg .axis-x{fill:var(--muted);font:500 10px var(--body)}
+.chart-svg .crosshair{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 3}
+.chart-tip{position:absolute;top:-2px;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:8px;padding:5px 9px;font-size:.8rem;line-height:1.3;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #0003;z-index:2}
+.chart-tip b{display:block;font-weight:600}.chart-tip span{font-variant-numeric:tabular-nums}
+
+.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut,.gauge{flex:0 0 auto;width:140px}
+.donut svg,.gauge svg{width:140px;height:140px;transform:rotate(0)}
+.donut-track{fill:none;stroke:var(--soft);stroke-width:4}
+.donut-center{text-anchor:middle;font:700 7px var(--display);fill:var(--ink);font-variant-numeric:tabular-nums}
+.donut-sub{text-anchor:middle;font:500 2.6px var(--body);fill:var(--muted)}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:4px;width:auto}
+.chart-legend{list-style:none;padding:0;margin:0;display:grid;gap:6px;flex:1 1 180px}
+.chart-legend li{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;cursor:default}
+.chart-legend li.on{background:var(--soft)}
+.chart-legend li i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+.chart-legend li span{flex:1;font-size:.9rem}
+.chart-legend li b{font-variant-numeric:tabular-nums}.chart-legend li small{color:var(--muted);font-weight:500}
+
+.hbars{display:grid;gap:9px;margin:4px 0}
+.hbar-row{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:center}
+.hbar-label{font-size:.9rem;color:var(--ink)}
+.hbar-track{background:var(--soft);border-radius:6px;height:20px;overflow:hidden}
+.hbar-track>i{display:block;height:100%;border-radius:6px;min-width:3px;transition:width .5s}
+.hbar-val{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.hbar-row{grid-template-columns:92px 1fr auto}}
