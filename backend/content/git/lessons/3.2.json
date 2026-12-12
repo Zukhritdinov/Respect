@@ -1,0 +1,83 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Branch yaratish va almashish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Yangi branch yaratish, branchlar orasida almashish va branchda commit qilishni amalda bilish.</p>\n<div class=\"theory\"><p>13-darsda branch g'oyasini tushundik. Endi amalga o'tamiz: branch yaratamiz, unga o'tamiz va unda ishlaymiz.</p>\n<h2>Branch yaratish: git branch</h2>\n<p>Yangi branch yaratish uchun:</p>\n<pre>git branch yangi-imkoniyat</pre>\n<p>Bu <code>yangi-imkoniyat</code> degan branch yaratadi. Lekin diqqat: bu sizni o'sha branchga <strong>o'tkazmaydi</strong> — siz hali eski branchда (masalan, <code>main</code>) turasiz. Yangi branch shunchaki yaratildi, xolos.</p>\n<p><strong>Mavjud branchlar ro'yxatini ko'rish:</strong></p>\n<pre>git branch</pre>\n<p>Natijada branchlar ro'yxati chiqadi, joriy branch oldiда <code>*</code> belgisi bilan:</p>\n<pre>* main\n  yangi-imkoniyat</pre>\n<p>Bu yerda <code>*</code> <code>main</code> oldida turibdi — demak hozir <code>main</code> branchдasiz.</p>\n<h2>Branchga o'tish: git switch</h2>\n<p>Yaratilgan branchga o'tish uchun <strong><code>git switch</code></strong> ishlatiladi:</p>\n<pre>git switch yangi-imkoniyat</pre>\n<p>Endi siz <code>yangi-imkoniyat</code> branchidasiz. <code>git branch</code> yozsangiz, <code>*</code> endi uning oldida turadi.</p>\n<p><strong>Yaratish va o'tishni birga qilish.</strong> Ko'pincha branch yaratib, darhol unga o'tmoqchi bo'lasiz. Buni bitta buyruq bilan qilish mumkin — <code>-c</code> (create) qo'shiladi:</p>\n<pre>git switch -c yangi-imkoniyat</pre>\n<p>Bu <code>yangi-imkoniyat</code> ni yaratadi <strong>va</strong> darhol unga o'tadi. Amalда eng ko'p shu ishlatiladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">checkout ni ham uchratasiz</div><p>Eski darsliklar va loyihalarда branchga o'tish uchun <code>git checkout yangi-imkoniyat</code> (yaratib o'tish uchun <code>git checkout -b</code>) ishlatilgan. U hali ham ishlaydi. Lekin <code>git switch</code> yangiroq va aniqroq (faqat branch almashtirish uchun), shuning uchun biz uni ishlatamiz. Ikkalasi ham to'g'ri.</p></div>\n<h2>Branchда ishlash</h2>\n<p>Branchга o'tganingizdan keyin, odatdagidek ishlaysiz: fayllarни o'zgartirasiz, <code>git add</code> va <code>git commit</code> qilasiz. Lekin endi bu commitlar <strong>faqat shu branchда</strong> bo'ladi — <code>main</code> ga umuman ta'sir qilmaydi.</p>\n<pre>git switch -c yangi-imkoniyat   # branch yaratib, unga o'tdik\n# ... fayllarni o'zgartiramiz ...\ngit add .\ngit commit -m \"Yangi imkoniyat qo'shildi\"</pre>\n<p>Endi <code>yangi-imkoniyat</code> branchida bitta yangi commit bor, <code>main</code> da esa yo'q. Agar <code>git switch main</code> bilan <code>main</code> ga qaytsangiz, o'sha o'zgarishlaringizни ko'rmaysiz — ular <code>yangi-imkoniyat</code> branchida \"kutib\" turadi. Yana <code>git switch yangi-imkoniyat</code> qilsangiz, qaytib keladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">O'zgarishlarni saqlab, keyin almashing</div><p>Branch almashtirishdan oldin joriy branchдagi o'zgarishlaringizni commit qilib qo'ygan ma'qul. Aks holda Git ba'zan almashishga yo'l qo'ymaydi (chunki saqlanmagan o'zgarishlaringiz yo'qolishi mumkin). Qoida: <strong>almashishdan oldin commit qiling</strong>.</p></div>\n<h2>Amaliy manzara</h2>\n<p>Branchlar nega qulay ekaniga qaytaylik (13-darsdagi misol):</p>\n<pre># main'da tinch ishlab turibmiz\ngit switch -c yangi-imkoniyat    # yangi ish uchun branch\n# ... ishlaymiz, commit qilamiz ...\n\n# shu payt shoshilinch xato chiqdi!\ngit switch main                  # darhol main'ga qaytamiz (toza holat)\ngit switch -c xato-tuzatish      # xato uchun alohida branch\n# ... xatoni tuzatamiz, commit qilamiz ...\n\ngit switch yangi-imkoniyat       # yana yangi ishimizga qaytamiz\n# ... davom etamiz, hech narsa yo'qolmadi ...</pre>\n<p>Ko'ryapsizmi — har ish o'z branchida, bir-biriga xalaqit bermaydi. Keyingi darsda bu branchlarни qanday qilib birlashtirishni (<code>merge</code>) o'rganamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Yangi branch yaratish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git branch yangi-nom</code>",
+    "<code>git commit yangi-nom</code>",
+    "<code>git new yangi-nom</code>",
+    "<code>git switch yangi-nom</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git branch yangi-nom</code> yozdingiz. Endi qaysi branchdasiz?</p>",
+   "options": [
+    "Ikkala branchda birdan",
+    "Avtomatik yangi branchda",
+    "Hali eski branchda (masalan, main) — yaratish o'tkazmaydi",
+    "Hech qaysi branchda"
+   ]
+  },
+  {
+   "q": "<p>Mavjud branchni yaratilgan branchga o'tish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git branch yangi-nom</code>",
+    "<code>git move yangi-nom</code>",
+    "<code>git go yangi-nom</code>",
+    "<code>git switch yangi-nom</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git branch</code> (argumentsiz) natijasida joriy branch qanday ko'rsatiladi?</p>",
+   "options": [
+    "Katta harflar bilan",
+    "Oldida <code>*</code> belgisi bilan",
+    "Qizil rangda",
+    "Oxirida <code>!</code> bilan"
+   ]
+  },
+  {
+   "q": "<p>Branch yaratib, darhol unga o'tish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git switch -c yangi-nom</code>",
+    "<code>git branch -c yangi-nom</code>",
+    "<code>git switch yangi-nom</code>",
+    "<code>git commit -c yangi-nom</code>"
+   ]
+  },
+  {
+   "q": "<p><code>yangi-imkoniyat</code> branchida commit qildingiz. <code>main</code> ga nima bo'ladi?</p>",
+   "options": [
+    "Ikkala branch birlashadi",
+    "<code>main</code> o'chiriladi",
+    "Hech narsa — commit faqat <code>yangi-imkoniyat</code> branchida qoladi",
+    "<code>main</code> ham o'sha commitни oladi"
+   ]
+  },
+  {
+   "q": "<p>Eski <code>git checkout -b yangi-nom</code> buyrug'i nimaga teng?</p>",
+   "options": [
+    "<code>git branch yangi-nom</code> ga (faqat yaratish)",
+    "<code>git switch -c yangi-nom</code> ga (branch yaratib, unga o'tish)",
+    "<code>git merge</code> ga",
+    "<code>git commit</code> ga"
+   ]
+  },
+  {
+   "q": "<p>Branch almashtirishdan oldin nima qilgan ma'qul?</p>",
+   "options": [
+    "Internetni o'chirish",
+    "Hamma branchlarni o'chirish",
+    "Joriy branchdagi o'zgarishlarni commit qilib qo'yish",
+    "Kompyuterni qayta yoqish"
+   ]
+  }
+ ],
+ "source": "14-branch-yaratish-almashish"
+}

@@ -1,0 +1,74 @@
+{
+ "id": "1.4",
+ "topic": 1,
+ "title": "Birinchi sozlash va yordam olish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Git'ni ism va email bilan sozlash, asosiy sozlamalarni ko'rish va Git'dan yordam olishni bilish.</p>\n<div class=\"theory\"><p>Git'ni o'rnatgandan keyin, u bilan ishlashni boshlashdan oldin bir marta <strong>sozlab olish</strong> kerak. Eng muhimi — o'zingizning ism va email'ingizni kiritish. Buni bir marta qilasiz, keyin har safar takrorlash shart emas.</p>\n<h2>Nega ism va email kerak</h2>\n<p>Har safar o'zgarishni saqlaganingizda (commit qilganingizda), Git o'sha commitga <strong>kim qilgani</strong> haqida ma'lumot — ism va email'ni yozib qo'yadi. Shunda keyinchalik tarixga qaraganda, har bir o'zgarishni kim kiritganini bilib olasiz. Shuning uchun sozlashni aynan shundan boshlaymiz.</p>\n<h2>Ism va email'ni sozlash</h2>\n<p>Terminalni (Git Bash) oching va quyidagi ikki buyruqni yozing — o'z ismingiz va email'ingizni qo'yib:</p>\n<pre>git config --global user.name \"Abduvahob Zuhritdinov\"\ngit config --global user.email \"abduvahob@example.com\"</pre>\n<p>Bu yerda:</p>\n<ul><li><code>git config</code> — Git sozlamalarini o'zgartiradigan buyruq;</li><li><code>--global</code> — bu sozlama <strong>butun kompyuteringiz</strong> uchun, hamma loyihalarga amal qiladi degani. Shuning uchun uni bir marta qilasiz;</li><li><code>user.name</code> va <code>user.email</code> — aynan o'zgartirayotgan sozlama nomlari;</li><li>qo'shtirnoq ichidagisi — siz qo'yadigan qiymat.</li></ul>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Email qaysi bo'lsin?</div><p>Agar keyinchalik GitHub'dan foydalanmoqchi bo'lsangiz, bu yerga GitHub'da ro'yxatdan o'tган email'ingizni yozgan ma'qul. Shunda commitlaringiz GitHub'da sizning hisobingizga to'g'ri bog'lanadi.</p></div>\n<h2>Boshqa foydali sozlamalar</h2>\n<p>Ikkita yana foydali sozlama bor (ixtiyoriy, lekin tavsiya etiladi).</p>\n<p><strong>Asosiy branch nomi.</strong> Yangi loyiha ochganda, Git birinchi branchga nom beradi. Ko'pchilik uni <code>main</code> deb qo'yadi:</p>\n<pre>git config --global init.defaultBranch main</pre>\n<p>(Branch nima ekanini keyingi boblarda o'rganamiz — hozircha bu shunchaki sozlama.)</p>\n<p><strong>Matn muharriri.</strong> Git ba'zan sizdan matn (masalan, commit izohi) yozishni so'raganda, muharrir ochadi. Uni o'zingizga qulayiga o'zgartirishingiz mumkin. Masalan, VS Code uchun:</p>\n<pre>git config --global core.editor \"code --wait\"</pre>\n<p>Buni hozir qilish shart emas — standart muharrir ham ishlaydi.</p>\n<h2>Sozlamalarni tekshirish</h2>\n<p>Qilgan sozlamalaringizni ko'rish uchun:</p>\n<pre>git config --list</pre>\n<p>Bu buyruq hamma sozlamalarni ro'yxat qilib chiqaradi, masalan:</p>\n<pre>user.name=Abduvahob Zuhritdinov\nuser.email=abduvahob@example.com\ninit.defaultbranch=main</pre>\n<p>Faqat bitta sozlamani ko'rmoqchi bo'lsangiz, uning nomini yozing:</p>\n<pre>git config user.name</pre>\n<p>Natijada faqat o'sha qiymat chiqadi:</p>\n<pre>Abduvahob Zuhritdinov</pre>\n<h2>Yordam olish</h2>\n<p>Git juda ko'p buyruqqa ega va hammasini yodlash shart emas. Istalgan buyruq haqida to'liq ma'lumotni Git'ning o'zidan olishingiz mumkin. Buning uch yo'li bor:</p>\n<pre>git help config\ngit config --help\ngit config -h</pre>\n<p>Birinchi ikkitasi bir xil — buyruqning <strong>to'liq qo'llanmasini</strong> ochadi (ba'zan brauzerda). Oxirgisi (<code>-h</code>) esa <strong>qisqa yordamni</strong> — asosiy variantlar ro'yxatini terminalning o'zida tezda chiqaradi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\"><code>-h</code> ni eslab qoling</div><p>Amalda eng ko'p ishlatiladigani — <code>git &lt;buyruq&gt; -h</code>. Masalan, <code>git commit -h</code> yoki <code>git log -h</code>. U tez va qisqa, buyruqni qanday ishlatishni darhol eslatadi. Buyruqni unutib qolsangiz, shu yetarli bo'ladi.</p></div>\n<h2>Qisqa xulosa</h2>\n<p>Git'ni birinchi marta ishlatishdan oldin:</p>\n<ol><li>ism va email'ni sozlang (<code>git config --global user.name</code> va <code>user.email</code>);</li><li>ixtiyoriy: asosiy branch nomi va muharrirni sozlang;</li><li>tekshiring: <code>git config --list</code>;</li><li>biror narsani unutsangiz: <code>git &lt;buyruq&gt; -h</code>.</li></ol>\n<p>Shu bilan Git ishlashga to'liq tayyor. Keyingi bobda birinchi loyihamizni ochib, haqiqiy commitlar qilishni boshlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Git'ni o'rnatgandan keyin eng avval nimani sozlash kerak?</p>",
+   "options": [
+    "O'z ism va email'ingizni",
+    "Parolni",
+    "Internet tezligini",
+    "Ekran rangini"
+   ]
+  },
+  {
+   "q": "<p>Ism va email har commitga nega yoziladi?</p>",
+   "options": [
+    "Internetga ulanish uchun",
+    "Faylni shifrlash uchun",
+    "Har bir o'zgarishni kim kiritganini bilish uchun",
+    "Git'ni tezlashtirish uchun"
+   ]
+  },
+  {
+   "q": "<p><code>--global</code> sozlama nimani bildiradi?</p>",
+   "options": [
+    "Sozlama faqat shu bitta faylga amal qiladi",
+    "Sozlama butun kompyuteringizga, hamma loyihalarga amal qiladi",
+    "Sozlamani internetga yuboradi",
+    "Sozlamani o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Hamma sozlamalarni ro'yxat qilib ko'rish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git list</code>",
+    "<code>git config --list</code>",
+    "<code>git show config</code>",
+    "<code>git config --all</code>"
+   ]
+  },
+  {
+   "q": "<p>Faqat <code>user.name</code> qiymatini ko'rish uchun nima yozasiz?</p>",
+   "options": [
+    "<code>git show user.name</code>",
+    "<code>git config --list user.name</code>",
+    "<code>git name</code>",
+    "<code>git config user.name</code>"
+   ]
+  },
+  {
+   "q": "<p>Biror buyruq haqida tez, qisqa yordamni terminalда olish uchun qaysi variant ishlatiladi?</p>",
+   "options": [
+    "<code>git &lt;buyruq&gt; --full</code>",
+    "<code>git find &lt;buyruq&gt;</code>",
+    "<code>git &lt;buyruq&gt; -h</code>",
+    "<code>git ? &lt;buyruq&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Yangi loyihalarda asosiy branch nomini <code>main</code> qilib qo'yadigan sozlama qaysi?</p>",
+   "options": [
+    "<code>git set branch main</code>",
+    "<code>git config --global init.defaultBranch main</code>",
+    "<code>git main</code>",
+    "<code>git config --global branch.name main</code>"
+   ]
+  }
+ ],
+ "source": "04-sozlash-va-yordam"
+}

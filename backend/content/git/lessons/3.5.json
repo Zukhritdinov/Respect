@@ -1,0 +1,74 @@
+{
+ "id": "3.5",
+ "topic": 3,
+ "title": "Branchlarni boshqarish va ish uslublari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Branchlarni ko'rish, o'chirish, nomini o'zgartirishni va \"topic branch\" ish uslubini bilish.</p>\n<div class=\"theory\"><p>Branch yaratish, almashish va merge qilishni o'rgandik. Endi branchlarни <strong>boshqarishni</strong> (ro'yxat, o'chirish, nom) va ularни amalда qanday <strong>uslubда ishlatishni</strong> ko'ramiz.</p>\n<h2>Branchlar ro'yxati</h2>\n<pre>git branch</pre>\n<p>Bu barcha lokal branchlarни ko'rsatadi, joriysi <code>*</code> bilan. Qo'shimcha ma'lumot (har branchдaги oxirgi commit) bilan:</p>\n<pre>git branch -v</pre>\n<p><strong>Qaysi branchlar allaqachon <code>main</code> ga qo'shilgan</strong> (merge qilingan) ekanini ko'rish — ularни o'chirish mumkinligini bilish uchun foydali:</p>\n<pre>git branch --merged</pre>\n<p>Bu ro'yxatдaги branchlar allaqachon <code>main</code> да, demak ularни bemalol o'chirsa bo'ladi.</p>\n<h2>Branch o'chirish</h2>\n<p>Ishi <code>main</code> ga qo'shilgan branchни xavfsiz o'chirish:</p>\n<pre>git branch -d eski-branch</pre>\n<p>Agar branch hali <code>main</code> ga qo'shilmagan bo'lsa, <code>-d</code> uni o'chirmaydi — Git sizni ogohlantiradi (\"bu branchдaги ish yo'qoladi!\"). Agar baribir, atayin o'chirmoqchi bo'lsangiz (ish kerak emas), katta <code>-D</code> ishlatasiz:</p>\n<pre>git branch -D kerak-emas-branch</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">-D ehtiyotkorlik talab qiladi</div><p><code>-d</code> xavfsiz: faqat merge qilingan branchни o'chiradi. <code>-D</code> esa <strong>majburlab</strong> o'chiradi, hatto ish yo'qolsa ham. Shuning uchun <code>-D</code> ni faqat \"bu branchдaги ish menga umuman kerak emas\" deb aniq bilганингизда ishlating.</p></div>\n<h2>Branch nomini o'zgartirish</h2>\n<p>Joriy branch nomini o'zgartirish:</p>\n<pre>git branch -m yangi-nom</pre>\n<p>Boshqa branchninг nomini o'zgartirish (ikki nom: eski va yangi):</p>\n<pre>git branch -m eski-nom yangi-nom</pre>\n<h2>\"Topic branch\" uslubi</h2>\n<p>Endi eng muhim amaliy maslahat: <strong>har bir alohida ish uchun alohida branch</strong>. Buni <strong>topic branch</strong> (mavzuli branch) uslubi deyiladi.</p>\n<p>G'oya oddiy:</p>\n<ul><li>yangi imkoniyat qo'shyapsizmi — unга alohida branch oching (<code>xususiyat-login</code>);</li><li>xato tuzatyapsizmi — unга alohida branch (<code>tuzatish-parol</code>);</li><li>biror narsani sinab ko'ryapsizmi — unга alohida branch (<code>sinov</code>).</li></ul>\n<p>Ish tugagach, uni <code>main</code> ga merge qilasiz va branchни o'chirasiz. Agar ish kerak bo'lmay qolsa — branchни shunchaki o'chirasiz, <code>main</code> toza qoladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Nega bu uslub yaxshi?</div><ul><li><code>main</code> har doim <strong>toza va ishlaydigan</strong> holatда qoladi (yarim ish unга tushmaydi);</li><li>bir vaqtда bir nechta ish ustida ishlay olasiz, ular aralashmaydi;</li><li>ishni tashlab qo'yish oson — shunchaki branchни o'chirasiz;</li><li>jamoада har kim o'z branchida ishlab, bir-biriga xalaqit bermaydi.</li></ul>\n<p>Git'da branch arzon va tez bo'lgani uchun (13-darsni eslang), bunday ishlash tabiiy va qulay. Professional jamoalar aynan shunday ishlaydi.</p></div>\n<h2>Branch nomlarini yaxshi tanlang</h2>\n<p>Branch nomi uning vazifasини aytib tursin:</p>\n<ul><li>yaxshi: <code>xususiyat-tolov</code>, <code>tuzatish-login-xato</code>, <code>yangilash-dizayn</code>;</li><li>yomon: <code>test</code>, <code>yangi</code>, <code>ish</code>, <code>aaa</code>.</li></ul>\n<p>Yaxshi nom bilan <code>git branch</code> ro'yxatига qaraganda, har bir branch nima uchun ekanини darhol tushunasiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Barcha branchlarni oxirgi commiti bilan birga ko'rish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git log --branch</code>",
+    "<code>git branch -a</code>",
+    "<code>git branch -v</code>",
+    "<code>git branch --all</code>"
+   ]
+  },
+  {
+   "q": "<p>Allaqachon <code>main</code> ga qo'shilgan (o'chirsa bo'ladigan) branchlarни qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "<code>git branch --merged</code>",
+    "<code>git branch -d</code>",
+    "<code>git merged</code>",
+    "<code>git branch --done</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git branch -d</code> va <code>git branch -D</code> farqi nima?</p>",
+   "options": [
+    "<code>-d</code> faqat merge qilingan branchni (xavfsiz) o'chiradi; <code>-D</code> majburlab, ish yo'qolsa ham o'chiradi",
+    "Ular bir xil",
+    "<code>-d</code> yaratadi, <code>-D</code> o'chiradi",
+    "<code>-D</code> xavfsizroq"
+   ]
+  },
+  {
+   "q": "<p>Joriy branch nomini o'zgartirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git branch -d yangi-nom</code>",
+    "<code>git rename yangi-nom</code>",
+    "<code>git branch -r yangi-nom</code>",
+    "<code>git branch -m yangi-nom</code>"
+   ]
+  },
+  {
+   "q": "<p>\"Topic branch\" uslubi nimani anglatadi?</p>",
+   "options": [
+    "Faqat bitta branch ishlatish",
+    "Har bir alohida ish (imkoniyat, tuzatish, sinov) uchun alohida branch ochish",
+    "Hamma ishni faqat <code>main</code> da qilish",
+    "Branchlarni hech qachon o'chirmaslik"
+   ]
+  },
+  {
+   "q": "<p>Topic branch uslubining asosiy foydasi nima?</p>",
+   "options": [
+    "Internet tezlashadi",
+    "<code>main</code> har doim toza va ishlaydigan holatda qoladi",
+    "Commitlar yo'qoladi",
+    "Fayllar kichrayadi"
+   ]
+  },
+  {
+   "q": "<p>Qaysi branch nomi yaxshi tanlangan?</p>",
+   "options": [
+    "<code>aaa</code>",
+    "<code>tuzatish-login-xato</code>",
+    "<code>ish</code>",
+    "<code>test</code>"
+   ]
+  }
+ ],
+ "source": "17-branch-boshqarish"
+}

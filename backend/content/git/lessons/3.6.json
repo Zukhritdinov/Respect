@@ -1,0 +1,74 @@
+{
+ "id": "3.6",
+ "topic": 3,
+ "title": "Masofaviy branchlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Branchni serverga yuborish, kuzatuv (tracking) branchlari va masofaviy branchni o'chirishni bilish.</p>\n<div class=\"theory\"><p>11-darsда masofaviy repozitoriy (server) bilan ishlashni ko'rgandik. Endi uni branchlar bilan bog'laymiz: lokal branchни serverga qanday yuborish va boshqalarning branchlari bilan qanday ishlash.</p>\n<h2>Branchni serverga yuborish</h2>\n<p>Lokalда yaratilgan branch avval faqat sizning kompyuteringizда bo'ladi. Uni serverga (masalan, GitHub'ga) yuborish uchun <code>git push</code> ishlatasiz — branch nomini aytib:</p>\n<pre>git push -u origin xususiyat-login</pre>\n<p>Bu yerда:</p>\n<ul><li><code>origin</code> — masofaviy repozitoriy nomi (11-darsni eslang);</li><li><code>xususiyat-login</code> — yubormoqchi bo'lgan branch;</li><li><code>-u</code> — bu branchни serverdagisi bilan <strong>bog'laydi</strong> (keyin qulaylik uchun).</li></ul>\n<p>Endi branchingiz serverда ham bor — boshqalar uni ko'ra oladi va ustида ishlay oladi.</p>\n<h2>Kuzatuv (tracking) branchlari</h2>\n<p><code>-u</code> nima qildi? U lokal branchingizни serverdagi mos branch bilan <strong>bog'ladi</strong>. Bunday bog'langan branchни <strong>kuzatuv branchi</strong> (tracking branch) deyiladi.</p>\n<p>Bog'langandan keyin ishingiz osonlashadi — branch nomини har safar yozmasangiz ham bo'ladi:</p>\n<pre>git push        # -u dan keyin: shunchaki push yetarli\ngit pull        # serverdagi yangi o'zgarishlarни oladi</pre>\n<p>Git o'zi \"bu branch <code>origin/xususiyat-login</code> bilan bog'langan\" deb biladi va qayerга yuborish/olishни o'zi tushunadi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">origin/branch nima?</div><p>Git'да <code>origin/xususiyat-login</code> kabi nomlarни ko'rasiz. Bu — serverdagi branchning sizdagi <strong>nusxasi</strong> (so'nggi bilganingiz). Ya'ni \"men oxirgi marta serverга qaraганимда, u branch shu holatda edi\". <code>git fetch</code> yoki <code>git pull</code> bu nusxani yangilaydi.</p></div>\n<h2>Boshqaning branchiда ishlash</h2>\n<p>Kimdir serverга yangi branch yuborgan va siz ustида ishlamoqchisiz? Avval serverdan yangi ma'lumotни olasiz, keyin o'sha branchga o'tasiz:</p>\n<pre>git fetch origin                 # serverdagi yangiliklarni olamiz\ngit switch xususiyat-boshqa      # o'sha branchga o'tamiz</pre>\n<p>Git o'zi serverdagi branchni topib, unга asoslangan lokal branch yaratadi va bog'laydi. Endi odatdagidek ishlab, <code>git push</code> bilan yuborasiz.</p>\n<h2>Masofaviy branchni o'chirish</h2>\n<p>Branchдaги ish tugab, u serverда ham kerak bo'lmay qolsa, uni serverdan o'chirishingiz mumkin:</p>\n<pre>git push origin --delete xususiyat-login</pre>\n<p>Diqqat: bu <strong>serverdagi</strong> branchни o'chiradi. Lokal branchни alohida o'chirasiz (17-darsни eslang):</p>\n<pre>git branch -d xususiyat-login    # lokal branchni o'chirish</pre>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Lokal va masofaviy — alohida</div><p>Eslab qoling: lokal branch va serverdagi branch — ikki alohida narsa. Lokalда <code>git branch -d</code> bilan o'chirish serverдан o'chirmaydi, va aksincha. To'liq tozalash uchun ikkalasини ham o'chirasiz.</p></div>\n<h2>To'liq jamoa oqimi</h2>\n<p>Branch va server bilan jamoада ishning to'liq aylanmasi:</p>\n<pre>git switch -c xususiyat-login        # 1. yangi branch\n# ... ishlaymiz, commit qilamiz ...\ngit push -u origin xususiyat-login   # 2. branchni serverga yuboramiz\n# ... (boshqalar ko'rib chiqadi, tasdiqlaydi) ...\ngit switch main                      # 3. main'ga o'tamiz\ngit pull                             # 4. serverdagi eng yangi main'ni olamiz\ngit merge xususiyat-login            # 5. ishni main'ga qo'shamiz\ngit push                             # 6. yangilangan main'ni yuboramiz\ngit branch -d xususiyat-login        # 7. lokal branchni tozalaymiz</pre>\n<p>(Keyingi bobда GitHub'да bu oqimни yanada qulayroq — \"Pull Request\" orqali — qilishni ko'ramiz.)</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Lokalda yaratilgan branchni birinchi marta serverga yuborish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git pull origin branch-nomi</code>",
+    "<code>git push -u origin branch-nomi</code>",
+    "<code>git remote branch-nomi</code>",
+    "<code>git branch origin branch-nomi</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git push</code> dagi <code>-u</code> nima qiladi?</p>",
+   "options": [
+    "Lokal branchni serverdagi mos branch bilan bog'laydi (kuzatuv branchi)",
+    "Faylni yuklaydi",
+    "Yangi commit yaratadi",
+    "Branchni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p><code>-u</code> bilan bog'langandan keyin branchni yangilash uchun nima yozsangiz yetarli?</p>",
+   "options": [
+    "<code>git remote push</code>",
+    "Har safar <code>git push -u origin branch-nomi</code>",
+    "<code>git branch push</code>",
+    "<code>git push</code> (branch nomini yozmasdan)"
+   ]
+  },
+  {
+   "q": "<p><code>origin/xususiyat-login</code> nomi nimani bildiradi?</p>",
+   "options": [
+    "Yangi commitни",
+    "O'chirilgan branchни",
+    "Lokal branchingizni",
+    "Serverdagi branchning sizdagi nusxasi (oxirgi bilganingiz holati)"
+   ]
+  },
+  {
+   "q": "<p>Serverdagi (masofaviy) branchni o'chirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git delete origin branch-nomi</code>",
+    "<code>git push origin --delete branch-nomi</code>",
+    "<code>git remote delete branch-nomi</code>",
+    "<code>git branch -d branch-nomi</code>"
+   ]
+  },
+  {
+   "q": "<p>Lokal branch va serverdagi branch haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Faqat lokalda branch bo'ladi",
+    "Ular doim bir xil, biri o'chsa ikkinchisi ham o'chadi",
+    "Ular alohida: lokalni o'chirish serverdan o'chirmaydi, va aksincha",
+    "Faqat serverda branch bo'ladi"
+   ]
+  },
+  {
+   "q": "<p>Kimdir serverga yuborgan branchda ishlash uchun avval nima qilasiz?</p>",
+   "options": [
+    "Hech narsa, server branchida to'g'ridan ishlab bo'lmaydi",
+    "Darhol <code>git push</code> qilasiz",
+    "<code>git fetch</code> bilan yangiliklarni olib, keyin <code>git switch &lt;branch&gt;</code> qilasiz",
+    "Loyihani o'chirib qayta clone qilasiz"
+   ]
+  }
+ ],
+ "source": "18-masofaviy-branch"
+}

@@ -1,0 +1,74 @@
+{
+ "id": "4.6",
+ "topic": 4,
+ "title": "Fork — boshqa loyihaga hissa qo'shish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Fork nima ekanini, fork orqali ish oqimini va ochiq loyihalarga hissa qo'shishni tushunish.</p>\n<div class=\"theory\"><p>Shu paytga qadar o'zimizning (yoki jamoамизнинг) loyihаси bilan ishladik. Lekin ba'zan <strong>boshqа birovнинг</strong> loyihаси — masalan, mashhur ochiq (open-source) dastur — ustида ishlaмоqchi bo'lasiz. Sizда unга to'g'ridan-to'g'ri push qilиш huquqи yo'q. Shu yerда <strong>fork</strong> yordamга keladi.</p>\n<h2>Fork nima</h2>\n<p><strong>Fork</strong> (ayrиб olиш) — bu boshqа birovнинг GitHub repozitoriyсини <strong>o'zингизнинг GitHub hisobингизга to'liq nusxa qilиб olиш</strong>. Natijaда sizда o'sha loyihаnинг <strong>shaxsiy nusxаси</strong> bo'ladi, unда istаgaнingizca ishlай olasiz.</p>\n<p>Fark: <code>clone</code> — loyihани <strong>kompyuteringizга</strong> oladi; <code>fork</code> — loyihани <strong>GitHub'даги o'z hisobингизга</strong> nusxa qiladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Clone va fork — adashtirmang</div><ul><li><strong>Clone</strong> (<code>git clone</code>) — repozitoriyни o'z <strong>kompyuteringizга</strong> yuklайди.</li><li><strong>Fork</strong> — repozitoriyни GitHub'да <strong>o'z hisobингизга</strong> ko'chiради (tugма bosib, GitHub saytида).</li></ul>\n<p>Odatda ikkаласи birga ishlатilади: avval boshqа loyihани <strong>fork</strong> qilasiz (o'z hisobингизга nusxa), keyin o'sha fork'ни <strong>clone</strong> qilasiz (kompyuterга). Shunда o'zгартирish erkinлигингиз bo'ladi.</p></div>\n<h2>Nega fork kerak</h2>\n<p>Mashhur ochiq loyihага (masalan, GitHub'даги katta kutubxonага) siz begonа odam sifатида to'g'ridan-to'g'ri o'zгартirish kiritа olмaйсиз — bu xavfсиз emas. Lekin:</p>\n<ul><li>loyihани <strong>fork</strong> qilib, o'z nusxаngizда bemalol o'zгартирасиз;</li><li>tuzатган/yaxshilаgaн narsаngizни <strong>Pull Request</strong> orqали asl loyiha egасига <strong>taklif qilasiz</strong>;</li><li>egасi yoqтирса — sizning hissангизни o'z loyihаси ga qo'шади.</li></ul>\n<p>Mana shу — butun dunyо dasturchилари ochiq loyihаларга birgаliкда hissa qo'шиш usuli.</p>\n<h2>Fork orqали ish oqими</h2>\n<p>To'liq jarayon (bilгaнларимизни birlaшtiraмiz):</p>\n<ol><li>GitHub'да asl loyiha sahifасида <strong>Fork</strong> tugмасini bosasiz → loyiha o'z hisobингизга nusxalanади.</li><li>O'z fork'ингизни kompyuterга olasiz:</li></ol>\n<pre>git clone https://github.com/sizning-nomingiz/loyiha.git</pre>\n<ol><li>Yangi branch ochиб, o'zгартиришni qilasiz (17-, 14-darslар):</li></ol>\n<pre>git switch -c mening-tuzatishim\n# ... ishlaймиз, commit qilaмиз ...\ngit push -u origin mening-tuzatishim</pre>\n<ol><li>GitHub'да <strong>asl loyihага</strong> qarаб <strong>Pull Request</strong> ochasiz (24-dars) — \"mening fork'imдaги shu o'zгартиришни sizning loyihангизга qo'шинг\".</li><li>Asl loyiha egаси ko'рiб chiqади, muhokama qiladi va yoqтirса — merge qiladi.</li></ol>\n<h2>Fork'ни yangilab turish</h2>\n<p>Asl loyiha vaqt o'tиши bilan o'zгаради (boshqалар hissa qo'шади). Sizning fork'ингиз esa o'sha payтдаги nusxа bo'либ qoladi. Uni yangilab turиш uchun asl loyihаni \"upstream\" (yuqoridаги manба) sifатида ulaб, undan o'zгаришларни olasiz. Bu biroz murakkаброq mavzу — hozирчa fork'ning asosiy g'oyаsини tushunсангиз yetarли.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Portfolio uchun ajoyib</div><p>Ochiq loyihаларга fork + Pull Request orqали hissa qo'шиш — dasturchи sifатида o'сishning eng yaxши yo'лларidan biri. Sizning qo'шган hissангиз GitHub profilингизда ko'рiнади va ish beruvchилар buні juda qadrlайди. Kичкинагinа tuzатиш (hatто README'даги xato) ham hissa hisoblanади — qo'rqмай boshланг.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Fork nima?</p>",
+   "options": [
+    "Branchni o'chirish",
+    "Boshqa birovning repozitoriysini o'z GitHub hisobingizga to'liq nusxa qilib olish",
+    "Repozitoriyni kompyuterga yuklash",
+    "Commit turi"
+   ]
+  },
+  {
+   "q": "<p>Clone va fork farqi nima?</p>",
+   "options": [
+    "Ular bir xil",
+    "Fork kompyuterga, clone GitHub'ga",
+    "Clone loyihani kompyuterga oladi; fork GitHub'da o'z hisobingizga nusxa qiladi",
+    "Fork faqat o'z loyihang uchun"
+   ]
+  },
+  {
+   "q": "<p>Begona mashhur loyihага nega to'g'ridan-to'g'ri o'zгартириш kiritа olмaйсиз?</p>",
+   "options": [
+    "Chunki loyiha pullik",
+    "Chunki push huquqingiz yo'q; shuning uchun fork qilib, PR orqali taklif qilasiz",
+    "Chunki internet sekin",
+    "Chunki Git buni taqiqlaydi"
+   ]
+  },
+  {
+   "q": "<p>Fork orqali ish oqimida clone'дан keyin nima qilasiz?</p>",
+   "options": [
+    "Darhol asl loyihага push qilasiz",
+    "Yangi branch ochib, o'zgartirishni qilasiz va push qilasiz",
+    "Loyihани o'chirasiz",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p>Fork'даги o'zгартиришни asl loyihага qo'шиш uchun nima qilasiz?</p>",
+   "options": [
+    "Asl loyihага qarab Pull Request ochasiz",
+    "Hech narsa, o'zi qo'shiladi",
+    "Asl loyihani o'chirasiz",
+    "Faqat email yozasiz"
+   ]
+  },
+  {
+   "q": "<p>Siz PR ochdингиз. Keyin nima bo'ladi?</p>",
+   "options": [
+    "Asl loyiha egаси ko'рiб chiqади va yoqтирса merge qiladi",
+    "Loyiha fork qilinadi",
+    "O'zgarishингиз darhol qo'шилади",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p>Ochiq loyihага hissa qo'шиш haqида qaysi gap to'g'ri?</p>",
+   "options": [
+    "Kichik tuzatish (hatто README xatosi) ham hissa hisoblanadi va profilingizda ko'rinadi",
+    "Hissa qo'shish pullik",
+    "Faqat katta o'zgarishlar hissa bo'ladi",
+    "Faqat loyiha egаси hissa qo'sha oladi"
+   ]
+  }
+ ],
+ "source": "25-fork"
+}

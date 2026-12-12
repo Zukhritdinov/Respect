@@ -1,0 +1,74 @@
+{
+ "id": "5.4",
+ "topic": 5,
+ "title": "Reflog — yo'qolgan ishni qaytarish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> git reflog bilan \"yo'qolgan\" commitlarni topib qaytarishni va Git'da deyarli hech narsa yo'qolmasligini tushunish.</p>\n<div class=\"theory\"><p>Bu dars sizга tinchlik beradi. Git bilan ishlaganда ba'zan \"voy, commitni yo'qotдим!\" degan vahima bo'ladi — masalan, <code>reset --hard</code> qilиб yubordingiz yoki branch adashиб o'chdi. Yaxши xabar: Git'да deyarли <strong>hech narsa butunlай yo'qolмайди</strong>, va buning kalitи — <strong><code>git reflog</code></strong>.</p>\n<h2>Git deyarли hech narsani unutмайди</h2>\n<p>2-дарсни eslang: Git asosan ma'lumotни <strong>qo'шади</strong>, o'chирмайди. Siz <code>reset</code> qilган yoki \"yo'qотган\" commitlar aslида Git ichiда hali ham turади — faqat ularга ko'рsatkich (branch yoki HEAD) qolмагани uchun ko'рiнмайди. Ular bir muddat (odatda bir necha hafta) saqlanadi.</p>\n<p><code>git reflog</code> — aynan shu \"ko'рiнмай qolган\" tarixни ko'рсатадi.</p>\n<h2>git reflog</h2>\n<p><code>git reflog</code> HEAD'ning <strong>harакат tarixини</strong> ko'рсатadi — ya'ni siz qaysi commitlarга, qaчon o'tган bo'lsangiz, hammasини:</p>\n<pre>git reflog</pre>\n<p>Natija shunday ko'рiнади:</p>\n<pre>a1b2c3d HEAD@{0}: reset: moving to HEAD~1\n9f8e7d6 HEAD@{1}: commit: Muhim ish\n1234abc HEAD@{2}: commit: Oldingi ish</pre>\n<p>Bu yerда <code>HEAD@{1}</code> — \"bitta harакат oldinги holat\". Ro'yxatда \"yo'qotган\" deб o'ylаган commitингизни (masalan, <code>9f8e7d6 Muhim ish</code>) ko'рasiz — demak u yo'qolмаган!</p>\n<h2>Yo'qolган ishni qaytarish</h2>\n<p>Ro'yxatдан kerakli commit xeshини (yoki <code>HEAD@{N}</code> belgisини) topиб, unга qayтасiz. Masalan, <code>reset</code> qilишдан oldinги holатга qaytмоqchи bo'lsangiz:</p>\n<pre>git reset --hard 9f8e7d6</pre>\n<p>Yoki o'sha commitни yangi branchга saqlаб olasiz:</p>\n<pre>git branch qutqarilgan-ish 9f8e7d6</pre>\n<p>Tamоm — \"yo'qolган\" ishингиз qaytди!</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Qadam-baqadam qutqariш</div><ol><li>Vahimага tushмang — ish ehtimol joyiда;</li><li><code>git reflog</code> yozиng;</li><li>ro'yxatдан kerakli (yo'qolган deб o'ylаган) commitни toping;</li><li>uning xeshини oliб, <code>git reset --hard &lt;xesh&gt;</code> yoki <code>git branch &lt;nom&gt; &lt;xesh&gt;</code> qiling;</li><li>ishингиз qaytди.</li></ol></div>\n<h2>Nega bu muhim</h2>\n<p><code>reflog</code> borлигини bilиш sizга <strong>erkinlик</strong> beradi. Git'да tajriba qilишдан qo'rqмаslik kerak — <code>reset</code>, <code>rebase</code>, branch o'chириш kabи \"xavfли\" amallardан keyin ham, agar xato qilсангиз, <code>reflog</code> orqали deyarли doim ortга qayta olasiz.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Bu — xavfsizlik to'rи</div><p><code>git reflog</code> — go'yoki sirk akrobatи ostидаги xavfsizlik to'рi. U borлигини bilган akrobат dadilроq ishlайди. Siz ham Git bilan dadил ishlang: xato qilса ham, reflog sizni qutqaradi. Faqat eslаб qoling — bu to'r <strong>lokal</strong> va <strong>vaqtинча</strong> (bir necha hafta). Butunlай ishonchли zaxира uchun esा ishни GitHub'ga push qilиб turинг.</p></div>\n<h2>Cheklov</h2>\n<p><code>reflog</code> kuchли, lekin chегарasи bor:</p>\n<ul><li>u faqat <strong>sizning kompyuteringizда</strong> ishlайди (lokal tarix) — boshqa kompyuterда yo'q;</li><li>\"yo'qolган\" commitlar abadiy emas — Git ularни bir muddatдан keyin tozalайди;</li><li>hech qachon commit qilинмаган (faqat papkада turган, <code>git add</code> ham qilинмаган) o'zгаришни <code>reflog</code> qaytармайди.</li></ul>\n<p>Shuning uchun eng ishonchли himoya baribir: <strong>tez-tez commit qilиш</strong> va <strong>GitHub'ga push qilиб turиш</strong>.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>git reflog</code> nima ko'рsatadi?</p>",
+   "options": [
+    "Internet tezligини",
+    "HEAD'ning harакat tarixини — siz qaysi commitlarга qachon o'tganingizni",
+    "Faqat oxirги commitни",
+    "Fayllar ro'yxatини"
+   ]
+  },
+  {
+   "q": "<p>Git'да <code>reset --hard</code> qilinган commit haqiqatan butunlай yo'qoladими?</p>",
+   "options": [
+    "Faqat GitHub'да qoladi",
+    "Ha, darhol butunlай o'chadi",
+    "Yo'q — u Git ichiда bir muddat saqlanadi, reflog orqali topiladi",
+    "Hech qachon topiб bo'лмайди"
+   ]
+  },
+  {
+   "q": "<p><code>git reflog</code> da <code>HEAD@{1}</code> nimani bildiradi?</p>",
+   "options": [
+    "Keyingi commit",
+    "1-raqamli fayl",
+    "Birinchi branch",
+    "Bitta harакat oldinги holat"
+   ]
+  },
+  {
+   "q": "<p>Reflog'дан topilган \"yo'qolган\" commitга qaytish uchun nima qilinadi?</p>",
+   "options": [
+    "Loyihani qayta clone qilish",
+    "Git'ни qayta o'rnatish",
+    "Hech narsa qilиб bo'лмайди",
+    "Xeshини oliб <code>git reset --hard &lt;xesh&gt;</code> yoki <code>git branch &lt;nom&gt; &lt;xesh&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>reflog</code> ning mavjudlиги sizга nima beradi?</p>",
+   "options": [
+    "Erkinlik — xato qilишдан qo'rqмай, dadil tajriba qilиш imkonini",
+    "Kodни avtomatik yozadi",
+    "Internetни tezlaштiradi",
+    "Loyihani pullik qiladi"
+   ]
+  },
+  {
+   "q": "<p><code>git reflog</code> ning cheklovи qaysi?</p>",
+   "options": [
+    "U hech qachon eskirmaydi",
+    "U butun internetда ishlaydi",
+    "U commitlarni abadiy saqlaydi",
+    "U lokal va vaqtinча (bir necha hafta); boshqa kompyuterда yo'q"
+   ]
+  },
+  {
+   "q": "<p>Eng ishonchли himoya (ishni yo'qotмаslik) nima?</p>",
+   "options": [
+    "Tez-tez commit qilиш va GitHub'ga push qilиб turиш",
+    "Hech qachon reset qilмаслик",
+    "Kompyuterни o'chирмaslik",
+    "Faqat reflog'ga ishonish"
+   ]
+  }
+ ],
+ "source": "30-reflog"
+}

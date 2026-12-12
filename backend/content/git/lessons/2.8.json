@@ -1,0 +1,74 @@
+{
+ "id": "2.8",
+ "topic": 2,
+ "title": "Teglar va taxalluslar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Muhim commitlarni teg (tag) bilan belgilashni va uzun buyruqlarга qisqa taxallus (alias) berishni bilish.</p>\n<div class=\"theory\"><p>Bu bob oxirida yana ikkita foydali vositani ko'ramiz: <strong>teglar</strong> (muhim nuqtalarni belgilash) va <strong>taxalluslar</strong> (buyruqlarни qisqartirish). Ularsiz ham ishlayverasiz, lekin ular ishni ancha qulaylashtiradi.</p>\n<h2>Teglar (tag) — muhim nuqtalarni belgilash</h2>\n<p><strong>Teg</strong> — bu biror muhim commitga qo'yiladigan <strong>nom belgisi</strong>. Ko'pincha u dasturning <strong>versiyasi</strong> (relizi) ni belgilash uchun ishlatiladi: <code>v1.0</code>, <code>v2.3</code> va hokazo. Shunda keyinchalik \"dasturning 1.0 versiyasi qaysi commit edi?\" degan savolga oson javob topasiz.</p>\n<p><strong>Teglar ro'yxatini ko'rish:</strong></p>\n<pre>git tag</pre>\n<p><strong>Yangi teg yaratish.</strong> Odatda izohli (annotated) teg ishlatiladi — u kim, qachon va nega teg qo'yganini ham saqlaydi:</p>\n<pre>git tag -a v1.0 -m \"Birinchi barqaror versiya\"</pre>\n<p>Bu yerda:</p>\n<ul><li><code>-a</code> — izohli (annotated) teg;</li><li><code>v1.0</code> — teg nomi;</li><li><code>-m</code> — teg izohi.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Ikki xil teg</div><p>Ikki turdagi teg bor: <strong>izohli</strong> (<code>-a</code>, kim/qachon/nega ma'lumotini saqlaydi — relizlar uchun shu tavsiya etiladi) va <strong>yengil</strong> (shunchaki nom, qo'shimcha ma'lumotsiz). Amalda deyarli doim izohli teg (<code>-a</code>) ishlatiladi.</p></div>\n<p><strong>Teglar odatda avtomatik yuborilmaydi.</strong> <code>git push</code> teglarни o'zi bilan olib ketmaydi — ularни alohida yuborish kerak:</p>\n<pre>git push origin v1.0        # bitta tegni yuborish\ngit push origin --tags      # hamma teglarni yuborish</pre>\n<h2>Taxalluslar (alias) — buyruqlarni qisqartirish</h2>\n<p>Ba'zi buyruqlarни tez-tez yozasiz va ular uzun bo'lishi mumkin. <strong>Taxallus</strong> (alias) — bu uzun buyruqqa beradigan qisqa nom. Masalan, <code>git status</code> o'rniga <code>git st</code> yozishni xohlasangiz:</p>\n<pre>git config --global alias.st status</pre>\n<p>Endi <code>git st</code> — aynan <code>git status</code> bilan bir xil ishlaydi. Yana bir nechta mashhur taxalluslar:</p>\n<pre>git config --global alias.co checkout\ngit config --global alias.br branch\ngit config --global alias.ci commit\ngit config --global alias.last \"log -1\"</pre>\n<p>Endi <code>git co</code>, <code>git br</code>, <code>git ci</code>, <code>git last</code> ishlaydi. (<code>checkout</code> va <code>branch</code> ni keyingi bobda o'rganamiz.)</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Taxalluslar — shaxsiy qulaylik</div><p>Taxalluslar <code>--global</code> sozlama bo'lgani uchun butun kompyuteringizда ishlaydi. Ular faqat sizning qulayligingiz uchun — jamoadagi boshqalar sizning taxalluslaringizни ko'rmaydi. O'zingizga qulay qisqartmalarни o'ylab toping.</p></div>\n<h2>Bob yakuni</h2>\n<p>Tabriklaymiz — Git asoslarini o'rgandingiz! Endi siz:</p>\n<ul><li>repozitoriy ocha olasiz (<code>init</code>, <code>clone</code>);</li><li>o'zgarishlarni saqlay olasiz (<code>status</code>, <code>add</code>, <code>commit</code>);</li><li>keraksiz fayllarни e'tiborsiz qoldira olasiz (<code>.gitignore</code>) va farqlarни ko'ra olasiz (<code>diff</code>);</li><li>fayllarni o'chira/ko'chira olasiz (<code>rm</code>, <code>mv</code>);</li><li>tarixни ko'ra olasiz (<code>log</code>);</li><li>xatolarni ortga qaytara olasiz (<code>restore</code>, <code>--amend</code>);</li><li>server bilan ishlay olasiz (<code>remote</code>, <code>push</code>, <code>pull</code>);</li><li>muhim nuqtalarни belgilay olasiz (<code>tag</code>) va buyruqlarни qisqartira olasiz (<code>alias</code>).</li></ul>\n<p>Keyingi bobda Git'ning eng kuchli imkoniyati — <strong>branchlar (tarmoqlar)</strong> bilan tanishamiz: parallel ishlash va o'zgarishlarni birlashtirish.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Teg (tag) nima uchun ishlatiladi?</p>",
+   "options": [
+    "Branch yaratish uchun",
+    "Faylni o'chirish uchun",
+    "Muhim commitni (masalan, dastur versiyasini) nom bilan belgilash uchun",
+    "Commit izohini yozish uchun"
+   ]
+  },
+  {
+   "q": "<p>Teglar ro'yxatini ko'rish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git show tag</code>",
+    "<code>git tag</code>",
+    "<code>git tags --list</code>",
+    "<code>git log --tags</code>"
+   ]
+  },
+  {
+   "q": "<p>Izohli (annotated) teg yaratish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git tag -a v1.0 -m \"Izoh\"</code>",
+    "<code>git push v1.0</code>",
+    "<code>git commit -t v1.0</code>",
+    "<code>git tag v1.0</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git push</code> teglar bilan nima qiladi?</p>",
+   "options": [
+    "Teglarni o'chiradi",
+    "Teglarni yaratadi",
+    "Teglarni avtomatik yubormaydi — ularni alohida yuborish kerak (<code>--tags</code> yoki teg nomi bilan)",
+    "Hamma teglarni avtomatik yuboradi"
+   ]
+  },
+  {
+   "q": "<p>Taxallus (alias) nima?</p>",
+   "options": [
+    "Masofaviy repozitoriy",
+    "Uzun buyruqqa beriladigan qisqa nom",
+    "Commit turi",
+    "Yangi branch"
+   ]
+  },
+  {
+   "q": "<p><code>git status</code> ni <code>git st</code> qilib qisqartirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git st = status</code>",
+    "<code>git alias st status</code>",
+    "<code>git shortcut st status</code>",
+    "<code>git config --global alias.st status</code>"
+   ]
+  },
+  {
+   "q": "<p>Taxalluslar haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Ular commit bilan yuboriladi",
+    "Ular <code>--global</code> sozlama — faqat sizning kompyuteringizda ishlaydi, jamoa ko'rmaydi",
+    "Ular loyihani sekinlashtiradi",
+    "Ular hamma jamoaга avtomatik tarqaladi"
+   ]
+  }
+ ],
+ "source": "12-teglar-va-taxallus"
+}

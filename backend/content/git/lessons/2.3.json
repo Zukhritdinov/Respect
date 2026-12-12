@@ -1,0 +1,74 @@
+{
+ "id": "2.3",
+ "topic": 2,
+ "title": "Keraksiz fayllar (.gitignore) va o'zgarishni ko'rish (git diff)",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Keraksiz fayllarni .gitignore bilan e'tiborsiz qoldirishni va git diff bilan aniq nima o'zgarganini ko'rishni bilish.</p>\n<div class=\"theory\"><p>Loyihada har bir fayl ham Git kuzatishiga arzimaydi. Ba'zi fayllar avtomatik hosil bo'ladi yoki maxfiy bo'ladi — ularni Git'ga qo'shish shart emas, hatto zararli. Bu darsda shunday fayllarni qanday <strong>e'tiborsiz qoldirishni</strong>, va o'zgarishlarni aniq <strong>ko'rishni</strong> o'rganamiz.</p>\n<h2>.gitignore — keraksiz fayllarni e'tiborsiz qoldirish</h2>\n<p>Har safar <code>git status</code> yozganingizda, kuzatilmaydigan keraksiz fayllar ro'yxatni to'ldirib, chalkashtirsa — bu bezovta qiladi. Yechim: loyiha papkasida <strong><code>.gitignore</code></strong> degan maxsus fayl yaratasiz va unга e'tibor bermaslik kerak bo'lgan fayllar/papkalarni yozasiz. Git ularни umuman ko'rsatmaydi va kuzatmaydi.</p>\n<p><code>.gitignore</code> fayli ichida har qatorda bitta qoida bo'ladi:</p>\n<pre># izoh — # bilan boshlanadi\nnode_modules/        # butun papkani e'tiborsiz qoldirish (oxirida /)\n*.log                # .log bilan tugaydigan hamma fayl\n.env                 # maxfiy sozlamalar fayli\n__pycache__/         # Python keshi</pre>\n<p>Bu yerda:</p>\n<ul><li><code>#</code> bilan boshlangan qator — izoh;</li><li><code>nom/</code> (oxirida slash) — butun papkani e'tiborsiz qoldiradi;</li><li><code>*.log</code> — <code>*</code> istalgan nomni bildiradi, ya'ni <code>.log</code> bilan tugaydigan hamma fayl;</li><li>oddiy nom (<code>.env</code>) — aynan o'sha fayl.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Maxfiy fayllarni albatta e'tiborsiz qoldiring</div><p>Parollar, API kalitlari, maxfiy sozlamalar (<code>.env</code> kabi) HECH QACHON Git'ga tushmasligi kerak — ayniqsa GitHub'ga yuborsangiz, ular hammaga ochiq bo'lib qoladi. Bunday fayllarni loyihaning boshida darhol <code>.gitignore</code> ga yozib qo'ying.</p></div>\n<div class=\"callout callout-info\"><div class=\"callout-title\">.gitignore ning o'zi Git'ga qo'shiladi</div><p><code>.gitignore</code> faylining o'zi esa, aksincha, Git'ga qo'shiladi (<code>git add .gitignore</code> va commit). Shunda jamoadagi hamma bir xil qoidalardan foydalanadi.</p></div>\n<h2>git diff — aniq nima o'zgardi</h2>\n<p><code>git status</code> qaysi fayllar o'zgarganini aytadi, lekin <strong>aniq nima</strong> o'zgarganini — qaysi qator qo'shilgan, qaysisi o'chirilganini — ko'rsatmaydi. Buning uchun <strong><code>git diff</code></strong> bor.</p>\n<p><strong>Indekslanmagan o'zgarishlar</strong> (ya'ni o'zgartirdingiz, lekin hali <code>git add</code> qilmadingiz) ni ko'rish:</p>\n<pre>git diff</pre>\n<p>Natijada Git o'zgarishlarni qator-ba-qator ko'rsatadi:</p>\n<ul><li><code>+</code> bilan boshlangan qator — <strong>qo'shilgan</strong> qator;</li><li><code>-</code> bilan boshlangan qator — <strong>o'chirilgan</strong> qator.</li></ul>\n<pre>-Eski qator\n+Yangi qator</pre>\n<p><strong>Indekslangan</strong> (ya'ni <code>git add</code> qilib bo'lgan) o'zgarishlarni ko'rish uchun <code>--staged</code> qo'shasiz:</p>\n<pre>git diff --staged</pre>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Ikkisining farqini eslang</div><p><code>git diff</code> — hali <code>git add</code> qilinmagan o'zgarishlarni ko'rsatadi. <code>git diff --staged</code> — <code>git add</code> qilingan (commitga tayyor) o'zgarishlarni ko'rsatadi. Commitdan oldin <code>git diff --staged</code> bilan \"aynan nimani saqlayapman?\" deb tekshirish — juda foydali odat.</p></div>\n<h2>Odatiy ish oqimi</h2>\n<p><code>.gitignore</code> va <code>diff</code> bilan to'liqroq ish oqimi shunday ko'rinadi:</p>\n<pre>git status            # nima o'zgardi?\ngit diff              # aniq nima o'zgardi (hali add qilinmaganlar)?\ngit add fayl.txt      # kerakligini belgilaymiz\ngit diff --staged     # commitga aynan nima kirishini tekshiramiz\ngit commit -m \"Izoh\"  # saqlaymiz</pre></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>.gitignore</code> fayli nima uchun ishlatiladi?</p>",
+   "options": [
+    "Fayllarni o'chirish uchun",
+    "Parollarni shifrlash uchun",
+    "Git e'tibor bermasligi (kuzatmasligi) kerak bo'lgan fayllarni ro'yxatlash uchun",
+    "Commit izohlarini saqlash uchun"
+   ]
+  },
+  {
+   "q": "<p><code>.gitignore</code> da <code>*.log</code> qatori nimani bildiradi?</p>",
+   "options": [
+    "<code>.log</code> bilan tugaydigan hamma faylni e'tiborsiz qoldirish",
+    "Faqat <code>log</code> nomli bitta faylni",
+    "Barcha fayllarni",
+    "<code>log</code> papkasini yaratish"
+   ]
+  },
+  {
+   "q": "<p>Parollar va maxfiy sozlamalar (<code>.env</code>) haqida to'g'ri gap qaysi?</p>",
+   "options": [
+    "Ular albatta commit qilinishi kerak",
+    "Git ularni o'zi himoyalaydi",
+    "Ular GitHub'da ochiq bo'lsa ham zarari yo'q",
+    "Ular Git'ga tushmasligi uchun <code>.gitignore</code> ga yozilishi kerak"
+   ]
+  },
+  {
+   "q": "<p>Fayl ichida aynan qaysi qatorlar o'zgarganini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "<code>git log</code>",
+    "<code>git status</code>",
+    "<code>git add</code>",
+    "<code>git diff</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git diff</code> natijasida <code>+</code> bilan boshlangan qator nimani bildiradi?</p>",
+   "options": [
+    "O'zgarmagan qatorni",
+    "O'chirilgan qatorni",
+    "Qo'shilgan qatorni",
+    "Xato qatorni"
+   ]
+  },
+  {
+   "q": "<p><code>git diff</code> va <code>git diff --staged</code> farqi nima?</p>",
+   "options": [
+    "<code>git diff</code> faqat yangi fayllarni ko'rsatadi",
+    "<code>--staged</code> o'zgarishlarni o'chiradi",
+    "<code>git diff</code> — hali add qilinmagan, <code>git diff --staged</code> — add qilingan o'zgarishlarni ko'rsatadi",
+    "Ular bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>.gitignore</code> faylining o'zi bilan nima qilinadi?</p>",
+   "options": [
+    "U ham Git'ga qo'shiladi (commit qilinadi), toki jamoada bir xil qoidalar bo'lsin",
+    "U hech qachon commit qilinmaydi",
+    "U faqat GitHub'da yaratiladi",
+    "U avtomatik o'chiriladi"
+   ]
+  }
+ ],
+ "source": "07-gitignore-va-diff"
+}

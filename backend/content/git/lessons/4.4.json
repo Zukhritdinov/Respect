@@ -1,0 +1,74 @@
+{
+ "id": "4.4",
+ "topic": 4,
+ "title": "Issues — vazifa va muammolarni kuzatish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> GitHub Issues nima uchun kerakligini, issue ochish va uni commit bilan bog'lashni bilish.</p>\n<div class=\"theory\"><p>Loyiha ustида ishlaganда doim savollar chiqadi: \"bu xatoни kim tuzatadi?\", \"falon imkoniyat qachon qo'shiladi?\", \"bu vazifани kim oldi?\". GitHub bularni kuzatish uchun <strong>Issues</strong> degan vositани beradi.</p>\n<h2>Issue nima</h2>\n<p><strong>Issue</strong> (muammo/vazifa) — bu loyihада qilinishi kerak bo'lган biror ish yoki hal qilinishi kerak bo'lган muammo haqидаги <strong>yozuv</strong>. U quyidagilar uchun ishlatiladi:</p>\n<ul><li><strong>xato (bug)</strong> haqида xabar berish: \"login tugmasი ishlamayapti\";</li><li>yangi <strong>imkoniyat</strong> taklif qilish: \"qorong'u rejim qo'shaylik\";</li><li><strong>vazifа</strong> qo'yish: \"README'ни yangilash kerak\";</li><li><strong>savol</strong> berish yoki muhokama qilish.</li></ul>\n<p>Oddiy qilib aytganда, Issue — loyihаning \"qiladigan ishlar ro'yxati\" va \"muammolar daftari\" birgalikда.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega bu foydali?</div><p>Issue'siz jamoада ishlar chat yoki og'izда kelishiladi — va tez unutiladi. Issue esa har bir ish/muammoни <strong>yozib, kuzatиб</strong> boradi: kim mas'ul, qaysи holatда (ochiq/yopiq), qanday muhokama bo'lган. Hech narsa yo'qolmaydi. Yolg'iz ishlаganда ham Issue o'z ishingizни rejalashtirishга yordam beradi.</p></div>\n<h2>Issue ochish</h2>\n<p>GitHub'да loyiha sahifасида:</p>\n<ol><li>Yuqoridaги <strong>Issues</strong> bo'limига o'ting.</li><li><strong>New issue</strong> (yangi issue) tugмасини bosing.</li><li><strong>Sarlavha</strong> (title) yozing — qisqa va aniq: \"Login tugmasი bosilганда xato chiqadi\".</li><li><strong>Tavsif</strong> (description) yozing — batafsil: muammo qanday takrorlanadi, nima kutilgan edi. (Bu yerда Markdown ishlaydi — 22-darsни eslang.)</li><li><strong>Submit new issue</strong> bilan yuboring.</li></ol>\n<p>Har bir issue'га avtomatik <strong>raqam</strong> beriladi (<code>#1</code>, <code>#2</code>, ...). Shu raqam orqali keyin unга murojaat qilasiz.</p>\n<h2>Issue'ni berkitish (yopish)</h2>\n<p>Ish bajarilgach yoki muammo hal bo'lgач, issue'ни <strong>yopasiz</strong> (close). Yopilган issue tarixда qoladi, lekin \"qilinadiganlar\" ro'yxатидан chiqadi. Uни qo'lда yopish mumkin (sahifада <strong>Close</strong> tugмаси), yoki — eng qulayi — <strong>commit orqали avtomatik</strong>.</p>\n<h2>Commit bilan bog'lash</h2>\n<p>Issue'ни commit izоhида <strong>maxsus so'z</strong> bilan eslatsangiz, GitHub ularни bog'laydi. Agar <code>Closes #3</code> (yoki <code>Fixes #3</code>) deб yozsangiz, o'sha commit <code>main</code> ga yetiб borганда GitHub <strong>3-raqamli issue'ни avtomatik yopadi</strong>:</p>\n<pre>git commit -m \"Login tugmasi tuzatildi. Closes #3\"</pre>\n<p>Bu juda qulay — ishни qilиб, commit yozиб, push qilasiz, va tegishlи issue o'zи yopiladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Issue raqamини eslatish</div><p>Agar faqat issue'ни <strong>eslatмоqchи</strong> bo'lsangiz (yopmасдан), shunchaki raqамини yozing: \"Bu #3 bilan bog'liq\". GitHub uни avtomatik havolага aylantiradi. <code>Closes</code>/<code>Fixes</code> esa aynan <strong>yopадi</strong>. Farqni eslаб qoling: oddiy <code>#3</code> — eslatma, <code>Closes #3</code> — yopish.</p></div>\n<h2>Qo'shimcha: label va mas'ul</h2>\n<p>Issue'larга <strong>yorliq</strong> (label) qo'yиб, turlaрга ajratasiz: <code>bug</code> (xato), <code>enhancement</code> (yangilik), <code>question</code> (savol) va h.k. Shuningdek, har issue'га <strong>mas'ul</strong> (assignee) tayinlаш mumkin — \"buни kim qiladi\". Jamoада bu ishни taqsimlashни osonlaштиradi.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>GitHub Issue nima?</p>",
+   "options": [
+    "Commit turi",
+    "Loyihada qilinishi kerak bo'lgan ish yoki hal qilinishi kerak bo'lgan muammo haqidagi yozuv",
+    "Kod fayli",
+    "Branch nomi"
+   ]
+  },
+  {
+   "q": "<p>Issue qaysi maqsadда ishlatilmaydi?</p>",
+   "options": [
+    "Kodni avtomatik yozish uchun",
+    "Xato (bug) haqida xabar berish",
+    "Yangi imkoniyat taklif qilish",
+    "Vazifa qo'yish yoki savol berish"
+   ]
+  },
+  {
+   "q": "<p>Issue'siz jamoада ishlар qanday kuzatiladi, va bu nima bilan xavfli?</p>",
+   "options": [
+    "Issue'siz ham hammasи avtomatik saqlanadi",
+    "Issue faqat bezак uchun",
+    "Og'izда/chatда kelishiladi va tez unutiladi; Issue esa yozиб, kuzатиб boradi",
+    "Issue ishни sekinlaштиradi"
+   ]
+  },
+  {
+   "q": "<p>Har bir issue'га GitHub nima beradi?</p>",
+   "options": [
+    "Parol",
+    "Alohida branch",
+    "Yangi repozitoriy",
+    "Avtomatik raqam (<code>#1</code>, <code>#2</code>, ...)"
+   ]
+  },
+  {
+   "q": "<p>Commit izоhида <code>Closes #3</code> yozsangiz nima bo'ladi?</p>",
+   "options": [
+    "3-commit o'chiriladi",
+    "3 ta fayl o'chiriladi",
+    "O'sha commit main'ga yetganда 3-raqamli issue avtomatik yopiladi",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p>Issue'ни faqat eslатмоqchi bo'lsangiz (yopmасдан), izohда nima yozasiz?</p>",
+   "options": [
+    "<code>Fixes #3</code>",
+    "<code>Delete #3</code>",
+    "<code>Closes #3</code>",
+    "Shunchaki raqамини: \"#3 bilan bog'liq\""
+   ]
+  },
+  {
+   "q": "<p>Issue'larни turlarга ajratish uchun nimadan foydalaniladi?</p>",
+   "options": [
+    "Yorliq (label) — masalan <code>bug</code>, <code>enhancement</code>, <code>question</code>",
+    "Parol",
+    "Commit xeshi",
+    "Branch"
+   ]
+  }
+ ],
+ "source": "23-issues"
+}

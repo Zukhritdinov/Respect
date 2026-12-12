@@ -1,0 +1,74 @@
+{
+ "id": "5.3",
+ "topic": 5,
+ "title": "Cherry-pick — bitta commitni ko'chirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> git cherry-pick bilan bitta aniq commitni boshqa branchga ko'chirishni va qachon kerakligini tushunish.</p>\n<div class=\"theory\"><p>Ba'zan butun branchни emas, undan <strong>faqat bitta commitni</strong> boshqa branchga olib o'tmoqchи bo'lasiz. Buning uchun <strong><code>git cherry-pick</code></strong> bor. Nomи ham shuni aytadi: \"gilos terish\" — ya'ni kerakli bitta donани tanlab olish.</p>\n<h2>Muammo: faqat bitta commit kerak</h2>\n<p>Tasavvur qiling, <code>rivojlantirish</code> degan branchда uch commit qildingiz. Shu payt bitta commit — masalan, muhim xato tuzatishi — <strong>darhol <code>main</code> ga ham kerak</strong> bo'lиб qoldi. Lekin qolган ikki commit hali tayyor emas, ularni <code>main</code> ga qo'шиб bo'лмайди.</p>\n<p>Butun branchni merge qilsangiz — tayyor bo'lмаган ikki commit ham tushadi. Kerak emas. Sizга <strong>aynan o'sha bitta commit</strong> kerak. Mana shu yerда cherry-pick yordam beradi.</p>\n<h2>git cherry-pick</h2>\n<p>Cherry-pick bitta commitни <strong>nusxalaб</strong>, joriy branchning oxirига <strong>qo'шади</strong>. Avval kerakli commitning <strong>xeshини</strong> bilиб olasiz (9-дарс, <code>git log --oneline</code>):</p>\n<pre>git log --oneline</pre>\n<pre>a1b2c3d Muhim xato tuzatildi      &lt;- shu kerak\n9f8e7d6 Yarim ish 2\n1234abc Yarim ish 1</pre>\n<p>Keyin <code>main</code> ga o'tиб, o'sha commitни cherry-pick qilasiz:</p>\n<pre>git switch main\ngit cherry-pick a1b2c3d</pre>\n<p>Tamоm — <code>a1b2c3d</code> commitidaги o'zгариш endi <code>main</code> да ham bor. Qolган ikki commit esa <code>rivojlantirish</code> branchдa qolди, tegmадик.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Merge'dan farqi</div><ul><li><strong>merge</strong> (15-дарс) — branchning <strong>hamма</strong> commitlarini birlaштiradi;</li><li><strong>cherry-pick</strong> — branchдан <strong>faqat siz tanlagan bitta</strong> (yoki bir nechта) commitни oladi.</li></ul>\n<p>Ya'ni cherry-pick — \"tanlab olish\" vositаси.</p></div>\n<h2>Bir nechта commitni ko'chirish</h2>\n<p>Bir nechта commitни birdan cherry-pick qilиш ham mumkin — xeshларни ketма-ket yozib:</p>\n<pre>git cherry-pick a1b2c3d 7e8f9a0</pre>\n<p>Bu ikki commitni ham joriy branchга ko'chиради.</p>\n<h2>Qachon ishlatiladi?</h2>\n<p>Cherry-pick quyidаги holatларда foydali:</p>\n<ul><li><strong>shoshilinch tuzatish</strong> (hotfix): bitta xato tuzatishини boshqa branchга darhol ko'chириш kerak bo'лganда;</li><li>adashиб <strong>noto'g'ri branchда</strong> commit qilган bo'lsangiz — uni to'g'ri branchга ko'chириш uchun;</li><li>boshqa branchдаги <strong>bitta foydali o'zгариш</strong>ни olмоqchи bo'lsangiz, qolганини emas.</li></ul>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Ehtiyot bo'ling — nusxa yaratadi</div><p>Cherry-pick commitning <strong>nusxаsини</strong> yaratadi (yangi xesh bilan). Ya'ni asl commit o'z branchида qoladi, <code>main</code> да esa uning nusxаsи paydo bo'ladi. Bir xil o'zгариш ikki joyда bo'либ qolмаслиги uchun, keyinchalik o'sha branchni merge qilсангиз, ehtiyot bo'ling (ba'zан bu takror yoki kичик konflikt keltиради). Shuning uchun cherry-pick'ни kerak bo'лганда, o'ylаб ishlatinг — har kuni ishlатиладиган vosita emas.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>git cherry-pick</code> nima qiladi?</p>",
+   "options": [
+    "Butun branchni birlashtiradi",
+    "Bitta aniq commitni boshqa branchning oxiriga nusxalab qo'shadi",
+    "Branchni o'chiradi",
+    "Hamma commitlarni ko'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Merge va cherry-pick farqi nima?</p>",
+   "options": [
+    "Ular bir xil",
+    "Merge branchning hamма commitlarини oladi; cherry-pick faqat tanlangan bittasini",
+    "Cherry-pick faqat main uchun",
+    "Cherry-pick hammasini, merge bittasini"
+   ]
+  },
+  {
+   "q": "<p>Cherry-pick qilишдan oldin nimani bilib olish kerak?</p>",
+   "options": [
+    "Faylning hajmини",
+    "Kerakli commitning xeshini (<code>git log --oneline</code> orqали)",
+    "Branch parolини",
+    "Internet tezlигини"
+   ]
+  },
+  {
+   "q": "<p>Qaysi holat cherry-pick uchun tipik misol?</p>",
+   "options": [
+    "Bitta shoshilinch xato tuzatishini boshqa branchга darhol ko'chириш",
+    "Internetни tezlaштириш",
+    "Yangi hisob ochиш",
+    "Butun loyihani o'chириш"
+   ]
+  },
+  {
+   "q": "<p>Bir nechта commitni birdan cherry-pick qilиш uchun nima qilinadi?</p>",
+   "options": [
+    "Mumkin emas, faqat bitta",
+    "Xeshларни ketма-ket yoziladi: <code>git cherry-pick xesh1 xesh2</code>",
+    "<code>git merge</code> ishlatiladi",
+    "Har birини alohida branchга qo'шiladi"
+   ]
+  },
+  {
+   "q": "<p>Cherry-pick commit bilan aslida nima qiladi?</p>",
+   "options": [
+    "Uning nusxаsини (yangi xesh bilan) yaratadi; asl commit o'z branchида qoladi",
+    "Asl commitни o'chиради",
+    "Commitни ikkala branchдан ham o'chиради",
+    "Hech narsa yaratмайди"
+   ]
+  },
+  {
+   "q": "<p>Cherry-pick haqида qaysi maslahat to'g'ri?</p>",
+   "options": [
+    "Merge o'рнига doim ishlатиш kerak",
+    "Kerak bo'лганда, o'ylаб ishlatиш kerak — har kuni ishlатиладиган vosita emas",
+    "Har bir commit uchun ishlатиш kerak",
+    "Hech qachon ishlатмаслик kerak"
+   ]
+  }
+ ],
+ "source": "29-cherry-pick"
+}

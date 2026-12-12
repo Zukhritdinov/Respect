@@ -1,0 +1,74 @@
+{
+ "id": "2.6",
+ "topic": 2,
+ "title": "Amallarni ortga qaytarish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Oxirgi commitни tuzatish (--amend), indeksdan olib qo'yish (git restore --staged) va fayl o'zgarishini bekor qilishni bilish.</p>\n<div class=\"theory\"><p>Ishlаш jarayonida xato qilish tabiiy: izohni noto'g'ri yozdingiz, keraksiz faylni <code>git add</code> qildingiz yoki faylni buzib, kechagi holatga qaytmoqchisiz. Git bularni to'g'rilashning qulay yo'llarini beradi. Bu darsda eng ko'p kerak bo'ladigan uchta holatni ko'ramiz.</p>\n<h2>1. Oxirgi commitни tuzatish: --amend</h2>\n<p>Commit qilib bo'lgach, \"izohда xato bor edi\" yoki \"bitta faylni qo'shishni unutibman\" deb sezsangiz — butun commitni qaytadan qilish shart emas. <strong><code>--amend</code></strong> oxirgi commitни <strong>ustidan yangilaydi</strong>:</p>\n<pre># izohni to'g'rilash:\ngit commit --amend -m \"To'g'ri izoh matni\"</pre>\n<p>Agar unutgan faylni qo'shmoqchi bo'lsangiz — avval uni <code>git add</code> qiling, keyin amend qiling:</p>\n<pre>git add unutilgan.txt\ngit commit --amend -m \"Izoh (endi fayl ham qo'shildi)\"</pre>\n<p><code>--amend</code> yangi commit yaratmaydi — oxirgisining <strong>o'rnini egallaydi</strong>.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Yuborilgan commitni amend qilmang</div><p><code>--amend</code> oxirgi commitni o'zgartiradi — ya'ni uning xeshi yangisiga almashadi. Agar commitni allaqachon serverga (GitHub'ga) yuborgan bo'lsangiz va boshqalar uni olgan bo'lsa, amend qilish chalkashlik keltiradi. Qoida: <strong>faqat hali hech kimga yubormagan</strong> (lokal) oxirgi commitni amend qiling.</p></div>\n<h2>2. Indeksdan olib qo'yish: git restore --staged</h2>\n<p>Adashib faylni <code>git add</code> qildingizmi? Uni commitdan oldin indeksdan (staging) olib qo'yish oson:</p>\n<pre>git restore --staged fayl.txt</pre>\n<p>Bu buyruq faylni <strong>indeksdan chiqaradi</strong>, lekin fayldagi o'zgarishlaringizga <strong>tegmaydi</strong> — ular saqlanib qoladi, shunchaki endi \"staged\" emas. (<code>git status</code> ham sizga aynan shu buyruqni eslatib turadi.)</p>\n<h2>3. Fayldagi o'zgarishni bekor qilish: git restore</h2>\n<p>Faylни buzib qo'ydingiz va <strong>oxirgi commitdagi holatiga qaytarmoqchisiz</strong> (ya'ni add qilinmagan o'zgarishlaringizdan voz kechmoqchisiz)? Buning uchun:</p>\n<pre>git restore fayl.txt</pre>\n<p>Bu faylni oxirgi saqlangan holatiga qaytaradi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Bu o'zgarishni butunlay yo'qotadi</div><p><code>git restore fayl.txt</code> fayldagi <strong>saqlanmagan</strong> o'zgarishlarni butunlay o'chiradi — ularni qaytarib bo'lmaydi. Shuning uchun uni faqat \"bu o'zgarishlar menga umuman kerak emas\" deб ishonch hosil qilganingizda ishlating.</p></div>\n<h2>Qisqa jadval</h2>\n<p>Uch holatni esda saqlash uchun:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Muammo</th><th>Yechim</th></tr></thead><tbody><tr><td>Oxirgi commit izohi/mazmuni xato</td><td><code>git commit --amend</code></td></tr><tr><td>Adashib <code>git add</code> qildim</td><td><code>git restore --staged fayl</code></td></tr><tr><td>Fayldagi (add qilinmagan) o'zgarishdan voz kechaman</td><td><code>git restore fayl</code></td></tr></tbody></table></div>\n<div class=\"callout callout-info\"><div class=\"callout-title\">git status — sizning do'stingiz</div><p>Nima qilishni unutsangiz, <code>git status</code> yozing. U nafaqat holatni ko'rsatadi, balki \"indeksdan olish uchun <code>git restore --staged ...</code>\" kabi aniq maslahatlar ham beradi. Shuning uchun u eng ko'p ishlatiladigan buyruq.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Oxirgi commit izohida xato bor. Uni qanday to'g'rilaysiz?</p>",
+   "options": [
+    "<code>git commit -m \"To'g'ri izoh\"</code> (yangi commit)",
+    "<code>git commit --amend -m \"To'g'ri izoh\"</code>",
+    "<code>git restore</code>",
+    "<code>git log</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git commit --amend</code> nima qiladi?</p>",
+   "options": [
+    "Oxirgi commitни yangilaydi (o'rnini egallaydi), yangi commit yaratmaydi",
+    "Faylni o'chiradi",
+    "Hamma commitlarni o'chiradi",
+    "Har doim yangi commit qo'shadi"
+   ]
+  },
+  {
+   "q": "<p>Adashib <code>git add</code> qilingan faylni commitdan oldin indeksdan olib qo'yish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git commit --amend</code>",
+    "<code>git add --undo fayl</code>",
+    "<code>git restore --staged fayl</code>",
+    "<code>git rm fayl</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git restore --staged fayl.txt</code> fayldagi o'zgarishlaringizga nima qiladi?</p>",
+   "options": [
+    "Hech narsa — o'zgarishlar saqlanadi, fayl faqat indeksdan chiqadi",
+    "Faylni o'chiradi",
+    "Faylni commit qiladi",
+    "O'zgarishlarni butunlay o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Faylni oxirgi commitdagi holatiga qaytarib, add qilinmagan o'zgarishlardan voz kechish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git status</code>",
+    "<code>git restore fayl.txt</code>",
+    "<code>git restore --staged fayl.txt</code>",
+    "<code>git commit --amend</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git restore fayl.txt</code> ni ishlatishda nimaga ehtiyot bo'lish kerak?</p>",
+   "options": [
+    "U hech qanday ta'sir qilmaydi",
+    "U butun loyihani o'chiradi",
+    "U fayldagi saqlanmagan o'zgarishlarni butunlay o'chiradi (qaytarib bo'lmaydi)",
+    "U faylni internetga yuboradi"
+   ]
+  },
+  {
+   "q": "<p>Serverga (GitHub'ga) allaqachon yuborilgan commitni <code>--amend</code> qilish nega tavsiya etilmaydi?</p>",
+   "options": [
+    "Chunki <code>--amend</code> umuman ishlamaydi",
+    "Chunki commit xeshi o'zgaradi va bu boshqalarda chalkashlik keltiradi",
+    "Chunki fayllar o'chadi",
+    "Chunki internet o'chadi"
+   ]
+  }
+ ],
+ "source": "10-ortga-qaytarish"
+}

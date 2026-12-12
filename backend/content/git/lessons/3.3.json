@@ -1,0 +1,74 @@
+{
+ "id": "3.3",
+ "topic": 3,
+ "title": "Merge: branchlarni birlashtirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Branchda qilingan ishni main'ga qo'shish (git merge), fast-forward va oddiy merge farqini tushunish.</p>\n<div class=\"theory\"><p>Branchда yangi ishni tugatdingiz va u tayyor. Endi uni asosiy branchга (<code>main</code>) <strong>qaytarib qo'shish</strong> kerak. Bu amal — <strong>merge</strong> (birlashtirish). Branchlar hikoyasining asosiy qismi shu.</p>\n<h2>Merge qanday ishlaydi</h2>\n<p>Merge — bu bir branchдaги o'zgarishlarни boshqa branchга <strong>olib kelish</strong>. Odatda tartib shunday:</p>\n<ol><li>avval o'zgarishlarни <strong>qabul qiladigan</strong> branchga o'tasiz (odatda <code>main</code>);</li><li>keyin kerakli branchни unga <strong>merge</strong> qilasiz.</li></ol>\n<p>Ya'ni: \"men hozir shu branchдaman, falon branchни shunga qo'shaman\".</p>\n<pre>git switch main                   # qabul qiladigan branchga o'tamiz\ngit merge yangi-imkoniyat         # yangi-imkoniyatni main'ga qo'shamiz</pre>\n<p>Shu ikki buyruqдан keyin <code>yangi-imkoniyat</code> branchidagi hamma commitlar <code>main</code> ga qo'shiladi. Endi <code>main</code> da ham o'sha ish bor.</p>\n<h2>Fast-forward: eng oddiy holat</h2>\n<p>Agar siz branch ajratganingizdan keyin <code>main</code> da <strong>hech qanday yangi commit bo'lmagan</strong> bo'lsa, merge juda oddiy bo'ladi. Git shunchaki <code>main</code> ko'rsatkichини oldinga, branch turgan joyga <strong>suradi</strong>. Buni <strong>fast-forward</strong> (oldinga surish) deyiladi.</p>\n<pre>Avval:\nmain\n  |\n  *----*          (yangi-imkoniyat shu yergacha ishladi)\n       |\n   yangi-imkoniyat\n\nMerge'dan keyin (fast-forward):\n            main\n             |\n  *----*----*\n             |\n        yangi-imkoniyat</pre>\n<p>Git buni \"Fast-forward\" deb aytadi. Hech qanday yangi commit yaratilmaydi — faqat <code>main</code> yorlig'i oldinga suriladi.</p>\n<h2>Oddiy (3 tomonlama) merge</h2>\n<p>Endi boshqa holat: siz branchда ishlab turganingizда, kimdir (yoki o'zingiz) <code>main</code> ga ham yangi commit qo'shgan bo'lsa. Ya'ni ikkala branch ham oldinga ketgan. Bunda Git ikkala tomonning o'zgarishini <strong>qo'shib</strong>, yangi, maxsus <strong>merge commit</strong> yaratadi.</p>\n<pre>  *----*----A        (main'da yangi ish: A)\n   \\\n    *----B           (yangi-imkoniyat'da ish: B)\n\nMerge'dan keyin:\n  *----*----A----M   (M — merge commit, A va B ni birlashtiradi)\n   \\        /\n    *----B</pre>\n<p>Bu holatда Git A va B ni avtomatik birlashtiradi va <code>M</code> degan yangi merge commit yaratadi. Ko'p hollarда buni o'zi muvaffaqiyatli qiladi — sizdan faqat merge commit izohини tasdiqlashни so'rashi mumkin.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Ikki holat, bitta buyruq</div><p>Sizning ishingiz ikkala holatда ham bir xil: <code>git merge &lt;branch&gt;</code>. Fast-forward bo'ladimi yoki merge commit bo'ladimi — buni Git o'zi hal qiladi. Siz faqat natijani ko'rasiz.</p></div>\n<h2>Merge tugagach: branchни tozalash</h2>\n<p>Branchдaги ish <code>main</code> ga qo'shilgach, o'sha branch endi kerak emas. Uni o'chirib, loyihani toza saqlaysiz:</p>\n<pre>git branch -d yangi-imkoniyat</pre>\n<p><code>-d</code> (delete) merge qilingan branchни xavfsiz o'chiradi. (Ish allaqachon <code>main</code> да bo'lgani uchun hech narsa yo'qolmaydi.)</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">To'liq oqim</div><p>Branch bilan ishning to'liq aylanmasi shunday:</p>\n<pre>git switch -c xususiyat      # 1. branch yaratib, o'tamiz\n# ... ishlaymiz, commit qilamiz ...\ngit switch main              # 2. main'ga qaytamiz\ngit merge xususiyat          # 3. ishni main'ga qo'shamiz\ngit branch -d xususiyat      # 4. keraksiz branchni o'chiramiz</pre>\n<p>Bu — Git bilan professional ishlashning asosiy naqshi. Yodда tuting.</p></div>\n<p>Lekin ba'zan merge paytida muammo chiqadi: ikki branch <strong>bir xil joyни</strong> har xil o'zgartirgan bo'lsa. Buni <strong>konflikt</strong> deyiladi — keyingi darsда aynan shuni ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Merge (birlashtirish) nima qiladi?</p>",
+   "options": [
+    "Yangi branch yaratadi",
+    "Branchni o'chiradi",
+    "Faylni o'chiradi",
+    "Bir branchdagi o'zgarishlarni boshqa branchga olib keladi (qo'shadi)"
+   ]
+  },
+  {
+   "q": "<p><code>yangi-imkoniyat</code> ni <code>main</code> ga qo'shish uchun to'g'ri tartib qaysi?</p>",
+   "options": [
+    "<code>git branch main yangi-imkoniyat</code>",
+    "Avval <code>git switch main</code>, keyin <code>git merge yangi-imkoniyat</code>",
+    "Avval <code>git switch yangi-imkoniyat</code>, keyin <code>git merge main</code>",
+    "Faqat <code>git merge</code> (branchsiz)"
+   ]
+  },
+  {
+   "q": "<p>Fast-forward merge qachon bo'ladi?</p>",
+   "options": [
+    "Branch o'chirilganда",
+    "Branch ajratilgandan keyin <code>main</code> da yangi commit bo'lmaganda",
+    "Har doim",
+    "Konflikt bo'lganда"
+   ]
+  },
+  {
+   "q": "<p>Ikkala branch ham oldinga ketgan bo'lsa (ikkisida ham yangi commit), merge nima yaratadi?</p>",
+   "options": [
+    "Fast-forward",
+    "Hech narsa",
+    "Yangi merge commit (ikki tomonni birlashtiradigan)",
+    "Yangi branch"
+   ]
+  },
+  {
+   "q": "<p>Fast-forward va merge commit holatlarida sizning buyrug'ingiz qanday farq qiladi?</p>",
+   "options": [
+    "Har biri uchun boshqa buyruq",
+    "Farq qilmaydi — ikkalasida ham <code>git merge &lt;branch&gt;</code>; qaysi birini Git o'zi hal qiladi",
+    "Merge commit uchun buyruq yo'q",
+    "Fast-forward uchun <code>git merge</code>, boshqasi uchun <code>git commit</code>"
+   ]
+  },
+  {
+   "q": "<p>Ishi <code>main</code> ga qo'shilgan branchni xavfsiz o'chirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git delete branch-nomi</code>",
+    "<code>git merge -d branch-nomi</code>",
+    "<code>git switch -d branch-nomi</code>",
+    "<code>git branch -d branch-nomi</code>"
+   ]
+  },
+  {
+   "q": "<p>Merge paytida ikki branch bir xil joyni har xil o'zgartirgan bo'lsa, nima yuzaga keladi?</p>",
+   "options": [
+    "Konflikt (conflict)",
+    "Yangi branch",
+    "Fast-forward",
+    "Hech narsa, Git o'zi hal qiladi"
+   ]
+  }
+ ],
+ "source": "15-merge-birlashtirish"
+}

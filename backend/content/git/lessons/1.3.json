@@ -1,0 +1,74 @@
+{
+ "id": "1.3",
+ "topic": 1,
+ "title": "Git'ni o'rnatish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Git'ni Windows, Mac va Linux'da o'rnatishni va o'rnatilganini tekshirishni bilish.</p>\n<div class=\"theory\"><p>Git'dan foydalanish uchun avval uni kompyuteringizga o'rnatishingiz kerak. O'rnatish usuli operatsion tizimga qarab farq qiladi. Quyida uch tizim uchun ham ko'rsatamiz — o'zingiznikini tanlang.</p>\n<p>Git buyruqlarini <strong>terminal</strong> (buyruqlar oynasi) da yozasiz. Windows'da buning uchun qulay dastur — <strong>Git Bash</strong> (u Git bilan birga o'rnatiladi).</p>\n<h2>Windows</h2>\n<p>Windows'da eng oson yo'l — rasmiy saytdan o'rnatuvchini yuklab olish:</p>\n<ol><li><a href=\"https://git-scm.com\" target=\"_blank\" rel=\"noopener\">git-scm.com</a> saytiga kiring.</li><li><strong>Download for Windows</strong> tugmasini bosing — o'rnatuvchi fayl yuklanadi.</li><li>Faylni ishga tushiring va \"Next, Next…\" bilan o'rnating. Boshlang'ich uchun hamma standart (default) sozlamalarni o'zgartirmasangiz ham bo'ladi.</li><li>O'rnatilgach, <strong>Git Bash</strong> degan dastur paydo bo'ladi — Git buyruqlarini shu yerda yozasiz.</li></ol>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Git Bash nima?</div><p>Git Bash — Windows uchun maxsus terminal. Unda Git buyruqlari va Linux'dagi kabi oddiy buyruqlar (<code>ls</code>, <code>cd</code>, <code>pwd</code>) ishlaydi. Bu kursdagi barcha buyruqlarni shu oynada yozib mashq qilishingiz mumkin.</p></div>\n<h2>Mac</h2>\n<p>Mac'da bir necha yo'l bor. Eng oddiylari:</p>\n<ul><li>Terminalni ochib, shunchaki <code>git --version</code> deb yozing. Agar Git o'rnatilmagan bo'lsa, Mac uni o'rnatishni taklif qiladi.</li><li>Yoki <strong>Homebrew</strong> (Mac uchun paketlar menejeri) orqali:</li></ul>\n<pre>brew install git</pre>\n<h2>Linux</h2>\n<p>Linux'da Git'ni tizimning paketlar menejeri orqali o'rnatasiz. Distributivingizga qarab buyruq farq qiladi.</p>\n<p>Debian / Ubuntu uchun:</p>\n<pre>sudo apt install git</pre>\n<p>Fedora uchun:</p>\n<pre>sudo dnf install git</pre>\n<h2>O'rnatilganini tekshirish</h2>\n<p>Qaysi tizimda bo'lsangiz ham, o'rnatishdan keyin terminal (Windows'da Git Bash) ni oching va quyidagini yozing:</p>\n<pre>git --version</pre>\n<p>Agar hammasi to'g'ri bo'lsa, Git o'z versiyasini chiqaradi, masalan:</p>\n<pre>git version 2.43.0</pre>\n<p>Aniq raqam muhim emas — asosiysi shunday qator chiqsa, Git o'rnatilgan va ishlashga tayyor degani.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Buyruq topilmadi degan xato chiqsa</div><p>Agar <code>command not found</code> yoki shunga o'xshash xato chiqsa, Git o'rnatilmagan yoki terminal uni topa olmayapti. Windows'da bu holatda <strong>Git Bash</strong> oynasini ishlatganingizga ishonch hosil qiling (oddiy <code>cmd</code> emas). Kerak bo'lsa, kompyuterni qayta ishga tushirib ko'ring.</p></div>\n<h2>Buyruqlar qanday ko'rinadi</h2>\n<p>Bu kursda buyruqlar shunday ko'rinishda beriladi:</p>\n<pre>git --version</pre>\n<p><code>git</code> so'zi bilan boshlangan qatorni terminalga <strong>o'zingiz yozib</strong>, Enter bosasiz. <code>#</code> belgisi bilan boshlangan qatorlar — bu <strong>izoh</strong>, ularni yozish shart emas, ular shunchaki tushuntirish uchun:</p>\n<pre># bu izoh — yozmaysiz\ngit --version   # bu buyruq — yozasiz</pre>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">O'zingiz yozib ko'ring</div><p>Git'ni o'zingiz ham, odam sifatida, haqiqiy terminalda yozib mashq qilganingizda yaxshiroq o'rganasiz. Brauzerda Git ishlamaydi, shuning uchun bu kursdagi buyruqlarni Git Bash (yoki terminal) da sinab ko'ring.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Git buyruqlari odatda qayerda yoziladi?</p>",
+   "options": [
+    "Brauzerning manzil satrida",
+    "Matn muharririning ichida",
+    "Terminalda (Windows'da Git Bash degan oynada)",
+    "Excel jadvalida"
+   ]
+  },
+  {
+   "q": "<p>Windows'da Git'ni o'rnatishning eng oddiy yo'li qaysi?</p>",
+   "options": [
+    "Git faylini qo'lda yozish",
+    "git-scm.com saytidan o'rnatuvchini yuklab, o'rnatish",
+    "Windows'ni qayta o'rnatish",
+    "Brauzerga kengaytma qo'shish"
+   ]
+  },
+  {
+   "q": "<p>Git o'rnatilganini qaysi buyruq bilan tekshirasiz?</p>",
+   "options": [
+    "<code>git test</code>",
+    "<code>install git</code>",
+    "<code>git --version</code>",
+    "<code>git check</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git --version</code> ishga tushganda nima chiqsa, Git to'g'ri o'rnatilgan deymiz?</p>",
+   "options": [
+    "<code>git version 2.43.0</code> kabi versiya raqami chiqsa",
+    "Bo'sh qator chiqsa",
+    "Kompyuter o'chib qolsa",
+    "<code>command not found</code> chiqsa"
+   ]
+  },
+  {
+   "q": "<p>Git Bash nima?</p>",
+   "options": [
+    "Git'ning parol tizimi",
+    "Fayllarni siqadigan dastur",
+    "Git'ning veb-sayti",
+    "Windows uchun maxsus terminal, unda Git va Linux kabi buyruqlar ishlaydi"
+   ]
+  },
+  {
+   "q": "<p>Buyruq bloklarida <code>#</code> belgisi bilan boshlangan qator nimani bildiradi?</p>",
+   "options": [
+    "Majburiy buyruq",
+    "Izoh — u yozilmaydi, faqat tushuntirish uchun",
+    "Xato belgisi",
+    "Parol"
+   ]
+  },
+  {
+   "q": "<p>Mac'da Homebrew orqali Git'ni qaysi buyruq o'rnatadi?</p>",
+   "options": [
+    "<code>mac install git</code>",
+    "<code>git install brew</code>",
+    "<code>apt install git</code>",
+    "<code>brew install git</code>"
+   ]
+  }
+ ],
+ "source": "03-git-ornatish"
+}

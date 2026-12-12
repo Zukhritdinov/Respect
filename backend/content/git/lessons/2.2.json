@@ -1,0 +1,83 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "O'zgarishlarni saqlash: status, add, commit",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Fayllar holatini ko'rish (git status), o'zgarishlarni indekslash (git add) va commit qilishni (git commit) o'rganish.</p>\n<div class=\"theory\"><p>Bu — butun kursning eng muhim amaliy darsi. Git bilan kundalik ishingizning asosi aynan shu: <strong>o'zgartirasiz → <code>git add</code> bilan belgilaysiz → <code>git commit</code> bilan saqlaysiz</strong>. 2-darsdagi uch holatni (modified, staged, committed) eslang — endi ularni amalda ishlatamiz.</p>\n<h2>git status — hozir nima bo'lyapti</h2>\n<p><code>git status</code> — Git bilan ishlashda eng ko'p yoziladigan buyruq. U hozir repozitoriyda nima holat ekanini aytadi: qaysi fayllar o'zgargan, qaysilari saqlashga tayyor, qaysilari hali Git'ga tanish emas.</p>\n<pre>git status</pre>\n<p>Yangi, bo'sh repozitoriyda u shunday deydi:</p>\n<pre>On branch main\nNo commits yet\nnothing to commit</pre>\n<p>Endi papkaga yangi fayl yarataylik va yana <code>git status</code> yozaylik:</p>\n<pre>echo \"Salom\" &gt; fayl.txt\ngit status</pre>\n<p>Natijada Git <code>fayl.txt</code> ni <strong>Untracked files</strong> (kuzatilmaydigan fayllar) ro'yxatida ko'rsatadi:</p>\n<pre>Untracked files:\n  fayl.txt</pre>\n<p><strong>Untracked</strong> degani — Git bu faylni ko'ryapti, lekin hali kuzatmayapti. U haqida tarixda hech narsa yo'q.</p>\n<h2>git add — saqlashga belgilash</h2>\n<p>Faylni keyingi suratga (commitga) kiritish uchun uni <code>git add</code> bilan <strong>indeksga</strong> (staging area) qo'shamiz:</p>\n<pre>git add fayl.txt</pre>\n<p>Endi <code>git status</code> boshqacha ko'rsatadi — fayl <strong>Changes to be committed</strong> (saqlashga belgilangan) bo'limiga o'tadi:</p>\n<pre>Changes to be committed:\n  new file: fayl.txt</pre>\n<p>Demak <code>fayl.txt</code> endi <strong>staged</strong> holatda — commit qilsak, suratga kiradi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Hammasini birdan qo'shish</div><p>Bir nechta faylni birdan qo'shmoqchi bo'lsangiz, nuqta (<code>.</code>) hozirgi papkadagi hamma o'zgarishni bildiradi:</p>\n<pre>git add .</pre>\n<p>Lekin ehtiyot bo'ling: <code>git add .</code> hamma narsani qo'shadi. Nimani qo'shayotganingizni bilib qo'yish uchun avval <code>git status</code> yozib ko'rgan ma'qul.</p></div>\n<h2>git commit — suratni saqlash</h2>\n<p>Indeksdagi narsalarni bitta <strong>surat</strong> qilib saqlash — bu <strong>commit</strong>. Har commitga qisqa <strong>izoh</strong> (xabar) yoziladi: bu o'zgarishda nima qilganingiz.</p>\n<pre>git commit -m \"Birinchi fayl qo'shildi\"</pre>\n<p>Bu yerda:</p>\n<ul><li><code>git commit</code> — saqlash buyrug'i;</li><li><code>-m</code> — izohni to'g'ridan-to'g'ri shu yerda yozish degani (inglizcha <em>message</em>);</li><li>qo'shtirnoq ichidagi — izohning o'zi.</li></ul>\n<p>Commitdan keyin fayl <strong>committed</strong> holatiga o'tadi — o'zgarish Git bazasida xavfsiz saqlandi. Endi <code>git status</code> \"nothing to commit, working tree clean\" (saqlashga hech narsa yo'q, hammasi toza) deydi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Yaxshi izoh yozing</div><p>Commit izohi — kelajakdagi o'zingizga (va jamoaga) xat. \"tuzatish\", \"o'zgarish\" kabi quruq izohlar foydasiz. Yaxshi izoh nima qilinganini aniq aytadi: \"Login formasiga parol tekshiruvi qo'shildi\". Shunda tarixga qaraganda har bir commit nimaligini tushunasiz.</p></div>\n<h2>To'liq misol</h2>\n<p>Mana bir loyihada odatiy ish qanday ketadi:</p>\n<pre># fayllarni o'zgartirdingiz...\ngit status                      # nima o'zgarganini ko'ramiz\ngit add fayl.txt               # saqlamoqchi bo'lganlarni belgilaymiz\ngit status                      # tekshiramiz — endi \"staged\"\ngit commit -m \"Izoh matni\"     # suratga olamiz (saqlaymiz)</pre>\n<p>Bu to'rt buyruq — Git bilan ishlashning yuragi. Keyingi hamma narsa shu asosga quriladi.</p>\n<h2>Nega add va commit alohida?</h2>\n<p>Boshida \"nega to'g'ridan-to'g'ri saqlamaymiz, avval add qilib, keyin commit qilamiz?\" degan savol tug'iladi. Sababi — <strong>tanlash erkinligi</strong>. Masalan, uchta faylni o'zgartirgan bo'lsangiz, lekin faqat ikkitasi bir mavzuga tegishli bo'lsa, faqat o'sha ikkitasini <code>git add</code> qilib, alohida commit qilasiz. Qolganini keyin alohida commit qilasiz. Shunda tarixingiz toza va mantiqiy bo'ladi.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Hozir repozitoriyda nima holat ekanini (qaysi fayl o'zgargan va h.k.) qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "<code>git commit</code>",
+    "<code>git status</code>",
+    "<code>git show</code>",
+    "<code>git log</code>"
+   ]
+  },
+  {
+   "q": "<p>Yangi yaratilgan, Git hali kuzatmaydigan fayl qaysi ro'yxatda chiqadi?</p>",
+   "options": [
+    "Changes to be committed",
+    "Deleted files",
+    "Untracked files (kuzatilmaydigan fayllar)",
+    "Committed files"
+   ]
+  },
+  {
+   "q": "<p>Faylni keyingi commitga kiritish uchun belgilash qaysi buyruq bilan qilinadi?</p>",
+   "options": [
+    "<code>git status</code>",
+    "<code>git commit</code>",
+    "<code>git add</code>",
+    "<code>git init</code>"
+   ]
+  },
+  {
+   "q": "<p>Indeksdagi o'zgarishlarni surat qilib saqlash qaysi buyruq?</p>",
+   "options": [
+    "<code>git add</code>",
+    "<code>git push</code>",
+    "<code>git save</code>",
+    "<code>git commit</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git commit -m \"Izoh\"</code> dagi <code>-m</code> nimani bildiradi?</p>",
+   "options": [
+    "Commit izohini (xabarini) shu yerda yozish",
+    "Ko'p fayl qo'shish",
+    "Faylni o'chirish",
+    "Muharrirni ochish"
+   ]
+  },
+  {
+   "q": "<p>Hozirgi papkadagi barcha o'zgarishlarni birdan indeksga qo'shish uchun nima yozasiz?</p>",
+   "options": [
+    "<code>git add all</code>",
+    "<code>git add *.*</code>",
+    "<code>git commit .</code>",
+    "<code>git add .</code>"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>git add</code> va <code>git commit</code> alohida ikki bosqich?</p>",
+   "options": [
+    "Git'ni sekinlashtirish uchun",
+    "Hech qanday sababsiz",
+    "Internet uchun",
+    "Saqlashga aynan qaysi o'zgarishlarni kiritishni tanlash imkonini berish uchun"
+   ]
+  },
+  {
+   "q": "<p>Yaxshi commit izohi qanday bo'lishi kerak?</p>",
+   "options": [
+    "Bo'sh qoldirilgan",
+    "Nima qilinganini aniq aytadigan: \"Login formasiga parol tekshiruvi qo'shildi\"",
+    "Faqat sana",
+    "Imkon qadar qisqa: \"o'zgarish\""
+   ]
+  }
+ ],
+ "source": "06-ozgarish-saqlash"
+}

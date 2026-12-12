@@ -1,0 +1,65 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Branch (tarmoq) nima",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Branch tushunchasini, nega kerakligini va HEAD nima ekanini tushunish.</p>\n<div class=\"theory\"><p>Branchlar — Git'ning eng kuchli va eng yoqimli imkoniyati. Aynan shu narsa Git'ni boshqa tizimlardan ajratib turadi. Bu bobni tushunsangiz, Git bilan ishlashni \"bilaman\" deb ayta olasiz. Shuning uchun shoshilmay o'qing.</p>\n<h2>Muammo: bir vaqtda ikki ish</h2>\n<p>Tasavvur qiling, loyihangiz ishlab turibdi. Siz yangi, katta imkoniyat qo'shmoqchisiz — bu bir necha kun vaqt oladi va yo'l-yo'lakay kod buziladi. Lekin shu orada xo'jayin \"saytда shoshilinch xato bor, darhol tuzat\" deydi.</p>\n<p>Agar hammasi bitta \"chiziq\"да bo'lsa, yarim qilingan yangi imkoniyatingiz tayyor kodни buzib turgani uchun xatoni toza tuzatolmaysiz. Kerak bo'lgan narsa — <strong>asl, ishlab turgan kodга tegmasdan</strong>, chetда alohida ishlash imkoni.</p>\n<p>Branch aynan shuni beradi.</p>\n<h2>Branch nima</h2>\n<p><strong>Branch</strong> (o'zbekcha \"tarmoq\" yoki \"shox\") — bu loyihangizning <strong>alohida ish yo'nalishi</strong>. U sizga asosiy koddan ajralib, o'z o'zgarishlaringizni mustaqil qilish imkonini beradi. Boshqa branchlarga umuman ta'sir qilmaysiz.</p>\n<p>Buni daraxt shoxlariga o'xshatish mumkin: asosiy tana bitta (<code>main</code>), undan shoxlar (branchlar) chiqadi. Har shoxда alohida ishlaysiz, keyin tayyor bo'lsa, shoxни tanaga qaytarib <strong>birlashtirasiz</strong> (bu — <em>merge</em>, keyingi darslarда).</p>\n<pre>          yangi-imkoniyat branchi\n         /\nmain ---*----*----*</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">main nima?</div><p>Har bir Git repozitoriyда kamida bitta branch bo'ladi. Odatda u <code>main</code> deb nomlanadi (eski loyihalarда <code>master</code> ham uchraydi). Bu — asosiy, \"rasmiy\" branch: unда doim ishlab turadigan, barqaror kod bo'lishi kerak.</p></div>\n<h2>Nega branch juda yengil va tez</h2>\n<p>Boshqa ko'p tizimlarда yangi branch yaratish — bu butun loyihani <strong>nusxalash</strong> demakdir (sekin, ko'p joy egallaydi). Git'да esa branch — shunchaki biror commitga <strong>ishora qiluvchi kichik yorliq</strong> (ko'rsatkich), xolos.</p>\n<p>Shuning uchun Git'да:</p>\n<ul><li>branch yaratish — <strong>bir zumda</strong> bo'ladi (go'yoki shunchaki yangi yorliq yopishtirgandek);</li><li>deyarli hech qanday qo'shimcha joy egallamaydi;</li><li>shuning uchun branchlarни bemalol, tez-tez ishlatish mumkin — har kichik ish uchun ham.</li></ul>\n<p>Bu Git'ning asosiy ustunliklaridan biri: branchlar shunchalik arzon va tezki, dasturchilar ularни doim ishlatadi.</p>\n<h2>HEAD — \"siz hozir qayerdasiz\"</h2>\n<p>Yana bir muhim tushuncha — <strong>HEAD</strong>. HEAD — bu \"siz hozir <strong>qaysi branchда</strong> turibsiz\" degan ko'rsatkich.</p>\n<ul><li><code>main</code> branchда bo'lsangiz, HEAD <code>main</code> ni ko'rsatadi;</li><li>boshqa branchga o'tsangiz, HEAD o'sha branchни ko'rsatadi.</li></ul>\n<p>Qaysi branchда ekaningizни bilish uchun <code>git status</code> yoki <code>git branch</code> yozing — Git sizga joriy branchни aytadi:</p>\n<pre>git status</pre>\n<pre>On branch main</pre>\n<p>\"On branch main\" — demak hozir <code>main</code> branchдasiz (HEAD <code>main</code> ni ko'rsatyapti).</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Hozircha tushunchани eslang</div><p>Bu darsда amaliy buyruq kam — bu ataylab. Avval <strong>g'oyани</strong> tushunib oling: branch — alohida ish yo'nalishi, u yengil va tez, HEAD esa hozir qayerda ekaningizни ko'rsatadi. Keyingi darsда branch yaratib, u bilan amalда ishlashni boshlaymiz.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Branch (tarmoq) nima?</p>",
+   "options": [
+    "Loyihadagi eng katta fayl",
+    "Loyihaning alohida ish yo'nalishi — asosiy kodga tegmasdan mustaqil ishlash imkoni",
+    "Commit izohi",
+    "Masofaviy repozitoriy nomi"
+   ]
+  },
+  {
+   "q": "<p>Branchlar nimaga kerak?</p>",
+   "options": [
+    "Bir vaqtda, bir-biriga xalaqit bermasdan turli ishlarni qilish uchun",
+    "Internetni tezlashtirish uchun",
+    "Parollarni saqlash uchun",
+    "Fayllarni o'chirish uchun"
+   ]
+  },
+  {
+   "q": "<p>Odatda asosiy (barqaror kod turadigan) branch qanday nomlanadi?</p>",
+   "options": [
+    "<code>head</code>",
+    "<code>main</code> (eski loyihalarda <code>master</code>)",
+    "<code>root</code>",
+    "<code>origin</code>"
+   ]
+  },
+  {
+   "q": "<p>Nega Git'da branch yaratish juda tez va arzon?</p>",
+   "options": [
+    "Chunki Git branchlarni internetga yuboradi",
+    "Chunki branch aslида yaratilmaydi",
+    "Chunki branch — shunchaki biror commitga ishora qiluvchi kichik yorliq, butun nusxa emas",
+    "Chunki Git fayllarni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>HEAD nima?</p>",
+   "options": [
+    "Faylning birinchi qatori",
+    "Siz hozir qaysi branchda turganingizni ko'rsatadigan ko'rsatkich",
+    "Eng katta commit",
+    "Masofaviy repozitoriy"
+   ]
+  },
+  {
+   "q": "<p><code>git status</code> \"On branch main\" desa, bu nimani bildiradi?</p>",
+   "options": [
+    "<code>main</code> fayli ochiq",
+    "Internetга ulangansiz",
+    "<code>main</code> degan commit bor",
+    "Siz hozir <code>main</code> branchida turibsiz (HEAD main ni ko'rsatyapti)"
+   ]
+  }
+ ],
+ "source": "13-branch-nima"
+}

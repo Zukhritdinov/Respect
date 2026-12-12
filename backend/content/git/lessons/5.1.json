@@ -1,0 +1,74 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "Stash — ishni vaqtincha yashirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Tugatilmagan ishni vaqtincha chetga olib qo'yish (git stash) va keyin qaytarishni bilish.</p>\n<div class=\"theory\"><p>Oxirgi bobga xush kelibsiz! Endi kundalik ishni osonlashtiradigan bir nechta foydali \"nayrang\" vositani ko'ramiz. Birinchisi — <strong>stash</strong> (zaxira).</p>\n<h2>Muammo: ish yarim, lekin boshqa narsa kerak</h2>\n<p>Tasavvur qiling: bir branchда ishlayapsiz, kod yarim holatда (hali commit qilгудek emas). Shu payt tezda boshqa branchга o'тиб, boshqa narsа qilишингиз kerak bo'либ qoldi.</p>\n<p>14-дарсни eslang: branch almaшتиришдан oldin o'zгаришларни commit qilиб qo'ygan ma'qul edi. Lekin hozир yarim ishни commit qilгингиз kelмаяпти (\"yarim ishни tarixга yozмайман\"). Nima qilиш kerak?</p>\n<p>Yechим: <strong>stash</strong> — yarim ishни vaqtинча <strong>chetга olиб qo'yиш</strong>.</p>\n<h2>git stash — ishni yashirish</h2>\n<p><code>git stash</code> joriy (commit qilинмаган) o'zгаришларингизни oladi va <strong>zaxира</strong>га yashirади. Ishchi papkангиз esа <strong>toza</strong> (oxirги commit holатига qайтган) bo'либ qoladi:</p>\n<pre>git stash</pre>\n<p>Shundан keyin bemalol branch almaштирасиз yoki boshqa ish qilasiz. O'zгаришларингиз yo'qolмади — ular zaxирада xavfsiz turibди.</p>\n<h2>Yashiringan ishni qaytarish</h2>\n<p>Ishингизни qaytarиб olиш uchun:</p>\n<pre>git stash pop</pre>\n<p><code>pop</code> eng oxirги yashiringan o'zгаришни qayтариб, ishchi papkангизга joylаштиради — va zaxирадан olиб tashlайди. Endi aynan qolган joyингиздан davom etasiz.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">stash qanday ishlaydi?</div><p><code>git stash</code> o'zгаришларингизни maxsus \"cho'нтаk\"ga soladi:</p>\n<ul><li><code>git stash</code> — o'zгаришларни yashiradi, papkани tozalайди;</li><li><code>git stash pop</code> — oxirги yashiringanни qaytaradi va cho'нтаkдан oladi.</li></ul>\n<p>Go'yoki ishингизни bir chetга surиб qo'yиб, keyin yana olиб kelgandek.</p></div>\n<h2>Bir nechta stash va ro'yxat</h2>\n<p>Bir necha marta stash qilган bo'lsangiz, hammasини ro'yxat qilиб ko'риш:</p>\n<pre>git stash list</pre>\n<p>Natija shunday ko'рiнади:</p>\n<pre>stash@{0}: WIP on main: ...\nstash@{1}: WIP on login: ...</pre>\n<p><code>stash@{0}</code> — eng oxirги. Qayтаришда <code>git stash pop</code> oxirgисини oladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Qachon stash ishlatiladi?</div><p>Stash juда qulай:</p>\n<ul><li>shoshilinch boshqa ishга o'tиш kerak bo'либ, yarim ishни saqlama qolдirmоqchi bo'lsangiz;</li><li><code>git pull</code> qilмоqchисиз, lekin lokaл o'zгаришларингиз xalaqit berаyaпти;</li><li>biror narsани tezда sinаb ko'рмоqchисиз, keyin asl holатга qayтмоqchисиз.</li></ul>\n<p>Qisqаси: \"buni hozир saqlаmaйман, lekin yo'qотмоqchи ham emasman\" deган har holатда.</p></div>\n<h2>git stash drop va clear</h2>\n<p>Yashiringan ishни qaytarмасдан o'chирмоqchи bo'lsangiz (kerak emas):</p>\n<pre>git stash drop        # oxirgi stash'ni o'chirish\ngit stash clear       # hamma stash'larni o'chirish</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">clear hammasini o'chiradi</div><p><code>git stash clear</code> barcha yashiringan o'zгаришларни butunlай o'chиrади — ularни qaytарib bo'lмайди. Faqat \"bularning hammasи menга kerak emas\" deб aniq bilганингизда ishlатинг.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>git stash</code> nima qiladi?</p>",
+   "options": [
+    "Commit qilinmagan o'zgarishlarni vaqtincha zaxiraga yashiradi, papkani tozalaydi",
+    "O'zgarishlarni butunlay o'chiradi",
+    "Commit qiladi",
+    "Yangi branch yaratadi"
+   ]
+  },
+  {
+   "q": "<p><code>git stash</code> dan keyin yarim ishingizга nima bo'ladi?</p>",
+   "options": [
+    "Avtomatik commit bo'ladi",
+    "Zaxirada xavfsiz turadi — yo'qolmaydi",
+    "GitHub'ga yuboriladi",
+    "Butunlay o'chadi"
+   ]
+  },
+  {
+   "q": "<p>Yashiringan ishni qaytarib olish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git stash list</code>",
+    "<code>git stash pop</code>",
+    "<code>git stash save</code>",
+    "<code>git commit</code>"
+   ]
+  },
+  {
+   "q": "<p>Stash qaysi holatда eng foydali?</p>",
+   "options": [
+    "Internetni tezlaштиришда",
+    "Loyihani o'chirishда",
+    "Yarim ishni saqlab, shoshilinch boshqa ishга o'tish kerak bo'lганда",
+    "Faqat yangi fayl qo'шишда"
+   ]
+  },
+  {
+   "q": "<p>Barcha yashiringan stash'larни ro'yxat qilib ko'rish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git stash pop</code>",
+    "<code>git stash show all</code>",
+    "<code>git log --stash</code>",
+    "<code>git stash list</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git stash pop</code> ro'yxatдаги qaysi stash'ni qaytaradi?</p>",
+   "options": [
+    "Hech qaysisini",
+    "Eng birinchisini",
+    "Barchasini birdan",
+    "Eng oxirgisini (<code>stash@{0}</code>)"
+   ]
+  },
+  {
+   "q": "<p><code>git stash clear</code> nima qiladi?</p>",
+   "options": [
+    "Barcha yashiringan o'zgarishlarni butunlay o'chiradi (qaytarib bo'lmaydi)",
+    "Yangi stash yaratadi",
+    "Papkani tozalaydi, stash'ni saqlaydi",
+    "Bitta stash'ni qaytaradi"
+   ]
+  }
+ ],
+ "source": "27-stash"
+}

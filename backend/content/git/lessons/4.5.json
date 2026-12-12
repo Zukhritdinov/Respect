@@ -1,0 +1,74 @@
+{
+ "id": "4.5",
+ "topic": 4,
+ "title": "Pull Request — hamkorlikning yuragi",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Pull Request nima ekanini, uni qanday ochishni va kod ko'rigi (review) jarayonini tushunish.</p>\n<div class=\"theory\"><p>Bu — GitHub'ning eng muhim darsi. <strong>Pull Request</strong> (qisqacha <strong>PR</strong>) — jamoада professional ishlaшning asosiy usuli. 3-bobда branchlarни o'rgangandik; Pull Request esa ularни GitHub'да hamkorlikка bog'laydi.</p>\n<h2>Muammo: to'g'ridan-to'g'ri main'ga yuborish yomon</h2>\n<p>Tasavvur qiling, jamoада har kim o'z ishини to'g'ridan-to'g'ri <code>main</code> ga push qiladi. Nима bo'ladi?</p>\n<ul><li>hech kim o'zgarishни <strong>ko'rib chiqмайди</strong> — xato kod darhol <code>main</code> ga tushadi;</li><li>ikki kishi bir vaqtда push qilса, chalkashlik;</li><li>\"buні kim, nega o'zgartirди?\" degan savolга javob yo'q.</li></ul>\n<p>Yechим: har kim o'z ishини <strong>alohida branchда</strong> qiladi (17-dars, topic branch), keyin uni <strong>Pull Request</strong> orqали <code>main</code> ga qo'shишні <strong>so'raйди</strong>. Boshqalar ko'рiб chiqиб, tasdiqlаса — keyin qo'shiladi.</p>\n<h2>Pull Request nima</h2>\n<p><strong>Pull Request</strong> — bu \"men o'z branchimдaги o'zgarishlarни <code>main</code> ga qo'shишні <strong>taklif qilaman</strong>, iltimos ko'рiб chiqinг\" degan <strong>so'rov</strong>.</p>\n<p>U shunchaki kodни qo'shиб qo'ymайди — avval:</p>\n<ul><li>o'zgarishlar <strong>ko'рсатilади</strong> (nima o'zgardi — diff);</li><li>jamoадошlаринг uni <strong>o'qийди, muhokama qiladi</strong>, izоh qoldiradi;</li><li>hammasи joyiда bo'lса, kimdir uni <strong>tasdiqlаб</strong>, <code>main</code> ga qo'shади (merge).</li></ul>\n<p>Ya'ni PR — o'zgarишні <code>main</code> ga <strong>qo'шишдан oldinги \"ko'рik va muhokama\" bosqichи</strong>.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega PR shunchalik muhim?</div><p>PR professional jamoаларнинг yuragidir. U:</p>\n<ul><li>kodни <strong>sifatли</strong> saqlайди (har o'zgариш ko'риладi);</li><li><strong>muhokama</strong> joyiні beradi (\"bu yerні boshqача qilсак-чи?\");</li><li><strong>tarix</strong> qoldiradi (nima, nega, kim tasdiqlаgани yoziб qolади);</li><li>yangi a'zоларга <strong>o'рганиш</strong> imkonини beradi.</li></ul>\n<p>Deyarли barcha jiddiy loyihалар PR orqали ishlaйди.</p></div>\n<h2>Pull Request qanday ochiladi</h2>\n<p>To'liq jarayon (3-bobдaги branch bilimiмизни ishlатиб):</p>\n<pre>git switch -c xususiyat-login        # 1. ish uchun yangi branch\n# ... ishlaймиз, commit qilaмиз ...\ngit push -u origin xususiyat-login   # 2. branchni GitHub'ga yuboramiz</pre>\n<p>Keyin GitHub'да:</p>\n<ol><li>GitHub sahifасига kirsangiz, u odatda \"<strong>Compare &amp; pull request</strong>\" tugмасини ko'рсатади — bosasiz.</li><li>PR'ga <strong>sarlavha</strong> va <strong>tavsif</strong> yozasiz (nима qilдingiz, nega). Markdown ishlaйди.</li><li><strong>Create pull request</strong> tugмасini bosasiz.</li></ol>\n<p>Tamоm — PR ochilди. Endi u jamoага ko'рiнади.</p>\n<h2>Kod ko'рiги (review)</h2>\n<p>PR ochilгач, jamoадошlаринг uni ko'рiб chiqади:</p>\n<ul><li><strong>izоh</strong> qoldirади — hatто aniq kod qatoriga (\"bu yerда xato bor\");</li><li><strong>o'zgartiriш so'раши</strong> mumkin (\"buні tузат, keyin tasdiqлайman\");</li><li>yoki <strong>tasdiqлайди</strong> (approve).</li></ul>\n<p>Siz ularning izоhларига javoben branchингизда yana commit qilиб, push qilсangiz — PR <strong>avtomatик yangilаnади</strong> (yangi PR ochиш shart emas). Shunday qilиб, muhokama va tузатиш davom etади, toki hamма rozi bo'лгунча.</p>\n<h2>Merge — yakun</h2>\n<p>Hamма rozi bo'лгач, PR <strong>merge</strong> qilиnади (odatda GitHub sahifасидаги yashил <strong>Merge pull request</strong> tugмаси bilan). Shunда branchдaги ish <code>main</code> ga qo'шилади. Keyin branchни o'chiриб tozалайсиз.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Issue bilan bog'lаш</div><p>24-дарс va 23-дарсни birlaштиринг: PR tavsифида <code>Closes #3</code> yozsangiz (23-дарс), PR merge bo'лганда tegishlи issue ham avtomatик yopiladi. Ya'ni: issue ochilди → branchда ishlanди → PR orqали ko'рiб chiqilди → merge → issue yopilди. Mana shу — to'liq professional aylanма.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Pull Request (PR) nima?</p>",
+   "options": [
+    "Kodni avtomatik o'chiruvchi buyruq",
+    "Commit turi",
+    "Yangi repozitoriy",
+    "O'z branchdagi o'zgarishlarni main'ga qo'shishni taklif qiluvchi so'rov (ko'rib chiqish uchun)"
+   ]
+  },
+  {
+   "q": "<p>To'g'ridan-to'g'ri <code>main</code> ga push qilish jamoада nega yomon?</p>",
+   "options": [
+    "Push juda sekin bo'ladi",
+    "GitHub buni taqiqlaydi",
+    "Internet o'chadi",
+    "Hech kim o'zgarishni ko'rib chiqmaydi — xato kod darhol main'ga tushadi"
+   ]
+  },
+  {
+   "q": "<p>PR ochishдан oldin branch bilan nima qilinadi?</p>",
+   "options": [
+    "Hech narsa",
+    "Branch main'ga aylantiriladi",
+    "Branch o'chiriladi",
+    "Branch GitHub'ga push qilinadi (<code>git push -u origin branch</code>)"
+   ]
+  },
+  {
+   "q": "<p>Kod ko'рiги (review) davomida jamoадош nima qila oladi?</p>",
+   "options": [
+    "Faqat branchни yaratish",
+    "Hech narsa",
+    "Faqat kodни o'chirish",
+    "Izoh qoldirish, o'zgartirish so'rash yoki tasdiqlash (approve)"
+   ]
+  },
+  {
+   "q": "<p>PR ochilgandan keyin review izohlarига javoban branchингизда yana commit qilib push qilsangiz?</p>",
+   "options": [
+    "Yangi PR ochish kerak",
+    "PR o'chiriladi",
+    "Hech narsa o'zgarmaydi",
+    "PR avtomatik yangilanadi (yangi PR ochish shart emas)"
+   ]
+  },
+  {
+   "q": "<p>PR qachon <code>main</code> ga qo'shiladi (merge bo'ladi)?</p>",
+   "options": [
+    "Hamма rozi bo'lgach (odatda \"Merge pull request\" tugmasi bilan)",
+    "Darhol, ochilган zahoti",
+    "Faqat bir hafta o'tgach",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<p>PR tavsифида <code>Closes #3</code> yozsangiz, PR merge bo'лганда nima bo'ladi?</p>",
+   "options": [
+    "3 ta branch o'chiriladi",
+    "3-raqamli issue ham avtomatik yopiladi",
+    "PR o'chiriladi",
+    "Hech narsa"
+   ]
+  }
+ ],
+ "source": "24-pull-request"
+}

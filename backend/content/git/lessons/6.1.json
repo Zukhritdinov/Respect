@@ -1,0 +1,101 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "Kurs yakuni, shpargalka va keyingi qadamlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Butun kursni jamlash, eng kerakli buyruqlar shpargalkasini olish va keyin nima qilishni bilish.</p>\n<div class=\"theory\"><p>Tabriklaymiz! Siz Git va GitHub kursini to'liq tugatdingiz. Noldan boshlаб — versiya nazorati nima ekanидан tortib, professional jamoа ish oqimигача — hammasини o'rgandingiz. Bu dars — butun safarни jamlab, oldinга yo'l ko'рsатиб beradi.</p>\n<h2>Nimalarni o'rgandingiz</h2>\n<ul><li><strong>1-bob (Boshlash):</strong> versiya nazorati nima, Git qanday ishlaydi (suratlar, uch holat), o'rnatish va sozlash.</li><li><strong>2-bob (Git asoslari):</strong> repo yaratish, <code>add</code>/<code>commit</code>, <code>.gitignore</code>, <code>diff</code>, <code>log</code>, <code>restore</code>, remote, teg.</li><li><strong>3-bob (Vetvlar):</strong> branch, <code>merge</code>, konfliktlar, boshqarish, masofaviy branch, rebase.</li><li><strong>4-bob (GitHub):</strong> repo ulash, README, Issues, Pull Request, fork, jamoa oqimi.</li><li><strong>5-bob (Foydali vositalar):</strong> stash, reset, cherry-pick, reflog.</li></ul>\n<p>Bu — bitta dasturchining kundalik ishini qamrab oladigan to'liq bilim. Endi siz haqiqiy loyihalarда Git'ни ishonch bilan ishlата olasiz.</p>\n<h2>Eng kerakli buyruqlar shpargalkasi</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Buyruq</th><th>Nima qiladi</th></tr></thead><tbody><tr><td><code>git init</code></td><td>Yangi repozitoriy ochadi</td></tr><tr><td><code>git clone &lt;url&gt;</code></td><td>Tayyor repozitoriyni yuklaydi</td></tr><tr><td><code>git status</code></td><td>Hozirgi holatni ko'rsatadi</td></tr><tr><td><code>git add &lt;fayl&gt;</code></td><td>O'zgarishni saqlashga belgilaydi</td></tr><tr><td><code>git commit -m \"izoh\"</code></td><td>O'zgarishni saqlaydi (surat)</td></tr><tr><td><code>git log --oneline</code></td><td>Tarixni ixcham ko'rsatadi</td></tr><tr><td><code>git diff</code></td><td>Aniq nima o'zgarganini ko'rsatadi</td></tr><tr><td><code>git switch -c &lt;branch&gt;</code></td><td>Yangi branch ochib, unga o'tadi</td></tr><tr><td><code>git switch &lt;branch&gt;</code></td><td>Branchga o'tadi</td></tr><tr><td><code>git merge &lt;branch&gt;</code></td><td>Branchni joriysiga qo'shadi</td></tr><tr><td><code>git push</code></td><td>O'zgarishni serverga yuboradi</td></tr><tr><td><code>git pull</code></td><td>Serverdan yangilikni oladi</td></tr><tr><td><code>git stash</code> / <code>git stash pop</code></td><td>Ishni vaqtincha yashiradi / qaytaradi</td></tr><tr><td><code>git reset HEAD~1</code></td><td>Oxirgi commitni ortga qaytaradi</td></tr><tr><td><code>git reflog</code></td><td>\"Yo'qolgan\" ishni topadi</td></tr></tbody></table></div>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Shpargalkani saqlab qo'ying</div><p>Hammasini yodlashga urinmang — bu jadval boshda yetarli. Ishlay-ishlay, eng kerakliлари o'zi yodда qolади. Shubha bo'lsa — <code>git status</code> va <code>git &lt;buyruq&gt; -h</code> sizning doimiy do'stingiz (4-дарс).</p></div>\n<h2>Eng muhim odatlar</h2>\n<p>Bir necha oltin qoida, butun kursдан jamlangan:</p>\n<ol><li><strong>Tez-tez, kичкинаgina commit qiling</strong> — toza izоh bilan.</li><li><strong>Har vazifа uchun alohida branch</strong> (topic branch) — <code>main</code> doim toza bo'lsin.</li><li><strong>Ishni boshlaшdan oldin <code>git pull</code></strong> qiling.</li><li><strong>Muhim ishni GitHub'ga push qilиб turинг</strong> — yo'qolмаslik uchun.</li><li><strong>Jamoада PR orqали ishlang</strong> — har o'zgариш ko'рiб chiqilсин.</li><li><strong>Qo'rqмай tajriba qiling</strong> — <code>reflog</code> sizni qutqaradi.</li></ol>\n<h2>Keyingi qadamlar</h2>\n<p>Git'ни haqiqatan o'zlaштириш uchun — <strong>amaliyot</strong>. Bilim faqat ishlатганда mustahkamlanadi:</p>\n<ul><li><strong>o'z loyihангизни</strong> GitHub'ga qo'ying (hatто kичик bo'lса ham);</li><li>har kuni ishingizда Git'ни ishlating — <code>add</code>, <code>commit</code>, <code>push</code>;</li><li>branch va PR bilan ishlаб ko'ring (hatто yolg'iz bo'lsangiz ham);</li><li>biror <strong>ochiq loyihага</strong> kичик hissa qo'шиб ko'ring (25-дарс, fork + PR);</li><li>README yozиб, loyihангизни chiroyли ko'рсатинг.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Siz endi \"Git bilaman\" deya olasiz</div><p>Ko'pchилик dasturchи Git'ни \"qandaydir sirли narsa\" deб o'ylайди va faqat ikki-uchта buyruqни yodlаб ishlайди. Siz esа Git qanday <strong>ishlашини</strong> tushunasiz — suratlardan branchgача, PR'дан reflog'гача. Bu sizни ko'pchиликдан ajratib turadi. Qolгани — amaliyot. Omad!</p></div>\n<p>Yana bir bor tabriklaymiz — kursни oxirигача yetkazganingiz o'zи katta yutuq. Endi bu bilimни amalда ishlатinг va dasturchи sifатида o'сinг.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Yangi, bo'sh papkada Git repozitoriy ochish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git new</code>",
+    "<code>git clone</code>",
+    "<code>git start</code>",
+    "<code>git init</code>"
+   ]
+  },
+  {
+   "q": "<p>O'zgarishni saqlash (surat) uchun tartib qaysi?</p>",
+   "options": [
+    "Faqat <code>git commit</code>",
+    "Faqat <code>git push</code>",
+    "<code>git add</code> bilan belgilash, keyin <code>git commit</code> bilan saqlash",
+    "<code>git status</code> keyin <code>git log</code>"
+   ]
+  },
+  {
+   "q": "<p>Yangi branch ochib, darhol unга o'tish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git merge &lt;branch&gt;</code>",
+    "<code>git switch -c &lt;branch&gt;</code>",
+    "<code>git branch &lt;branch&gt;</code>",
+    "<code>git checkout &lt;branch&gt;</code> (faqat o'tish)"
+   ]
+  },
+  {
+   "q": "<p>Branchдаги ishни <code>main</code> ga qo'шиш uchun qaysi buyruq (main'да turib)?</p>",
+   "options": [
+    "<code>git stash &lt;branch&gt;</code>",
+    "<code>git merge &lt;branch&gt;</code>",
+    "<code>git reset &lt;branch&gt;</code>",
+    "<code>git push &lt;branch&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Serverdan boshqalarning yangi ishini olish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git init</code>",
+    "<code>git pull</code>",
+    "<code>git push</code>",
+    "<code>git commit</code>"
+   ]
+  },
+  {
+   "q": "<p>Yarim ishni commit qilмасдan vaqtинча chetга olib qo'yish uchun?</p>",
+   "options": [
+    "<code>git branch</code>",
+    "<code>git commit</code>",
+    "<code>git stash</code>",
+    "<code>git reset --hard</code>"
+   ]
+  },
+  {
+   "q": "<p>Jamoада o'zgarishни <code>main</code> ga qo'шишning to'g'ri usuli qaysi?</p>",
+   "options": [
+    "Hech kimга aytмасдан qo'шиб qo'yish",
+    "To'g'ridan-to'g'ri <code>main</code> ga push qilish",
+    "Branchда ishlaб, Pull Request orqali taklif qilish (ko'рiб chiqish uchun)",
+    "Faqat email yuborish"
+   ]
+  },
+  {
+   "q": "<p>\"Yo'qolган\" deб o'ylаган commitни topish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git reflog</code>",
+    "<code>git clone</code>",
+    "<code>git log</code> (faqat joriy)",
+    "<code>git status</code>"
+   ]
+  },
+  {
+   "q": "<p>Ishни yo'qotмаslikning eng ishonchли yo'li nima?</p>",
+   "options": [
+    "Tez-tez commit qilиш va GitHub'ga push qilиб turиш",
+    "Git'ни ishlатмaslik",
+    "Kompyuterни hech qachon o'chирмaslik",
+    "Faqat bitta fayl bilan ishlаш"
+   ]
+  },
+  {
+   "q": "<p>Git'ни haqiqatan o'zlаштириshning kaliti nima?</p>",
+   "options": [
+    "Faqat barcha buyruqni yodlаш",
+    "Faqat nazariyани o'qиш",
+    "Amaliyot — har kuni haqiqiy loyihаларда ishlатиш",
+    "Hech narsa, o'zи keladi"
+   ]
+  }
+ ],
+ "source": "31-kurs-yakuni"
+}

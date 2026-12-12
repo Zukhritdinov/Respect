@@ -1,0 +1,74 @@
+{
+ "id": "2.4",
+ "topic": 2,
+ "title": "Fayllarni o'chirish va ko'chirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Git kuzatayotgan faylni to'g'ri o'chirish (git rm), nomini o'zgartirish/ko'chirish (git mv) va indekslashni o'tkazib yuborishni bilish.</p>\n<div class=\"theory\"><p>Loyihada fayllar nafaqat qo'shiladi — ba'zan ularni o'chirish yoki nomini o'zgartirish kerak bo'ladi. Git kuzatayotgan fayllar bilan buni to'g'ri qilishning o'z yo'li bor.</p>\n<h2>Faylni o'chirish: git rm</h2>\n<p>Agar Git kuzatayotgan faylni butunlay o'chirmoqchi bo'lsangiz, <strong><code>git rm</code></strong> ishlatasiz:</p>\n<pre>git rm eski.txt</pre>\n<p>Bu buyruq ikki ishni birdan qiladi:</p>\n<ol><li>faylni papkadan <strong>o'chiradi</strong>;</li><li>bu o'chirishni <strong>indeksga belgilaydi</strong> (ya'ni keyingi commitga \"fayl o'chirildi\" deb yoziladi).</li></ol>\n<p>Keyin odatdagidek commit qilasiz:</p>\n<pre>git commit -m \"eski.txt fayli o'chirildi\"</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Shunchaki o'chirsangiz nima bo'ladi?</div><p>Agar faylni Git'siz, oddiygina (masalan, muharrirda yoki <code>rm</code> bilan) o'chirsangiz, Git buni \"fayl o'zgardi (o'chirildi)\" deb ko'radi, lekin hali indekslanmagan bo'ladi. Keyin uni <code>git add</code> yoki <code>git rm</code> bilan belgilab, commit qilishingiz kerak. <code>git rm</code> esa ikki qadamni birdan bajargani uchun qulayroq.</p></div>\n<h2>Faylni saqlab, faqat kuzatuvdan chiqarish</h2>\n<p>Ba'zan faylni <strong>diskdan o'chirmasdan</strong>, faqat Git kuzatuvidan chiqarmoqchi bo'lasiz. Masalan, adashib <code>git add</code> qilib yuborgan <code>.env</code> faylini kuzatuvdan olib tashlash kerak, lekin faylning o'zi papkada qolsin. Buning uchun <code>--cached</code> ishlatasiz:</p>\n<pre>git rm --cached .env</pre>\n<p>Endi <code>.env</code> fayli papkada qoladi, lekin Git uni kuzatmaydi. (Keyin uni <code>.gitignore</code> ga qo'shib qo'ygan ma'qul — 7-darsni eslang.)</p>\n<h2>Faylni ko'chirish yoki nomini o'zgartirish: git mv</h2>\n<p>Faylning nomini o'zgartirish yoki uni boshqa joyga ko'chirish uchun <strong><code>git mv</code></strong> bor:</p>\n<pre>git mv eski-nom.txt yangi-nom.txt</pre>\n<p>Bu buyruq faylning nomini o'zgartiradi va bu o'zgarishni darhol indeksga belgilaydi. Keyin commit qilasiz:</p>\n<pre>git commit -m \"fayl nomi yangi-nom.txt ga o'zgartirildi\"</pre>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">git mv — qulaylik uchun</div><p>Aslida Git fayl nomi o'zgarganini o'zi ham sezadi. <code>git mv eski yangi</code> — bu shunchaki uch qadamni (o'chirish, yangi nom bilan yaratish, ikkalasini <code>git add</code> qilish) bitta qisqa buyruqqa jamlangan qulay usul.</p></div>\n<h2>Indekslashni o'tkazib yuborish: commit -a</h2>\n<p>Har safar <code>git add</code> qilib, keyin <code>git commit</code> qilish ba'zan zerikarli. Agar fayl Git <strong>allaqachon kuzatayotgan</strong> bo'lsa (ya'ni ilgari commit qilingan), <code>git commit -a</code> bilan <code>git add</code> qadamini o'tkazib yuborishingiz mumkin:</p>\n<pre>git commit -a -m \"Hamma kuzatilayotgan fayllardagi o'zgarish saqlandi\"</pre>\n<p><code>-a</code> — \"hamma kuzatilayotgan fayllardagi o'zgarishni avtomatik indeksga qo'sh\" degani.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">-a yangi fayllarga ishlamaydi</div><p><code>-a</code> faqat Git <strong>allaqachon kuzatayotgan</strong> fayllarga ishlaydi. Yangi (untracked) faylni u qo'shmaydi — uni baribir avval <code>git add</code> qilishingiz kerak. Shuning uchun <code>-a</code> qulay, lekin har doim <code>git status</code> bilan tekshirib turing.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Git kuzatayotgan faylni o'chirib, bu o'chirishni commitga belgilash uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git delete fayl</code>",
+    "<code>git rm fayl</code>",
+    "<code>git add fayl</code>",
+    "<code>git status fayl</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git rm</code> aniq nechta ishni bajaradi?</p>",
+   "options": [
+    "Hech narsa",
+    "Faqat faylni papkadan o'chiradi",
+    "Ikkitani: faylni papkadan o'chiradi va o'chirishni indeksga belgilaydi",
+    "Faqat indeksga belgilaydi, fayl qoladi"
+   ]
+  },
+  {
+   "q": "<p>Faylni diskda saqlab, faqat Git kuzatuvidan chiqarish uchun nima yozasiz?</p>",
+   "options": [
+    "<code>git rm --cached fayl</code>",
+    "<code>git mv fayl</code>",
+    "<code>git add fayl</code>",
+    "<code>git rm fayl</code>"
+   ]
+  },
+  {
+   "q": "<p>Faylning nomini o'zgartirish yoki uni ko'chirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git rm eski yangi</code>",
+    "<code>git rename eski yangi</code>",
+    "<code>git move eski yangi</code>",
+    "<code>git mv eski yangi</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git commit -a</code> nima qiladi?</p>",
+   "options": [
+    "Yangi fayllarni ham qo'shib commit qiladi",
+    "Internetga yuboradi",
+    "Faylni o'chiradi",
+    "Allaqachon kuzatilayotgan fayllardagi o'zgarishlarni avtomatik indekslab, commit qiladi"
+   ]
+  },
+  {
+   "q": "<p><code>git commit -a</code> nega yangi (untracked) faylni qo'shmaydi?</p>",
+   "options": [
+    "Chunki yangi fayllar zararli",
+    "Chunki <code>-a</code> faqat Git allaqachon kuzatayotgan fayllarга ishlaydi",
+    "Chunki yangi fayllar avtomatik o'chiriladi",
+    "Chunki <code>-a</code> umuman ishlamaydi"
+   ]
+  },
+  {
+   "q": "<p>Adashib <code>git add .env</code> qilib yubordingiz. Faylni saqlab, kuzatuvdan chiqarishning to'g'ri yo'li qaysi?</p>",
+   "options": [
+    "Hech narsa qilmaslik",
+    "<code>git rm --cached .env</code>, keyin uni <code>.gitignore</code> ga qo'shish",
+    "<code>git add .env</code> ni yana takrorlash",
+    "<code>git rm .env</code> (faylni butunlay o'chirish)"
+   ]
+  }
+ ],
+ "source": "08-ochirish-kochirish"
+}

@@ -1,0 +1,74 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "GitHub'da repozitoriy yaratish va lokalni ulash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> GitHub'da yangi repozitoriy yaratish, lokal loyihani unga ulash va birinchi push qilishni bilish.</p>\n<div class=\"theory\"><p>Hisob tayyor. Endi loyihamizни GitHub'ga yuboramiz. Ikki holat bor: (1) GitHub'да yangi repozitoriy yaratib, lokal loyihani unга ulash; (2) GitHub'даги tayyor loyihani kompyuterга olish (clone). Bu darsда birinchisини, eng ko'p kerak bo'ladiganини ko'ramiz.</p>\n<h2>1-qadam: GitHub'да repozitoriy yaratish</h2>\n<ol><li>GitHub'да o'ng yuqoridaги <strong>+</strong> belgisини bosib, <strong>New repository</strong> ni tanlang.</li><li><strong>Repository name</strong> — loyiha nomини yozing (masalan, <code>mening-loyiham</code>).</li><li><strong>Public</strong> (hammaga ochiq) yoki <strong>Private</strong> (faqat siz) ni tanlang.</li><li>Pastdaги \"Add a README\" kabi qutilarни hozircha <strong>belgilamang</strong> (lokal loyihamiz bor).</li><li><strong>Create repository</strong> tugmasини bosing.</li></ol>\n<p>Repozitoriy yaratilgач, GitHub sizга uning <strong>manzilини</strong> (URL) va ulash buyruqlarини ko'rsatadi. Manzil shunday ko'rinadi:</p>\n<pre>https://github.com/sizning-nomingiz/mening-loyiham.git</pre>\n<h2>2-qadam: lokal loyihani ulash</h2>\n<p>Endi kompyuterdaги loyiha papkangizга o'tib (u <code>git init</code> qilingan bo'lishi kerak — 5-darsни eslang), uni shu GitHub repozitoriyга ulaysiz. 11-darsдaги <code>git remote add</code> ni ishlatamiz:</p>\n<pre>git remote add origin https://github.com/sizning-nomingiz/mening-loyiham.git</pre>\n<p>Bu lokal loyihangizни GitHub'daги repozitoriyga bog'ladi (unга <code>origin</code> deb nom berdik).</p>\n<h2>3-qadam: birinchi push</h2>\n<p>Endi lokaldaги commitlarни GitHub'ga yuboramiz:</p>\n<pre>git push -u origin main</pre>\n<p><code>-u</code> (18-darsни eslang) branchни bog'laydi, shunда keyin shunchaki <code>git push</code> yetarli bo'ladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Birinchi push'да tizimga kirish</div><p>Birinchi marta push qilganда GitHub sizdan <strong>kim ekaningizни tasdiqlashни</strong> so'raydi (parol yoki token orqali). Hozirги GitHub oddiy parolни qabul qilmaydi — brauzer orqali tasdiqlash yoki maxsus <strong>token</strong> ishlatiladi. Windows'да odatda brauzer oynasi ochilib, \"Authorize\" tugmasини bossangiz kifoya. Bu bir marta bo'ladi, keyin kompyuteringiz eslab qoladi.</p></div>\n<p>Push tugagach, GitHub sahifangizни yangilasangiz — fayllaringiz o'shanда paydo bo'ladi. Tabriklaymiz, kodingiz endi bulutда!</p>\n<h2>Ikkinchi holat: tayyorni clone qilish</h2>\n<p>Agar loyiha allaqachon GitHub'да bo'lsa (masalan, jamoангиз yaratgan), uni kompyuteringizga olish uchun <code>git clone</code> ishlatasiz (5-darsни eslang):</p>\n<pre>git clone https://github.com/jamoa/loyiha.git</pre>\n<p>Bu loyihani butun tarixи bilan yuklab oladi va <code>origin</code> ni avtomatik ulab qo'yadi. Clone qilганда <code>git remote add</code> qilish <strong>shart emas</strong> — hammasи tayyor bo'ladi.</p>\n<h2>Qisqa xulosa</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Holat</th><th>Qadamlar</th></tr></thead><tbody><tr><td>Lokal loyiham bor, GitHub'ga qo'ymoqchiman</td><td>GitHub'да repo yarat → <code>git remote add origin ...</code> → <code>git push -u origin main</code></td></tr><tr><td>GitHub'да tayyor loyiha bor, olmoqchiman</td><td><code>git clone &lt;manzil&gt;</code></td></tr></tbody></table></div>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Qaysi birini ishlataman?</div><ul><li>O'z loyihangizни <strong>birinchi marta</strong> GitHub'ga qo'yyapsizmi → <code>remote add</code> + <code>push</code>.</li><li>Tayyor (GitHub'даги) loyihани <strong>olmoqchimisiz</strong> → <code>clone</code>.</li></ul>\n<p>Buni ajrata olsangiz, GitHub bilan ishlash yarmи bajarilди.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Lokal loyihangizni birinchi marta GitHub'ga qo'yish uchun qadamlar tartibi qaysi?</p>",
+   "options": [
+    "Faqat <code>git clone</code>",
+    "GitHub'da repo yaratish → <code>git remote add origin ...</code> → <code>git push -u origin main</code>",
+    "Faqat <code>git init</code>",
+    "<code>git pull</code> → <code>git merge</code>"
+   ]
+  },
+  {
+   "q": "<p>GitHub'да yangi repo yaratganда, lokal loyihangiz bor bo'lsa, \"Add a README\" qutisini nega belgilamaysiz?</p>",
+   "options": [
+    "Chunki README zararli",
+    "Chunki README pullik",
+    "Chunki lokal loyihangiz bor; keraksiz README konflikt/chalkashlik keltirishi mumkin",
+    "README har doim belgilanishi shart"
+   ]
+  },
+  {
+   "q": "<p>Lokal loyihani GitHub repozitoriyga ulash uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git clone &lt;manzil&gt;</code>",
+    "<code>git init &lt;manzil&gt;</code>",
+    "<code>git push &lt;manzil&gt;</code>",
+    "<code>git remote add origin &lt;manzil&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p>Lokal commitlarni birinchi marta GitHub'ga yuborish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git pull origin main</code>",
+    "<code>git clone origin main</code>",
+    "<code>git remote main</code>",
+    "<code>git push -u origin main</code>"
+   ]
+  },
+  {
+   "q": "<p>Hozirgi GitHub oddiy parolни push uchun qabul qiladimi?</p>",
+   "options": [
+    "Faqat SMS kod bilan",
+    "Ha, har safar parol yoziladi",
+    "Yo'q — brauzer orqali tasdiqlash yoki token ishlatiladi (odatda bir marta)",
+    "Parol umuman kerak emas"
+   ]
+  },
+  {
+   "q": "<p>GitHub'даги tayyor loyihани kompyuterга olish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git init &lt;manzil&gt;</code>",
+    "<code>git remote add origin &lt;manzil&gt;</code>",
+    "<code>git clone &lt;manzil&gt;</code>",
+    "<code>git push &lt;manzil&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git clone</code> qilganда <code>git remote add</code> qilish kerakmi?</p>",
+   "options": [
+    "Faqat Public repolar uchun",
+    "Yo'q — clone <code>origin</code> ni avtomatik ulab qo'yadi",
+    "Ha, har doim kerak",
+    "Faqat Windows'да"
+   ]
+  }
+ ],
+ "source": "21-github-repo-ulash"
+}

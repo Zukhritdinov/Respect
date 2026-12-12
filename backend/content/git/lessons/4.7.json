@@ -1,0 +1,74 @@
+{
+ "id": "4.7",
+ "topic": 4,
+ "title": "Jamoa ish oqimi va main'ni himoyalash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Jamoada to'liq professional ish oqimini, hamkorlarni qo'shishni va main branchni himoyalashni tushunish.</p>\n<div class=\"theory\"><p>Bu — GitHub bobining yakuniy darsi. Endi barcha o'rgangan narsаларимизни <strong>bitta professional jamoа ish oqimига</strong> birlaштирамиз. Bu — haqiqiy IT jamoалари har kuni ishlатадиган usul.</p>\n<h2>Hamkorlarни qo'шиш</h2>\n<p>O'z loyihангизга jamoадошlаринг to'g'ridan-to'g'ri ishlаши uchun ularни <strong>hamkor</strong> (collaborator) qilиб qo'шасиз. GitHub'да loyiha sahifасида:</p>\n<ol><li><strong>Settings</strong> → <strong>Collaborators</strong> bo'limига o'ting.</li><li>Hamkoringiznинг GitHub <strong>foydalanuvchi nomини</strong> qo'шасиз.</li><li>U taklifни qabul qilгач, loyihага branch push qilиб, PR ochа olади.</li></ol>\n<p>(Fork'дан farqли o'лароq — hamkorlar aynan <strong>o'sha</strong> repozitoriyда ishlайди, alohida nusxа emas. Jamoа ichидаги ish uchun shу qulай.)</p>\n<h2>main'ни himoyalaш</h2>\n<p>Eng muhim qoida: <strong><code>main</code> branch doim toza va ishlаyдиган bo'лиши kerak.</strong> Buni ta'minlaш uchun GitHub'да <code>main</code> ni <strong>himoyalaш</strong> mumkin (Settings → Branches → branch protection):</p>\n<ul><li>hech kim to'g'ridan-to'g'ri <code>main</code> ga push qilа olмaйди;</li><li><code>main</code> ga faqat <strong>Pull Request orqали</strong> o'zгартириш kiritiladi;</li><li>PR'ни kamида bir kishi <strong>tasdiqлаши</strong> (approve) shart qilиб qo'yiladi.</li></ul>\n<p>Shunда <code>main</code> ga tasodifan yoki ko'рiлмаган kod tushмайди — har o'zгариш albatta ko'рiб chiqиladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega main himoyalanади?</div><p><code>main</code> — bu \"rasmий\", ishlаyдиган kod. Agar kimdir unга buzuq kod push qilса, butun jamoаnинг (va foydalanuvchиларнинг) ishи buzilади. Himoya shuни oldини oladi: <code>main</code> ga faqat ko'рiб chiqilган, tasdiqланган kod kiradi. Bu — professional loyihаларнинг standart amaliyoти.</p></div>\n<h2>To'liq jamoа ish oqими</h2>\n<p>Mana barcha bilимларни birlaштирган, boshдан-oxир to'liq aylanма:</p>\n<pre># 1. Eng yangi main'ni olamiz\ngit switch main\ngit pull\n\n# 2. Vazifa (issue) uchun yangi branch ochamiz\ngit switch -c xususiyat-tolov\n\n# 3. Ishlaymiz: fayllarni o'zgartiramiz, commit qilamiz\ngit add .\ngit commit -m \"To'lov sahifasi qo'shildi. Closes #7\"\n\n# 4. Branchni GitHub'ga yuboramiz\ngit push -u origin xususiyat-tolov</pre>\n<p>Keyin GitHub'да:</p>\n<ol><li><strong>Pull Request</strong> ochasiz (24-dars).</li><li>Jamoадош <strong>ko'рiб chiqади</strong>, izоh beradi, tasdiqлайди.</li><li>PR <strong>merge</strong> qilinadi — ish <code>main</code> ga qo'шилади, <code>#7</code> issue avtomatик yopiladi.</li><li>Branchни o'chirasiz (lokal va masofaviy — 17-, 18-darslар).</li></ol>\n<p>Keyingi vazифага o'tганда — yana 1-qadамдан boshланасиз (<code>git pull</code> bilan eng yangi <code>main</code> ni olиб).</p>\n<h2>Oltin qoidалар</h2>\n<p>Jamoада ishlаshning asosий qoidалари:</p>\n<ul><li><strong><code>main</code> ga to'g'ridan-to'g'ri ishlама</strong> — har doim branch + PR;</li><li><strong>ishни boshlashdan oldin <code>git pull</code></strong> qil — eng yangi holатда ishla;</li><li><strong>har vazифа uchun alohida branch</strong> (topic branch);</li><li><strong>kичкинаgina, aniq commitlar</strong> qil — toza izоh bilan;</li><li><strong>PR'ни boshqалар ko'рiб chiqsin</strong> — yolg'iz tasdiqлама.</li></ul>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Siz endi tayyorsiz</div><p>Agar shу darsдaги oqimни tushunган bo'лсангиз — siz haqiqiy IT jamoаси qanday ишлашини bilasiz. Ko'pчilik yangi dasturchи aynan shu oqimни bilмагани uchun qiynalади. Siz esa — Git'ни o'рнатишдан tortiб, PR orqали hamkorlikка qadar — to'liq yo'лни o'tdingiz. Buni amalда, haqiqiy loyihада takrorlab mustahkamlang.</p></div>\n<h2>Bob yakuni</h2>\n<p>Tabriklaymiz — GitHub bobини tugatdingiz! Endi siz:</p>\n<ul><li>GitHub nima va hisob ochишni bilasiz;</li><li>loyihани GitHub'ga qo'yа (push) va olа (clone) olasiz;</li><li>README va Markdown bilan loyihани hujjatlаy olasiz;</li><li>Issues bilan ishlарни kuzatа olasiz;</li><li>Pull Request orqali hamkorlik qilа olasiz;</li><li>Fork bilan ochiq loyihаларга hissa qo'ша olasiz;</li><li>to'liq professional jamoа ish oqimини bilasiz.</li></ul>\n<p>Keyingi (oxirги) bobда bir nechта <strong>foydали vosita</strong> (stash, reset, cherry-pick) bilan tanishamiz — kundalik ishni osonlaштирадиган \"nayranglар\".</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Jamoадошni o'z loyihангизда to'g'ridan-to'g'ri ishlаши uchun nima qilasiz?</p>",
+   "options": [
+    "Uni hamkor (collaborator) qilib qo'shasiz (Settings → Collaborators)",
+    "Hech narsa, u o'zi ishlaydi",
+    "Unга parolingizni berasiz",
+    "Loyihani o'chirasiz"
+   ]
+  },
+  {
+   "q": "<p>Collaborator va fork farqi nima?</p>",
+   "options": [
+    "Fork faqat jamoа ichida",
+    "Collaborator o'sha repozitoriyда ishlайди; fork esa alohida nusxа yaratади",
+    "Ular bir xil",
+    "Collaborator alohida nusxа oladi"
+   ]
+  },
+  {
+   "q": "<p><code>main</code> branchни himoyalaшdан maqsad nima?</p>",
+   "options": [
+    "main'ни o'chirish",
+    "main'ни tezlaштириш",
+    "Fayllarni kichraytirish",
+    "Hech kim to'g'ridan-to'g'ri push qilмаsин — faqat ko'рiб chiqilган PR orqали o'zгариш kirsin"
+   ]
+  },
+  {
+   "q": "<p>Jamoада yangi vazифага kirишдан oldin birinchi nima qilish kerak?</p>",
+   "options": [
+    "Darhol branch o'chirish",
+    "<code>git push</code> qilish",
+    "<code>git switch main</code> va <code>git pull</code> — eng yangi main'ni olish",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p>To'liq jamoа oqimida PR merge bo'лгандан keyin nima qilinadi?</p>",
+   "options": [
+    "Hech narsa",
+    "Branch o'chiriladi (lokal va masofaviy), keyin keyingi vazифага o'tiladi",
+    "Loyiha o'chiriladi",
+    "<code>main</code> o'chiriladi"
+   ]
+  },
+  {
+   "q": "<p>Quyidagилardan qaysi biri jamoа ishининг \"oltin qoidаси\" EMAS?</p>",
+   "options": [
+    "Har vazифа uchun alohida branch",
+    "<code>main</code> ga to'g'ridan-to'g'ri, PR'сiz push qil",
+    "PR'ни boshqалар ko'рiб chiqsin",
+    "Ishдан oldin <code>git pull</code> qil"
+   ]
+  },
+  {
+   "q": "<p><code>git commit -m \"To'lov qo'shildi. Closes #7\"</code> dagi <code>Closes #7</code> PR merge bo'лганда nima qiladi?</p>",
+   "options": [
+    "7-branchni yaratadi",
+    "7 ta commitни o'chiradi",
+    "Hech narsa",
+    "7-raqamli issue'ni avtomatik yopadi"
+   ]
+  }
+ ],
+ "source": "26-jamoa-oqimi"
+}

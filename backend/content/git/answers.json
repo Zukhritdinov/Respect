@@ -1,0 +1,666 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    0,
+    0,
+    2,
+    1,
+    3,
+    2
+   ],
+   "explain": [
+    "Versiya nazorati — o'zgarishlar tarixini yozib boruvchi tizim: qaytarish, taqqoslash va jamoa ishi uchun.",
+    "Qo'lda nusxalash tartibsiz va xatarli; versiya nazorati buni ishonchli qiladi.",
+    "Markaziy server — yagona zaif nuqta: u ishdan chiqsa, hamma ta'sirlanadi.",
+    "Har kimdagi to'liq nusxa — ayni paytda to'liq zaxira hamdir.",
+    "Git 2005-yilda Linus Torvalds tomonidan Linux yadrosi ehtiyojlari uchun yaratilgan.",
+    "Git — dastur, GitHub — Git loyihalari uchun onlayn xizmat. Ikkalasi boshqa-boshqa.",
+    "Lokal nusxada ishlagani uchun tarmoqni kutish shart emas — shuning uchun tez."
+   ]
+  },
+  "1.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "Git o'zgarishlarni farqlar emas, vaqt bo'yicha olingan suratlar ketma-ketligi sifatida ko'radi.",
+    "Shuning uchun suratlar usuli joyni tejaydi va tez ishlaydi.",
+    "Hamma ma'lumot lokal bo'lgani uchun serverni kutish shart emas.",
+    "Xesh mazmundan hisoblanadi; sezdirmay o'zgartirishni Git darhol aniqlaydi.",
+    "Bu uch holat Git bilan ishlashning asosini tashkil qiladi.",
+    "<code>git add</code> o'zgarishni staging area'ga qo'yadi; keyin <code>git commit</code> uni saqlaydi.",
+    "<code>.git</code> papkasi — Git loyihasining asl bazasi; uni o'chirsangiz, tarix yo'qoladi.",
+    "Staging bilan commitlarni toza va mantiqiy — faqat kerakli o'zgarishlardan iborat qilasiz."
+   ]
+  },
+  "1.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "Git — buyruq qatori dasturi; buyruqlar terminalda yoziladi.",
+    "Rasmiy sayt (git-scm.com) o'rnatuvchisi Windows uchun eng qulay usul.",
+    "<code>git --version</code> o'rnatilgan Git versiyasini chiqaradi.",
+    "Versiya raqamining chiqishi Git ishlashga tayyorligini bildiradi.",
+    "Git Bash Windows'da Git bilan birga o'rnatiladi va buyruqlar yozish uchun qulay.",
+    "<code>#</code> dan keyingisi izoh; faqat <code>git ...</code> qatorlarini o'zingiz yozasiz.",
+    "Mac'dagi Homebrew paketlar menejeri <code>brew install git</code> bilan Git'ni o'rnatadi (Linux'da esa <code>apt</code>/<code>dnf</code>)."
+   ]
+  },
+  "1.4": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1
+   ],
+   "explain": [
+    "<code>user.name</code> va <code>user.email</code> har commitga yoziladi, shuning uchun eng avval shular sozlanadi.",
+    "Shunda tarixga qaraganda, kim nima qilganini aniqlaysiz.",
+    "<code>--global</code> sozlamani bir marta qilib, hamma loyihalarda ishlatish imkonini beradi.",
+    "<code>git config --list</code> joriy sozlamalarning hammasini chiqaradi.",
+    "Sozlama nomini yozsangiz, Git faqat o'sha qiymatni chiqaradi.",
+    "<code>-h</code> qisqa yordamni darhol chiqaradi; <code>--help</code> esa to'liq qo'llanmani ochadi.",
+    "<code>init.defaultBranch</code> yangi repozitoriyning birinchi branch nomini belgilaydi."
+   ]
+  },
+  "2.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    3,
+    1,
+    1,
+    0,
+    2
+   ],
+   "explain": [
+    "Repozitoriy — loyiha fayllari va ularning tarixini o'z ichiga oladi.",
+    "<code>git init</code> papka ichida <code>.git</code> yaratib, uni repozitoriyga aylantiradi.",
+    "<code>.git</code> papkasi butun tarix va Git ma'lumotlarini saqlaydi.",
+    "<code>git clone</code> repozitoriyni fayllari va butun tarixi bilan yuklab oladi.",
+    "Taqsimlangan tizim bo'lgani uchun klon to'liq nusxa — tarixi bilan.",
+    "O'z loyihangizni noldan boshlasangiz <code>git init</code>; tayyorini olsangiz <code>git clone</code>.",
+    "Bu xato papka Git repozitoriy emasligini bildiradi; <code>git init</code> qilish kerak."
+   ]
+  },
+  "2.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    3,
+    0,
+    3,
+    3,
+    1
+   ],
+   "explain": [
+    "<code>git status</code> joriy holatni — o'zgargan, belgilangan va kuzatilmaydigan fayllarni ko'rsatadi.",
+    "Untracked — Git faylni ko'ryapti, lekin hali kuzatmayapti.",
+    "<code>git add</code> faylni indeksga (staging) qo'yadi.",
+    "<code>git commit</code> staged o'zgarishlardan yangi surat (commit) yaratadi.",
+    "<code>-m</code> dan keyin qo'shtirnoq ichida commit izohi yoziladi.",
+    "<code>git add .</code> hozirgi papkadagi hamma o'zgarishni qo'shadi (avval <code>git status</code> bilan tekshirgan ma'qul).",
+    "Staging commitlarni toza va mantiqiy — faqat kerakli o'zgarishlardan iborat qilishga yordam beradi.",
+    "Aniq izoh kelajakda tarixни tushunishga yordam beradi."
+   ]
+  },
+  "2.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    0,
+    3,
+    3,
+    2,
+    2,
+    0
+   ],
+   "explain": [
+    "<code>.gitignore</code> dagi fayllarni Git ko'rsatmaydi va kuzatmaydi.",
+    "<code>*</code> istalgan nomni bildiradi; <code>*.log</code> barcha <code>.log</code> fayllariga mos keladi.",
+    "Maxfiy fayllar Git'ga (ayniqsa GitHub'ga) tushsa, hammaga ochiq bo'lib qoladi.",
+    "<code>git status</code> qaysi fayl o'zgarganini, <code>git diff</code> esa aynan nima o'zgarganini ko'rsatadi.",
+    "<code>+</code> — qo'shilgan, <code>-</code> — o'chirilgan qator.",
+    "<code>--staged</code> indeksdagi (commitga tayyor) o'zgarishlarni ko'rsatadi.",
+    "<code>.gitignore</code> ning o'zi commit qilinadi, shunda hamma bir xil qoidalardan foydalanadi."
+   ]
+  },
+  "2.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    0,
+    3,
+    3,
+    1,
+    1
+   ],
+   "explain": [
+    "<code>git rm</code> faylni papkadan o'chiradi va o'chirishni indeksga belgilaydi.",
+    "Shuning uchun <code>git rm</code> dan keyin to'g'ridan-to'g'ri commit qilish mumkin.",
+    "<code>--cached</code> faylni diskda qoldiradi, faqat kuzatuvdan chiqaradi (masalan, adashib qo'shilgan <code>.env</code>).",
+    "<code>git mv</code> nomni o'zgartiradi va o'zgarishni indeksga belgilaydi.",
+    "<code>-a</code> <code>git add</code> qadamini o'tkazib yuboradi, lekin faqat kuzatilayotgan fayllar uchun.",
+    "Yangi faylni avval <code>git add</code> qilish kerak; <code>-a</code> uni ko'rmaydi.",
+    "<code>--cached</code> faylni diskda qoldiradi; <code>.gitignore</code> esa keyin uni qayta qo'shilishdan saqlaydi."
+   ]
+  },
+  "2.5": {
+   "exercises": [],
+   "quiz": [
+    0,
+    0,
+    3,
+    2,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "<code>git log</code> commitlar ro'yxatini, eng yangisidan eskisiga qarab chiqaradi.",
+    "<code>git log</code> xesh, muallif, sana va izohni ko'rsatadi; faylning to'liq mazmunini emas.",
+    "<code>--oneline</code> har commitni qisqa xesh + izoh ko'rinishida bitta qatorga sig'diradi.",
+    "<code>-N</code> oxirgi N ta commitni chiqaradi; masalan <code>git log -3</code>.",
+    "<code>-p</code> har commit ostida o'zgarishlar farqini (+/−) ham ko'rsatadi.",
+    "Git'da bunday ro'yxatlardan chiqish uchun <code>q</code> (quit) bosiladi.",
+    "<code>--graph</code> tarixni daraxt chiziqlari bilan ko'rsatadi; branchlar bilan ayniqsa qulay."
+   ]
+  },
+  "2.6": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    1
+   ],
+   "explain": [
+    "<code>--amend</code> oxirgi commitни yangilaydi, yangi commit yaratmaydi.",
+    "<code>--amend</code> oxirgisining o'rnini bosadi; xeshi ham o'zgaradi.",
+    "<code>git restore --staged</code> faylni indeksdan chiqaradi, o'zgarishlarga tegmaydi.",
+    "<code>--staged</code> faqat indeksdan oladi; fayl mazmuni o'zgarmaydi.",
+    "<code>git restore fayl</code> faylni oxirgi saqlangan holatiga qaytaradi.",
+    "Saqlanmagan o'zgarishlar yo'qoladi, shuning uchun faqat ishonch hosil qilib ishlating.",
+    "<code>--amend</code> faqat hali yuborilmagan (lokal) oxirgi commit uchun xavfsiz."
+   ]
+  },
+  "2.7": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    2,
+    0,
+    1,
+    2,
+    2
+   ],
+   "explain": [
+    "Remote — o'zgarishlarni yuboradigan va oladigan, boshqa joydagi nusxa.",
+    "Odatda asosiy masofaviy repozitoriyga <code>origin</code> nomi beriladi.",
+    "<code>origin</code> — uzun manzilni har safar yozmaslik uchun nom.",
+    "<code>git push</code> lokal commitlarni serverga yuboradi.",
+    "<code>pull</code> = <code>fetch</code> + joriy branchga qo'shib qo'yish.",
+    "<code>git remote add</code> masofaviy repozitoriyni nomi va manzili bilan ulaydi.",
+    "Avval boshqalarning ishini olasiz (<code>pull</code>), keyin o'zingiznikini yuborasiz (<code>push</code>)."
+   ]
+  },
+  "2.8": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    0,
+    2,
+    1,
+    3,
+    1
+   ],
+   "explain": [
+    "Teg ko'pincha reliz versiyasini (<code>v1.0</code> kabi) belgilaydi.",
+    "<code>git tag</code> (argumentsiz) mavjud teglar ro'yxatini chiqaradi.",
+    "<code>-a</code> izohli teg yaratadi (kim/qachon/nega saqlanadi); <code>-m</code> izoh matni.",
+    "Teglar odatda <code>git push origin --tags</code> yoki <code>git push origin &lt;teg&gt;</code> bilan alohida yuboriladi.",
+    "Masalan, <code>git st</code> ni <code>git status</code> ga taxallus qilish mumkin.",
+    "Taxalluslar <code>git config --global alias.&lt;nom&gt; &lt;buyruq&gt;</code> bilan yaratiladi.",
+    "Taxalluslar shaxsiy qulaylik uchun; boshqalar ularni ko'rmaydi."
+   ]
+  },
+  "3.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    1,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "Branch asosiy koddan ajralib, mustaqil o'zgarishlar qilish imkonini beradi.",
+    "Masalan, yangi imkoniyatни alohida branchда qilib, asosiy kodни buzmaysiz.",
+    "<code>main</code> — asosiy, \"rasmiy\" branch; unda ishlab turadigan kod bo'lishi kerak.",
+    "Branch — yengil ko'rsatkich; shuning uchun bir zumda yaratiladi va joy egallamaydi.",
+    "HEAD \"siz hozir qayerdasiz\" ni bildiradi; branch almashtirsangiz, u ham o'zgaradi.",
+    "\"On branch main\" joriy branch main ekanini bildiradi."
+   ]
+  },
+  "3.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    3,
+    1,
+    0,
+    2,
+    1,
+    2
+   ],
+   "explain": [
+    "<code>git branch &lt;nom&gt;</code> yangi branch yaratadi (lekin sizni unga o'tkazmaydi).",
+    "<code>git branch</code> faqat yaratadi; o'tish uchun alohida <code>git switch</code> kerak.",
+    "<code>git switch &lt;nom&gt;</code> sizni o'sha branchga o'tkazadi.",
+    "<code>*</code> joriy (hozir turgan) branchni bildiradi.",
+    "<code>git switch -c</code> (create) yaratadi va darhol o'tadi; amalda eng ko'p ishlatiladi.",
+    "Branchdagi commitlar faqat o'sha branchда bo'ladi; <code>main</code> ga ta'sir qilmaydi.",
+    "<code>checkout -b</code> va <code>switch -c</code> bir xil ishni qiladi; <code>switch</code> yangiroq usul.",
+    "Saqlanmagan o'zgarishlar yo'qolmasligi uchun avval commit qiling."
+   ]
+  },
+  "3.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    1,
+    2,
+    1,
+    3,
+    0
+   ],
+   "explain": [
+    "Merge branchдaги ishni boshqa branchга (odatda main'ga) qo'shadi.",
+    "Avval qabul qiladigan branchga o'tasiz, keyin kerakliни unga merge qilasiz.",
+    "Bunda Git shunchaki <code>main</code> yorlig'ini oldinga suradi, yangi commit yaratmaydi.",
+    "Bu \"3 tomonlama\" merge; Git ikki o'zgarishni qo'shib merge commit yaratadi.",
+    "Siz doim <code>git merge</code> yozasiz; natija turini Git o'zi aniqlaydi.",
+    "<code>-d</code> merge qilingan branchni xavfsiz o'chiradi (ish allaqachon main'da).",
+    "Bir xil joyning qarama-qarshi o'zgarishini Git o'zi hal qilolmaydi — bu konflikt."
+   ]
+  },
+  "3.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    3,
+    2,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "Git bir joyning qarama-qarshi ikki o'zgarishidan qaysini qoldirishni o'zi hal qilolmaydi.",
+    "Konflikt — jamoa ishiда tabiiy hodisa; uni odam hal qiladi.",
+    "<code>HEAD</code> tomoni — siz turgan branchdagi variant; <code>=======</code> dan keyingisi — qo'shilayotgani.",
+    "Siz kerakli variantni qoldirib, <code>&lt;&lt;&lt;</code>, <code>===</code>, <code>&gt;&gt;&gt;</code> belgilarini o'chirasiz.",
+    "Belgilarni qoldirib ketish keng tarqalgan xato; ularni to'liq o'chiring.",
+    "<code>git add</code> \"hal qilindi\" deб belgilaydi, <code>git commit</code> esa merge'ni tugatadi.",
+    "<code>git status</code> konfliktli fayllarni va keyingi qadamlar bo'yicha maslahatni ko'rsatadi."
+   ]
+  },
+  "3.5": {
+   "exercises": [],
+   "quiz": [
+    2,
+    0,
+    0,
+    3,
+    1,
+    1,
+    1
+   ],
+   "explain": [
+    "<code>-v</code> (verbose) har branch yonида oxirgi commit ma'lumotини ham ko'rsatadi.",
+    "<code>--merged</code> main'ga qo'shilgan — xavfsiz o'chiriladigan branchlarni ro'yxatlaydi.",
+    "<code>-D</code> ni faqat branchdagi ish kerak emasligiga ishonganда ishlating.",
+    "<code>-m</code> (move/rename) branch nomini o'zgartiradi.",
+    "Har ishga alohida branch — professional jamoalarning asosiy uslubi.",
+    "Yarim tugagan ish main'ga tushmaydi; har ish o'z branchida.",
+    "Yaxshi nom branchning vazifasini aytib turadi; <code>git branch</code> ro'yxatini tushunarli qiladi."
+   ]
+  },
+  "3.6": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    3,
+    3,
+    1,
+    2,
+    2
+   ],
+   "explain": [
+    "<code>git push -u origin &lt;branch&gt;</code> branchни serverga yuboradi va bog'laydi.",
+    "Bog'langandan keyin shunchaki <code>git push</code>/<code>git pull</code> yetarli bo'ladi.",
+    "Bog'langan (tracking) branch uchun Git qayerga yuborishни o'zi biladi.",
+    "U <code>git fetch</code>/<code>git pull</code> bilan yangilanadigan, serverning sizdagi aksi.",
+    "<code>git push origin --delete</code> serverdagi branchni o'chiradi; <code>git branch -d</code> esa lokalni.",
+    "To'liq tozalash uchun lokal va masofaviy branchni alohida o'chirasiz.",
+    "<code>git fetch</code> serverdagini oladi; <code>git switch</code> sizга bog'langan lokal branch yaratadi."
+   ]
+  },
+  "3.7": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    3,
+    3,
+    0,
+    3,
+    0
+   ],
+   "explain": [
+    "Rebase commitlarni \"ko'chirib\", tarixni to'g'ri chiziq qiladi.",
+    "Ikkalasi ham birlashtiradi, lekin tarixning ko'rinishi boshqacha.",
+    "Boshlash uchun merge ishlating; rebase'ni bilib qo'ying, lekin ehtiyot bo'ling.",
+    "Yuborilgan commitlarni rebase qilish jamoada jiddiy chalkashlik keltiradi.",
+    "Boshqalar olgan commit qayta yozilsa, ularniki bilan sizniki mos kelmay qoladi.",
+    "Lokal, yuborilmagan commitlarni rebase qilish xavfsiz; yuborilganlari uchun merge ishlating.",
+    "Ishonchingiz komil bo'lmasa, xavfsizroq bo'lgan merge'ni tanlang."
+   ]
+  },
+  "4.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    3,
+    3,
+    1,
+    1,
+    0
+   ],
+   "explain": [
+    "GitHub — Git loyihalari uchun \"bulutli uy\" (vebsayt xizmati).",
+    "Git lokal dastur; GitHub uni boshqalar bilan ulashadigan onlayn xizmat.",
+    "Git mustaqil dastur; GitHub esa uni boshqalar bilan ulashuvchi qo'shimcha xizmat.",
+    "GitHub orqali har kim ishini push qiladi va boshqalarnikini pull qiladi.",
+    "Oddiy foydalanish bepul; github.com da Sign up qilasiz.",
+    "Bir xil email bo'lsa, commitlaringiz GitHub profilingizda ko'rinadi.",
+    "Username sizning GitHub manzilingiz; professional ko'rinishi muhim."
+   ]
+  },
+  "4.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1
+   ],
+   "explain": [
+    "Avval GitHub'da repo yaratiladi, lokal unga ulanadi, keyin push qilinadi.",
+    "Bo'sh repo yaratib, lokal loyihani ulash eng toza yo'l.",
+    "<code>git remote add origin</code> lokalni GitHub'dagi repoga bog'laydi.",
+    "<code>git push -u origin main</code> yuboradi va branchни bog'laydi.",
+    "Birinchi push'да brauzer orqali \"Authorize\" qilasiz; keyin eslab qolinadi.",
+    "<code>git clone</code> loyihani tarixи bilan yuklab, <code>origin</code> ni avtomatik ulaydi.",
+    "Clone qilganда remote avtomatik sozlanadi, qo'shimcha ulash shart emas."
+   ]
+  },
+  "4.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    0,
+    1,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "README — loyihani ochgan kishi birinchi o'qiydigan, uni tushuntiruvchi fayl.",
+    "<code>.md</code> — Markdown; GitHub <code>README.md</code> ni loyiha sahifasida chiroyli ko'rsatadi.",
+    "Markdown'да <code>#</code>, <code>*</code>, <code>-</code> kabi belgilar matnni sarlavha, qalin, ro'yxatga aylantiradi.",
+    "<code>#</code> lar soni ortgan sari sarlavha kichikroq bo'ladi.",
+    "<code>**...**</code> qalin, <code>*...*</code> qiya matn qiladi.",
+    "Har qatorda <code>- element</code> ro'yxat yaratadi.",
+    "Markdown'ни bir marta o'rgansangiz, GitHub'ning ko'p joyida asqotadi."
+   ]
+  },
+  "4.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    2,
+    3,
+    2,
+    3,
+    0
+   ],
+   "explain": [
+    "Issue — loyihaning \"qiladigan ishlar\" va \"muammolar\" daftari.",
+    "Issue ish/muammolarни kuzatадi; kodни o'zи yozmaydi.",
+    "Issue har ish/muammoни yozиб qo'yади — hech narsa yo'qolmaydi.",
+    "Shu raqам orqали keyin issue'га murojaat qilinadi.",
+    "<code>Closes #3</code> (yoki <code>Fixes #3</code>) tegishlи issue'ни avtomatик yopادi.",
+    "Oddiy <code>#3</code> — eslatма (havola); <code>Closes</code>/<code>Fixes</code> esa yopадi.",
+    "Label'lар issue turini ko'rsатади; assignee esa mas'ulни belgilaydi."
+   ]
+  },
+  "4.5": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    1
+   ],
+   "explain": [
+    "PR — o'zgarishni main'ga qo'shishdan oldingi ko'rik va muhokama so'rovi.",
+    "PR har o'zgarishning ko'rib chiqilishini ta'minlaydi; to'g'ridan push buni yo'qotadi.",
+    "Avval branch serverga yuboriladi, keyin undan PR ochiladi.",
+    "Review — PR'ni o'qib, muhokama qilib, tasdiqlash jarayoni.",
+    "Branchga qo'shilgan har yangi commit mavjud PR'ни yangilaydi.",
+    "Review tugab, tasdiqlangandan keyin PR merge qilinadi.",
+    "Issue va PR bog'lanadi: merge → tegishli issue avtomatik yopiladi."
+   ]
+  },
+  "4.6": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "explain": [
+    "Fork — loyihaning o'z hisobingizdagi shaxsiy nusxasини yaratadi.",
+    "Odatda avval fork (hisobga nusxa), keyin clone (kompyuterga).",
+    "Fork + PR — begona loyihaga xavfsiz hissa qo'shish usuli.",
+    "Topic branch'да ishlab, o'z fork'ингизга push qilasiz, keyin PR ochasiz.",
+    "PR orqali asl loyiha egасига o'zgarishингизни taklif qilasiz.",
+    "Egаси ko'рiб chiqib, muhokama qilib, tasdiqlаса qo'шади.",
+    "Kichik hissalar ham qadrlanadi; dasturchи sifатида o'сishning yaxshи yo'li."
+   ]
+  },
+  "4.7": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    3
+   ],
+   "explain": [
+    "Collaborator qo'shilгач, u branch push qilиб, PR ochа olади.",
+    "Jamoа ichидаги ish uchun collaborator, begonа loyiha uchun fork qulай.",
+    "Himoya <code>main</code> ga ko'рiлмаган, buzuq kod tushишини oldини oladi.",
+    "Eng yangi holatда ishni boshlaш — konfliktlarни kamaytiradi.",
+    "Ish main'ga qo'shilgach, branch tozalanади; keyin yana <code>git pull</code> bilan boshланади.",
+    "Aksincha — <code>main</code> ga hech qachon to'g'ridan-to'g'ri ishlама; har doim branch + PR.",
+    "Issue va PR bog'lanadi: merge → tegishli issue yopiladi (23-, 24-darslar)."
+   ]
+  },
+  "5.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    3,
+    0
+   ],
+   "explain": [
+    "Stash yarim ishni chetga olib qo'yadi; papka oxirgi commit holatiga qaytadi.",
+    "O'zgarishlar yashirin \"cho'ntak\"da saqlanadi; keyin qaytarib olasiz.",
+    "<code>git stash pop</code> oxirgi yashiringan o'zgarishni qaytaradi va zaxiradan oladi.",
+    "\"Hozir commit qilмайман, lekin yo'qотмайман ham\" degan holatда stash ishlatiladi.",
+    "<code>git stash list</code> zaxiradаги hamма stash'larни (<code>stash@{0}</code>, <code>{1}</code>...) ko'rsatadi.",
+    "<code>pop</code> oxirgi yashiringanни oladi va zaxiradan olib tashlaydi.",
+    "<code>clear</code> hammasини o'chiradi; faqat kerak emasligiga ishonганда ishlating."
+   ]
+  },
+  "5.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0
+   ],
+   "explain": [
+    "Reset HEAD'ни orqага suradi; undan keyingi commitlar \"tushib qoladi\".",
+    "Ular commitdаги o'zгаришлар bilan nima bo'lишини hal qiladi.",
+    "<code>--soft</code> kodни staged holatда qoldiradi — qayta commit qilиш uchun qulай.",
+    "Standart rejim <code>--mixed</code>: kod papkада qoladi, lekin qayta <code>git add</code> kerak.",
+    "<code>--hard</code> oxirги o'zгаришларни yo'qotadi; eng xavfli rejim.",
+    "<code>HEAD~N</code> — N ta orqадаги commit; <code>reset HEAD~2</code> oxirги 2 commitni qaytaradi.",
+    "<code>reset</code> ni faqat lokal, hali yubormagan commitlar uchun ishlatinг."
+   ]
+  },
+  "5.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "explain": [
+    "Cherry-pick — \"tanlab olish\": faqat kerakli commitni oladi.",
+    "Cherry-pick — bitta (yoki bir nechта) commitни tanlab ko'chириш vositаси.",
+    "Xeshни bilиб, keyin <code>git cherry-pick &lt;xesh&gt;</code> qilasiz.",
+    "Hotfix — bitta tuzatishни merge qilмасдан ko'chириш — asosий holat.",
+    "Bir nechта xeshni ketма-ket yoziб, hammasини ko'chирасiz.",
+    "Nusxа yaratilгани uchun keyinchalik merge'да ehtiyot bo'лиш kerak.",
+    "Cherry-pick maxsus holatлар uchun; kundalik birlaштириш uchun merge ishlatiladi."
+   ]
+  },
+  "5.4": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    3,
+    3,
+    0,
+    3,
+    0
+   ],
+   "explain": [
+    "Reflog \"ko'рiнмай qolган\" harакат tarixини ham ko'рsatadi.",
+    "Git ma'lumotni asosan qo'шadi; \"yo'qolган\" commit odatda reflog'да turadi.",
+    "<code>HEAD@{N}</code> — N ta harакat oldinги HEAD holati.",
+    "Xeshни topиб, unга reset qilasiz yoki yangi branchга saqlaysiz.",
+    "Reflog — \"xavfsizlik to'рi\"; xato qilсангиз ham ortга qayta olasiz.",
+    "Shuning uchun ishonchли himoya — push qilиб turиш.",
+    "Reflog lokal va vaqtинча; push qilинган ish esा serverда xavfsiz turadi."
+   ]
+  },
+  "6.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   "explain": [
+    "<code>git init</code> papka ichida <code>.git</code> yaratib, repozitoriy ochadi (5-dars).",
+    "O'zgartirdim → add bilan belgiladim → commit bilan saqladim (6-dars).",
+    "<code>git switch -c</code> yaratadi va o'tadi (14-dars).",
+    "Avval main'ga o'tib, keyin <code>git merge &lt;branch&gt;</code> qilasiz (15-dars).",
+    "<code>git pull</code> serverdagi yangilikni oladi; <code>git push</code> esa yuboradi (11-dars).",
+    "<code>git stash</code> yarim ishni yashiradi; <code>git stash pop</code> qaytaradi (27-dars).",
+    "PR har o'zgarishning ko'рiб chiqilishini ta'minlaydi (24-, 26-darslar).",
+    "<code>git reflog</code> HEAD harакat tarixини ko'рsatiб, \"yo'qolган\" ishни topadi (30-dars).",
+    "Push qilинган ish serverда xavfsiz; reflog esa faqat lokal va vaqtинча.",
+    "Bilim amalда mustahkamlanadi; o'z loyihангизда Git'ни ishlating."
+   ]
+  }
+ },
+ "extra": {}
+}

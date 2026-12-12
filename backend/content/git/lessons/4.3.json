@@ -1,0 +1,74 @@
+{
+ "id": "4.3",
+ "topic": 4,
+ "title": "README va loyiha sahifasi (Markdown)",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> README fayli nima uchun kerakligini va uni Markdown bilan yozishni bilish.</p>\n<div class=\"theory\"><p>GitHub'даги har bir yaxshi loyihада <strong>README</strong> degan fayl bo'ladi. Bu — loyihangizning \"yuzi\". Bu darsда README nima uchun kerakligини va uни chiroyli qilib yozish usulини (Markdown) o'rganamiz.</p>\n<h2>README nima</h2>\n<p><strong>README</strong> (o'qing-meni) — loyihангиз haqида asosiy ma'lumotни beradigan fayl. Fayl nomi odatda <code>README.md</code> bo'ladi (katta harflar bilan). GitHub bu faylни loyiha sahifasида <strong>avtomatik chiroyli ko'rsatadi</strong> — kimdir loyihангизни ochganda, birinchi o'qiydigani shu.</p>\n<p>Yaxshi README'да odatda shular bo'ladi:</p>\n<ul><li>loyiha <strong>nomи</strong> va qisqa <strong>tavsifi</strong> (nima qiladi?);</li><li><strong>qanday o'rnatish/ishga tushirish</strong> kerakligi;</li><li><strong>qanday ishlatish</strong> (misollar);</li><li>kim yozgani, aloqa.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega README muhim?</div><p>README — loyihangizning birinchi taassuroti. Kimdir (ish beruvchi, hamkasb, foydalanuvchi) loyihангизни ochganда, kod emas, avval README'ни o'qiydi. Yaxshi README bo'lса, loyiha professional va tushunarli ko'rinadi. README'siz loyiha esa \"tashlab qo'yilgan\" taassurot qoldiradi.</p></div>\n<h2>Markdown nima</h2>\n<p>README'лар <strong>Markdown</strong> degan oddiy belgilash tiliда yoziladi. Markdown — oddiy matnни chiroyli formatlashning juda sodda usuli. <code>.md</code> kengaytmasи aynan \"Markdown\" degani.</p>\n<p>G'oyasи: siz oddiy belgilar (<code>#</code>, <code>*</code>, <code>-</code>) qo'shasiz, GitHub ularни chiroyli ko'rinishga (sarlavha, qalin matn, ro'yxat) aylantiradi.</p>\n<h2>Markdown asoslari</h2>\n<p><strong>Sarlavhalar</strong> — <code>#</code> belgisи bilan. Nechta <code>#</code> bo'lса, sarlavha shuncha kichik:</p>\n<pre># Katta sarlavha (loyiha nomi)\n## O'rta sarlavha (bo'lim)\n### Kichik sarlavha</pre>\n<p><strong>Qalin va qiya matn:</strong></p>\n<pre>**qalin matn**\n*qiya matn*</pre>\n<p><strong>Ro'yxatlar</strong> — har qatorда <code>-</code> bilan:</p>\n<pre>- birinchi element\n- ikkinchi element\n- uchinchi element</pre>\n<p><strong>Kod</strong> — teskari apostroflar (`<code> </code> ``) orasида:</p>\n<pre>`git status` kabi kichik kod matn ichida.</pre>\n<p>Kattaroq kod bloklари uch teskari apostrof orasида:</p>\n<pre class=\"snippet\"><code data-lang=\"`text\"></code></pre>\n<p>git add . git commit -m \"Izoh\"</p>\n<pre></pre>\n<p><strong>Havolalar:</strong></p>\n<pre>[havola matni](https://example.com)</pre>\n<h2>Namuna README</h2>\n<p>Mana oddiy loyiha uchun to'liq README namunasи:</p>\n<pre># Mening Loyiham\n\nBu loyiha talabalarning davomatini hisoblaydi.\n\n## O'rnatish\n</pre>\n<p>git clone https://github.com/men/loyiha.git cd loyiha</p>\n<pre>\n## Ishlatish\n\nDasturни ishga tushirish uchun:\n</pre>\n<p>python main.py</p>\n<pre>\n## Muallif\n\nAbduvahob — [GitHub profili](https://github.com/abduvahob)</pre>\n<h2>README'ni qo'shish</h2>\n<p>README — bu oddiy fayl, shuning uchun uni odatdagidek qo'shasiz (6-darsни eslang):</p>\n<pre># README.md faylini matn muharririda yozdingiz\ngit add README.md\ngit commit -m \"README qo'shildi\"\ngit push</pre>\n<p>Push qilgandан keyin GitHub loyiha sahifangizда README'ни chiroyli ko'rinishда ko'rsatadi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Markdown faqat README uchun emas</div><p>Markdown GitHub'ning hamma joyida ishlaydi — Issue'лар, Pull Request izohlari, kommentlarда ham. Shuningдek, bu Git kursining darslari ham Markdown bilan yozilgan! Bir marta o'rgansangiz, ko'p joyда asqotadi.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>README fayli nima uchun kerak?</p>",
+   "options": [
+    "Kodni ishga tushirish uchun",
+    "Loyiha haqida asosiy ma'lumot berish uchun (loyihaning \"yuzi\")",
+    "Fayllarni o'chirish uchun",
+    "Parollarni saqlash uchun"
+   ]
+  },
+  {
+   "q": "<p>README fayli odatda qanday nomlanadi?</p>",
+   "options": [
+    "<code>main.py</code>",
+    "<code>readme.txt</code> (majburan)",
+    "<code>README.md</code>",
+    "<code>index.html</code>"
+   ]
+  },
+  {
+   "q": "<p>Markdown nima?</p>",
+   "options": [
+    "Oddiy matnni sodda belgilar bilan chiroyli formatlash tili",
+    "Dasturlash tili",
+    "Git buyrug'i",
+    "Rasm formati"
+   ]
+  },
+  {
+   "q": "<p>Markdown'da katta sarlavha qanday yoziladi?</p>",
+   "options": [
+    "<code>*Sarlavha*</code>",
+    "<code># Sarlavha</code> (bitta <code>#</code> eng katta)",
+    "<code>-Sarlavha</code>",
+    "<code>(Sarlavha)</code>"
+   ]
+  },
+  {
+   "q": "<p>Markdown'da <code>**matn**</code> qanday ko'rinadi?</p>",
+   "options": [
+    "Qiya matn",
+    "O'chirilgan matn",
+    "Qalin (bold) matn",
+    "Havola"
+   ]
+  },
+  {
+   "q": "<p>Markdown'da ro'yxat elementi qanday boshlanadi?</p>",
+   "options": [
+    "<code># </code> bilan",
+    "<code>* *</code> bilan",
+    "<code>1# </code> bilan",
+    "<code>- </code> (chiziqcha va bo'sh joy) bilan"
+   ]
+  },
+  {
+   "q": "<p>Markdown GitHub'ning qayerida ishlaydi?</p>",
+   "options": [
+    "Faqat kod fayllarида",
+    "Deyarli hamma joyda — README, Issue, Pull Request, kommentlar",
+    "Hech qayerда, faqat ko'rsatish uchun",
+    "Faqat README'да"
+   ]
+  }
+ ],
+ "source": "22-readme-markdown"
+}

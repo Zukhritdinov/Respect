@@ -1,0 +1,74 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "Reset — commitlarni ortga qaytarish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> git reset bilan commitlarni ortga qaytarishni, soft/mixed/hard farqini va xavfsiz ishlatishni tushunish.</p>\n<div class=\"theory\"><p>Ba'zan \"oxirги commitni (yoki bir nechта commitni) ortга qaytармоqchиман\" degan holat bo'ladi. Buning uchun <strong><code>git reset</code></strong> bor. Bu kuchли, lekin ehtiyotkorlik talab qiladigan vosita — shuning uchun diqqat bilan o'qing.</p>\n<h2>reset nima qiladi</h2>\n<p><code>git reset</code> branch ko'рсатkichини (HEAD'ни) <strong>orqага suradi</strong> — ya'ni \"biz falon commitга qayталик\" deydi. Undан keyingi commitlar ko'рсатkich ortидан \"tushиб qolади\".</p>\n<p>Lekin savoll: o'sha commitlardaги <strong>o'zгаришлар</strong> bilan nima bo'ladi? Fayllardаги kod saqlanadимi yoki o'chадими? Mana shuни <code>reset</code> ning <strong>uch rejими</strong> hal qiladi.</p>\n<h2>Uch rejim: soft, mixed, hard</h2>\n<p><code>git reset</code> ning uch xил ishlаш usuли bor. Ularni bir misолда tushунамиз: oxirги commitni qaytaraмиз.</p>\n<p><strong><code>--soft</code></strong> — commitни qaytaradи, lekin o'zгаришлар <strong>indeksда (staged)</strong> qolади:</p>\n<pre>git reset --soft HEAD~1</pre>\n<p>Fayllaringiz o'zгарган holicha, <code>git add</code> qilinган holатда turadi — faqat qayta commit qilсангиз bo'ladi. (\"Commitni qaytа yozмоqchиман\" uchun qulай.)</p>\n<p><strong><code>--mixed</code></strong> (standart, agar hech narsa yozмасангиз) — commitни qaytaradи, o'zгаришлар papkада qolади, lekin <strong>indeksдан chiqади</strong>:</p>\n<pre>git reset HEAD~1          # mixed — standart</pre>\n<p>Kodingiz saqlanadi, lekin endi <code>git add</code> qilish kerak bo'ladi. (\"Oxirги commitni bo'шатиб, qaytа tartiblamоqchиман\" uchun.)</p>\n<p><strong><code>--hard</code></strong> — commitни qaytaradи <strong>va o'zгаришларни butunlай o'chирадi</strong>:</p>\n<pre>git reset --hard HEAD~1</pre>\n<p>Fayllaringiz o'sha commitgача bo'lган holатга qaytadi — oxirги o'zгаришлар <strong>yo'qolади</strong>.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">--hard — xavfli</div><p><code>git reset --hard</code> saqlanмаган o'zгаришларни va qaytарган commitlardаги ishni <strong>butunlай o'chиради</strong>. Uни faqat \"bu ishлар menга umuман kerak emas\" deб aniq bilганingizда ishlатинг. Shubha bo'lsa — <code>--hard</code> ishlатманг.</p></div>\n<h2>HEAD~1 nima?</h2>\n<p><code>HEAD~1</code> — \"hozirги joyдан <strong>bitta orqадаги</strong> commit\" degani. <code>HEAD~2</code> — ikkита orqадаги va h.k. Ya'ni:</p>\n<ul><li><code>git reset HEAD~1</code> — oxirги 1 commitni qaytaradи;</li><li><code>git reset HEAD~3</code> — oxirги 3 commitni qaytaradи.</li></ul>\n<h2>Taqqoslash jadvali</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Rejim</th><th>Commit</th><th>Indeks (staged)</th><th>Fayllardаги kod</th></tr></thead><tbody><tr><td><code>--soft</code></td><td>qaytadi</td><td>saqlanadi</td><td>saqlanadi</td></tr><tr><td><code>--mixed</code> (standart)</td><td>qaytadi</td><td>bo'шаydi</td><td>saqlanadi</td></tr><tr><td><code>--hard</code></td><td>qaytadi</td><td>bo'шaydi</td><td><strong>o'chadi</strong></td></tr></tbody></table></div>\n<div class=\"callout callout-info\"><div class=\"callout-title\">reset va restore</div><p>10-дарсда <code>git restore</code> ni ko'рган edik (bitta faylни qaytариш uchun). <code>reset</code> esa <strong>commit darajаsида</strong> ishlайди (butun commitlarni qaytаради). Odatda: bitta fayl uchun <code>restore</code>, commitlarni qaytариш uchun <code>reset</code>.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Yuborilganini reset qilma</div><p>19-дарсдаги rebase qoidаsига o'xшаш: serverга <strong>yuborilган</strong> commitlarni <code>reset</code> (ayniqsa <code>--hard</code>) qilмang. Bu tarixни o'zгартиради va jamoада chalkashlik keltiradi. <code>reset</code> ni faqat <strong>lokаl, hali yubormagan</strong> commitlar uchun ishlatinг.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>git reset</code> asosan nima qiladi?</p>",
+   "options": [
+    "Branch ko'рsatkichini (HEAD) orqага suradi — falon commitga qaytaradi",
+    "Faylni GitHub'ga yuboradi",
+    "Branch yaratadi",
+    "Yangi commit yaratadi"
+   ]
+  },
+  {
+   "q": "<p><code>git reset</code> ning uch rejimi qaysi?</p>",
+   "options": [
+    "<code>--add</code>, <code>--commit</code>, <code>--push</code>",
+    "<code>--fast</code>, <code>--slow</code>, <code>--medium</code>",
+    "<code>--soft</code>, <code>--mixed</code> (standart), <code>--hard</code>",
+    "<code>--small</code>, <code>--big</code>, <code>--huge</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git reset --soft HEAD~1</code> o'zгаришлар bilan nima qiladi?</p>",
+   "options": [
+    "Yangi branch yaratadi",
+    "O'zгаришларни butunlай o'chiradi",
+    "Hech narsani o'zгартирмайди",
+    "Commitni qaytaradi, lekin o'zгаришлар indeksда (staged) qoladi"
+   ]
+  },
+  {
+   "q": "<p>Hech qanday rejim yozмасангиз (<code>git reset HEAD~1</code>), qaysi rejim ishlaydi?</p>",
+   "options": [
+    "<code>--mixed</code> (standart): commit qaytadi, kod saqlanadi, indeks bo'шaydi",
+    "Hech qaysi",
+    "<code>--soft</code>",
+    "<code>--hard</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git reset --hard HEAD~1</code> nima qiladi?</p>",
+   "options": [
+    "O'zгаришларни saqlaб qoldiradi",
+    "Yangi commit qo'шadi",
+    "Commitni qaytaradi VA o'zгаришларни butunlай o'chiradi",
+    "Faqat izohни o'zгартiradi"
+   ]
+  },
+  {
+   "q": "<p><code>HEAD~2</code> nimani bildiradi?</p>",
+   "options": [
+    "Hozirги joyдан ikkita orqадаги commitни",
+    "Keyingi ikki commitni",
+    "2-raqamli faylni",
+    "Ikkинчи branchni"
+   ]
+  },
+  {
+   "q": "<p>Serverга yuborilган commitlarни <code>git reset --hard</code> qilиш haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Qilмаslik kerak — tarixни o'zгартiradi va jamoада chalkashlik keltiradi",
+    "Internetни tezlaштiradi",
+    "Muammosiz, istаgaнча qilса bo'ladi",
+    "Faqat <code>--hard</code> bilan xavfsiz"
+   ]
+  }
+ ],
+ "source": "28-reset"
+}

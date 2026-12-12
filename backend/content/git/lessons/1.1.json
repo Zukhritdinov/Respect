@@ -1,0 +1,74 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Versiya nazorati va Git nima",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Versiya nazorati qanday muammoni hal qilishini, uning turlarini va Git nega paydo bo'lganini tushunish.</p>\n<div class=\"theory\"><p>Tasavvur qiling, siz bir loyiha ustida ishlayapsiz. Kecha hammasi ishlayotgan edi, bugun bir joyini o'zgartirdingiz va endi hech narsa ishlamay qoldi. \"Kechagi holatga qaytsam bo'lardi\" deb o'ylaysiz — lekin eski kod allaqachon o'chib ketgan.</p>\n<p>Yoki boshqa holat: jamoada uch kishi bir faylni o'zgartiryapti. Kim qaysi qatorni, qachon va nega o'zgartirganini hech kim bilmaydi. Kimdir birovning ishini bilmasdan ustiga yozib yuboradi.</p>\n<p><strong>Versiya nazorati tizimi</strong> (inglizcha <em>version control system</em>, qisqasi VCS) — ana shu muammolarni hal qiladi. U fayllaringizning har bir o'zgarishini <strong>vaqt bo'yicha</strong> yozib boradi. Shunda siz istalgan paytda:</p>\n<ul><li>loyihani oldingi istalgan holatiga <strong>qaytara olasiz</strong>;</li><li>kim, qachon, nimani va <strong>nega</strong> o'zgartirganini ko'ra olasiz;</li><li>jamoa bo'lib bir vaqtda ishlaganda bir-biringizning ishingizni <strong>yo'qotmaysiz</strong>.</li></ul>\n<h2>Qo'lda nusxalash — yomon yo'l</h2>\n<p>Versiya nazoratini bilmagan ko'pchilik fayllarni qo'lda nusxalaydi:</p>\n<pre>loyiha/\nloyiha-nusxa/\nloyiha-oxirgi/\nloyiha-oxirgi-v2/\nloyiha-oxirgi-v2-ROSTDAN-OXIRGI/</pre>\n<p>Bu usul juda xatarli: qaysi papka eng yangisi ekanini tez unutasiz, tasodifan noto'g'ri papkani ustiga yozasiz, va jamoada umuman ishlamaydi. Versiya nazorati aynan shuni tartibli va ishonchli qiladi.</p>\n<h2>Versiya nazoratining uch avlodi</h2>\n<p>Tarixda versiya nazorati uch bosqichda rivojlandi.</p>\n<h3>1. Lokal tizimlar</h3>\n<p>Eng oddiy usul — o'zgarishlarni bitta kompyuterning o'zida, maxsus bazada saqlash (masalan, eski <strong>RCS</strong> dasturi). Kamchiligi aniq: hammasi bitta kompyuterda. Agar disk buzilsa, hamma tarix yo'qoladi. Va boshqalar bilan ishlab bo'lmaydi.</p>\n<h3>2. Markazlashgan tizimlar</h3>\n<p>Keyin <strong>markazlashgan</strong> tizimlar paydo bo'ldi (masalan, <strong>SVN</strong>, <strong>CVS</strong>). Bu yerda bitta markaziy <strong>server</strong> bor, unda butun loyiha va uning tarixi turadi. Hamma shu serverdan fayllarni oladi va unga o'zgarishlarni yuboradi.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Afzalligi</th><th>Kamchiligi</th></tr></thead><tbody><tr><td>Hamma kim nima qilayotganini ko'radi</td><td>Server o'chsa — hech kim ishlay olmaydi</td></tr><tr><td>Boshqarish oson</td><td>Server diski buzilsa — butun tarix yo'qoladi (zaxira bo'lmasa)</td></tr><tr><td></td><td>Internetsiz ishlab bo'lmaydi</td></tr></tbody></table></div>\n<p>Asosiy muammo — <strong>bitta zaif nuqta</strong>: hamma narsa bitta serverga bog'liq.</p>\n<h3>3. Taqsimlangan tizimlar</h3>\n<p>Eng zamonaviy yondashuv — <strong>taqsimlangan</strong> tizimlar (inglizcha <em>distributed</em>). <strong>Git</strong> ham shulardan biri. Bu yerda har bir dasturchining kompyuterida loyihaning <strong>to'liq nusxasi</strong>, butun tarixi bilan birga turadi.</p>\n<p>Buning ma'nosi:</p>\n<ul><li>server o'chsa ham, har kimdagi nusxa — to'liq zaxira. Istalgan nusxadan serverni tiklash mumkin;</li><li>ko'p amallarni <strong>internetsiz</strong>, o'z kompyuteringizda bajarasiz — shuning uchun juda tez;</li><li>turli yo'llar bilan hamkorlik qilish mumkin.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Taqsimlangan degani serversiz degani emas</div><p>Amalda ko'pchilik baribir bitta umumiy serverdan (masalan, GitHub) foydalanadi — qulay bo'lgani uchun. Farqi shundaki, bu server <strong>majburiy emas</strong>: u shunchaki hammaning nusxalarini bir joyda uchrashtirish uchun kerak, xolos.</p></div>\n<h2>Git qayerdan kelgan</h2>\n<p>Git'ni 2005-yilda <strong>Linus Torvalds</strong> (Linux operatsion tizimining asoschisi) yaratgan. Linux yadrosi ustida juda ko'p dasturchi ishlardi va ularga tez, ishonchli, taqsimlangan tizim kerak edi. Mavjud vositalar bu talablarni qondirmadi, shuning uchun ular o'zlarining tizimini yozishdi.</p>\n<p>Git loyihaning asosiy maqsadlari quyidagilar edi:</p>\n<ul><li><strong>tezlik</strong> — amallar deyarli bir zumda bajarilsin;</li><li><strong>oddiy ichki tuzilish</strong> — ishonchli va tushunarli bo'lsin;</li><li><strong>ko'p tarmoqli (branch) ishlashni qo'llab-quvvatlash</strong> — parallel ishlash oson bo'lsin;</li><li><strong>to'liq taqsimlangan</strong> bo'lsin;</li><li>katta loyihalarni ham bemalol ko'tarsin.</li></ul>\n<p>Bugun Git — dunyodagi eng mashhur versiya nazorati tizimi. Deyarli har bir dasturchi uni bilishi shart.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Git va GitHub bir narsa emas</div><p><strong>Git</strong> — bu kompyuteringizda ishlaydigan dastur (versiya nazorati tizimi). <strong>GitHub</strong> — bu Git loyihalaringizni internetda saqlash va ulashish uchun mo'ljallangan sayt (xizmat). GitHub Git'dan foydalanadi, lekin ular bir narsa emas. Bu kursda avval Git'ni, keyin GitHub'ni o'rganamiz.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Versiya nazorati tizimi birinchi navbatda nimani hal qiladi?</p>",
+   "options": [
+    "Internet tezligini oshiradi",
+    "Dasturdagi xatolarni o'zi tuzatadi",
+    "Fayllar o'zgarishini vaqt bo'yicha saqlash va eski holatga qaytarish imkonini beradi",
+    "Kodni avtomatik tez ishlatadi"
+   ]
+  },
+  {
+   "q": "<p>Fayllarni \"loyiha-oxirgi-v2\" kabi qo'lda nusxalash nega yomon usul?</p>",
+   "options": [
+    "Qaysi nusxa yangi ekani chalkashadi, xato ustiga yozish oson va jamoada ishlamaydi",
+    "Nusxalash juda sekin ishlaydi",
+    "Git buni taqiqlaydi",
+    "Disk joyini umuman egallamaydi"
+   ]
+  },
+  {
+   "q": "<p>Markazlashgan tizimlarning (masalan, SVN) asosiy kamchiligi nima?</p>",
+   "options": [
+    "Hammasi bitta serverga bog'liq: server buzilsa, ishlash to'xtaydi yoki tarix yo'qolishi mumkin",
+    "Fayllarni shifrlaydi",
+    "Faqat bitta odam ishlata oladi",
+    "Umuman tarix saqlamaydi"
+   ]
+  },
+  {
+   "q": "<p>Taqsimlangan tizimda (Git) har bir dasturchining kompyuterida nima turadi?</p>",
+   "options": [
+    "Hech narsa; hammasi faqat serverda",
+    "Faqat oxirgi faylning nusxasi",
+    "Loyihaning to'liq nusxasi, butun tarixi bilan birga",
+    "Faqat o'zgarishlar ro'yxati, fayllarsiz"
+   ]
+  },
+  {
+   "q": "<p>Git'ni kim va qanday maqsadda yaratgan?</p>",
+   "options": [
+    "Microsoft — Windows uchun",
+    "Linus Torvalds — Linux yadrosi ustida ishlash uchun tez va taqsimlangan tizim kerak bo'lgani uchun",
+    "GitHub kompaniyasi — o'z saytini sotish uchun",
+    "Google — qidiruv tizimi uchun"
+   ]
+  },
+  {
+   "q": "<p>Git bilan GitHub orasidagi farq nima?</p>",
+   "options": [
+    "GitHub Git'siz ham ishlaydi, ular bog'liq emas",
+    "Git — sayt, GitHub — dastur",
+    "Ular bir xil narsaning ikki nomi",
+    "Git — kompyuterdagi versiya nazorati dasturi; GitHub — loyihalarni internetda saqlash va ulashish xizmati"
+   ]
+  },
+  {
+   "q": "<p>Nega taqsimlangan tizimda ko'p amallar juda tez bajariladi?</p>",
+   "options": [
+    "Chunki server juda kuchli bo'ladi",
+    "Chunki fayllar siqilgan bo'ladi",
+    "Chunki ular internetsiz, o'z kompyuteringizdagi to'liq nusxada bajariladi",
+    "Chunki Git kamroq fayl saqlaydi"
+   ]
+  }
+ ],
+ "source": "01-versiya-nazorati"
+}

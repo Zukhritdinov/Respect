@@ -1,0 +1,74 @@
+{
+ "id": "3.4",
+ "topic": 3,
+ "title": "Merge konfliktlari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Merge konflikti nimaligini, Git uni qanday belgilashini va uni qo'lda hal qilishni bilish.</p>\n<div class=\"theory\"><p>Odatda Git branchlarni o'zi muvaffaqiyatli birlashtiradi. Lekin ba'zan u o'zi hal qilolmaydigan holat chiqadi — bu <strong>merge konflikti</strong>. Boshida u qo'rqinchli ko'rinadi, lekin aslida oddiy. Bu darsда uni qanday hal qilishni o'rganamiz.</p>\n<h2>Konflikt qachon chiqadi</h2>\n<p>Konflikt faqat bitta holatда chiqadi: <strong>ikki branch faylning bir xil qatorini har xil o'zgartirgan</strong> bo'lsa.</p>\n<p>Masalan, <code>main</code> da kimdir sarlavhani \"Salom\" deb o'zgartirdi, siz esa o'z branchingizда o'sha sarlavhani \"Assalomu alaykum\" deb o'zgartirdingiz. Merge paytida Git o'ylanib qoladi: \"qaysi birini qoldiray? Men bilmayman — buni odam hal qilsin\". Shu payt u sizdan yordam so'raydi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Konflikt — xato emas</div><p>Konflikt — bu Git buzilgani yoki siz xato qilganingiz emas. Bu shunchaki \"ikki kishi bir joyni har xil o'zgartirdi, qaysi biri to'g'ri ekanini men bilolmayman\" degani. Jamoada ishlaganda bu tabiiy hodisa. Qo'rqmang.</p></div>\n<h2>Git nima deydi</h2>\n<p><code>git merge</code> paytida konflikt chiqsa, Git to'xtaydi va shunday deydi:</p>\n<pre>CONFLICT (content): Merge conflict in fayl.txt\nAutomatic merge failed; fix conflicts and then commit the result.</pre>\n<p>Demak <code>fayl.txt</code> da konflikt bor. <code>git status</code> yozsangiz, u konfliktli fayllarни \"both modified\" (ikkalasi ham o'zgartirgan) deb ko'rsatadi.</p>\n<h2>Konflikt belgilari</h2>\n<p>Konfliktli faylni ochsangiz, Git o'sha joyga maxsus <strong>belgilar</strong> qo'yib qo'ygan bo'ladi:</p>\n<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\nSalom\n=======\nAssalomu alaykum\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; yangi-imkoniyat</pre>\n<p>Buni o'qish oson:</p>\n<ul><li><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> dan <code>=======</code> gacha — <strong>sizning joriy branchingizdagi</strong> (HEAD) variant (<code>Salom</code>);</li><li><code>=======</code> dan <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; yangi-imkoniyat</code> gacha — <strong>qo'shilayotgan branchdagi</strong> variant (<code>Assalomu alaykum</code>);</li><li><code>=======</code> — ikki variantни ajratuvchi chiziq.</li></ul>\n<h2>Konfliktни hal qilish</h2>\n<p>Hal qilish — bu <strong>faylni to'g'rilab, qaysi variant qolishini o'zingiz hal qilish</strong>. Uch yo'l bor: birinchisini qoldirasiz, ikkinchisini qoldirasiz, yoki ikkisini birlashtirib yangi variant yozasiz. Qaysi biri bo'lsa ham — belgilarни (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) <strong>butunlay o'chirib tashlaysiz</strong>.</p>\n<p>Masalan, ikkinchi variantни tanladik. Faylни shunday qoldiramiz:</p>\n<pre>Assalomu alaykum</pre>\n<p>Barcha konflikt belgilari o'chdi, faqat kerakli matn qoldi.</p>\n<h2>Hal qilgandan keyin</h2>\n<p>Faylні to'g'rilab, belgilarني o'chirgandan keyin, Git'ga \"men buni hal qildim\" deb aytasiz — faylні <code>git add</code> qilasiz, keyin merge'ni commit bilan yakunlaysiz:</p>\n<pre>git add fayl.txt         # \"konflikt hal qilindi\" deb belgilaymiz\ngit commit               # merge'ni yakunlaymiz</pre>\n<p>(Bu commitда odatda Git tayyor izoh taklif qiladi — uni qoldirib, saqlasangiz bo'ladi.)</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Belgilarni albatta o'chiring</div><p>Eng ko'p uchraydigan xato — konflikt belgilarini (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) faylда qoldirib ketish. Ularni butunlay o'chirganingizga ishonch hosil qiling, aks holda ular kodingizда qolib, xatoга sabab bo'ladi. Faylні <code>git add</code> qilishдан oldin bir ko'zdan kechiring.</p></div>\n<h2>Qadam-baqadam xulosa</h2>\n<pre>git merge yangi-imkoniyat    # 1. merge qilamiz — konflikt chiqdi\ngit status                   # 2. qaysi fayllar konfliktli ekanini ko'ramiz\n# 3. har bir konfliktli faylni ochib, kerakli variantni qoldiramiz,\n#    konflikt belgilarini o'chiramiz\ngit add fayl.txt             # 4. hal qilinganini belgilaymiz\ngit commit                   # 5. merge'ni yakunlaymiz</pre>\n<p>Mana shu — konfliktни hal qilish. Ko'rib turganingizdek, qiyin emas: Git qayerда muammo borligini aniq ko'rsatadi, siz esa qaysi variant to'g'ri ekanini aytasiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Merge konflikti qachon chiqadi?</p>",
+   "options": [
+    "Faqat yangi fayl qo'shilganда",
+    "Ikki branch faylning bir xil qatorini har xil o'zgartirganда",
+    "Har safar merge qilganда",
+    "Internet yo'q bo'lganда"
+   ]
+  },
+  {
+   "q": "<p>Konflikt haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Bu har doim sizning xatoyingiz",
+    "Bu loyiha yo'qolganини bildiradi",
+    "Bu Git buzilganини bildiradi",
+    "Bu xato emas, balki \"ikki o'zgarishdan qaysi biri to'g'ri\" ni odam hal qilishi kerak degani"
+   ]
+  },
+  {
+   "q": "<p>Konfliktli faylда <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> dan <code>=======</code> gacha bo'lgan qism nimani bildiradi?</p>",
+   "options": [
+    "Xato xabarini",
+    "Qo'shilayotgan branchdagi variantni",
+    "O'chirilgan matnni",
+    "Sizning joriy branchingizdagi (HEAD) variantni"
+   ]
+  },
+  {
+   "q": "<p>Konfliktni hal qilish aslida nima demak?</p>",
+   "options": [
+    "Faylni o'chirish",
+    "Git'ni qayta o'rnatish",
+    "Faylni to'g'rilab, qaysi variant qolishini hal qilish va konflikt belgilarini o'chirish",
+    "Kompyuterni qayta yoqish"
+   ]
+  },
+  {
+   "q": "<p>Konfliktli faylda <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> belgilari bilan nima qilish kerak?</p>",
+   "options": [
+    "Faqat birinchisini o'chirish",
+    "Faylda qoldirish",
+    "Butunlay o'chirib tashlash",
+    "Ularni commit izohiga ko'chirish"
+   ]
+  },
+  {
+   "q": "<p>Konfliktli faylni to'g'rilagandan keyin Git'ga uni hal qilganingizni qanday bildirasiz?</p>",
+   "options": [
+    "Faylni <code>git add</code> qilib, keyin <code>git commit</code> bilan merge'ni yakunlaysiz",
+    "Hech narsa qilmaysiz",
+    "<code>git merge --cancel</code> bilan",
+    "Faylni o'chirib yuborasiz"
+   ]
+  },
+  {
+   "q": "<p>Qaysi fayllar konfliktli ekanini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "<code>git merge --show</code>",
+    "<code>git status</code> (ularni \"both modified\" deб ko'rsatadi)",
+    "<code>git conflict</code>",
+    "<code>git log</code>"
+   ]
+  }
+ ],
+ "source": "16-merge-konflikt"
+}

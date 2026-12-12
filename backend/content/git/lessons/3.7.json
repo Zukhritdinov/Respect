@@ -1,0 +1,74 @@
+{
+ "id": "3.7",
+ "topic": 3,
+ "title": "Rebase: tarixni tekislash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Rebase nima ekanini, merge'dan farqini va \"yuborilgan commitni rebase qilma\" oltin qoidasini tushunish.</p>\n<div class=\"theory\"><p>Bu — branch bobining oxirgi va eng \"kuchli\" darsi. <strong>Rebase</strong> — branchlarni birlashtirishning merge'ga muqobil yo'li. U tarixни toza va to'g'ri chiziq qilib saqlashga yordam beradi, lekin ehtiyotkorlik talab qiladi.</p>\n<h2>Muammo: chalkash tarix</h2>\n<p>15-darsда ko'rgandek, ikkala branch ham oldinga ketганда, merge <strong>merge commit</strong> yaratadi. Agar jamoада ko'p merge bo'lsa, tarix daraxti chigal, \"shox-shoxlangan\" ko'rinishga keladi:</p>\n<pre>*----*----A----M----*----M2----*\n \\        /         /\n  *----B----*------C</pre>\n<p>Ba'zan dasturchilar tarixни <strong>to'g'ri, bitta chiziq</strong> ko'rinishida saqlashni xohlaydi — o'qish osonroq bo'lsin uchun. Rebase aynan shuни qiladi.</p>\n<h2>Rebase nima qiladi</h2>\n<p><strong>Rebase</strong> sizning branchingizдaги commitlarni olib, ularни boshqa branch (odatda <code>main</code>) ning <strong>oxiriga ko'chiradi</strong> — go'yoki siz ishni endigina, eng so'nggi <code>main</code> dan boshlagandek.</p>\n<p>Avval:</p>\n<pre>  *----*----A        (main)\n   \\\n    *----B           (sizning branch: B)</pre>\n<p><code>git rebase main</code> dan keyin:</p>\n<pre>  *----*----A----B'  (B main'ning oxiriga \"ko'chdi\")</pre>\n<p>Ko'ryapsizmi — endi tarix <strong>to'g'ri chiziq</strong>, merge commitsiz. <code>B'</code> — bu <code>B</code> ning yangi joydagi nusxasi.</p>\n<p>Buyrug'i:</p>\n<pre>git switch xususiyat        # o'z branchingizga o'tasiz\ngit rebase main             # uni main'ning oxiriga ko'chirasiz</pre>\n<h2>Merge yoki rebase?</h2>\n<p>Ikkalasi ham branchlarни birlashtiradi, lekin natija boshqacha:</p>\n<div class=\"table-wrap\"><table><thead><tr><th></th><th>Natija</th></tr></thead><tbody><tr><td><strong>merge</strong></td><td>Tarix asl holida qoladi, merge commit qo'shiladi (nima qachon bo'lgani aniq)</td></tr><tr><td><strong>rebase</strong></td><td>Tarix to'g'ri chiziq bo'ladi, toza va o'qish oson (lekin \"qayta yozilgan\")</td></tr></tbody></table></div>\n<p>Ikkalasи ham to'g'ri — bu ko'proq <strong>did va jamoa kelishuvi</strong> masalasi. Ba'zi jamoalar har doim merge ishlatadi, ba'zilari rebase bilan tarixни toza saqlaydi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Boshlash uchun maslahat</div><p>Yangi boshlovchi uchun <strong>merge</strong> xavfsizroq va tushunarliroq — shuни ishlating. Rebase nima ekanини bilib qo'ying, lekin ishonchingiz komil bo'lgунча undан ehtiyot bo'ling. Ayniqsa keyingi oltin qoidани unutmang.</p></div>\n<h2>Oltin qoida: yuborilganni rebase qilma</h2>\n<p>Bu — rebase bilan ishlashning <strong>eng muhim qoidasi</strong>:</p>\n<blockquote><p>Serverга <strong>yuborilган</strong> (va boshqalar olган bo'lishi mumkin bo'lган) commitlarни <strong>hech qachon rebase qilmang.</strong></p></blockquote>\n<p>Sababi: rebase commitlarни <strong>qayta yaratadi</strong> (yangi nusxasини — <code>B'</code> — yangi xesh bilan). Agar o'sha commitlarни boshqalar allaqachon olган bo'lsa, ularda eskisi, sizda yangisi bo'lиб qoladi — natijaда butun jamoада jiddiy chalkashlik kelib chiqadi.</p>\n<p>Shuning uchun qoida oddiy:</p>\n<ul><li><strong>faqat o'zingizда, hali hech kimга yubormagan</strong> (lokal) commitlarni rebase qiling — bu xavfsiz;</li><li><strong>allaqachon yuborilган</strong> commitlarни esa rebase qilmang — ularни merge bilan birlashtiring.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Bu qoidani jiddiy oling</div><p>Bu — Git'ning eng mashhur \"o'zini tutish\" qoidalaridan biri. Yuborilган commitlarни rebase qilib, keyin majburlab qayta yuborish jamoadoshlaringizning ishини buzishi mumkin. Shubha bo'lsa — rebase emas, merge ishlating.</p></div>\n<h2>Bob yakuni</h2>\n<p>Tabriklaymiz — branchlar bobини tugatdingiz! Endi siz Git'ning eng kuchli qismини bilasiz:</p>\n<ul><li>branch nima va nega yengil (<code>git branch</code>, HEAD);</li><li>branch yaratish va almashish (<code>git switch -c</code>);</li><li>birlashtirish (<code>git merge</code>, fast-forward va merge commit);</li><li>konfliktlarни hal qilish;</li><li>branchlarни boshqarish va \"topic branch\" uslubi;</li><li>masofaviy branchlar (<code>git push -u</code>, tracking);</li><li>rebase va uning oltin qoidasi.</li></ul>\n<p>Keyingi bobда <strong>GitHub</strong> bilan tanishamiz: kodni bulutда saqlash, Pull Request orqali hamkorlik va jamoада professional ishlash.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Rebase nima qiladi?</p>",
+   "options": [
+    "Internetni tezlashtiradi",
+    "Branchni o'chiradi",
+    "Branchingizdagi commitlarni boshqa branch (main) ning oxiriga ko'chiradi",
+    "Faylni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Merge va rebase natijasi qanday farq qiladi?</p>",
+   "options": [
+    "Rebase commitlarni yo'qotadi",
+    "Merge merge commit qo'shadi (tarix asl holida); rebase tarixni to'g'ri chiziq qiladi (qayta yozadi)",
+    "Ular bir xil natija beradi",
+    "Merge branchni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Yangi boshlovchi uchun qaysi tavsiya etiladi?</p>",
+   "options": [
+    "Rebase — har doim",
+    "Hech qachon birlashtirmaslik",
+    "Faqat <code>-D</code> bilan o'chirish",
+    "Merge — xavfsizroq va tushunarliroq"
+   ]
+  },
+  {
+   "q": "<p>Rebase'ning oltin qoidasi nima?</p>",
+   "options": [
+    "Hech qachon merge qilmaslik",
+    "Har doim rebase qilish",
+    "Faqat main'ni rebase qilish",
+    "Serverga yuborilgan (boshqalar olgan bo'lishi mumkin) commitlarni rebase qilmaslik"
+   ]
+  },
+  {
+   "q": "<p>Nega yuborilgan commitlarni rebase qilish xavfli?</p>",
+   "options": [
+    "Chunki rebase commitlarni yangi xesh bilan qayta yaratadi; boshqalarda eskisi qolib, chalkashlik chiqadi",
+    "Hech qanday xavf yo'q",
+    "Chunki rebase fayllarni o'chiradi",
+    "Chunki rebase internetni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Qaysi commitlarni rebase qilish xavfsiz?</p>",
+   "options": [
+    "Boshqalarning commitlarini",
+    "Barcha commitlarni",
+    "Faqat yuborilgan commitlarni",
+    "Faqat o'zingizda, hali hech kimga yubormagan (lokal) commitlarni"
+   ]
+  },
+  {
+   "q": "<p>Shubha bo'lsa — rebase yoki merge?</p>",
+   "options": [
+    "Merge",
+    "Ikkalasini birdan",
+    "Hech qaysi",
+    "Rebase"
+   ]
+  }
+ ],
+ "source": "19-rebase"
+}

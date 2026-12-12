@@ -1,0 +1,74 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "Repozitoriy yaratish: init va clone",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Mavjud papkada yangi Git repozitoriy ochishni (git init) va tayyor repozitoriyni nusxalashni (git clone) bilish.</p>\n<div class=\"theory\"><p>Git bilan ishlashni boshlash uchun avval <strong>repozitoriy</strong> kerak. Repozitoriy (qisqacha <strong>repo</strong>) — bu Git kuzatib boradigan loyiha: uning fayllari va butun o'zgarishlar tarixi. Repozitoriyga ega bo'lishning ikki yo'li bor:</p>\n<ol><li>mavjud papkangizni Git repozitoriyga <strong>aylantirish</strong> (<code>git init</code>);</li><li>boshqa joyda turgan tayyor repozitoriyni <strong>nusxalab olish</strong> (<code>git clone</code>).</li></ol>\n<h2>1-yo'l: git init</h2>\n<p>Agar sizda allaqachon loyiha papkasi bor bo'lsa (yoki yangi bo'sh papka ochsangiz) va uni Git kuzatishini xohlasangiz, o'sha papka ichiga kirib <code>git init</code> yozasiz.</p>\n<pre># loyiha papkasiga kiramiz\ncd mening-loyiham\n# shu papkada Git repozitoriy ochamiz\ngit init</pre>\n<p><code>git init</code> papka ichida yashirin <code>.git</code> degan papka yaratadi. Eslang (2-darsdan): aynan shu <code>.git</code> papkasi butun tarixni va Git ma'lumotlarini saqlaydi. Shu papka paydo bo'lishi bilan papkangiz Git repozitoriyga aylandi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Hali hech narsa kuzatilmayapti</div><p><code>git init</code> dan keyin Git papkangizni <em>kuzatishga tayyor</em>, lekin hali hech bir faylni kuzatmayapti. Fayllarni kuzatishni boshlash uchun ularni <code>git add</code> bilan qo'shib, <code>git commit</code> bilan birinchi suratni saqlashingiz kerak (buni keyingi darsda ko'ramiz).</p></div>\n<h2>2-yo'l: git clone</h2>\n<p>Ko'pincha siz noldan boshlamaysiz — balki GitHub'da yoki boshqa joyda turgan tayyor loyiha ustida ishlamoqchi bo'lasiz. Bunday holatda o'sha repozitoriyni <strong>nusxalab olasiz</strong> (<code>git clone</code>).</p>\n<pre>git clone https://github.com/foydalanuvchi/loyiha.git</pre>\n<p>Bu buyruq:</p>\n<ul><li><code>loyiha</code> degan yangi papka yaratadi;</li><li>o'sha repozitoriyning <strong>hamma fayllarini</strong> yuklab oladi;</li><li>eng muhimi — loyihaning <strong>butun tarixini</strong> ham olib keladi (taqsimlangan tizim, 1-darsni eslang: sizda to'liq nusxa bo'ladi).</li></ul>\n<p>Papkaga boshqa nom bermoqchi bo'lsangiz, oxiriga nom qo'shasiz:</p>\n<pre>git clone https://github.com/foydalanuvchi/loyiha.git mening-nusxam</pre>\n<p>Endi <code>mening-nusxam</code> degan papka ichida loyihaning to'liq nusxasi bo'ladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">init yoki clone?</div><p>Qoida oddiy: <strong>noldan o'z loyihangizni</strong> boshlayotgan bo'lsangiz — <code>git init</code>. <strong>Tayyor loyihani</strong> (masalan, GitHub'dan) olmoqchi bo'lsangiz — <code>git clone</code>. Bu kursning keyingi darslarida asosan <code>git init</code> bilan ochilgan o'z loyihamiz bilan ishlaymiz.</p></div>\n<h2>Qayerda ekanini tekshirish</h2>\n<p>Papka Git repozitoriy ekanini bilish uchun <code>git status</code> buyrug'ini yozib ko'ring (uni keyingi darsda batafsil o'rganamiz):</p>\n<pre>git status</pre>\n<p>Agar papka repozitoriy bo'lsa, Git uning holatini ko'rsatadi. Agar bo'lmasa, <code>fatal: not a git repository</code> degan xato chiqadi — demak, bu papkada hali <code>git init</code> qilinmagan.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Git repozitoriy (repo) nima?</p>",
+   "options": [
+    "Faqat bitta fayl",
+    "Internetdagi sayt",
+    "Git kuzatadigan loyiha: uning fayllari va butun o'zgarishlar tarixi",
+    "Matn muharririning nomi"
+   ]
+  },
+  {
+   "q": "<p>Mavjud papkani yangi Git repozitoriyga aylantirish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git new</code>",
+    "<code>git start</code>",
+    "<code>git clone</code>",
+    "<code>git init</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git init</code> aniq nima yaratadi?</p>",
+   "options": [
+    "Yangi fayl <code>index.html</code> ni",
+    "Internetda yangi sayt",
+    "Hech narsa",
+    "Papka ichida yashirin <code>.git</code> papkasini"
+   ]
+  },
+  {
+   "q": "<p>Tayyor (masalan, GitHub'dagi) repozitoriyni nusxalab olish uchun qaysi buyruq?</p>",
+   "options": [
+    "<code>git init &lt;manzil&gt;</code>",
+    "<code>git clone &lt;manzil&gt;</code>",
+    "<code>git copy &lt;manzil&gt;</code>",
+    "<code>git download &lt;manzil&gt;</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git clone</code> repozitoriyning nimasini yuklab oladi?</p>",
+   "options": [
+    "Faqat tarixni, fayllarsiz",
+    "Hamma fayllarni va butun o'zgarishlar tarixini",
+    "Faqat fayl nomlarini",
+    "Faqat oxirgi faylni"
+   ]
+  },
+  {
+   "q": "<p>Noldan o'z yangi loyihangizni boshlayapsiz. Qaysi buyruq to'g'ri?</p>",
+   "options": [
+    "<code>git init</code>",
+    "<code>git fetch</code>",
+    "<code>git clone</code>",
+    "<code>git pull</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git status</code> yozsangiz <code>fatal: not a git repository</code> chiqdi. Bu nimani bildiradi?</p>",
+   "options": [
+    "Internet yo'q",
+    "Git buzilgan",
+    "Bu papkada hali <code>git init</code> qilinmagan (repozitoriy emas)",
+    "Fayllar o'chib ketgan"
+   ]
+  }
+ ],
+ "source": "05-repozitoriy-yaratish"
+}

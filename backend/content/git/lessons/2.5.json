@@ -1,0 +1,74 @@
+{
+ "id": "2.5",
+ "topic": 2,
+ "title": "Commit tarixini ko'rish: git log",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Loyiha tarixini git log bilan ko'rish va uni qisqa, qulay ko'rinishlarda chiqarishni bilish.</p>\n<div class=\"theory\"><p>Loyihada bir nechta commit qilganingizdan keyin, tabiiy savol tug'iladi: \"ilgari nima qilgan edim?\". Git butun tarixni saqlaydi va uni ko'rish uchun <strong><code>git log</code></strong> buyrug'i bor.</p>\n<h2>git log — oddiy ko'rinish</h2>\n<pre>git log</pre>\n<p>Bu buyruq commitlarni <strong>eng yangisidan eng eskisiga</strong> qarab ro'yxat qiladi. Har bir commit uchun ko'rsatadi:</p>\n<ul><li>commitning <strong>xeshi</strong> (40 belgili uzun ID);</li><li><strong>kim</strong> qilgani (ism va email — 4-darsda sozlagan edik);</li><li><strong>qachon</strong> qilingani;</li><li>commit <strong>izohi</strong>.</li></ul>\n<pre>commit 1a2b3c4d... (eng yangi)\nAuthor: Abduvahob &lt;abduvahob@example.com&gt;\nDate:   Mon Dec 12 10:00:00 2026\n\n    Login formasiga parol tekshiruvi qo'shildi\n\ncommit 9f8e7d6c... (undan oldingi)\nAuthor: Abduvahob &lt;abduvahob@example.com&gt;\nDate:   Mon Dec 12 09:30:00 2026\n\n    Birinchi fayl qo'shildi</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Uzun ro'yxatdan chiqish</div><p><code>git log</code> ko'p commit bo'lsa, ularni sahifa-sahifa ko'rsatadi. Pastga tushish uchun strelka yoki <code>Space</code>, <strong>chiqish uchun <code>q</code></strong> (quit) tugmasini bosing. Bu Git'da ko'p joyda shunday.</p></div>\n<h2>Qisqa ko'rinish: --oneline</h2>\n<p>To'liq <code>git log</code> ko'p joy egallaydi. Har commitni <strong>bitta qatorga</strong> sig'dirish uchun <code>--oneline</code> ishlatiladi:</p>\n<pre>git log --oneline</pre>\n<p>Natija ancha ixcham — har qatorda qisqa xesh va izoh:</p>\n<pre>1a2b3c4 Login formasiga parol tekshiruvi qo'shildi\n9f8e7d6 Birinchi fayl qo'shildi</pre>\n<p>Amalda tarixga tez nazar tashlash uchun eng ko'p shu ishlatiladi.</p>\n<h2>Nechta commitni ko'rsatish: -N</h2>\n<p>Faqat oxirgi bir nechta commitni ko'rish uchun <code>-</code> dan keyin son yozasiz:</p>\n<pre>git log -3</pre>\n<p>Bu faqat oxirgi 3 ta commitni ko'rsatadi. <code>--oneline</code> bilan birga ham ishlatsa bo'ladi:</p>\n<pre>git log --oneline -5</pre>\n<h2>O'zgarishlar bilan birga: -p</h2>\n<p>Har bir commitда <strong>aynan nima o'zgarganini</strong> (diff) ham ko'rish uchun <code>-p</code> qo'shasiz:</p>\n<pre>git log -p</pre>\n<p>Bu har commit ostida o'sha commitдаги <code>+</code>/<code>-</code> o'zgarishlarni ham ko'rsatadi (9-darsdagi <code>git diff</code> kabi).</p>\n<h2>Daraxt ko'rinishi: --graph</h2>\n<p>Keyinchalik branch (tarmoq) lar bilan ishlaganingizda, tarixni <strong>daraxt</strong> sifatida ko'rish qulay bo'ladi:</p>\n<pre>git log --oneline --graph</pre>\n<p>Hozircha bitta chiziqli tarixda bu oddiy ko'rinadi, lekin branchlar paydo bo'lganda (keyingi bobda) juda foydali bo'ladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Eng ko'p ishlatiladigani</div><p>Amalda eng ko'p yoziladigani — <code>git log --oneline</code>. Tez, ixcham va tarixning umumiy manzarasini bir ko'rishda beradi. Buni yodda tuting.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Loyihaning commit tarixini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "<code>git log</code>",
+    "<code>git status</code>",
+    "<code>git show history</code>",
+    "<code>git diff</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git log</code> har commit uchun nimani ko'rsatmaydi?</p>",
+   "options": [
+    "Faylning hozirgi to'liq mazmunini",
+    "Commit xeshini (ID)",
+    "Commit izohini",
+    "Kim va qachon qilganini"
+   ]
+  },
+  {
+   "q": "<p>Har commitni bitta qisqa qatorda ko'rsatish uchun qaysi variant?</p>",
+   "options": [
+    "<code>git log -1line</code>",
+    "<code>git log --short</code>",
+    "<code>git log --small</code>",
+    "<code>git log --oneline</code>"
+   ]
+  },
+  {
+   "q": "<p>Faqat oxirgi 3 ta commitni ko'rish uchun nima yozasiz?</p>",
+   "options": [
+    "<code>git log last 3</code>",
+    "<code>git log --count 3</code>",
+    "<code>git log -3</code>",
+    "<code>git log 3commits</code>"
+   ]
+  },
+  {
+   "q": "<p>Har commitda aynan qaysi qatorlar o'zgarganini (diff) <code>git log</code> bilan ko'rish uchun qaysi variant?</p>",
+   "options": [
+    "<code>git log -p</code>",
+    "<code>git log -changes</code>",
+    "<code>git log -d</code>",
+    "<code>git log --diff-only</code>"
+   ]
+  },
+  {
+   "q": "<p><code>git log</code> ko'p commit chiqarib, ekranni to'ldirib yubordi. Undan qanday chiqasiz?</p>",
+   "options": [
+    "<code>Esc</code> ni ikki marta",
+    "Kompyuterni o'chirib",
+    "<code>q</code> tugmasini bosib",
+    "<code>exit</code> deb yozib"
+   ]
+  },
+  {
+   "q": "<p>Tarixni daraxt ko'rinishida (ayniqsa branchlar bilan foydali) ko'rish uchun qaysi variant?</p>",
+   "options": [
+    "<code>git log --graph</code>",
+    "<code>git log --map</code>",
+    "<code>git log --tree</code>",
+    "<code>git log --branch</code>"
+   ]
+  }
+ ],
+ "source": "09-tarix-log"
+}

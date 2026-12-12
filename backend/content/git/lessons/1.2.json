@@ -1,0 +1,83 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "Git qanday ishlaydi: suratlar va uch holat",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Git fayllarni surat (snapshot) sifatida saqlashini, hamma narsa lokal ekanini va faylning uch holatini tushunish.</p>\n<div class=\"theory\"><p>Git boshqa versiya nazorati tizimlaridan ichki ishlashi bilan jiddiy farq qiladi. Bu farqlarni tushunsangiz, keyingi hamma narsa oson bo'ladi. Shuning uchun bu darsni diqqat bilan o'qing — bu kursning eng muhim darslaridan biri.</p>\n<h2>Farqlar emas, suratlar</h2>\n<p>Ko'pchilik versiya nazorati tizimlari ma'lumotni <strong>o'zgarishlar (farqlar)</strong> ro'yxati sifatida saqlaydi. Ya'ni ular \"1-fayl 3-qatorida shu so'z o'zgardi, 2-fayl oxiriga shu qator qo'shildi\" deb yozib boradi. Bunday yondashuvni <strong>delta</strong> (farq) asosida saqlash deyiladi.</p>\n<p>Git boshqacha ishlaydi. Har safar o'zgarishni saqlaganingizda (buni <strong>commit</strong> deyiladi), Git o'sha paytdagi <strong>barcha fayllaringizning holatini</strong> bir butun <strong>surat (snapshot)</strong> qilib oladi. Go'yoki butun loyihangizni suratga olgandek.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Agar fayl o'zgarmagan bo'lsa</div><p>Git har bir surat uchun hamma faylni qaytadan saqlab, joyni behuda sarflamaydi. Agar fayl o'zgarmagan bo'lsa, Git uni qaytadan saqlamaydi — shunchaki oldingi, bir xil faylga <strong>ishora</strong> (havola) qo'yadi. Shuning uchun suratlar usuli tez va tejamli.</p></div>\n<p>Bu \"suratlar\" g'oyasi Git'ni boshqa tizimlardan ajratib turadigan eng asosiy tushuncha. Git loyihangizni fayllarning o'zgarishlar oqimi sifatida emas, <strong>vaqt bo'yicha olingan suratlar ketma-ketligi</strong> sifatida ko'radi.</p>\n<h2>Deyarli hamma amal lokal</h2>\n<p>Git'da deyarli har bir amal faqat sizning kompyuteringizdagi fayllar va ma'lumotlar bilan bajariladi — internet yoki boshqa server kerak emas. Loyiha tarixi butunlay kompyuteringizda bo'lgani uchun:</p>\n<ul><li>amallar deyarli <strong>bir zumda</strong> bajariladi (tarmoqni kutish shart emas);</li><li><strong>internetsiz</strong> ham ishlayverasiz — masalan, samolyotda yoki internet yo'q joyda. Keyin internet paydo bo'lganda o'zgarishlaringizni serverga yuborasiz.</li></ul>\n<p>Boshqa ko'p tizimlarda tarixni ko'rish yoki ikki versiyani taqqoslash uchun serverga murojaat qilish kerak. Git'da bularning hammasi lokalda — shuning uchun juda tez.</p>\n<h2>Git ma'lumotning yaxlitligini tekshiradi</h2>\n<p>Git'da saqlanadigan har bir narsa (fayl, surat va hokazo) maxsus <strong>xesh</strong> degan belgi (summa) bilan belgilanadi. Bu belgi faylning mazmunidan hisoblanadi va 40 ta belgidan iborat uzun qatorga o'xshaydi:</p>\n<pre>24b9da6552252987aa493b52f8696cd6d3b00373</pre>\n<p>Agar faylning birorta belgisi ham o'zgarsa, bu xesh ham o'zgaradi. Shuning uchun Git'dan sizdan yashirincha birorta ma'lumotni buzib bo'lmaydi — Git buni darhol sezadi. Bu Git'ni juda ishonchli qiladi.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">Git asosan qo'shadi</div><p>Git'da qilgan ishlaringiz deyarli doim ma'lumotni <strong>qo'shadi</strong>, o'chirmaydi. Bir marta commit qilib saqlasangiz (ayniqsa serverga yuborgan bo'lsangiz), uni yo'qotish qiyin. Shuning uchun Git bilan ishlash xavfsiz — tajriba qilishdan qo'rqmang.</p></div>\n<h2>Faylning uch holati — eng muhim tushuncha</h2>\n<p>Git'da fayl <strong>uch holatda</strong> bo'lishi mumkin. Buni tushunish Git bilan ishlashning kalitidir.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Holat</th><th>Inglizcha</th><th>Ma'nosi</th></tr></thead><tbody><tr><td>O'zgartirilgan</td><td><strong>modified</strong></td><td>Faylni o'zgartirdingiz, lekin hali saqlashga belgilamadingiz</td></tr><tr><td>Indekslangan</td><td><strong>staged</strong></td><td>O'zgargan faylni keyingi suratga kirishi uchun <strong>belgiladingiz</strong></td></tr><tr><td>Saqlangan</td><td><strong>committed</strong></td><td>O'zgarish Git bazasiga xavfsiz saqlandi</td></tr></tbody></table></div>\n<p>Shu uch holatga mos ravishda loyihangizda <strong>uch qism</strong> bor:</p>\n<ol><li><strong>Ishchi papka</strong> (<em>working directory</em>) — siz ko'rib, tahrirlaydigan oddiy fayllar. Hozir ustida ishlayotgan nusxangiz.</li><li><strong>Indeks</strong> yoki <strong>staging area</strong> (sahna) — keyingi suratga aynan qaysi o'zgarishlar kirishini yig'ib turadigan oraliq joy.</li><li><strong>Git papkasi</strong> (<code>.git</code>) — Git loyihangizning butun tarixini va ma'lumotlarini saqlaydigan maxfiy papka. Asl \"baza\" shu.</li></ol>\n<h2>Oddiy ish oqimi</h2>\n<p>Git bilan kundalik ishingiz odatda shunday ketadi:</p>\n<ol><li>Ishchi papkada fayllarni <strong>o'zgartirasiz</strong> (fayl <code>modified</code> holatiga o'tadi).</li><li>Saqlamoqchi bo'lgan o'zgarishlarni indeksga <strong>qo'shasiz</strong> / belgilaysiz (fayl <code>staged</code> holatiga o'tadi). Buni <code>git add</code> buyrug'i bilan qilasiz.</li><li>Indeksdagi narsalarni bitta surat qilib <strong>saqlaysiz</strong> (fayl <code>committed</code> holatiga o'tadi). Buni <code>git commit</code> buyrug'i bilan qilasiz.</li></ol>\n<pre># 1. faylni o'zgartirdingiz (matn muharririda)\n# 2. saqlashga belgilaysiz:\ngit add fayl.txt\n# 3. suratga olasiz (saqlaysiz):\ngit commit -m \"fayl.txt ga izoh qo'shildi\"</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega oraliq \"indeks\" bor?</div><p>Indeks (staging) sizga <strong>nimani saqlashni tanlash</strong> imkonini beradi. Masalan, uchta faylni o'zgartirgan bo'lsangiz, lekin faqat ikkitasini saqlamoqchi bo'lsangiz — faqat o'shalarni <code>git add</code> qilasiz. Shunda commit faqat siz tanlagan o'zgarishlardan iborat bo'ladi. Bu commitlarni toza va mantiqiy saqlashga yordam beradi.</p></div>\n<p>Bu uch holat va uch qismni hozir to'liq tushunmasangiz ham xavotir olmang — keyingi boblarda <code>git add</code> va <code>git commit</code> bilan amalda ishlaganingizda hammasi joyiga tushadi. Hozircha asosiy g'oyani eslab qoling: <strong>o'zgartirdim → belgiladim → saqladim</strong>.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Git ma'lumotni qanday saqlaydi?</p>",
+   "options": [
+    "Faqat oxirgi faylni saqlaydi, eskisini o'chiradi",
+    "Fayllarni umuman saqlamaydi, faqat nomlarini yozadi",
+    "Faqat fayllardagi farqlar (delta) ro'yxatini saqlaydi",
+    "Har commitda butun loyihaning suratini (snapshot) oladi"
+   ]
+  },
+  {
+   "q": "<p>Fayl o'zgarmagan bo'lsa, Git uni keyingi suratda nima qiladi?</p>",
+   "options": [
+    "Har safar to'liq nusxasini qaytadan saqlaydi",
+    "Faylni ikki marta saqlaydi",
+    "Faylni o'chirib tashlaydi",
+    "Qaytadan saqlamaydi, oldingi bir xil faylga ishora qo'yadi"
+   ]
+  },
+  {
+   "q": "<p>Nega Git'da ko'p amallar juda tez va internetsiz bajariladi?</p>",
+   "options": [
+    "Chunki Git fayllarni o'chirib, kamaytiradi",
+    "Chunki amallar aslida bajarilmaydi",
+    "Chunki Git har doim internetga ulangan bo'ladi",
+    "Chunki butun loyiha tarixi lokal — sizning kompyuteringizda turadi"
+   ]
+  },
+  {
+   "q": "<p>Git'da har bir ma'lumotga beriladigan 40 belgili xesh nima uchun kerak?</p>",
+   "options": [
+    "Faylni shifrlab, parol bilan yopish uchun",
+    "Faylni kichraytirish uchun",
+    "Fayl rangini belgilash uchun",
+    "Ma'lumot yaxlitligini tekshirish uchun: mazmun o'zgarsa, xesh ham o'zgaradi"
+   ]
+  },
+  {
+   "q": "<p>Faylning uch holati qaysi?</p>",
+   "options": [
+    "Kichik, o'rta, katta",
+    "Ochiq, yopiq, yashirin",
+    "Yangi, eski, o'chirilgan",
+    "O'zgartirilgan (modified), indekslangan (staged), saqlangan (committed)"
+   ]
+  },
+  {
+   "q": "<p><code>git add</code> buyrug'i faylni qaysi holatga o'tkazadi?</p>",
+   "options": [
+    "Indekslangan (staged) — keyingi suratga kirishga belgilanadi",
+    "O'chirilgan",
+    "Saqlangan (committed)",
+    "O'zgartirilgan (modified)"
+   ]
+  },
+  {
+   "q": "<p>Loyihaning butun tarixi va Git ma'lumotlari qayerda saqlanadi?</p>",
+   "options": [
+    "Matn muharririning sozlamalarida",
+    "Ishchi papkadagi oddiy fayllarda",
+    "<code>.git</code> degan maxsus papkada",
+    "Faqat GitHub serverida"
+   ]
+  },
+  {
+   "q": "<p>Nega Git'da oraliq \"indeks\" (staging) bosqichi foydali?</p>",
+   "options": [
+    "Chunki saqlashga aynan qaysi o'zgarishlarni kiritishni tanlash imkonini beradi",
+    "Chunki internetni tezlashtiradi",
+    "Chunki fayllarni avtomatik o'chiradi",
+    "Chunki Git'ni sekinlashtiradi"
+   ]
+  }
+ ],
+ "source": "02-git-qanday-ishlaydi"
+}
