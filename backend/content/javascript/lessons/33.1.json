@@ -1,1 +1,98 @@
-{"id":"33.1","topic":33,"title":"Mantiqiy operatorlar","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"YOKI operatori qanday yoziladi?","options":["<code>||</code>","<code>&amp;&amp;</code>","<code>!</code>","<code>or</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( false || false );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>0</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 || 0 );</code></pre>","options":["<code>1</code>","<code>true</code>","<code>0</code>","<code>false</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( null || 0 || 1 );</code></pre>","options":["<code>1</code>","<code>null</code>","<code>0</code>","<code>true</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( undefined || null || 0 );</code></pre>","options":["<code>0</code>","<code>undefined</code>","<code>null</code>","<code>false</code>"]},{"q":"|| zanjiri nima qaytaradi?","options":["Birinchi truthy qiymatni yoki, topilmasa, oxirgisini","Doim true/false","Birinchi qiymatni","Oxirgi truthy qiymatni"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let firstName = &quot;&quot;;\nlet nickName = &quot;Koder&quot;;\nalert( firstName || nickName || &quot;Anonim&quot; );</code></pre>","options":["<code>Koder</code>","<code>Anonim</code>","<code>&quot;&quot;</code>","<code>true</code>"]},{"q":"«Qisqartirilgan hisoblash» nima?","options":["Natija aniq bo‘lishi bilan qolgan operandlar hisoblanmaydi","Ifoda qisqartiriladi","Faqat birinchi operand hisoblanadi","Hisoblash tezlashtiriladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>true || alert(&quot;A&quot;);\nfalse || alert(&quot;B&quot;);</code></pre>","options":["<code>Faqat B</code>","<code>Faqat A</code>","<code>A va B</code>","<code>Hech narsa</code>"]},{"q":"a ||= b nimani anglatadi?","options":["a falsy bo‘lsa, a = b","a truthy bo‘lsa, a = b","Doim a = a || b qaytaradi, lekin tayinlamaydi","a = b"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let m = &quot;&quot;;\nm ||= &quot;Noma’lum&quot;;\nalert( m );</code></pre>","options":["<code>Noma’lum</code>","<code>&quot;&quot;</code>","<code>undefined</code>","<code>false</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let c = &quot;Toshkent&quot;;\nc ||= &quot;Noma’lum&quot;;\nalert( c );</code></pre>","options":["<code>Toshkent</code>","<code>Noma’lum</code>","<code>true</code>","<code>undefined</code>"]},{"q":"VA operatori qanday yoziladi?","options":["<code>&amp;&amp;</code>","<code>||</code>","<code>&amp;</code>","<code>and</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 &amp;&amp; 0 );</code></pre>","options":["<code>0</code>","<code>1</code>","<code>false</code>","<code>true</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 &amp;&amp; 5 );</code></pre>","options":["<code>5</code>","<code>1</code>","<code>true</code>","<code>6</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( null &amp;&amp; 5 );</code></pre>","options":["<code>null</code>","<code>5</code>","<code>false</code>","<code>0</code>"]},{"q":"&amp;&amp; zanjiri nima qaytaradi?","options":["Birinchi falsy qiymatni yoki, topilmasa, oxirgisini","Birinchi truthy","Doim true/false","Oxirgi falsy"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 &amp;&amp; 2 &amp;&amp; null &amp;&amp; 3 );</code></pre>","options":["<code>null</code>","<code>3</code>","<code>1</code>","<code>false</code>"]},{"q":"Qaysi operatorning ustuvorligi yuqori: &amp;&amp; yoki ||?","options":["<code>&amp;&amp;</code>","<code>||</code>","<code>Teng</code>","<code>Kontekstga bog‘liq</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( null || 2 &amp;&amp; 3 || 4 );</code></pre>","options":["<code>3</code>","<code>2</code>","<code>4</code>","<code>null</code>"]},{"q":"(x &gt; 0) &amp;&amp; alert('...') ni if o‘rniga ishlatish tavsiya etiladimi?","options":["Yo‘q — if yaqqolroq","Ha, qisqaroq","Ha, tezroq","Faqat strict rejimda"]},{"q":"a &amp;&amp;= b nimani anglatadi?","options":["a truthy bo‘lsa, a = b","a falsy bo‘lsa, a = b","a = a &amp;&amp; b, lekin tayinlamaydi","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let g = &quot;Salom&quot;;\ng &amp;&amp;= g + &quot;!&quot;;\nalert( g );</code></pre>","options":["<code>Salom!</code>","<code>Salom</code>","<code>!</code>","<code>true</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( !0 );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>0</code>","<code>1</code>"]},{"q":"!! nima uchun ishlatiladi?","options":["Qiymatni mantiqiy turga aylantirish uchun","Ikki marta inkor qilib xato chiqarish","Raqamni ikkilantirish","Satrni teskari qilish"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( !!&quot;0&quot; );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>&quot;0&quot;</code>","<code>0</code>"]},{"q":"Qaysi mantiqiy operatorning ustuvorligi eng yuqori?","options":["<code>!</code>","<code>&amp;&amp;</code>","<code>||</code>","<code>??</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( alert(1) || 2 );</code></pre>","options":["<code>1, keyin 2</code>","<code>Faqat 2</code>","<code>Faqat 1</code>","<code>1, keyin undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let hour = 20;\nif (hour &lt; 10 || hour &gt; 18) alert(&quot;Yopiq&quot;);\nelse alert(&quot;Ochiq&quot;);</code></pre>","options":["<code>Yopiq</code>","<code>Ochiq</code>","<code>Xato</code>","<code>Hech narsa</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>if (-1 &amp;&amp; 0) alert(&quot;A&quot;);\nelse alert(&quot;B&quot;);</code></pre>","options":["<code>B</code>","<code>A</code>","<code>Xato</code>","<code>Hech narsa</code>"]}]}
+{
+ "id": "33.1",
+ "topic": 33,
+ "title": "Mantiqiy operatorlar",
+ "html": "<h2>Mantiqiy operatorlar</h2>\n<p>JavaScript'da: <b><code>||</code></b> (YOKI), <b><code>&amp;&amp;</code></b> (VA), <b><code>!</code></b> (EMAS), hamda tayinlash shakllari <code>||=</code>, <code>&amp;&amp;=</code> va nullish <code>??</code>, <code>??=</code> (keyingi mavzu). Nomiga qaramay, bu operatorlar <b>istalgan turdagi</b> qiymat bilan ishlaydi va natija ham istalgan turda bo'lishi mumkin.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">true</span> || <span class=\"k\">false</span>);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">true</span> &amp;&amp; <span class=\"k\">false</span>);   <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(!<span class=\"k\">true</span>);           <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"salom\"</span> || 0);    <span class=\"c\">// \"salom\" - istalgan tur</span>\n<span class=\"t\">console</span>.log(0 &amp;&amp; <span class=\"s\">\"salom\"</span>);    <span class=\"c\">// 0</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfalse\nfalse\nsalom\n0</pre></details>\n<h2>|| — birinchi truthy qiymatni topadi</h2>\n<p>An'anaviy YOKI: ikki argumentدan biri <code>true</code> bo'lsa <code>true</code>. JavaScript'da esa <code>a || b || c</code> — operandlarni <b>chapdan o'ngga</b> tekshiradi, birinchi <b>truthy</b> qiymatni topsa <b>to'xtaydi va uning asl qiymatini</b> qaytaradi; hammasi falsy bo'lsa — <b>oxirgisini</b>. Bu ro'yxatdan birinchi to'ldirilgan qiymatni olishga qulay.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">null</span> || 1);              <span class=\"c\">// 1</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">null</span> || 0 || 1);         <span class=\"c\">// 1 - birinchi truthy</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">undefined</span> || <span class=\"k\">null</span> || 0); <span class=\"c\">// 0 - hammasi falsy, oxirgisi</span>\n\n<span class=\"k\">let</span> firstName = <span class=\"s\">\"\"</span>;\n<span class=\"k\">let</span> lastName = <span class=\"s\">\"\"</span>;\n<span class=\"k\">let</span> nickName = <span class=\"s\">\"Superkoder\"</span>;\n<span class=\"t\">console</span>.log(firstName || lastName || nickName || <span class=\"s\">\"Anonim\"</span>); <span class=\"c\">// Superkoder</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n1\n0\nSuperkoder</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b>Qisqartirilgan hisoblash</b> (short-circuit): <code>||</code> birinchi truthy'ga yetgach to'xtaydi — o'ng tomondagi ifoda (masalan funksiya chaqiruvi) <b>umuman bajarilmaydi</b>. <code>true || f()</code> da <code>f()</code> ishlamaydi.</div>\n<h2>||= (mantiqiy YOKI tayinlash)</h2>\n<p><code>a ||= b</code> — <code>a || (a = b)</code> bilan bir xil: <code>a</code> <b>falsy</b> bo'lsa, unga <code>b</code> tayinlanadi. «Sintaktik shakar» — <code>if (!a) a = b;</code> ning qisqa yozuvi.</p>\n<pre><span class=\"k\">let</span> manufacturer = <span class=\"s\">\"\"</span>;    <span class=\"c\">// bo'sh satr - falsy</span>\nmanufacturer ||= <span class=\"s\">\"Noma'lum\"</span>;\n<span class=\"t\">console</span>.log(manufacturer);   <span class=\"c\">// Noma'lum</span>\n\n<span class=\"k\">let</span> city = <span class=\"s\">\"Toshkent\"</span>;    <span class=\"c\">// truthy - o'zgarmaydi</span>\ncity ||= <span class=\"s\">\"Noma'lum\"</span>;\n<span class=\"t\">console</span>.log(city);           <span class=\"c\">// Toshkent</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Noma'lum\nToshkent</pre></details>\n<h2>&amp;&amp; — birinchi falsy qiymatni topadi</h2>\n<p>An'anaviy VA: ikkalasi <code>true</code> bo'lsa <code>true</code>. JavaScript'da <code>a &amp;&amp; b &amp;&amp; c</code> — chapdan o'ngga, birinchi <b>falsy</b> qiymatda to'xtab <b>uni</b> qaytaradi; hammasi truthy bo'lsa — <b>oxirgisini</b>. Ya'ni VA birinchi <b>falsy</b>, YOKI birinchi <b>truthy</b> qiymatni qaytaradi.</p>\n<pre><span class=\"t\">console</span>.log(1 &amp;&amp; 5);            <span class=\"c\">// 5 - ikkalasi truthy, oxirgisi</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">null</span> &amp;&amp; 5);         <span class=\"c\">// null - birinchi falsy</span>\n<span class=\"t\">console</span>.log(1 &amp;&amp; 2 &amp;&amp; <span class=\"k\">null</span> &amp;&amp; 3); <span class=\"c\">// null - birinchi falsy</span>\n<span class=\"t\">console</span>.log(1 &amp;&amp; 2 &amp;&amp; 3);       <span class=\"c\">// 3 - hammasi truthy</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5\nnull\nnull\n3</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b><code>&amp;&amp;</code> ustuvorligi <code>||</code> dan yuqori</b>: <code>a &amp;&amp; b || c &amp;&amp; d</code> — <code>(a &amp;&amp; b) || (c &amp;&amp; d)</code> bilan bir xil. <code>!</code> ustuvorligi esa hammadan yuqori.</div>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">null</span> || 2 &amp;&amp; 3 || 4);   <span class=\"c\">// 3 - (2 &amp;&amp; 3) = 3</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">false</span> &amp;&amp; <span class=\"k\">true</span> || <span class=\"k\">true</span>); <span class=\"c\">// true - (false &amp;&amp; true) || true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\ntrue</pre></details>\n<h2>&amp;&amp;= va ! (EMAS)</h2>\n<p><code>a &amp;&amp;= b</code> — <code>a</code> <b>truthy</b> bo'lganda unga <code>b</code> tayinlanadi (<code>||=</code> ning aksi, kam ishlatiladi). <b><code>!value</code></b> — argumentni boolean'ga aylantirib <b>teskarisini</b> qaytaradi. <b><code>!!value</code></b> — ikki marta EMAS — qiymatni boolean'ga aylantirادi (<code>Boolean(value)</code> kabi).</p>\n<pre><span class=\"t\">console</span>.log(!<span class=\"k\">true</span>);     <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(!0);        <span class=\"c\">// true</span>\n\n<span class=\"t\">console</span>.log(!!<span class=\"s\">\"salom\"</span>); <span class=\"c\">// true - bo'sh bo'lmagan satr</span>\n<span class=\"t\">console</span>.log(!!<span class=\"k\">null</span>);    <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Boolean</span>(<span class=\"s\">\"salom\"</span>)); <span class=\"c\">// true - xuddi shu</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false\ntrue\ntrue\nfalse\ntrue</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>||</code> — birinchi <b>truthy</b> qiymat (yoki oxirgisini); <code>&amp;&amp;</code> — birinchi <b>falsy</b> (yoki oxirgisini).</li><li><b>Qisqartirilgan hisoblash</b>: keraksiz operandlar bajarilmaydi.</li><li><code>a ||= b</code> — <code>a</code> falsy bo'lsa <code>b</code>; <code>a &amp;&amp;= b</code> — <code>a</code> truthy bo'lsa <code>b</code>.</li><li><code>&amp;&amp;</code> ustuvorligi <code>||</code> dan yuqori; <code>!</code> eng yuqori.</li><li><code>!!x</code> — boolean'ga aylantirish (<code>Boolean(x)</code> kabi).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "YOKI operatori belgisi?"
+  },
+  {
+   "q": "VA operatori belgisi?"
+  },
+  {
+   "q": "<code>null || 0 || 'a'</code> natijasi?"
+  },
+  {
+   "q": "<code>1 &amp;&amp; 2 &amp;&amp; 3</code> natijasi?"
+  },
+  {
+   "q": "Qiymatni boolean'ga aylantiruvchi ikki belgi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>||</code> nimani qaytaradi?",
+   "options": [
+    "Doim true",
+    "Doim oxirgisini",
+    "Birinchi truthy (yoki oxirgisini)",
+    "Birinchi falsy"
+   ]
+  },
+  {
+   "q": "<code>&amp;&amp;</code> nimani qaytaradi?",
+   "options": [
+    "Doim birinchisini",
+    "Doim false",
+    "Birinchi falsy (yoki oxirgisini)",
+    "Birinchi truthy"
+   ]
+  },
+  {
+   "q": "<code>null || 1</code> natijasi?",
+   "options": [
+    "0",
+    "null",
+    "1",
+    "true"
+   ]
+  },
+  {
+   "q": "<code>1 &amp;&amp; 5</code> natijasi?",
+   "options": [
+    "5",
+    "1",
+    "true",
+    "0"
+   ]
+  },
+  {
+   "q": "«Qisqartirilgan hisoblash» nima?",
+   "options": [
+    "Kod qisqarادi",
+    "Xato",
+    "Tezroq sikl",
+    "Keraksiz operand bajarilmaydi"
+   ]
+  },
+  {
+   "q": "<code>a ||= b</code> qachon tayinlaydi?",
+   "options": [
+    "Hech qachon",
+    "a truthy bo'lganda",
+    "Doim",
+    "a falsy bo'lganda"
+   ]
+  },
+  {
+   "q": "Qaysi ustuvorlik yuqori?",
+   "options": [
+    "|| (YOKI)",
+    "&amp;&amp; (VA)",
+    "Teng",
+    "! (EMAS)"
+   ]
+  },
+  {
+   "q": "<code>!!null</code> natijasi?",
+   "options": [
+    "null",
+    "NaN",
+    "true",
+    "false"
+   ]
+  }
+ ]
+}
