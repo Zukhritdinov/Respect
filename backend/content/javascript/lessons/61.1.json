@@ -1,1 +1,98 @@
-{"id":"61.1","topic":61,"title":"F.prototype","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"Agar F.prototype obyekt bo‘lsa, new F() nima qiladi?","options":["Uni yangi obyektning [[Prototype]] i qilib o‘rnatadi","Uni nusxalaydi","Uni o‘chiradi","Hech narsa"]},{"q":"F.prototype nima?","options":["F funksiyasining &quot;prototype&quot; nomli oddiy xususiyati","F ning [[Prototype]] i","F ning o‘zi","Global obyekt"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nfunction Rabbit() {}\nRabbit.prototype = animal;\nalert( new Rabbit().eats );</code></pre>","options":["<code>true</code>","<code>undefined</code>","<code>false</code>","<code>Xato</code>"]},{"q":"Rasmda «prototype» gorizontal strelkasi nimani bildiradi?","options":["Funksiyaning oddiy xususiyatini","Merosni","Nusxalashni","Chaqiruvni"]},{"q":"F.prototype qachon ishlatiladi?","options":["Faqat new F chaqirilganda","Har safar F chaqirilganda","Doim","Hech qachon"]},{"q":"Obyekt yaratilgandan keyin F.prototype = {…} qilinsa?","options":["Mavjud obyektlar eski prototipni saqlaydi, yangilari yangisini oladi","Barcha obyektlar yangisini oladi","Xato","Eski obyektlar o‘chadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nF.prototype = { x: 1 };\nlet a = new F();\nF.prototype = { x: 2 };\nalert( a.x );</code></pre>","options":["<code>1</code>","<code>2</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nF.prototype = { x: 1 };\nlet a = new F();\nF.prototype.x = 2;\nalert( a.x );</code></pre>","options":["<code>2</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Sukut bo‘yicha F.prototype qanday?","options":["{ constructor: F }","{}","null","undefined"]},{"q":"Qaysi funksiyalarda sukut bo‘yicha &quot;prototype&quot; yo‘q?","options":["Strelkali funksiyalarda","Oddiy funksiyalarda","Nomli funksiyalarda","Hammasida bor"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function Rabbit() {}\nalert( Rabbit.prototype.constructor === Rabbit );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function Rabbit() {}\nlet r = new Rabbit();\nalert( r.hasOwnProperty(&quot;constructor&quot;) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"rabbit.constructor qayerdan olinadi?","options":["[[Prototype]] orqali — Rabbit.prototype dan","rabbit ning o‘zidan","Global obyektdan","new operatoridan"]},{"q":"new obj.constructor() qachon foydali?","options":["Obyekt bor, lekin uni qaysi konstruktor yaratganini bilmaganda","Har doim","Hech qachon","Faqat massivlar uchun"]},{"q":"JavaScript constructor ning to‘g‘riligini kafolatlaydimi?","options":["Yo‘q — u bizga bog‘liq","Ha, doim","Faqat qat’iy rejimda","Faqat sinflarda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function Rabbit() {}\nRabbit.prototype = { jumps: true };\nalert( new Rabbit().constructor === Rabbit );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function Rabbit() {}\nRabbit.prototype = {};\nalert( new Rabbit().constructor === Object );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"constructor ni saqlashning birinchi usuli?","options":["<code>Rabbit.prototype.jumps = true — almashtirmasdan qo‘shish</code>","<code>Rabbit.prototype = { jumps: true }</code>","<code>delete Rabbit.prototype</code>","<code>Rabbit.constructor = Rabbit</code>"]},{"q":"constructor ni saqlashning ikkinchi usuli?","options":["<code>Rabbit.prototype = { jumps: true, constructor: Rabbit }</code>","<code>Rabbit.prototype = Rabbit</code>","<code>new Rabbit.constructor()</code>","<code>Object.freeze(Rabbit)</code>"]},{"q":"Sukut bo‘yicha constructor sanaladimi?","options":["Yo‘q — enumerable: false","Ha","Faqat for..in da","Faqat Object.keys da"]},{"q":"F.prototype = 5 bo‘lsa, new F() ning prototipi?","options":["Object.prototype — 5 e’tiborsiz","5","null","Xato"]},{"q":"Oddiy obyektdagi prototype xususiyati?","options":["Hech qanday maxsus ma’no yo‘q — oddiy xususiyat","Prototipni o‘rnatadi","Xato beradi","Yashirin bo‘ladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let user = { prototype: { x: 1 } };\nalert( user.x );</code></pre>","options":["<code>undefined</code>","<code>1</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nF.prototype = { x: 1 };\nlet a = new F();\ndelete a.x;\nalert( a.x );</code></pre>","options":["<code>1</code>","<code>undefined</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nF.prototype = { x: 1 };\nlet a = new F();\ndelete F.prototype.x;\nalert( a.x );</code></pre>","options":["<code>undefined</code>","<code>1</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Metodlarni konstruktor ichida emas, F.prototype da yozishning foydasi?","options":["Barcha obyektlar uchun bitta umumiy metod — xotira tejaladi","Tezroq yaratiladi","Xavfsizroq","Farqi yo‘q"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nF.prototype.hi = function() { return 1; };\nlet a = new F(), b = new F();\nalert( a.hi === b.hi );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Eski davrlarda prototipga kirishning yagona ishonchli usuli?","options":["Konstruktor funksiyasining &quot;prototype&quot; xususiyati","__proto__","Object.getPrototypeOf","Object.create"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function User(n) { this.n = n; }\nUser.prototype = {};\nlet u = new User(&quot;A&quot;);\nlet u2 = new u.constructor(&quot;B&quot;);\nalert( u2.n );</code></pre>","options":["<code>undefined</code>","<code>B</code>","<code>A</code>","<code>Xato</code>"]},{"q":"Rabbit.prototype va rabbit.__proto__ (new dan keyin, almashtirilmasa)?","options":["Bitta obyekt","Nusxalar","Har xil","rabbit.__proto__ — null"]}]}
+{
+ "id": "61.1",
+ "topic": 61,
+ "title": "F.prototype",
+ "html": "<h2>F.prototype va new</h2>\n<p><code>new F()</code> obyekt yaratganda, agar <b><code>F.prototype</code></b> da obyekt bo'lsa, <code>new</code> uni yangi obyektning <b><code>[[Prototype]]</code></b> iga yozadı. <code>F.prototype</code> — bu <code>F</code> ning <b><code>prototype</code> nomlı oddiy xususiyatı</b> (obyekt prototipı emas!). U <b>faqat <code>new F</code> paytida</b> ishlatiladi — keyin <code>F.prototype</code> o'zgarsa, eski obyektlar eski [[Prototype]] ini saqlab qoladı.</p>\n<pre><span class=\"k\">let</span> animal = { eats: <span class=\"k\">true</span> };\n<span class=\"k\">function</span> Rabbit(name) { <span class=\"k\">this</span>.name = name; }\nRabbit.prototype = animal;   <span class=\"c\">// new Rabbit() -&gt; [[Prototype]] = animal</span>\n\n<span class=\"k\">let</span> r = <span class=\"k\">new</span> Rabbit(<span class=\"s\">\"White\"</span>);\n<span class=\"t\">console</span>.log(r.eats);                               <span class=\"c\">// true (animal dan)</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(r) === animal);  <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue</pre></details>\n<h2>Sukut bo'yicha prototip va constructor</h2>\n<p>Har bir funksiyada (strelkalilardan tashqarı) <b>sukut bo'yicha <code>prototype</code></b> bor — bu <code>{ constructor: F }</code> obyektı, ya'ni <code>prototype.constructor</code> funksiyanıng o'zıga qaytadı. <code>constructor</code> — <b>sanalmaydi</b> (<code>for..in</code>/<code>Object.keys</code> da ko'rinmaydi), va u obyektlarga <b>meros</b> orqalı o'tadı.</p>\n<pre><span class=\"k\">function</span> Rabbit() {}\n<span class=\"c\">// sukut: Rabbit.prototype = { constructor: Rabbit }</span>\n<span class=\"t\">console</span>.log(Rabbit.prototype.constructor === Rabbit);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(Rabbit.prototype).length);      <span class=\"c\">// 0 (sanalmaydi)</span>\n\n<span class=\"k\">let</span> r = <span class=\"k\">new</span> Rabbit();\n<span class=\"t\">console</span>.log(r.constructor === Rabbit);        <span class=\"c\">// true (prototipdan)</span>\n<span class=\"t\">console</span>.log(r.hasOwnProperty(<span class=\"s\">\"constructor\"</span>)); <span class=\"c\">// false</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\n0\ntrue\nfalse</pre></details>\n<h2>constructor kafolatlanmaydi</h2>\n<p>JavaScript <code>constructor</code> ning to'g'rıligini <b>kafolatlamaydi</b>. Sukut prototipnı <b>to'liq qayta yozsak</b> (<code>F.prototype = {...}</code>), <code>constructor</code> <b>yo'qoladi</b> va zanjirdan <code>Object.prototype.constructor</code> (ya'ni <code>Object</code>) topiladi.</p>\n<pre><span class=\"k\">function</span> Rabbit() {}\nRabbit.prototype = { jumps: <span class=\"k\">true</span> };   <span class=\"c\">// constructor yo'qoldi</span>\n\n<span class=\"k\">let</span> r = <span class=\"k\">new</span> Rabbit();\n<span class=\"t\">console</span>.log(r.constructor === Rabbit);   <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(r.constructor === <span class=\"t\">Object</span>);   <span class=\"c\">// true (zanjirdan)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false\ntrue</pre></details>\n<h2>constructor ni saqlab qolish</h2>\n<p>To'g'rı <code>constructor</code> nı saqlash uchun prototipnı <b>to'liq qayta yozmasdan</b> xususiyat <b>qo'shamız</b>, yoki qayta yozganda <code>constructor</code> nı <b>o'zimiz qaytaramız</b>. (Oddiy obyektda <code>prototype</code> — oddiy xususiyat; strelkada <code>prototype</code> <b>yo'q</b>.)</p>\n<pre><span class=\"k\">function</span> Rabbit() {}\nRabbit.prototype.jumps = <span class=\"k\">true</span>;   <span class=\"c\">// qo'shdik, qayta yozmadik</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Rabbit().constructor === Rabbit);   <span class=\"c\">// true</span>\n\n<span class=\"k\">function</span> Hare() {}\nHare.prototype = { jumps: <span class=\"k\">true</span>, constructor: Hare };   <span class=\"c\">// qaytardik</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Hare().constructor === Hare);          <span class=\"c\">// true</span>\n\n<span class=\"k\">let</span> arrow = () =&gt; {};\n<span class=\"t\">console</span>.log(arrow.prototype);   <span class=\"c\">// undefined</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nundefined</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>F.prototype</code></b> (<code>[[Prototype]]</code> bilan adashtirmang) — <code>new F()</code> yangi obyektning <code>[[Prototype]]</code> ini o'rnatadı.</li><li><code>F.prototype</code> <b>faqat <code>new F</code> paytida</b> ishlatiladi; qiymatı obyekt yoki <code>null</code> bo'lishı kerak.</li><li>Sukut bo'yicha har funksiyada <code>F.prototype = { constructor: F }</code> (sanalmaydi).</li><li><code>obj.constructor</code> orqalı konstruktornı olιsh mumkin — lekin JS unı <b>kafolatlamaydı</b>.</li><li>Prototipnı to'liq qayta yozsang <code>constructor</code> yo'qoladi — <b>qo'shιb</b> o'zgartır yoki <code>constructor</code> nı qaytar.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>new F()</code> yangi obyekt <code>[[Prototype]]</code> ini qayerdan oladı?"
+  },
+  {
+   "q": "<code>F.prototype</code> qachon ishlatiladi?"
+  },
+  {
+   "q": "Sukut prototipda qanday xususiyat bor?"
+  },
+  {
+   "q": "<code>obj.constructor</code> nimani qaytarادı?"
+  },
+  {
+   "q": "Strelkada <code>prototype</code> bormı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>F.prototype</code> nima?",
+   "options": [
+    "Global",
+    "Obyektning [[Prototype]] i",
+    "F ning oddiy xususiyatı",
+    "Metod"
+   ]
+  },
+  {
+   "q": "<code>new F()</code> <code>F.prototype</code> nı qayerga yozadı?",
+   "options": [
+    "window",
+    "Hech qayerga",
+    "Global",
+    "Yangi obyekt [[Prototype]] iga"
+   ]
+  },
+  {
+   "q": "<code>F.prototype</code> qachon ishlatiladi?",
+   "options": [
+    "Hech qachon",
+    "Doim",
+    "O'qishda",
+    "Faqat new F paytida"
+   ]
+  },
+  {
+   "q": "Sukut <code>F.prototype</code>?",
+   "options": [
+    "undefined",
+    "null",
+    "Bo'sh",
+    "{ constructor: F }"
+   ]
+  },
+  {
+   "q": "<code>constructor</code> sanaladımı?",
+   "options": [
+    "Doim",
+    "Ba'zan",
+    "Yo'q (enumerable: false)",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Prototipnı to'liq qayta yozsak <code>constructor</code>?",
+   "options": [
+    "null",
+    "Yo'qoladi",
+    "Xato",
+    "Saqlanadı"
+   ]
+  },
+  {
+   "q": "<code>r.constructor</code> prototip qayta yozilsa?",
+   "options": [
+    "undefined",
+    "Object (zanjirdan)",
+    "Rabbit",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Strelkalι funksiyada <code>prototype</code>?",
+   "options": [
+    "null",
+    "Bo'sh obyekt",
+    "constructor",
+    "undefined (yo'q)"
+   ]
+  }
+ ]
+}

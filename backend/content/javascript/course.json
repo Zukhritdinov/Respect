@@ -982,37 +982,35 @@
   },
   {
    "id": 61,
-   "title": "F.prototype",
-   "emoji": "📘",
-   "description": "Yangi obyektlarni new F() konstruktor funksiyasi bilan yaratish mumkin. Agar F.prototype da obyekt bo‘lsa, new operatori uni yangi obyektning [[Prototype]] iga…",
    "group": "Chuqur",
+   "title": "F.prototype",
+   "emoji": "🏭",
+   "description": "new F() konstruktor obyekt yaratganda, agar F.prototype da obyekt bo'lsa, new operatori uni yangi obyektning [[Prototype]] iga yozadi. Sukut bo'yicha prototip, constructor xususiyati va uning qanday «yo'qolishi» mumkinligi.",
    "lessons": [
     {
      "id": "61.1",
      "title": "F.prototype",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Rabbit.prototype = animal</code> qilıb, <code>new Rabbit()</code> meros olishini tekshiring.</p><p>2) Prototipnı to'liq qayta yozıb, <code>constructor</code> yo'qolishini ko'ring.</p><p>3) <code>constructor: Rabbit</code> nı qaytarıb, to'g'rilab qo'ying.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 62,
-   "title": "O‘rnatilgan prototiplar",
-   "emoji": "📘",
-   "description": "\"prototype\" xususiyati JavaScript tilining o‘zida keng qo‘llaniladi — barcha o‘rnatilgan konstruktor funksiyalar undan foydalanadi. {} ning toString i qayerdan…",
    "group": "Chuqur",
+   "title": "O'rnatilgan prototiplar",
+   "emoji": "🧬",
+   "description": "Barcha o'rnatilgan konstruktorlar «prototype» dan foydalanadi. {} ning toString i, massiv/funksiya/primitiv metodlari qaysi prototipda saqlanishi, o'rnatilgan prototiplarni o'zgartirish nega xavfli va polifillar qachon mustasno.",
    "lessons": [
     {
      "id": "62.1",
-     "title": "O‘rnatilgan prototiplar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 10
+     "title": "O'rnatilgan prototiplar",
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>arr.__proto__</code> zanjirını <code>Array.prototype</code> → <code>Object.prototype</code> → <code>null</code> gacha tekshiring.</p><p>2) <code>String(arr)</code> va <code>Object.prototype.toString.call(arr)</code> natijalarini solishtiring.</p><p>3) Psevdomassivda <code>Array.prototype.map.call(...)</code> nı ishlatıb ko'ring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 63,
@@ -4365,6 +4363,100 @@
      "enumerable: false",
      "O'chirilgan",
      "Xato"
+    ]
+   }
+  ],
+  "61": [
+   {
+    "q": "<code>F.prototype</code> qiymatı nima bo'lا oladı?",
+    "options": [
+     "Son",
+     "Obyekt yoki null",
+     "Istalgan",
+     "Faqat obyekt"
+    ]
+   },
+   {
+    "q": "<code>new rabbit.constructor()</code> nima qiladı?",
+    "options": [
+     "Xato",
+     "Shunday obyekt yaratadı",
+     "Prototip",
+     "null"
+    ]
+   },
+   {
+    "q": "<code>Object.keys(Rabbit.prototype).length</code>?",
+    "options": [
+     "2",
+     "1",
+     "Xato",
+     "0 (constructor sanalmaydi)"
+    ]
+   },
+   {
+    "q": "<code>r.hasOwnProperty('constructor')</code>?",
+    "options": [
+     "undefined",
+     "true",
+     "false (meros)",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Prototipnı qanday xavfsız to'ldirιsh?",
+    "options": [
+     "null qilιsh",
+     "O'chirιsh",
+     "Xususiyat qo'shιsh",
+     "To'liq qayta yozιsh"
+    ]
+   }
+  ],
+  "62": [
+   {
+    "q": "«Hamma narsa obyektdan meros oladı» nega?",
+    "options": [
+     "Array",
+     "Function",
+     "Zanjir tepası Object.prototype",
+     "null"
+    ]
+   },
+   {
+    "q": "<code>f.__proto__</code> (funksiya)?",
+    "options": [
+     "Function.prototype",
+     "null",
+     "Object.prototype",
+     "Array"
+    ]
+   },
+   {
+    "q": "<code>null</code>/<code>undefined</code> da o'rama?",
+    "options": [
+     "Object",
+     "Yo'q",
+     "Ba'zan",
+     "Bor"
+    ]
+   },
+   {
+    "q": "Ikki kutubxona bir prototip metodını qo'shsa?",
+    "options": [
+     "Biri ikkinchisını qayta yozadı",
+     "Hech narsa",
+     "Birlashadı",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Qarzga olιsh nega ishlaydı?",
+    "options": [
+     "Metod faqat indeks+length ni ishlatadı",
+     "Xato",
+     "Sehr",
+     "Hamma massiv"
     ]
    }
   ],

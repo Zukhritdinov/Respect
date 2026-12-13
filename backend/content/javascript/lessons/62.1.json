@@ -1,1 +1,98 @@
-{"id":"62.1","topic":62,"title":"O‘rnatilgan prototiplar","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"let obj = {}; alert(obj) — &quot;[object Object]&quot; qayerdan?","options":["Object.prototype.toString dan","obj ning o‘zidan","alert dan","Global obyektdan"]},{"q":"obj = {} nimaning qisqa yozuvi?","options":["obj = new Object()","obj = Object.create()","obj = new Map()","obj = null"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let obj = {};\nalert( obj.__proto__ === Object.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.prototype.__proto__ );</code></pre>","options":["<code>null</code>","<code>undefined</code>","<code>Object</code>","<code>Xato</code>"]},{"q":"Massiv metodlari qayerda saqlanadi?","options":["Array.prototype da","Har bir massivning o‘zida","Object.prototype da","Global obyektda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [1, 2, 3];\nalert( arr.__proto__.__proto__ === Object.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [1, 2, 3];\nalert( arr.__proto__.__proto__.__proto__ );</code></pre>","options":["<code>null</code>","<code>undefined</code>","<code>Object.prototype</code>","<code>Xato</code>"]},{"q":"Nega «hamma narsa obyektlardan meros oladi» deyishadi?","options":["O‘rnatilgan prototiplar ierarxiyasining tepasida Object.prototype turadi","Hamma narsa obyekt","Primitivlar yo‘q","Bu noto‘g‘ri gap"]},{"q":"alert([1, 2, 3]) nega &quot;1,2,3&quot; chiqaradi, &quot;[object Array]&quot; emas?","options":["Array.prototype.toString zanjirda yaqinroq","Object.prototype.toString o‘chirilgan","alert massivni maxsus qayta ishlaydi","join chaqiriladi avtomatik alert ichida"]},{"q":"Funksiyalarning call/apply metodlari qayerdan?","options":["Function.prototype dan","Har bir funksiyaning o‘zidan","Object.prototype dan","window dan"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {}\nalert( f.__proto__.__proto__ == Object.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Primitivning metodiga murojaat qilinganda nima bo‘ladi?","options":["Vaqtinchalik o‘rama-obyekt yaratiladi va metod uning prototipidan olinadi","Primitiv obyektga aylanadi abadiy","Xato","Metod global obyektdan olinadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( &quot;abc&quot;.__proto__ === String.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Qaysi qiymatlarning o‘rama-obyekti yo‘q?","options":["null va undefined","Satrlar","Sonlar","Mantiqiy qiymatlar"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>undefined.toString();</code></pre>","options":["<code>TypeError</code>","<code>&quot;undefined&quot;</code>","<code>undefined</code>","<code>&quot;&quot;</code>"]},{"q":"String.prototype ga metod qo‘shilsa?","options":["U barcha satrlar uchun mavjud bo‘ladi","Faqat yangi satrlar uchun","Faqat bitta satr uchun","Xato"]},{"q":"O‘rnatilgan prototiplarni o‘zgartirish nega yomon?","options":["Prototiplar global — kutubxonalar o‘rtasida konflikt kelib chiqadi","Sekinlashtiradi","Imkonsiz","Xato beradi"]},{"q":"Ikki kutubxona String.prototype.show ni qo‘shsa?","options":["Keyingisi oldingisini qayta yozadi","Ikkalasi ishlaydi","Xato","Birinchisi qoladi"]},{"q":"O‘rnatilgan prototiplarni o‘zgartirish qachon ma’qul?","options":["Polifil yaratishda","Hech qachon","Doim","Faqat kutubxonalarda"]},{"q":"Polifil nima?","options":["Spetsifikatsiyada bor, lekin dvigatelda hali yo‘q metodni emulyatsiya qilish","Yangi nostandart metod","Xatolarni tuzatuvchi","Brauzer kengaytmasi"]},{"q":"Polifilda nega if (!String.prototype.repeat) tekshiruvi?","options":["Mavjud (tezroq, to‘liq) o‘rnatilgan metodni qayta yozmaslik uchun","Xatoni oldini olish uchun majburiy","Tezlik uchun","Kerak emas"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( new Array(3 + 1).join(&quot;La&quot;) );</code></pre>","options":["<code>LaLaLa</code>","<code>LaLaLaLa</code>","<code>La,La,La</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let obj = { 0: &quot;a&quot;, 1: &quot;b&quot;, length: 2 };\nobj.join = Array.prototype.join;\nalert( obj.join(&quot;-&quot;) );</code></pre>","options":["<code>a-b</code>","<code>Xato</code>","<code>[object Object]</code>","<code>undefined</code>"]},{"q":"Nega join psevdomassivda ishlaydi?","options":["Algoritmga faqat indekslar va length kerak — massivligini tekshirmaydi","join hamma narsani massivga aylantiradi","Brauzer hiylasi","Ishlamaydi"]},{"q":"obj.__proto__ = Array.prototype ning kamchiligi?","options":["obj boshqa obyektdan meros olayotgan bo‘lsa, imkonsiz — faqat bitta prototip","Ishlamaydi","Sekin","Xato beradi"]},{"q":"O‘rnatilgan obyektlarning o‘zida nima saqlanadi?","options":["Faqat ma’lumotlar","Metodlar","Prototiplar ro‘yxati","Hech narsa"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( [1, 2].hasOwnProperty(&quot;join&quot;) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.prototype.toString.call([1, 2]) );</code></pre>","options":["<code>[object Array]</code>","<code>1,2</code>","<code>[object Object]</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Function.prototype.twice = function() { this(); this(); };\nlet n = 0;\n(function() { n++; }).twice();\nalert(n);</code></pre>","options":["<code>2</code>","<code>1</code>","<code>0</code>","<code>Xato</code>"]},{"q":"Funksiyalarga defer metodini qo‘shish uchun qaysi prototip?","options":["<code>Function.prototype</code>","<code>Object.prototype</code>","<code>Array.prototype</code>","<code>window.prototype</code>"]}]}
+{
+ "id": "62.1",
+ "topic": 62,
+ "title": "O'rnatilgan prototiplar",
+ "html": "<h2>Object.prototype — zanjir tepası</h2>\n<p><code>{}</code> — <code>new Object()</code> ning qisqa yozuvı. <b><code>Object</code></b> — o'rnatilgan konstruktor, uning <code>Object.prototype</code> ı <code>toString</code>, <code>hasOwnProperty</code> kabı metodlarga ega. Shuning uchun bo'sh obyektda ham <code>toString</code> ishlaydı — u <b><code>Object.prototype</code> dan</b> olinadı. Zanjirning <b>tepasıda</b> <code>Object.prototype.__proto__ === null</code>.</p>\n<pre><span class=\"k\">let</span> obj = {};\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(obj));   <span class=\"c\">// [object Object] (Object.prototype.toString)</span>\n<span class=\"t\">console</span>.log(obj.__proto__ === <span class=\"t\">Object</span>.prototype);              <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(obj.toString === <span class=\"t\">Object</span>.prototype.toString);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.prototype.__proto__);                      <span class=\"c\">// null</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[object Object]\ntrue\ntrue\nnull</pre></details>\n<h2>Array, Function, Number — har biri o'z prototipı</h2>\n<p><code>Array</code>, <code>Function</code>, <code>Date</code>, <code>Number</code>... har birı metodlarini <b>o'z prototipıda</b> saqlaydı; ularning hamması oxirida <b><code>Object.prototype</code></b> ga boradı («hamma narsa obyektdan meros oladı»). Obyektning o'zıda faqat <b>ma'lumot</b> (massiv elementları, xususiyatlar).</p>\n<pre><span class=\"k\">let</span> arr = [1, 2, 3];\n<span class=\"t\">console</span>.log(arr.__proto__ === <span class=\"t\">Array</span>.prototype);                 <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(arr.__proto__.__proto__ === <span class=\"t\">Object</span>.prototype);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(arr.__proto__.__proto__.__proto__);                 <span class=\"c\">// null</span>\n\n<span class=\"k\">function</span> f() {}\n<span class=\"t\">console</span>.log(f.__proto__ === Function.prototype);                <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nnull\ntrue</pre></details>\n<h2>Metodlar kesishishı</h2>\n<p>Prototiplardagı metodlar <b>kesishishı</b> mumkin: <code>Array.prototype</code> ning o'z <code>toString</code> ı bor (elementlarni vergul bilan qo'shadı). U zanjirda <b>yaqinroq</b>, shuning uchun massivda aynan u olinadı, <code>Object.prototype.toString</code> emas.</p>\n<pre><span class=\"k\">let</span> arr = [1, 2, 3];\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(arr));   <span class=\"c\">// 1,2,3 (Array.prototype.toString)</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Array</span>.prototype.hasOwnProperty(<span class=\"s\">\"toString\"</span>));   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.prototype.toString.call(arr));          <span class=\"c\">// [object Array]</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1,2,3\ntrue\n[object Array]</pre></details>\n<h2>Primitivlar va o'rama-obyektlar</h2>\n<p>Primitiv (<code>string</code>/<code>number</code>/<code>boolean</code>) xususiyatıga murojaat qilganda <b>vaqtinchalik o'rama-obyekt</b> yaratiladı — metodı <code>String.prototype</code>/<code>Number.prototype</code>/<code>Boolean.prototype</code> dan. <b><code>null</code> va <code>undefined</code></b> da o'rama yo'q — ularda metod ham yo'q.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"abc\"</span>.__proto__ === <span class=\"t\">String</span>.prototype);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log((5).__proto__ === <span class=\"t\">Number</span>.prototype);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"abc\"</span>.toUpperCase === <span class=\"t\">String</span>.prototype.toUpperCase);   <span class=\"c\">// true</span>\n\n<span class=\"k\">try</span> { <span class=\"k\">null</span>.toString(); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }        <span class=\"c\">// TypeError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\ntrue\nTypeError</pre></details>\n<h2>O'rnatilgan prototiplarnı o'zgartirιsh — polifillar</h2>\n<p>O'rnatilgan prototipga metod qo'shιsh <b>mumkin</b>, lekin <b>xavfli</b>: prototiplar global, ikki kutubxona bir nomnı qo'shsa — <b>konflikt</b>. <b>Yagona</b> ma'qul holat — <b>polifill</b>: standartda bor, lekin dvigatel hali qo'llab-quvvatlamaydıgan metodnı emulyatsiya qilιsh.</p>\n<pre><span class=\"k\">if</span> (!<span class=\"t\">String</span>.prototype.repeatX) {           <span class=\"c\">// polifill namunasi</span>\n  <span class=\"t\">String</span>.prototype.repeatX = <span class=\"k\">function</span>(n) {\n    <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Array</span>(n + 1).join(<span class=\"k\">this</span>);\n  };\n}\n<span class=\"t\">console</span>.log(<span class=\"s\">\"La\"</span>.repeatX(3));   <span class=\"c\">// LaLaLa</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">LaLaLa</pre></details>\n<h2>Prototipdan qarzga olιsh</h2>\n<p>O'rnatilgan metodnı <b>psevdomassiv</b> (indeksları va <code>length</code> i bor obyekt) ustida ishlatısh mumkin — <code>call</code> yoki nusxalash orqalı. Ko'p metod obyekt haqiqatan massiv ekanını tekshirmaydi, faqat indeks va <code>length</code> ni ishlatadı.</p>\n<pre><span class=\"k\">let</span> obj = { 0: <span class=\"s\">\"Hello\"</span>, 1: <span class=\"s\">\"world!\"</span>, length: 2 };\nobj.join = <span class=\"t\">Array</span>.prototype.join;\n<span class=\"t\">console</span>.log(obj.join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// Hello,world!</span>\n\n<span class=\"k\">let</span> obj2 = { 0: <span class=\"s\">\"a\"</span>, 1: <span class=\"s\">\"b\"</span>, 2: <span class=\"s\">\"c\"</span>, length: 3 };\n<span class=\"t\">console</span>.log(<span class=\"t\">Array</span>.prototype.map.call(obj2, s =&gt; s.toUpperCase()).join(<span class=\"s\">\",\"</span>));\n<span class=\"c\">// A,B,C</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Hello,world!\nA,B,C</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Barcha o'rnatilgan obyektlar metodlarini <b>prototipda</b> saqlaydı (<code>Array.prototype</code>, <code>Object.prototype</code>...); obyektda faqat ma'lumot.</li><li>Zanjir tepasıda <b><code>Object.prototype</code></b>, undan yuqorida — <code>null</code> («hamma obyektdan meros oladı»).</li><li>Primitivlar metodlarini o'rama prototiplarıda saqlaydı (<code>String/Number/Boolean.prototype</code>); <code>null</code>/<code>undefined</code> da yo'q.</li><li>Yaqinroq prototipdagı metod <b>ustunlık</b> qiladı (<code>Array.prototype.toString</code>).</li><li>O'rnatilgan prototipnı o'zgartırιsh <b>xavfli</b> (global konflikt) — yagona ma'qul holat <b>polifill</b>; metodnı <b>qarzga olιsh</b> psevdomassivda ishlaydı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>{}</code> toString ı qaysı prototipdan?"
+  },
+  {
+   "q": "Zanjir eng tepasıda nima turadı?"
+  },
+  {
+   "q": "Massiv metodları qaysı prototipda?"
+  },
+  {
+   "q": "O'rnatilgan prototipga metod qo'shishning ma'qul holatı?"
+  },
+  {
+   "q": "Boshqa obyektda metodnı ishlatιsh usulı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{}</code> qisqa yozuvı nima?",
+   "options": [
+    "new Object()",
+    "null",
+    "new Array()",
+    "Object.create"
+   ]
+  },
+  {
+   "q": "<code>Object.prototype.__proto__</code>?",
+   "options": [
+    "undefined",
+    "Xato",
+    "null",
+    "Object"
+   ]
+  },
+  {
+   "q": "Massiv metodları qayerda?",
+   "options": [
+    "Array.prototype",
+    "Object.prototype faqat",
+    "Obyektning o'zıda",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>String(arr)</code> qaysı toString?",
+   "options": [
+    "Number",
+    "Xato",
+    "Array.prototype (yaqinroq)",
+    "Object.prototype"
+   ]
+  },
+  {
+   "q": "Primitiv metodı qayerdan?",
+   "options": [
+    "O'rama prototipdan",
+    "Yo'q",
+    "Obyektdan",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>null.toString()</code>?",
+   "options": [
+    "[object Null]",
+    "TypeError",
+    "null",
+    "Ishlaydı"
+   ]
+  },
+  {
+   "q": "O'rnatilgan prototipnı o'zgartırιsh?",
+   "options": [
+    "Doim yaxshi",
+    "Tezroq",
+    "Xavfli (konflikt)",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Polifill nima?",
+   "options": [
+    "Kutubxona",
+    "Xato",
+    "Yo'q metodni emulyatsiya",
+    "Tezlashtirγιch"
+   ]
+  }
+ ]
+}
