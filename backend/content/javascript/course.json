@@ -1078,37 +1078,35 @@
   },
   {
    "id": 67,
-   "title": "Xususiy va himoyalangan metodlar va xususiyatlar",
-   "emoji": "📘",
-   "description": "OOP ning eng muhim tamoyillaridan biri — ichki va tashqi interfeysni ajratish (inkapsulyatsiya). JavaScript’da maydonlar ikki xil: hamma joydan ochiq — ochiq (public)…",
    "group": "Chuqur",
+   "title": "Xususiy va himoyalangan metodlar va xususiyatlar",
+   "emoji": "☕",
+   "description": "Inkapsulyatsiya — ichki va tashqi interfeysni ajratish. Maydonlar: ochiq (public), xususiy (private, #) va amalda keng qo'llaniladigan himoyalangan (protected, _). Kofemashina misolida.",
    "lessons": [
     {
      "id": "67.1",
      "title": "Xususiy va himoyalangan metodlar va xususiyatlar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 11
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>_waterAmount</code> ni setter bilan manfiy qiymatdan himoyalang.</p><p>2) <code>power</code> nı faqat getter bilan o'qιsh-uchun qiling.</p><p>3) <code>#</code> xususiy maydon qo'shιb, unga tashqaridan kirιb bo'lmaslignı ko'ring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 68,
-   "title": "O‘rnatilgan klasslarni kengaytirish",
-   "emoji": "📘",
-   "description": "Array, Map va boshqa o‘rnatilgan klasslardan ham meros olish mumkin. filter, map kabi metodlar natijani voris klass obyekti sifatida qaytaradi — buni Symbol.species…",
    "group": "Chuqur",
+   "title": "O'rnatilgan klasslarni kengaytirish",
+   "emoji": "🧪",
+   "description": "Array, Map va boshqa o'rnatilgan klasslardan meros olish. filter, map natijani voris klass obyekti sifatida qaytaradi (Symbol.species bilan sozlanadi). O'rnatilgan klasslar bir-birining statik metodlarini meros qilmaydi.",
    "lessons": [
     {
      "id": "68.1",
-     "title": "O‘rnatilgan klasslarni kengaytirish",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 6
+     "title": "O'rnatilgan klasslarni kengaytirish",
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>PowerArray extends Array</code> yozıb, <code>filter</code> natijası PowerArray ekanını tekshiring.</p><p>2) <code>Symbol.species</code> da <code>Array</code> qaytarıb, natija turını o'zgartiring.</p><p>3) <code>typeof Array.keys</code> va <code>typeof Object.keys</code> nı solishtiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 69,
@@ -4641,6 +4639,100 @@
      "Class.prop=... ga teng",
      "Prototipga",
      "Global"
+    ]
+   }
+  ],
+  "67": [
+   {
+    "q": "Tashqι interfeys nima?",
+    "options": [
+     "Tashqaridan ochıq a'zolar",
+     "Yashirin",
+     "#",
+     "Xususiy"
+    ]
+   },
+   {
+    "q": "Nega <code>_</code> (protected) <code>#</code> dan ko'proq ishlatiladi?",
+    "options": [
+     "Qisqa",
+     "Voris kira oladı",
+     "Xato kam",
+     "Tezroq"
+    ]
+   },
+   {
+    "q": "<code>get</code>/<code>set</code> o'rniga funksiya?",
+    "options": [
+     "Imkonsiz",
+     "Tezroq",
+     "Xato",
+     "getWaterAmount/setWaterAmount moslashuvchan"
+    ]
+   },
+   {
+    "q": "<code>#waterAmount</code> va <code>waterAmount</code> aksessor?",
+    "options": [
+     "Xato",
+     "To'qnashadı",
+     "Imkonsiz",
+     "Birga bo'la oladı"
+    ]
+   },
+   {
+    "q": "<code>#</code> ning funksionalligını kim ta'minlaydı?",
+    "options": [
+     "Kelishuv",
+     "Tilning o'zı",
+     "Dasturchı",
+     "Brauzer"
+    ]
+   }
+  ],
+  "68": [
+   {
+    "q": "<code>arr.constructor === PowerArray</code>?",
+    "options": [
+     "false",
+     "undefined",
+     "Xato",
+     "true"
+    ]
+   },
+   {
+    "q": "Map/Set metodları yangi to'plam qaytaradımı?",
+    "options": [
+     "Yo'q (species asosan Array uchun)",
+     "Ha",
+     "Xato",
+     "Doim"
+    ]
+   },
+   {
+    "q": "O'rnatilgan klasslar statik metodnı meros qiladımı?",
+    "options": [
+     "Faqat Array",
+     "Ba'zan",
+     "Ha",
+     "Yo'q (istisno)"
+    ]
+   },
+   {
+    "q": "<code>MyArray.isArray(...)</code> (extends Array)?",
+    "options": [
+     "undefined",
+     "Xato",
+     "Ishlaydı (statik meros)",
+     "null"
+    ]
+   },
+   {
+    "q": "<code>Symbol.species</code> amalda kimga muhim?",
+    "options": [
+     "Faqat Set",
+     "Object",
+     "Hamma",
+     "Massiv va Promise"
     ]
    }
   ],

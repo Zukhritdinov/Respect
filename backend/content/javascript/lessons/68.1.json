@@ -1,1 +1,98 @@
-{"id":"68.1","topic":68,"title":"O‘rnatilgan klasslarni kengaytirish","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"O‘rnatilgan klasslardan meros olish mumkinmi?","options":["Ha — class X extends Array/Map/Set/…","Yo‘q","Faqat Object dan","Faqat Error dan"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array { isEmpty() { return this.length === 0; } }\nlet a = new P(1, 2, 3);\nalert( a.isEmpty() );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"PowerArray da filter nima qaytaradi (species yozilmagan)?","options":["PowerArray obyekti","Oddiy Array","undefined","Xato"]},{"q":"filter/map yangi massivni qanday yaratadi?","options":["arr.constructor (aniqrog‘i constructor[Symbol.species]) yordamida","Doim new Array() bilan","Array.from bilan","Literal [] bilan"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {}\nlet a = new P(1, 2);\nalert( a.constructor === P );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {}\nlet a = new P(1, 2, 3);\nalert( a.map(x =&gt; x) instanceof P );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Symbol.species nima?","options":["O‘rnatilgan metodlar yangi obyekt yaratishda ishlatadigan konstruktorni qaytaruvchi statik getter","Massiv uzunligi","Prototip","Iterator"]},{"q":"filter oddiy Array qaytarishi uchun?","options":["<code>static get [Symbol.species]() { return Array; }</code>","<code>get species() { return Array; }</code>","<code>static species = Array;</code>","<code>Symbol.species = Array</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {\n  isEmpty() { return !this.length; }\n  static get [Symbol.species]() { return Array; }\n}\nnew P(1, 2).filter(x =&gt; x).isEmpty();</code></pre>","options":["<code>TypeError</code>","<code>false</code>","<code>true</code>","<code>undefined</code>"]},{"q":"species Array bo‘lsa, kengaytirilgan funksionallik?","options":["Keyingi qadamlarga uzatilmaydi","Uzatiladi","Faqat map da uzatiladi","Xato"]},{"q":"reverse() voris klassda turini o‘zgartiradimi?","options":["Yo‘q — u massivni joyida o‘zgartiradi, yangi yaratmaydi","Ha","Faqat species bilan","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {}\nlet a = new P(1, 2);\nalert( Array.from(a) instanceof P );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {}\nalert( P.from([1, 2]) instanceof P );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Map va Set ham Symbol.species ga egami?","options":["Ha","Yo‘q","Faqat Map","Faqat Set"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class C extends Map {\n  inc(k) { this.set(k, (this.get(k) || 0) + 1); return this; }\n}\nlet c = new C();\nc.inc(&quot;a&quot;).inc(&quot;a&quot;);\nalert( c.get(&quot;a&quot;) );</code></pre>","options":["<code>2</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"O‘rnatilgan klasslar bir-birining statik metodlarini meros qiladimi?","options":["Yo‘q — bu istisno","Ha","Faqat Array","Faqat Date"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof Array.keys );</code></pre>","options":["<code>undefined</code>","<code>function</code>","<code>object</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.getPrototypeOf(Date) === Object );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.getPrototypeOf(Date.prototype) === Object.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Nega sanalarda hasOwnProperty bor, Date.keys esa yo‘q?","options":["Date.prototype → Object.prototype bor, lekin Date → Object bog‘lanishi yo‘q","Date maxsus","hasOwnProperty global","Date.keys o‘chirilgan"]},{"q":"Array.[[Prototype]] nimaga teng?","options":["Function.prototype","Object","Array.prototype","null"]},{"q":"class MyArray extends Array da MyArray.isArray?","options":["Mavjud — extends statik merosni ham beradi","Mavjud emas","undefined","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class D extends Date {}\nalert( typeof D.now );</code></pre>","options":["<code>function</code>","<code>undefined</code>","<code>number</code>","<code>Xato</code>"]},{"q":"O‘rnatilgan meros va extends merosining muhim farqi?","options":["O‘rnatilganlarda faqat prototiplar bog‘langan, extends esa funksiyalarni ham bog‘laydi","Farqi yo‘q","extends sekinroq","O‘rnatilganlarda meros umuman yo‘q"]},{"q":"Voris klassda Set konstruktori elementlarni qanday qo‘shadi?","options":["this.add orqali — qayta aniqlangan add ham chaqiriladi","Ichki usul bilan, add ni chetlab","Qo‘shmaydi","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class S extends Set {\n  add(v) { return super.add(v * 2); }\n}\nalert( [...new S([1, 2])] );</code></pre>","options":["<code>2,4</code>","<code>1,2</code>","<code>Xato</code>","<code>(bo‘sh)</code>"]},{"q":"Map’ni kengaytirib get ni qayta aniqlasa, ota get ga qanday murojaat?","options":["<code>super.get(key)</code>","<code>Map.get(key)</code>","<code>this.get(key)</code>","<code>get.call(super)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {\n  static get [Symbol.species]() { return Array; }\n}\nalert( new P(1, 2, 3).slice(1) instanceof P );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Array {}\nlet a = new P(1, 2, 3);\nalert( a.length );</code></pre>","options":["<code>3</code>","<code>1</code>","<code>0</code>","<code>undefined</code>"]},{"q":"Date va Object funksiyalari o‘rtasida qanday bog‘lanish bor?","options":["Hech qanday — ular mustaqil","Date → Object","Object → Date","Ikki tomonlama"]}]}
+{
+ "id": "68.1",
+ "topic": 68,
+ "title": "O'rnatilgan klasslarni kengaytirish",
+ "html": "<h2>Array dan meros olιsh</h2>\n<p>O'rnatilgan klasslar (<code>Array</code>, <code>Map</code>, <code>Set</code>...) dan ham <b><code>extends</code></b> bilan meros olιsh mumkin. Masalan <code>PowerArray extends Array</code> — o'z metodını (<code>isEmpty</code>) qo'shadı, lekin massivning barcha imkoniyatlarını saqlaydı.</p>\n<pre><span class=\"k\">class</span> PowerArray <span class=\"k\">extends</span> <span class=\"t\">Array</span> {\n  isEmpty() { <span class=\"k\">return</span> <span class=\"k\">this</span>.length === 0; }\n}\n<span class=\"k\">let</span> arr = <span class=\"k\">new</span> PowerArray(1, 2, 5, 10, 50);\n<span class=\"t\">console</span>.log(arr.isEmpty());   <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(arr.filter(x =&gt; x &gt;= 10).join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// 10,50</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false\n10,50</pre></details>\n<h2>Natija — voris klass obyektı</h2>\n<p><b><code>filter</code>, <code>map</code>, <code>slice</code></b> va boshqa metodlar natijanı <b><code>this.constructor</code></b> orqalı yaratadı — ya'ni natija ham <b><code>PowerArray</code></b>. Shuning uchun zanjirda <code>PowerArray</code> metodlarini davom ettirιsh mumkin.</p>\n<pre><span class=\"k\">class</span> PowerArray <span class=\"k\">extends</span> <span class=\"t\">Array</span> {\n  isEmpty() { <span class=\"k\">return</span> <span class=\"k\">this</span>.length === 0; }\n}\n<span class=\"k\">let</span> arr = <span class=\"k\">new</span> PowerArray(1, 2, 5, 10, 50);\n<span class=\"t\">console</span>.log(arr.constructor === PowerArray);   <span class=\"c\">// true</span>\n<span class=\"k\">let</span> doubled = arr.map(x =&gt; x * 2);\n<span class=\"t\">console</span>.log(doubled <span class=\"k\">instanceof</span> PowerArray);    <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(doubled.slice(0, 2).isEmpty());    <span class=\"c\">// false (zanjirda ham)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nfalse</pre></details>\n<h2>Symbol.species bilan sozlash</h2>\n<p><b><code>static get [Symbol.species]()</code></b> — <code>map</code>/<code>filter</code> yangi obyektnı qaysı konstruktor bilan yaratishını belgilaydı. <b><code>return Array</code></b> qilsak, natija oddiy <b><code>Array</code></b> bo'ladı — kengaytirilgan metodlar zanjirga <b>o'tmaydi</b>.</p>\n<pre><span class=\"k\">class</span> PowerArray <span class=\"k\">extends</span> <span class=\"t\">Array</span> {\n  isEmpty() { <span class=\"k\">return</span> <span class=\"k\">this</span>.length === 0; }\n  <span class=\"k\">static</span> <span class=\"k\">get</span> [<span class=\"t\">Symbol</span>.species]() { <span class=\"k\">return</span> <span class=\"t\">Array</span>; }\n}\n<span class=\"k\">let</span> arr = <span class=\"k\">new</span> PowerArray(1, 2, 5, 10, 50);\n<span class=\"k\">let</span> f = arr.filter(x =&gt; x &gt;= 10);\n<span class=\"t\">console</span>.log(f.constructor === <span class=\"t\">Array</span>);   <span class=\"c\">// true</span>\n<span class=\"k\">try</span> { f.isEmpty(); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nTypeError</pre></details>\n<h2>Map/Set ham kengaytiriladi</h2>\n<p><b><code>Map</code>, <code>Set</code></b> ham xuddı shunday kengaytiriladı va ularda ham <code>Symbol.species</code> bor. (Eslatma: <code>Map</code>/<code>Set</code> metodları yangi to'plam qaytarmaydi, shuning uchun <code>Symbol.species</code> amalda asosan massivlar va <code>Promise</code> uchun muhim.)</p>\n<pre><span class=\"k\">class</span> CountMap <span class=\"k\">extends</span> <span class=\"t\">Map</span> {\n  inc(key) { <span class=\"k\">this</span>.<span class=\"k\">set</span>(key, (<span class=\"k\">this</span>.<span class=\"k\">get</span>(key) || 0) + 1); <span class=\"k\">return</span> <span class=\"k\">this</span>; }\n}\n<span class=\"k\">let</span> c = <span class=\"k\">new</span> CountMap();\nc.inc(<span class=\"s\">\"olma\"</span>).inc(<span class=\"s\">\"nok\"</span>).inc(<span class=\"s\">\"olma\"</span>);\n<span class=\"t\">console</span>.log(c.<span class=\"k\">get</span>(<span class=\"s\">\"olma\"</span>));         <span class=\"c\">// 2</span>\n<span class=\"t\">console</span>.log(c <span class=\"k\">instanceof</span> <span class=\"t\">Map</span>);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Map</span>[<span class=\"t\">Symbol</span>.species] === <span class=\"t\">Map</span>);   <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\ntrue\ntrue</pre></details>\n<h2>O'rnatilgan klasslarda statik meros yo'q</h2>\n<p>Odatda meros statik metodnı ham beradı. Lekin <b>o'rnatilgan klasslar — istisno</b>: ular bir-birining <b>statik</b> metodını meros qilmaydi. <code>Array</code> ham, <code>Date</code> ham <code>Object</code> dan <b>obyekt darajasıda</b> meros oladı (<code>Date.prototype.__proto__ === Object.prototype</code>), lekin <b><code>Array.keys</code>/<code>Date.keys</code> yo'q</b> — <code>Array.__proto__</code> <code>Object</code> emas, <code>Function.prototype</code>.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">Object</span>.keys);   <span class=\"c\">// function</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">Array</span>.keys);    <span class=\"c\">// undefined (statik meros yo'q)</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(<span class=\"t\">Date</span>.prototype) === <span class=\"t\">Object</span>.prototype); <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(<span class=\"t\">Date</span>) === <span class=\"t\">Object</span>);   <span class=\"c\">// false</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">function\nundefined\ntrue\nfalse</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b><code>extends</code> esა ikkı havolanı yaratadı</b>: <code>class MyDate extends Date</code> da <code>MyDate.__proto__ === Date</code> (statik meros bor, <code>MyDate.now</code> ishlaydı) va <code>MyDate.prototype.__proto__ === Date.prototype</code>.</div>\n<pre><span class=\"k\">class</span> MyDate <span class=\"k\">extends</span> <span class=\"t\">Date</span> {\n  year() { <span class=\"k\">return</span> <span class=\"k\">this</span>.getFullYear(); }\n}\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(MyDate) === <span class=\"t\">Date</span>);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> MyDate.now);                        <span class=\"c\">// function (meros)</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> MyDate(2026, 0, 15).year());           <span class=\"c\">// 2026</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfunction\n2026</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>O'rnatilgan klasslar (<code>Array</code>, <code>Map</code>, <code>Set</code>, <code>Date</code>...) nı <b><code>extends</code></b> bilan kengaytirιsh mumkin.</li><li><code>filter</code>/<code>map</code>/<code>slice</code> natijanı <b><code>this.constructor</code></b> bilan yaratadı — natija voris klass obyektı.</li><li><b><code>static get [Symbol.species]()</code></b> o'sha konstruktornı almashtiradı (<code>return Array</code> — oddiy massiv).</li><li>O'rnatilgan klasslar o'rtasida faqat <b>prototip</b> darajasıda meros (<code>Date.prototype → Object.prototype</code>), <b>statik</b> darajada yo'q.</li><li><code>class B extends A</code> esa <b>ikkı</b> havolanı yaratadı — statik meros ham ishlaydı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>PowerArray.filter(...)</code> natijası qaysı klass?"
+  },
+  {
+   "q": "Natija konstruktorını belgilovchı statik getter?"
+  },
+  {
+   "q": "<code>Symbol.species</code> da <code>Array</code> qaytarsak, natija?"
+  },
+  {
+   "q": "<code>typeof Array.keys</code>?"
+  },
+  {
+   "q": "<code>extends</code> nechta prototip havolası yaratadı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>PowerArray extends Array</code> da <code>filter</code> natijası?",
+   "options": [
+    "null",
+    "Xato",
+    "Array",
+    "PowerArray obyektı"
+   ]
+  },
+  {
+   "q": "<code>map</code>/<code>filter</code> nimani ishlatadı?",
+   "options": [
+    "Array doim",
+    "Object",
+    "this.constructor[Symbol.species]",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>Symbol.species</code> <code>return Array</code>?",
+   "options": [
+    "Xato",
+    "Natija oddiy Array",
+    "null",
+    "PowerArray"
+   ]
+  },
+  {
+   "q": "Map/Set kengaytiriladi?",
+   "options": [
+    "Yo'q",
+    "Xato",
+    "Ha (Symbol.species bor)",
+    "Faqat Array"
+   ]
+  },
+  {
+   "q": "<code>typeof Array.keys</code>?",
+   "options": [
+    "undefined (statik meros yo'q)",
+    "function",
+    "null",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>Date.prototype.__proto__</code>?",
+   "options": [
+    "Object",
+    "null",
+    "Function",
+    "Object.prototype"
+   ]
+  },
+  {
+   "q": "<code>Object.getPrototypeOf(Date)</code>?",
+   "options": [
+    "Date",
+    "Function.prototype",
+    "Object",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>class MyDate extends Date</code> da <code>MyDate.now</code>?",
+   "options": [
+    "function (meros)",
+    "null",
+    "undefined",
+    "Xato"
+   ]
+  }
+ ]
+}

@@ -1,1 +1,98 @@
-{"id":"67.1","topic":67,"title":"Xususiy va himoyalangan metodlar va xususiyatlar","html":"","hasInit":false,"interactive":true,"sections":11,"exercises":[],"quiz":[{"q":"OOP ning muhim tamoyillaridan biri?","options":["Ichki va tashqi interfeysni ajratish","Barcha maydonlarni ochiq qilish","Faqat global o‘zgaruvchilar","Klasslardan qochish"]},{"q":"Ichki interfeys nima?","options":["Klassning boshqa metodlaridan foydalanish mumkin, tashqaridan esa mumkin bo‘lmagan maydonlar","Tashqaridan ochiq metodlar","Prototip","Konstruktor"]},{"q":"Tashqi interfeys nima?","options":["Klass tashqarisidan foydalanish mumkin bo‘lgan maydonlar","Faqat xususiy maydonlar","Faqat statik metodlar","Faqat getterlar"]},{"q":"JavaScript’da til darajasida qanday maydonlar bor?","options":["Ochiq (public) va xususiy (#private)","Ochiq, xususiy va himoyalangan","Faqat ochiq","Faqat himoyalangan"]},{"q":"Himoyalangan (protected) maydonlar qanday belgilanadi?","options":["_ prefiksi bilan (kelishuv)","# bilan","protected kalit so‘zi bilan","static bilan"]},{"q":"_waterAmount ga tashqaridan yozsa nima bo‘ladi?","options":["Yoziladi — til to‘smaydi, bu faqat kelishuv","SyntaxError","TypeError","E’tiborsiz"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class M {\n  _w = 0;\n  set w(v) { if (v &lt; 0) throw new Error(&quot;manfiy&quot;); this._w = v; }\n  get w() { return this._w; }\n}\nlet m = new M();\ntry { m.w = -5; } catch (e) { alert(e.message); }</code></pre>","options":["<code>manfiy</code>","<code>-5</code>","<code>0</code>","<code>undefined</code>"]},{"q":"Faqat o‘qish uchun xususiyat qanday yasaladi?","options":["Faqat getter yoziladi, setter yo‘q","Faqat setter","static bilan","# bilan avtomatik"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nclass M { constructor(p) { this._p = p; } get power() { return this._p; } }\nlet m = new M(100);\nm.power = 25;</code></pre>","options":["<code>TypeError</code>","<code>power 25 bo‘ladi</code>","<code>Jimgina e’tiborsiz</code>","<code>undefined</code>"]},{"q":"get…/set… funksiyalarining getter/setterdan afzalligi?","options":["Moslashuvchanroq — bir nechta argument qabul qila oladi","Qisqaroq","Tezroq","Avtomatik xususiy"]},{"q":"Himoyalangan maydonlar meros qilinadimi?","options":["Ha — voris klass this._x ga murojaat qila oladi","Yo‘q","Faqat getter orqali","Faqat statiklar"]},{"q":"Xususiy maydonlar qanday belgilanadi?","options":["# bilan","_ bilan","private kalit so‘zi bilan","$ bilan"]},{"q":"Xususiy maydonga kim murojaat qila oladi?","options":["Faqat o‘sha klass ichidagi kod","Voris klasslar ham","Hamma","Faqat statik metodlar"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { #x = 1; }\nnew A().#x;</code></pre>","options":["<code>SyntaxError</code>","<code>1</code>","<code>undefined</code>","<code>TypeError</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A {\n  #x = 1;\n  get x() { return this.#x; }\n}\nalert( new A().x );</code></pre>","options":["<code>1</code>","<code>undefined</code>","<code>SyntaxError</code>","<code>#x</code>"]},{"q":"#waterAmount va waterAmount bir klassda bo‘lishi mumkinmi?","options":["Ha — xususiy va ochiq maydonlar to‘qnashmaydi","Yo‘q","Faqat statik bo‘lsa","Faqat getter bo‘lsa"]},{"q":"Voris klass ota klassning #maydoniga kira oladimi?","options":["Yo‘q — getter/setterga tayanishga majbur","Ha","Faqat super orqali","Faqat konstruktorda"]},{"q":"Nega amalda himoyalangan maydonlar ko‘proq ishlatiladi?","options":["Voris klasslarning ichki maydonlarga kirishi ko‘pincha qonuniy ehtiyoj","Ular tezroq","Ular til tomonidan himoyalangan","Ular yangiroq"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U {\n  #s = &quot;maxfiy&quot;;\n  get(n) { return this[n]; }\n}\nalert( new U().get(&quot;#s&quot;) );</code></pre>","options":["<code>undefined</code>","<code>maxfiy</code>","<code>SyntaxError</code>","<code>#s</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { #a = 1; b = 2; }\nalert( Object.keys(new U()) );</code></pre>","options":["<code>b</code>","<code>a,b</code>","<code>#a,b</code>","<code>(bo‘sh)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { #a = 1; }\nalert( JSON.stringify(new U()) );</code></pre>","options":["<code>{}</code>","<code>{&quot;#a&quot;:1}</code>","<code>{&quot;a&quot;:1}</code>","<code>Xato</code>"]},{"q":"Xususiy metod qanday e’lon qilinadi?","options":["<code>#check(value) { … }</code>","<code>private check(value) { … }</code>","<code>_check(value) { … }</code>","<code>static check(value) { … }</code>"]},{"q":"Xususiy statik maydon?","options":["<code>static #counter = 0;</code>","<code>#static counter = 0;</code>","<code>static _counter = 0;</code>","<code>private static counter = 0;</code>"]},{"q":"OOP atamalarida ichki interfeysni ajratish nima deyiladi?","options":["Inkapsulyatsiya","Polimorfizm","Meros","Abstraksiya faqat"]},{"q":"Inkapsulyatsiyaning foydalaridan biri?","options":["Foydalanuvchilarni o‘z oyog‘iga o‘q uzishdan himoya qilish","Kod tezroq ishlaydi","Kamroq xotira","Klasslar kerak bo‘lmaydi"]},{"q":"Qo‘llab-quvvatlash qulayligi nimada?","options":["Tashqi interfeys saqlansa, ichki qismni bemalol o‘zgartirish mumkin","Kodni hech qachon o‘zgartirmaslik","Hammasini ochiq qilish","Hujjat yozmaslik"]},{"q":"Murakkablikni yashirish nima beradi?","options":["Oddiy, yaxshi hujjatlashtirilgan tashqi interfeys","Ko‘proq kod","Tezroq ishlash","Xatolarni yashirish"]},{"q":"Xususiy maydonlar hozir qo‘llab-quvvatlanadimi?","options":["Ha — ES2022 standarti, barcha zamonaviy brauzerlarda","Yo‘q, faqat polifil bilan","Faqat Node.js da","Faqat TypeScript da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { _x = 1; }\nclass B extends A { get() { return this._x; } }\nalert( new B().get() );</code></pre>","options":["<code>1</code>","<code>undefined</code>","<code>SyntaxError</code>","<code>TypeError</code>"]},{"q":"_ prefiksli maydonga kim murojaat qilishi kerak (kelishuv bo‘yicha)?","options":["Faqat uning klassi va undan meros olgan klasslar","Hamma","Hech kim","Faqat tashqi kod"]}]}
+{
+ "id": "67.1",
+ "topic": 67,
+ "title": "Xususiy va himoyalangan metodlar va xususiyatlar",
+ "html": "<h2>Inkapsulyatsiya: ichki va tashqı interfeys</h2>\n<p>OOP da a'zolar ikki guruhga: <b>tashqı interfeys</b> (tashqaridan ochıq) va <b>ichki interfeys</b> (faqat klass ichida). Kofemashina kabı — foydalanuvchı faqat tugmanı ko'radı, ichki detallar yashirin. JavaScriptda: <b>ochιq</b> (public) — hamma joydan; <b>xususiy</b> (private, <code>#</code>) — faqat klass ichida; <b>himoyalangan</b> (protected, <code>_</code>) — kelishuv, voris ham kiradı.</p>\n<pre><span class=\"k\">class</span> CoffeeMachine {\n  makeCoffee() { <span class=\"k\">this</span>.#heatWater(); <span class=\"k\">return</span> <span class=\"s\">\"qahva tayyor\"</span>; }\n  #heatWater() { <span class=\"c\">/* ichki detal - tashqaridan ko'rinmaydi */</span> }\n}\n<span class=\"k\">let</span> m = <span class=\"k\">new</span> CoffeeMachine();\n<span class=\"t\">console</span>.log(m.makeCoffee());   <span class=\"c\">// tashqi interfeys</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">qahva tayyor</pre></details>\n<h2>Himoyalangan «_» — kelishuv + aksessor</h2>\n<p><b><code>_</code></b> prefiksı — bu <b>kelishuv</b> (til sintaksisı emas): bunday a'zoga tashqaridan tegilmaydi. Masalan <code>_waterAmount</code> nı <b>setter</b> orqalı nazorat qilish (manfiy suvnı rad etιsh), <code>power</code> nı esa faqat <b>getter</b> bilan <b>o'qish uchun</b> qilιsh.</p>\n<pre><span class=\"k\">class</span> CoffeeMachine {\n  _waterAmount = 0;\n  constructor(power) { <span class=\"k\">this</span>._power = power; }\n  <span class=\"k\">set</span> waterAmount(v) { <span class=\"k\">if</span> (v &lt; 0) <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"manfiy\"</span>); <span class=\"k\">this</span>._waterAmount = v; }\n  <span class=\"k\">get</span> waterAmount() { <span class=\"k\">return</span> <span class=\"k\">this</span>._waterAmount; }\n  <span class=\"k\">get</span> power() { <span class=\"k\">return</span> <span class=\"k\">this</span>._power; }   <span class=\"c\">// setter yo'q -&gt; faqat o'qish</span>\n}\n<span class=\"k\">let</span> c = <span class=\"k\">new</span> CoffeeMachine(100);\nc.waterAmount = 50;\n<span class=\"t\">console</span>.log(c.waterAmount, c.power);   <span class=\"c\">// 50 100</span>\n<span class=\"k\">try</span> { c.waterAmount = -10; }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.message); }  <span class=\"c\">// manfiy</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">50 100\nmanfiy</pre></details>\n<p><b>Himoyalangan maydonlar meros bo'ladi</b> — voris klass metoddan <code>this._waterAmount</code> ga erkin murojaat qila oladı.</p>\n<h2>Xususiy «#» — til darajasıda</h2>\n<p><b><code>#</code></b> bilan boshlangan a'zo (ES2022) — <b>haqiqatan xususiy</b>, faqat <b>shu klass</b> ichida. Tashqaridan yoki <b>vorisdan</b> murojaat — <b><code>SyntaxError</code></b>. <code>#</code> va oddiy nom <b>to'qnashmaydi</b> (<code>#waterAmount</code> va <code>waterAmount</code> birga bo'la oladı).</p>\n<pre><span class=\"k\">class</span> CoffeeMachine {\n  #waterLimit = 200;\n  #check(v) { <span class=\"k\">if</span> (v &gt; <span class=\"k\">this</span>.#waterLimit) <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"juda ko'p\"</span>); }\n  fill(v) { <span class=\"k\">this</span>.#check(v); <span class=\"k\">return</span> v + <span class=\"s\">\" ml quyildi\"</span>; }\n}\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> CoffeeMachine().fill(150));   <span class=\"c\">// ichkaridan - mumkin</span>\n\n<span class=\"k\">try</span> {\n  <span class=\"k\">new</span> Function(<span class=\"s\">'class M { #x = 1; } new M().#x;'</span>);   <span class=\"c\">// tashqaridan</span>\n} <span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// SyntaxError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">150 ml quyildi\nSyntaxError</pre></details>\n<h2>#private alohida: this[nom] ishlamaydi</h2>\n<p>Ochıq maydonga <b><code>this[name]</code></b> (dinamik nom) bilan murojaat mumkin, xususiyga esा <b>yo'q</b>: <code>this[\"#secret\"]</code> — bu <b>boshqa</b> («#secret» nomlı oddiy) xususiyat, <code>undefined</code>. Xususiyga faqat <b><code>this.#secret</code></b> sintaksisı bilan kiriladı. <code>#</code> kalitlar <code>Object.keys</code> da ham ko'rinmaydi.</p>\n<pre><span class=\"k\">class</span> User {\n  name = <span class=\"s\">\"Ali\"</span>;\n  #secret = <span class=\"s\">\"maxfiy\"</span>;\n  show() {\n    <span class=\"k\">let</span> f = <span class=\"s\">\"name\"</span>;\n    <span class=\"k\">return</span> [<span class=\"k\">this</span>[f], <span class=\"t\">String</span>(<span class=\"k\">this</span>[<span class=\"s\">\"#secret\"</span>]), <span class=\"k\">this</span>.#secret];\n  }\n}\n<span class=\"k\">let</span> u = <span class=\"k\">new</span> User();\n<span class=\"t\">console</span>.log(u.show().join(<span class=\"s\">\" | \"</span>));   <span class=\"c\">// Ali | undefined | maxfiy</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(u).join(<span class=\"s\">\",\"</span>)); <span class=\"c\">// name (#secret yashirin)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali | undefined | maxfiy\nname</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Inkapsulyatsiya</b> — ichki interfeysnı tashqisıdan ajratιsh (kofemashina kojuxı kabı).</li><li><b>Ochιq</b> (public) — tashqı interfeys; <b>xususiy</b> (<code>#</code>) va <b>himoyalangan</b> (<code>_</code>) — ichki.</li><li><b><code>_</code></b> — kelishuv (sintaksis emas), <b>meros bo'ladi</b>; getter/setter bilan nazorat va faqat-o'qιsh.</li><li><b><code>#</code></b> — til darajasıda xususiy, faqat shu klass; tashqaridan/vorisdan — <code>SyntaxError</code>.</li><li><code>#</code> maydon alohida: <code>this[name]</code> ishlamaydi, <code>Object.keys</code> da ko'rinmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ichki interfeysnı tashqisidan ajratιsh — bu ... ?"
+  },
+  {
+   "q": "Himoyalangan maydon prefiksı?"
+  },
+  {
+   "q": "Xususiy maydon prefiksı?"
+  },
+  {
+   "q": "Faqat o'qιsh uchun qanday qilinadı?"
+  },
+  {
+   "q": "<code>#</code> maydonga tashqaridan murojaat?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>_</code> prefiksı nima?",
+   "options": [
+    "Til sintaksisı",
+    "Xususiy",
+    "Kelishuv (protected)",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>#</code> prefiksı nima?",
+   "options": [
+    "Kelishuv",
+    "Ochιq",
+    "Til darajasıda xususiy",
+    "Himoyalangan"
+   ]
+  },
+  {
+   "q": "Faqat getter bo'lsa, yozısh?",
+   "options": [
+    "null",
+    "undefined",
+    "Xato (setter yo'q)",
+    "Ishlaydı"
+   ]
+  },
+  {
+   "q": "<code>_</code> maydon meros bo'ladımı?",
+   "options": [
+    "Xato",
+    "Yo'q",
+    "Ba'zan",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>#</code> maydon vorisdan?",
+   "options": [
+    "Ba'zan",
+    "Kiradı",
+    "Doim",
+    "Kirιb bo'lmaydi"
+   ]
+  },
+  {
+   "q": "<code>this[\"#secret\"]</code>?",
+   "options": [
+    "null",
+    "maxfiy",
+    "Xato",
+    "undefined (boshqa xususiyat)"
+   ]
+  },
+  {
+   "q": "<code>#</code> maydon <code>Object.keys</code> da?",
+   "options": [
+    "Xato",
+    "null",
+    "Ko'rinmaydi",
+    "Ko'rinadi"
+   ]
+  },
+  {
+   "q": "<code>#</code> va oddiy nom (waterAmount)?",
+   "options": [
+    "Birlashadı",
+    "Xato",
+    "To'qnashadı",
+    "To'qnashmaydi"
+   ]
+  }
+ ]
+}
