@@ -1014,37 +1014,35 @@
   },
   {
    "id": 63,
-   "title": "Prototip metodlari, __proto__ siz obyektlar",
-   "emoji": "📘",
-   "description": "Prototip bilan ishlashning zamonaviy usullari: Object.create, Object.getPrototypeOf va Object.setPrototypeOf. Ular nega __proto__ o‘rnini egallaganini, foydalanuvchi…",
    "group": "Chuqur",
+   "title": "Prototip metodlari, __proto__ siz obyektlar",
+   "emoji": "📚",
+   "description": "Prototip bilan ishlashning zamonaviy usullari: Object.create, Object.getPrototypeOf, Object.setPrototypeOf. Foydalanuvchi kiritgan «__proto__» kaliti nega xavf tug'diradi va Object.create(null) bu muammoni qanday hal qiladi.",
    "lessons": [
     {
      "id": "63.1",
      "title": "Prototip metodlari, __proto__ siz obyektlar",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 10
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Object.create(animal)</code> bilan meros oluvchı obyekt yarating.</p><p>2) Oddiy obyektga <code>\"__proto__\"</code> kalitını yozıb, muammoni ko'ring.</p><p>3) <code>Object.create(null)</code> bilan toza lug'at yasab, o'sha kalitnı xavfsız saqlang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 64,
-   "title": "Klass: asosiy sintaksis",
-   "emoji": "📘",
-   "description": "Obyektga yo‘naltirilgan dasturlashda klass — obyektlar yaratish uchun kengaytiriladigan kod shabloni: u ularga boshlang‘ich qiymatlar (xususiyatlar) va xatti-harakat…",
    "group": "Chuqur",
+   "title": "Klass: asosiy sintaksis",
+   "emoji": "🔬",
+   "description": "Klass — obyektlar yaratish uchun kengaytiriladigan shablon: boshlang'ich qiymatlar (xususiyatlar) va xatti-harakat (metodlar). class sintaksisi, klass aslida funksiya ekani, farqlari, Class Expression, getter/setter, hisoblangan nomlar va klass maydonlari.",
    "lessons": [
     {
      "id": "64.1",
      "title": "Klass: asosiy sintaksis",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 12
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>User</code> klassını <code>constructor</code> va <code>sayHi</code> metodı bilan yozing.</p><p>2) <code>typeof User</code> va <code>User.prototype</code> metodlarini tekshirıb, klass funksiya ekanını ko'ring.</p><p>3) Maydon + strelka metod bilan <code>this</code> yo'qolmasligini isbotlang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 65,
@@ -4457,6 +4455,100 @@
      "Xato",
      "Sehr",
      "Hamma massiv"
+    ]
+   }
+  ],
+  "63": [
+   {
+    "q": "<code>setPrototypeOf</code> tezligi?",
+    "options": [
+     "Sekin (optimallashnı buzadı)",
+     "Tezroq",
+     "Bir xil",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Lug'at uchun xavfsız tanlov?",
+    "options": [
+     "Massiv",
+     "Oddiy {}",
+     "Object.create(null) yoki Map",
+     "null"
+    ]
+   },
+   {
+    "q": "<code>getOwnPropertyNames</code> sanalmaydıgan kalit?",
+    "options": [
+     "Bermaydi",
+     "Beradı",
+     "Xato",
+     "null"
+    ]
+   },
+   {
+    "q": "Meros kalit uchun?",
+    "options": [
+     "Object.keys",
+     "entries",
+     "values",
+     "for..in"
+    ]
+   },
+   {
+    "q": "<code>Object.create(null)</code> da <code>Object.keys</code>?",
+    "options": [
+     "Xato",
+     "Bo'sh doim",
+     "null",
+     "Ishlaydı (prototipda emas)"
+    ]
+   }
+  ],
+  "64": [
+   {
+    "q": "<code>User === User.prototype.constructor</code>?",
+    "options": [
+     "false",
+     "undefined",
+     "Xato",
+     "true"
+    ]
+   },
+   {
+    "q": "<code>String(User).slice(0,5)</code> (klass)?",
+    "options": [
+     "Xato",
+     "User",
+     "class",
+     "funct"
+    ]
+   },
+   {
+    "q": "Class Expression nomı qayerda ko'rinadı?",
+    "options": [
+     "Faqat klass ichida",
+     "Hamma joyda",
+     "Global",
+     "Prototipda"
+    ]
+   },
+   {
+    "q": "Getter/setter klassda qayerda?",
+    "options": [
+     "Obyektda",
+     "User.prototype",
+     "Global",
+     "Maydon"
+    ]
+   },
+   {
+    "q": "Hisoblangan nom <code>['say'+'Hi']()</code>?",
+    "options": [
+     "Satr",
+     "Xato",
+     "sayHi metodı",
+     "Massiv"
     ]
    }
   ],

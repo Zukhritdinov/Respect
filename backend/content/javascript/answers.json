@@ -1273,140 +1273,6 @@
     "toString ning JSON’dagi analogi."
    ]
   },
-  "63.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "Ixtiyoriy deskriptorlar bilan.",
-    "__proto__ getteri bilan bir xil.",
-    "__proto__ setteri bilan bir xil.",
-    "Prototip — animal.",
-    "enumerable ko‘rsatilmagan → false.",
-    "Sayoz, lekin aniq.",
-    "Object.create usuli hammasini saqlaydi.",
-    "ES5.",
-    "ES6.",
-    "Amalda hamma joyda ishlaydi.",
-    "Prototipni yaratishda bir marta o‘rnating.",
-    "Bu setter.",
-    "Getter prototipni qaytaradi.",
-    "Prototip almashtirildi!",
-    "Prototype pollution.",
-    "[[Prototype]] ga kirish usuli.",
-    "U Object.prototype da.",
-    "Meros getter/setter yo‘q.",
-    "«Eng oddiy» obyekt.",
-    "Oddiy kalit.",
-    "Lug‘atlar uchun odatda muammo emas.",
-    "toString yo‘q — primitivga o‘tkazib bo‘lmaydi.",
-    "Object.something(...) metodlari.",
-    "Satrli va simvolli, sanalmaydiganlari ham.",
-    "Simvollarsiz.",
-    "Qolganlari faqat «o‘z».",
-    "this — R.prototype.",
-    "hasOwnProperty meros metod edi.",
-    "Metodni qarzga olish.",
-    "Xavfsiz lug‘atlar."
-   ]
-  },
-  "64.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "Boshlang‘ich xususiyatlar va metodlar.",
-    "Unda obyekt boshlang‘ich holatga keltiriladi.",
-    "constructor this.name ni o‘rnatdi.",
-    "Klass — obyekt literali emas.",
-    "Klass — funksiyaning bir turi.",
-    "Obyektlar ularni prototipdan oladi.",
-    "constructor bo‘lmasa — bo‘sh funksiya.",
-    "Klass — bu constructor.",
-    "constructor, a, b.",
-    "Lekin muhim farqlar bor.",
-    "Shuning uchun new siz chaqirib bo‘lmaydi.",
-    "Faqat new bilan.",
-    "Ko‘pchilik dvigatellarda.",
-    "Bu yaxshi xususiyat.",
-    "Avtomatik.",
-    "Qat’iy rejim — this undefined.",
-    "Function Expression ga o‘xshash.",
-    "Named Function Expression kabi.",
-    "Yopilish orqali.",
-    "defineProperties kabi.",
-    "Getter prototipda.",
-    "Yozish — setter orqali.",
-    "Kvadrat qavslar.",
-    "Maydon — obyektning o‘zida.",
-    "Obyektning o‘z xususiyati.",
-    "Har bir obyektning o‘z maydoni.",
-    "Kolbek sifatida uzatsa ham this yo‘qolmaydi.",
-    "Klassni iteratsiyalanuvchi qiladi.",
-    "Bobning asosiy xulosasi.",
-    "Metodlar sanalmaydi."
-   ]
-  },
   "65.1": {
    "exercises": [],
    "quiz": [
@@ -6013,6 +5879,93 @@
     "Standartdagı."
    ]
   },
+  "63.1": {
+   "exercises": [
+    [
+     "Object.create"
+    ],
+    [
+     "Object.getPrototypeOf",
+     "getPrototypeOf"
+    ],
+    [
+     "Object.setPrototypeOf",
+     "setPrototypeOf"
+    ],
+    [
+     "Object.create(null)",
+     "Object.create null"
+    ],
+    [
+     "Reflect.ownKeys",
+     "ownKeys"
+    ]
+   ],
+   "quiz": [
+    2,
+    2,
+    0,
+    0,
+    1,
+    1,
+    0,
+    3
+   ],
+   "explain": [
+    "Yangi.",
+    "Xususiyat.",
+    "To'liq.",
+    "Aksessor.",
+    "getter/setter.",
+    "Toza lug'at.",
+    "Prototip yo'q.",
+    "Faqat o'z."
+   ]
+  },
+  "64.1": {
+   "exercises": [
+    [
+     "constructor"
+    ],
+    [
+     "prototype",
+     "User.prototype",
+     "prototipda"
+    ],
+    [
+     "function"
+    ],
+    [
+     "yo'q",
+     "yoq"
+    ],
+    [
+     "strict",
+     "use strict",
+     "qat'iy"
+    ]
+   ],
+   "quiz": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "constructor.",
+    "Prototip.",
+    "Literal emas.",
+    "Faqat new.",
+    "Sanalmaydı.",
+    "Avtomatik.",
+    "O'z xususiyat.",
+    "Bog'liq."
+   ]
+  },
   "106.1": {
    "exercises": [
     [
@@ -7779,6 +7732,20 @@
    1,
    0,
    0
+  ],
+  "63": [
+   0,
+   2,
+   1,
+   3,
+   3
+  ],
+  "64": [
+   3,
+   2,
+   0,
+   1,
+   2
   ],
   "106": [
    0,

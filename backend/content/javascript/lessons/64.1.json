@@ -1,1 +1,98 @@
-{"id":"64.1","topic":64,"title":"Klass: asosiy sintaksis","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"Klass nima (OOP da)?","options":["Obyektlar yaratish uchun kengaytiriladigan kod shabloni","Massiv turi","CSS selektori","Sikl"]},{"q":"new MyClass() da qaysi metod avtomatik chaqiriladi?","options":["constructor","init","create","start"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User {\n  constructor(name) { this.name = name; }\n  sayHi() { return this.name; }\n}\nalert( new User(&quot;Ali&quot;).sayHi() );</code></pre>","options":["<code>Ali</code>","<code>undefined</code>","<code>User</code>","<code>Xato</code>"]},{"q":"Klass metodlari orasida vergul qo‘yilsa?","options":["SyntaxError","Ishlaydi","Faqat ogohlantirish","Vergul e’tiborsiz"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User {}\nalert( typeof User );</code></pre>","options":["<code>function</code>","<code>class</code>","<code>object</code>","<code>undefined</code>"]},{"q":"Klass metodlari qayerda saqlanadi?","options":["User.prototype da","Har bir obyektda","User funksiyasining o‘zida","Global obyektda"]},{"q":"User funksiyasining kodi qayerdan olinadi?","options":["constructor metodidan","Birinchi metoddan","Hech qayerdan","Barcha metodlardan"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User { sayHi() {} }\nalert( User === User.prototype.constructor );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User {\n  constructor(n) { this.n = n; }\n  a() {}\n  b() {}\n}\nalert( Object.getOwnPropertyNames(User.prototype).length );</code></pre>","options":["<code>3</code>","<code>2</code>","<code>4</code>","<code>1</code>"]},{"q":"Nega klassni ba’zan «sintaktik shakar» deyishadi?","options":["Xuddi shuni funksiya + prototip bilan ham qilish mumkin","U shirin","U tezroq","U eski"]},{"q":"Klass konstruktori qanday ichki belgiga ega?","options":["[[IsClassConstructor]]: true","[[Class]]: true","[[Strict]]: true","[[Prototype]]: class"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User {}\nUser();</code></pre>","options":["<code>TypeError: Class constructor User cannot be invoked without 'new'</code>","<code>undefined</code>","<code>Yangi obyekt</code>","<code>Hech narsa</code>"]},{"q":"alert(User) (klass) odatda nima bilan boshlanadi?","options":["class User","function User","[object Function]","undefined"]},{"q":"Klass metodlari for..in da ko‘rinadimi?","options":["Yo‘q — enumerable: false","Ha","Faqat getterlar","Faqat constructor"]},{"q":"Klass ichidagi kod qaysi rejimda?","options":["Doim qat’iy (use strict)","Qat’iy bo‘lmagan","Fayl rejimiga bog‘liq","Moduldagina qat’iy"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { me() { return this; } }\nlet f = new U().me;\nalert( f() );</code></pre>","options":["<code>undefined</code>","<code>[object Window]</code>","<code>U</code>","<code>Xato</code>"]},{"q":"Class Expression misoli?","options":["<code>let User = class { … };</code>","<code>class let User { … }</code>","<code>User = new class;</code>","<code>function class User() {}</code>"]},{"q":"Nomli Class Expression nomi qayerda ko‘rinadi?","options":["Faqat klass ichida","Hamma joyda","Faqat tashqarida","Hech qayerda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function make(p) { return class { hi() { return p; } }; }\nlet A = make(&quot;x&quot;);\nalert( new A().hi() );</code></pre>","options":["<code>x</code>","<code>undefined</code>","<code>p</code>","<code>Xato</code>"]},{"q":"Klassdagi getter/setter qayerda yaratiladi?","options":["User.prototype da","Har bir obyektda","Global obyektda","Faqat constructor ichida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U {\n  get x() { return 5; }\n}\nalert( new U().hasOwnProperty(&quot;x&quot;) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"constructor ichida this.name = name; yozilsa va set name bo‘lsa?","options":["Setter chaqiriladi","Oddiy xususiyat yoziladi","Xato","Getter chaqiriladi"]},{"q":"Hisoblangan nomli metod?","options":["<code>['say' + 'Hi']() { … }</code>","<code>say + Hi() { … }</code>","<code>{say}Hi() { … }</code>","<code>method('sayHi') { … }</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { name = &quot;Anonim&quot;; }\nalert( U.prototype.name );</code></pre>","options":["<code>undefined</code>","<code>Anonim</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Klass maydoni qachon yaratiladi?","options":["new tomonidan, konstruktor ishga tushishidan oldin","Klass e’lon qilinganda prototipda","Konstruktordan keyin","Birinchi o‘qishda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { n = 1; }\nlet a = new U(), b = new U();\na.n = 5;\nalert( b.n );</code></pre>","options":["<code>1</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"click = () =&gt; { … } maydoni nima beradi?","options":["Har bir obyektda this ga bog‘langan o‘z funksiyasi","Prototipdagi metod","Getter","Statik metod"]},{"q":"[Symbol.iterator]() {} — bu nima?","options":["Simvol nomli (hisoblangan) metod","Maydon","Getter","Xato"]},{"q":"Klass texnik jihatdan nima?","options":["Funksiya (constructor), metodlari esa MyClass.prototype da","Oddiy obyekt","Massiv","Yangi primitiv tur"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { constructor() { this.a = 1; } b() {} }\nlet k = [];\nfor (let key in new U()) k.push(key);\nalert(k);</code></pre>","options":["<code>a</code>","<code>a,b</code>","<code>b</code>","<code>(bo‘sh)</code>"]}]}
+{
+ "id": "64.1",
+ "topic": 64,
+ "title": "Klass: asosiy sintaksis",
+ "html": "<h2>«class» sintaksisı</h2>\n<p><b>Klass</b> — bir turdagi ko'p obyekt yaratιsh shabloni. <code>constructor()</code> <b><code>new</code></b> da avtomatik ishlaydı va obyektnı boshlang'ıch holatga keltiradı; qolgan metodlar obyektda chaqiriladi.</p>\n<pre><span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  sayHi() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; }\n}\n<span class=\"k\">let</span> user = <span class=\"k\">new</span> User(<span class=\"s\">\"Ali\"</span>);\n<span class=\"t\">console</span>.log(user.sayHi());   <span class=\"c\">// Ali</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ali</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Klass metodları orasıda <b>vergul yo'q</b> (obyekt literalı emas!). Vergul qo'ysang — <code>SyntaxError</code>.</div>\n<h2>Klass aslida — funksiya</h2>\n<p><code>class User {...}</code> aslida: <b><code>User</code> nomlı funksiya</b> yaratadı (kodı — <code>constructor</code> dan), metodlarnı esa <b><code>User.prototype</code></b> ga yozadı. Ya'ni klass — <code>new F()</code> + prototip metodlari ustidan <b>sintaktik shakar</b>.</p>\n<pre><span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  sayHi() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; }\n}\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> User);                        <span class=\"c\">// function</span>\n<span class=\"t\">console</span>.log(User === User.prototype.constructor); <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getOwnPropertyNames(User.prototype).join(<span class=\"s\">\",\"</span>));\n<span class=\"c\">// constructor,sayHi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">function\ntrue\nconstructor,sayHi</pre></details>\n<h2>Muhim farqlar</h2>\n<p>Lekin oddiy funksiyadan farqları bor: (1) klass konstruktorını <b><code>new</code> siz chaqirιb bo'lmaydi</b>; (2) satr ko'rinishı <b><code>class</code></b> bilan boshlanadı; (3) klass metodları <b>sanalmaydı</b> (<code>for..in</code> da ko'rinmaydi); (4) klass ichidagi kod <b>doim qat'iy rejimda</b>.</p>\n<pre><span class=\"k\">class</span> User {\n  constructor() {}\n  sayHi() { <span class=\"k\">return</span> <span class=\"k\">this</span>; }\n}\n<span class=\"k\">try</span> { User(); }                       <span class=\"c\">// new siz</span>\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(User).slice(0, 10));          <span class=\"c\">// class User</span>\n\n<span class=\"k\">let</span> user = <span class=\"k\">new</span> User();\n<span class=\"k\">let</span> keys = [];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> k <span class=\"k\">in</span> user) keys.push(k);\n<span class=\"t\">console</span>.log(keys.length);             <span class=\"c\">// 0 (metodlar sanalmaydi)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\nclass User\n0</pre></details>\n<h2>Class Expression va dinamik yaratιsh</h2>\n<p>Funksiyalار kabı, klassnı <b>ifoda</b> sifatida yozιsh mumkin (<code>let User = class {...}</code>), nomı bo'lsa u <b>faqat klass ichida</b> ko'rinadı. Klassnı funksiyadan <b>dinamik</b> qaytarιsh ham mumkin — metod <code>phrase</code> nı <b>yopilιsh</b> orqalı ko'radı.</p>\n<pre><span class=\"k\">let</span> User = <span class=\"k\">class</span> { sayHi() { <span class=\"k\">return</span> <span class=\"s\">\"Salom\"</span>; } };\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> User().sayHi());   <span class=\"c\">// Salom</span>\n\n<span class=\"k\">function</span> makeClass(phrase) {\n  <span class=\"k\">return</span> <span class=\"k\">class</span> { sayHi() { <span class=\"k\">return</span> phrase; } };\n}\n<span class=\"k\">let</span> Admin = makeClass(<span class=\"s\">\"Dinamik\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Admin().sayHi());  <span class=\"c\">// Dinamik</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\nDinamik</pre></details>\n<h2>Getter/setter va hisoblangan nomlar</h2>\n<p>Klassda literaldagι kabı <b>getter/setter</b> (<code>User.prototype</code> da yaratiladi) va <b>hisoblangan nomlı</b> (<code>[...]</code>) metodlar bo'la oladı.</p>\n<pre><span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  <span class=\"k\">get</span> name() { <span class=\"k\">return</span> <span class=\"k\">this</span>._name; }\n  <span class=\"k\">set</span> name(v) {\n    <span class=\"k\">if</span> (v.length &lt; 4) { <span class=\"k\">this</span>._name = <span class=\"s\">\"???\"</span>; <span class=\"k\">return</span>; }\n    <span class=\"k\">this</span>._name = v;\n  }\n  [<span class=\"s\">'say'</span> + <span class=\"s\">'Hi'</span>]() { <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + <span class=\"k\">this</span>.name; }\n}\n<span class=\"k\">let</span> u = <span class=\"k\">new</span> User(<span class=\"s\">\"Alisher\"</span>);\n<span class=\"t\">console</span>.log(u.name);      <span class=\"c\">// Alisher</span>\n<span class=\"t\">console</span>.log(u.sayHi());   <span class=\"c\">// Salom, Alisher</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Alisher\nSalom, Alisher</pre></details>\n<h2>Klass maydonları (xususiyatlar)</h2>\n<p><b>Klass maydonı</b> (<code>prop = value</code>) <code>prototype</code> da emas, <b>har obyektda</b> o'rnatiladi (<code>new</code> konstruktordan oldın). Maydon + <b>strelka</b> metod — har obyekt <code>this</code> ga <b>bog'langan</b> <code>click</code> ni oladı: kolbek sifatida uzatganda <code>this</code> yo'qolmaydi.</p>\n<pre><span class=\"k\">class</span> Button {\n  value = <span class=\"s\">\"standart\"</span>;\n  constructor(v) { <span class=\"k\">if</span> (v) <span class=\"k\">this</span>.value = v; }\n  click = () =&gt; <span class=\"k\">this</span>.value;   <span class=\"c\">// strelka: this bog'langan</span>\n}\n<span class=\"k\">let</span> b = <span class=\"k\">new</span> Button(<span class=\"s\">\"salom\"</span>);\n<span class=\"t\">console</span>.log(Button.prototype.value);        <span class=\"c\">// undefined (prototipda emas)</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Button().hasOwnProperty(<span class=\"s\">\"value\"</span>));   <span class=\"c\">// true</span>\n\n<span class=\"k\">let</span> handler = b.click;   <span class=\"c\">// obyektdan ajratdik</span>\n<span class=\"t\">console</span>.log(handler());  <span class=\"c\">// salom (this yo'qolmadi)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\ntrue\nsalom</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>class</code> — <code>constructor</code> (<code>new</code> da avtomatik) + metodlar; metodlar orasıda <b>vergul yo'q</b>.</li><li>Klass aslida <b>funksiya</b>: kodı <code>constructor</code> dan, metodlar <code>User.prototype</code> da (sintaktik shakar).</li><li>Farqlar: <b><code>new</code> siz chaqirιb bo'lmaydi</b>, metodlar <b>sanalmaydı</b>, ichı <b>doim strict</b>.</li><li><b>Class Expression</b> (<code>let U = class {...}</code>) va dinamik yaratιsh, <b>getter/setter</b>, <b>hisoblangan nomlar</b> mumkin.</li><li><b>Klass maydonı</b> (<code>prop = value</code>) prototipda emas, har obyektda; maydon+strelka — <code>this</code> ga bog'langan metod.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>new</code> da avtomatik chaqiriladıgan metod nomı?"
+  },
+  {
+   "q": "Klass metodları qayerda saqlanadı?"
+  },
+  {
+   "q": "<code>typeof User</code> (klass)?"
+  },
+  {
+   "q": "Klass metodları sanaladımı? (ha/yo'q)"
+  },
+  {
+   "q": "Klass ichida qaysı rejim doim yoqilgan?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>class</code> aslida nima?",
+   "options": [
+    "Yangi tur",
+    "Funksiya (sintaktik shakar)",
+    "Massiv",
+    "Obyekt"
+   ]
+  },
+  {
+   "q": "Metodlar qayerda?",
+   "options": [
+    "Konstruktorda",
+    "User.prototype",
+    "Obyektda",
+    "Global"
+   ]
+  },
+  {
+   "q": "Klass metodları orasıda vergul?",
+   "options": [
+    "Yo'q (SyntaxError)",
+    "Kerak",
+    "Ba'zan",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Klassnı <code>new</code> siz chaqirsak?",
+   "options": [
+    "undefined",
+    "TypeError",
+    "Ishlaydı",
+    "null"
+   ]
+  },
+  {
+   "q": "Klass metodları <code>for..in</code> da?",
+   "options": [
+    "Ko'rinmaydi",
+    "Ko'rinadi",
+    "Ba'zan",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Klass ichidagi kod rejimı?",
+   "options": [
+    "Tanlanadi",
+    "Yo'q",
+    "Doim strict",
+    "Sloppy"
+   ]
+  },
+  {
+   "q": "Klass maydonı (<code>x = 1</code>) qayerda?",
+   "options": [
+    "Har obyektda",
+    "Global",
+    "Prototipda",
+    "Konstruktorda faqat"
+   ]
+  },
+  {
+   "q": "Maydon + strelka metod?",
+   "options": [
+    "Prototipda",
+    "this ga bog'langan",
+    "this yo'qoladı",
+    "Xato"
+   ]
+  }
+ ]
+}

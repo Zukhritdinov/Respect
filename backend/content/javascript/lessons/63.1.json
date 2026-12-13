@@ -1,1 +1,98 @@
-{"id":"63.1","topic":63,"title":"Prototip metodlari, __proto__ siz obyektlar","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Qaysi metod berilgan prototipli bo‘sh obyekt yaratadi?","options":["<code>Object.create(proto)</code>","<code>Object.getPrototypeOf(proto)</code>","<code>Object.setPrototypeOf(proto)</code>","<code>new Object(proto)</code>"]},{"q":"Obyekt prototipini olishning zamonaviy usuli?","options":["<code>Object.getPrototypeOf(obj)</code>","<code>obj.prototype</code>","<code>obj.__proto__</code>","<code>Object.proto(obj)</code>"]},{"q":"Prototipni o‘rnatishning zamonaviy usuli?","options":["<code>Object.setPrototypeOf(obj, proto)</code>","<code>obj.prototype = proto</code>","<code>Object.create(obj, proto)</code>","<code>obj.setProto(proto)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = Object.create(animal);\nalert( rabbit.eats );</code></pre>","options":["<code>true</code>","<code>undefined</code>","<code>false</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let r = Object.create({}, { jumps: { value: true } });\nalert( Object.keys(r).length );</code></pre>","options":["<code>0</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Obyektni aniq klonlash (prototip va barcha deskriptorlar bilan)?","options":["<code>Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj))</code>","<code>{...obj}</code>","<code>Object.assign({}, obj)</code>","<code>JSON.parse(JSON.stringify(obj))</code>"]},{"q":"for..in bilan nusxalash nimani yo‘qotadi?","options":["Prototip, sanalmaydigan va simvolli xususiyatlar, getter/setterlar","Hech narsa","Faqat qiymatlarni","Faqat raqamli kalitlarni"]},{"q":"Object.create standartga qachon kirgan?","options":["2012-yil","1995-yil","2015-yil","2020-yil"]},{"q":"Object.getPrototypeOf/setPrototypeOf qachon qo‘shilgan?","options":["2015-yil","2012-yil","2009-yil","2018-yil"]},{"q":"__proto__ standartning qaysi qismida?","options":["Ilova B — brauzerdan tashqarida majburiy emas","Asosiy qismda, majburiy","Umuman yo‘q","Faqat Node.js da"]},{"q":"Prototipni «uchishda» o‘zgartirish nega yomon?","options":["Juda sekin — dvigatel optimallashtirishlarini buzadi","Xato beradi","Taqiqlangan","Xotirani tozalaydi"]},{"q":"Oddiy obyektda obj[&quot;__proto__&quot;] = &quot;text&quot; nima qiladi?","options":["E’tiborsiz qoldiriladi — satr prototip bo‘la olmaydi","Kalit saqlanadi","Xato","Obyektni o‘chiradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let obj = {};\nobj[&quot;__proto__&quot;] = &quot;some value&quot;;\nalert( obj[&quot;__proto__&quot;] === Object.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = {};\no[&quot;__proto__&quot;] = { admin: true };\nalert( o.admin );</code></pre>","options":["<code>true</code>","<code>undefined</code>","<code>false</code>","<code>Xato</code>"]},{"q":"Foydalanuvchi kalitlari bilan __proto__ muammosi qayerda ayniqsa xavfli?","options":["Serverda — zaiflikka aylanishi mumkin","Faqat CSS da","Hech qayerda","Faqat massivlarda"]},{"q":"__proto__ aslida nima?","options":["Object.prototype dagi getter/setter","Har bir obyektning o‘z xususiyati","[[Prototype]] ning o‘zi","Global o‘zgaruvchi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( ({}).hasOwnProperty(&quot;__proto__&quot;) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Foydalanuvchi kalitlari uchun xavfsiz lug‘at?","options":["Object.create(null) yoki Map","{}","[]","new Object()"]},{"q":"Object.create(null) nima yaratadi?","options":["[[Prototype]] i null bo‘lgan bo‘sh obyekt","null","Bo‘sh massiv","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let d = Object.create(null);\nd[&quot;__proto__&quot;] = &quot;x&quot;;\nalert( d[&quot;__proto__&quot;] );</code></pre>","options":["<code>x</code>","<code>[object Object]</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Object.create(null) obyektining kamchiligi?","options":["toString kabi o‘rnatilgan metodlar yo‘q","Kalitlar saqlanmaydi","Sekin","Object.keys ishlamaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let d = Object.create(null);\nalert( String(d) );</code></pre>","options":["<code>TypeError</code>","<code>[object Object]</code>","<code>&quot;&quot;</code>","<code>undefined</code>"]},{"q":"Nega Object.keys prototipsiz obyekt bilan ishlaydi?","options":["U Object ning o‘z metodi, prototipda emas","Maxsus holat","Ishlamaydi","U obyektga nusxalanadi"]},{"q":"Barcha o‘z kalitlari (simvollar ham)?","options":["<code>Reflect.ownKeys(obj)</code>","<code>Object.keys(obj)</code>","<code>Object.getOwnPropertyNames(obj)</code>","<code>for..in</code>"]},{"q":"Barcha o‘z satrli kalitlari (sanalmaydiganlari ham)?","options":["<code>Object.getOwnPropertyNames(obj)</code>","<code>Object.keys(obj)</code>","<code>Object.getOwnPropertySymbols(obj)</code>","<code>Object.entries(obj)</code>"]},{"q":"Meros xususiyatlarni ham beradigan usul?","options":["for..in","Object.keys","Reflect.ownKeys","Object.getOwnPropertyNames"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function R(n) { this.n = n; }\nR.prototype.hi = function() { return this.n; };\nlet r = new R(&quot;A&quot;);\nalert( Object.getPrototypeOf(r).hi() );</code></pre>","options":["<code>undefined</code>","<code>A</code>","<code>Xato</code>","<code>R</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = Object.create(null);\na.x = 1;\nalert( a.hasOwnProperty(&quot;x&quot;) );</code></pre>","options":["<code>TypeError</code>","<code>true</code>","<code>false</code>","<code>undefined</code>"]},{"q":"Prototipsiz obyektda «o‘z» xususiyatni tekshirish?","options":["<code>Object.prototype.hasOwnProperty.call(obj, key)</code>","<code>obj.hasOwnProperty(key)</code>","<code>obj.has(key)</code>","<code>key.in(obj)</code>"]},{"q":"Map va Object.create(null) — umumiy jihat?","options":["Ikkalasi ham &quot;__proto__&quot; kalitini oddiy kalit sifatida saqlaydi","Ikkalasida ham toString bor","Ikkalasi ham massiv","Ikkalasi ham faqat satr kalit"]}]}
+{
+ "id": "63.1",
+ "topic": 63,
+ "title": "Prototip metodlari, __proto__ siz obyektlar",
+ "html": "<h2>Zamonaviy metodlar</h2>\n<p><code>__proto__</code> eskirgan. Zamonaviy usullar: <b><code>Object.create(proto[, descriptors])</code></b> — <code>[[Prototype]]</code> i <code>proto</code> bo'lgan bo'sh obyekt; <b><code>Object.getPrototypeOf(obj)</code></b> — prototipnı qaytarادı; <b><code>Object.setPrototypeOf(obj, proto)</code></b> — prototipnı o'rnatadı.</p>\n<pre><span class=\"k\">let</span> animal = { eats: <span class=\"k\">true</span> };\n<span class=\"k\">let</span> rabbit = <span class=\"t\">Object</span>.create(animal);\n<span class=\"t\">console</span>.log(rabbit.eats);                               <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(rabbit) === animal);  <span class=\"c\">// true</span>\n\n<span class=\"t\">Object</span>.setPrototypeOf(rabbit, {});   <span class=\"c\">// prototipnı almashtir</span>\n<span class=\"t\">console</span>.log(rabbit.eats);            <span class=\"c\">// undefined</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nundefined</pre></details>\n<h2>Deskriptorlar va «ilg'or» klonlash</h2>\n<p><code>Object.create</code> ning ikkinchı argumentı — <b>deskriptorlar</b> (ko'rsatilmagan bayroqlar <code>false</code>). <code>Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj))</code> — obyektning <b>aniq nusxasını</b> yaratadı: barcha xususiyat (sanaladıgan/sanalmaydıgan, getter/setter) <b>to'g'rı prototip</b> bilan — <code>for..in</code> nusxalashdan kuchliroq.</p>\n<pre><span class=\"k\">let</span> proto = { greet() { <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + <span class=\"k\">this</span>.name; } };\n<span class=\"k\">let</span> obj = <span class=\"t\">Object</span>.create(proto);\nobj.name = <span class=\"s\">\"Ali\"</span>;\n<span class=\"t\">Object</span>.defineProperty(obj, <span class=\"s\">\"id\"</span>, { value: 7, enumerable: <span class=\"k\">false</span> });\n\n<span class=\"k\">let</span> clone = <span class=\"t\">Object</span>.create(\n  <span class=\"t\">Object</span>.getPrototypeOf(obj),\n  <span class=\"t\">Object</span>.getOwnPropertyDescriptors(obj)\n);\n<span class=\"t\">console</span>.log(clone.greet());   <span class=\"c\">// Salom, Ali (prototip saqlandi)</span>\n<span class=\"t\">console</span>.log(clone.id);        <span class=\"c\">// 7 (sanalmaydigan ham)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali\n7</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <b><code>[[Prototype]]</code> ni «uchishda» o'zgartırmang.</b> Dvigatel prototip <b>bir marta</b> (yaratishda) o'rnatilishiga optimallashgandı — keyingi <code>setPrototypeOf</code> sekinlashtiradı. Prototipnı faqat yaratishda bering.</div>\n<h2>«__proto__» kaliti — muammo</h2>\n<p>Obyektnı <b>lug'at</b> sifatida ishlatganda, foydalanuvchı <code>\"__proto__\"</code> nı kalit qilsa — oddiy obyektda bu <b>maxsus</b>: satr saqlanmaydi, obyekt qiymat esa <b>haqiqatan prototipnı almashtirادı</b>. Bu topιsh qiyin <b>zaiflik</b> bo'lishı mumkin.</p>\n<pre><span class=\"k\">let</span> obj = {};\nobj[<span class=\"s\">\"__proto__\"</span>] = <span class=\"s\">\"some value\"</span>;             <span class=\"c\">// satr - prototip bo'la olmaydi</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> obj[<span class=\"s\">\"__proto__\"</span>]);        <span class=\"c\">// object (satr saqlanmadi!)</span>\n<span class=\"t\">console</span>.log(obj[<span class=\"s\">\"__proto__\"</span>] === <span class=\"t\">Object</span>.prototype);   <span class=\"c\">// true</span>\n\n<span class=\"k\">let</span> settings = {};\nsettings[<span class=\"s\">\"__proto__\"</span>] = { isAdmin: <span class=\"k\">true</span> };\n<span class=\"t\">console</span>.log(settings.isAdmin);               <span class=\"c\">// true (kutilmagan «meros»!)</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(settings).length);   <span class=\"c\">// 0</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">object\ntrue\ntrue\n0</pre></details>\n<p>Sababı: <b><code>__proto__</code></b> — <code>Object.prototype</code> dagı <b>aksessor</b> (getter/setter), oddiy xususiyat emas. Shuning uchun unga yozιsh <code>[[Prototype]]</code> nı o'zgartiradı.</p>\n<h2>Object.create(null) — «eng oddiy» obyekt</h2>\n<p><b><code>Object.create(null)</code></b> prototipsız (<code>[[Prototype]] = null</code>) bo'sh obyekt yaratadı. Endı <code>__proto__</code> meros aksessorı <b>yo'q</b> — u oddiy kalit kabı saqlanadı. Kamchilık: <code>toString</code> kabı o'rnatilgan metodlar yo'q, lekin <b><code>Object.keys</code>/<code>values</code></b> (prototipda emas) ishlab turadı.</p>\n<pre><span class=\"k\">let</span> dict = <span class=\"t\">Object</span>.create(<span class=\"k\">null</span>);\ndict[<span class=\"s\">\"__proto__\"</span>] = <span class=\"s\">\"some value\"</span>;\n<span class=\"t\">console</span>.log(dict[<span class=\"s\">\"__proto__\"</span>]);          <span class=\"c\">// some value (oddiy kalit!)</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(dict)); <span class=\"c\">// null</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(dict));          <span class=\"c\">// [ '__proto__' ]</span>\n\n<span class=\"k\">try</span> { <span class=\"t\">String</span>(dict); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError (toString yo'q)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">some value\nnull\n[ '__proto__' ]\nTypeError</pre></details>\n<h2>Kalit oluvchı metodlar</h2>\n<p><b><code>Object.keys</code>/<code>values</code>/<code>entries</code></b> — o'z sanaladıgan satrlı kalitlar; <b><code>getOwnPropertyNames</code></b> — o'z satrlı (sanalmaydıgan ham); <b><code>getOwnPropertySymbols</code></b> — simvollı; <b><code>Reflect.ownKeys</code></b> — hamma o'z kalitlar. Barchası <b>faqat o'z</b> xususiyatni beradi — meros uchun <b><code>for..in</code></b>.</p>\n<pre><span class=\"k\">let</span> proto = { inherited: 1 };\n<span class=\"k\">let</span> obj = <span class=\"t\">Object</span>.create(proto, { hidden: { value: 2, enumerable: <span class=\"k\">false</span> } });\nobj.visible = 3;\n\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(obj));                <span class=\"c\">// [ 'visible' ]</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getOwnPropertyNames(obj)); <span class=\"c\">// [ 'hidden', 'visible' ]</span>\n<span class=\"k\">let</span> all = [];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> k <span class=\"k\">in</span> obj) all.push(k);\n<span class=\"t\">console</span>.log(all.join(<span class=\"s\">\",\"</span>));                   <span class=\"c\">// visible,inherited</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'visible' ]\n[ 'hidden', 'visible' ]\nvisible,inherited</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Zamonaviy: <b><code>Object.create(proto, desc)</code></b>, <b><code>getPrototypeOf</code></b>, <b><code>setPrototypeOf</code></b> (<code>__proto__</code> o'rniga).</li><li><code>Object.create</code> + <code>getOwnPropertyDescriptors</code> — barcha bayroq va prototip bilan <b>aniq klon</b>.</li><li>Lug'at uchun <code>\"__proto__\"</code> kalitı oddiy obyektda <b>xavfli</b> (prototipnı buzadı).</li><li><b><code>Object.create(null)</code></b> — prototipsız «toza lug'at»; <code>Map</code> ham mos.</li><li><code>Object.keys</code>/<code>getOwnPropertyNames</code>/<code>Reflect.ownKeys</code> — <b>o'z</b> kalitlar; meros uchun <code>for..in</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Prototipli bo'sh obyekt yaratadιgan metod?"
+  },
+  {
+   "q": "Prototipnı oladıgan metod?"
+  },
+  {
+   "q": "Prototipnı o'rnatadıgan metod?"
+  },
+  {
+   "q": "Prototipsız obyekt qanday yaratiladi?"
+  },
+  {
+   "q": "Hamma o'z kalitnı (simvol ham) beradıgan metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Object.create(animal)</code> nima qaytarادı?",
+   "options": [
+    "animal nusxası",
+    "Massiv",
+    "[[Prototype]]=animal bo'sh obyekt",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>Object.create</code> 2-argumentı?",
+   "options": [
+    "Nom",
+    "Qiymat",
+    "Deskriptorlar",
+    "Prototip"
+   ]
+  },
+  {
+   "q": "Aniq klon qanday?",
+   "options": [
+    "create + getOwnPropertyDescriptors",
+    "spread",
+    "assign",
+    "for..in"
+   ]
+  },
+  {
+   "q": "<code>obj[\"__proto__\"]=\"x\"</code> oddiy obyektda?",
+   "options": [
+    "Satr saqlanmaydi",
+    "Saqlanadı",
+    "Xato",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>__proto__</code> aslida?",
+   "options": [
+    "Metod",
+    "Object.prototype dagı aksessor",
+    "Oddiy xususiyat",
+    "[[Prototype]]"
+   ]
+  },
+  {
+   "q": "<code>Object.create(null)</code>?",
+   "options": [
+    "null",
+    "Prototipsız obyekt",
+    "Xato",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "<code>Object.create(null)</code> da toString?",
+   "options": [
+    "Yo'q (TypeError)",
+    "Bor",
+    "null",
+    "Ishlaydı"
+   ]
+  },
+  {
+   "q": "<code>Object.keys</code> meros kalitnı?",
+   "options": [
+    "Beradı",
+    "null",
+    "Xato",
+    "Bermaydi"
+   ]
+  }
+ ]
+}
