@@ -1046,37 +1046,35 @@
   },
   {
    "id": 65,
-   "title": "Klasslarda meros olish",
-   "emoji": "📘",
-   "description": "Klass orqali meros olish — bir klassni boshqa klass bilan kengaytirish usuli. extends kalit so‘zi, ota metodlarini qayta aniqlash va super.method(), voris klass…",
    "group": "Chuqur",
+   "title": "Klasslarda meros olish",
+   "emoji": "🐇",
+   "description": "extends kalit so'zi, ota metodlarini qayta aniqlash va super.method(), voris konstruktorida super(...) nega majburiy ekani, maydonlarni ishga tushirish tartibi va super ning ichki tuzilishi — [[HomeObject]].",
    "lessons": [
     {
      "id": "65.1",
      "title": "Klasslarda meros olish",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 17
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Animal</code> va <code>Rabbit extends Animal</code> yozıb, <code>super.stop()</code> nı ishlating.</p><p>2) Voris konstruktorda <code>super()</code> nı unutıb, xatoni ko'ring.</p><p>3) Uch darajalı (<code>animal</code>→<code>rabbit</code>→<code>longEar</code>) <code>super.eat()</code> zanjirını yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 66,
-   "title": "Statik xususiyatlar va metodlar",
-   "emoji": "📘",
-   "description": "Metodni klassning o‘ziga ham berish mumkin — bunday metodlar statik deyiladi va static kalit so‘zi bilan yoziladi. Ular alohida obyektga emas, butun klassga tegishli…",
    "group": "Chuqur",
+   "title": "Statik xususiyatlar va metodlar",
+   "emoji": "🗂️",
+   "description": "static metodlar alohida obyektga emas, butun klassga tegishli: solishtirish, «fabrika» metodlari, baza bilan ishlash. Statik xususiyatlar, ularning merosi va extends yaratadigan ikkita prototip havolasi.",
    "lessons": [
     {
      "id": "66.1",
      "title": "Statik xususiyatlar va metodlar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Article.compare</code> statik metodını yozıb, massivnı saralang.</p><p>2) <code>static createTodays()</code> fabrika metodını yozing (<code>new this(...)</code>).</p><p>3) <code>extends</code> ikkı prototip havolasını (<code>__proto__</code> va <code>prototype.__proto__</code>) tekshiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 67,
@@ -4549,6 +4547,100 @@
      "Xato",
      "sayHi metodı",
      "Massiv"
+    ]
+   }
+  ],
+  "65": [
+   {
+    "q": "<code>extends</code> dan keyin nima bo'la oladı?",
+    "options": [
+     "Istalgan ifoda",
+     "Faqat funksiya",
+     "Hech narsa",
+     "Faqat klass"
+    ]
+   },
+   {
+    "q": "Konstruktorsız voris uchun?",
+    "options": [
+     "Bo'sh",
+     "null",
+     "Xato",
+     "super(...args) avtomatik"
+    ]
+   },
+   {
+    "q": "<code>[[ConstructorKind]]:\"derived\"</code>?",
+    "options": [
+     "Xato",
+     "null",
+     "Obyektnı ota yaratadı",
+     "O'zı yaratadı"
+    ]
+   },
+   {
+    "q": "<code>super</code> funksiya-xususiyatda (<code>eat: function</code>)?",
+    "options": [
+     "Tezroq",
+     "Ishlaydı",
+     "Ishlamaydi",
+     "Majburiy"
+    ]
+   },
+   {
+    "q": "<code>dog instanceof Animal</code> (Dog extends Animal)?",
+    "options": [
+     "undefined",
+     "true",
+     "Xato",
+     "false"
+    ]
+   }
+  ],
+  "66": [
+   {
+    "q": "<code>article.createTodays()</code> (obyektda)?",
+    "options": [
+     "Xato (is not a function)",
+     "Ishlaydı",
+     "undefined",
+     "null"
+    ]
+   },
+   {
+    "q": "<code>static _db = new Map()</code> nima uchun?",
+    "options": [
+     "Klass darajasıdagι baza",
+     "Global",
+     "Obyekt",
+     "Prototip"
+    ]
+   },
+   {
+    "q": "<code>Rabbit.prototype.__proto__</code>?",
+    "options": [
+     "Object",
+     "Animal.prototype",
+     "null",
+     "Animal"
+    ]
+   },
+   {
+    "q": "Meros statik metodda <code>new this()</code>?",
+    "options": [
+     "null",
+     "Xato",
+     "Rabbit obyektı",
+     "Animal"
+    ]
+   },
+   {
+    "q": "Statik e'lon texnik jihatdan?",
+    "options": [
+     "Obyektga",
+     "Class.prop=... ga teng",
+     "Prototipga",
+     "Global"
     ]
    }
   ],

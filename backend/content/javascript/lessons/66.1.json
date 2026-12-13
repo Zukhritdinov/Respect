@@ -1,1 +1,98 @@
-{"id":"66.1","topic":66,"title":"Statik xususiyatlar va metodlar","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"Statik metod nima?","options":["Klassning o‘ziga berilgan metod","Obyektdagi metod","O‘zgarmas metod","Prototipdagi metod"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class User {\n  static m() { return this === User; }\n}\nalert( User.m() );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"static m() {} nimaga teng?","options":["<code>User.m = function() {}</code>","<code>User.prototype.m = function() {}</code>","<code>this.m = function() {}</code>","<code>let m = function() {}</code>"]},{"q":"Statik metodlar qachon ishlatiladi?","options":["Klassga umuman tegishli, aniq obyektga tegishli bo‘lmagan funksiyalar uchun","Har bir obyekt uchun","Faqat getterlar uchun","Faqat meros uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A {\n  constructor(n) { this.n = n; }\n  static compare(a, b) { return a.n - b.n; }\n}\nlet arr = [new A(3), new A(1), new A(2)];\narr.sort(A.compare);\nalert( arr.map(x =&gt; x.n) );</code></pre>","options":["<code>1,2,3</code>","<code>3,1,2</code>","<code>3,2,1</code>","<code>Xato</code>"]},{"q":"«Fabrika» metodi nima?","options":["Obyekt yaratishning muqobil usulini beruvchi statik metod","Konstruktorning nomi","Prototipdagi metod","Getter"]},{"q":"Statik metod ichida new this() nima yaratadi?","options":["Chaqiruv qilingan klass obyektini","Doim ota klass obyektini","Oddiy obyekt","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { static hi() { return &quot;hi&quot;; } }\nlet a = new A();\na.hi();</code></pre>","options":["<code>TypeError: a.hi is not a function</code>","<code>&quot;hi&quot;</code>","<code>undefined</code>","<code>Xato yo‘q</code>"]},{"q":"Statik metodlar ma’lumotlar bazasi klasslarida nima uchun?","options":["Yozuvlarni qidirish/saqlash/o‘chirish uchun","Stil berish uchun","Sikllar uchun","Hech qachon"]},{"q":"Statik xususiyat sintaksisi?","options":["<code>static publisher = &quot;Ilya&quot;;</code>","<code>publisher static = &quot;Ilya&quot;;</code>","<code>this.static.publisher = &quot;Ilya&quot;;</code>","<code>static: publisher = &quot;Ilya&quot;</code>"]},{"q":"static publisher = &quot;X&quot; nimaga teng?","options":["<code>Article.publisher = &quot;X&quot;</code>","<code>Article.prototype.publisher = &quot;X&quot;</code>","<code>this.publisher = &quot;X&quot;</code>","<code>let publisher = &quot;X&quot;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { static x = 5; }\nalert( new A().x );</code></pre>","options":["<code>undefined</code>","<code>5</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Statik xususiyat va metodlar meros qilinadimi?","options":["Ha","Yo‘q","Faqat metodlar","Faqat xususiyatlar"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class Animal { static compare() { return &quot;ok&quot;; } }\nclass Rabbit extends Animal {}\nalert( Rabbit.compare() );</code></pre>","options":["<code>ok</code>","<code>undefined</code>","<code>Xato</code>","<code>Rabbit</code>"]},{"q":"Rabbit extends Animal nechta prototip havolasini yaratadi?","options":["Ikkita: Rabbit → Animal va Rabbit.prototype → Animal.prototype","Bitta","Uchta","Hech qancha"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class Animal {}\nclass Rabbit extends Animal {}\nalert( Rabbit.__proto__ === Animal );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class Animal {}\nclass Rabbit extends Animal {}\nalert( Rabbit.prototype.__proto__ === Animal.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Oddiy class Rabbit {} uchun Rabbit.__proto__?","options":["Function.prototype","Object","Object.prototype","null"]},{"q":"class Rabbit extends Object uchun Rabbit.__proto__?","options":["Object","Function.prototype","Object.prototype","null"]},{"q":"class Rabbit extends Object konstruktorida super() siz this?","options":["Xato — voris klass super() ni chaqirishi shart","Ishlaydi","this = Object","undefined"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class R extends Object {}\nalert( typeof R.keys );</code></pre>","options":["<code>function</code>","<code>undefined</code>","<code>object</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class R {}\nalert( typeof R.keys );</code></pre>","options":["<code>undefined</code>","<code>function</code>","<code>object</code>","<code>Xato</code>"]},{"q":"Ikkala holatda (extends Object va oddiy) obyektlar hasOwnProperty ga egami?","options":["Ha — ikkalasida ham Object.prototype zanjirda","Faqat extends Object da","Faqat oddiyda","Hech birida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { static create() { return new this(); } }\nclass B extends A {}\nalert( B.create() instanceof B );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { static v = 1; }\nclass B extends A {}\nB.v = 2;\nalert( A.v );</code></pre>","options":["<code>1</code>","<code>2</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Statik metodda this nimaga teng?","options":["Klassning o‘zi (nuqtadan oldingi obyekt)","Oxirgi yaratilgan obyekt","undefined doim","window"]},{"q":"Statik maydon ichida new Color(...) ishlatish mumkinmi?","options":["Ha — statik maydonlar klass e’lonidan keyin ishga tushadi","Yo‘q","Faqat konstruktorda","Faqat getterda"]},{"q":"Statik ma’lumot qachon kerak?","options":["Ma’lumot klass darajasida, bitta obyektda emas saqlanishi kerak bo‘lsa","Har bir obyekt uchun alohida qiymat kerak bo‘lsa","Hech qachon","Faqat konstantalar uchun"]},{"q":"B extends A da maydon B da topilmasa?","options":["Qidiruv A da davom etadi (B.[[Prototype]] = A)","undefined darhol","Xato","Object da qidiriladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A { static who() { return this.name; } }\nclass B extends A {}\nalert( B.who() );</code></pre>","options":["<code>B</code>","<code>A</code>","<code>undefined</code>","<code>Xato</code>"]}]}
+{
+ "id": "66.1",
+ "topic": 66,
+ "title": "Statik xususiyatlar va metodlar",
+ "html": "<h2>static kalit so'zı</h2>\n<p><b><code>static</code></b> metod klassning <b>o'zıga</b> beriladı (obyektga emas) — bu <code>User.staticMethod = function(){}</code> bilan bir xil. Chaqirilganda <b><code>this</code> — klass konstruktorı</b>. Statik metodlar butun klassga tegishlı funksiyalar uchun, alohida obyektga emas. <b>Alohida obyektda statik metod yo'q</b> (<code>article.remove(...)</code> → xato).</p>\n<pre><span class=\"k\">class</span> User {\n  <span class=\"k\">static</span> staticMethod() { <span class=\"k\">return</span> <span class=\"k\">this</span> === User; }\n}\n<span class=\"t\">console</span>.log(User.staticMethod());   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">new</span> User().staticMethod);   <span class=\"c\">// undefined (obyektda yo'q)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nundefined</pre></details>\n<h2>Misol: solishtirιsh va «fabrika»</h2>\n<p>Tabiiy qo'llanιsh: obyektlarnı <b>solishtirιsh</b> (<code>Article.compare</code>) va <b>«fabrika» metodı</b> (<code>Article.createTodays()</code> — ichkarida <code>new this(...)</code>, <code>this</code> klass). Bular alohida maqolaning emas, butun klassning metodı.</p>\n<pre><span class=\"k\">class</span> Article {\n  constructor(title, date) { <span class=\"k\">this</span>.title = title; <span class=\"k\">this</span>.date = date; }\n  <span class=\"k\">static</span> compare(a, b) { <span class=\"k\">return</span> a.date - b.date; }\n  <span class=\"k\">static</span> createTodays() { <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"k\">this</span>(<span class=\"s\">\"Bugungi dayjest\"</span>, <span class=\"k\">new</span> <span class=\"t\">Date</span>()); }\n}\n<span class=\"k\">let</span> arr = [\n  <span class=\"k\">new</span> Article(<span class=\"s\">\"HTML\"</span>, <span class=\"k\">new</span> <span class=\"t\">Date</span>(2019, 1, 1)),\n  <span class=\"k\">new</span> Article(<span class=\"s\">\"CSS\"</span>, <span class=\"k\">new</span> <span class=\"t\">Date</span>(2019, 0, 1)),\n];\narr.sort(Article.compare);\n<span class=\"t\">console</span>.log(arr[0].title);                          <span class=\"c\">// CSS</span>\n<span class=\"t\">console</span>.log(Article.createTodays().title);          <span class=\"c\">// Bugungi dayjest</span>\n<span class=\"t\">console</span>.log(Article.createTodays() <span class=\"k\">instanceof</span> Article);   <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">CSS\nBugungi dayjest\ntrue</pre></details>\n<h2>Statik xususiyatlar</h2>\n<p><b><code>static property = ...</code></b> — klassning o'zıda saqlanadιgan xususiyat (<code>Article.publisher = ...</code> bilan bir xil). Masalan soddalashtirilgan «baza» ni <code>static _db = new Map()</code> da saqlab, <code>save</code>/<code>find</code>/<code>remove</code> statik metodlar bilan ishlatιsh.</p>\n<pre><span class=\"k\">class</span> Article {\n  <span class=\"k\">static</span> _db = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  constructor(id, title) { <span class=\"k\">this</span>.id = id; <span class=\"k\">this</span>.title = title; }\n  <span class=\"k\">static</span> save(a) { Article._db.<span class=\"k\">set</span>(a.id, a); }\n  <span class=\"k\">static</span> find(id) { <span class=\"k\">return</span> Article._db.<span class=\"k\">get</span>(id); }\n  <span class=\"k\">static</span> remove({ id }) { <span class=\"k\">return</span> Article._db.<span class=\"k\">delete</span>(id); }\n}\nArticle.save(<span class=\"k\">new</span> Article(1, <span class=\"s\">\"Klasslar\"</span>));\n<span class=\"t\">console</span>.log(Article.find(1).title);   <span class=\"c\">// Klasslar</span>\nArticle.remove({ id: 1 });\n<span class=\"t\">console</span>.log(Article.find(1));         <span class=\"c\">// undefined</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Klasslar\nundefined</pre></details>\n<h2>Statik meros — ikkı zanjir</h2>\n<p>Statik xususiyat va metodlar <b>meros bo'ladi</b>. <code>class Rabbit extends Animal</code> <b>ikkı</b> prototip havolası yaratadı: (1) <b><code>Rabbit.__proto__ === Animal</code></b> (statik uchun), (2) <b><code>Rabbit.prototype.__proto__ === Animal.prototype</code></b> (oddiy metodlar uchun).</p>\n<pre><span class=\"k\">class</span> Animal {\n  <span class=\"k\">static</span> compare(a, b) { <span class=\"k\">return</span> a.speed - b.speed; }\n  constructor(name, speed) { <span class=\"k\">this</span>.name = name; <span class=\"k\">this</span>.speed = speed; }\n}\n<span class=\"k\">class</span> Rabbit <span class=\"k\">extends</span> Animal {}\n\n<span class=\"t\">console</span>.log(Rabbit.__proto__ === Animal);                       <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(Rabbit.prototype.__proto__ === Animal.prototype);   <span class=\"c\">// true</span>\n\n<span class=\"k\">let</span> rr = [<span class=\"k\">new</span> Rabbit(<span class=\"s\">\"Oq\"</span>, 10), <span class=\"k\">new</span> Rabbit(<span class=\"s\">\"Qora\"</span>, 5)];\nrr.sort(Rabbit.compare);   <span class=\"c\">// meros statik metod</span>\n<span class=\"t\">console</span>.log(rr[0].name);   <span class=\"c\">// Qora</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nQora</pre></details>\n<h2>Meros statik metodda this</h2>\n<p>Meros olingan statik metodda <b><code>this</code> — chaqiruvchι klass</b> (<code>Rabbit</code>), shuning uchun <code>new this()</code> <b>Rabbit</b> obyektı yaratadı. Statik xususiyatga <b>yozιsh</b> esa voris klassning <b>o'z</b> xususiyatını yaratadı — ota o'zgarmaydi.</p>\n<pre><span class=\"k\">class</span> Animal {\n  <span class=\"k\">static</span> planet = <span class=\"s\">\"Yer\"</span>;\n  <span class=\"k\">static</span> create(name) { <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"k\">this</span>(name); }   <span class=\"c\">// this - chaqiruvchi klass</span>\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n}\n<span class=\"k\">class</span> Rabbit <span class=\"k\">extends</span> Animal {}\n\n<span class=\"t\">console</span>.log(Rabbit.create(<span class=\"s\">\"Oq\"</span>) <span class=\"k\">instanceof</span> Rabbit);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(Rabbit.planet);     <span class=\"c\">// Yer (meros)</span>\nRabbit.planet = <span class=\"s\">\"Mars\"</span>;         <span class=\"c\">// Rabbit ning O'Z xususiyati</span>\n<span class=\"t\">console</span>.log(Animal.planet);     <span class=\"c\">// Yer (o'zgarmadi)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nYer\nYer</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>static</code></b> metod klassning o'zıga tegishlı — solishtirιsh, fabrika (<code>new this()</code>), baza bilan ishlash; <code>this</code> — klass.</li><li>Statik metod <b>alohida obyektda yo'q</b> (<code>obj.staticMethod</code> → undefined).</li><li><b><code>static property</code></b> — klass darajasıdagι ma'lumot (<code>Class.prop = ...</code>).</li><li>Statik a'zolar <b>meros bo'ladi</b>: <code>extends</code> <b>ikkı</b> havola yaratadı — <code>B.__proto__=A</code> va <code>B.prototype.__proto__=A.prototype</code>.</li><li>Meros statik metodda <b><code>this</code> — chaqiruvchι klass</b>; statik xususiyatga yozιsh voris uchun o'z nusxa yaratadı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Klassning o'zıga metod beradıgan kalit?"
+  },
+  {
+   "q": "<code>User.staticMethod()</code> da <code>this</code>?"
+  },
+  {
+   "q": "Obyektlarnı solishtirιsh uchun qanday metod qulay?"
+  },
+  {
+   "q": "<code>extends</code> statik uchun nimani o'rnatadı?"
+  },
+  {
+   "q": "Meros statik metodda <code>this</code>?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>static</code> metod kimga tegishlı?",
+   "options": [
+    "Prototipga",
+    "Global",
+    "Klassning o'zıga",
+    "Obyektga"
+   ]
+  },
+  {
+   "q": "<code>User.staticMethod()</code> da <code>this</code>?",
+   "options": [
+    "undefined",
+    "Obyekt",
+    "User (klass)",
+    "window"
+   ]
+  },
+  {
+   "q": "Obyektda statik metod?",
+   "options": [
+    "Yo'q (undefined)",
+    "null",
+    "Bor",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>static property</code>?",
+   "options": [
+    "Prototip",
+    "Global",
+    "Klass darajasıdagι ma'lumot",
+    "Obyekt xususiyatı"
+   ]
+  },
+  {
+   "q": "<code>Rabbit.__proto__</code> (extends Animal)?",
+   "options": [
+    "null",
+    "Animal",
+    "Object",
+    "Animal.prototype"
+   ]
+  },
+  {
+   "q": "Statik a'zolar meros bo'ladımı?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Ba'zan",
+    "Faqat metod"
+   ]
+  },
+  {
+   "q": "Fabrika metodıda <code>new this()</code>?",
+   "options": [
+    "Xato",
+    "null",
+    "Animal doim",
+    "Chaqiruvchι klass obyektı"
+   ]
+  },
+  {
+   "q": "<code>Rabbit.planet=\"Mars\"</code> Animal nı?",
+   "options": [
+    "Xato",
+    "O'chiradı",
+    "O'zgartiradı",
+    "O'zgartirmaydi"
+   ]
+  }
+ ]
+}
