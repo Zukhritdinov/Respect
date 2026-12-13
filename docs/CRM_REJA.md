@@ -37,7 +37,8 @@ Bir odamda bir nechta rol bo'lishi mumkin (masalan, direktor ham dars beradi) �
 | Imkoniyat | Direktor | Menejer | O'qituvchi | Ota-ona | O'quvchi |
 |---|---|---|---|---|---|
 | Arizalar | ✔ | ✔ | — | — | — |
-| O'quvchi qo'shish, guruhga yozish | ✔ | ✔ | — | — | — |
+| O'quvchi qo'shish, guruhga yozish, arxivlash | ✔ | ✔ | — | — | — |
+| O'qituvchi qo'shish (teacher roli berish/olish) | ✔ | ✔ | — | — | — |
 | Guruhlar, jadval | ✔ | ✔ | o'z guruhlari (ko'rish) | — | o'z guruhi |
 | Davomat, baho | ✔ | ko'rish | o'z guruhlari | farzandiniki | o'ziniki |
 | To'lov qabul qilish | ✔ | ✔ | — | — | — |

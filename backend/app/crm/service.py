@@ -29,3 +29,21 @@ async def set_roles(session, user: User, new_roles: set[str], actor: User, reque
     record(session, actor.id, "roles.update", "user", user.id,
            {"oldin": sorted(old), "keyin": sorted(new_roles)}, request)
     return new_roles
+
+
+async def grant_teacher(session, user: User, actor: User, request: Request | None = None) -> set[str]:
+    """Foydalanuvchiga faqat o'qituvchi rolini qo'shadi (boshqa rollari saqlanadi).
+
+    Menejer ham chaqira oladi — set_roles'dan farqli, bu admin/menejer rolini bera olmaydi."""
+    old = await roles_of(session, user)
+    if "teacher" in old:
+        return old
+    return await set_roles(session, user, old | {"teacher"}, actor, request)
+
+
+async def revoke_teacher(session, user: User, actor: User, request: Request | None = None) -> set[str]:
+    """Foydalanuvchidan faqat o'qituvchi rolini olib tashlaydi (boshqa rollari saqlanadi)."""
+    old = await roles_of(session, user)
+    if "teacher" not in old:
+        return old
+    return await set_roles(session, user, old - {"teacher"}, actor, request)

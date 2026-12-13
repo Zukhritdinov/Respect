@@ -106,10 +106,31 @@ export default function CrmStudentDetail() {
     <label htmlFor={`sd-${k}`}>{label}<input id={`sd-${k}`} type={type} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></label>
   );
 
+  // Arxivlash/tiklash — boshqa maydonlarni o'zgartirmaslik uchun joriy ma'lumotni to'liq yuboramiz.
+  async function toggleArchive() {
+    const arch = s!.status !== "archived";
+    if (arch && !window.confirm(`${s!.full_name}ni arxivga o'tkazamizmi? Ro'yxatdan yo'qoladi, lekin tarixi saqlanadi.`)) return;
+    setMsg(null);
+    try {
+      await send(`/crm/students/${id}`, "PATCH", {
+        full_name: s!.full_name, phone: s!.phone, birth_date: s!.birth_date, parent_name: s!.parent_name,
+        parent_phone: s!.parent_phone, note: s!.note, user_id: s!.account?.id ?? null, status: arch ? "archived" : "active",
+      });
+      setMsg({ ok: true, t: arch ? "Arxivlandi" : "Tiklandi" });
+      qc.invalidateQueries({ queryKey: ["crm-student", id] }); qc.invalidateQueries({ queryKey: ["crm-students"] });
+    } catch (err) { setMsg({ ok: false, t: (err as Error).message }); }
+  }
+
   return (
     <>
       <p className="crm-eyebrow"><Link to="/crm/oquvchilar">O'quvchilar</Link></p>
-      <div className="crm-head"><h1>{s.full_name}</h1>{s.status === "archived" && <span className="pill soon">Arxiv</span>}</div>
+      <div className="crm-head">
+        <h1>{s.full_name}</h1>
+        <span className="row-btns">
+          {s.status === "archived" && <span className="pill soon">Arxiv</span>}
+          {canManage && <button className="btn ghost small" onClick={toggleArchive}>{s.status === "archived" ? "Tiklash" : "Arxivlash"}</button>}
+        </span>
+      </div>
       <div className="crm-two">
         <form className="crm-form" onSubmit={(e) => { e.preventDefault(); save(s.account?.id ?? null); }}>
           <h3>Ma'lumotlar</h3>

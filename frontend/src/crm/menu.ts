@@ -9,6 +9,7 @@ export const MENU: MenuItem[] = [
   { to: "/crm", label: "Bosh panel", perm: "crm.view", phase: 0, group: "Umumiy" },
   { to: "/crm/arizalar", label: "Arizalar", perm: "leads.manage", phase: 4, group: "O'quv jarayoni" },
   { to: "/crm/oquvchilar", label: "O'quvchilar", perm: "students.manage", phase: 1, group: "O'quv jarayoni" },
+  { to: "/crm/oqituvchilar", label: "O'qituvchilar", perm: "teachers.manage", phase: 1, group: "O'quv jarayoni" },
   { to: "/crm/kurslar", label: "Kurslar va xonalar", perm: "groups.manage", phase: 1, group: "O'quv jarayoni" },
   { to: "/crm/guruhlar", label: "Guruhlar", perm: "groups.view", phase: 1, group: "O'quv jarayoni" },
   { to: "/crm/davomat", label: "Davomat", perm: "attendance.view", phase: 2, group: "O'quv jarayoni" },

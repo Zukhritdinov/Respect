@@ -27,6 +27,7 @@ PERMS: dict[str, frozenset[str]] = {
     "crm.view": frozenset({"admin", "manager", "teacher"}),
     "leads.manage": frozenset({"admin", "manager"}),
     "students.manage": frozenset({"admin", "manager"}),
+    "teachers.manage": frozenset({"admin", "manager"}),
     "groups.view": frozenset({"admin", "manager", "teacher"}),
     "groups.manage": frozenset({"admin", "manager"}),
     "attendance.view": frozenset({"admin", "manager", "teacher"}),

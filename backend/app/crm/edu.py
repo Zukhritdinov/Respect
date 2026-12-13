@@ -17,6 +17,7 @@ from sqlmodel import col, select
 from app.crm.audit import record
 from app.crm.models import Branch, Course, Enrollment, Group, Room, StudentProfile, UserRole
 from app.crm.perms import Actor, require
+from app.crm.service import grant_teacher, revoke_teacher
 from app.db import SessionDep
 from app.deps import CurrentUser
 from app.models import User
@@ -26,6 +27,7 @@ router = APIRouter(prefix="/api/crm", tags=["CRM: o'quv jarayoni"])
 GroupsView = Annotated[Actor, Depends(require("groups.view"))]
 GroupsManage = Annotated[Actor, Depends(require("groups.manage"))]
 StudentsManage = Annotated[Actor, Depends(require("students.manage"))]
+TeachersManage = Annotated[Actor, Depends(require("teachers.manage"))]
 TIME = r"^([01]\d|2[0-3]):[0-5]\d$"
 PHONE = r"^\+?[0-9 ()-]{7,20}$"
 STATUSES = ("planned", "active", "finished", "cancelled")
@@ -159,6 +161,45 @@ async def teachers(session: SessionDep, _: GroupsView):
     rows = (await session.exec(
         select(User).join(UserRole, col(UserRole.user_id) == User.id).where(UserRole.role == "teacher", User.is_active).order_by(User.username))).all()
     return [{"id": u.id, "username": u.username} for u in rows]
+
+
+@router.get("/teacher-candidates")
+async def teacher_candidates(session: SessionDep, _: TeachersManage, q: str = Query(min_length=2, max_length=60)):
+    """Hali o'qituvchi bo'lmagan, saytda ro'yxatdan o'tgan akkauntlar (o'qituvchi qilib tayinlash uchun)."""
+    like = f"%{q.lower()}%"
+    already = select(UserRole.user_id).where(UserRole.role == "teacher")
+    rows = (await session.exec(select(User).where(func.lower(User.username).like(like) | func.lower(User.email).like(like))
+                               .where(col(User.id).not_in(already), User.is_active).order_by(User.username).limit(10))).all()
+    return [{"id": u.id, "username": u.username, "email": u.email} for u in rows]
+
+
+class TeacherIn(BaseModel):
+    user_id: int
+
+
+@router.post("/teachers", status_code=201)
+async def add_teacher(data: TeacherIn, request: Request, session: SessionDep, actor: TeachersManage):
+    """Menejer/direktor sayt akkauntiga o'qituvchi rolini beradi (boshqa rollari saqlanadi)."""
+    u = await session.get(User, data.user_id)
+    if not u or not u.is_active:
+        raise HTTPException(status_code=404, detail="Foydalanuvchi topilmadi")
+    await grant_teacher(session, u, actor.user, request)
+    await session.commit()
+    return {"id": u.id, "username": u.username}
+
+
+@router.delete("/teachers/{user_id}")
+async def remove_teacher(user_id: int, request: Request, session: SessionDep, actor: TeachersManage):
+    """O'qituvchi rolini olib tashlaydi. Faol/rejadagi guruhga biriktirilgan bo'lsa — rad etiladi."""
+    u = await session.get(User, user_id)
+    if not u:
+        raise HTTPException(status_code=404, detail="Foydalanuvchi topilmadi")
+    busy = (await session.exec(select(Group).where(Group.teacher_id == user_id, col(Group.status).in_(("planned", "active"))))).first()
+    if busy:
+        raise HTTPException(status_code=409, detail=f"O'qituvchi «{busy.name}» guruhiga biriktirilgan. Avval guruhga boshqa o'qituvchi tayinlang.")
+    await revoke_teacher(session, u, actor.user, request)
+    await session.commit()
+    return {"ok": True}
 
 
 # ---------------------------------------------------------------- guruhlar

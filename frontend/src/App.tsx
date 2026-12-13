@@ -18,6 +18,7 @@ const CrmCourses = lazy(() => import("./crm/CrmCourses"));
 const CrmGroups = lazy(() => import("./crm/CrmGroups"));
 const CrmGroupDetail = lazy(() => import("./crm/CrmGroupDetail"));
 const CrmStudents = lazy(() => import("./crm/CrmStudents"));
+const CrmTeachers = lazy(() => import("./crm/CrmTeachers"));
 const CrmStudentDetail = lazy(() => import("./crm/CrmStudentDetail"));
 const CrmAttendance = lazy(() => import("./crm/CrmAttendance"));
 const CrmJournal = lazy(() => import("./crm/CrmJournal"));
@@ -73,6 +74,7 @@ export default function App() {
             <Route path="arizalar/:id" element={<CrmLeadDetail />} />
             <Route path="oquvchilar" element={<CrmStudents />} />
             <Route path="oquvchilar/:id" element={<CrmStudentDetail />} />
+            <Route path="oqituvchilar" element={<CrmTeachers />} />
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="*" element={<NotFound />} />

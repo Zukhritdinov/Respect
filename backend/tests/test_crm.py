@@ -9,6 +9,7 @@ def test_huquqlar_matritsasi_rejaga_mos():
     kutilgan = {
         "leads.manage": {"admin", "manager"},
         "students.manage": {"admin", "manager"},
+        "teachers.manage": {"admin", "manager"},
         "attendance.mark": {"admin", "teacher"},
         "payments.accept": {"admin", "manager"},
         "payments.storno": {"admin"},
@@ -75,3 +76,31 @@ async def test_admin_paneli_rollar_bilan_sinxron(client):
     assert u["roles"] == ["teacher"] and u["is_active"] is False
     actions = [x["action"] for x in (await client.get("/api/crm/audit", headers=h)).json()["items"]]
     assert actions == ["user.block", "roles.update", "roles.update", "roles.update"]
+
+
+async def test_menejer_oqituvchi_qoshadi_oquvchini_arxivlaydi(client):
+    d, h = await register(client)  # ali — direktor
+    await make_admin(client, d["user"]["id"])
+    dm, hm = await register(client, "mira", "mira@example.com")  # menejer
+    await client.put(f"/api/crm/users/{dm['user']['id']}/roles", headers=h, json={"roles": ["manager"]})
+    dt, ht = await register(client, "tim", "tim@example.com")  # bo'lajak o'qituvchi
+    tid = dt["user"]["id"]
+
+    # oddiy foydalanuvchi o'qituvchi qo'sha olmaydi
+    assert (await client.post("/api/crm/teachers", headers=ht, json={"user_id": tid})).status_code == 403
+    # menejer o'qituvchi qo'shadi — faqat teacher roli qo'shiladi, boshqa rollari saqlanadi
+    assert (await client.post("/api/crm/teachers", headers=hm, json={"user_id": tid})).status_code == 201
+    assert set((await client.get("/api/crm/me", headers=ht)).json()["roles"]) == {"student", "teacher"}
+    assert "tim" in [u["username"] for u in (await client.get("/api/crm/users?role=teacher", headers=h)).json()["items"]]
+    # menejer baribir admin/menejer rol bera olmaydi (to'liq rollar endpointi yopiq)
+    assert (await client.put(f"/api/crm/users/{tid}/roles", headers=hm, json={"roles": ["admin"]})).status_code == 403
+    # menejer o'qituvchi rolini olib tashlaydi
+    assert (await client.delete(f"/api/crm/teachers/{tid}", headers=hm)).status_code == 200
+    assert "teacher" not in (await client.get("/api/crm/me", headers=ht)).json()["roles"]
+
+    # menejer o'quvchi qo'shadi va arxivlaydi (o'chirish = arxivlash)
+    sid = (await client.post("/api/crm/students", headers=hm, json={"full_name": "Olim Olimov"})).json()["id"]
+    assert (await client.patch(f"/api/crm/students/{sid}", headers=hm,
+                               json={"full_name": "Olim Olimov", "status": "archived"})).status_code == 200
+    assert sid not in [s["id"] for s in (await client.get("/api/crm/students", headers=hm)).json()["items"]]
+    assert sid in [s["id"] for s in (await client.get("/api/crm/students?status=archived", headers=hm)).json()["items"]]
