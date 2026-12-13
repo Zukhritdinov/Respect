@@ -1,0 +1,65 @@
+{
+ "id": "5.1",
+ "topic": 5,
+ "title": "Image olish, ko'rish va teglash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>pull</code>, <code>images</code>, <code>tag</code>, <code>rmi</code> va <code>search</code> bilan image'larni boshqarishni o'rganish.</p>\n<div class=\"theory\"><p>Konteynerlar image'dan tug'iladi. Endi image'larning o'zini — olish, ko'rish, teglash va o'chirishni — batafsil ko'ramiz.</p>\n<h2>Image olish: pull</h2>\n<p>Image'ni oldindan yuklab olish (konteyner ishga tushirmasdan):</p>\n<pre>docker pull postgres:16</pre>\n<p><code>run</code> ham kerak bo'lsa avtomatik <code>pull</code> qiladi, lekin <code>pull</code> bilan oldindan olib qo'yish mumkin (masalan, internet bor paytda).</p>\n<h2>Image'larni ko'rish: images</h2>\n<pre>docker images</pre>\n<p>Ustunlar: REPOSITORY (nomi), TAG (versiya), IMAGE ID, CREATED (qachon yaratilgan), SIZE (hajmi).</p>\n<h2>Teg qo'yish: tag</h2>\n<p>Bitta image'ga yangi nom/versiya berish:</p>\n<pre>docker tag postgres:16 mening-baza:v1</pre>\n<p>Bu <code>postgres:16</code> ni nusxalamaydi — shunchaki unga yana bir nom (<code>mening-baza:v1</code>) beradi. Bu ayniqsa o'z image'ingizni Docker Hub'ga yuklashdan oldin to'g'ri nom berishda kerak (keyingi dars).</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">latest — bu \"eng yangi\" degani emas</div><p><code>latest</code> shunchaki standart teg nomi; u avtomatik ravishda eng yangi versiyani anglatmaydi. Productionda aniq versiyani (<code>postgres:16</code>) yozish afzal — <code>latest</code> kutilmaganda o'zgarib, loyihangizni buzishi mumkin.</p></div>\n<h2>Qidirish: search</h2>\n<p>Docker Hub'dan image qidirish (terminaldan):</p>\n<pre>docker search nginx</pre>\n<p>Natijada image nomlari, tavsifi va yulduzlar (mashhurlik) soni ko'rinadi. Rasmiy image'larni tanlash xavfsizroq.</p>\n<h2>O'chirish: rmi</h2>\n<p>Kerak bo'lmagan image'ni o'chirish:</p>\n<pre>docker rmi mening-baza:v1</pre>\n<p>Agar shu image'dan konteyner mavjud bo'lsa, Docker o'chirishni rad etadi — avval konteynerni o'chiring. Image ID bilan ham o'chirish mumkin: <code>docker rmi a1b2c3</code>.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Image joy egallaydi</div><p>Image'lar diskda ancha joy egallaydi (ba'zan yuzlab MB yoki GB). Vaqti-vaqti bilan keraksizlarini tozalash kerak — buni 12-darsda <code>prune</code> bilan ko'ramiz.</p></div>\n<p>Keyingi darsda o'z image'ingizni qurib, Docker Hub'ga yuklashni o'rganamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>docker pull postgres:16</code> nima qiladi?</p>",
+   "options": [
+    "postgres:16 image'ini oldindan yuklab oladi (konteyner ishga tushirmasdan)",
+    "Konteyner yaratadi",
+    "Image'ni o'chiradi",
+    "Portni ochadi"
+   ]
+  },
+  {
+   "q": "<p><code>docker tag postgres:16 mening-baza:v1</code> nima qiladi?</p>",
+   "options": [
+    "Image'ga yana bir nom beradi (nusxalamaydi)",
+    "Image'ni o'chiradi",
+    "Yangi image quradi",
+    "Konteyner ishga tushiradi"
+   ]
+  },
+  {
+   "q": "<p><code>latest</code> tegi haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "U standart teg nomi; avtomatik \"eng yangi\" degani emas",
+    "Faqat Linuxda ishlaydi",
+    "Doim eng yangi versiyani kafolatlaydi",
+    "Image'ni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p><code>docker rmi</code> qachon image'ni o'chira olmaydi?</p>",
+   "options": [
+    "Image kichik bo'lsa",
+    "Hech qachon",
+    "Internet yo'q bo'lsa",
+    "Shu image'dan konteyner mavjud bo'lsa — avval konteynerni o'chirish kerak"
+   ]
+  },
+  {
+   "q": "<p><code>docker search</code> nima qiladi?</p>",
+   "options": [
+    "Docker Hub'dan image qidiradi (nomi, tavsifi, yulduzlar)",
+    "Portni qidiradi",
+    "Konteyner ichidan fayl qidiradi",
+    "Loglarni qidiradi"
+   ]
+  },
+  {
+   "q": "<p><code>docker images</code> dagi SIZE ustuni nimani ko'rsatadi?</p>",
+   "options": [
+    "Image diskda egallagan hajmni",
+    "Port raqamini",
+    "Konteyner sonini",
+    "Yulduzlar sonini"
+   ]
+  }
+ ],
+ "source": "10-pull-images-tag"
+}

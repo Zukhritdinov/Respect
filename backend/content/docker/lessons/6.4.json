@@ -1,0 +1,65 @@
+{
+ "id": "6.4",
+ "topic": 6,
+ "title": "Qatlam keshi va .dockerignore",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Qatlam keshi qanday ishlashini, instruksiyalar tartibini va <code>.dockerignore</code> bilan image'ni tez va kichik qilishni bilish.</p>\n<div class=\"theory\"><p>Dockerfile'ni yozishni bildik. Endi image'ni <strong>tez quriladigan va kichik</strong> qilishning ikki muhim usulini ko'ramiz: qatlam keshi va <code>.dockerignore</code>.</p>\n<h2>Qatlam keshi (layer cache)</h2>\n<p>Har bir Dockerfile instruksiyasi (FROM, COPY, RUN...) alohida <strong>qatlam</strong> hosil qiladi. Docker qurishda har bir qatlamni <strong>keshlaydi</strong>. Keyingi qurishda, agar qatlam va undan oldingilari o'zgarmagan bo'lsa — Docker uni qayta qurmaydi, keshdan oladi.</p>\n<p>Muhim qoida: <strong>bir qatlam o'zgarsa, undan keyingi barcha qatlamlar qayta quriladi.</strong></p>\n<h2>Tartib muhim</h2>\n<p>Shuning uchun <strong>kam o'zgaradigan narsalarni yuqoriga, tez-tez o'zgaradiganlarni pastga</strong> yozish kerak. Yomon tartib:</p>\n<pre>FROM python:3.12-slim\nWORKDIR /app\nCOPY . .                      # kod — tez-tez o'zgaradi\nRUN pip install -r requirements.txt</pre>\n<p>Bu yerda kodning har o'zgarishi <code>COPY . .</code> qatlamini buzadi va <code>pip install</code> <strong>har safar</strong> qaytadan ishlaydi — sekin.</p>\n<p>To'g'ri tartib:</p>\n<pre>FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .        # kam o'zgaradi\nRUN pip install -r requirements.txt   # keshlanadi\nCOPY . .                       # kod — eng oxirida</pre>\n<p>Endi faqat kod o'zgarsa, <code>pip install</code> <strong>keshdan</strong> olinadi — qurish bir necha soniyada tugaydi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Shuning uchun requirements alohida</div><p>13-darsda <code>COPY requirements.txt</code> ni <code>COPY . .</code> dan oldin yozganimizning sababi shu: kutubxonalar kamroq o'zgaradi, kod ko'proq. Ularni alohida qatlamga ajratsak, kesh ishlaydi.</p></div>\n<h2>.dockerignore</h2>\n<p><code>COPY . .</code> joriy papkadagi <strong>hamma narsani</strong> nusxalaydi — jumladan keraksiz va og'ir narsalarni ham (<code>.git</code>, <code>node_modules</code>, <code>__pycache__</code>, <code>.env</code>). Bu image'ni kattalashtiradi va maxfiy fayllarni (<code>.env</code>) image'ga tiqib qo'yishi mumkin.</p>\n<p><code>.dockerignore</code> fayli (Dockerfile yonida) nimani nusxalaMASlikni belgilaydi:</p>\n<pre>.git\n__pycache__\n*.pyc\n.env\nnode_modules\nvenv</pre>\n<p>Bu <code>.gitignore</code>ga o'xshaydi, lekin Docker uchun.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">.env ni albatta qo'shing</div><p>Maxfiy ma'lumot (<code>.env</code>, parollar) image'ga tushib qolmasligi uchun ularni <code>.dockerignore</code>ga yozing. Aks holda image'ni Docker Hub'ga yuklaganda maxfiy ma'lumot ham tarqalib ketadi.</p></div>\n<h2>Yengil asos image</h2>\n<p>Image kichik bo'lishi uchun <strong>yengil asos</strong> tanlang: <code>python:3.12-slim</code> (to'liq <code>python:3.12</code>dan ancha kichik) yoki <code>alpine</code> asosidagilar. Kichik image tez yuklanadi va kam joy egallaydi.</p>\n<p>Shu bilan Dockerfile mavzusini yakunladik. Keyingi mavzuda <strong>Volumes</strong> — ma'lumotni saqlashni boshlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Qatlam keshining asosiy qoidasi nima?</p>",
+   "options": [
+    "Kesh umuman ishlamaydi",
+    "Hamma qatlam har safar qayta quriladi",
+    "Faqat oxirgi qatlam quriladi",
+    "Bir qatlam o'zgarsa, undan keyingi barcha qatlamlar qayta quriladi"
+   ]
+  },
+  {
+   "q": "<p>Dockerfile'da nimani yuqoriga yozish kerak?</p>",
+   "options": [
+    "Faqat CMD ni",
+    "Kam o'zgaradigan narsalarni (keshdan foydalanish uchun)",
+    "Tartib ahamiyatsiz",
+    "Tez-tez o'zgaradigan kodni"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>COPY requirements.txt</code> + <code>RUN pip install</code> koddan oldin yoziladi?</p>",
+   "options": [
+    "Internet uchun",
+    "Xavfsizlik uchun",
+    "Faqat kod o'zgarganda pip install keshdan olinib, qurish tezlashadi",
+    "Shart emas"
+   ]
+  },
+  {
+   "q": "<p><code>.dockerignore</code> nima qiladi?</p>",
+   "options": [
+    "<code>COPY</code> paytida nusxalanmaydigan fayllarni belgilaydi (.git, .env, node_modules)",
+    "Portni ochadi",
+    "Konteynerni o'chiradi",
+    "Image yuklaydi"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>.env</code> ni <code>.dockerignore</code>ga qo'shish kerak?</p>",
+   "options": [
+    "Port ochilishi uchun",
+    "Maxfiy ma'lumot image'ga tushib, Hub orqali tarqalmasligi uchun",
+    "Kod chiroyli bo'lishi uchun",
+    "Image tezroq ishlashi uchun"
+   ]
+  },
+  {
+   "q": "<p>Image'ni kichik qilish uchun qanday asos tanlanadi?</p>",
+   "options": [
+    "latest tegi",
+    "Yengil asos (python:3.12-slim yoki alpine)",
+    "Hech qanaqa",
+    "Eng katta image"
+   ]
+  }
+ ],
+ "source": "16-kesh-dockerignore"
+}

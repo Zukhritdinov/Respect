@@ -1,0 +1,65 @@
+{
+ "id": "9.3",
+ "topic": 9,
+ "title": "Birinchi Compose loyiha",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Web-ilova va ma'lumotlar bazasini bitta docker-compose.yml bilan to'liq ishga tushirish.</p>\n<div class=\"theory\"><p>Nazariyani ko'rdik — endi haqiqiy, ishlaydigan loyihani to'liq yig'amiz: <strong>Python web-ilova + PostgreSQL</strong>, bitta fayl va bitta buyruq bilan.</p>\n<h2>Loyiha tuzilmasi</h2>\n<pre>loyiha/\n├── app/\n│   ├── main.py\n│   └── requirements.txt\n├── Dockerfile\n└── docker-compose.yml</pre>\n<h2>Dockerfile (web-ilova uchun)</h2>\n<pre>FROM python:3.12-slim\nWORKDIR /app\nCOPY app/requirements.txt .\nRUN pip install -r requirements.txt\nCOPY app/ .\nCMD [\"python\", \"main.py\"]</pre>\n<h2>docker-compose.yml</h2>\n<pre>services:\n  web:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DB_HOST: database\n      DB_NAME: db\n      DB_USER: user\n      DB_PASS: pass\n    depends_on:\n      - database\n\n  database:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_DB: db\n      POSTGRES_USER: user\n      POSTGRES_PASSWORD: pass\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:</pre>\n<h2>Ishga tushirish</h2>\n<p>Loyiha papkasida:</p>\n<pre>docker compose up --build</pre>\n<p>Docker quyidagilarni qiladi:</p>\n<ol><li><code>web</code> uchun image'ni Dockerfile'dan quradi;</li><li><code>postgres:16-alpine</code> image'ini yuklaydi;</li><li>ikkisini <strong>bitta tarmoqqa</strong> qo'yadi;</li><li><code>database</code> so'ng <code>web</code> ni ishga tushiradi;</li><li><code>db-data</code> volume'ni yaratadi.</li></ol>\n<p>Brauzerda <code>http://localhost:8000</code> — ilova ishlaydi va <code>database</code> nomi orqali bazaga ulanadi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">E'tibor: DB_HOST — xizmat nomi</div><p><code>web</code> ning <code>DB_HOST: database</code> sozlamasida <code>database</code> — bu compose'dagi <strong>baza xizmatining nomi</strong>. Compose uni to'g'ri IP'ga aylantiradi. Agar xizmat nomini <code>postgres_db</code> deb qo'ysangiz, <code>DB_HOST</code> ham <code>postgres_db</code> bo'lishi kerak.</p></div>\n<h2>Kundalik ish</h2>\n<pre>docker compose up -d        # fonda ishga tushirish\ndocker compose logs -f web  # web loglarini kuzatish\ndocker compose exec database psql -U user -d db   # bazaga kirish\ndocker compose down         # to'xtatish (ma'lumot saqlanadi)</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Faqat baza Volume bilan</div><p>Diqqat qiling: <code>database</code> xizmatida <code>db-data</code> volume bor, <code>web</code>da yo'q. Chunki <strong>baza ma'lumotni saqlaydi</strong>, web-ilova esa holatsiz (stateless) — uni istalgan paytda qayta ko'tarish mumkin. Ma'lumot saqlaydigan xizmatga Volume bering, qolganlariga shart emas.</p></div>\n<p>Keyingi mavzuda real, ko'proq xizmatli loyihani (web + baza + pgAdmin + Redis + Celery) yig'amiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>build: .</code> web xizmatida nima qiladi?</p>",
+   "options": [
+    "Volume yaratadi",
+    "Tayyor image yuklaydi",
+    "Shu papkadagi Dockerfile'dan web image'ini quradi",
+    "Portni ochadi"
+   ]
+  },
+  {
+   "q": "<p><code>DB_HOST: database</code> dagi <code>database</code> nima?</p>",
+   "options": [
+    "Fayl nomi",
+    "Parol",
+    "Compose'dagi baza xizmatining nomi (Compose uni IP'ga aylantiradi)",
+    "Tashqi internet manzili"
+   ]
+  },
+  {
+   "q": "<p><code>docker compose up --build</code> nega <code>--build</code> bilan?</p>",
+   "options": [
+    "Loglarni ko'rish uchun",
+    "Portni yopish uchun",
+    "Volume'ni o'chirish uchun",
+    "Avval image'ni qayta qurib, so'ng ishga tushirish uchun"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>database</code>da Volume bor, <code>web</code>da yo'q?</p>",
+   "options": [
+    "web'ga ruxsat yo'q",
+    "Baza ma'lumot saqlaydi; web stateless — qayta ko'tarilsa ham ma'lumoti yo'q",
+    "Tasodifan",
+    "Volume faqat bazada ishlaydi"
+   ]
+  },
+  {
+   "q": "<p><code>docker compose down</code> (bayroqsiz) ma'lumotga nima qiladi?</p>",
+   "options": [
+    "Saqlaydi — volume'lar o'chmaydi",
+    "Image'ni o'chiradi",
+    "Hech narsa ishlamaydi",
+    "Hamma ma'lumotni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p><code>docker compose exec database psql -U user -d db</code> nima qiladi?</p>",
+   "options": [
+    "Web'ni qayta quradi",
+    "Yangi baza yaratadi",
+    "database konteyneri ichida psql bilan bazaga kiradi",
+    "Volume o'chiradi"
+   ]
+  }
+ ],
+ "source": "23-birinchi-compose-loyiha"
+}

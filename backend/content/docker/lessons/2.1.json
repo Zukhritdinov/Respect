@@ -1,0 +1,65 @@
+{
+ "id": "2.1",
+ "topic": 2,
+ "title": "Docker'ni o'rnatish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Docker Desktop / Engine o'rnatish, uni ishga tushirish va versiyani tekshirishni bilish.</p>\n<div class=\"theory\"><p>Docker bilan ishlashni boshlash uchun avval uni kompyuterga o'rnatamiz. Qaysi operatsion tizimda bo'lsangiz ham, jarayon oson.</p>\n<h2>Docker Desktop va Docker Engine</h2>\n<p>Docker ikki ko'rinishda keladi:</p>\n<ul><li><strong>Docker Desktop</strong> — Windows va macOS uchun. Grafik interfeys, Docker Engine va <code>docker compose</code> — hammasi bitta o'rnatmada. Boshlash uchun eng qulayi.</li><li><strong>Docker Engine</strong> — Linux serverlar uchun. Faqat buyruq satri (CLI), grafik interfeys yo'q. Productionda ko'pincha shu ishlatiladi.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Windows uchun WSL2 kerak</div><p>Windowsda Docker Desktop <strong>WSL2</strong> (Windows Subsystem for Linux) ustida ishlaydi. O'rnatishda Docker Desktop uni avtomatik sozlashni taklif qiladi — rozi bo'lavering. WSL2 — bu Windows ichida yengil Linux muhiti.</p></div>\n<h2>O'rnatish</h2>\n<ol><li><a href=\"https://www.docker.com/\" target=\"_blank\" rel=\"noopener\">docker.com</a> saytiga kiring va o'z tizimingiz uchun <strong>Docker Desktop</strong>ni yuklab oling (Linuxda — Docker Engine hujjatidagi buyruqlar).</li><li>O'rnatuvchini ishga tushiring, ko'rsatmalarga amal qiling.</li><li>O'rnatgandan keyin <strong>Docker Desktop</strong>ni oching — u ishga tushishini (yashil \"running\" belgisini) kuting.</li></ol>\n<p>Docker ishlashi uchun uning fonidagi xizmati (<strong>Docker daemon</strong>) yonib turishi kerak. Desktop oynasi ochiq (yoki trey'da ishlab) turgani — daemon yoqilganini bildiradi.</p>\n<h2>Tekshirish</h2>\n<p>Terminal (Windowsda PowerShell yoki WSL) oching va versiyani tekshiring:</p>\n<pre>docker version</pre>\n<p>Agar Docker to'g'ri o'rnatilgan bo'lsa, u klient (Client) va server (Server/Engine) versiyalarini ko'rsatadi. Tizim haqida umumiy ma'lumot:</p>\n<pre>docker info</pre>\n<p>Bu buyruq nechta konteyner ishlab turgani, nechta image borligi va boshqa holatni ko'rsatadi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">\"Cannot connect to the Docker daemon\"</div><p>Agar shunday xato chiqsa — Docker daemon ishlamayapti. Docker Desktop'ni oching (yoki Linuxda <code>sudo systemctl start docker</code>) va u to'liq ishga tushishini kuting, so'ng buyruqni qayta yozing.</p></div>\n<h2>Yordam olish</h2>\n<p>Docker'ning barcha buyruqlarini ko'rish uchun:</p>\n<pre>docker --help</pre>\n<p>Bitta buyruq bo'yicha batafsil ma'lumot uchun shu buyruqqa <code>--help</code> qo'shing, masalan <code>docker run --help</code>.</p>\n<p>Keyingi darsda birinchi konteynerni haqiqatda ishga tushiramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Windows va macOS uchun Docker'ning qaysi ko'rinishi eng qulay?</p>",
+   "options": [
+    "Docker Engine (faqat CLI)",
+    "Docker Desktop",
+    "Docker Hub",
+    "Docker Compose"
+   ]
+  },
+  {
+   "q": "<p>Windowsda Docker Desktop nimaning ustida ishlaydi?</p>",
+   "options": [
+    "WSL2 (Windows ichidagi yengil Linux muhiti)",
+    "Android emulyatori",
+    "Internet brauzeri",
+    "Virtual mashina Windows bilan"
+   ]
+  },
+  {
+   "q": "<p>Docker ishlashi uchun fonda nima yonib turishi kerak?</p>",
+   "options": [
+    "Hech narsa",
+    "Docker daemon (Docker xizmati)",
+    "Antivirus",
+    "Internet brauzeri"
+   ]
+  },
+  {
+   "q": "<p><code>docker version</code> buyrug'i nimani ko'rsatadi?</p>",
+   "options": [
+    "Faqat kompyuter nomini",
+    "Konteynerlar ro'yxatini",
+    "Internet tezligini",
+    "Klient va server (Engine) versiyalarini"
+   ]
+  },
+  {
+   "q": "<p>Tizimdagi umumiy holatni (konteynerlar, image'lar soni) qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "docker help",
+    "docker start",
+    "docker info",
+    "docker version"
+   ]
+  },
+  {
+   "q": "<p>\"Cannot connect to the Docker daemon\" xatosi nimani bildiradi?</p>",
+   "options": [
+    "Image topilmaganini",
+    "Noto'g'ri parol kiritilganini",
+    "Internet yo'qligini",
+    "Docker daemon (xizmat) ishlamayapti — Docker'ni ishga tushirish kerak"
+   ]
+  }
+ ],
+ "source": "03-docker-ornatish"
+}

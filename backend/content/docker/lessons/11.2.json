@@ -1,0 +1,65 @@
+{
+ "id": "11.2",
+ "topic": 11,
+ "title": "Nginx reverse proxy",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Nginx'ni oldinga qo'yib, so'rovlarni ilovaga yo'naltirish, static/media fayllar va 80/443 portlarini tushunish.</p>\n<div class=\"theory\"><p>Productionda ilova to'g'ridan-to'g'ri foydalanuvchiga ochilmaydi — oldiga <strong>Nginx</strong> qo'yiladi. Nega va qanday qilishني ko'ramiz.</p>\n<h2>Nginx nega kerak</h2>\n<p><strong>Nginx</strong> — tez va ishonchli web-server. Productionda u <strong>reverse proxy</strong> bo'lib ishlaydi: foydalanuvchidan so'rovni qabul qiladi va orqadagi ilovaga (gunicorn) uzatadi. Uning foydasi:</p>\n<ul><li><strong>static/media fayllar</strong> (rasm, CSS, JS) ni gunicorn'dan ko'ra ancha tez beradi;</li><li><strong>HTTPS</strong> (443-port, SSL sertifikat) ni boshqaradi;</li><li>bir nechta ilova nusxasiga <strong>yukni taqsimlaydi</strong> (load balancing);</li><li>orqadagi ilovani to'g'ridan-to'g'ri internetga ochmaydi — xavfsizroq.</li></ul>\n<h2>Oqim</h2>\n<pre>Foydalanuvchi  →  Nginx (80/443)  →  gunicorn (web, 8000)\n                     ↓\n              static/media fayllar (to'g'ridan)</pre>\n<h2>Compose'da Nginx</h2>\n<pre>  web:\n    build:\n      context: .\n      dockerfile: Dockerfile.prod\n    command: gunicorn loyiha.wsgi:application --bind 0.0.0.0:8000\n    expose:\n      - 8000                       # faqat ichki tarmoqqa\n    volumes:\n      - static_volume:/app/staticfiles\n      - media_volume:/app/mediafiles\n    env_file:\n      - ./.env.prod\n    depends_on:\n      - database\n\n  nginx:\n    build: ./nginx\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - static_volume:/app/staticfiles\n      - media_volume:/app/mediafiles\n    depends_on:\n      - web\n\nvolumes:\n  static_volume:\n  media_volume:</pre>\n<h2>expose va ports farqi</h2>\n<ul><li><strong>ports</strong> (<code>\"80:80\"</code>) — portni <strong>tashqariga</strong> (internetga) ochadi. Nginx shunday.</li><li><strong>expose</strong> (<code>8000</code>) — portni faqat <strong>ichki tarmoqqa</strong> ko'rsatadi, tashqariga emas. <code>web</code> shunday: unga faqat Nginx kirsin, foydalanuvchi to'g'ridan emas.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Umumiy volume orqali static</div><p><code>web</code> static fayllarni <code>static_volume</code>ga yozadi, Nginx esa <strong>shu volume</strong>ni o'qiydi. Ya'ni ikki konteyner bitta volume orqali fayl bo'lishadi: ilova fayllarni tayyorlaydi, Nginx ularni tez tarqatadi.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">HTTPS uchun sertifikat</div><p>443-port (HTTPS) uchun SSL sertifikat kerak. Uni odatda <strong>Let's Encrypt</strong> (bepul) orqali olinadi va Nginx konteyneriga volume bilan ulanadi. Sertifikatni ham <code>.gitignore</code>ga qo'shing — u maxfiy.</p></div>\n<p>Bu darsda Nginx konfiguratsiyasining o'zi (<code>nginx.conf</code>) ko'rsatilmadi — u loyihaga qarab farq qiladi. Keyingi darsda production sozlamalarini (baza, maxfiylik, resurs) yakunlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Nginx production'da qanday rol o'ynaydi?</p>",
+   "options": [
+    "Image registry",
+    "Ma'lumotlar bazasi",
+    "Reverse proxy — so'rovni qabul qilib orqadagi ilovaga uzatadi",
+    "Celery navbati"
+   ]
+  },
+  {
+   "q": "<p><code>ports: \"80:80\"</code> va <code>expose: 8000</code> farqi nima?</p>",
+   "options": [
+    "Ikkalasi bir xil",
+    "ports tashqariga ochadi; expose faqat ichki tarmoqqa ko'rsatadi",
+    "expose tashqariga, ports ichki",
+    "Ikkalasi volume"
+   ]
+  },
+  {
+   "q": "<p>Static fayllar web va Nginx orasida qanday bo'linadi?</p>",
+   "options": [
+    "Har safar nusxalanadi",
+    "Internet orqali",
+    "Bo'linmaydi",
+    "Umumiy volume orqali — web yozadi, Nginx o'qiydi"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>web</code> ni to'g'ridan-to'g'ri internetga ochmaymiz?</p>",
+   "options": [
+    "web Linuxda ishlamaydi",
+    "web sekin",
+    "Xavfsizroq — faqat Nginx u bilan gaplashadi",
+    "Majburiy emas"
+   ]
+  },
+  {
+   "q": "<p>443-port nima uchun?</p>",
+   "options": [
+    "Ma'lumotlar bazasi",
+    "HTTPS (SSL sertifikat bilan xavfsiz ulanish)",
+    "Celery",
+    "Static fayllar"
+   ]
+  },
+  {
+   "q": "<p>Nginx static fayllarni gunicorn'dan ko'ra nega tez beradi?</p>",
+   "options": [
+    "gunicorn fayl bera olmaydi",
+    "Static fayllar kichik",
+    "Nginx aynan fayl tarqatishga mo'ljallangan tez web-server",
+    "Internet tezroq bo'ladi"
+   ]
+  }
+ ],
+ "source": "28-nginx-reverse-proxy"
+}

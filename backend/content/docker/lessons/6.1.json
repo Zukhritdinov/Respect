@@ -1,0 +1,65 @@
+{
+ "id": "6.1",
+ "topic": 6,
+ "title": "Birinchi Dockerfile",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Dockerfile nima ekanini tushunib, FROM/WORKDIR/COPY/RUN/CMD bilan o'z image'ingizni qurish.</p>\n<div class=\"theory\"><p>Hozirgacha tayyor image'lardan (nginx, postgres) foydalandik. Endi <strong>o'z dasturingiz</strong> uchun image qurishni o'rganamiz — buning uchun <strong>Dockerfile</strong> yoziladi.</p>\n<h2>Dockerfile nima</h2>\n<p><strong>Dockerfile</strong> — bu image qanday qurilishini ko'rsatadigan <strong>buyruqlar ro'yxati</strong> (skript). Unda: qaysi asosdan boshlash, qaysi fayllarni nusxalash, nimani o'rnatish va dastur qanday ishga tushishi yoziladi.</p>\n<p><code>docker build</code> buyrug'i Dockerfile'ni o'qib, undan image yasaydi.</p>\n<h2>Oddiy Python ilovasi uchun Dockerfile</h2>\n<p>Faraz qilaylik, bizda <code>app.py</code> va <code>requirements.txt</code> bor. Dockerfile shunday bo'ladi:</p>\n<pre># 1. Asosiy image — Python o'rnatilgan\nFROM python:3.12-slim\n\n# 2. Konteyner ichidagi ishchi papka\nWORKDIR /app\n\n# 3. Avval faqat requirements — kesh uchun (14-dars)\nCOPY requirements.txt .\n\n# 4. Kutubxonalarni o'rnatish\nRUN pip install -r requirements.txt\n\n# 5. Qolgan kodni nusxalash\nCOPY . .\n\n# 6. Konteyner ishga tushganda bajariladigan buyruq\nCMD [\"python\", \"app.py\"]</pre>\n<h2>Asosiy instruksiyalar</h2>\n<ul><li><strong>FROM</strong> — asos image. Hamma Dockerfile shundan boshlanadi. <code>python:3.12-slim</code> — Python o'rnatilgan yengil Linux.</li><li><strong>WORKDIR</strong> — konteyner ichidagi ishchi papka. Keyingi buyruqlar shu papkada bajariladi (<code>cd</code> kabi).</li><li><strong>COPY</strong> — host (kompyuteringiz) dan konteynerga fayl nusxalaydi. <code>COPY . .</code> — joriy papkadagi hamma narsani <code>WORKDIR</code>ga.</li><li><strong>RUN</strong> — image <strong>qurilish paytida</strong> buyruq bajaradi (masalan kutubxona o'rnatadi). Natija image qatlamiga yoziladi.</li><li><strong>CMD</strong> — konteyner <strong>ishga tushganda</strong> bajariladigan standart buyruq.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">RUN va CMD farqi</div><p><code>RUN</code> — image <strong>qurilganda</strong> (bir marta, <code>docker build</code> paytida) ishlaydi. <code>CMD</code> — konteyner <strong>ishga tushganda</strong> (<code>docker run</code> paytida, har safar) ishlaydi. Masalan <code>RUN pip install</code> — qurishda kutubxona o'rnatadi; <code>CMD python app.py</code> — konteyner yonganda dasturni ishga tushiradi.</p></div>\n<h2>Image'ni qurish: build</h2>\n<p>Dockerfile turgan papkada:</p>\n<pre>docker build -t mening-ilova:v1 .</pre>\n<ul><li><code>-t mening-ilova:v1</code> — image'ga nom va teg beradi;</li><li>oxiridagi <code>.</code> — <strong>build konteksti</strong>, ya'ni Dockerfile va fayllar qayerda (joriy papka).</li></ul>\n<p>Qurilgandan keyin ishga tushiramiz:</p>\n<pre>docker run -d -p 8000:8000 mening-ilova:v1</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Oxiridagi nuqtani unutmang</div><p><code>docker build -t nom .</code> — oxiridagi <code>.</code> <strong>shart</strong>. U Docker'ga \"kerakli fayllar shu papkada\" deb aytadi. Usiz build ishlamaydi.</p></div>\n<p>Keyingi darsda Dockerfile'ning qolgan muhim instruksiyalarini ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Dockerfile nima?</p>",
+   "options": [
+    "Ishlab turgan konteyner",
+    "Ma'lumotlar bazasi",
+    "Docker Hub'dagi akkaunt",
+    "Image qanday qurilishini ko'rsatadigan buyruqlar ro'yxati"
+   ]
+  },
+  {
+   "q": "<p>Har bir Dockerfile qaysi instruksiyadan boshlanadi?</p>",
+   "options": [
+    "COPY",
+    "CMD",
+    "RUN",
+    "FROM (asos image)"
+   ]
+  },
+  {
+   "q": "<p><code>RUN</code> va <code>CMD</code> farqi nima?</p>",
+   "options": [
+    "Ikkalasi bir xil",
+    "RUN qurilish paytida, CMD konteyner ishga tushganda ishlaydi",
+    "RUN ishga tushganda, CMD qurilishda",
+    "Ikkalasi faqat portni ochadi"
+   ]
+  },
+  {
+   "q": "<p><code>docker build -t mening-ilova:v1 .</code> dagi oxirgi <code>.</code> nima?</p>",
+   "options": [
+    "Port raqami",
+    "Konteyner nomi",
+    "Build konteksti — Dockerfile va fayllar qayerda (joriy papka)",
+    "Internet manzili"
+   ]
+  },
+  {
+   "q": "<p><code>WORKDIR /app</code> nima qiladi?</p>",
+   "options": [
+    "Kutubxona o'rnatadi",
+    "Konteyner ichidagi ishchi papkani belgilaydi (keyingi buyruqlar shu yerda)",
+    "Host'da papka yaratadi",
+    "Portni ochadi"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>COPY requirements.txt</code> odatda <code>COPY . .</code> dan oldin yoziladi?</p>",
+   "options": [
+    "Xavfsizlik uchun",
+    "Kesh uchun — kutubxonalar koddan alohida qatlamda bo'lsa, qayta qurish tez bo'ladi",
+    "Internet uchun",
+    "Shart emas, tartib ahamiyatsiz"
+   ]
+  }
+ ],
+ "source": "13-birinchi-dockerfile"
+}

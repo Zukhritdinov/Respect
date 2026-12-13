@@ -1,0 +1,65 @@
+{
+ "id": "10.1",
+ "topic": 10,
+ "title": "Web + Postgres + pgAdmin",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Real loyiha asosini — web-ilova, PostgreSQL va pgAdmin — bitta compose faylida yig'ish.</p>\n<div class=\"theory\"><p>Endi haqiqiy loyihani qadam-baqadam yig'amiz. Bu mavzuda web-ilova (Django/FastAPI), ma'lumotlar bazasi va uni boshqarish uchun <strong>pgAdmin</strong> ni birlashtiramiz.</p>\n<h2>pgAdmin nima</h2>\n<p><strong>pgAdmin</strong> — PostgreSQL uchun brauzerda ishlaydigan grafik boshqaruv vositasi. Uni alohida konteyner sifatida ko'tarib, bazani qulay ko'rish, so'rov yozish, jadvallarni tekshirishda ishlatamiz.</p>\n<h2>docker-compose.yml</h2>\n<pre>services:\n  web:\n    build: .\n    container_name: web_app\n    ports:\n      - \"8000:8000\"\n    volumes:\n      - ./app:/app\n    environment:\n      DB_HOST: database\n      DB_NAME: db\n      DB_USER: user\n      DB_PASS: pass\n    command: sh -c \"python manage.py runserver 0.0.0.0:8000\"\n    depends_on:\n      - database\n\n  database:\n    container_name: database\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_DB: db\n      POSTGRES_USER: user\n      POSTGRES_PASSWORD: pass\n    volumes:\n      - db-data:/var/lib/postgresql/data\n    restart: unless-stopped\n\n  pgadmin:\n    container_name: pgadmin\n    image: dpage/pgadmin4:latest\n    environment:\n      PGADMIN_DEFAULT_EMAIL: admin@admin.com\n      PGADMIN_DEFAULT_PASSWORD: pass\n    ports:\n      - \"5050:80\"\n    depends_on:\n      - database\n\nvolumes:\n  db-data:</pre>\n<h2>Qismlarni tushunamiz</h2>\n<ul><li><strong>web</strong> — <code>build: .</code> orqali o'z Dockerfile'idan quriladi; <code>command</code> ilovani ishga tushiradi; <code>./app:/app</code> bind mount — kodni tahrirlasangiz konteynerda ham yangilanadi (development uchun qulay).</li><li><strong>database</strong> — tayyor <code>postgres</code> image; ma'lumot <code>db-data</code> volume'da saqlanadi; <code>restart: unless-stopped</code> — konteyner yiqilsa avtomatik qayta ko'tariladi.</li><li><strong>pgadmin</strong> — brauzerda <code>http://localhost:5050</code> da ochiladi; bazaga <code>database</code> nomi (xizmat nomi) orqali ulanadi.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">pgAdmin'dan bazaga ulanish</div><p>pgAdmin ochilganda yangi server qo'shasiz: <strong>Host</strong> = <code>database</code> (xizmat nomi, chunki bir tarmoqda), <strong>Port</strong> = <code>5432</code>, <strong>User/Password</strong> = compose'dagi <code>POSTGRES_USER</code>/<code>POSTGRES_PASSWORD</code>. <code>localhost</code> emas — <code>database</code>, chunki pgAdmin konteyner ichidan bazaga ulanadi.</p></div>\n<h2>Ishga tushirish</h2>\n<pre>docker compose up -d --build\ndocker compose ps        # uchala xizmat Up bo'lishi kerak\ndocker compose logs -f web</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">container_name — ixtiyoriy</div><p><code>container_name</code> konteynerga aniq nom beradi. Ammo u bo'lsa, bitta xizmatni bir nechta nusxada (scale) ishga tushirib bo'lmaydi — chunki nom bitta bo'lishi kerak. Oddiy loyihada qulay, lekin masshtablashda olib tashlanadi.</p></div>\n<p>Keyingi darsda bu loyihaga <strong>Redis</strong> va <strong>Celery</strong> (fon vazifalar) qo'shamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>pgAdmin nima uchun ishlatiladi?</p>",
+   "options": [
+    "PostgreSQL'ni brauzerda grafik ko'rish va boshqarish uchun",
+    "Fayl saqlash uchun",
+    "Kodni ishga tushirish uchun",
+    "Image qurish uchun"
+   ]
+  },
+  {
+   "q": "<p>pgAdmin'dan bazaga ulanganda Host maydoniga nima yoziladi?</p>",
+   "options": [
+    "database (xizmat nomi) — localhost emas",
+    "internet manzili",
+    "127.0.0.1",
+    "localhost"
+   ]
+  },
+  {
+   "q": "<p><code>restart: unless-stopped</code> nima qiladi?</p>",
+   "options": [
+    "Konteynerni o'chiradi",
+    "Konteyner yiqilsa avtomatik qayta ko'taradi (qo'lda to'xtatilmasa)",
+    "Volume yaratadi",
+    "Portni yopadi"
+   ]
+  },
+  {
+   "q": "<p><code>./app:/app</code> bind mount nega development'da qulay?</p>",
+   "options": [
+    "Portni ochadi",
+    "Image hajmini kamaytiradi",
+    "Kodni tahrirlasangiz konteynerda ham darhol yangilanadi",
+    "Internetni tezlashtiradi"
+   ]
+  },
+  {
+   "q": "<p><code>web</code>dagi <code>DB_HOST: database</code> nega <code>database</code>?</p>",
+   "options": [
+    "Fayl nomi",
+    "Tashqi server",
+    "<code>database</code> — compose'dagi baza xizmatining nomi (bir tarmoqda)",
+    "Tasodifiy nom"
+   ]
+  },
+  {
+   "q": "<p><code>container_name</code> ishlatishning kamchiligi nima?</p>",
+   "options": [
+    "Image kattalashadi",
+    "Internet uziladi",
+    "Bitta xizmatni bir nechta nusxada (scale) ishga tushirib bo'lmaydi",
+    "Konteyner sekinlashadi"
+   ]
+  }
+ ],
+ "source": "24-real-stack"
+}

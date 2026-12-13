@@ -1,0 +1,65 @@
+{
+ "id": "10.3",
+ "topic": 10,
+ "title": "env, healthcheck va restart",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Muhit o'zgaruvchilarni .env orqali berish, healthcheck va restart siyosati bilan loyihani barqaror qilish.</p>\n<div class=\"theory\"><p>Loyihamiz ishlaydi, lekin uni <strong>barqaror va xavfsiz</strong> qilish kerak: maxfiy ma'lumotni ajratish, baza tayyorligini kutish va yiqilgan konteynerni avtomatik ko'tarish. Shu uch narsani ko'ramiz.</p>\n<h2>.env fayli — maxfiy ma'lumotni ajratish</h2>\n<p>Hozirgacha parollarni to'g'ridan-to'g'ri compose faylida yozdik. Bu yomon: fayl Git'ga tushsa, parollar oshkor bo'ladi. Yechim — <strong><code>.env</code></strong> fayli:</p>\n<p><code>.env</code>:</p>\n<pre>DB_NAME=db\nDB_USER=user\nDB_PASS=juda-maxfiy-parol</pre>\n<p><code>docker-compose.yml</code>da ularni o'zgaruvchi bilan ishlatamiz:</p>\n<pre>  database:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_DB: ${DB_NAME}\n      POSTGRES_USER: ${DB_USER}\n      POSTGRES_PASSWORD: ${DB_PASS}</pre>\n<p>Compose <code>.env</code> ni avtomatik o'qiydi va <code>${DB_NAME}</code> o'rniga qiymatni qo'yadi. <strong><code>.env</code> ni <code>.gitignore</code> va <code>.dockerignore</code>ga qo'shing</strong> — u hech qachon Git yoki image'ga tushmasin.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">env_file: butun faylni berish</div><p>Bitta xizmatga <code>.env</code>dagi barcha o'zgaruvchilarni birdaniga berish uchun <code>env_file</code> ishlatiladi:</p>\n<pre>  web:\n    env_file:\n      - ./.env</pre>\n<p>Bu har bir o'zgaruvchini alohida yozishdan qulayroq.</p></div>\n<h2>healthcheck — xizmat tayyorligini kutish</h2>\n<p><code>depends_on</code> faqat boshlanish tartibini beradi, lekin baza <strong>so'rovga shay</strong>ligini kafolatlamaydi. <code>healthcheck</code> — xizmat \"sog'lom\"ligini muntazam tekshiradi:</p>\n<pre>  database:\n    image: postgres:16-alpine\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U user -d db\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5</pre>\n<p><code>pg_isready</code> — PostgreSQL tayyormi deb tekshiradigan buyruq. Endi web xizmatni baza <strong>tayyor bo'lguncha</strong> kuttirish mumkin:</p>\n<pre>  web:\n    depends_on:\n      database:\n        condition: service_healthy</pre>\n<p>Endi <code>web</code> baza <strong>haqiqatan tayyor</strong> bo'lgandagina ishga tushadi — \"baza hali tayyor emas\" xatolari yo'qoladi.</p>\n<h2>restart — avtomatik qayta ko'tarish</h2>\n<p>Konteyner yiqilsa, uni avtomatik qayta ishga tushirish:</p>\n<pre>    restart: unless-stopped</pre>\n<p>Variantlar:</p>\n<ul><li><strong>no</strong> (standart) — qayta ko'tarilmaydi;</li><li><strong>unless-stopped</strong> — yiqilsa ko'tariladi, lekin qo'lda to'xtatsangiz — yo'q (ko'p ishlatiladi);</li><li><strong>always</strong> — har doim ko'tariladi;</li><li><strong>on-failure</strong> — faqat xato bilan yiqilganda.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Resurs limiti</div><p>Katta loyihada bitta konteyner butun server xotirasini yeb qo'ymasligi uchun limit qo'yish mumkin:</p>\n<pre>    deploy:\n      resources:\n        limits:\n          cpus: '1'\n          memory: 2G</pre>\n<p>Bu baza yoki og'ir xizmatni cheklab, serverni barqaror tutadi.</p></div>\n<p>Keyingi mavzuda loyihani <strong>productionga</strong> chiqaramiz: gunicorn, Nginx va xavfsiz sozlamalar.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Nega parollarni compose fayliga to'g'ridan-to'g'ri yozmaslik kerak?</p>",
+   "options": [
+    "Compose o'qiy olmaydi",
+    "Fayl Git'ga tushsa parollar oshkor bo'ladi — <code>.env</code>da ajratish kerak",
+    "Juda uzun bo'ladi",
+    "Docker ruxsat bermaydi"
+   ]
+  },
+  {
+   "q": "<p>Compose <code>${DB_PASS}</code> o'rniga qiymatni qayerdan oladi?</p>",
+   "options": [
+    "Image'dan",
+    "Internetdan",
+    "Dockerfile'dan",
+    "<code>.env</code> faylidan (avtomatik o'qiydi)"
+   ]
+  },
+  {
+   "q": "<p><code>healthcheck</code> nima uchun kerak?</p>",
+   "options": [
+    "Portni ochish uchun",
+    "Image hajmini kamaytirish uchun",
+    "Xizmat (masalan baza) so'rovga tayyorligini tekshirish uchun",
+    "Loglarni ko'rish uchun"
+   ]
+  },
+  {
+   "q": "<p><code>condition: service_healthy</code> nima qiladi?</p>",
+   "options": [
+    "Portni ochadi",
+    "Bazani o'chiradi",
+    "Web'ni darhol ishga tushiradi",
+    "Web'ni baza healthcheck'i \"sog'lom\" deb tasdiqlaguncha kuttiradi"
+   ]
+  },
+  {
+   "q": "<p><code>restart: unless-stopped</code> nima qiladi?</p>",
+   "options": [
+    "Hech qachon ko'tarmaydi",
+    "Konteyner yiqilsa ko'taradi, lekin qo'lda to'xtatsangiz — yo'q",
+    "Konteynerni o'chiradi",
+    "Har doim, hatto qo'lda to'xtatsangiz ham ko'taradi"
+   ]
+  },
+  {
+   "q": "<p><code>deploy.resources.limits</code> nima uchun?</p>",
+   "options": [
+    "Parol saqlash uchun",
+    "Image yuklash uchun",
+    "Portni ochish uchun",
+    "Konteyner xotira/CPU'ni cheklab, serverni barqaror tutish uchun"
+   ]
+  }
+ ],
+ "source": "26-sozlash"
+}

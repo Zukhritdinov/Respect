@@ -1,0 +1,65 @@
+{
+ "id": "3.1",
+ "topic": 3,
+ "title": "Image nima",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Docker Image — read-only shablon, qatlamlar (layers) va registry tushunchalarini chuqur anglash.</p>\n<div class=\"theory\"><p>Birinchi konteynerni ishga tushirdik. Endi uning asosi — <strong>Image</strong> nima ekanini yaxshilab tushunib olamiz, chunki butun Docker shu tushunchaga tayanadi.</p>\n<h2>Image — o'zgarmas shablon</h2>\n<p><strong>Docker Image</strong> — bu dasturingiz va u ishlashi uchun kerak bo'lgan hamma narsaning (kod, runtime, kutubxonalar, sozlamalar, operatsion tizimning minimal qismi) <strong>o'zgarmas, o'qish uchun mo'ljallangan (read-only) shabloni</strong>.</p>\n<p>Image'ni <strong>oshpaz retsepti</strong> deb tasavvur qiling: unda nima kerakligi va qanday tayyorlash yozilgan, lekin retseptning o'zi ovqat emas. Ovqat — bu retsept asosida tayyorlangan Container.</p>\n<h2>Image qatlamlardan (layers) iborat</h2>\n<p>Image bitta yaxlit fayl emas — u <strong>qatlamlardan (layers)</strong> tashkil topadi. Har bir qatlam o'zidan oldingisi ustiga qo'shiladi.</p>\n<p>Masalan, Python ilovasi image'i taxminan shunday qatlamlardan iborat:</p>\n<ol><li>asosiy operatsion tizim (masalan, minimal Linux);</li><li>Python o'rnatilgan qatlam;</li><li>kutubxonalar (<code>pip install ...</code>) qatlami;</li><li>sizning kodingiz qatlami.</li></ol>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Qatlamlar nega muhim?</div><p>Qatlamlar <strong>qayta ishlatiladi va keshlanadi</strong>. Agar siz faqat kodni o'zgartirsangiz, Docker pastki qatlamlarni (OT, Python, kutubxonalar) qaytadan qurmaydi — ularni keshdan oladi va faqat kod qatlamini yangilaydi. Shu sababli ikkinchi marta qurish ancha tez bo'ladi. Bu Dockerfile mavzusida juda qo'l keladi.</p></div>\n<h2>Registry — image'lar ombori</h2>\n<p>Image'lar <strong>registry</strong>da saqlanadi. Eng mashhuri — <strong>Docker Hub</strong>. Image bilan ishlashda uchta asosiy harakat bor:</p>\n<ul><li><strong>pull</strong> — registry'dan image'ni kompyuterga yuklab olish;</li><li><strong>build</strong> — Dockerfile'dan o'z image'ingizni qurish (keyingi mavzularda);</li><li><strong>push</strong> — o'z image'ingizni registry'ga yuklash (boshqalar foydalanishi uchun).</li></ul>\n<p>Lokal (kompyuteringizdagi) image'lar ro'yxatini ko'rish:</p>\n<pre>docker images</pre>\n<p>Bu buyruq har bir image'ning nomi (REPOSITORY), tegi (TAG), identifikatori (IMAGE ID) va hajmini ko'rsatadi.</p>\n<h2>Image o'zgarmaydi</h2>\n<p>Image <strong>read-only</strong> — ya'ni ishga tushgandan keyin o'zgarmaydi. Agar konteyner ichida biror fayl o'zgarsa, bu o'zgarish image'ga emas, konteynerning o'ziga yoziladi. Shuning uchun bitta image'dan yaratilgan har bir konteyner bir xil toza holatdan boshlanadi.</p>\n<p>Keyingi darsda Image'dan yaratiladigan <strong>Container</strong>ni batafsil ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Docker Image nima?</p>",
+   "options": [
+    "Ishlab turgan jonli dastur",
+    "Dastur va qaramliklarning o'zgarmas, read-only shabloni",
+    "Internet sahifasi",
+    "Kompyuterdagi oddiy papka"
+   ]
+  },
+  {
+   "q": "<p>Image nimalardan tashkil topadi?</p>",
+   "options": [
+    "Rasmlardan",
+    "Faqat koddan",
+    "Ketma-ket qatlamlardan (layers)",
+    "Bitta yaxlit fayldan"
+   ]
+  },
+  {
+   "q": "<p>Qatlamlarning asosiy foydasi nima?</p>",
+   "options": [
+    "Internetni tezlashtiradi",
+    "Qayta ishlatilib keshlanadi — qayta qurish tezlashadi",
+    "Image hajmini oshiradi",
+    "Parolni saqlaydi"
+   ]
+  },
+  {
+   "q": "<p>\"pull\" nima qiladi?</p>",
+   "options": [
+    "Konteynerni o'chiradi",
+    "Registry'dan image'ni kompyuterga yuklab oladi",
+    "Yangi kod yozadi",
+    "Image'ni registry'ga yuklaydi"
+   ]
+  },
+  {
+   "q": "<p>Lokal image'lar ro'yxatini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "docker pull",
+    "docker ps",
+    "docker run",
+    "docker images"
+   ]
+  },
+  {
+   "q": "<p>Konteyner ichida fayl o'zgarsa, Image'ga nima bo'ladi?</p>",
+   "options": [
+    "Yangi registry yaratiladi",
+    "Image o'chadi",
+    "Image o'zgarmaydi — o'zgarish faqat konteynerga yoziladi",
+    "Image ham o'zgaradi"
+   ]
+  }
+ ],
+ "source": "05-image-nima"
+}

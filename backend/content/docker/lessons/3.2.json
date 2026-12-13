@@ -1,0 +1,65 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Container nima",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Container — Image'ning jonli nusxasi, uning hayot sikli (lifecycle) va holatlarini tushunish.</p>\n<div class=\"theory\"><p>Image — chizma edi. Endi shu chizmadan quriladigan <strong>Container</strong> bilan tanishamiz.</p>\n<h2>Container — Image'ning jonli nusxasi</h2>\n<p><strong>Docker Container</strong> — bu Image'ning <strong>ishlab turgan, jonli nusxasi</strong>. Image retsept bo'lsa, Container — shu retsept asosida tayyorlangan ovqat. Image o'zgarmas, Container esa ishlaydi, holati o'zgaradi, to'xtaydi.</p>\n<p>Eng muhim xususiyat: <strong>bitta Image'dan xohlagancha Container</strong> yaratish mumkin. Masalan, bitta <code>postgres</code> image'idan uchta alohida ma'lumotlar bazasi konteynerini (har biri alohida loyiha uchun) ko'tarishingiz mumkin — ular bir-biridan izolyatsiya qilingan.</p>\n<h2>Container hayot sikli (lifecycle)</h2>\n<p>Konteyner bir necha holatda bo'ladi:</p>\n<ol><li><strong>created</strong> — yaratilgan, lekin hali ishlamayapti;</li><li><strong>running</strong> — ishlab turibdi;</li><li><strong>paused</strong> — vaqtincha to'xtatib turilgan;</li><li><strong>stopped/exited</strong> — to'xtagan (lekin hali o'chirilmagan);</li><li><strong>removed</strong> — butunlay o'chirilgan.</li></ol>\n<p>Asosiy o'tishlar:</p>\n<pre>docker run image_nomi      # yaratadi va ishga tushiradi (created -&gt; running)\ndocker stop konteyner      # to'xtatadi (running -&gt; exited)\ndocker start konteyner     # qayta ishga tushiradi (exited -&gt; running)\ndocker rm konteyner        # butunlay o'chiradi (exited -&gt; removed)</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">stop va rm farqi</div><p><code>stop</code> — konteynerni <strong>to'xtatadi</strong>, lekin u saqlanib qoladi: <code>docker start</code> bilan qayta yoqsa bo'ladi, ichidagi holati turadi. <code>rm</code> esa konteynerni <strong>butunlay o'chiradi</strong> — qaytarib bo'lmaydi. To'xtagan konteynerni o'chirishdan oldin hech narsa yo'qotmasligingizga ishonch hosil qiling.</p></div>\n<h2>Ishlab turgan konteynerlarni ko'rish</h2>\n<pre>docker ps</pre>\n<p>Bu faqat <strong>ishlab turgan</strong> konteynerlarni ko'rsatadi. To'xtaganlarini ham ko'rish uchun <code>-a</code> (all) qo'shing:</p>\n<pre>docker ps -a</pre>\n<p>Ro'yxatda har bir konteynerning ID'si, qaysi image'dan ekani, holati (STATUS) va nomi (NAMES) ko'rinadi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Image va Container'ni adashtirmang</div><p><code>docker images</code> — <strong>image</strong>lar ro'yxati (chizmalar). <code>docker ps</code> — <strong>konteyner</strong>lar ro'yxati (jonli nusxalar). Ikkisi ikki xil narsa.</p></div>\n<p>Keyingi mavzuda konteynerlar bilan amalda ishlashni — ularni nomlash, port ochish, ichiga kirishni — batafsil o'rganamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Docker Container nima?</p>",
+   "options": [
+    "Kodning bir qatori",
+    "Image'ning ishlab turgan, jonli nusxasi",
+    "Internet registry'si",
+    "Dasturning o'zgarmas chizmasi"
+   ]
+  },
+  {
+   "q": "<p>Bitta Image'dan nechta Container yaratish mumkin?</p>",
+   "options": [
+    "Faqat Linuxda ko'p",
+    "Faqat bitta",
+    "Xohlagancha ko'p, bir-biridan izolyatsiya qilingan",
+    "Hech qanaqa"
+   ]
+  },
+  {
+   "q": "<p><code>docker stop</code> va <code>docker rm</code> orasidagi farq nima?</p>",
+   "options": [
+    "stop o'chiradi, rm to'xtatadi",
+    "Ikkalasi image'ni o'chiradi",
+    "stop to'xtatadi (saqlanadi), rm butunlay o'chiradi (qaytmaydi)",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>docker ps</code> (bayroqsiz) nimani ko'rsatadi?</p>",
+   "options": [
+    "Faqat ishlab turgan konteynerlarni",
+    "Barcha konteynerlarni",
+    "Tarmoqlarni",
+    "Image'larni"
+   ]
+  },
+  {
+   "q": "<p>To'xtagan konteynerlarni ham ko'rish uchun qaysi bayroq ishlatiladi?</p>",
+   "options": [
+    "-it",
+    "-p",
+    "-d",
+    "-a (all)"
+   ]
+  },
+  {
+   "q": "<p><code>docker images</code> va <code>docker ps</code> farqi nima?</p>",
+   "options": [
+    "Ikkalasi tarmoqlarni ko'rsatadi",
+    "images konteynerlarni, ps image'larni ko'rsatadi",
+    "images — image'lar (chizmalar), ps — konteynerlar (jonli nusxalar) ro'yxati",
+    "Ikkalasi bir xil"
+   ]
+  }
+ ],
+ "source": "06-container-nima"
+}

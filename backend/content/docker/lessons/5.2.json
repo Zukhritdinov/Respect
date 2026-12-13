@@ -1,0 +1,65 @@
+{
+ "id": "5.2",
+ "topic": 5,
+ "title": "Docker Hub'ga image yuklash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>login</code>, to'g'ri teglash va <code>push</code> orqali o'z image'ingizni Docker Hub'ga joylashni o'rganish.</p>\n<div class=\"theory\"><p>Image'ni yuklab olish va boshqarishni bildik. Endi teskarisi — o'z image'ingizni <strong>Docker Hub</strong>'ga yuklab, boshqalar (yoki serveringiz) foydalanishi mumkin bo'ladi.</p>\n<h2>1. Docker Hub'da akkaunt</h2>\n<p>Avval <a href=\"https://hub.docker.com/\" target=\"_blank\" rel=\"noopener\">hub.docker.com</a> da bepul akkaunt oching. Foydalanuvchi nomingiz (masalan <code>aliyev</code>) image nomining bir qismi bo'ladi.</p>\n<h2>2. Tizimga kirish: login</h2>\n<pre>docker login</pre>\n<p>U foydalanuvchi nomi va parolni so'raydi. Muvaffaqiyatli kirsangiz \"Login Succeeded\" chiqadi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Parol o'rniga Access Token</div><p>Xavfsizlik uchun parol o'rniga Docker Hub'da yaratilgan <strong>Access Token</strong> ishlatish tavsiya etiladi. Akkaunt sozlamalarida token yaratib, parol so'ralganda o'shani kiritasiz.</p></div>\n<h2>3. To'g'ri nom berish</h2>\n<p>Docker Hub'ga yuklanadigan image nomi <code>foydalanuvchi/image:teg</code> ko'rinishida bo'lishi shart:</p>\n<pre>docker tag mening-ilova:v1 aliyev/mening-ilova:v1</pre>\n<p><code>aliyev</code> — sizning Docker Hub foydalanuvchi nomingiz. Busiz Docker image'ni qayerga yuklashni bilmaydi.</p>\n<h2>4. Yuklash: push</h2>\n<pre>docker push aliyev/mening-ilova:v1</pre>\n<p>Docker image qatlamlarini birma-bir yuklaydi. Tugagach, image Docker Hub profilingizda paydo bo'ladi. Endi istalgan kompyuterda <code>docker pull aliyev/mening-ilova:v1</code> bilan uni olish mumkin.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Ommaviy va maxfiy</div><p>Bepul akkauntda yuklangan image odatda <strong>ommaviy</strong> (public) — uni hamma ko'ra oladi. Maxfiy kalit, parol yoki ichki kodni image ichiga joylamang. Maxfiy ma'lumot konteynerga <strong>environment</strong> orqali beriladi (keyingi mavzularda).</p></div>\n<h2>Umumiy oqim</h2>\n<pre>docker build -t aliyev/mening-ilova:v1 .   # image qurish (6-mavzu)\ndocker login                               # kirish\ndocker push aliyev/mening-ilova:v1         # yuklash</pre>\n<p>Keyingi darsda image'larni arxivlash (save/load) va keraksizlarni tozalash (prune) ni ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Docker Hub'ga yuklash uchun image nomi qanday bo'lishi kerak?</p>",
+   "options": [
+    "foydalanuvchi/image:teg (masalan aliyev/mening-ilova:v1)",
+    "Istalgan nom",
+    "Faqat image:teg",
+    "Faqat image"
+   ]
+  },
+  {
+   "q": "<p><code>docker login</code> nima qiladi?</p>",
+   "options": [
+    "Image quradi",
+    "Portni ochadi",
+    "Konteyner ishga tushiradi",
+    "Docker Hub (registry) ga foydalanuvchi sifatida kiritadi"
+   ]
+  },
+  {
+   "q": "<p>Parol o'rniga nimani ishlatish tavsiya etiladi?</p>",
+   "options": [
+    "Email",
+    "Image ID",
+    "Telefon raqami",
+    "Access Token"
+   ]
+  },
+  {
+   "q": "<p><code>docker push</code> nima qiladi?</p>",
+   "options": [
+    "Konteyner o'chiradi",
+    "Image'ni yuklab oladi",
+    "Lokal image'ni Docker Hub registry'ga yuklaydi",
+    "Loglarni ko'rsatadi"
+   ]
+  },
+  {
+   "q": "<p>Bepul akkauntda yuklangan image odatda qanday bo'ladi?</p>",
+   "options": [
+    "Doim maxfiy",
+    "Ommaviy (public) — uni hamma ko'ra oladi",
+    "Faqat sizga ko'rinadi",
+    "Avtomatik o'chadi"
+   ]
+  },
+  {
+   "q": "<p>Image ichiga nega parol/maxfiy kalit joylamaslik kerak?</p>",
+   "options": [
+    "Internet uziladi",
+    "Docker sekinlashadi",
+    "Image hajmi oshadi",
+    "Image ommaviy bo'lishi mumkin; maxfiy ma'lumot environment orqali beriladi"
+   ]
+  }
+ ],
+ "source": "11-docker-hub-push"
+}

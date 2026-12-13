@@ -1,0 +1,65 @@
+{
+ "id": "5.3",
+ "topic": 5,
+ "title": "Arxivlash va tozalash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>inspect</code>, <code>history</code>, <code>save/load</code> va <code>prune</code> buyruqlari bilan image'larni tekshirish, ko'chirish va diskni tozalash.</p>\n<div class=\"theory\"><p>Image'larni olish va yuklashni bildik. Endi ularni tekshirish, internetsiz ko'chirish va diskni keraksiz narsalardan tozalashni o'rganamiz.</p>\n<h2>Image tarixini ko'rish: history</h2>\n<p>Image qaysi qatlamlardan tashkil topganini ko'rish:</p>\n<pre>docker history nginx</pre>\n<p>Har bir qator — bitta qatlam (layer) va u qaysi buyruqdan hosil bo'lgani. Bu image nega katta ekanini tushunishda foydali.</p>\n<h2>Batafsil ma'lumot: inspect</h2>\n<pre>docker inspect nginx</pre>\n<p>Image haqida to'liq texnik ma'lumot (qatlamlar, muhit o'zgaruvchilari, standart buyruq va h.k.) JSON ko'rinishida.</p>\n<h2>Internetsiz ko'chirish: save va load</h2>\n<p>Image'ni fayl (tar-arxiv) ga saqlash:</p>\n<pre>docker save -o nginx.tar nginx</pre>\n<p>Shu faylni boshqa kompyuterga (masalan, interneti yo'q serverga) ko'chirib, qayta yuklash:</p>\n<pre>docker load -i nginx.tar</pre>\n<p>Bu Docker Hub' siz image'ni bir joydan ikkinchisiga ko'chirishning usuli.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">save va push farqi</div><p><code>push</code> image'ni <strong>registry</strong> (Docker Hub) orqali tarqatadi — internet kerak. <code>save/load</code> esa image'ni <strong>fayl</strong> sifatida qo'lda ko'chiradi — internetsiz, lekin faylni o'zingiz tashiysiz.</p></div>\n<h2>Diskni tozalash: prune</h2>\n<p>Vaqt o'tib, ishlatilmayotgan image'lar, to'xtagan konteynerlar va volume'lar disk joyini egallaydi. Ularni tozalash:</p>\n<pre>docker image prune        # ishlatilmayotgan (dangling) image'lar\ndocker container prune    # to'xtagan konteynerlar\ndocker volume prune       # ishlatilmayotgan volume'lar\ndocker system prune       # hammasini birdaniga (ehtiyot bo'ling)</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">prune — qaytarib bo'lmaydi</div><p><code>prune</code> o'chirgan narsani qaytarib bo'lmaydi. Ayniqsa <code>docker system prune</code> keng ta'sir qiladi — ishlatilmayotgan hamma narsani o'chiradi. Buyruq nima o'chirishini so'raganda (y/N) diqqat bilan o'qing.</p></div>\n<p>Shu bilan konteyner va image buyruqlarini yakunladik. Keyingi mavzuda <strong>Dockerfile</strong> — o'z image'ingizni qurishni boshlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>docker history</code> nima ko'rsatadi?</p>",
+   "options": [
+    "Konteyner loglarini",
+    "Image qaysi qatlamlardan va buyruqlardan hosil bo'lganini",
+    "Internet tarixini",
+    "Foydalanuvchilar ro'yxatini"
+   ]
+  },
+  {
+   "q": "<p><code>docker save -o nginx.tar nginx</code> nima qiladi?</p>",
+   "options": [
+    "Image'ni o'chiradi",
+    "Konteyner yaratadi",
+    "Docker Hub'ga yuklaydi",
+    "Image'ni tar-arxiv fayliga saqlaydi"
+   ]
+  },
+  {
+   "q": "<p><code>save/load</code> va <code>push/pull</code> farqi nima?</p>",
+   "options": [
+    "save/load faylda internetsiz ko'chiradi, push/pull registry orqali",
+    "save konteyner uchun, push image uchun",
+    "load image'ni o'chiradi",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>docker container prune</code> nima qiladi?</p>",
+   "options": [
+    "Portlarni yopadi",
+    "To'xtagan konteynerlarni o'chiradi",
+    "Ishlab turgan konteynerlarni o'chiradi",
+    "Image'larni yuklaydi"
+   ]
+  },
+  {
+   "q": "<p><code>docker system prune</code> haqida nima to'g'ri?</p>",
+   "options": [
+    "Faqat bitta konteynerni o'chiradi",
+    "Image yaratadi",
+    "Ishlatilmayotgan hamma narsani o'chiradi — ehtiyotkorlik talab qiladi",
+    "Hech narsani o'chirmaydi"
+   ]
+  },
+  {
+   "q": "<p><code>prune</code> bilan o'chirilgan narsani qaytarib bo'ladimi?</p>",
+   "options": [
+    "Faqat Linuxda",
+    "Yo'q — qaytarib bo'lmaydi",
+    "Faqat 1 soat ichida",
+    "Ha, doim"
+   ]
+  }
+ ],
+ "source": "12-saqlash-tozalash"
+}

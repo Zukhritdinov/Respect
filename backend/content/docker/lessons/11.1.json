@@ -1,0 +1,65 @@
+{
+ "id": "11.1",
+ "topic": 11,
+ "title": "Production uchun image (gunicorn)",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Development va production farqini, gunicorn'li Dockerfile.prod va multi-stage build g'oyasini tushunish.</p>\n<div class=\"theory\"><p>Shu paytgacha loyihani <strong>development</strong> (ishlab chiqish) rejimida ishlatdik. Productionda (haqiqiy serverda) sozlamalar boshqacha bo'lishi kerak: tezroq, xavfsizroq, barqarorroq.</p>\n<h2>Development va production farqi</h2>\n<div class=\"table-wrap\"><table><thead><tr><th></th><th>Development</th><th>Production</th></tr></thead><tbody><tr><td>Server</td><td><code>runserver</code> / <code>python main.py</code></td><td>gunicorn / uvicorn</td></tr><tr><td>Kod</td><td>bind mount (<code>./app:/app</code>)</td><td>image ichida (COPY)</td></tr><tr><td>Debug</td><td>yoqiq</td><td>o'chiq</td></tr><tr><td>Qayta yuklash</td><td>avtomatik</td><td>yo'q</td></tr><tr><td>Fayllar</td><td>to'g'ridan</td><td>Nginx orqali</td></tr></tbody></table></div>\n<p>Development serveri (<code>runserver</code>) bitta so'rovni bir vaqtda yomon uddalaydi va xavfsizlik uchun mo'ljallanmagan. Productionda <strong>gunicorn</strong> (yoki uvicorn) kabi haqiqiy server ishlatiladi.</p>\n<h2>Dockerfile.prod</h2>\n<p>Production uchun alohida Dockerfile (odatda <code>Dockerfile.prod</code>) yoziladi:</p>\n<pre>FROM python:3.12-slim\n\n# gunicorn uchun muhit\nENV PYTHONUNBUFFERED=1\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\n# root emas — xavfsizlik uchun oddiy foydalanuvchi\nRUN useradd -m app &amp;&amp; chown -R app /app\nUSER app\n\nEXPOSE 8000\nCMD [\"gunicorn\", \"loyiha.wsgi:application\", \"--bind\", \"0.0.0.0:8000\"]</pre>\n<p>Farqlar: kod <strong>COPY</strong> bilan image ichiga olinadi (bind mount yo'q), <code>gunicorn</code> ishlatiladi, <code>USER app</code> bilan root'dan chiqiladi, <code>--no-cache-dir</code> bilan image kichraytiriladi.</p>\n<h2>Multi-stage build (image'ni kichraytirish)</h2>\n<p>Ba'zan image'ni qurishda qo'shimcha vositalar (compiler) kerak, lekin ular <strong>tayyor</strong> image'da keraksiz. <strong>Multi-stage build</strong> — bir bosqichda quramiz, ikkinchisiga faqat natijani olamiz:</p>\n<pre># 1-bosqich: qurish\nFROM python:3.12 AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --prefix=/install -r requirements.txt\n\n# 2-bosqich: yakuniy (yengil) image\nFROM python:3.12-slim\nWORKDIR /app\nCOPY --from=builder /install /usr/local\nCOPY . .\nCMD [\"gunicorn\", \"loyiha.wsgi:application\", \"--bind\", \"0.0.0.0:8000\"]</pre>\n<p>Natijada yakuniy image'da faqat kerakli narsa qoladi — hajmi ancha kichik.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">prod compose'da alohida Dockerfile</div><p>Production compose faylida qaysi Dockerfile ishlatilishini ko'rsatish mumkin:</p>\n<pre>  web:\n    build:\n      context: .\n      dockerfile: Dockerfile.prod\n    command: gunicorn loyiha.wsgi:application --bind 0.0.0.0:8000</pre></div>\n<p>Keyingi darsda <strong>Nginx</strong> ni oldinga qo'yib, static fayllar va HTTPS'ni sozlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Productionda nega <code>runserver</code> o'rniga gunicorn ishlatiladi?</p>",
+   "options": [
+    "runserver Linuxda ishlamaydi",
+    "runserver sekin va xavfsiz emas; gunicorn haqiqiy, barqaror server",
+    "Farqi yo'q",
+    "gunicorn kodni qisqartiradi"
+   ]
+  },
+  {
+   "q": "<p>Production image'da kod qanday joylashadi?</p>",
+   "options": [
+    "COPY bilan image ichiga olinadi (bind mount emas)",
+    "Umuman olinmaydi",
+    "Doim bind mount bilan",
+    "Internetdan yuklanadi"
+   ]
+  },
+  {
+   "q": "<p><code>USER app</code> (root emas) nega kerak?</p>",
+   "options": [
+    "Xavfsizlik — konteyner to'liq huquqli root bilan ishlamasin",
+    "Tezlik uchun",
+    "Port ochish uchun",
+    "Image kattalashsin uchun"
+   ]
+  },
+  {
+   "q": "<p>Multi-stage build nima beradi?</p>",
+   "options": [
+    "Portni ikkilantiradi",
+    "Ikkita konteyner yaratadi",
+    "Qurish vositalarini ajratib, yakuniy image'ni kichik qiladi",
+    "Internetni tezlashtiradi"
+   ]
+  },
+  {
+   "q": "<p>Compose'da aniq Dockerfile'ni qanday ko'rsatasiz?</p>",
+   "options": [
+    "<code>command: Dockerfile.prod</code>",
+    "<code>build: { context: ., dockerfile: Dockerfile.prod }</code>",
+    "<code>image: Dockerfile.prod</code>",
+    "Ko'rsatib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "<p><code>pip install --no-cache-dir</code> nega?</p>",
+   "options": [
+    "Xavfsizlik uchun",
+    "Internet uchun",
+    "Tezroq o'rnatish uchun",
+    "Keshni saqlamay, image hajmini kichraytirish uchun"
+   ]
+  }
+ ],
+ "source": "27-dockerfile-prod"
+}

@@ -1,0 +1,65 @@
+{
+ "id": "8.2",
+ "topic": 8,
+ "title": "Konteynerlarni nom orqali bog'lash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> User-defined bridge tarmoq yaratib, konteynerlarni nom orqali bir-biriga ulashni o'rganish.</p>\n<div class=\"theory\"><p>O'tgan darsda standart <code>bridge</code> tarmog'ida konteynerlar nom bilan topisha olmasligini ko'rdik. Endi <strong>o'z tarmog'imizni</strong> yaratib, konteynerlarni nom orqali bog'laymiz — bu amaliyotda eng muhim mahorat.</p>\n<h2>O'z tarmog'ingizni yaratish</h2>\n<pre>docker network create mening-tarmoq</pre>\n<p>Bu <strong>user-defined bridge</strong> tarmoqni yaratadi. Uning asosiy afzalligi: shu tarmoqdagi konteynerlar bir-birini <strong>nom bilan</strong> topadi.</p>\n<h2>Konteynerlarni tarmoqqa ulash</h2>\n<p>Tarmoqni <code>--network</code> bilan beramiz:</p>\n<pre># baza\ndocker run -d --name baza --network mening-tarmoq \\\n  -e POSTGRES_PASSWORD=pass postgres:16\n\n# web-ilova — shu tarmoqda\ndocker run -d --name web --network mening-tarmoq -p 8000:8000 mening-ilova</pre>\n<p>Endi <code>web</code> konteyneri bazaga <strong><code>baza</code></strong> degan nom bilan ulanadi — IP kerak emas! Masalan ilova sozlamasida:</p>\n<pre>DB_HOST=baza\nDB_PORT=5432</pre>\n<p>Docker <code>baza</code> nomini avtomatik to'g'ri IP'ga aylantiradi (ichki DNS). IP o'zgarsa ham, nom ishlayveradi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Shuning uchun compose oson</div><p>Keyingi mavzudagi <strong>Docker Compose</strong> har bir xizmatni avtomatik bitta tarmoqqa qo'yadi va ularni <strong>xizmat nomi</strong> bilan bog'laydi. Ya'ni <code>docker-compose.yml</code>da <code>DB_HOST: database</code> yozsangiz, <code>database</code> — shu compose'dagi boshqa xizmatning nomi. Qo'lda tarmoq yaratish shart bo'lmaydi.</p></div>\n<h2>Tarmoq buyruqlari</h2>\n<pre>docker network create mening-tarmoq     # yaratish\ndocker network ls                        # ro'yxat\ndocker network inspect mening-tarmoq     # batafsil (qaysi konteynerlar ulangan)\ndocker network connect mening-tarmoq web # mavjud konteynerni ulash\ndocker network disconnect mening-tarmoq web  # uzish\ndocker network rm mening-tarmoq          # o'chirish</pre>\n<p><code>docker network inspect</code> — qaysi konteynerlar tarmoqda ekanini va ularning IP'larini ko'rsatadi; nosozlikni topishda foydali.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Bir tarmoqda bo'lishi shart</div><p>Ikki konteyner bir-birini nom bilan ko'rishi uchun ular <strong>bitta user-defined tarmoqda</strong> bo'lishi kerak. Har xil tarmoqdagi konteynerlar bir-birini topa olmaydi.</p></div>\n<p>Shu bilan Network mavzusini yakunladik. Endi hamma bilimni birlashtiramiz: keyingi mavzuda <strong>Docker Compose</strong> bilan ko'p konteynerli loyihani bitta fayl va bitta buyruq bilan boshqaramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>User-defined bridge tarmoqning asosiy afzalligi nima?</p>",
+   "options": [
+    "Konteynerlar bir-birini nom bilan topadi (IP kerak emas)",
+    "Portni avtomatik ochadi",
+    "Kamroq joy egallaydi",
+    "Tezroq internet"
+   ]
+  },
+  {
+   "q": "<p>Konteynerni tarmoqqa qanday ulaysiz (ishga tushirishda)?</p>",
+   "options": [
+    "<code>-e KEY=val</code>",
+    "<code>-p 8000:8000</code>",
+    "<code>-v data:/app</code>",
+    "<code>--network mening-tarmoq</code>"
+   ]
+  },
+  {
+   "q": "<p><code>web</code> konteyneri <code>baza</code>ga qanday ulanadi (bir tarmoqda bo'lsa)?</p>",
+   "options": [
+    "Faqat IP manzil bilan",
+    "Ulanib bo'lmaydi",
+    "<code>baza</code> nomi bilan (DB_HOST=baza) — Docker uni to'g'ri IP'ga aylantiradi",
+    "Faqat port bilan"
+   ]
+  },
+  {
+   "q": "<p>Ikki konteyner bir-birini nom bilan ko'rishi uchun sharti nima?</p>",
+   "options": [
+    "Bir xil portda bo'lishi",
+    "Internet tez bo'lishi",
+    "Bitta user-defined tarmoqda bo'lishi",
+    "Bir xil image'dan bo'lishi"
+   ]
+  },
+  {
+   "q": "<p><code>docker network inspect</code> nima ko'rsatadi?</p>",
+   "options": [
+    "Tarmoqdagi konteynerlar va ularning IP'larini (batafsil)",
+    "Image ro'yxatini",
+    "Volume'larni",
+    "Loglarni"
+   ]
+  },
+  {
+   "q": "<p>Docker Compose tarmoq bilan nima qiladi?</p>",
+   "options": [
+    "Faqat portni ochadi",
+    "Hech narsa, qo'lda yaratish kerak",
+    "Xizmatlarni avtomatik bitta tarmoqqa qo'yib, nom bilan bog'laydi",
+    "Tarmoqni o'chiradi"
+   ]
+  }
+ ],
+ "source": "20-konteynerlar-aloqasi"
+}

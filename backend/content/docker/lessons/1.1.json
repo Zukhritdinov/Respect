@@ -1,0 +1,65 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Nega Docker kerak",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> \"Mening kompyuterimda ishlayotgandi\" muammosini va Docker uni qanday hal qilishini tushunish.</p>\n<div class=\"theory\"><p>Bu kursda siz <strong>Docker</strong>ni noldan o'rganasiz — bitta konteyner ishga tushirishdan to to'liq web-ilovani (backend, ma'lumotlar bazasi, Redis, Nginx) bitta buyruq bilan serverga joylashgacha. Boshlashdan oldin, umuman Docker nega kerakligini tushunib olaylik — chunki muammoni ko'rmasdan yechimning qadriga yetmaysiz.</p>\n<h2>\"Mening kompyuterimda ishlayotgandi!\"</h2>\n<p>Dasturlashdagi eng mashhur va asabni buzadigan muammolardan biri shu gap bilan boshlanadi: <em>\"It works on my machine\"</em> — \"mening kompyuterimda ishlayotgandi-ku!\".</p>\n<p>Tasavvur qiling, siz bitta FastAPI (yoki Django) loyihasini yozdingiz. U sizning noutbukingizda ajoyib ishlayapti. Sababi — sizda:</p>\n<ul><li>aniq <strong>Python 3.12</strong> versiyasi o'rnatilgan;</li><li>kerakli <strong>kutubxonalar</strong> to'g'ri versiyalarda turibdi;</li><li>ma'lum bir <strong>PostgreSQL</strong> versiyasi ishlab turibdi.</li></ul>\n<p>Endi loyihani serverga (masalan, AWS yoki oddiy VPS) yuklaysiz — va u <strong>ishlamay qoladi</strong>. Nega? Chunki serverda boshqa Python versiyasi, eskirgan kutubxonalar yoki umuman boshqa operatsion tizim bo'lishi mumkin. Kodingiz bir xil, lekin <strong>muhit</strong> boshqacha.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Dependency Hell (qaramliklar jahannami)</div><p>Bitta serverda bitta loyiha Python 3.8, boshqasi Python 3.12 talab qilsa — ularni yonma-yon yurgizish bosh og'rig'iga aylanadi. Har xil loyiha har xil versiyadagi kutubxonalarni so'raydi va ular bir-biriga xalal beradi. Bu \"dependency hell\" deyiladi.</p></div>\n<h2>Docker nima</h2>\n<p><strong>Docker</strong> — bu dasturni va u ishlashi uchun kerak bo'lgan <strong>hamma narsani</strong> (kod, runtime, kutubxonalar, sozlamalar) bitta <strong>qutiga</strong> — <strong>konteynerga</strong> — joylab beradigan platforma.</p>\n<p>Bu qutining ichida dasturingiz uchun kerakli muhit to'liq mujassam. Shuning uchun konteyner qayerga borishidan qat'i nazar — xoh sizning noutbukingiz, xoh hamkasbingizning kompyuteri, xoh AWS serveri — <strong>doim bir xil muhitda, bir xil ishlaydi</strong>.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Oddiy o'xshatish</div><p>Docker konteynerini <strong>ko'chma qutiga</strong> o'xshating. Siz uyingizdagi jihozni qutiga joylab, boshqa shaharga olib borsangiz — qutini ochganingizda ichidagi hammasi joyida. Docker ham dasturingizni \"muhiti bilan birga\" qadoqlab beradi: ko'chirganda hech narsa buzilmaydi.</p></div>\n<h2>Docker qayerda ishlatiladi</h2>\n<ul><li><strong>Deploy</strong> — ilovani serverga bir xil muhitda, xatosiz chiqarish (eng ko'p shu uchun).</li><li><strong>Jamoaviy ish</strong> — yangi dasturchi jamoaga qo'shilganda muhitni soat-soatlab sozlamaydi: bitta <code>docker compose up</code> yozadi va butun tizim (backend, baza, Redis...) uning kompyuterida ishga tushadi.</li><li><strong>Turli loyihalarni izolyatsiya qilish</strong> — har bir loyiha o'z qutisida, bir-biriga xalal bermaydi.</li><li><strong>Bir xil narsani ko'p marta ishga tushirish</strong> — bitta bazadan o'nlab nusxani bemalol ko'tarish.</li></ul>\n<h2>Agar Docker ishlatmasak</h2>\n<p>Agar Docker bo'lmasa, har safar serverga chiqarganda qaramliklar muammosiga duch kelasiz. Xatolar ko'pincha faqat <strong>serverda</strong> — ya'ni eng noqulay paytda — paydo bo'ladi. Muhitni har bir kompyuterda qo'lda sozlash ko'p vaqt oladi va xatoga moyil.</p>\n<p>Keyingi darsda Docker <strong>qanday</strong> ishlashini — virtual mashinadan nimasi bilan farq qilishini va nega bunchalik yengilligini ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>\"It works on my machine\" muammosi nimadan kelib chiqadi?</p>",
+   "options": [
+    "Telegramning yangilanishidan",
+    "Kodning o'zi noto'g'ri yozilganidan",
+    "Internet sekinligidan",
+    "Kod bir xil bo'lsa ham, kompyuter va server muhiti (versiyalar, OT) har xil bo'lishidan"
+   ]
+  },
+  {
+   "q": "<p>Docker asosan nima qiladi?</p>",
+   "options": [
+    "Internetni tezlashtiradi",
+    "Faqat ma'lumotlar bazasi yaratadi",
+    "Dasturni muhiti bilan birga bitta konteynerga qadoqlaydi, u hamma joyda bir xil ishlaydi",
+    "Kodni avtomatik yozib beradi"
+   ]
+  },
+  {
+   "q": "<p>\"Dependency hell\" nima?</p>",
+   "options": [
+    "Dasturdagi mantiqiy xato",
+    "Turli loyihalar turli versiyadagi qaramliklarni talab qilib, bir-biriga xalal berishi",
+    "Juda ko'p konteyner ochilishi",
+    "Serverning o'chib qolishi"
+   ]
+  },
+  {
+   "q": "<p>Yangi dasturchi jamoaga qo'shilganda Docker qanday yordam beradi?</p>",
+   "options": [
+    "Unga yangi kompyuter sotib beradi",
+    "Kodni o'zi yozib beradi",
+    "Bitta <code>docker compose up</code> buyrug'i bilan butun muhit uning kompyuterida ishga tushadi",
+    "Internetni ulaydi"
+   ]
+  },
+  {
+   "q": "<p>Konteyner boshqa kompyuterga ko'chirilganda nima bo'ladi?</p>",
+   "options": [
+    "Har safar qaytadan sozlash kerak bo'ladi",
+    "Faqat Windowsda ishlaydi",
+    "Ichidagi muhit saqlanib qoladi va dastur bir xil ishlaydi",
+    "Ma'lumotlar o'chib ketadi"
+   ]
+  },
+  {
+   "q": "<p>Docker ishlatmaslikning asosiy kamchiligi nima?</p>",
+   "options": [
+    "Internet o'chadi",
+    "Kod umuman ishlamaydi",
+    "Har deployda qaramlik muammosi va faqat serverda chiqadigan xatolar ko'payadi",
+    "Python kerak bo'lmaydi"
+   ]
+  }
+ ],
+ "source": "01-nega-docker"
+}

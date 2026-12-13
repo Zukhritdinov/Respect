@@ -1,0 +1,65 @@
+{
+ "id": "6.2",
+ "topic": 6,
+ "title": "Dockerfile instruksiyalari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> ENV, ARG, EXPOSE, ADD, USER, LABEL, VOLUME instruksiyalarining vazifasini bilish.</p>\n<div class=\"theory\"><p>Birinchi Dockerfile'ni yozdik (FROM, WORKDIR, COPY, RUN, CMD). Endi tez-tez ishlatiladigan qolgan instruksiyalarni ko'rib chiqamiz.</p>\n<h2>ENV — muhit o'zgaruvchilari</h2>\n<p>Image ichida muhit o'zgaruvchisi (environment variable) o'rnatadi:</p>\n<pre>ENV NODE_ENV=production\nENV APP_PORT=8000</pre>\n<p>Dastur bu qiymatlarni o'qib ishlaydi (masalan, Python'da <code>os.environ[\"APP_PORT\"]</code>).</p>\n<h2>ARG — qurilish paytidagi o'zgaruvchi</h2>\n<p><code>ARG</code> faqat <strong>qurilish paytida</strong> (<code>docker build</code>) ishlaydigan o'zgaruvchi:</p>\n<pre>ARG VERSION=1.0</pre>\n<p>Qurishda qiymat berish mumkin: <code>docker build --build-arg VERSION=2.0 -t ilova .</code></p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">ENV va ARG farqi</div><p><code>ARG</code> — faqat <strong>qurilish paytida</strong> mavjud, tayyor konteynerda yo'q. <code>ENV</code> — konteyner <strong>ishlab turganda</strong> ham mavjud. Maxfiy ma'lumot (parol) uchun ikkalasi ham ishonchli emas — buning uchun alohida yo'llar bor (10-mavzu).</p></div>\n<h2>EXPOSE — qaysi port</h2>\n<p>Konteyner qaysi portda tinglashini <strong>hujjatlaydi</strong>:</p>\n<pre>EXPOSE 8000</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">EXPOSE portni OCHMAYDI</div><p><code>EXPOSE</code> faqat \"bu konteyner 8000-portda ishlaydi\" deb <strong>belgi</strong> qo'yadi — u portni tashqariga ochmaydi. Portni haqiqatan ochish uchun <code>docker run -p 8000:8000</code> kerak. <code>EXPOSE</code> — hujjatlash va boshqa vositalar uchun ishora, xolos.</p></div>\n<h2>COPY va ADD</h2>\n<p>Ikkalasi ham fayl nusxalaydi, lekin <code>ADD</code> qo'shimcha qila oladi:</p>\n<ul><li><strong>COPY</strong> — oddiy nusxalash (afzal, chunki aniq va bashoratli);</li><li><strong>ADD</strong> — nusxalash + tar-arxivni avtomatik ochish + URL'dan yuklash.</li></ul>\n<p>Odatda <strong>COPY</strong> ishlating; <code>ADD</code> faqat arxivni ochish kerak bo'lganda.</p>\n<h2>USER — qaysi foydalanuvchi</h2>\n<p>Konteyner ichidagi dastur qaysi foydalanuvchi nomidan ishlashini belgilaydi:</p>\n<pre>USER app</pre>\n<p>Standart holatda konteyner <code>root</code> (to'liq huquq) bilan ishlaydi — bu xavfsizlik uchun yomon. Productionda <code>root</code> bo'lmagan foydalanuvchiga o'tish tavsiya etiladi.</p>\n<h2>LABEL va VOLUME</h2>\n<ul><li><strong>LABEL</strong> — image'ga meta-ma'lumot (muallif, versiya) qo'shadi:</li></ul>\n<pre>  LABEL maintainer=\"Aliyev\" version=\"1.0\"</pre>\n<ul><li><strong>VOLUME</strong> — konteyner ichida ma'lumot saqlanadigan nuqta belgilaydi (7-mavzuda batafsil):</li></ul>\n<pre>  VOLUME /data</pre>\n<p>Keyingi darsda <code>CMD</code> va <code>ENTRYPOINT</code> farqini — ikkisi tez-tez chalkashadi — aniqlaymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>ENV</code> nima qiladi?</p>",
+   "options": [
+    "Image/konteynerga muhit o'zgaruvchisi o'rnatadi (dastur o'qiydi)",
+    "Fayl nusxalaydi",
+    "Portni ochadi",
+    "Faqat qurilish paytida ishlaydigan o'zgaruvchi"
+   ]
+  },
+  {
+   "q": "<p><code>ARG</code> va <code>ENV</code> farqi nima?</p>",
+   "options": [
+    "ARG portni ochadi",
+    "ARG faqat qurilish paytida, ENV konteyner ishlaganda ham mavjud",
+    "ARG ishlaganda, ENV qurilishda",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>EXPOSE 8000</code> nima qiladi?</p>",
+   "options": [
+    "Konteynerni ishga tushiradi",
+    "Kutubxona o'rnatadi",
+    "Portni tashqariga ochadi",
+    "Konteyner 8000-portda ishlashini hujjatlaydi (portni ochmaydi)"
+   ]
+  },
+  {
+   "q": "<p><code>COPY</code> va <code>ADD</code> orasida qaysi biri odatda afzal?</p>",
+   "options": [
+    "ADD doim afzal",
+    "Hech biri",
+    "COPY — aniq va bashoratli; ADD faqat arxiv ochish kerak bo'lganda",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>USER app</code> nega muhim?</p>",
+   "options": [
+    "Portni ochadi",
+    "Kutubxona o'rnatadi",
+    "Konteynerni root o'rniga oddiy foydalanuvchi bilan ishlatish — xavfsizroq",
+    "Image hajmini kamaytiradi"
+   ]
+  },
+  {
+   "q": "<p><code>LABEL</code> nima qo'shadi?</p>",
+   "options": [
+    "Kutubxona",
+    "Yangi port",
+    "Image'ga meta-ma'lumot (muallif, versiya)",
+    "Yangi konteyner"
+   ]
+  }
+ ],
+ "source": "14-dockerfile-instruksiyalar"
+}

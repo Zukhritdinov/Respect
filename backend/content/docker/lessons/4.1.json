@@ -1,0 +1,65 @@
+{
+ "id": "4.1",
+ "topic": 4,
+ "title": "Konteyner ishga tushirish va port ochish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>docker run</code> ni nom, fon rejimi va port bilan ishlatish; <code>docker ps</code> natijasini o'qish.</p>\n<div class=\"theory\"><p>Endi konteynerlar bilan amalda ishlaymiz. Bu darsda doim ishlab turadigan konteynerni (web-server) ishga tushiramiz va unga brauzerdan kiramiz.</p>\n<h2>Doim ishlaydigan konteyner: nginx</h2>\n<p><code>nginx</code> — mashhur web-server. Uni ishga tushiramiz:</p>\n<pre>docker run nginx</pre>\n<p>Bu konteyner, <code>hello-world</code>dan farqli, <strong>to'xtamaydi</strong> — u doim so'rov kutadi. Terminal band bo'lib qoladi. To'xtatish uchun <code>Ctrl+C</code> bosing.</p>\n<h2>Fon rejimi: -d</h2>\n<p>Konteynerni fonda (terminalni band qilmasdan) ishga tushirish uchun <code>-d</code> (detached) bayrog'i:</p>\n<pre>docker run -d nginx</pre>\n<p>Endi konteyner fonda ishlaydi, terminal bo'sh qoladi. Docker konteyner ID'sini chiqaradi.</p>\n<h2>Nom berish: --name</h2>\n<p>Har bir konteynerga Docker tasodifiy nom beradi (masalan <code>brave_tesla</code>). O'zingiz nom bersangiz, keyin unga murojaat qilish oson:</p>\n<pre>docker run -d --name mening-web nginx</pre>\n<p>Endi <code>mening-web</code> nomi bilan konteynerni to'xtatish, qayta yoqish va o'chirish mumkin.</p>\n<h2>Port ochish: -p</h2>\n<p>Konteyner izolyatsiya qilingan — uning ichidagi nginx <code>80</code>-portda ishlayapti, lekin tashqaridan (brauzerdan) unga kira olmaysiz. <strong>Port mapping</strong> shuni hal qiladi: host kompyuter portini konteyner portiga bog'laydi.</p>\n<pre>docker run -d --name mening-web -p 8080:80 nginx</pre>\n<p><code>-p 8080:80</code> degani: <strong>host</strong>ning <code>8080</code>-portiga kelgan so'rovni <strong>konteyner</strong>ning <code>80</code>-portiga uzat. Endi brauzerda <code>http://localhost:8080</code> ni oching — nginx sahifasini ko'rasiz.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Tartib: host:container</div><p><code>-p</code> da tartib doim <code>host_port:container_port</code>. Chapdagi — kompyuteringiz porti, o'ngdagi — konteyner ichidagi port. Ularni adashtirsangiz, sahifaga kira olmaysiz.</p></div>\n<h2>Ishlayotganini ko'rish</h2>\n<pre>docker ps</pre>\n<p>Ustunlar: <strong>CONTAINER ID</strong> (qisqa identifikator), <strong>IMAGE</strong> (qaysi image'dan), <strong>STATUS</strong> (masalan <code>Up 2 minutes</code>), <strong>PORTS</strong> (<code>0.0.0.0:8080-&gt;80/tcp</code>), <strong>NAMES</strong> (nomi).</p>\n<p>Keyingi darsda ishlayotgan konteynerni boshqarish va ichiga kirishni o'rganamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>-d</code> bayrog'i nima qiladi?</p>",
+   "options": [
+    "Image yuklab oladi",
+    "Konteynerni fonda (terminalni band qilmasdan) ishga tushiradi",
+    "Konteynerni o'chiradi",
+    "Portni ochadi"
+   ]
+  },
+  {
+   "q": "<p><code>--name mening-web</code> nima uchun kerak?</p>",
+   "options": [
+    "Image nomini o'zgartirish uchun",
+    "Port ochish uchun",
+    "Konteynerga tushunarli nom berib, keyin unga oson murojaat qilish uchun",
+    "Parol qo'yish uchun"
+   ]
+  },
+  {
+   "q": "<p><code>-p 8080:80</code> nimani anglatadi?</p>",
+   "options": [
+    "8080 va 80 portlar o'chiriladi",
+    "8080 ta konteyner ishga tushadi",
+    "Konteynerning 8080-porti host'ning 80-portiga",
+    "Host'ning 8080-porti konteynerning 80-portiga bog'lanadi"
+   ]
+  },
+  {
+   "q": "<p><code>-p</code> dagi port tartibi qanday?</p>",
+   "options": [
+    "container_port:host_port",
+    "host_port:container_port (chap — kompyuter, o'ng — konteyner)",
+    "Tartib ahamiyatsiz",
+    "Faqat bitta raqam yoziladi"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>docker run nginx</code> (bayroqsiz) terminalni band qiladi?</p>",
+   "options": [
+    "nginx doim ishlab turadigan server — u to'xtamaydi, terminalni egallaydi",
+    "Xato bo'lgani uchun",
+    "Internet sekinligidan",
+    "Image buzuqligidan"
+   ]
+  },
+  {
+   "q": "<p><code>docker ps</code> dagi STATUS \"Up 2 minutes\" nimani bildiradi?</p>",
+   "options": [
+    "Image hajmi",
+    "Port raqami",
+    "Konteyner 2 daqiqa oldin o'chgan",
+    "Konteyner 2 daqiqadan beri ishlab turibdi"
+   ]
+  }
+ ],
+ "source": "07-run-ps-port"
+}

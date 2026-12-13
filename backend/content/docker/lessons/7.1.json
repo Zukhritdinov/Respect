@@ -1,0 +1,65 @@
+{
+ "id": "7.1",
+ "topic": 7,
+ "title": "Nega Volume kerak",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Konteyner o'chganda ma'lumot yo'qolishi muammosini va Volume bu muammoni qanday hal qilishini tushunish.</p>\n<div class=\"theory\"><p>Docker'ning eng muhim va boshlang'ichlar ko'p adashadigan mavzusiga keldik — <strong>ma'lumotni saqlash</strong>.</p>\n<h2>Muammo: konteyner o'chsa, ma'lumot ketadi</h2>\n<p>Konteyner ichidagi hamma o'zgarish (yangi fayllar, bazadagi yozuvlar) konteynerning o'zida saqlanadi. Konteyner <strong>o'chirilsa</strong> — bu ma'lumotning hammasi <strong>yo'qoladi</strong>.</p>\n<p>Buni sinab ko'raylik. PostgreSQL konteynerini ishga tushiring, unga ma'lumot yozing, so'ng:</p>\n<pre>docker rm -f mening-baza</pre>\n<p>Konteyner bilan birga bazadagi <strong>barcha jadvallar va yozuvlar ham o'chadi</strong>. Yangi konteyner ko'tarsangiz — bo'm-bo'sh baza.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Bu nega xavfli</div><p>Tasavvur qiling, serverda foydalanuvchilar bazasi konteynerda ishlab turibdi. Konteynerni yangilash uchun uni o'chirib, yangi versiyasini ko'tarsangiz — barcha foydalanuvchilar ma'lumoti yo'qoladi. Shuning uchun <strong>baza ma'lumoti hech qachon konteyner ichida qolmasligi kerak</strong>.</p></div>\n<h2>Yechim: Volume</h2>\n<p><strong>Volume</strong> — bu ma'lumotni konteynerdan <strong>tashqarida</strong>, host kompyuterda saqlaydigan mexanizm. Konteyner o'chsa ham, Volume'dagi ma'lumot qoladi. Yangi konteyner shu Volume'ni ulab, eski ma'lumot bilan ishlaydi.</p>\n<p>Oddiy o'xshatish: konteyner — <strong>kompyuter</strong>, Volume — <strong>tashqi disk (fleshka)</strong>. Kompyuterni almashtirsangiz ham, fleshkadagi fayllar joyida.</p>\n<h2>Volume bilan baza</h2>\n<pre>docker run -d --name mening-baza \\\n  -v baza-data:/var/lib/postgresql/data \\\n  -e POSTGRES_PASSWORD=pass \\\n  postgres:16</pre>\n<ul><li><code>-v baza-data:/var/lib/postgresql/data</code> — <code>baza-data</code> nomli Volume'ni konteynerning baza papkasiga ulaydi;</li><li>PostgreSQL ma'lumotni shu papkaga yozadi — ya'ni aslida Volume'ga, host'ga.</li></ul>\n<p>Endi <code>docker rm -f mening-baza</code> qilsangiz ham, <code>baza-data</code> Volume'i va undagi ma'lumot <strong>qoladi</strong>. Yangi konteynerni shu Volume bilan ko'tarsangiz — ma'lumot joyida.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Ma'lumot qayda saqlanishini bilish</div><p>Konteyner qaysi papkaga ma'lumot yozishini uning hujjatidan bilib olish kerak. Masalan PostgreSQL — <code>/var/lib/postgresql/data</code>, MySQL — <code>/var/lib/mysql</code>. Shu papkani Volume'ga ulaymiz.</p></div>\n<p>Keyingi darsda Volume turlarini (named volume va bind mount) va buyruqlarini batafsil ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Konteyner o'chirilganda ichidagi ma'lumotga nima bo'ladi?</p>",
+   "options": [
+    "Image'ga ko'chadi",
+    "Volume ishlatilmasa — yo'qoladi",
+    "Internetga yuklanadi",
+    "Avtomatik saqlanadi"
+   ]
+  },
+  {
+   "q": "<p>Volume nima qiladi?</p>",
+   "options": [
+    "Ma'lumotni konteynerdan tashqarida (host'da) saqlaydi — konteyner o'chsa ham qoladi",
+    "Konteynerni tezlashtiradi",
+    "Portni ochadi",
+    "Image quradi"
+   ]
+  },
+  {
+   "q": "<p><code>-v baza-data:/var/lib/postgresql/data</code> nima qiladi?</p>",
+   "options": [
+    "Portni ochadi",
+    "Image yuklaydi",
+    "Yangi konteyner yaratadi",
+    "baza-data Volume'ini konteynerning baza papkasiga ulaydi"
+   ]
+  },
+  {
+   "q": "<p>Volume bilan ishlaganda <code>docker rm -f</code> dan keyin ma'lumot?</p>",
+   "options": [
+    "Yo'qoladi",
+    "Qoladi — yangi konteyner shu Volume bilan uni ko'radi",
+    "Image'ga o'tadi",
+    "Shifrlanadi"
+   ]
+  },
+  {
+   "q": "<p>PostgreSQL ma'lumotni qaysi papkaga yozadi?</p>",
+   "options": [
+    "/var/lib/postgresql/data",
+    "/tmp",
+    "/home",
+    "/app"
+   ]
+  },
+  {
+   "q": "<p>Baza konteynerini Volume'siz yangilasangiz nima bo'ladi?</p>",
+   "options": [
+    "Eski ma'lumot yo'qoladi",
+    "Konteyner tezlashadi",
+    "Hech narsa o'zgarmaydi",
+    "Ma'lumot ikkilanadi"
+   ]
+  }
+ ],
+ "source": "17-nega-volume"
+}

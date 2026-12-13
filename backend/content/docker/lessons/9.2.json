@@ -1,0 +1,65 @@
+{
+ "id": "9.2",
+ "topic": 9,
+ "title": "Compose fayl va buyruqlari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> docker-compose.yml ning asosiy kalitlari va <code>up/down/build/ps/logs/exec</code> buyruqlarini bilish.</p>\n<div class=\"theory\"><p>Compose nega kerakligini ko'rdik. Endi <code>docker-compose.yml</code>ning asosiy qismlarini va kundalik buyruqlarini batafsil o'rganamiz.</p>\n<h2>Fayl tuzilmasi</h2>\n<pre>services:              # xizmatlar (konteynerlar)\n  web:\n    build: .           # shu papkadagi Dockerfile'dan quriladi\n    ports:\n      - \"8000:8000\"    # host:container\n    environment:       # muhit o'zgaruvchilari\n      DB_HOST: database\n    depends_on:        # avval nima ishga tushsin\n      - database\n    volumes:\n      - ./app:/app     # bind mount (kod)\n\n  database:\n    image: postgres:16 # tayyor image'dan\n    environment:\n      POSTGRES_PASSWORD: pass\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:               # named volume'lar\n  db-data:</pre>\n<h2>Asosiy kalitlar</h2>\n<ul><li><strong>services</strong> — loyihadagi har bir konteyner (xizmat). Har birining nomi (web, database) tarmoq ichida uning manzili bo'ladi.</li><li><strong>build</strong> — xizmat o'z Dockerfile'idan quriladi (<code>build: .</code>).</li><li><strong>image</strong> — tayyor image ishlatiladi (<code>image: postgres:16</code>).</li><li><strong>ports</strong> — <code>\"host:container\"</code> port mapping.</li><li><strong>environment</strong> — muhit o'zgaruvchilari.</li><li><strong>depends_on</strong> — ishga tushish tartibi (avval <code>database</code>, keyin <code>web</code>).</li><li><strong>volumes</strong> — ma'lumot saqlash (named volume yoki bind mount).</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">depends_on \"tayyor\" degani emas</div><p><code>depends_on</code> faqat ishga tushish <strong>tartibini</strong> kafolatlaydi — ya'ni <code>database</code> konteyneri <code>web</code>dan oldin <strong>boshlanadi</strong>. Lekin baza <strong>to'liq tayyor</strong> (so'rov qabul qilishga shay) bo'lganini kafolatlamaydi. Baza \"tayyor\"ligini kutish uchun <code>healthcheck</code> ishlatiladi (10-mavzu).</p></div>\n<h2>Asosiy buyruqlar</h2>\n<pre>docker compose up              # ishga tushiradi (loglar ekranda)\ndocker compose up -d           # fonda ishga tushiradi\ndocker compose down            # to'xtatadi va o'chiradi\ndocker compose down -v         # volume'lar bilan birga o'chiradi (ma'lumot ketadi!)\ndocker compose build           # image'larni qayta quradi\ndocker compose ps              # loyihadagi konteynerlar holati\ndocker compose logs            # barcha xizmatlar loglari\ndocker compose logs -f web     # faqat web, jonli\ndocker compose exec web bash   # web konteyneri ichiga kirish\ndocker compose restart web     # bitta xizmatni qayta yoqish</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">up --build</div><p>Kodni yoki Dockerfile'ni o'zgartirsangiz, <code>docker compose up --build</code> deng — u avval image'ni qayta quradi, so'ng ishga tushiradi. Oddiy <code>up</code> eski image'ni ishlatishi mumkin.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">down -v ehtiyotkorlik</div><p><code>docker compose down -v</code> — konteynerlar bilan birga <strong>volume'larni ham</strong> o'chiradi, ya'ni <strong>baza ma'lumoti yo'qoladi</strong>. Oddiy <code>down</code> volume'larni saqlaydi. <code>-v</code> ni faqat ataylab ma'lumotni tozalamoqchi bo'lganda ishlating.</p></div>\n<p>Keyingi darsda real birinchi compose loyihani (web + baza) to'liq yig'amiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>services</code> bo'limida nima yoziladi?</p>",
+   "options": [
+    "Faqat volume'lar",
+    "Faqat portlar",
+    "Python kodi",
+    "Loyihadagi har bir konteyner (xizmat) va uning sozlamasi"
+   ]
+  },
+  {
+   "q": "<p><code>build: .</code> va <code>image: postgres:16</code> farqi nima?</p>",
+   "options": [
+    "build tayyor image, image quradi",
+    "Ikkalasi portni ochadi",
+    "build — o'z Dockerfile'idan quradi; image — tayyor image ishlatadi",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>depends_on</code> nimani kafolatlaydi?</p>",
+   "options": [
+    "Portni ochilishini",
+    "Baza so'rovga shayligini",
+    "Kodning to'g'riligini",
+    "Ishga tushish tartibini (xizmat oldin boshlanadi), lekin \"to'liq tayyor\"ligini emas"
+   ]
+  },
+  {
+   "q": "<p><code>docker compose down -v</code> nima qiladi?</p>",
+   "options": [
+    "Konteynerlarni va volume'larni o'chiradi — baza ma'lumoti yo'qoladi",
+    "Volume'larni saqlaydi",
+    "Image yuklaydi",
+    "Faqat to'xtatadi"
+   ]
+  },
+  {
+   "q": "<p>Kodni o'zgartirgach image'ni qayta qurib ishga tushirish uchun?</p>",
+   "options": [
+    "docker compose logs",
+    "docker compose ps",
+    "docker compose up",
+    "docker compose up --build"
+   ]
+  },
+  {
+   "q": "<p>Bitta xizmat (web) ichiga kirish buyrug'i?</p>",
+   "options": [
+    "docker compose build web",
+    "docker compose exec web bash",
+    "docker compose ps web",
+    "docker compose up web"
+   ]
+  }
+ ],
+ "source": "22-compose-buyruqlari"
+}

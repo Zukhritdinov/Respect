@@ -1,0 +1,65 @@
+{
+ "id": "11.4",
+ "topic": 11,
+ "title": "So'nggi qulayliklar va keyingi qadam",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>docker init</code>, <code>docker compose watch</code> kabi yangi qulayliklarni bilish va keyingi o'rganish yo'nalishini belgilash.</p>\n<div class=\"theory\"><p>Kursning yakuniy darsiga keldik. Docker'ning yangi qulayliklarini va bundan keyin nimani o'rganish kerakligini ko'ramiz.</p>\n<h2>docker init — avtomatik boshlash</h2>\n<p>Yangi loyihada Dockerfile va compose faylni qo'lda yozish o'rniga Docker o'zi yordam beradi:</p>\n<pre>docker init</pre>\n<p>U loyihangizni ko'rib (Python, Node, Go...), savollar beradi va siz uchun <code>Dockerfile</code>, <code>.dockerignore</code> va <code>compose.yaml</code> ning boshlang'ich variantini yaratadi. Keyin uni o'z ehtiyojingizga moslaysiz. Yangi loyihani tez boshlash uchun qulay.</p>\n<h2>docker compose watch — avtomatik yangilash</h2>\n<p>Development'da kodni o'zgartir ganda konteynerni qo'lda qayta ko'tarish zerikarli. <code>watch</code> buni avtomatlashtiradi:</p>\n<pre>docker compose watch</pre>\n<p>U fayllarni kuzatadi va o'zgarishda konteynerni avtomatik yangilaydi (yoki qayta quradi). <code>compose.yaml</code>da qaysi fayllar kuzatilishini belgilaysiz. Bu bind mount'ga o'xshash, lekin aniqroq boshqariladi.</p>\n<h2>Qisqa takrorlash — nimani o'rgandik</h2>\n<ul><li><strong>Nega Docker</strong> — \"works on my machine\" muammosi, konteyner vs VM;</li><li><strong>Image va Container</strong> — chizma va jonli nusxa, qatlamlar;</li><li><strong>Buyruqlar</strong> — run, ps, exec, logs, images, pull/push, prune;</li><li><strong>Dockerfile</strong> — o'z image'ingizni qurish, kesh, <code>.dockerignore</code>;</li><li><strong>Volumes</strong> — ma'lumotni saqlash;</li><li><strong>Network</strong> — konteynerlarni nom orqali bog'lash;</li><li><strong>Compose</strong> — butun loyihani bitta fayl va bitta buyruq bilan;</li><li><strong>Production</strong> — gunicorn, Nginx, maxfiylik, healthcheck.</li></ul>\n<h2>Keyingi qadam</h2>\n<p>Docker bitta serverda ajoyib. Lekin loyiha o'ssa va <strong>ko'p serverda</strong> ishlashi, avtomatik masshtablanishi kerak bo'lsa — <strong>orkestratsiya</strong> vositalari kiradi:</p>\n<ul><li><strong>Docker Swarm</strong> — Docker'ning o'z, oddiyroq orkestratori;</li><li><strong>Kubernetes (k8s)</strong> — sanoat standarti; ko'p serverda yuzlab konteynerni boshqaradi, avtomatik tiklaydi va masshtablaydi.</li></ul>\n<p>Bular — keyingi bosqich. Ammo ularga o'tishdan oldin Docker'ni mustahkam bilish shart — bu kursda aynan shuni qildingiz.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Mashq qiling</div><p>Eng yaxshi o'rganish — amaliyot. O'z loyihangiz (masalan FastAPI yoki Django) uchun Dockerfile va <code>docker-compose.yml</code> yozib, uni to'liq ishga tushiring: web + baza + Redis. Keyin uni serverga chiqaring. Shundagina bilim mustahkamlanadi.</p></div>\n<p>Tabriklaymiz — Docker kursini yakunladingiz! Endi \"mening kompyuterimda ishlayotgandi\" muammosi siz uchun tarixda qoldi. 🐳</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>docker init</code> nima qiladi?</p>",
+   "options": [
+    "Loyihani ko'rib, Dockerfile/.dockerignore/compose ning boshlang'ich variantini yaratadi",
+    "Image yuklaydi",
+    "Docker'ni o'rnatadi",
+    "Konteynerni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p><code>docker compose watch</code> nima qiladi?</p>",
+   "options": [
+    "Loglarni ko'rsatadi",
+    "Volume o'chiradi",
+    "Fayllar o'zgarishini kuzatib, konteynerni avtomatik yangilaydi",
+    "Portni ochadi"
+   ]
+  },
+  {
+   "q": "<p>Loyiha ko'p serverda ishlashi va avtomatik masshtablanishi kerak bo'lsa, nima kiradi?</p>",
+   "options": [
+    "Faqat Nginx",
+    "Katta volume",
+    "Orkestratsiya (Docker Swarm yoki Kubernetes)",
+    "Yangi Dockerfile"
+   ]
+  },
+  {
+   "q": "<p>Kubernetes (k8s) nima?</p>",
+   "options": [
+    "Ko'p serverda yuzlab konteynerni boshqaradigan sanoat standarti orkestrator",
+    "Image registry",
+    "Dasturlash tili",
+    "Ma'lumotlar bazasi"
+   ]
+  },
+  {
+   "q": "<p>Docker'ni o'rgangach, orkestratsiyaga o'tishdan oldin nima muhim?</p>",
+   "options": [
+    "Docker asoslarini mustahkam bilish",
+    "Faqat Swarm ishlatish",
+    "Docker'ni unutish",
+    "Darhol k8s'ga o'tish"
+   ]
+  },
+  {
+   "q": "<p>Bilimni mustahkamlashning eng yaxshi yo'li qaysi?</p>",
+   "options": [
+    "Hech narsa qilmaslik",
+    "Faqat nazariyani o'qish",
+    "Videolarni ko'rish",
+    "O'z loyihangiz uchun Dockerfile + compose yozib, to'liq ishga tushirish"
+   ]
+  }
+ ],
+ "source": "30-songgi-keyingi-qadam"
+}

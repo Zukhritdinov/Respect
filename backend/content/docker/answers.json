@@ -1,0 +1,577 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "Muammo kodda emas — muhitda: versiyalar, kutubxonalar, operatsion tizim farq qiladi.",
+    "Docker kod + runtime + kutubxona + sozlamani bitta qutiga joylaydi.",
+    "Masalan bitta loyiha Python 3.8, boshqasi 3.12 talab qilsa, ularni yonma-yon yurgizish qiyinlashadi.",
+    "Muhitni qo'lda sozlash o'rniga bitta buyruq bilan hammasi ko'tariladi.",
+    "Docker dasturni \"muhiti bilan\" qadoqlaydi, shuning uchun ko'chirilganda buzilmaydi.",
+    "Muhit har joyda qo'lda sozlangani uchun xatolar ko'payadi va ko'pincha serverda bilinadi."
+   ]
+  },
+  "1.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3
+   ],
+   "explain": [
+    "Shu sababli VM ko'p resurs yeydi va sekin ishga tushadi.",
+    "Kernel umumiy bo'lgani uchun ortiqcha OT yuklanmaydi — konteyner yengil va tez.",
+    "Image — retsept/chizma; uni o'zgartirib bo'lmaydi.",
+    "Image chizma bo'lsa, Container shu chizma asosidagi tayyor, ishlayotgan nusxa.",
+    "Bitta Image'dan (masalan PostgreSQL) ko'p alohida Container ko'tarish mumkin.",
+    "VM OT ni to'liq yuklaydi, konteyner esa mavjud kernel ustida darhol ishga tushadi.",
+    "Ma'lumotni saqlab qolish uchun Volumes ishlatiladi (keyingi mavzularda)."
+   ]
+  },
+  "2.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    1,
+    3,
+    2,
+    3
+   ],
+   "explain": [
+    "Desktop grafik interfeys, Engine va compose'ni bitta o'rnatmada beradi.",
+    "WSL2 — Windows Subsystem for Linux; Docker Desktop uni avtomatik sozlaydi.",
+    "Daemon o'chiq bo'lsa, buyruqlar \"cannot connect to the Docker daemon\" xatosini beradi.",
+    "To'g'ri o'rnatilganda ikkala versiya ham ko'rinadi.",
+    "<code>docker info</code> tizim bo'yicha umumiy ma'lumotni beradi.",
+    "Docker Desktop'ni oching yoki Linuxda <code>systemctl start docker</code> bilan yoqing."
+   ]
+  },
+  "2.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    2,
+    0,
+    1,
+    1
+   ],
+   "explain": [
+    "Image lokalda topilmasa, Docker uni Hub'dan oladi, so'ng konteyner ishga tushiradi.",
+    "GitHub kod uchun bo'lsa, Docker Hub image'lar uchun.",
+    "<code>nom:tag</code> — tag odatda versiyani bildiradi.",
+    "Tegsiz yozilsa <code>:latest</code> deb qabul qilinadi.",
+    "Konteyner izolyatsiya qilingan — ichidagi muhit kompyuteringizga tegmaydi.",
+    "Konteyner o'z buyrug'ini bajarib bo'lsa to'xtaydi; doimiy xizmatlar esa to'xtamaydi."
+   ]
+  },
+  "3.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    1,
+    1,
+    3,
+    2
+   ],
+   "explain": [
+    "Image — retsept/chizma; o'zgarmas va o'qish uchun mo'ljallangan.",
+    "Har bir qatlam oldingisi ustiga qo'shiladi.",
+    "Faqat o'zgargan qatlam qayta quriladi, qolgani keshdan olinadi.",
+    "pull — olish, push — yuklash, build — qurish.",
+    "<code>docker images</code> nomi, tegi, ID va hajmni ko'rsatadi.",
+    "Image read-only; har konteyner bir xil toza holatdan boshlanadi."
+   ]
+  },
+  "3.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    0,
+    3,
+    2
+   ],
+   "explain": [
+    "Image retsept bo'lsa, Container — tayyorlangan, ishlayotgan nusxa.",
+    "Masalan bitta postgres image'idan ko'p alohida baza konteyneri ko'tariladi.",
+    "To'xtagan konteynerni <code>start</code> bilan qayta yoqsa bo'ladi; <code>rm</code> dan keyin esa yo'q.",
+    "To'xtaganlarni ham ko'rish uchun <code>-a</code> qo'shiladi.",
+    "<code>docker ps -a</code> barcha (ishlab turgan va to'xtagan) konteynerlarni ko'rsatadi.",
+    "Image va Container — ikki xil tushuncha, ro'yxatlari ham alohida."
+   ]
+  },
+  "4.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    3,
+    1,
+    0,
+    3
+   ],
+   "explain": [
+    "<code>-d</code> (detached) — fon rejimi; terminal bo'sh qoladi.",
+    "Nom bermaganda Docker tasodifiy nom beradi.",
+    "Tartib doim host:container.",
+    "Adashtirsangiz sahifaga kira olmaysiz.",
+    "Fon uchun <code>-d</code> ishlatiladi.",
+    "STATUS konteynerning hozirgi holatini ko'rsatadi."
+   ]
+  },
+  "4.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   "explain": [
+    "<code>exec -it ... bash</code> (yoki <code>sh</code>) konteyner ichidagi terminalga kiritadi.",
+    "<code>-f</code> follow; to'xtatish uchun Ctrl+C (konteyner emas, kuzatuv to'xtaydi).",
+    "Loglar — nosozlikni topishning birinchi manbai.",
+    "<code>-it</code> konteyner ichida to'liq ishlaydigan terminal beradi.",
+    "Ishlayotgan xizmatni tekshirish uchun odatda <code>exec</code>.",
+    "Yengil image'larda <code>docker exec -it konteyner sh</code>."
+   ]
+  },
+  "4.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    0,
+    3,
+    3,
+    1
+   ],
+   "explain": [
+    "Oddiy <code>rm</code> faqat to'xtagan konteynerni o'chiradi; <code>-f</code> majburan.",
+    "Odatda <code>stop</code> afzal; <code>kill</code> zudlik bilan uzadi.",
+    "inspect — chuqur texnik ma'lumot manbai.",
+    "Tartib: <code>docker cp manba maqsad</code>; bu yerda host → konteyner.",
+    "Resurslarni vaqtincha bo'shatish kerak bo'lganda qo'l keladi.",
+    "<code>cp</code> bir martalik; konteyner o'chsa yo'qoladi. Volumes doimiy saqlaydi."
+   ]
+  },
+  "5.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "explain": [
+    "<code>run</code> ham avtomatik pull qiladi, lekin <code>pull</code> oldindan olib qo'yadi.",
+    "Teg — bitta image'ga qo'shimcha nom; Hub'ga yuklashdan oldin kerak bo'ladi.",
+    "Productionda aniq versiya yozish xavfsizroq.",
+    "Konteyner bog'liq bo'lsa, Docker image'ni o'chirishni rad etadi.",
+    "Rasmiy image'larni tanlash xavfsizroq.",
+    "Image'lar ko'p joy egallaydi; keraksizlarini tozalash kerak."
+   ]
+  },
+  "5.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    3,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "Foydalanuvchi nomisiz Docker qayerga yuklashni bilmaydi.",
+    "Muvaffaqiyatli kirsangiz \"Login Succeeded\" chiqadi.",
+    "Token xavfsizroq; akkaunt sozlamalarida yaratiladi.",
+    "push — yuklash, pull — olish.",
+    "Shu sababli maxfiy ma'lumotni image ichiga joylamang.",
+    "Maxfiy ma'lumot konteynerga environment orqali uzatiladi."
+   ]
+  },
+  "5.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    0,
+    1,
+    2,
+    1
+   ],
+   "explain": [
+    "Image hajmini tahlil qilishda foydali.",
+    "Keyin <code>docker load -i nginx.tar</code> bilan boshqa joyda qayta yuklanadi.",
+    "save/load — qo'lda fayl bilan; push/pull — Docker Hub orqali.",
+    "Faqat to'xtaganlarni; ishlab turganlar tegilmaydi.",
+    "Keng ta'sir qiladi; so'rovni diqqat bilan o'qib tasdiqlang.",
+    "Shuning uchun nima o'chayotganini oldindan tekshiring."
+   ]
+  },
+  "6.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "explain": [
+    "<code>docker build</code> uni o'qib image yasaydi.",
+    "FROM qaysi asosdan qurishni belgilaydi.",
+    "<code>RUN pip install</code> — qurishda; <code>CMD python app.py</code> — yonganda.",
+    "Usiz build ishlamaydi.",
+    "<code>cd /app</code> kabi — keyingi buyruqlar shu papkada bajariladi.",
+    "Faqat kod o'zgarsa, kutubxonalar qatlami keshdan olinadi (16-dars)."
+   ]
+  },
+  "6.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    1,
+    3,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "Masalan <code>ENV APP_PORT=8000</code>, dastur <code>os.environ</code>dan o'qiydi.",
+    "<code>ARG</code> tayyor konteynerda yo'q.",
+    "Portni haqiqatan ochish uchun <code>docker run -p</code> kerak.",
+    "<code>ADD</code> tar ochadi va URL'dan yuklaydi, lekin kamroq bashoratli.",
+    "Standartda konteyner root bilan ishlaydi — productionda buni almashtirish afzal.",
+    "Masalan <code>LABEL maintainer=\"Aliyev\"</code>."
+   ]
+  },
+  "6.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    3,
+    1,
+    1,
+    2
+   ],
+   "explain": [
+    "<code>docker run ilova boshqa-buyruq</code> CMD'ni almashtiradi.",
+    "ENTRYPOINT konteynerni \"bitta buyruq kabi\" qiladi.",
+    "ENTRYPOINT doimiy, CMD standart argument.",
+    "ENTRYPOINT asosiy buyruqni qat'iy belgilaydi.",
+    "Shell shaklida dastur <code>sh</code> ichida ishlaydi, signallar yaxshi yetmaydi.",
+    "Qurilishda ishlaydigani — <code>RUN</code>."
+   ]
+  },
+  "6.4": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    2,
+    0,
+    1,
+    1
+   ],
+   "explain": [
+    "Shuning uchun tartib muhim.",
+    "Kam o'zgaradigani yuqorida, kod pastda.",
+    "Kutubxonalar alohida qatlamda keshlanadi.",
+    "<code>.gitignore</code> ga o'xshash, lekin Docker uchun.",
+    "Aks holda maxfiy ma'lumot image bilan tarqaladi.",
+    "Kichik image tez yuklanadi va kam joy egallaydi."
+   ]
+  },
+  "7.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    3,
+    1,
+    0,
+    0
+   ],
+   "explain": [
+    "Shuning uchun baza ma'lumoti konteyner ichida qolmasligi kerak.",
+    "Konteyner — kompyuter, Volume — tashqi disk (fleshka).",
+    "Baza ma'lumotni Volume'ga (host'ga) yozadi.",
+    "Volume konteynerdan mustaqil yashaydi.",
+    "Shu papkani Volume'ga ulaymiz; har baza uchun hujjatdan bilib olinadi.",
+    "Shuning uchun productionda baza doim Volume bilan ishlaydi."
+   ]
+  },
+  "7.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    1,
+    3,
+    2,
+    1
+   ],
+   "explain": [
+    "Yo'l bilan boshlansa — bind mount.",
+    "Named volume baza uchun eng mos.",
+    "Masalan <code>-v ./app:/app</code> — kod tahrirlansa konteyner yangi kod bilan ishlaydi.",
+    "<code>docker volume ls</code>.",
+    "Baza volume'ini o'chirishdan oldin ehtiyot bo'ling.",
+    "Yo'l (<code>./app</code>) bilan boshlangani — bind mount."
+   ]
+  },
+  "8.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    0,
+    3,
+    3,
+    0
+   ],
+   "explain": [
+    "<code>-p</code> tashqariga ochadi; konteynerlararo aloqa — tarmoq.",
+    "<code>-p host:container</code> konteynerni tashqariga ochadi.",
+    "bridge bitta hostdagi konteynerlarni bog'laydi.",
+    "Shuning uchun user-defined bridge ishlatiladi.",
+    "Standartda bridge, host, none ko'rinadi.",
+    "Har konteyner o'z tarmoq muhitida ishlaydi."
+   ]
+  },
+  "8.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    2,
+    2,
+    0,
+    2
+   ],
+   "explain": [
+    "Standart bridge'da faqat IP bilan; o'zimiznikida nom bilan.",
+    "<code>--network</code> konteynerni berilgan tarmoqqa qo'yadi.",
+    "Docker'ning ichki DNS'i nomni IP'ga aylantiradi.",
+    "Har xil tarmoqdagi konteynerlar bir-birini topmaydi.",
+    "Nosozlikni topishda foydali.",
+    "Shuning uchun compose'da <code>DB_HOST: database</code> to'g'ridan ishlaydi."
+   ]
+  },
+  "9.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    1,
+    3,
+    2,
+    2
+   ],
+   "explain": [
+    "Butun loyihani bitta fayl + bitta buyruqqa aylantiradi.",
+    "YAML faylda xizmatlar, tarmoq, volume, o'zgaruvchilar.",
+    "<code>up</code> ko'taradi, <code>down</code> to'xtatib o'chiradi.",
+    "Shuning uchun <code>DB_HOST: baza</code> to'g'ridan ishlaydi.",
+    "Biz yangi <code>docker compose</code> ni ishlatamiz.",
+    "Deklarativ: holatni tasvirlaysiz, Compose amalga oshiradi."
+   ]
+  },
+  "9.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    3,
+    0,
+    3,
+    1
+   ],
+   "explain": [
+    "Har xizmat nomi tarmoqda uning manzili bo'ladi.",
+    "O'z ilovangiz — build; tayyor xizmat (baza) — image.",
+    "To'liq tayyorlik uchun <code>healthcheck</code> kerak.",
+    "Oddiy <code>down</code> volume'larni saqlaydi; <code>-v</code> ehtiyotkorlik talab qiladi.",
+    "Oddiy <code>up</code> eski image'ni ishlatishi mumkin.",
+    "<code>exec ... bash</code> (yoki <code>sh</code>) konteyner ichiga kiritadi."
+   ]
+  },
+  "9.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    3,
+    1,
+    0,
+    2
+   ],
+   "explain": [
+    "Baza esa tayyor <code>image: postgres</code>dan keladi.",
+    "Xizmat nomini o'zgartirsangiz, DB_HOST ham o'zgaradi.",
+    "Kod/Dockerfile o'zgargach kerak bo'ladi.",
+    "Ma'lumot saqlaydigan xizmatga Volume beriladi.",
+    "Ma'lumotni o'chirish uchun <code>down -v</code> kerak.",
+    "<code>exec</code> ishlab turgan konteyner ichida buyruq bajaradi."
+   ]
+  },
+  "10.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "Alohida konteyner; <code>localhost:5050</code> da ochiladi.",
+    "pgAdmin konteyner ichidan ulangani uchun xizmat nomini ishlatadi.",
+    "Baza kabi muhim xizmatlar uchun foydali.",
+    "Qayta qurmasdan o'zgarish ko'rinadi.",
+    "Compose xizmat nomini IP'ga aylantiradi.",
+    "Nom bitta bo'lishi kerak; masshtablashda olib tashlanadi."
+   ]
+  },
+  "10.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    0,
+    3,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "Redis tez, xotirada ishlaydigan ombor.",
+    "beat \"soatchi\", worker \"ishchi\".",
+    "Bitta image, turli vazifa — kuchli naqsh.",
+    "Xizmat nomi orqali ulanadi.",
+    "<code>localhost:5555</code> da ochiladi.",
+    "To'liq tayyorlik uchun <code>healthcheck</code> (keyingi dars)."
+   ]
+  },
+  "10.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    2,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "<code>.env</code> ni <code>.gitignore</code>/<code>.dockerignore</code>ga qo'shiladi.",
+    "Compose <code>.env</code> ni avtomatik o'qiydi.",
+    "<code>depends_on</code> faqat boshlanish tartibini beradi, tayyorlikni emas.",
+    "\"Baza hali tayyor emas\" xatolari yo'qoladi.",
+    "<code>always</code> esa qo'lda to'xtatganda ham ko'taradi.",
+    "Bitta konteyner butun resursni yeb qo'ymaydi."
+   ]
+  },
+  "11.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    0,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "Development serveri production uchun mo'ljallanmagan.",
+    "Development'da bind mount, productionda COPY.",
+    "Root bilan ishlash xavfli.",
+    "Bir bosqichda quramiz, ikkinchisiga faqat natija olinadi.",
+    "Shunda prod uchun alohida Dockerfile ishlatiladi.",
+    "Yakuniy image'da keshni saqlash shart emas."
+   ]
+  },
+  "11.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    3,
+    2,
+    1,
+    2
+   ],
+   "explain": [
+    "Static beradi, HTTPS boshqaradi, ilovani to'g'ridan ochmaydi.",
+    "<code>web</code> expose bilan — faqat Nginx kirsin.",
+    "<code>static_volume</code> ikkala konteynerga ulanadi.",
+    "Reverse proxy orqali kirish xavfsizroq.",
+    "Sertifikat odatda Let's Encrypt'dan.",
+    "Shuning uchun static'ni Nginx uzatadi."
+   ]
+  },
+  "11.3": {
+   "exercises": [],
+   "quiz": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "explain": [
+    "<code>.env.prod</code> ni <code>.gitignore</code>/<code>.dockerignore</code>ga qo'shiladi.",
+    "Debug yoniq bo'lsa xavfsizlik xavfi.",
+    "Shuning uchun boshidan Git'ga tushirmaslik muhim.",
+    "Ilg'or mavzu; boshida standart yetarli.",
+    "Serverni barqaror tutadi.",
+    "Productionda DEBUG aksincha — <strong>o'chiq</strong> (0) bo'lishi kerak."
+   ]
+  },
+  "11.4": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    2,
+    0,
+    0,
+    3
+   ],
+   "explain": [
+    "Yangi loyihani tez boshlash uchun qulay.",
+    "Development'da qo'lda qayta ko'tarishni avtomatlashtiradi.",
+    "Docker bitta serverda; ko'p server uchun orkestratsiya.",
+    "Avtomatik tiklaydi va masshtablaydi.",
+    "Mustahkam asos — keyingi bosqichning poydevori.",
+    "Amaliyot — eng yaxshi o'rganish."
+   ]
+  }
+ },
+ "extra": {}
+}

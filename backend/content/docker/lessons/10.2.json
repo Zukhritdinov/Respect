@@ -1,0 +1,65 @@
+{
+ "id": "10.2",
+ "topic": 10,
+ "title": "Redis, Celery va Flower",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Loyihaga Redis, Celery worker/beat va Flower qo'shib, fon vazifalarni konteynerlarda ishlatishni tushunish.</p>\n<div class=\"theory\"><p>Real loyihada ko'pincha <strong>fon vazifalar</strong> bo'ladi: email yuborish, hisobot tayyorlash, rejalashtirilgan ishlar. Bularni Celery bajaradi, Redis esa navbat vazifasini o'taydi. Hammasini compose'ga qo'shamiz.</p>\n<h2>Qismlar nima qiladi</h2>\n<ul><li><strong>Redis</strong> — tez, xotirada ishlaydigan ombor; bu yerda Celery uchun <strong>navbat (broker)</strong> sifatida ishlaydi.</li><li><strong>Celery worker</strong> — navbatdan vazifani olib <strong>bajaradigan</strong> jarayon.</li><li><strong>Celery beat</strong> — rejalashtirilgan (masalan har kuni soat 9:00da) vazifalarni navbatga <strong>qo'yadigan</strong> jarayon.</li><li><strong>Flower</strong> — Celery'ni brauzerda kuzatish paneli (qaysi vazifa bajarildi, qancha vaqt oldi).</li></ul>\n<h2>Compose'ga qo'shish</h2>\n<p>Oldingi loyihaga (web + database + pgadmin) quyidagilarni qo'shamiz:</p>\n<pre>  redis:\n    image: redis:alpine\n    container_name: redis\n\n  worker:\n    build: .\n    container_name: worker\n    command: celery -A loyiha worker --loglevel=info\n    environment:\n      DB_HOST: database\n      REDIS_URL: redis://redis:6379/0\n    depends_on:\n      - database\n      - redis\n\n  celery-beat:\n    build: .\n    container_name: celery_beat\n    command: celery -A loyiha beat --loglevel=info\n    environment:\n      REDIS_URL: redis://redis:6379/0\n    depends_on:\n      - redis\n      - worker\n\n  flower:\n    build: .\n    container_name: flower\n    command: celery -A loyiha flower\n    ports:\n      - \"5555:5555\"\n    depends_on:\n      - redis</pre>\n<h2>E'tibor bering</h2>\n<ul><li><strong>worker, beat, flower — hammasi <code>build: .</code></strong> — ya'ni web bilan <strong>bitta image</strong>dan quriladi (bir xil kod kerak), faqat <strong><code>command</code></strong> har xil. Image bitta, vazifa har xil.</li><li><strong><code>REDIS_URL: redis://redis:6379/0</code></strong> — bu yerdagi <code>redis</code> — xizmat nomi (20-dars). Celery shu manzil orqali Redis'ga ulanadi.</li><li><strong>Flower</strong> <code>5555</code>-portda ochiladi: <code>http://localhost:5555</code>.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bir image, ko'p rol</div><p>Web, worker, beat va flower bitta kod bazasiga tayanadi, shuning uchun bitta image'dan quriladi. Ularni ajratadigan narsa — <code>command</code>. Bu Docker'ning kuchli naqshi: bitta image'dan turli vazifali konteynerlar.</p></div>\n<h2>Ishga tushirish va kuzatish</h2>\n<pre>docker compose up -d --build\ndocker compose ps                  # web, database, redis, worker, beat, flower\ndocker compose logs -f worker      # worker vazifalarni qanday bajarayotganini ko'rish</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">depends_on tartibi</div><p><code>worker</code> <code>database</code> va <code>redis</code> dan keyin, <code>beat</code> esa <code>worker</code> dan keyin ishga tushadi (<code>depends_on</code> orqali). Lekin eslang: <code>depends_on</code> faqat <strong>boshlanish</strong> tartibini beradi, xizmat <strong>to'liq tayyor</strong>ligini emas. Buni keyingi darsda <code>healthcheck</code> bilan hal qilamiz.</p></div>\n<p>Keyingi darsda env o'zgaruvchilar, healthcheck va restart siyosatini to'g'ri sozlashni ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Celery uchun Redis qanday rol o'ynaydi?</p>",
+   "options": [
+    "Image registry",
+    "Web-server",
+    "Ma'lumotlar bazasi",
+    "Navbat (broker) — vazifalar shu orqali uzatiladi"
+   ]
+  },
+  {
+   "q": "<p>Celery worker va beat farqi nima?</p>",
+   "options": [
+    "worker vazifani bajaradi; beat rejalashtirilganlarni navbatga qo'yadi",
+    "Ikkalasi bir xil",
+    "worker rejalashtiradi, beat bajaradi",
+    "Ikkalasi web-server"
+   ]
+  },
+  {
+   "q": "<p>Nega worker, beat, flower hammasi <code>build: .</code> (bitta image)?</p>",
+   "options": [
+    "Tasodifan",
+    "Celery shunday talab qiladi",
+    "Image majburiy bir xil",
+    "Bir xil kodga tayanadi — faqat <code>command</code> har xil"
+   ]
+  },
+  {
+   "q": "<p><code>REDIS_URL: redis://redis:6379/0</code> dagi <code>redis</code> nima?</p>",
+   "options": [
+    "Parol",
+    "Fayl yo'li",
+    "Redis xizmatining nomi (compose tarmog'ida)",
+    "Tashqi internet manzili"
+   ]
+  },
+  {
+   "q": "<p>Flower nima qiladi?</p>",
+   "options": [
+    "Image quradi",
+    "Vazifalarni bajaradi",
+    "Bazani boshqaradi",
+    "Celery vazifalarini brauzerda kuzatish paneli"
+   ]
+  },
+  {
+   "q": "<p><code>depends_on</code> bu loyihada nimani kafolatlaydi?</p>",
+   "options": [
+    "Portning ochilishini",
+    "Ishga tushish tartibini — lekin \"to'liq tayyor\"ligini emas",
+    "Baza so'rovga shayligini",
+    "Vazifa bajarilishini"
+   ]
+  }
+ ],
+ "source": "25-redis-celery"
+}

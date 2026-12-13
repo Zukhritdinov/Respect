@@ -1,0 +1,65 @@
+{
+ "id": "9.1",
+ "topic": 9,
+ "title": "Nega Docker Compose",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Ko'p konteynerni qo'lda boshqarish muammosini va Docker Compose uni qanday yechishini tushunish.</p>\n<div class=\"theory\"><p>Endi hamma bilimni birlashtiramiz. Haqiqiy loyiha bitta konteynerdan iborat emas: web-ilova + ma'lumotlar bazasi + Redis + ... Ularni <strong>qo'lda</strong> boshqarish qiyin — <strong>Docker Compose</strong> shuni hal qiladi.</p>\n<h2>Muammo: ko'p konteynerni qo'lda boshqarish</h2>\n<p>Oddiy web-loyiha uchun kamida ikki konteyner kerak: ilova va baza. Ularni qo'lda ko'tarish shunday ko'rinadi:</p>\n<pre>docker network create loyiha-net\ndocker volume create baza-data\ndocker run -d --name baza --network loyiha-net -v baza-data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=pass postgres:16\ndocker run -d --name web --network loyiha-net -p 8000:8000 -e DB_HOST=baza mening-ilova</pre>\n<p>Har safar — to'rtta uzun buyruq, hamma portlar, tarmoqlar, volume'lar va o'zgaruvchilarni eslab. Xizmat ko'paysa (Redis, Celery, Nginx) bu chidab bo'lmas holga keladi. Buyruqni noto'g'ri yozsangiz — xato.</p>\n<h2>Yechim: bitta fayl, bitta buyruq</h2>\n<p><strong>Docker Compose</strong> butun loyihani — barcha xizmatlar, tarmoqlar, volume'lar, o'zgaruvchilar — bitta <strong><code>docker-compose.yml</code></strong> faylida tasvirlaydi. So'ng:</p>\n<pre>docker compose up</pre>\n<p>— va butun tizim (web + baza + ...) bitta buyruq bilan ishga tushadi. To'xtatish:</p>\n<pre>docker compose down</pre>\n<h2>docker-compose.yml nima</h2>\n<p>Bu <strong>YAML</strong> faylda siz nimani xohlayotganingizni <strong>tasvirlaysiz</strong> (qanday qilishni emas). Yuqoridagi to'rtta buyruq o'rniga:</p>\n<pre>services:\n  baza:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: pass\n    volumes:\n      - baza-data:/var/lib/postgresql/data\n\n  web:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DB_HOST: baza\n    depends_on:\n      - baza\n\nvolumes:\n  baza-data:</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Compose o'zi tarmoq yaratadi</div><p>Diqqat: tarmoq yozilmagan, lekin <code>web</code> bazaga <code>baza</code> nomi bilan ulanadi (<code>DB_HOST: baza</code>). Chunki Compose barcha xizmatlarni avtomatik <strong>bitta tarmoqqa</strong> qo'yadi va ularni <strong>xizmat nomi</strong> bilan bog'laydi (20-dars). Bu — Compose'ning eng katta qulayligi.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">docker-compose va docker compose</div><p>Eski versiyalarda alohida <code>docker-compose</code> (chiziqcha bilan) buyrug'i bo'lgan. Yangi Docker'da u <code>docker compose</code> (bo'sh joy bilan) — Docker'ning bir qismi. Ikkalasi ham deyarli bir xil ishlaydi; biz yangi <code>docker compose</code> ni ishlatamiz.</p></div>\n<p>Keyingi darsda Compose fayl tuzilmasini va buyruqlarini batafsil ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Docker Compose qanday muammoni hal qiladi?</p>",
+   "options": [
+    "Koddagi xatolarni",
+    "Ko'p konteynerni qo'lda, uzun buyruqlar bilan boshqarishni",
+    "Image hajmini",
+    "Internet sekinligini"
+   ]
+  },
+  {
+   "q": "<p>Compose butun loyihani qayerda tasvirlaydi?</p>",
+   "options": [
+    "Dockerfile",
+    ".env faqat",
+    "docker-compose.yml (YAML fayl)",
+    "requirements.txt"
+   ]
+  },
+  {
+   "q": "<p>Butun tizimni ishga tushirish/to'xtatish buyruqlari qaysi?</p>",
+   "options": [
+    "docker run / docker stop",
+    "docker compose up / docker compose down",
+    "docker build / docker push",
+    "docker ps / docker rm"
+   ]
+  },
+  {
+   "q": "<p>Compose'da xizmatlar bir-birini qanday topadi (tarmoq yozilmagan bo'lsa ham)?</p>",
+   "options": [
+    "Topa olmaydi",
+    "Internet orqali",
+    "Faqat IP bilan",
+    "Compose avtomatik bitta tarmoq yaratib, xizmat nomi bilan bog'laydi"
+   ]
+  },
+  {
+   "q": "<p><code>docker-compose</code> (chiziqcha) va <code>docker compose</code> (bo'sh joy) farqi?</p>",
+   "options": [
+    "Butunlay boshqa dasturlar",
+    "Faqat biri YAML o'qiydi",
+    "Yangi Docker'da <code>docker compose</code> — Docker'ning bir qismi; deyarli bir xil",
+    "Biri image, biri konteyner uchun"
+   ]
+  },
+  {
+   "q": "<p>YAML faylda siz nimani yozasiz?</p>",
+   "options": [
+    "Python kodini",
+    "Faqat portlarni",
+    "Nima xohlayotganingizni tasvirlaysiz (qanday qilishni emas)",
+    "Har bir docker buyrug'ini qo'lda"
+   ]
+  }
+ ],
+ "source": "21-nega-compose"
+}

@@ -1,0 +1,65 @@
+{
+ "id": "8.1",
+ "topic": 8,
+ "title": "Docker network asoslari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Docker tarmog'i, port mapping va bridge tarmoq tushunchalarini bilish.</p>\n<div class=\"theory\"><p>Ko'pincha bitta emas, bir nechta konteyner birga ishlaydi: web-ilova + baza + Redis. Ular bir-biri bilan <strong>gaplashishi</strong> kerak. Buni <strong>network</strong> (tarmoq) hal qiladi.</p>\n<h2>Konteynerlar izolyatsiya qilingan</h2>\n<p>Har bir konteyner o'z tarmoq muhitida ishlaydi — o'zining ichki IP manzili bilan. Standartda ular tashqaridan ko'rinmaydi va bir-birini avtomatik topa olmaydi. Docker tarmoq orqali ularni bog'laydi.</p>\n<h2>Ikki xil aloqa</h2>\n<ol><li><strong>Tashqi dunyo ↔ konteyner</strong> — brauzer yoki foydalanuvchi konteynerga kirishi. Buni <strong>port mapping</strong> (<code>-p</code>) hal qiladi (7-darsda ko'rdik).</li><li><strong>Konteyner ↔ konteyner</strong> — web-ilova bazaga ulanishi. Buni <strong>tarmoq (network)</strong> hal qiladi.</li></ol>\n<h2>Port mapping (eslatma)</h2>\n<pre>docker run -d -p 8080:80 nginx</pre>\n<p><code>-p host:container</code> — host portini konteyner portiga bog'laydi, shunda tashqaridan kirish mumkin bo'ladi. Bu konteynerni <strong>tashqariga</strong> ochadi.</p>\n<h2>Tarmoq turlari</h2>\n<p>Docker'da bir necha tarmoq turi bor, lekin asosiylari:</p>\n<ul><li><strong>bridge</strong> — standart tur. Bitta hostdagi konteynerlarni o'zaro bog'laydi. Ko'p hollarda shu ishlatiladi.</li><li><strong>host</strong> — konteyner to'g'ridan-to'g'ri host tarmog'ini ishlatadi (izolyatsiyasiz).</li><li><strong>none</strong> — tarmoqsiz.</li></ul>\n<p>Tarmoqlar ro'yxati:</p>\n<pre>docker network ls</pre>\n<p>Standartda <code>bridge</code>, <code>host</code>, <code>none</code> tarmoqlari ko'rinadi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Standart bridge'ning kamchiligi</div><p>Docker avtomatik beradigan standart <code>bridge</code> tarmog'ida konteynerlar bir-birini <strong>nom bilan</strong> topa olmaydi — faqat IP bilan. IP esa har safar o'zgarishi mumkin. Shuning uchun amaliyotda <strong>o'zimiz yaratgan (user-defined) bridge</strong> tarmoqni ishlatamiz — unda nom bilan aloqa ishlaydi. Buni keyingi darsda ko'ramiz.</p></div>\n<p>Keyingi darsda o'z tarmog'imizni yaratib, konteynerlarni nom orqali bog'laymiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Konteyner ↔ konteyner aloqasini nima hal qiladi?</p>",
+   "options": [
+    "Volume",
+    "Network (tarmoq)",
+    "Port mapping (-p)",
+    "Image"
+   ]
+  },
+  {
+   "q": "<p>Port mapping (<code>-p</code>) nimani hal qiladi?</p>",
+   "options": [
+    "Tashqi dunyo ↔ konteyner aloqasini (brauzerdan kirish)",
+    "Ma'lumot saqlashni",
+    "Image qurishni",
+    "Konteyner ↔ konteyner aloqasini"
+   ]
+  },
+  {
+   "q": "<p>Docker'da eng ko'p ishlatiladigan standart tarmoq turi qaysi?</p>",
+   "options": [
+    "bridge",
+    "internet",
+    "host",
+    "none"
+   ]
+  },
+  {
+   "q": "<p>Standart (avtomatik) <code>bridge</code> tarmog'ining kamchiligi nima?</p>",
+   "options": [
+    "Umuman ishlamaydi",
+    "Juda sekin",
+    "Faqat Windowsda ishlaydi",
+    "Konteynerlar bir-birini nom bilan topa olmaydi (faqat IP bilan)"
+   ]
+  },
+  {
+   "q": "<p>Barcha tarmoqlar ro'yxatini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "docker images",
+    "docker ps",
+    "docker volume ls",
+    "docker network ls"
+   ]
+  },
+  {
+   "q": "<p>Konteynerlar standartda tashqaridan ko'rinadimi?</p>",
+   "options": [
+    "Yo'q — izolyatsiya qilingan, ochish uchun port mapping kerak",
+    "Faqat kechqurun",
+    "Ha, hamma ko'radi",
+    "Faqat IP bilan"
+   ]
+  }
+ ],
+ "source": "19-network-asoslari"
+}

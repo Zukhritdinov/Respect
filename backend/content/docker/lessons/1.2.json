@@ -1,0 +1,74 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "Docker qanday ishlaydi",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Konteyner va virtual mashina farqini, Docker nega yengilligini hamda Image va Container tushunchalarini bilish.</p>\n<div class=\"theory\"><p>O'tgan darsda Docker nega kerakligini ko'rdik. Endi u <strong>qanday</strong> ishlashini tushunamiz — ayniqsa nega u virtual mashinadan ancha yengil ekanini.</p>\n<h2>Virtual mashina (VM) yo'li</h2>\n<p>An'anaviy usulda har bir izolyatsiya qilingan muhit uchun alohida <strong>Virtual Mashina</strong> ko'tariladi. Har bir VM ning o'zining to'liq <strong>operatsion tizimi</strong> (Guest OS) bo'ladi — ya'ni butun boshli Windows yoki Linux har bir ilova uchun qaytadan yuklanadi.</p>\n<p>Natijada:</p>\n<ul><li>har bir muhit juda ko'p <strong>xotira (RAM) va protsessor (CPU)</strong> yeydi;</li><li>ishga tushishi <strong>sekin</strong> — operatsion tizim to'liq boot bo'lishi kerak;</li><li>bitta serverda ko'p VM yurgizish qiyin.</li></ul>\n<h2>Docker (konteyner) yo'li</h2>\n<p>Docker esa butun operatsion tizimni qaytadan yuklamaydi. U kompyuteringizning (Host OS) <strong>yadrosini — kernelini — ulashgan holda</strong> ishlatadi. Ya'ni konteynerlar bitta umumiy yadro ustida, lekin bir-biridan izolyatsiya qilingan holda ishlaydi.</p>\n<p>Shuning uchun konteyner:</p>\n<ul><li><strong>yengil</strong> — ortiqcha operatsion tizim yo'q, faqat ilova va uning qaramliklari;</li><li><strong>tez</strong> — soniyalar (ba'zan sekundning ulushi) ichida ishga tushadi;</li><li><strong>zich</strong> — bitta serverda o'nlab konteynerlarni bemalol yurgizish mumkin.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">VM — alohida uylar, konteyner — bitta binodagi xonalar</div><p>Virtual mashina har bir ilovaga <strong>alohida uy</strong> qurgandek: har birining o'z poydevori, devori, kommunikatsiyasi (OT) bor — qimmat va og'ir. Konteyner esa bitta binodagi <strong>alohida xonalar</strong> kabi: devor (izolyatsiya) bor, lekin poydevor va kommunikatsiya (kernel) umumiy — arzon va tez.</p></div>\n<h2>Image nima</h2>\n<p><strong>Docker Image</strong> — bu sizning dasturingiz va u ishlashi uchun kerak bo'lgan hamma narsaning <strong>\"retsepti\" yoki chizmasi</strong>.</p>\n<ul><li>Bu faqat <strong>o'qish uchun</strong> (read-only) shablon — uni o'zgartirib bo'lmaydi.</li><li>Masalan: ilovangizning kodi, Python 3.12 muhiti va operatsion tizimning minimal qismi bitta Image ichida saqlanishi mumkin.</li><li>Image'lar ketma-ket <strong>qatlamlardan (layers)</strong> tashkil topadi. Har bir Dockerfile buyrug'i bitta qatlam qo'shadi — bu keyinroq (Dockerfile mavzusida) muhim bo'ladi.</li></ul>\n<h2>Container nima</h2>\n<p><strong>Docker Container</strong> — bu Image'ning <strong>jonli, ishlab turgan nusxasi</strong>. Agar Image arxitektura chizmasi bo'lsa, Container shu chizma asosida qurilgan tayyor uydir.</p>\n<ul><li>Bitta Image'dan <strong>xohlagancha</strong> Container yaratish mumkin.</li><li>Container'ni ishga tushirish, to'xtatish, o'chirish va qayta tiklash mumkin.</li><li>Masalan, PostgreSQL uchun bitta Image yuklab olib, undan bir nechta alohida ishlab turgan ma'lumotlar bazasi (Container) ko'tarishingiz mumkin.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Container o'chsa, ichidagi ma'lumot ham o'chadi</div><p>Container to'xtatilsa ham turadi, lekin <strong>o'chirilsa</strong> — ichidagi hamma ma'lumot (masalan, bazadagi yozuvlar) yo'qoladi. Buni oldini olish uchun <strong>Volumes</strong> (ma'lumotni tashqarida saqlash) ishlatiladi — alohida mavzuda o'rganamiz.</p></div>\n<h2>Qisqacha: Image va Container</h2>\n<div class=\"table-wrap\"><table><thead><tr><th></th><th>Image</th><th>Container</th></tr></thead><tbody><tr><td>Nima</td><td>Chizma / retsept</td><td>Jonli nusxa</td></tr><tr><td>Holati</td><td>O'zgarmas (read-only)</td><td>Ishlab turadi, o'zgaradi</td></tr><tr><td>Nechta</td><td>Bitta</td><td>Bir Image'dan ko'p</td></tr><tr><td>O'xshatish</td><td>Oshpaz retsepti</td><td>Tayyorlangan ovqat</td></tr></tbody></table></div>\n<p>Keyingi mavzuda Docker'ni kompyuterga o'rnatib, birinchi konteynerni haqiqatda ishga tushiramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Virtual mashina (VM) har bir muhit uchun nimani qaytadan yuklaydi?</p>",
+   "options": [
+    "Hech narsani",
+    "Faqat ilovaning kodini",
+    "Internet brauzerini",
+    "To'liq operatsion tizimni (Guest OS)"
+   ]
+  },
+  {
+   "q": "<p>Docker konteyneri nimani ulashib ishlatadi va shu bilan yengil bo'ladi?</p>",
+   "options": [
+    "Host operatsion tizimning yadrosini (kernel)",
+    "Internet tezligini",
+    "Boshqa kompyuterning protsessorini",
+    "Foydalanuvchi parolini"
+   ]
+  },
+  {
+   "q": "<p>Docker Image nima?</p>",
+   "options": [
+    "Dastur va qaramliklarning o'qish uchun mo'ljallangan (read-only) chizmasi",
+    "Ishlab turgan jonli dastur",
+    "Ma'lumotlar bazasining o'zi",
+    "Internet sahifasi"
+   ]
+  },
+  {
+   "q": "<p>Docker Container nima?</p>",
+   "options": [
+    "Image'ning jonli, ishlab turgan nusxasi",
+    "Operatsion tizimning nomi",
+    "Dasturning chizmasi",
+    "Faqat matn fayli"
+   ]
+  },
+  {
+   "q": "<p>Bitta Image'dan nechta Container yaratish mumkin?</p>",
+   "options": [
+    "Xohlagancha — ko'p",
+    "Faqat ikkita",
+    "Hech qanaqa",
+    "Faqat bitta"
+   ]
+  },
+  {
+   "q": "<p>Nega konteyner virtual mashinadan tez ishga tushadi?</p>",
+   "options": [
+    "Protsessor kuchliroq bo'lgani uchun",
+    "Internet tezroq bo'lgani uchun",
+    "Kodi kamroq bo'lgani uchun",
+    "Butun OT boot bo'lmaydi — faqat ilova va qaramliklar ishga tushadi"
+   ]
+  },
+  {
+   "q": "<p>Container o'chirilsa, ichidagi ma'lumotga nima bo'ladi?</p>",
+   "options": [
+    "Image'ga ko'chadi",
+    "Avtomatik saqlanib qoladi",
+    "Internetga yuklanadi",
+    "Yo'qoladi — agar Volume ishlatilmagan bo'lsa"
+   ]
+  }
+ ],
+ "source": "02-docker-qanday-ishlaydi"
+}

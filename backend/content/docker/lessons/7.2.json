@@ -1,0 +1,65 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "Volume turlari va buyruqlari",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Named volume va bind mount farqini, ularning buyruqlarini va qachon qaysi birini ishlatishni bilish.</p>\n<div class=\"theory\"><p>Volume nega kerakligini bildik. Endi uning ikki asosiy turini — <strong>named volume</strong> va <strong>bind mount</strong> — va ular bilan ishlash buyruqlarini ko'ramiz.</p>\n<h2>Named volume (nomli volume)</h2>\n<p>Docker o'zi boshqaradigan, nom bilan ataladigan ombor. Ma'lumot host'ning Docker tomonidan boshqariladigan qismida saqlanadi.</p>\n<pre>docker run -d -v baza-data:/var/lib/postgresql/data postgres:16</pre>\n<p><code>baza-data</code> — named volume. Qayerda joylashganini Docker o'zi hal qiladi. <strong>Baza ma'lumoti</strong> uchun eng mos tur.</p>\n<h2>Bind mount (host papkasini ulash)</h2>\n<p>Host'ning <strong>aniq papkasini</strong> konteynerga ulaydi:</p>\n<pre>docker run -d -v /home/aliyev/kod:/app mening-ilova</pre>\n<p>Bu yerda host'ning <code>/home/aliyev/kod</code> papkasi konteynerdagi <code>/app</code>ga ulanadi. Host'da faylni o'zgartirsangiz — konteynerda ham darhol o'zgaradi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Qachon qaysi biri?</div><ul><li><strong>Named volume</strong> — baza va dastur ma'lumoti uchun (Docker boshqaradi, ishonchli). Production'da shu.</li><li><strong>Bind mount</strong> — ishlab chiqish (development) paytida kodni ulab, har o'zgarishni darhol ko'rish uchun qulay. Masalan <code>-v ./app:/app</code> — kodni tahrirlasangiz konteyner darhol yangi kod bilan ishlaydi.</li></ul></div>\n<p>Farqni ajratish oson: <code>nom:/path</code> (nomli) — named volume; <code>/host/path:/path</code> (yo'l bilan boshlanadi) — bind mount. Foydalangan docker-compose fayllaringizda <code>./app:/app</code> — bu bind mount, <code>landing-data:/var/lib/postgresql/data</code> — named volume.</p>\n<h2>Volume buyruqlari</h2>\n<pre>docker volume create baza-data     # volume yaratish\ndocker volume ls                   # barcha volume'lar ro'yxati\ndocker volume inspect baza-data    # batafsil ma'lumot (qayerda saqlanadi)\ndocker volume rm baza-data         # o'chirish\ndocker volume prune                # ishlatilmayotganlarni tozalash</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Volume o'chsa — ma'lumot ketadi</div><p><code>docker volume rm</code> yoki <code>prune</code> — Volume ichidagi ma'lumotni butunlay o'chiradi va qaytarib bo'lmaydi. Baza Volume'ini o'chirishdan oldin ikki marta o'ylang.</p></div>\n<h2>-v va --mount</h2>\n<p>Yangi, aniqroq sintaksis <code>--mount</code> ham bor:</p>\n<pre>docker run -d --mount source=baza-data,target=/var/lib/postgresql/data postgres:16</pre>\n<p><code>-v</code> qisqaroq va ko'p ishlatiladi; <code>--mount</code> batafsilroq va aniqroq. Ikkalasi ham ishlaydi.</p>\n<p>Shu bilan Volumes mavzusini yakunladik. Keyingi mavzuda <strong>Network</strong> — konteynerlar bir-biri bilan qanday gaplashishini ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Named volume va bind mount'ni sintaksisdan qanday ajratasiz?</p>",
+   "options": [
+    "Ikkalasi bir xil yoziladi",
+    "Ularni ajratib bo'lmaydi",
+    "Faqat rang bilan",
+    "<code>nom:/path</code> — named; <code>/host/yo'l:/path</code> (yo'l bilan) — bind mount"
+   ]
+  },
+  {
+   "q": "<p>Baza ma'lumoti (production) uchun qaysi tur mos?</p>",
+   "options": [
+    "Bind mount",
+    "Named volume (Docker boshqaradi, ishonchli)",
+    "Faqat -p",
+    "Hech qanaqa"
+   ]
+  },
+  {
+   "q": "<p>Bind mount qachon ayniqsa qulay?</p>",
+   "options": [
+    "Faqat production'da",
+    "Ishlab chiqishda — kodni ulab, o'zgarishni darhol ko'rish uchun",
+    "Image yuklashda",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<p>Barcha volume'lar ro'yxatini qaysi buyruq ko'rsatadi?</p>",
+   "options": [
+    "docker network ls",
+    "docker images",
+    "docker ps",
+    "docker volume ls"
+   ]
+  },
+  {
+   "q": "<p><code>docker volume rm</code> haqida nima to'g'ri?</p>",
+   "options": [
+    "Konteynerni tezlashtiradi",
+    "Ma'lumotni saqlab qoladi",
+    "Volume'ni va ichidagi ma'lumotni butunlay o'chiradi (qaytmaydi)",
+    "Faqat vaqtincha yashiradi"
+   ]
+  },
+  {
+   "q": "<p><code>docker-compose</code>da <code>./app:/app</code> qaysi tur?</p>",
+   "options": [
+    "Image",
+    "Bind mount (host papkasi ulangani uchun)",
+    "Named volume",
+    "Network"
+   ]
+  }
+ ],
+ "source": "18-volume-turlari"
+}

@@ -1,0 +1,65 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "Konteynerni boshqarish va ichiga kirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>stop/start/restart</code>, <code>logs</code> va <code>exec</code> bilan konteynerni boshqarish va ichiga kirishni o'rganish.</p>\n<div class=\"theory\"><p>Konteyner ishga tushdi. Endi uni boshqarishni — to'xtatish, qayta yoqish, loglarini ko'rish va ichiga kirishni — o'rganamiz.</p>\n<h2>stop, start, restart</h2>\n<pre>docker stop mening-web      # to'xtatadi\ndocker start mening-web     # qayta ishga tushiradi\ndocker restart mening-web   # to'xtatib, qayta yoqadi</pre>\n<p>Konteynerga nomi yoki ID'si bilan murojaat qilish mumkin. ID'ni to'liq yozish shart emas — boshqalardan farq qiladigan dastlabki bir necha belgi yetarli (masalan <code>docker stop a1b2</code>).</p>\n<h2>Loglarni ko'rish: logs</h2>\n<p>Konteyner ichidagi dastur ekranga nima yozganini ko'rish uchun:</p>\n<pre>docker logs mening-web</pre>\n<p>Loglarni jonli kuzatish (yangi yozuvlar chiqib turishi) uchun <code>-f</code> (follow):</p>\n<pre>docker logs -f mening-web</pre>\n<p>To'xtatish uchun <code>Ctrl+C</code> (bu konteynerni emas, faqat kuzatuvni to'xtatadi).</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Loglar — xatolikni topishning birinchi joyi</div><p>Konteyner \"ishlamayapti\" deganda birinchi qiladigan ishingiz — <code>docker logs</code>. Dastur qanday xato berganini aksariyat hollarda shu yerda ko'rasiz.</p></div>\n<h2>Ichiga kirish: exec</h2>\n<p>Ko'pincha ishlab turgan konteyner <strong>ichiga kirib</strong>, buyruq bajarish kerak bo'ladi (masalan, fayllarni tekshirish yoki bazaga ulanish). Buning uchun <code>exec</code> ishlatiladi.</p>\n<p>Bitta buyruqni konteyner ichida bajarish:</p>\n<pre>docker exec mening-web ls /usr/share/nginx/html</pre>\n<p>Konteyner ichida <strong>interaktiv terminal</strong> (shell) ochish — eng ko'p ishlatiladigan usul:</p>\n<pre>docker exec -it mening-web bash</pre>\n<p><code>-it</code> — bu <code>-i</code> (interaktiv) va <code>-t</code> (terminal) birgalikda. Endi siz konteyner ichidagi Linux terminalidasiz: <code>ls</code>, <code>cat</code>, <code>cd</code> kabi buyruqlarni yozsangiz bo'ladi. Chiqish uchun <code>exit</code>.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">bash topilmasa — sh</div><p>Ba'zi yengil image'larda (masalan <code>alpine</code> asosidagilar) <code>bash</code> yo'q. U holda <code>sh</code> ishlating: <code>docker exec -it konteyner sh</code>.</p></div>\n<h2>run -it bilan farqi</h2>\n<p><code>docker run -it image bash</code> — <strong>yangi</strong> konteyner yaratib, uning ichiga kiradi. <code>docker exec -it konteyner bash</code> — <strong>allaqachon ishlab turgan</strong> konteyner ichiga kiradi. Odatda ishlayotgan xizmatni tekshirish uchun <code>exec</code> kerak bo'ladi.</p>\n<p>Keyingi darsda konteynerni o'chirish va uning ichini tekshirishni ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Ishlab turgan konteyner ichida interaktiv terminal ochish uchun qaysi buyruq?</p>",
+   "options": [
+    "docker logs konteyner",
+    "docker exec -it konteyner bash",
+    "docker images",
+    "docker stop konteyner"
+   ]
+  },
+  {
+   "q": "<p><code>docker logs -f</code> dagi <code>-f</code> nima qiladi?</p>",
+   "options": [
+    "Loglarni jonli kuzatadi (follow) — yangi yozuvlar chiqib turadi",
+    "Konteynerni to'xtatadi",
+    "Loglarni o'chiradi",
+    "Faylga saqlaydi"
+   ]
+  },
+  {
+   "q": "<p>Konteyner \"ishlamayapti\" deganda birinchi qayerga qaraysiz?</p>",
+   "options": [
+    "<code>docker images</code>",
+    "Internet tezligi",
+    "<code>docker logs</code> — xato ko'pincha shu yerda ko'rinadi",
+    "Antivirus"
+   ]
+  },
+  {
+   "q": "<p><code>-it</code> nimani anglatadi?</p>",
+   "options": [
+    "Image va teg",
+    "Ikkita konteyner",
+    "-i (interaktiv) va -t (terminal) birga",
+    "Internet va tarmoq"
+   ]
+  },
+  {
+   "q": "<p><code>docker run -it image bash</code> va <code>docker exec -it konteyner bash</code> farqi?</p>",
+   "options": [
+    "run yangi konteyner yaratadi, exec ishlab turganiga kiradi",
+    "exec yangi konteyner yaratadi",
+    "run konteynerni o'chiradi",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p>Image'da <code>bash</code> bo'lmasa (masalan alpine) nima ishlatiladi?</p>",
+   "options": [
+    "powershell",
+    "sh",
+    "python",
+    "cmd"
+   ]
+  }
+ ],
+ "source": "08-boshqarish-kirish"
+}

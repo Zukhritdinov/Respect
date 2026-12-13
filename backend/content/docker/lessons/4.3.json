@@ -1,0 +1,65 @@
+{
+ "id": "4.3",
+ "topic": 4,
+ "title": "O'chirish, nusxalash va tekshirish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> <code>rm</code>, <code>kill</code>, <code>pause/unpause</code>, <code>inspect</code> va <code>cp</code> buyruqlari bilan konteynerni to'liq boshqarish.</p>\n<div class=\"theory\"><p>Konteynerlarni ishga tushirish va boshqarishni bildik. Endi ularni o'chirish, ichidan fayl ko'chirish va batafsil ma'lumot olishni ko'ramiz.</p>\n<h2>O'chirish: rm va kill</h2>\n<p>To'xtagan konteynerni o'chirish:</p>\n<pre>docker rm mening-web</pre>\n<p>Ishlab turgan konteynerni o'chirib bo'lmaydi — avval to'xtatish kerak. Yoki majburan (to'xtatib + o'chirib):</p>\n<pre>docker rm -f mening-web</pre>\n<p><code>kill</code> — konteynerni <strong>darhol</strong> (xushmuomalalik bilan emas) to'xtatadi:</p>\n<pre>docker kill mening-web</pre>\n<p><code>stop</code> konteynerga \"tugat\" signalini berib, biroz kutadi; <code>kill</code> esa zudlik bilan uzadi. Odatda <code>stop</code> afzal.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bir vaqtda bir nechtasini o'chirish</div><p>Bir nechta konteynerni birdata o'chirish mumkin: <code>docker rm konteyner1 konteyner2</code>. Barcha to'xtagan konteynerlarni tozalash uchun esa <code>docker container prune</code> (keyingi mavzuda).</p></div>\n<h2>Pauza: pause / unpause</h2>\n<p>Konteynerni butunlay to'xtatmasdan, vaqtincha \"muzlatib\" qo'yish:</p>\n<pre>docker pause mening-web      # jarayonlarni muzlatadi\ndocker unpause mening-web    # davom ettiradi</pre>\n<p>Bu kamroq ishlatiladi, lekin resurslarni vaqtincha bo'shatish kerak bo'lganda qo'l keladi.</p>\n<h2>Batafsil ma'lumot: inspect</h2>\n<p>Konteyner haqida hamma narsani (IP manzil, portlar, volume'lar, sozlamalar) JSON ko'rinishida olish:</p>\n<pre>docker inspect mening-web</pre>\n<p>Bu uzun natija beradi; kerakli qismini qidirishda foydali.</p>\n<h2>Fayl ko'chirish: cp</h2>\n<p>Host va konteyner orasida fayl ko'chirish:</p>\n<pre>docker cp index.html mening-web:/usr/share/nginx/html/   # host -&gt; konteyner\ndocker cp mening-web:/etc/nginx/nginx.conf ./            # konteyner -&gt; host</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">cp — vaqtinchalik yechim</div><p><code>docker cp</code> bir martalik ko'chirish uchun qulay, lekin konteyner o'chsa o'zgarishlar yo'qoladi. Doimiy ma'lumot va fayllar uchun <strong>Volumes</strong> ishlatiladi (7-mavzu).</p></div>\n<p>Keyingi mavzuda image'lar bilan ishlashni — yuklash, nomlash, Docker Hub'ga joylashni o'rganamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Ishlab turgan konteynerni bitta buyruq bilan to'xtatib + o'chirish uchun?</p>",
+   "options": [
+    "docker stop konteyner",
+    "docker rm -f konteyner",
+    "docker rm konteyner",
+    "docker pause konteyner"
+   ]
+  },
+  {
+   "q": "<p><code>stop</code> va <code>kill</code> farqi nima?</p>",
+   "options": [
+    "kill image'ni o'chiradi",
+    "stop xushmuomala signal berib kutadi, kill darhol uzadi",
+    "stop o'chiradi, kill to'xtatadi",
+    "Ikkalasi bir xil"
+   ]
+  },
+  {
+   "q": "<p><code>docker inspect</code> nima beradi?</p>",
+   "options": [
+    "Konteyner haqida batafsil ma'lumot (IP, portlar, sozlamalar) JSON'da",
+    "Image ro'yxatini",
+    "Faqat konteyner nomini",
+    "Loglarni"
+   ]
+  },
+  {
+   "q": "<p><code>docker cp index.html mening-web:/.../html/</code> nima qiladi?</p>",
+   "options": [
+    "Faylni o'chiradi",
+    "Konteynerdan host'ga ko'chiradi",
+    "Yangi konteyner yaratadi",
+    "Host'dagi faylni konteyner ichiga ko'chiradi"
+   ]
+  },
+  {
+   "q": "<p><code>pause</code> konteynerga nima qiladi?</p>",
+   "options": [
+    "Portni yopadi",
+    "Butunlay o'chiradi",
+    "Image yaratadi",
+    "Jarayonlarni vaqtincha muzlatadi (unpause bilan davom etadi)"
+   ]
+  },
+  {
+   "q": "<p>Doimiy ma'lumot saqlash uchun <code>docker cp</code> o'rniga nima ishlatiladi?</p>",
+   "options": [
+    "docker logs",
+    "Volumes",
+    "docker kill",
+    "docker inspect"
+   ]
+  }
+ ],
+ "source": "09-ochirish-tekshirish"
+}

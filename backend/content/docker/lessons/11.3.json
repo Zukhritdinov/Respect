@@ -1,0 +1,65 @@
+{
+ "id": "11.3",
+ "topic": 11,
+ "title": "Production sozlash va xavfsizlik",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> env_file bilan maxfiylik, baza sozlamalari, resurs limiti va production'ning muhim qoidalarini bilish.</p>\n<div class=\"theory\"><p>Image va Nginx tayyor. Endi loyihani productionda <strong>xavfsiz va barqaror</strong> tutadigan sozlamalarni yakunlaymiz.</p>\n<h2>Maxfiylik: env_file</h2>\n<p>Productionda parollar, maxfiy kalitlar hech qachon kodda yoki compose faylida ochiq turmaydi. Ularni alohida <code>.env.prod</code> fayliga yig'ib, <code>env_file</code> orqali beramiz:</p>\n<pre>  web:\n    env_file:\n      - ./.env.prod\n  database:\n    env_file:\n      - ./.env.prod.db</pre>\n<p><code>.env.prod</code> (misol, qiymatlarsiz):</p>\n<pre>SECRET_KEY=...\nDEBUG=0\nDB_HOST=database\nDB_NAME=...\nDB_USER=...\nDB_PASS=...</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">.env.prod ni hech qachon Git'ga tushirmang</div><p><code>.env.prod</code> va <code>.env.prod.db</code> ni albatta <code>.gitignore</code> va <code>.dockerignore</code>ga qo'shing. Ular productionda faqat serverda turadi. Maxfiy kalit Git tarixiga bir marta tushsa — uni \"o'chirib\" bo'lmaydi, almashtirishga to'g'ri keladi.</p></div>\n<h2>DEBUG o'chiq bo'lsin</h2>\n<p>Productionda <code>DEBUG=0</code> (o'chiq) bo'lishi shart. Debug yoniq bo'lsa, xatolik sahifalarida maxfiy ma'lumot (sozlamalar, yo'llar) foydalanuvchiga ko'rinadi.</p>\n<h2>Baza sozlamalari (tuning)</h2>\n<p>Yuklama katta bo'lsa, PostgreSQL'ni sozlash mumkin — <code>command</code> orqali parametrlar beriladi:</p>\n<pre>  database:\n    image: postgres:16-alpine\n    command:\n      - \"postgres\"\n      - \"-c\"\n      - \"max_connections=100\"\n      - \"-c\"\n      - \"shared_buffers=1GB\"\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U user -d db\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5</pre>\n<p>Bu ilg'or mavzu — boshida standart sozlama yetarli; yuklama oshganida kerak bo'ladi.</p>\n<h2>Resurs limiti</h2>\n<p>Bitta konteyner butun server resursini yeb qo'ymasin:</p>\n<pre>    deploy:\n      resources:\n        limits:\n          cpus: '1'\n          memory: 2G</pre>\n<h2>Production tekshiruv ro'yxati</h2>\n<ul><li>[ ] <code>DEBUG=0</code>;</li><li>[ ] maxfiy ma'lumot <code>.env.prod</code>da, Git'da emas;</li><li>[ ] gunicorn/uvicorn (runserver emas);</li><li>[ ] Nginx oldinda, <code>web</code> faqat <code>expose</code>;</li><li>[ ] baza <strong>named volume</strong>da (ma'lumot yo'qolmasin);</li><li>[ ] <code>restart: unless-stopped</code> muhim xizmatlarda;</li><li>[ ] baza uchun <code>healthcheck</code>;</li><li>[ ] HTTPS (443, sertifikat).</li></ul>\n<p>Keyingi, yakuniy darsda Docker'ning so'nggi qulayliklarini (docker init, compose watch) va keyingi o'rganish yo'lini ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Productionda maxfiy ma'lumot qayerda turadi?</p>",
+   "options": [
+    "Kod ichida",
+    "Compose faylida ochiq",
+    "Image'da",
+    "Alohida <code>.env.prod</code> faylida (Git'da emas), <code>env_file</code> orqali beriladi"
+   ]
+  },
+  {
+   "q": "<p>Productionda <code>DEBUG</code> qanday bo'lishi kerak?</p>",
+   "options": [
+    "Faqat Nginxda",
+    "0 (o'chiq) — aks holda xato sahifalarida maxfiy ma'lumot ko'rinadi",
+    "1 (yoniq)",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<p>Maxfiy kalit bir marta Git'ga tushsa nima qilish kerak?</p>",
+   "options": [
+    "Qayta commit qilish",
+    "Uni almashtirish — tarixdan \"o'chirib\" bo'lmaydi",
+    "Faqat .gitignore qo'shish",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p>PostgreSQL parametrlarini compose'da qanday beriladi?</p>",
+   "options": [
+    "<code>volumes</code> orqali",
+    "<code>command</code> orqali (<code>-c max_connections=100</code> ...)",
+    "<code>ports</code> orqali",
+    "Berib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "<p>Resurs limiti (<code>deploy.resources.limits</code>) nega?</p>",
+   "options": [
+    "Tezlik uchun",
+    "Bitta konteyner butun server resursini yeb qo'ymasligi uchun",
+    "Port uchun",
+    "Image kichraysin uchun"
+   ]
+  },
+  {
+   "q": "<p>Quyidagilardan qaysi biri production tekshiruviga KIRMAYDI?</p>",
+   "options": [
+    "DEBUG=1 yoqilgan bo'lsin",
+    "Baza named volume'da",
+    "Maxfiy ma'lumot Git'da emas",
+    "gunicorn ishlatilgan"
+   ]
+  }
+ ],
+ "source": "29-production-sozlash"
+}

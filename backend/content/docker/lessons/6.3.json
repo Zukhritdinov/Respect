@@ -1,0 +1,65 @@
+{
+ "id": "6.3",
+ "topic": 6,
+ "title": "CMD va ENTRYPOINT",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> CMD va ENTRYPOINT farqini, qachon qaysi birini ishlatishni va ularning birga ishlashini tushunish.</p>\n<div class=\"theory\"><p><code>CMD</code> va <code>ENTRYPOINT</code> — ikkalasi ham konteyner ishga tushganda nima bajarilishini belgilaydi. Ular tez-tez chalkashtiriladi, shuning uchun farqini aniq ko'rib chiqamiz.</p>\n<h2>CMD — standart buyruq (o'zgartirsa bo'ladi)</h2>\n<p><code>CMD</code> — konteyner ishga tushganda bajariladigan <strong>standart</strong> buyruq. Lekin uni <code>docker run</code> da osongina <strong>almashtirish</strong> mumkin:</p>\n<pre>CMD [\"python\", \"app.py\"]</pre>\n<pre>docker run mening-ilova              # python app.py ishlaydi\ndocker run mening-ilova python test.py   # CMD almashtirildi: python test.py</pre>\n<h2>ENTRYPOINT — doimiy buyruq</h2>\n<p><code>ENTRYPOINT</code> — konteynerning <strong>asosiy, o'zgarmas</strong> buyrug'i. <code>docker run</code> da yozilgan narsa uni almashtirmaydi, balki unga <strong>argument</strong> bo'lib qo'shiladi:</p>\n<pre>ENTRYPOINT [\"python\", \"app.py\"]</pre>\n<pre>docker run mening-ilova --port 8000   # python app.py --port 8000 bo'ladi</pre>\n<h2>Birga ishlatish</h2>\n<p>Eng kuchli naqsh — <code>ENTRYPOINT</code> asosiy buyruqni, <code>CMD</code> esa standart argumentni beradi:</p>\n<pre>ENTRYPOINT [\"python\", \"app.py\"]\nCMD [\"--port\", \"8000\"]</pre>\n<ul><li><code>docker run ilova</code> → <code>python app.py --port 8000</code> (standart);</li><li><code>docker run ilova --port 9000</code> → <code>python app.py --port 9000</code> (CMD almashdi, ENTRYPOINT qoldi).</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Qachon qaysi biri?</div><ul><li>Konteyner <strong>bitta aniq dastur</strong> sifatida ishlasin (har doim shu dastur) → <strong>ENTRYPOINT</strong>.</li><li>Standart buyruq kerak, lekin uni oson almashtirish imkoni bo'lsin → <strong>CMD</strong>.</li><li>Ko'p hollarda oddiy <code>CMD</code> yetarli. ENTRYPOINT konteynerni \"bitta buyruq kabi\" qilib qo'yadi.</li></ul></div>\n<h2>exec va shell shakllari</h2>\n<p>Ikkala instruksiyani ham ikki ko'rinishda yozish mumkin:</p>\n<pre>CMD [\"python\", \"app.py\"]    # exec shakli (JSON massiv) — TAVSIYA ETILADI\nCMD python app.py           # shell shakli</pre>\n<p><strong>exec shakli</strong> (JSON massiv) afzal: u signal (masalan <code>Ctrl+C</code>, to'xtatish) larni dasturga to'g'ri yetkazadi. Shell shaklida dastur <code>sh</code> ichida ishlaydi va signallar yaxshi yetmasligi mumkin.</p>\n<p>Keyingi darsda qatlam keshi va <code>.dockerignore</code> — image'ni tez va kichik qilishni ko'ramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>CMD</code> haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Umuman almashtirilmaydi",
+    "Faqat qurilishda ishlaydi",
+    "Portni ochadi",
+    "Standart buyruq; <code>docker run</code> da osongina almashtirish mumkin"
+   ]
+  },
+  {
+   "q": "<p><code>ENTRYPOINT</code> haqida qaysi gap to'g'ri?</p>",
+   "options": [
+    "Image yaratadi",
+    "Faqat qurilishda ishlaydi",
+    "Asosiy o'zgarmas buyruq; run'dagi so'zlar unga argument bo'lib qo'shiladi",
+    "run'da osongina almashtiriladi"
+   ]
+  },
+  {
+   "q": "<p><code>ENTRYPOINT [\"python\",\"app.py\"]</code> + <code>CMD [\"--port\",\"8000\"]</code> birga nima beradi?</p>",
+   "options": [
+    "Faqat python app.py",
+    "Xato beradi",
+    "Ikkita alohida konteyner",
+    "Standart: python app.py --port 8000; run'da CMD qismini almashtirsa bo'ladi"
+   ]
+  },
+  {
+   "q": "<p>Konteyner har doim bitta aniq dastur bo'lib ishlashi kerak bo'lsa, qaysi biri?</p>",
+   "options": [
+    "COPY",
+    "ENTRYPOINT",
+    "CMD",
+    "RUN"
+   ]
+  },
+  {
+   "q": "<p>exec shakli (<code>CMD [\"python\",\"app.py\"]</code>) nega afzal?</p>",
+   "options": [
+    "Image hajmini oshiradi",
+    "Signal (to'xtatish) larni dasturga to'g'ri yetkazadi",
+    "Kodni qisqartiradi",
+    "Internetni tezlashtiradi"
+   ]
+  },
+  {
+   "q": "<p><code>CMD</code> va <code>ENTRYPOINT</code> qachon ishlaydi?</p>",
+   "options": [
+    "Image qurilganda (build paytida)",
+    "Hech qachon",
+    "Konteyner ishga tushganda (run paytida)",
+    "Faqat o'chirilganda"
+   ]
+  }
+ ],
+ "source": "15-cmd-entrypoint"
+}

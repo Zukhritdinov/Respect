@@ -1,0 +1,65 @@
+{
+ "id": "2.2",
+ "topic": 2,
+ "title": "Birinchi konteyner",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Docker Hub'dan image olib, birinchi konteynerni ishga tushirish va <code>docker run</code> nima qilishini tushunish.</p>\n<div class=\"theory\"><p>Docker o'rnatildi — endi birinchi konteynerni ishga tushiramiz. Buning uchun hamma Docker darsliklarining klassik birinchi qadami: <code>hello-world</code>.</p>\n<h2>hello-world</h2>\n<p>Terminalda yozing:</p>\n<pre>docker run hello-world</pre>\n<p>Docker quyidagilarni qiladi:</p>\n<ol><li><code>hello-world</code> image'ini kompyuteringizdan qidiradi — topmaydi (hali yo'q);</li><li>uni <strong>Docker Hub</strong>dan avtomatik yuklab oladi (<code>pull</code>);</li><li>shu image'dan <strong>konteyner</strong> yaratib ishga tushiradi;</li><li>konteyner ekranga tabrik matnini chiqaradi va tugaydi.</li></ol>\n<p>Agar \"Hello from Docker!\" degan matnni ko'rsangiz — tabriklaymiz, Docker to'liq ishlayapti.</p>\n<h2>Docker Hub nima</h2>\n<p><strong>Docker Hub</strong> (<a href=\"https://hub.docker.com/\" target=\"_blank\" rel=\"noopener\">hub.docker.com</a>) — bu tayyor image'lar saqlanadigan ommaviy <strong>registry</strong> (ombor). GitHub kodlar uchun bo'lsa, Docker Hub image'lar uchun. U yerda rasmiy image'lar bor: <code>python</code>, <code>postgres</code>, <code>nginx</code>, <code>redis</code>, <code>node</code> va boshqalar.</p>\n<p><code>docker run python</code> deganingizda Docker kerak bo'lsa image'ni avtomatik Docker Hub'dan oladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Image nomi va tegi (tag)</div><p>Image nomi <code>nom:tag</code> ko'rinishida bo'ladi, masalan <code>python:3.12</code> yoki <code>nginx:latest</code>. <code>tag</code> — bu versiya. Tegsiz yozsangiz (<code>python</code>), Docker <code>:latest</code> (eng oxirgi) deb qabul qiladi.</p></div>\n<h2>Haqiqiy image'ni sinab ko'rish</h2>\n<p>Keling, Python image'ini ishga tushirib, ichida Python versiyasini ko'raylik:</p>\n<pre>docker run python:3.12 python --version</pre>\n<p>Bu buyruq <code>python:3.12</code> image'idan konteyner yaratadi, uning ichida <code>python --version</code> buyrug'ini bajaradi (masalan <code>Python 3.12.x</code> chiqaradi) va tugaydi. E'tibor bering: kompyuteringizga Python o'rnatmadingiz — u konteyner ichida keldi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Konteyner vazifasini bajarib bo'lgach to'xtaydi</div><p><code>hello-world</code> va yuqoridagi misol bir marta ishlab, so'ng <strong>to'xtaydi</strong> — chunki ularning vazifasi bitta buyruqni bajarib bo'lishdi. Doim ishlab turadigan konteyner (masalan web-server) esa to'xtamaydi. Buni keyingi mavzularda ko'ramiz.</p></div>\n<p>Keyingi mavzuda Image va Container tushunchalarini chuqurroq ko'rib chiqamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p><code>docker run hello-world</code> birinchi marta ishlaganda nima qiladi?</p>",
+   "options": [
+    "Internetni o'chiradi",
+    "Yangi image yaratadi va saqlaydi",
+    "Faqat xato beradi",
+    "Image'ni Docker Hub'dan yuklab oladi, konteyner yaratadi va ishga tushiradi"
+   ]
+  },
+  {
+   "q": "<p>Docker Hub nima?</p>",
+   "options": [
+    "Dasturlash tili",
+    "Tayyor image'lar saqlanadigan ommaviy registry (ombor)",
+    "Kompyuterdagi papka",
+    "Internet brauzeri"
+   ]
+  },
+  {
+   "q": "<p><code>python:3.12</code> da <code>3.12</code> nima?</p>",
+   "options": [
+    "Port raqami",
+    "Konteyner nomi",
+    "Image tegi (versiya)",
+    "Parol"
+   ]
+  },
+  {
+   "q": "<p>Image nomini tegsiz yozsangiz (<code>python</code>) Docker qaysi tegni oladi?</p>",
+   "options": [
+    "latest (eng oxirgi)",
+    "Hech qaysisini",
+    "1.0",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "<p><code>docker run python:3.12 python --version</code> ishlagach, kompyuteringizga Python o'rnatiladimi?</p>",
+   "options": [
+    "Ha, tizimga o'rnatiladi",
+    "Yo'q — Python konteyner ichida keladi, kompyuterga o'rnatilmaydi",
+    "Faqat Windowsda o'rnatiladi",
+    "Internet orqali o'rnatiladi"
+   ]
+  },
+  {
+   "q": "<p><code>hello-world</code> konteyneri nega darhol to'xtaydi?</p>",
+   "options": [
+    "Docker buzilgani uchun",
+    "Vazifasi (bitta matnni chiqarish) bajarilib bo'lgani uchun",
+    "Internet yo'qligi uchun",
+    "Xato bo'lgani uchun"
+   ]
+  }
+ ],
+ "source": "04-birinchi-konteyner"
+}
