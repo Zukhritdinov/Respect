@@ -1,1 +1,98 @@
-{"id":"58.1","topic":58,"title":"Xususiyat bayroqlari va deskriptorlari","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"Xususiyatda value dan tashqari qanday bayroqlar bor?","options":["writable, enumerable, configurable","readable, visible, deletable","get, set, has","public, private, static"]},{"q":"writable: false nimani anglatadi?","options":["Xususiyat faqat o‘qish uchun — qiymatni o‘zgartirib bo‘lmaydi","Xususiyat yashirin","O‘chirib bo‘lmaydi","Xususiyat yo‘q"]},{"q":"enumerable: false nimani anglatadi?","options":["Xususiyat for..in va Object.keys da ko‘rinmaydi","O‘zgartirib bo‘lmaydi","O‘chirib bo‘lmaydi","Qiymati undefined"]},{"q":"configurable: false nimani anglatadi?","options":["Xususiyatni o‘chirib va bayroqlarini o‘zgartirib bo‘lmaydi","Qiymatni o‘zgartirib bo‘lmaydi","Xususiyat sanalmaydi","Faqat getter bo‘ladi"]},{"q":"Oddiy usulda yaratilgan xususiyat bayroqlari?","options":["Hammasi true","Hammasi false","Faqat writable true","Faqat enumerable true"]},{"q":"Xususiyat deskriptorini qanday olish mumkin?","options":["<code>Object.getOwnPropertyDescriptor(obj, key)</code>","<code>obj.descriptor(key)</code>","<code>Object.flags(obj, key)</code>","<code>Object.describe(obj)</code>"]},{"q":"defineProperty yangi xususiyat yaratganda ko‘rsatilmagan bayroqlar?","options":["false","true","undefined bo‘lib qoladi","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = {};\nObject.defineProperty(u, &quot;name&quot;, { value: &quot;John&quot; });\nalert( JSON.stringify(u) );</code></pre>","options":["<code>{}</code>","<code>{&quot;name&quot;:&quot;John&quot;}</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Mavjud xususiyatga defineProperty(obj, key, { writable: false }) nima qiladi?","options":["Faqat writable ni o‘zgartiradi, qolganlari saqlanadi","Barcha bayroqlarni false qiladi","Qiymatni o‘chiradi","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nlet u = { name: &quot;John&quot; };\nObject.defineProperty(u, &quot;name&quot;, { writable: false });\nu.name = &quot;Pete&quot;;</code></pre>","options":["<code>TypeError</code>","<code>Pete yoziladi</code>","<code>Jimgina e’tiborsiz</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi (qat’iy rejimsiz)?<pre class=\"qcode\"><code>let u = { name: &quot;John&quot; };\nObject.defineProperty(u, &quot;name&quot;, { writable: false });\nu.name = &quot;Pete&quot;;\nalert(u.name);</code></pre>","options":["<code>John</code>","<code>Pete</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Nega o‘rnatilgan toString for..in da ko‘rinmaydi?","options":["U enumerable: false","U writable: false","U prototipda emas","U funksiya bo‘lgani uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { a: 1, b: 2 };\nObject.defineProperty(u, &quot;b&quot;, { enumerable: false });\nalert( Object.keys(u) );</code></pre>","options":["<code>a</code>","<code>a,b</code>","<code>b</code>","<code>Xato</code>"]},{"q":"Math.PI ning bayroqlari?","options":["writable, enumerable, configurable — hammasi false","Hammasi true","Faqat writable false","Faqat configurable false"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nObject.defineProperty(Math, &quot;PI&quot;, { writable: true });</code></pre>","options":["<code>TypeError: Cannot redefine property: PI</code>","<code>Math.PI yoziladigan bo‘ladi</code>","<code>Hech narsa</code>","<code>undefined</code>"]},{"q":"configurable: false ni qaytarib true qilish mumkinmi?","options":["Yo‘q — bu bir tomonlama yo‘l","Ha, defineProperty bilan","Ha, delete bilan","Faqat freeze bilan"]},{"q":"configurable: false, writable: true bo‘lsa qiymatni o‘zgartirish mumkinmi?","options":["Ha","Yo‘q","Faqat qat’iy rejimda","Faqat delete dan keyin"]},{"q":"Sozlanmaydigan xususiyatda qaysi bayroq o‘zgarishi mumkin?","options":["writable: true → false","writable: false → true","enumerable: false → true","configurable: false → true"]},{"q":"Bir nechta xususiyatni bir yo‘la aniqlash?","options":["<code>Object.defineProperties(obj, { p1: d1, p2: d2 })</code>","<code>Object.defineProperty(obj, [p1, p2])</code>","<code>Object.assign(obj, d1, d2)</code>","<code>obj.define(p1, p2)</code>"]},{"q":"Barcha deskriptorlarni birdaniga olish?","options":["<code>Object.getOwnPropertyDescriptors(obj)</code>","<code>Object.getOwnPropertyDescriptor(obj)</code>","<code>Object.keys(obj)</code>","<code>Object.entries(obj)</code>"]},{"q":"Obyektni bayroqlari bilan klonlash?","options":["<code>Object.defineProperties({}, Object.getOwnPropertyDescriptors(obj))</code>","<code>Object.assign({}, obj)</code>","<code>{...obj}</code>","<code>JSON.parse(JSON.stringify(obj))</code>"]},{"q":"for..in bilan klonlashning kamchiligi?","options":["Bayroqlarni nusxalamaydi, sanalmaydigan va simvolli xususiyatlarni o‘tkazib yuboradi","Juda sekin","Xato beradi","Prototipni o‘chiradi"]},{"q":"Object.preventExtensions(obj) nima qiladi?","options":["Yangi xususiyat qo‘shishni taqiqlaydi","O‘chirishni taqiqlaydi","Hamma narsani taqiqlaydi","Bayroqlarni true qiladi"]},{"q":"Object.seal(obj) nima qiladi?","options":["Qo‘shish/o‘chirishni taqiqlaydi, configurable: false qo‘yadi","Hamma narsani taqiqlaydi","Faqat qo‘shishni taqiqlaydi","writable: false qo‘yadi"]},{"q":"Object.freeze(obj) nima qiladi?","options":["Qo‘shish/o‘chirish/o‘zgartirishni taqiqlaydi: configurable: false, writable: false","Faqat qo‘shishni taqiqlaydi","Faqat o‘chirishni taqiqlaydi","Obyektni nusxalaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = Object.seal({ x: 1 });\no.x = 5;\nalert( o.x );</code></pre>","options":["<code>5</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = Object.freeze({ inner: { x: 1 } });\no.inner.x = 5;\nalert( o.inner.x );</code></pre>","options":["<code>5</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = Object.freeze({ x: 1 });\nalert( [Object.isExtensible(o), Object.isSealed(o), Object.isFrozen(o)] );</code></pre>","options":["<code>false,true,true</code>","<code>true,true,true</code>","<code>false,false,true</code>","<code>false,true,false</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = Object.seal({ x: 1 });\nalert( Object.isFrozen(o) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Qat’iy rejimsiz taqiqlangan amallar bilan nima bo‘ladi?","options":["Jimgina e’tiborsiz qoldiriladi — xato ham, natija ham yo‘q","Xato chiqadi","Bajariladi","Brauzer to‘xtaydi"]}]}
+{
+ "id": "58.1",
+ "topic": 58,
+ "title": "Xususiyat bayroqlari va deskriptorlari",
+ "html": "<h2>Uch bayroq va deskriptor</h2>\n<p>Obyekt xususiyatı — shunchakı «kalit-qiymat» emas. <code>value</code> dan tashqarı <b>uchta yashirin bayrog'ı</b> bor: <b><code>writable</code></b> (o'zgartirish mumkinmi), <b><code>enumerable</code></b> (sikllarda sanaladımı), <b><code>configurable</code></b> (o'chirısh/bayroqlarnı o'zgartirısh mumkinmi). «Oddiy usulda» yaratilganda uchalası ham <code>true</code>. <b><code>Object.getOwnPropertyDescriptor(obj, prop)</code></b> ularnı o'qiydı.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"k\">let</span> d = <span class=\"t\">Object</span>.getOwnPropertyDescriptor(user, <span class=\"s\">\"name\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(d));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">{\"value\":\"John\",\"writable\":true,\"enumerable\":true,\"configurable\":true}</pre></details>\n<h2>Object.defineProperty</h2>\n<p><b><code>Object.defineProperty(obj, prop, descriptor)</code></b> bayroqlarnı o'zgartiradı yoki yangi xususiyat yaratadı. <b>Yangi</b> xususiyatda ko'rsatilmagan bayroq <b><code>false</code></b> bo'ladı (oddiy yaratishdan farqlı). Masalan <code>writable: false</code> → faqat o'qish uchun: qat'iy rejimda yozısh <code>TypeError</code> beradı (qat'iysız — jimgina e'tiborsız qoldiriladi).</p>\n<pre><span class=\"s\">\"use strict\"</span>;\n<span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"t\">Object</span>.defineProperty(user, <span class=\"s\">\"name\"</span>, { writable: <span class=\"k\">false</span> });\n<span class=\"k\">try</span> { user.name = <span class=\"s\">\"Pete\"</span>; }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span>\n<span class=\"t\">console</span>.log(user.name);   <span class=\"c\">// John</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\nJohn</pre></details>\n<h2>enumerable: false</h2>\n<p><b><code>enumerable: false</code></b> — xususiyat <code>for..in</code> va <code>Object.keys</code> da <b>ko'rinmaydi</b> (lekin ishlab turadı). Masalan o'z <code>toString</code> metodimizni sikllardan yashirish uchun.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span>, toString() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; } };\n<span class=\"t\">Object</span>.defineProperty(user, <span class=\"s\">\"toString\"</span>, { enumerable: <span class=\"k\">false</span> });\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(user));   <span class=\"c\">// ['name'] - toString yashirin</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(user));        <span class=\"c\">// John - lekin ishlaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'name' ]\nJohn</pre></details>\n<h2>configurable: false</h2>\n<p><b><code>configurable: false</code></b> — xususiyatnı <b>o'chirıb bo'lmaydi</b>, bayroqlarnı o'zgartirıb bo'lmaydi (bir tomonlama yo'l). Masalan <code>Math.PI</code> — <code>writable: false</code>, <code>enumerable: false</code>, <code>configurable: false</code>. <b>Lekin</b> <code>configurable: false</code> o'zı qiymat o'zgartirishga to'sqınlık qilmaydi — buning uchun <code>writable: false</code> ham kerak.</p>\n<pre><span class=\"s\">\"use strict\"</span>;\n<span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"t\">Object</span>.defineProperty(user, <span class=\"s\">\"name\"</span>, { configurable: <span class=\"k\">false</span> });\nuser.name = <span class=\"s\">\"Pete\"</span>;          <span class=\"c\">// ishlaydi (writable: true)</span>\n<span class=\"t\">console</span>.log(user.name);      <span class=\"c\">// Pete</span>\n<span class=\"k\">try</span> { <span class=\"k\">delete</span> user.name; }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pete\nTypeError</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b>Yagona istisno</b>: <code>configurable: false</code> bo'lsa ham <code>writable: true</code> → <code>false</code> qilish <b>mumkin</b> (himoyani kuchaytirish), lekin teskarisı — <code>false</code> → <code>true</code> — <b>mumkin emas</b>.</div>\n<h2>defineProperties va klonlash</h2>\n<p><b><code>Object.defineProperties(obj, {prop1: d1, ...})</code></b> — ko'p xususiyatnı birdan aniqlaydı. <b><code>Object.getOwnPropertyDescriptors(obj)</code></b> — barcha deskriptorlarnı oladı. Birgalikda — xususiyatnı <b>bayroqları bilan klonlash</b> (<code>for..in</code> bayroqlarni ko'chirmaydi):</p>\n<pre><span class=\"k\">let</span> user = {};\n<span class=\"t\">Object</span>.defineProperties(user, {\n  name: { value: <span class=\"s\">\"John\"</span>, writable: <span class=\"k\">false</span>, enumerable: <span class=\"k\">true</span> },\n  surname: { value: <span class=\"s\">\"Smith\"</span>, enumerable: <span class=\"k\">true</span> }\n});\n<span class=\"k\">let</span> clone = <span class=\"t\">Object</span>.defineProperties({}, <span class=\"t\">Object</span>.getOwnPropertyDescriptors(user));\n<span class=\"t\">console</span>.log(clone.name + <span class=\"s\">\" \"</span> + clone.surname);\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getOwnPropertyDescriptor(clone, <span class=\"s\">\"name\"</span>).writable);   <span class=\"c\">// false</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John Smith\nfalse</pre></details>\n<h2>Obyektni global muhrlash</h2>\n<p>Butun obyektga: <b><code>Object.preventExtensions(obj)</code></b> (yangi xususiyat qo'shib bo'lmaydi), <b><code>Object.seal(obj)</code></b> (qo'shib/o'chirıb bo'lmaydi; <code>configurable: false</code>), <b><code>Object.freeze(obj)</code></b> (qo'shib/o'chirıb/o'zgartirıb bo'lmaydi). Tekshirısh: <code>isExtensible</code>, <code>isSealed</code>, <code>isFrozen</code>. (<code>freeze</code> <b>sayoz</b> — ichki obyektlar muzlatilmaydi.)</p>\n<pre><span class=\"s\">\"use strict\"</span>;\n<span class=\"k\">let</span> c = { x: 1 };\n<span class=\"t\">Object</span>.freeze(c);\n<span class=\"k\">try</span> { c.x = 2; }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span>\n<span class=\"t\">console</span>.log(c.x, <span class=\"t\">Object</span>.isFrozen(c));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\n1 true</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Xususiyatda 3 bayroq: <b><code>writable</code></b>, <b><code>enumerable</code></b>, <b><code>configurable</code></b> (oddiy yaratishda <code>true</code>).</li><li><b><code>getOwnPropertyDescriptor</code></b> o'qiydı, <b><code>defineProperty</code></b> o'zgartiradı (yangida ko'rsatilmagan → <code>false</code>).</li><li><code>writable: false</code> — faqat o'qish; <code>enumerable: false</code> — sikllarda yashirin; <code>configurable: false</code> — o'chirıb/sozlab bo'lmaydi.</li><li><b><code>defineProperties</code></b> + <b><code>getOwnPropertyDescriptors</code></b> — bayroqlar bilan klonlash.</li><li><b><code>freeze</code>/<code>seal</code>/<code>preventExtensions</code></b> — obyektnı global muhrlash (freeze sayoz).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Xususiyatnı o'zgartirısh mumkinligını qaysı bayroq belgilaydı?"
+  },
+  {
+   "q": "Sikllarda sanalishini qaysı bayroq belgilaydı?"
+  },
+  {
+   "q": "O'chirısh/sozlashni qaysı bayroq belgilaydı?"
+  },
+  {
+   "q": "Bayroqlarnı o'qiydıgan metod?"
+  },
+  {
+   "q": "Obyektnı to'liq muzlatadıgan metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Oddiy yaratilgan xususiyatda bayroqlar?",
+   "options": [
+    "Uchalası false",
+    "Faqat writable",
+    "Uchalası true",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "<code>defineProperty</code> da ko'rsatilmagan bayroq (yangi)?",
+   "options": [
+    "null",
+    "true",
+    "undefined",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>writable: false</code> ga yozish (strict)?",
+   "options": [
+    "Ishlaydı",
+    "TypeError",
+    "null",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>enumerable: false</code> xususiyat <code>Object.keys</code> da?",
+   "options": [
+    "Ko'rinadi",
+    "Xato",
+    "Ko'rinmaydi",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>configurable: false</code> qiymatnı o'zgartirishga?",
+   "options": [
+    "To'sqınlık qilmaydi (writable kerak)",
+    "Xato",
+    "To'sqınlık qiladı",
+    "O'chiradı"
+   ]
+  },
+  {
+   "q": "<code>Math.PI</code> bayroqları?",
+   "options": [
+    "writable/enum/config false",
+    "Faqat writable",
+    "Uchalası true",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "Bayroqlar bilan klon qanday?",
+   "options": [
+    "spread",
+    "for..in",
+    "Object.assign",
+    "defineProperties + getOwnPropertyDescriptors"
+   ]
+  },
+  {
+   "q": "<code>Object.freeze</code> sayozmi chuqurmi?",
+   "options": [
+    "Faqat massiv",
+    "Chuqur",
+    "Hech qanday",
+    "Sayoz (ichki obyektlar emas)"
+   ]
+  }
+ ]
+}

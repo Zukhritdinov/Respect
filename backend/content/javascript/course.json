@@ -886,71 +886,67 @@
   },
   {
    "id": 55,
-   "title": "Dekoratorlar va chaqiruvni yo‘naltirish, call/apply",
-   "emoji": "📘",
-   "description": "Funksiyani o‘zgartirmasdan unga yangi xatti-harakat qo‘shadigan dekoratorlar (o‘ramalar): shaffof keshlash, kontekstni uzatish uchun func.call, ko‘p argumentlar uchun…",
    "group": "Chuqur",
+   "title": "Dekoratorlar va chaqiruvni yo'naltirish, call/apply",
+   "emoji": "🎁",
+   "description": "Funksiyani o'zgartirmasdan unga yangi xatti-harakat qo'shadigan dekoratorlar (o'ramalar): shaffof keshlash, kontekstni uzatish uchun func.call, ko'p argumentlar uchun func.apply, chaqiruvni yo'naltirish va metodni «qarzga olish».",
    "lessons": [
     {
      "id": "55.1",
-     "title": "Dekoratorlar va chaqiruvni yo‘naltirish, call/apply",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 8
+     "title": "Dekoratorlar va chaqiruvni yo'naltirish, call/apply",
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>cachingDecorator</code> yozıb, oddiy funksiyani keshlang.</p><p>2) <code>sayHi.call(obj)</code> bilan bir funksiyani turlı obyekt kontekstida chaqiring.</p><p>3) <code>[].join.call(arguments)</code> bilan <code>arguments</code> ni birlashtiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 56,
-   "title": "Funksiyaga kontekstni bog‘lash (bind)",
-   "emoji": "📘",
-   "description": "Obyekt metodini kolbek sifatida (masalan, setTimeout ga) uzatganda this yo‘qoladi. Bu bobda ikki yechimni ko‘ramiz: o‘rama funksiya va o‘rnatilgan func.bind metodi.…",
    "group": "Chuqur",
+   "title": "Funksiyaga kontekstni bog'lash (bind)",
+   "emoji": "🎯",
+   "description": "Obyekt metodini kolbek sifatida (masalan, setTimeout ga) uzatganda this yo'qoladi. Ikki yechim: o'rama funksiya va o'rnatilgan func.bind metodi. Keyin bind yordamida qisman qo'llash — argumentlarni oldindan bog'lash va partial yordamchisi.",
    "lessons": [
     {
      "id": "56.1",
-     "title": "Funksiyaga kontekstni bog‘lash (bind)",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 12
+     "title": "Funksiyaga kontekstni bog'lash (bind)",
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Obyekt metodını <code>bind</code> bilan bog'lab, <code>setTimeout</code> ga uzating (konseptual).</p><p>2) <code>mul(a,b)</code> dan <code>bind</code> bilan <code>double</code> va <code>triple</code> yarating.</p><p>3) <code>partial</code> yordamchisını yozıb, bir argumentni oldindan bog'lang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 57,
-   "title": "Strelkali funksiyalarni takrorlaymiz",
-   "emoji": "📘",
-   "description": "Strelkali funksiyalar — shunchaki «qisqa yozuv» emas. Ularda o‘z this i yo‘q, o‘z arguments i yo‘q va ularni new bilan chaqirib bo‘lmaydi. Shu sababli ular boshqa…",
    "group": "Chuqur",
+   "title": "Strelkali funksiyalarni takrorlaymiz",
+   "emoji": "➡️",
+   "description": "Strelkali funksiyalar — shunchaki «qisqa yozuv» emas. Ularda o'z this i yo'q, o'z arguments i yo'q va ularni new bilan chaqirib bo'lmaydi. Shu sababli ular joriy kontekstdan chiqmasdan ishlaydigan kichik kolbeklar uchun juda qulay.",
    "lessons": [
     {
      "id": "57.1",
      "title": "Strelkali funksiyalarni takrorlaymiz",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Obyekt metodı ichida <code>forEach(x =&gt; ...)</code> bilan <code>this</code> ni ishlatıb ko'ring.</p><p>2) Strelkani <code>new</code> bilan chaqirıb, xatoni kuzating.</p><p>3) <code>(...nums) =&gt; nums.reduce(...)</code> bilan yig'indı hisoblovchı strelka yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 58,
-   "title": "Xususiyat bayroqlari va deskriptorlari",
-   "emoji": "📘",
-   "description": "Obyekt xususiyati — shunchaki «kalit-qiymat» juftligi emas. Har bir xususiyatning qiymatidan tashqari uchta yashirin bayrog‘i bor: writable, enumerable va…",
    "group": "Chuqur",
+   "title": "Xususiyat bayroqlari va deskriptorlari",
+   "emoji": "🎛️",
+   "description": "Obyekt xususiyatining qiymatidan tashqari uchta yashirin bayrog'i bor: writable, enumerable, configurable. Ularni Object.getOwnPropertyDescriptor bilan o'qish, Object.defineProperty bilan o'zgartirish, obyektni esa preventExtensions / seal / freeze bilan «muhrlash».",
    "lessons": [
     {
      "id": "58.1",
      "title": "Xususiyat bayroqlari va deskriptorlari",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 12
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>getOwnPropertyDescriptor</code> bilan xususiyat bayroqlarini o'qing.</p><p>2) <code>defineProperty</code> bilan <code>writable: false</code> xususiyat yaratıb, yozishga urining.</p><p>3) <code>Object.freeze</code> qilgan obyektga yozıb, natijani kuzating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 59,
@@ -4089,6 +4085,194 @@
      "O'chadı",
      "Tezlashadı",
      "Xotirada qoladı"
+    ]
+   }
+  ],
+  "55": [
+   {
+    "q": "Dekorator asl funksiyani o'zgartiradımı?",
+    "options": [
+     "Yo'q - o'raydı",
+     "Doim",
+     "Ba'zan",
+     "Ha"
+    ]
+   },
+   {
+    "q": "<code>func.call</code> birinchı argumentı?",
+    "options": [
+     "Massiv",
+     "Kontekst (this)",
+     "null doim",
+     "Argument"
+    ]
+   },
+   {
+    "q": "<code>func.apply</code> ikkinchı argumentı?",
+    "options": [
+     "Funksiya",
+     "Son",
+     "Kontekst",
+     "Argumentlar (psevdo)massivı"
+    ]
+   },
+   {
+    "q": "Nega <code>arr.join</code> psevdomassivda ishlaydı?",
+    "options": [
+     "Ishlamaydi",
+     "Faqat massivda",
+     "this[0], this[1]... ni oladı",
+     "Tasodifan"
+    ]
+   },
+   {
+    "q": "Dekorator asl funksiya xususiyatlarını?",
+    "options": [
+     "Taqdim etadı",
+     "Nusxalaydı",
+     "Taqdim etmaydi (o'rama)",
+     "O'chiradı"
+    ]
+   }
+  ],
+  "56": [
+   {
+    "q": "Brauzer <code>setTimeout</code> da ajratilgan metod <code>this</code>?",
+    "options": [
+     "undefined",
+     "timer",
+     "user",
+     "window"
+    ]
+   },
+   {
+    "q": "O'rama (<code>() =&gt; user.sayHi()</code>) zaifligı?",
+    "options": [
+     "Sekin",
+     "Zaiflik yo'q",
+     "Xato",
+     "user keyin o'zgarsa, boshqasını chaqiradı"
+    ]
+   },
+   {
+    "q": "<code>bind</code> argumentlarni o'zgartiradımı?",
+    "options": [
+     "O'chiradı",
+     "Ba'zan",
+     "Yo'q - o'zgarishsiz uzatadı",
+     "Ha"
+    ]
+   },
+   {
+    "q": "<code>send.bind(null, \"Ali\")</code> nima qiladı?",
+    "options": [
+     "from doim \"Ali\" bo'lgan funksiya",
+     "null qaytaradı",
+     "send ni o'chiradı",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>partial</code> yoyish operatorı bilan?",
+    "options": [
+     "...argsBound, ...args",
+     "faqat this",
+     "faqat args",
+     "call"
+    ]
+   }
+  ],
+  "57": [
+   {
+    "q": "Strelka nima uchun mo'ljallangan?",
+    "options": [
+     "Klasslar",
+     "Konstruktorlar",
+     "Kichik kontekstsız kolbeklar",
+     "Metodlar"
+    ]
+   },
+   {
+    "q": "<code>this.students.forEach(s =&gt; ...)</code> da <code>this.title</code>?",
+    "options": [
+     "window",
+     "Xato",
+     "undefined",
+     "Metodniki (group.title)"
+    ]
+   },
+   {
+    "q": "Strelkada <code>super</code> bormı?",
+    "options": [
+     "Doim",
+     "Ba'zan",
+     "Yo'q",
+     "Ha"
+    ]
+   },
+   {
+    "q": "Strelkaga o'z argumentı kerak bo'lsa?",
+    "options": [
+     "Qoldıq parametrlar ...args",
+     "bind",
+     "arguments",
+     "call"
+    ]
+   },
+   {
+    "q": "<code>function</code> <code>this</code> i nimaga bog'liq?",
+    "options": [
+     "Yaratilgan joyga",
+     "Doim undefined",
+     "Chaqiruvga",
+     "window"
+    ]
+   }
+  ],
+  "58": [
+   {
+    "q": "<code>defineProperty</code> xususiyat bo'lsa nima qiladı?",
+    "options": [
+     "Yangi yaratadı",
+     "Xato",
+     "O'chiradı",
+     "Bayroqlarnı yangilaydı"
+    ]
+   },
+   {
+    "q": "<code>enumerable: false</code> metod ishlaydımı?",
+    "options": [
+     "Yo'q",
+     "Xato",
+     "O'chadı",
+     "Ha - faqat sikllarda yashirin"
+    ]
+   },
+   {
+    "q": "<code>configurable: false</code> + <code>writable: true → false</code>?",
+    "options": [
+     "Xato",
+     "Mumkin emas",
+     "Doim",
+     "Mumkin (istisno)"
+    ]
+   },
+   {
+    "q": "<code>Object.seal</code> nima qiladı?",
+    "options": [
+     "Qo'shib/o'chirıb bo'lmaydi",
+     "Hech narsa",
+     "Hamma narsa",
+     "Faqat o'qish"
+    ]
+   },
+   {
+    "q": "<code>Object.isFrozen(sealedObj)</code>?",
+    "options": [
+     "Xato",
+     "undefined",
+     "true",
+     "false (muhrlangan, muzlamagan)"
     ]
    }
   ],

@@ -1,1 +1,98 @@
-{"id":"55.1","topic":55,"title":"Dekoratorlar va chaqiruvni yo‘naltirish, call/apply","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"Dekorator nima?","options":["Boshqa funksiyani qabul qilib, uning xatti-harakatini o‘zgartiradigan (o‘raydigan) funksiya","CSS stili","Obyekt xususiyati","Sikl turi"]},{"q":"Keshlash nima uchun?","options":["Bir xil argumentlar uchun natijani eslab, takroriy hisoblashni oldini olish","Xatolarni yashirish","Kodni qisqartirish","Funksiyani o‘chirish"]},{"q":"Keshlashni slow ichiga yozish o‘rniga dekorator ishlatishning afzalligi?","options":["Qayta ishlatiladi, asosiy kod toza qoladi, dekoratorlarni birlashtirish mumkin","Tezroq ishlaydi doim","Kamroq xotira","Afzalligi yo‘q"]},{"q":"cachingDecorator ichida kesh qayerda saqlanadi?","options":["Yopilishda — let cache = new Map()","Global o‘zgaruvchida","Asl funksiyada","localStorage’da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let n = 0;\nfunction f(x) { n++; return x * 2; }\nfunction dec(func) {\n  let c = new Map();\n  return x =&gt; c.has(x) ? c.get(x) : (c.set(x, func(x)), c.get(x));\n}\nf = dec(f);\nf(1); f(1); f(2);\nalert(n);</code></pre>","options":["<code>2</code>","<code>3</code>","<code>1</code>","<code>0</code>"]},{"q":"Oddiy cachingDecorator metod bilan nega ishlamaydi?","options":["func(x) chaqiruvida this yo‘qoladi (undefined)","Map metodlarni saqlamaydi","Metodlarni keshlab bo‘lmaydi","Sintaksis xatosi"]},{"q":"func.call(context, a, b) nima qiladi?","options":["func ni this = context va a, b argumentlari bilan chaqiradi","func ni nusxalaydi","context ni o‘chiradi","Hech narsa"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function sayHi() { return this.name; }\nalert( sayHi.call({ name: &quot;Ali&quot; }) );</code></pre>","options":["<code>Ali</code>","<code>undefined</code>","<code>sayHi</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function say(p) { return this.name + &quot;: &quot; + p; }\nalert( say.call({ name: &quot;John&quot; }, &quot;Hello&quot;) );</code></pre>","options":["<code>John: Hello</code>","<code>undefined: Hello</code>","<code>Hello</code>","<code>Xato</code>"]},{"q":"Dekoratorda this ni to‘g‘ri uzatish?","options":["<code>func.call(this, x)</code>","<code>func(x)</code>","<code>func.call(x)</code>","<code>this.func(x)</code>"]},{"q":"worker.slow(2) chaqirilganda o‘rama ichida this nima?","options":["worker","undefined","window","slow"]},{"q":"Ko‘p argumentli funksiyani keshlash uchun kalit?","options":["Argumentlardan bitta qiymat yasaydigan hash, masalan &quot;3,5&quot;","Faqat birinchi argument","Map ikki kalit oladi","Keshlab bo‘lmaydi"]},{"q":"func.apply(context, args) — args qanday?","options":["Psevdomassiv (yoki massiv)","Argumentlar ro‘yxati","Satr","Obyekt"]},{"q":"call va apply sintaksis farqi?","options":["call argumentlar ro‘yxatini, apply psevdomassivni kutadi","Farqi yo‘q","apply this ni o‘zgartirmaydi","call faqat strelkalar uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function sum(a, b) { return a + b; }\nalert( sum.apply(null, [2, 3]) );</code></pre>","options":["<code>5</code>","<code>23</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Math.max.apply(null, [1, 9, 4]) );</code></pre>","options":["<code>9</code>","<code>NaN</code>","<code>1</code>","<code>Xato</code>"]},{"q":"Haqiqiy massiv uchun call(...args) yoki apply(args)?","options":["Ikkalasi ham ishlaydi; apply, ehtimol, tezroq","Faqat call","Faqat apply","Hech biri"]},{"q":"Faqat iteratsiyalanuvchi (psevdomassiv emas) obyekt uchun?","options":["call bilan yoyish: func.call(ctx, ...obj)","apply","Hech biri","bind"]},{"q":"«Chaqiruvni yo‘naltirish» (call forwarding) nima?","options":["Barcha argumentlarni kontekst bilan birga boshqa funksiyaga uzatish","Funksiyani o‘chirish","Rekursiya","Taymer"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() { return arguments.join(); }\nf(1, 2);</code></pre>","options":["<code>TypeError</code>","<code>1,2</code>","<code>undefined</code>","<code>&quot;&quot;</code>"]},{"q":"[].join.call(arguments) nima?","options":["Metodni qarzga olish — massiv metodini arguments kontekstida chaqirish","Xato","Yangi massiv yaratish","arguments ni o‘chirish"]},{"q":"Nega [].join.call(arguments) ishlaydi?","options":["join algoritmi this[0], this[1]… va this.length dan foydalanadi — istalgan psevdomassiv mos","arguments maxfiy massiv","Brauzer hiylasi","Ishlamaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() { return [].join.call(arguments, &quot;-&quot;); }\nalert( f(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;) );</code></pre>","options":["<code>a-b-c</code>","<code>a,b,c</code>","<code>abc</code>","<code>Xato</code>"]},{"q":"Asl funksiyada func.calledCount bo‘lsa, dekoratsiyadan keyin?","options":["O‘ramada bu xususiyat bo‘lmaydi","Avtomatik nusxalanadi","Xato chiqadi","O‘chiriladi asl funksiyadan"]},{"q":"Nechta dekorator qo‘llash mumkin?","options":["Bitta yoki bir nechta — asl kodni o‘zgartirmasdan","Faqat bitta","Ko‘pi bilan ikkita","Hech qancha"]},{"q":"debounce(f, 1000) — 0, 200, 500 ms da chaqiruvlar. f qachon chaqiriladi?","options":["<code>Bir marta, 1500 ms da, oxirgi argumentlar bilan</code>","<code>Uch marta</code>","<code>0 va 1000 ms da</code>","<code>Hech qachon</code>"]},{"q":"throttle(f, 1000) — f(1), f(2), f(3) ketma-ket. Nima chiqadi?","options":["<code>1 darhol, 3 — 1000 ms dan keyin</code>","<code>1, 2, 3 darhol</code>","<code>Faqat 3</code>","<code>Faqat 1</code>"]},{"q":"debounce qachon mos?","options":["Hodisalar seriyasining YAKUNIY natijasini qayta ishlash uchun (masalan, matn kiritish tugaganda)","Muntazam yangilanishlar uchun","Rekursiya uchun","Keshlash uchun"]},{"q":"throttle qachon mos?","options":["Juda tez-tez bo‘lmasligi kerak bo‘lgan muntazam yangilanishlar uchun (masalan, sichqoncha harakati)","Faqat bir marta ishlash uchun","Xatolarni ushlash uchun","Sana uchun"]},{"q":"spy(func) dekoratori nima uchun foydali?","options":["Chaqiruvlar argumentlarini yozib olish — unit-testlarda","Funksiyani tezlashtirish","Xatolarni yashirish","Kodni shifrlash"]}]}
+{
+ "id": "55.1",
+ "topic": 55,
+ "title": "Dekoratorlar va chaqiruvni yo'naltirish, call/apply",
+ "html": "<h2>Shaffof keshlash (dekorator)</h2>\n<p><b>Dekorator</b> — boshqa funksiyani qabul qilıb, uning <b>xatti-harakatını o'zgartiradıgan</b> o'rama (wrapper) funksiya. Masalan resurs talab qiluvchı, lekin barqaror natijalı <code>slow(x)</code> ni keshlovchı o'ramaga o'raymiz. Keshlash mantiqı <b>alohida</b> — asl kodni toza saqlaydı, va dekoratorni <b>istalgan funksiyaga</b> qayta ishlatish mumkin.</p>\n<pre><span class=\"k\">function</span> slow(x) { <span class=\"k\">return</span> x * 100; }\n\n<span class=\"k\">function</span> cachingDecorator(func) {\n  <span class=\"k\">let</span> cache = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  <span class=\"k\">return</span> <span class=\"k\">function</span>(x) {\n    <span class=\"k\">if</span> (cache.has(x)) <span class=\"k\">return</span> cache.<span class=\"k\">get</span>(x);\n    <span class=\"k\">let</span> result = func(x);\n    cache.<span class=\"k\">set</span>(x, result);\n    <span class=\"k\">return</span> result;\n  };\n}\nslow = cachingDecorator(slow);\n<span class=\"t\">console</span>.log(slow(2));   <span class=\"c\">// 200 (hisoblandi)</span>\n<span class=\"t\">console</span>.log(slow(2));   <span class=\"c\">// 200 (keshdan)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">200\n200</pre></details>\n<h2>Kontekst muammosi va func.call</h2>\n<p>Yuqoridagi dekorator <b>obyekt metodlari</b> bilan ishlamaydi: <code>func(x)</code> chaqiruvı <code>this</code> ni <b>yo'qotadi</b>. Yechim — <b><code>func.call(context, ...args)</code></b> — funksiyani <code>this</code> ni <b>aniq belgilab</b> chaqiradı. <code>func.call(obj, 1, 2)</code> = <code>func(1, 2)</code>, lekin qo'shimcha <code>this = obj</code>.</p>\n<pre><span class=\"k\">function</span> sayHi() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; }\n<span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"k\">let</span> admin = { name: <span class=\"s\">\"Admin\"</span> };\n<span class=\"t\">console</span>.log(sayHi.call(user));    <span class=\"c\">// John</span>\n<span class=\"t\">console</span>.log(sayHi.call(admin));   <span class=\"c\">// Admin</span>\n\n<span class=\"k\">function</span> say(phrase) { <span class=\"k\">return</span> <span class=\"k\">this</span>.name + <span class=\"s\">\": \"</span> + phrase; }\n<span class=\"t\">console</span>.log(say.call(user, <span class=\"s\">\"Salom\"</span>));   <span class=\"c\">// John: Salom</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John\nAdmin\nJohn: Salom</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Dekorator ichida <code>func(x)</code> o'rniga <b><code>func.call(this, x)</code></b> yozilsa, <code>this</code> to'g'rı uzatiladi — obyekt metodı ham keshlanadi.</div>\n<h2>Ko'p argument va func.apply</h2>\n<p>Ko'p argumentlı funksiyani keshlash uchun: (1) <code>arguments</code> dan <b>xeshlash funksiyası</b> bilan bitta kalit yasaymız (<code>\"3,5\"</code>), (2) barcha argumentlarni uzatamız. <b><code>func.apply(context, args)</code></b> — <code>func.call(context, ...args)</code> bilan deyarli teng, faqat <code>apply</code> <b>psevdomassiv</b> (<code>arguments</code>) qabul qiladı. Barcha argumentlarni <code>this</code> bilan uzatısh — <b>chaqiruvni yo'naltirish</b> (call forwarding).</p>\n<pre><span class=\"k\">function</span> sum(a, b) { <span class=\"k\">return</span> <span class=\"k\">this</span>.prefix + (a + b); }\n<span class=\"k\">let</span> ctx = { prefix: <span class=\"s\">\"Natija: \"</span> };\n<span class=\"t\">console</span>.log(sum.call(ctx, 3, 5));    <span class=\"c\">// call - ro'yxat</span>\n<span class=\"t\">console</span>.log(sum.apply(ctx, [3, 5])); <span class=\"c\">// apply - massiv</span>\n\n<span class=\"c\">// Chaqiruvni yo'naltirish (call forwarding):</span>\n<span class=\"k\">let</span> wrapper = <span class=\"k\">function</span>() { <span class=\"k\">return</span> sum.apply(<span class=\"k\">this</span>, arguments); };\n<span class=\"t\">console</span>.log(wrapper.call(ctx, 10, 20));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Natija: 8\nNatija: 8\nNatija: 30</pre></details>\n<h2>Metodni qarzga olish</h2>\n<p><code>arguments</code> — psevdomassiv, shuning uchun <code>arguments.join()</code> <b>ishlamaydi</b>. Lekin massiv metodını <b>qarzga olish</b> mumkin: <b><code>[].join.call(arguments)</code></b>. Bu ishlaydı, chunki <code>arr.join</code> ichki algoritmı <code>this[0]</code>, <code>this[1]</code>... ni birlashtiradı — u ataylab istalgan psevdomassiv <code>this</code> ga ruxsat beradı.</p>\n<pre><span class=\"k\">function</span> hash() {\n  <span class=\"k\">try</span> { <span class=\"k\">return</span> arguments.join(); }\n  <span class=\"k\">catch</span> (e) { <span class=\"k\">return</span> e.name; }   <span class=\"c\">// TypeError - psevdomassiv</span>\n}\n<span class=\"t\">console</span>.log(hash(1, 2));\n\n<span class=\"k\">function</span> hash2() {\n  <span class=\"k\">return</span> [].join.call(arguments);   <span class=\"c\">// metodni qarzga olish</span>\n}\n<span class=\"t\">console</span>.log(hash2(1, 2));   <span class=\"c\">// 1,2</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\n1,2</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Dekorator</b> — funksiyani o'zgartirmasdan xatti-harakat qo'shadıgan o'rama.</li><li><b><code>func.call(ctx, a1, a2)</code></b> — <code>this = ctx</code> bilan chaqiradı (argumentlar ro'yxat).</li><li><b><code>func.apply(ctx, args)</code></b> — xuddı shu, lekin <code>args</code> — <b>psevdomassiv</b>.</li><li><b>Chaqiruvni yo'naltirish</b>: <code>func.apply(this, arguments)</code> — kontekst + barcha argument.</li><li><b>Metodni qarzga olish</b>: <code>[].join.call(arguments)</code> — massiv metodını psevdomassivda.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Funksiyani o'ramaga olıb xatti-harakatini o'zgartiradıgan — ... ?"
+  },
+  {
+   "q": "<code>this</code> ni aniq belgilab chaqiradıgan metod (ro'yxat)?"
+  },
+  {
+   "q": "<code>this</code> ni belgilab psevdomassiv argumentlı metod?"
+  },
+  {
+   "q": "Massiv metodını psevdomassivda ishlatish — ... ?"
+  },
+  {
+   "q": "<code>arguments.join()</code> ishlaydımı? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Dekorator nima?",
+   "options": [
+    "Obyekt metodı",
+    "Primitiv",
+    "Funksiyani o'raydıgan funksiya",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "<code>func.call(obj, 1, 2)</code> nima qiladı?",
+   "options": [
+    "this=obj bilan func(1,2)",
+    "Obyekt yaratadı",
+    "Xato",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "<code>call</code> va <code>apply</code> farqı?",
+   "options": [
+    "Teng",
+    "call tezroq doim",
+    "call - ro'yxat, apply - psevdomassiv",
+    "Farq yo'q"
+   ]
+  },
+  {
+   "q": "Dekoratorda <code>this</code> ni qanday uzatamız?",
+   "options": [
+    "func(...)",
+    "bind",
+    "return",
+    "func.call(this, ...)"
+   ]
+  },
+  {
+   "q": "Chaqiruvni yo'naltirish eng oddiy shaklı?",
+   "options": [
+    "func.apply(this, arguments)",
+    "return func",
+    "func()",
+    "call()"
+   ]
+  },
+  {
+   "q": "<code>arguments.join()</code> nega xato?",
+   "options": [
+    "arguments bo'sh",
+    "join yo'q",
+    "Xato emas",
+    "Psevdomassiv - massiv emas"
+   ]
+  },
+  {
+   "q": "<code>[].join.call(arguments)</code> nima?",
+   "options": [
+    "Yangi massiv",
+    "Metodni qarzga olish",
+    "Xato",
+    "Dekorator"
+   ]
+  },
+  {
+   "q": "Dekoratorning afzalligı?",
+   "options": [
+    "Xato kam",
+    "Qisqa",
+    "Qayta ishlatiladi, kod toza",
+    "Tezroq"
+   ]
+  }
+ ]
+}

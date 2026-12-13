@@ -1273,274 +1273,6 @@
     "toString ning JSON’dagi analogi."
    ]
   },
-  "55.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "Masalan, cachingDecorator.",
-    "Barqaror natijali funksiyalar uchun.",
-    "Asl funksiya o‘zgarmaydi.",
-    "Har bir o‘ramaning o‘z keshi.",
-    "f(1) ikkinchi marta keshdan.",
-    "Kontekstsiz chaqiruv.",
-    "this ni aniq belgilash.",
-    "this = { name: \"Ali\" }.",
-    "Birinchi argument — this.",
-    "O‘rama this ni oladi va uzatadi.",
-    "Nuqtadan oldingi obyekt.",
-    "Yoki ichma-ich Map’lar.",
-    "call — ro‘yxat, apply — psevdomassiv.",
-    "func.call(c, ...args) ≈ func.apply(c, args).",
-    "Massiv argumentlarga aylandi.",
-    "Math.max(...[1, 9, 4]) kabi.",
-    "Dvigatellar apply’ni yaxshiroq optimallashtiradi.",
-    "apply psevdomassiv kutadi.",
-    "return func.apply(this, arguments).",
-    "arguments — massiv emas.",
-    "Method borrowing.",
-    "Ataylab shunday yozilgan.",
-    "glue = \"-\".",
-    "Dekorator — boshqa funksiya.",
-    "«Jihatlar».",
-    "Oxirgi chaqiruvdan 1000 ms jimlik.",
-    "2 e’tiborsiz qoldiriladi.",
-    "Jimlikdan keyin bir marta.",
-    "ms da ko‘pi bilan bir marta.",
-    "sinon.spy kengaytirilgan shakli."
-   ]
-  },
-  "56.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "setTimeout(user.sayHi, 1000) — funksiya user dan ajratildi.",
-    "Brauzerda setTimeout this = window qiladi.",
-    "Node.js da — taymer obyekti.",
-    "Metod obyektdan ajratib uzatiladi.",
-    "user.sayHi() — nuqtadan oldingi obyekt.",
-    "user chaqiruv paytida o‘qiladi.",
-    "O‘rama user ni 1 soniyadan keyin o‘qiydi.",
-    "bind darhol eski obyektga bog‘ladi.",
-    "bind chaqirmaydi — yangi funksiya yaratadi.",
-    "bind — kechiktirilgan chaqiruv.",
-    "Argumentlar o‘zgarishsiz uzatiladi.",
-    "bind faqat this ni tuzatadi.",
-    "Bog‘langan kontekstni metod chaqiruvi o‘zgartirmaydi.",
-    "Funksiyani qayta bog‘lab bo‘lmaydi.",
-    "bind natijasi — boshqa obyekt.",
-    "Yoki lodash’dagi _.bindAll(obj).",
-    "Kontekst va boshlang‘ich argumentlar.",
-    "mul(2, 7).",
-    "mul(3, 3).",
-    "Masalan, double = mul.bind(null, 2).",
-    "Birinchi argument doim this.",
-    "double, triple, sendTo…",
-    "Bog‘langan argumentlar oldin.",
-    "Kontekst o‘zgarmaydi, lekin argumentlar qo‘shilib boradi.",
-    "O‘rnatilgan bind kontekstni ham belgilaydi.",
-    "O‘ramaning this i, avval bog‘langan, keyin yangi argumentlar.",
-    "partial this ni qat’iy belgilamaydi.",
-    "Bitta parametr allaqachon bog‘langan.",
-    "Bog‘langan funksiya nomi «bound » prefiksi bilan.",
-    "Qavslar bilan funksiyalar darhol chaqirilardi."
-   ]
-  },
-  "57.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "Muhim xususiyatlari bor.",
-    "Funksiya boshqa joyda bajariladi.",
-    "Strelkada o‘z this yo‘q.",
-    "this — show dagi group.",
-    "Kolbek this = undefined bilan chaqiriladi.",
-    "Shuning uchun oddiy funksiyada this.title xato beradi.",
-    "this tashqaridan olinadi.",
-    "Strelka konstruktor bo‘la olmaydi.",
-    "this yo‘qligining tabiiy natijasi.",
-    "Nozik, lekin muhim farq.",
-    "call strelka this ini o‘zgartirmaydi.",
-    "Oddiy funksiyada call this ni belgilaydi.",
-    "bind strelkaning this iga ta’sir qilmaydi.",
-    "this kabi tashqaridan.",
-    "arguments — f niki.",
-    "Qoldiq parametrlar.",
-    "n = [5, 6, 7].",
-    "setTimeout(() => f.apply(this, arguments), ms).",
-    "Strelka tashqi funksiyadan oladi.",
-    "Shuning uchun oldindan saqlanadi.",
-    "arguments — o‘ramaniki: [21].",
-    "«Sinflarda meros olish» bobida.",
-    "Kolbeklar uchun ideal.",
-    "this — make ning this i.",
-    "Metodlar uchun qisqa sintaksis m() { … } ishlating.",
-    "Strelka tashqaridan oladi.",
-    "Konstruktor bo‘lmagani uchun prototype yo‘q.",
-    "Strelka — oddiy o‘zgaruvchi kabi.",
-    "this — greet niki.",
-    "Bobning asosiy xulosasi."
-   ]
-  },
-  "58.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "Uchta bayroq.",
-    "Faqat o‘qish.",
-    "Sikllar e’tiborsiz qoldiradi.",
-    "Qiymat o‘zgarishi writable ga bog‘liq.",
-    "user.name = \"John\" → true, true, true.",
-    "Qiymat va bayroqlar.",
-    "Shuning uchun true kerak bo‘lsa aniq yozing.",
-    "enumerable: false — JSON.stringify ham ko‘rmaydi.",
-    "Mavjud xususiyat yangilanadi.",
-    "Qat’iy rejimda xato.",
-    "Jimgina e’tiborsiz.",
-    "O‘zimiznikini ham shunday qilish mumkin.",
-    "Object.keys sanalmaydiganlarni qaytarmaydi.",
-    "Uni hech qanday o‘zgartirib bo‘lmaydi.",
-    "configurable: false.",
-    "Qaytarib bo‘lmaydi.",
-    "configurable qiymatga ta’sir qilmaydi.",
-    "Yagona istisno — qo‘shimcha himoya.",
-    "Bitta amal bilan.",
-    "Klonlash uchun qulay.",
-    "Qolganlari bayroqlarni nusxalamaydi.",
-    "getOwnPropertyDescriptors barchasini qaytaradi.",
-    "Mavjudlarini o‘zgartirish/o‘chirish mumkin.",
-    "Qiymatlarni o‘zgartirish mumkin.",
-    "Eng qat’iy daraja.",
-    "seal qiymat o‘zgarishini taqiqlamaydi.",
-    "freeze sayoz — ichki obyekt muzlatilmagan.",
-    "Muzlatilgan obyekt muhrlangan ham.",
-    "x hali writable.",
-    "Xatolar faqat qat’iy rejimda."
-   ]
-  },
   "59.1": {
    "exercises": [],
    "quiz": [
@@ -6188,6 +5920,186 @@
     "Ichki havola."
    ]
   },
+  "55.1": {
+   "exercises": [
+    [
+     "dekorator",
+     "o`rama",
+     "wrapper"
+    ],
+    [
+     "call",
+     "func.call"
+    ],
+    [
+     "apply",
+     "func.apply"
+    ],
+    [
+     "metodni qarzga olish",
+     "qarzga olish",
+     "method borrowing"
+    ],
+    [
+     "yo'q",
+     "yoq"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    2,
+    3,
+    0,
+    3,
+    1,
+    2
+   ],
+   "explain": [
+    "Wrapper.",
+    "Kontekst.",
+    "Argument shakli.",
+    "To'g'rı kontekst.",
+    "Call forwarding.",
+    "Metodlar yo'q.",
+    "Borrowing.",
+    "Ajratilgan mantiq."
+   ]
+  },
+  "56.1": {
+   "exercises": [
+    [
+     "this",
+     "kontekst"
+    ],
+    [
+     "bind",
+     "func.bind"
+    ],
+    [
+     "qisman qo`llash",
+     "partial",
+     "partial application"
+    ],
+    [
+     "kontekst (ishlatilmaydi)",
+     "this",
+     "argument",
+     "bo`sh"
+    ],
+    [
+     "bound mul"
+    ]
+   ],
+   "quiz": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    3
+   ],
+   "explain": [
+    "Ajratildı.",
+    "Ekzotik obyekt.",
+    "O'zgarsa ham.",
+    "a=2, b=3.",
+    "Partial.",
+    "Kontekstsiz.",
+    "Kamaydı.",
+    "Alohida obyekt."
+   ]
+  },
+  "57.1": {
+   "exercises": [
+    [
+     "tashqaridan",
+     "tashqi muhitdan",
+     "tashqi funksiyadan"
+    ],
+    [
+     "TypeError",
+     "xato",
+     "is not a constructor"
+    ],
+    [
+     "yo'q",
+     "yoq"
+    ],
+    [
+     "qoldiq parametrlar",
+     "...args",
+     "rest"
+    ],
+    [
+     "yo'q",
+     "yoq"
+    ]
+   ],
+   "quiz": [
+    1,
+    3,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "explain": [
+    "O'zı yo'q.",
+    "Strelka.",
+    "Yo'qoladı.",
+    "Konstruktor emas.",
+    "this yo'q.",
+    "call e'tiborsiz.",
+    "O'zı yo'q.",
+    "Joriy kontekst."
+   ]
+  },
+  "58.1": {
+   "exercises": [
+    [
+     "writable"
+    ],
+    [
+     "enumerable"
+    ],
+    [
+     "configurable"
+    ],
+    [
+     "Object.getOwnPropertyDescriptor",
+     "getOwnPropertyDescriptor"
+    ],
+    [
+     "Object.freeze",
+     "freeze"
+    ]
+   ],
+   "quiz": [
+    2,
+    3,
+    1,
+    2,
+    0,
+    0,
+    3,
+    3
+   ],
+   "explain": [
+    "Standart.",
+    "Standart false.",
+    "Faqat o'qish.",
+    "Yashirin.",
+    "Faqat config.",
+    "Muhrlangan.",
+    "Deskriptorlar.",
+    "Deep emas."
+   ]
+  },
   "106.1": {
    "exercises": [
     [
@@ -7897,6 +7809,34 @@
    1,
    0,
    1,
+   3
+  ],
+  "55": [
+   0,
+   1,
+   3,
+   2,
+   2
+  ],
+  "56": [
+   3,
+   3,
+   2,
+   0,
+   0
+  ],
+  "57": [
+   2,
+   3,
+   2,
+   0,
+   2
+  ],
+  "58": [
+   3,
+   3,
+   3,
+   0,
    3
   ],
   "106": [
