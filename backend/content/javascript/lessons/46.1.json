@@ -1,1 +1,98 @@
-{"id":"46.1","topic":46,"title":"Polifillar va transpilyatorlar","html":"","hasInit":false,"interactive":true,"sections":4,"exercises":[],"quiz":[{"q":"Yangi JavaScript imkoniyatlari qanday paydo bo‘ladi?","options":["Takliflar tahlil qilinib, ma’qullansa qoralamaga, keyin spetsifikatsiyaga kiradi","Brauzerlar o‘zboshimchalik bilan qo‘shadi","Bir marta, abadiy belgilangan","Faqat Babel qo‘shadi"]},{"q":"Dvigatellar standartni to‘liq amalga oshiradimi?","options":["Ko‘pincha faqat bir qismini","Har doim to‘liq","Hech qachon","Faqat Chrome to‘liq"]},{"q":"Dvigatellar qoralamadagi funksiyalarni qo‘shishi mumkinmi?","options":["Ha, oldindan qo‘shishi mumkin","Yo‘q, taqiqlangan","Faqat Babel bilan","Faqat 10 yildan keyin"]},{"q":"Qo‘llab-quvvatlash holatini qayerda ko‘rish mumkin?","options":["<code>compat-table</code>","<code>npm</code>","<code>GitHub Issues</code>","<code>DevTools Network</code>"]},{"q":"Babel nima?","options":["Transpilyator — zamonaviy kodni eski standartga qayta yozadi","Brauzer","Kutubxona funksiyalari to‘plami","Test freymvorki"]},{"q":"Transpilyator qayerda ishga tushiriladi?","options":["Dasturchining kompyuterida, kod saytga yuborilishidan oldin","Foydalanuvchi brauzerida har safar","Serverda har so‘rovda","Hech qayerda"]},{"q":"Transpilyatorni avtomatik ishga tushiradigan yig‘uvchilar?","options":["<code>webpack, brunch</code>","<code>Mocha, Chai</code>","<code>ESLint, JSHint</code>","<code>Chrome, Firefox</code>"]},{"q":"Transpilyator nimani hal qiladi?","options":["Yangi sintaksis konstruksiyalarini","Yetishmayotgan o‘rnatilgan funksiyalarni","Tarmoq xatolarini","Dizaynni"]},{"q":"Polifil nima?","options":["Yetishmayotgan zamonaviy funksiyalarni qo‘shadigan skript","Kod siquvchi","Transpilyator turi","Brauzer kengaytmasi"]},{"q":"«Polifil» so‘zining ma’nosi?","options":["Bo‘shliqlarni to‘ldiruvchi","Ko‘p fayl","Polimer","Filtr"]},{"q":"Polifil nega ishlay oladi?","options":["JavaScript juda dinamik — skript istalgan funksiyani qo‘sha yoki o‘zgartira oladi","Brauzer ruxsat bergani uchun","Babel tufayli","Ishlamaydi"]},{"q":"Yaxshi polifil nimadan boshlanadi?","options":["Funksiya bor-yo‘qligini tekshirishdan: if (!Math.trunc)","Funksiyani o‘chirishdan","alert dan","Hech narsadan"]},{"q":"Mashhur polifillar to‘plami?","options":["<code>core-js</code>","<code>Mocha</code>","<code>Babel</code>","<code>jQuery</code>"]},{"q":"Eski dvigatellarda zamonaviy kod ishlashi uchun nima kerak?","options":["Transpilyator va polifil","Faqat polifil","Faqat brauzerni yangilash","Faqat linter"]},{"q":"(a, b) =&gt; a + b eski dvigatelda — qaysi xato?","options":["<code>SyntaxError</code>","<code>TypeError</code>","<code>ReferenceError</code>","<code>Xato yo‘q</code>"]},{"q":"Math.trunc yo‘q dvigatelda Math.trunc(4.7) — qaysi xato?","options":["<code>TypeError</code>","<code>SyntaxError</code>","<code>RangeError</code>","<code>Xato yo‘q</code>"]},{"q":"Babel let/const ni nimaga aylantiradi?","options":["<code>var</code>","<code>function</code>","<code>window</code>","<code>Hech narsaga</code>"]},{"q":"Babel `Salom, ${name}` ni nimaga aylantiradi?","options":["<code>&quot;Salom, &quot; + name</code>","<code>alert(name)</code>","<code>[&quot;Salom&quot;, name]</code>","<code>Hech narsaga</code>"]},{"q":"Babel x ** 2 ni nimaga aylantiradi?","options":["<code>Math.pow(x, 2)</code>","<code>x * x * x</code>","<code>x ^ 2</code>","<code>Hech narsaga</code>"]},{"q":"Babel Math.trunc(x) ni o‘zgartiradimi?","options":["Yo‘q — bu oddiy funksiya chaqiruvi, polifil kerak","Ha, Math.floor ga","Ha, o‘chiradi","Ha, xato beradi"]},{"q":"Math.trunc polifilida qaysi eski funksiyalar ishlatiladi?","options":["<code>Math.ceil va Math.floor</code>","<code>Math.round</code>","<code>parseInt</code>","<code>toFixed</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let n = -4.7;\nalert( n &lt; 0 ? Math.ceil(n) : Math.floor(n) );</code></pre>","options":["<code>-4</code>","<code>-5</code>","<code>4</code>","<code>-4.7</code>"]},{"q":"Number.isNaN(&quot;abc&quot;) natijasi?","options":["<code>false</code>","<code>true</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"NaN ni qanday aniqlash mumkin (polifilda)?","options":["<code>value !== value</code>","<code>value == NaN</code>","<code>value === NaN</code>","<code>typeof value === &quot;NaN&quot;</code>"]},{"q":"Darslik misollari qachon ishlaydi?","options":["Brauzeringiz ishlatilgan imkoniyatlarni qo‘llasa","Har doim","Faqat Babel bilan","Faqat serverda"]},{"q":"Odatda qaysi brauzer zamonaviy imkoniyatlarni qo‘llaydi?","options":["<code>Google Chrome (va boshqa zamonaviy brauzerlar)</code>","<code>Internet Explorer 6</code>","<code>Netscape</code>","<code>Hech biri</code>"]},{"q":"Brauzer biror funksiyani qo‘llashini koddan qanday tekshirish mumkin?","options":["<code>typeof Math.trunc === &quot;function&quot;</code>","<code>Math.trunc == true</code>","<code>check(Math.trunc)</code>","<code>alert(Math)</code>"]},{"q":"Transpilyator va polifilni qachon ishlatish kerak?","options":["Eski brauzerlarni ham qo‘llash kerak bo‘lganda","Har doim, hatto faqat yangi Chrome uchun","Hech qachon","Faqat serverda"]},{"q":"Babel’ning ikki qismi?","options":["Transpilyator va polifil","Linter va test","Brauzer va server","HTML va CSS"]},{"q":"Qaysi biri transpilyator vazifasi EMAS?","options":["<code>String.prototype.includes ni qo‘shish</code>","<code>=&gt; ni function ga aylantirish</code>","<code>let ni var ga aylantirish</code>","<code>`…` ni + ga aylantirish</code>"]}]}
+{
+ "id": "46.1",
+ "topic": 46,
+ "title": "Polifillar va transpilyatorlar",
+ "html": "<h2>Til rivojlanadi — dvigatellar orqada qoladि</h2>\n<p>JavaScript — <b>jadal rivojlanayotgan</b> til: yangi imkoniyatlar takliflari paydo bo'ladi, tahlil qilinadi va ma'qullansa spetsifikatsiyaga ko'chiriladi. Lekin har bir <b>dvigatel</b> (brauzer/Node) qaysi yangiliklarni birinchi amalga oshirishni o'zi hal qiladি — ko'pincha standartning faqat bir qismi amalga oshirilgan bo'ladি. Qo'llab-quvvatlashni <b>compat-table</b> sahifasida tekshiriش mumkin.</p>\n<pre><span class=\"k\">function</span> supports(name, test) {\n  <span class=\"k\">try</span> {\n    <span class=\"t\">console</span>.log((test() ? <span class=\"s\">\"\\u2713 \"</span> : <span class=\"s\">\"\\u2717 \"</span>) + name);\n  } <span class=\"k\">catch</span> (e) {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"\\u2717 \"</span> + name + <span class=\"s\">\" - \"</span> + e.name);\n  }\n}\nsupports(<span class=\"s\">\"Math.trunc\"</span>, () =&gt; <span class=\"k\">typeof</span> <span class=\"t\">Math</span>.trunc === <span class=\"s\">\"function\"</span>);\nsupports(<span class=\"s\">\"String.includes\"</span>, () =&gt; <span class=\"k\">typeof</span> <span class=\"s\">\"\"</span>.includes === <span class=\"s\">\"function\"</span>);\nsupports(<span class=\"s\">\"?? operatori\"</span>, () =&gt; (<span class=\"k\">null</span> ?? 1) === 1);\nsupports(<span class=\"s\">\"** operatori\"</span>, () =&gt; (2 ** 3) === 8);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">✓ Math.trunc\n✓ String.includes\n✓ ?? operatori\n✓ ** operatori</pre></details>\n<h2>Babel — transpilyator</h2>\n<p>Zamonaviy imkoniyatlarni eski dvigatel qo'llamasa, <b>Babel</b> yordamga keladি. <b>Transpilyator</b> — zamonaviy JavaScript kodini <b>eski standartga qayta yozadi</b>. Dasturchi Babel'ni <b>o'z kompyuterida</b> ishga tushiradi (saytga yuborishdan oldın); <b>webpack</b>/<b>brunch</b> kabi yig'uvchilar uni har o'zgarishdan keyin avtomatik ishga tushiradି. Masalan, strelkali funksiya va shablonli satr ES5'ga aylanadi:</p>\n<pre><span class=\"c\">// Zamonaviy kod (ES2015+):</span>\n<span class=\"k\">const</span> greet = (name) =&gt; <span class=\"s\">`Salom, ${name}!`</span>;\n<span class=\"k\">let</span> width = <span class=\"k\">null</span> ?? 100;\n\n<span class=\"c\">// Babel uni taxminan shunday ES5'ga qayta yozadi:</span>\n<span class=\"k\">var</span> greet5 = <span class=\"k\">function</span> (name) {\n  <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + name + <span class=\"s\">\"!\"</span>;\n};\n<span class=\"k\">var</span> width5 = <span class=\"k\">null</span> !== <span class=\"k\">null</span> &amp;&amp; <span class=\"k\">null</span> !== <span class=\"k\">void</span> 0 ? <span class=\"k\">null</span> : 100;</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">// Eski dvigatel endi SyntaxError bermaydi</pre></details>\n<h2>Polifillar</h2>\n<p>Transpilyator <b>sintaksisني</b> o'zgartiradi, lekin yangi <b>o'rnatilgan funksiyalarni</b> (masalan <code>Math.trunc</code>) yaratmaydi. Shu yerda <b>polifil</b> kerak — skript bo'shliqlarni «to'ldiradி» va yetishmayotgan funksiyani qo'shadi. Odatda avval funksiya <b>bor-yo'qligini</b> tekshirib, mavjud bo'lsa teginmaydi. Mashhur to'plam — <b>core-js</b>.</p>\n<pre><span class=\"c\">// Polifil: funksiya yo'q bo'lsa - o'zimiz qo'shamiz</span>\n<span class=\"k\">if</span> (!<span class=\"t\">Math</span>.trunc) {\n  <span class=\"t\">Math</span>.trunc = <span class=\"k\">function</span>(number) {\n    <span class=\"k\">return</span> number &lt; 0 ? <span class=\"t\">Math</span>.ceil(number) : <span class=\"t\">Math</span>.floor(number);\n  };\n}\n<span class=\"t\">console</span>.log(<span class=\"t\">Math</span>.trunc(4.7));    <span class=\"c\">// 4</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Math</span>.trunc(-4.7));   <span class=\"c\">// -4</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">4\n-4</pre></details>\n<h2>Xulosa: transpilyator va polifil</h2>\n<table><thead><tr><th></th><th>Transpilyator (Babel)</th><th>Polifil (core-js)</th></tr></thead><tbody><tr><td>Nima bilan</td><td>Yangi sintaksis: <code>=&gt;</code>, `<code> </code>…<code> </code><code>, </code>??<code>, </code>**<code>, </code>let`</td><td>Yangi funksiyalar: <code>Math.trunc</code>, <code>\"\".includes</code></td></tr><tr><td>Qanday</td><td>Kodni eski standartga qayta yozadi</td><td>Yetishmayotgan funksiyani qo'shadi</td></tr><tr><td>Qachon</td><td>Dasturchi kompyuterida, yuborishdan oldın</td><td>Brauzerda, skript yuklanganda</td></tr></tbody></table>\n<div class=\"idea\"><b>💡 Maslahat:</b> Bu — <b>Fundamental</b> darajaning oxirgi mavzusi. Endi <b>Amaliy daraja</b> boshlanadi: Obyektlar, massiv va string metodlari, prototiplar, sinflar, Promise/async va boshqa chuqurroq mavzular.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Dvigatellar standartning faqat bir qismini qo'llaydi — compat-table tekshiradী.</li><li><b>Transpilyator (Babel)</b> zamonaviy <b>sintaksisni</b> eski standartga qayta yozadi.</li><li><b>Polifil (core-js)</b> yetishmayotgan <b>o'rnatilgan funksiyalarni</b> qo'shadi.</li><li>Polifil avval funksiya <b>bor-yo'qligini</b> tekshiradী, so'ng qo'shadi.</li><li>Babel — dasturchi mashinasida; polifil — brauzerda, yuklanganda.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Yangi sintaksisni eski standartga qayta yozadi — ... ?"
+  },
+  {
+   "q": "Yetishmayotgan funksiyani qo'shadi — ... ?"
+  },
+  {
+   "q": "Mashhur transpilyator nomi?"
+  },
+  {
+   "q": "Mashhur polifil to'plami nomi?"
+  },
+  {
+   "q": "Polifil funksiyani qo'shishdan oldın nima qiladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega hamma dvigatel barcha yangilikni qo'llamaydi?",
+   "options": [
+    "Hamma bir xil",
+    "Standart yo'q",
+    "Yangilik yo'q",
+    "Har biri o'zi hal qiladि - qisman amalga oshiradি"
+   ]
+  },
+  {
+   "q": "Babel nima qiladi?",
+   "options": [
+    "Sintaksisni eski standartga qayta yozadi",
+    "Xato topadी",
+    "Kod bajaradी",
+    "Funksiya qo'shadi"
+   ]
+  },
+  {
+   "q": "Polifil nima qiladi?",
+   "options": [
+    "Sahifa ochadী",
+    "Kod bajaradী",
+    "Sintaksisni o'zgartiradী",
+    "Yetishmayotgan funksiyani qo'shadी"
+   ]
+  },
+  {
+   "q": "Babel qayerda ishlaydi?",
+   "options": [
+    "Dasturchi kompyuterida (yuborishdan oldın)",
+    "Hech qayerda",
+    "Brauzerda",
+    "Serverda"
+   ]
+  },
+  {
+   "q": "Polifil qachon ishlaydি?",
+   "options": [
+    "Hech qachon",
+    "Kompilyatsiyada",
+    "Yuborishdan oldın",
+    "Brauzerda, skript yuklanganda"
+   ]
+  },
+  {
+   "q": "Polifil funksiya <b>bor</b> bo'lsa nima qiladi?",
+   "options": [
+    "Qayta yozadী",
+    "Teginmaydি",
+    "O'chiradী",
+    "Xato beradী"
+   ]
+  },
+  {
+   "q": "<code>Math.trunc</code> — sintaksismi yoki funksiya?",
+   "options": [
+    "Operator",
+    "Funksiya - polifil kerak",
+    "Sintaksis - Babel kerak",
+    "Kalit so'z"
+   ]
+  },
+  {
+   "q": "<code>=&gt;</code> ni eski dvigatelda ishlatish uchun?",
+   "options": [
+    "core-js",
+    "Hech narsa",
+    "Transpilyator (Babel)",
+    "Polifil"
+   ]
+  }
+ ]
+}
