@@ -1,1 +1,98 @@
-{"id":"28.1","topic":28,"title":"Muloqot: alert, prompt, confirm","html":"","hasInit":false,"interactive":true,"sections":7,"exercises":[],"quiz":[{"q":"alert nima qiladi?","options":["Xabar ko‘rsatadi va OK bosilishini kutadi","Matn so‘raydi","Ha/yo‘q so‘raydi","Sahifani yopadi"]},{"q":"«Modal oyna» degani nima?","options":["Oyna yopilmaguncha sahifaning qolgan qismi bilan ishlab bo‘lmaydi","Oyna o‘zgaruvchan o‘lchamli","Oyna yangi tabda ochiladi","Oyna yopilmaydi"]},{"q":"Modal oyna ochiq paytda skript nima qiladi?","options":["To‘xtab turadi","Davom etadi","Qaytadan boshlanadi","Xato beradi"]},{"q":"prompt nechta argument qabul qiladi?","options":["<code>2 — title va ixtiyoriy default</code>","<code>1</code>","<code>3</code>","<code>0</code>"]},{"q":"Sintaksisdagi [default] kvadrat qavslari nimani bildiradi?","options":["Parametr ixtiyoriy","Massiv berish kerak","Parametr majburiy","Parametr kvadrat qavsda yoziladi"]},{"q":"prompt oynasida qanday tugmalar bor?","options":["OK va Bekor qilish","Faqat OK","Ha va Yo‘q","Saqlash"]},{"q":"prompt da OK bosilsa nima qaytadi?","options":["Kiritilgan matn (satr)","true","Son","undefined"]},{"q":"prompt da «Bekor qilish» bosilsa?","options":["<code>null</code>","<code>&quot;&quot;</code>","<code>false</code>","<code>undefined</code>"]},{"q":"prompt da Esc bosilsa?","options":["<code>null</code>","<code>Matn</code>","<code>true</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi (OK bosildi, maydon o‘zgartirilmadi)?<pre class=\"qcode\"><code>let age = prompt('Necha yoshdasiz?', 100);\nalert(`Siz ${age} yoshdasiz!`);</code></pre>","options":["<code>Siz 100 yoshdasiz!</code>","<code>Siz null yoshdasiz!</code>","<code>Siz ${age} yoshdasiz!</code>","<code>Siz undefined yoshdasiz!</code>"]},{"q":"Natija nima bo‘ladi (Bekor qilish bosildi)?<pre class=\"qcode\"><code>let age = prompt('Necha yoshdasiz?', 100);\nalert(`Siz ${age} yoshdasiz!`);</code></pre>","options":["<code>Siz null yoshdasiz!</code>","<code>Siz 100 yoshdasiz!</code>","<code>Hech narsa</code>","<code>Xato</code>"]},{"q":"Foydalanuvchi 25 yozib OK bosdi. typeof natija?<pre class=\"qcode\"><code>let x = prompt(&quot;Son?&quot;, &quot;&quot;);\nalert(typeof x);</code></pre>","options":["<code>string</code>","<code>number</code>","<code>object</code>","<code>boolean</code>"]},{"q":"Nega prompt ga doim ikkinchi parametr berish tavsiya etiladi?","options":["IE usiz maydonga &quot;undefined&quot; yozib qo‘yadi","Usiz prompt ishlamaydi","Tezroq ishlaydi","Chrome talab qiladi"]},{"q":"IE uchun to‘g‘ri yozuv?","options":["<code>prompt(&quot;Test&quot;, '')</code>","<code>prompt(&quot;Test&quot;)</code>","<code>prompt('', &quot;Test&quot;)</code>","<code>prompt(&quot;Test&quot;, undefined)</code>"]},{"q":"confirm qanday oyna ko‘rsatadi?","options":["Savol va OK/Bekor qilish tugmalari","Matn kiritish maydoni","Faqat OK","Fayl tanlash"]},{"q":"confirm da OK bosilsa nima qaytadi?","options":["<code>true</code>","<code>&quot;OK&quot;</code>","<code>1</code>","<code>null</code>"]},{"q":"confirm da Esc bosilsa?","options":["<code>false</code>","<code>null</code>","<code>undefined</code>","<code>true</code>"]},{"q":"typeof confirm(&quot;?&quot;) natijasi?","options":["<code>&quot;boolean&quot;</code>","<code>&quot;string&quot;</code>","<code>&quot;object&quot;</code>","<code>&quot;number&quot;</code>"]},{"q":"alert nima qaytaradi?","options":["<code>undefined</code>","<code>true</code>","<code>Xabar matni</code>","<code>null</code>"]},{"q":"Qaysi funksiya foydalanuvchidan matn so‘raydi?","options":["<code>prompt</code>","<code>alert</code>","<code>confirm</code>","<code>console.log</code>"]},{"q":"Qaysi funksiya ha/yo‘q savolini beradi?","options":["<code>confirm</code>","<code>prompt</code>","<code>alert</code>","<code>ask</code>"]},{"q":"Uchala funksiya (alert, prompt, confirm) haqida qaysi gap to‘g‘ri?","options":["Hammasi modal","Faqat alert modal","Hech biri modal emas","Faqat confirm modal"]},{"q":"Bu oynalarning joylashuvini kim belgilaydi?","options":["Brauzer (odatda markazda)","Dasturchi CSS bilan","Foydalanuvchi sozlamalari","JavaScript argumenti"]},{"q":"alert oynasining ko‘rinishini o‘zgartirib bo‘ladimi?","options":["Yo‘q — u brauzerga bog‘liq","Ha, CSS bilan","Ha, ikkinchi argument bilan","Faqat rangini"]},{"q":"Chiroyliroq oynalar kerak bo‘lsa nima qilinadi?","options":["HTML/CSS/JS bilan o‘z oynalarini yasash","alert ga style berish","Brauzerni almashtirish","Bunday imkon yo‘q"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>console.log(&quot;A&quot;);\nalert(&quot;B&quot;);\nconsole.log(&quot;C&quot;);</code></pre>","options":["<code>A, keyin B oynasi, OK dan keyin C</code>","<code>A va C darhol, keyin B</code>","<code>B, A, C</code>","<code>Faqat B</code>"]},{"q":"Natija nima bo‘ladi (OK bosildi)?<pre class=\"qcode\"><code>let isBoss = confirm(&quot;Boshliqmisiz?&quot;);\nalert(isBoss);</code></pre>","options":["<code>true</code>","<code>false</code>","<code>&quot;OK&quot;</code>","<code>Boshliqmisiz?</code>"]},{"q":"prompt(&quot;Ism?&quot;) — ikkinchi parametrsiz, zamonaviy Chrome’da maydon qanday bo‘ladi?","options":["Bo‘sh","&quot;undefined&quot; yozuvi bilan","&quot;null&quot; yozuvi bilan","Maydon bo‘lmaydi"]},{"q":"alert, prompt, confirm qaysi muhitga xos?","options":["Brauzerga","JavaScript tilining o‘ziga","Node.js’ga","Faqat IE’ga"]},{"q":"Foydalanuvchi prompt maydonini bo‘shatib, OK bosdi. Natija?","options":["<code>&quot;&quot; (bo‘sh satr)</code>","<code>null</code>","<code>undefined</code>","<code>false</code>"]}]}
+{
+ "id": "28.1",
+ "topic": 28,
+ "title": "Muloqot: alert, prompt, confirm",
+ "html": "<h2>alert</h2>\n<p>Brauzer — namoyish muhiti; uning uchta muloqot funksiyasi bilan tanishamiz: <code>alert</code>, <code>prompt</code>, <code>confirm</code>. <b><code>alert</code></b> xabar ko'rsatadi va foydalanuvchi <b>«OK»</b> tugmasini bosishini kutadi. Qiymat qaytarmaydi (<code>undefined</code>).</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;alert.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">alert</span>(<span class=\"s\">\"Hello\"</span>);\n<span class=\"t\">alert</span>(<span class=\"s\">\"Bu oyna yopilmaguncha sahifa bilan ishlay olmaysiz\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Hello\n[alert] Bu oyna yopilmaguncha sahifa bilan ishlay olmaysiz</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;alert.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;alert(\\&quot;Hello\\&quot;);\\nalert(\\&quot;Bu oyna yopilmaguncha sahifa bilan ishlay olmaysiz\\&quot;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Modal oyna</h2>\n<p>Bu kichik oyna <b>modal</b> deyiladi: u ochiq paytda sahifaning qolgan interfeysi «muzlaydi» — tugmalar bosilmaydi, matn belgilanmaydi, avval oynani yopish kerak. Modal oyna <b>skriptni ham to'xtatib turadi</b>: keyingi qator faqat OK bosilgandan so'ng bajariladi.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"1. alert dan oldin\"</span>);\n<span class=\"t\">alert</span>(<span class=\"s\">\"Skript shu yerda to'xtab turibdi - OK ni bosing\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"2. OK bosilgandan keyingina bu qator bajariladi\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1. alert dan oldin\n[alert oynasi ochiladi va skriptni to'xtatadi]\n2. OK bosilgandan keyingina bu qator bajariladi</pre></details>\n<h2>prompt</h2>\n<p>Sintaksis: <code>result = prompt(title, [default])</code>. <b><code>prompt</code></b> matn, kiritish maydoni va <b>OK/Bekor qilish</b> tugmali oyna ko'rsatadi. <code>title</code> — ko'rsatiladigan matn; <code>default</code> — maydonning boshlang'ich qiymati (ixtiyoriy — shuning uchun sintaksisda <code>[...]</code> qavsda). OK bosilsa, kiritilgan matn <b>satr</b> sifatida qaytadi — hatto son kiritilsa ham!</p>\n<pre><span class=\"k\">let</span> age = prompt(<span class=\"s\">\"Necha yoshdasiz?\"</span>, 100);\n<span class=\"t\">alert</span>(<span class=\"s\">`Siz ${age} yoshdasiz!`</span>);\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> age);   <span class=\"c\">// string - prompt doim satr qaytaradi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[prompt] Necha yoshdasiz?  (default: 100)  -&gt; foydalanuvchi \"100\" ni kiritdi\n[alert] Siz 100 yoshdasiz!\nstring</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Foydalanuvchi <b>«Bekor qilish»</b> yoki <b>Esc</b> bossa, <code>prompt</code> <b><code>null</code></b> qaytaradi (kiritilgan matn emas). Ya'ni <code>prompt</code> — kiritilgan satrni YOKI <code>null</code> ni qaytaradi. (<code>typeof null</code> esa <code>\"object\"</code> — oldingi mavzu.)</div>\n<pre><span class=\"k\">let</span> city = prompt(<span class=\"s\">\"Qaysi shaharda yashaysiz?\"</span>, <span class=\"s\">\"Toshkent\"</span>);\n<span class=\"c\">// Bekor qilish yoki Esc bosilsa -&gt; city === null</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"Natija:\"</span>, city);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Natija: Toshkent     (OK bosilganda)\nNatija: null         (Bekor qilish / Esc bosilganda)</pre></details>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>default</code> ixtiyoriy, lekin uni ko'rsatmasangiz, eski <b>Internet Explorer</b> maydonga <code>\"undefined\"</code> so'zini yozib qo'yardi. Shuning uchun ikkinchi parametrni doim bering — hech bo'lmasa bo'sh satr <code>''</code>.</div>\n<h2>confirm</h2>\n<p>Sintaksis: <code>result = confirm(question)</code>. <b><code>confirm</code></b> savol matni va ikki tugma — <b>OK</b> va <b>Bekor qilish</b> bilan oyna ko'rsatadi. OK bosilsa <b><code>true</code></b>, boshqa holda (Bekor/Esc) <b><code>false</code></b> qaytaradi.</p>\n<pre><span class=\"k\">let</span> isBoss = confirm(<span class=\"s\">\"Bu yerda boshliq sizmisiz?\"</span>);\n<span class=\"t\">alert</span>(isBoss);\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> isBoss);   <span class=\"c\">// boolean</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[confirm] Bu yerda boshliq sizmisiz?  -&gt; OK bosildi\n[alert] true\nboolean</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>alert(xabar)</code> — xabar ko'rsatadi, <code>undefined</code> qaytaradi.</li><li><code>prompt(title, [default])</code> — matn so'raydi; kiritilgan <b>satr</b>ni yoki Bekor/Esc'da <b><code>null</code></b> ni qaytaradi.</li><li><code>confirm(savol)</code> — OK'da <b><code>true</code></b>, aks holda <b><code>false</code></b>.</li><li>Uchalasi ham <b>modal</b>: skriptni to'xtatadi va sahifani bloklaydi.</li><li>Oyna joylashuvi va ko'rinishini brauzer belgilaydi — o'zgartirib bo'lmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Xabar ko'rsatib OK kutadigan funksiya?"
+  },
+  {
+   "q": "Foydalanuvchidan matn so'raydigan funksiya?"
+  },
+  {
+   "q": "OK/Bekor so'rab true/false qaytaradigan funksiya?"
+  },
+  {
+   "q": "<code>prompt</code> da Bekor qilish bosilsa nima qaytadi?"
+  },
+  {
+   "q": "<code>confirm</code> da OK bosilsa nima qaytadi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>alert</code> nima qiladi?",
+   "options": [
+    "Matn so'raydi",
+    "Ha/yo'q so'raydi",
+    "Sahifani yopadi",
+    "Xabar ko'rsatadi va OK bosilishini kutadi"
+   ]
+  },
+  {
+   "q": "«Modal oyna» degani?",
+   "options": [
+    "Yangi tabda ochiladi",
+    "Oyna yopilmaguncha sahifaning qolgani bilan ishlab bo'lmaydi",
+    "O'zgaruvchan o'lchamli",
+    "Yopilmaydi"
+   ]
+  },
+  {
+   "q": "Modal oyna ochiq paytda skript?",
+   "options": [
+    "Davom etadi",
+    "To'xtab turadi",
+    "Xato beradi",
+    "Qaytadan boshlanadi"
+   ]
+  },
+  {
+   "q": "<code>prompt</code> nechta argument oladi?",
+   "options": [
+    "2 — title va ixtiyoriy default",
+    "1",
+    "0",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>[default]</code> kvadrat qavslar nimani bildiradi?",
+   "options": [
+    "Qavsda yoziladi",
+    "Massiv kerak",
+    "Parametr ixtiyoriy",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>prompt</code> da OK bosilsa nima qaytadi?",
+   "options": [
+    "true",
+    "undefined",
+    "Kiritilgan matn (satr)",
+    "Son"
+   ]
+  },
+  {
+   "q": "<code>prompt</code> da Bekor/Esc bosilsa?",
+   "options": [
+    "undefined",
+    "null",
+    "false",
+    "\"\""
+   ]
+  },
+  {
+   "q": "<code>confirm</code> da OK bosilsa?",
+   "options": [
+    "OK",
+    "false",
+    "true",
+    "null"
+   ]
+  }
+ ]
+}
