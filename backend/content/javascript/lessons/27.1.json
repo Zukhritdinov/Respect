@@ -1,1 +1,98 @@
-{"id":"27.1","topic":27,"title":"Ma’lumot turlari","html":"","hasInit":false,"interactive":true,"sections":13,"exercises":[],"quiz":[{"q":"JavaScript’da nechta asosiy ma’lumot turi bor?","options":["<code>8</code>","<code>5</code>","<code>7</code>","<code>10</code>"]},{"q":"«Dinamik tiplashtirilgan» til nima?","options":["Turlar bor, lekin o‘zgaruvchilar ularga bog‘lanmagan","Turlar yo‘q","Har bir o‘zgaruvchi bitta turga bog‘langan","Faqat sonlar bor"]},{"q":"number turi qanday sonlarni ifodalaydi?","options":["Butun va kasr sonlarni","Faqat butun","Faqat kasr","Faqat musbat"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 / 0 );</code></pre>","options":["<code>Infinity</code>","<code>Xato</code>","<code>0</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( &quot;son emas&quot; / 2 );</code></pre>","options":["<code>NaN</code>","<code>Xato</code>","<code>0</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( NaN + 1 );</code></pre>","options":["<code>NaN</code>","<code>1</code>","<code>NaN1</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( NaN ** 0 );</code></pre>","options":["<code>1</code>","<code>NaN</code>","<code>0</code>","<code>Xato</code>"]},{"q":"JavaScript’da matematik amallar xatosi skriptni to‘xtatadimi?","options":["Yo‘q — eng yomoni NaN natija","Ha, har doim","Faqat nolga bo‘lishda","Faqat strict rejimda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof NaN );</code></pre>","options":["<code>number</code>","<code>NaN</code>","<code>undefined</code>","<code>object</code>"]},{"q":"number xavfsiz saqlay oladigan eng katta butun son?","options":["2**53 - 1 (9007199254740991)","2**32","2**64","Cheksiz"]},{"q":"BigInt qanday yaratiladi?","options":["<code>Son oxiriga n qo‘shib: 123n</code>","<code>BigInt: 123</code>","<code>123L</code>","<code>123b</code>"]},{"q":"BigInt qaysi brauzerda yo‘q?","options":["Internet Explorer","Chrome","Firefox","Safari"]},{"q":"JavaScript’da necha xil qo‘shtirnoq bor?","options":["<code>3: &quot;…&quot;, '…', `…`</code>","<code>2</code>","<code>1</code>","<code>4</code>"]},{"q":"Qo‘sh va bittalik qo‘shtirnoq o‘rtasida farq bormi?","options":["Yo‘q — ikkalasi ham «oddiy»","Ha, bittaliklar faqat bitta belgi uchun","Ha, qo‘shlar tezroq","Ha, bittaliklar shablon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let name = &quot;Ivan&quot;;\nalert( `Salom, ${name}!` );</code></pre>","options":["<code>Salom, Ivan!</code>","<code>Salom, ${name}!</code>","<code>Salom, name!</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( &quot;natija: ${1 + 2}&quot; );</code></pre>","options":["<code>natija: ${1 + 2}</code>","<code>natija: 3</code>","<code>natija: 12</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( `natija: ${1 + 2}` );</code></pre>","options":["<code>natija: 3</code>","<code>natija: 1 + 2</code>","<code>natija: 12</code>","<code>natija: ${1 + 2}</code>"]},{"q":"JavaScript’da bitta belgi uchun char turi bormi?","options":["Yo‘q — faqat string","Ha, char","Ha, symbol","Ha, letter"]},{"q":"boolean turining qiymatlari?","options":["<code>true va false</code>","<code>0 va 1</code>","<code>yes va no</code>","<code>null va undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let isGreater = 4 &gt; 1;\nalert( isGreater );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>4</code>","<code>1</code>"]},{"q":"null nimani bildiradi?","options":["«Hech narsa», «bo‘sh» yoki «noma’lum qiymat»","Nol ko‘rsatkich","Mavjud bo‘lmagan obyektga havola","0 soni"]},{"q":"undefined nimani bildiradi?","options":["«Qiymat berilmagan»","«Bo‘sh qiymat»","Xato","0"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let age;\nalert( age );</code></pre>","options":["<code>undefined</code>","<code>null</code>","<code>0</code>","<code>Xato</code>"]},{"q":"«Bo‘sh» yoki «noma’lum» qiymat berish uchun odatda nima ishlatiladi?","options":["null","undefined","0","&quot;&quot;"]},{"q":"Qaysi tur «primitiv» EMAS?","options":["<code>object</code>","<code>string</code>","<code>symbol</code>","<code>bigint</code>"]},{"q":"symbol turi nima uchun?","options":["Obyektlarda noyob identifikatorlar yaratish uchun","Bitta belgini saqlash uchun","Matematik belgilar uchun","Satrlarni shifrlash uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof null );</code></pre>","options":["<code>&quot;object&quot;</code>","<code>&quot;null&quot;</code>","<code>&quot;undefined&quot;</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof alert );</code></pre>","options":["<code>&quot;function&quot;</code>","<code>&quot;object&quot;</code>","<code>&quot;alert&quot;</code>","<code>&quot;undefined&quot;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof (50 + &quot; Kvartira&quot;) );</code></pre>","options":["<code>&quot;string&quot;</code>","<code>&quot;number Kvartira&quot;</code>","<code>&quot;number&quot;</code>","<code>Xato</code>"]},{"q":"typeof qanday turdagi qiymat qaytaradi?","options":["Satr — tur nomi","Son","Boolean","Obyekt"]}]}
+{
+ "id": "27.1",
+ "topic": 27,
+ "title": "Ma'lumot turlari",
+ "html": "<h2>Dinamik tiplash</h2>\n<p>JavaScript'da qiymat doim muayyan <b>turga</b> tegishli. Jami <b>8 ta</b> asosiy ma'lumot turi bor. O'zgaruvchi istalgan turni saqlay oladi: bir paytda satr, boshqa paytda — son. Bunday tillar <b>«dinamik tiplashtirilgan»</b> deyiladi — turlar bor, lekin o'zgaruvchilar ularning biriga bog'lanmagan.</p>\n<pre><span class=\"k\">let</span> message = <span class=\"s\">\"hello\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> message);  <span class=\"c\">// string</span>\n\nmessage = 123456;\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> message);  <span class=\"c\">// number - o'zgaruvchi turga bog'lanmagan</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">string\nnumber</pre></details>\n<h2>Son — number</h2>\n<p><code>number</code> turi butun ham, kasr ham sonlarni ifodalaydi. Oddiy sonlardan tashqari <b>maxsus qiymatlar</b> bor: <code>Infinity</code> (∞, istalgan sondan katta — masalan nolga bo'lishda), <code>-Infinity</code> va <code>NaN</code> (hisoblash xatosi). <code>NaN</code> <b>«yopishqoq»</b>: u bilan har qanday amal <code>NaN</code> beradi (yagona istisno: <code>NaN ** 0</code> → <code>1</code>).</p>\n<pre><span class=\"t\">console</span>.log(1 / 0);          <span class=\"c\">// Infinity</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"son emas\"</span> / 2); <span class=\"c\">// NaN - hisoblash xatosi</span>\n<span class=\"t\">console</span>.log(NaN + 1);        <span class=\"c\">// NaN</span>\n<span class=\"t\">console</span>.log(3 * NaN);        <span class=\"c\">// NaN - yopishqoq</span>\n<span class=\"t\">console</span>.log(NaN ** 0);       <span class=\"c\">// 1 - yagona istisno</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Infinity\nNaN\nNaN\nNaN\n1</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> JavaScript'da matematik amallar <b>xavfsiz</b>: skript halokatli xato bilan to'xtamaydi («o'lmaydi»). Eng yomon holda natija <code>NaN</code> bo'ladi. <code>typeof NaN</code> va <code>typeof Infinity</code> — ikkalasi ham <code>\"number\"</code>.</div>\n<h2>BigInt</h2>\n<p><code>number</code> butun sonlarni faqat <b>±(2⁵³−1)</b> (ya'ni <code>9007199254740991</code>) diapazonida <b>aniq</b> saqlaydi; undan tashqarida aniqlik yo'qoladi. Ixtiyoriy uzunlikdagi butun sonlar uchun <b><code>bigint</code></b> turi bor — sonli literal oxiriga <code>n</code> qo'shiladi. (Kriptografiya, mikrosekundli timestamplar uchun kerak.)</p>\n<pre><span class=\"t\">console</span>.log(9007199254740991 + 1);  <span class=\"c\">// 9007199254740992</span>\n<span class=\"t\">console</span>.log(9007199254740991 + 2);  <span class=\"c\">// 9007199254740992 - xuddi shu! aniqlik yo'qoldi</span>\n\n<span class=\"k\">const</span> big = 1234567890123456789012345678901234567890n;\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> big);            <span class=\"c\">// bigint</span>\n<span class=\"t\">console</span>.log(9007199254740991n + 2n);<span class=\"c\">// 9007199254740993n - aniq</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">9007199254740992\n9007199254740992\nbigint\n9007199254740993n</pre></details>\n<h2>Satr — string va shablon</h2>\n<p>Satr <b>qo'shtirnoq</b> ichida bo'ladi. Uch turi bor: qo'sh <code>\"...\"</code>, bittalik <code>'...'</code> (ikkisi bir xil), va <b>teskari</b> `<code> </code>...<code> </code><code>. Teskari qo'shtirnoq kengaytirilgan: </code>${...}<code> ichiga <b>ifoda</b> joylashga imkon beradi — ifoda hisoblanib, natija satrga qo'shiladi. Boshqa qo'shtirnoqlarda bunday joylash <b>ishlamaydi</b>. Alohida «belgi» (char) turi yo'q — hamma narsa </code>string`.</p>\n<pre><span class=\"k\">let</span> name = <span class=\"s\">\"Ivan\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"s\">`Salom, ${name}!`</span>);   <span class=\"c\">// Salom, Ivan!</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">`natija: ${1 + 2}`</span>);  <span class=\"c\">// natija: 3</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"natija: ${1 + 2}\"</span>);  <span class=\"c\">// natija: ${1 + 2} - oddiy qo'shtirnoq joylamaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ivan!\nnatija: 3\nnatija: ${1 + 2}</pre></details>\n<h2>boolean, null, undefined</h2>\n<p><b><code>boolean</code></b> faqat ikki qiymat: <code>true</code>/<code>false</code> (taqqoslash natijasi ham bo'ladi). <b><code>null</code></b> — «hech narsa», «bo'sh», «noma'lum» ni bildiruvchi maxsus qiymat (boshqa tillardagi «nol ko'rsatkich» EMAS). <b><code>undefined</code></b> — «qiymat berilmagan»: e'lon qilingan, lekin qiymat berilmagan o'zgaruvchi <code>undefined</code> bo'ladi. Odatda «bo'sh» uchun <code>null</code>, «berilmagan» uchun <code>undefined</code> ishlatiladi.</p>\n<pre><span class=\"k\">let</span> isGreater = 4 &gt; 1;\n<span class=\"t\">console</span>.log(isGreater);       <span class=\"c\">// true (taqqoslash natijasi)</span>\n\n<span class=\"k\">let</span> age = <span class=\"k\">null</span>;\n<span class=\"t\">console</span>.log(age);             <span class=\"c\">// null</span>\n\n<span class=\"k\">let</span> x;\n<span class=\"t\">console</span>.log(x);               <span class=\"c\">// undefined - qiymat berilmagan</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nnull\nundefined</pre></details>\n<h2>obyekt, symbol va typeof</h2>\n<p>Yuqoridagi yettisi <b>primitiv</b>. Sakkizinchisi — <b><code>object</code></b> — primitiv EMAS: ma'lumotlar to'plami va murakkabroq tuzilmalar uchun. <b><code>symbol</code></b> — obyektlarda noyob identifikator yaratish uchun. <b><code>typeof</code></b> operatori argument turini satr sifatida qaytaradi (<code>typeof x</code> yoki <code>typeof(x)</code>).</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;typeof.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> 0);          <span class=\"c\">// number</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> 10n);        <span class=\"c\">// bigint</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"s\">\"foo\"</span>);      <span class=\"c\">// string</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">true</span>);       <span class=\"c\">// boolean</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">undefined</span>);  <span class=\"c\">// undefined</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">Symbol</span>(<span class=\"s\">\"id\"</span>));<span class=\"c\">// symbol</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> {a: 1});     <span class=\"c\">// object</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">null</span>);       <span class=\"c\">// object  &lt;- TILDAGI XATO!</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">alert</span>);      <span class=\"c\">// function</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">number\nbigint\nstring\nboolean\nundefined\nsymbol\nobject\nobject\nfunction</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;typeof.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;console.log(typeof 0);          // number\\nconsole.log(typeof 10n);        // bigint\\nconsole.log(typeof \\&quot;foo\\&quot;);      // string\\nconsole.log(typeof true);       // boolean\\nconsole.log(typeof undefined);  // undefined\\nconsole.log(typeof Symbol(\\&quot;id\\&quot;));// symbol\\nconsole.log(typeof {a: 1});     // object\\nconsole.log(typeof null);       // object  &lt;- TILDAGI XATO!\\nconsole.log(typeof alert);      // function&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>typeof null === \"object\"</code> — bu JavaScript yaratilgan paytdan qolgan <b>rasmiy tan olingan xato</b> (moslik uchun saqlab qolingan). Aslda <code>null</code> obyekt emas — alohida turdagi maxsus qiymat. <code>null</code> ni tekshirish uchun <code>x === null</code> ishlating. <code>typeof alert</code> esa <code>\"function\"</code> qaytaradi — funksiyalar texnik jihatdan obyekt, lekin <code>typeof</code> ularni alohida belgiláydi.</div>\n<table><thead><tr><th>Tur</th><th>Nima</th><th>Primitivmi?</th></tr></thead><tbody><tr><td>number</td><td>butun/kasr, Infinity, NaN</td><td>ha</td></tr><tr><td>bigint</td><td>ixtiyoriy uzunlikdagi butun (10n)</td><td>ha</td></tr><tr><td>string</td><td>satrlar \"…\" '…' <code>…</code></td><td>ha</td></tr><tr><td>boolean</td><td>true / false</td><td>ha</td></tr><tr><td>null</td><td>«hech narsa», «noma'lum»</td><td>ha</td></tr><tr><td>undefined</td><td>«qiymat berilmagan»</td><td>ha</td></tr><tr><td>symbol</td><td>noyob identifikatorlar</td><td>ha</td></tr><tr><td>object</td><td>murakkab tuzilmalar (funksiya ham)</td><td>YO'Q</td></tr></tbody></table>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>JavaScript'da <b>8</b> tur: 7 primitiv (number, bigint, string, boolean, null, undefined, symbol) + <code>object</code>.</li><li><code>number</code> butun sonlarni ±(2⁵³−1) gacha aniq; undan kattaroq butun — <code>bigint</code> (<code>10n</code>).</li><li>Teskari qo'shtirnoq <code>${...}</code> bilan ifoda joylaydi.</li><li><code>null</code> — bo'sh/noma'lum; <code>undefined</code> — qiymat berilmagan.</li><li><code>typeof</code> tur nomini satr qaytaradi; <code>typeof null</code> → <code>\"object\"</code> — tildagi xato.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "JavaScript'da nechta asosiy ma'lumot turi bor?"
+  },
+  {
+   "q": "Ixtiyoriy uzunlikdagi butun son turi?"
+  },
+  {
+   "q": "Qaysi qo'shtirnoq <code>${...}</code> bilan ifoda joylaydi? (bitta so'z)"
+  },
+  {
+   "q": "<code>typeof null</code> natijasi?"
+  },
+  {
+   "q": "Argument turini qaytaradigan operator?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JavaScript'da nechta asosiy tur bor?",
+   "options": [
+    "7",
+    "10",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "q": "«Dinamik tiplashtirilgan» til nima?",
+   "options": [
+    "Faqat sonlar",
+    "Har o'zgaruvchi bitta turga bog'langan",
+    "Turlar bor, lekin o'zgaruvchilar ularga bog'lanmagan",
+    "Turlar yo'q"
+   ]
+  },
+  {
+   "q": "<code>number</code> qanday sonlarni ifodalaydi?",
+   "options": [
+    "Faqat kasr",
+    "Faqat musbat",
+    "Faqat butun",
+    "Butun va kasr"
+   ]
+  },
+  {
+   "q": "<code>1 / 0</code> natijasi?",
+   "options": [
+    "Infinity",
+    "0",
+    "Xato",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>NaN + 1</code> natijasi?",
+   "options": [
+    "NaN",
+    "Xato",
+    "1",
+    "NaN1"
+   ]
+  },
+  {
+   "q": "<code>NaN ** 0</code> natijasi?",
+   "options": [
+    "0",
+    "1",
+    "Xato",
+    "NaN"
+   ]
+  },
+  {
+   "q": "Matematik amal xatosi skriptni to'xtatadimi?",
+   "options": [
+    "Faqat strictda",
+    "Yo'q — eng yomoni NaN",
+    "Faqat nolga bo'lishda",
+    "Ha, har doim"
+   ]
+  },
+  {
+   "q": "<code>${...}</code> qaysi qo'shtirnoqda ishlaydi?",
+   "options": [
+    "Bittalik '...'",
+    "Barchasida",
+    "Teskari <code>...</code>",
+    "Qo'sh \"...\""
+   ]
+  }
+ ]
+}

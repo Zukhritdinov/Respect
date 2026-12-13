@@ -1,1 +1,98 @@
-{"id":"24.1","topic":24,"title":"Kod tuzilishi","html":"","hasInit":false,"interactive":true,"sections":9,"exercises":[],"quiz":[{"q":"Instruksiya nima?","options":["Amal bajaradigan sintaktik konstruksiya yoki buyruq","Izoh","O‘zgaruvchi nomi","HTML tegi"]},{"q":"Instruksiyalar odatda nima bilan ajratiladi?","options":["<code>Nuqtali vergul ;</code>","<code>Vergul ,</code>","<code>Nuqta .</code>","<code>Ikki nuqta :</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert('Salom'); alert('Dunyo');</code></pre>","options":["<code>Salom, keyin Dunyo</code>","<code>Faqat Salom</code>","<code>Xato</code>","<code>Salom Dunyo bitta oynada</code>"]},{"q":"Nega har bir instruksiya odatda alohida qatorga yoziladi?","options":["Kodni o‘qish oson bo‘lishi uchun","Aks holda ishlamaydi","Tezroq ishlashi uchun","Bu majburiy qoida"]},{"q":"ASI nima?","options":["Nuqtali vergulni avtomatik qo‘yish","Avtomatik sintaksis tekshiruvi","Asinxron skript","Massiv metodi"]},{"q":"Qator ko‘chishi har doim nuqtali vergulni bildiradimi?","options":["Yo‘q — ko‘p hollarda, lekin har doim emas","Ha, har doim","Hech qachon","Faqat Chrome’da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(3 +\n1\n+ 2);</code></pre>","options":["<code>6</code>","<code>3</code>","<code>4</code>","<code>Xato</code>"]},{"q":"Nega alert(3 + [qator ko‘chishi] 1 ...) da ; qo‘yilmaydi?","options":["Satr + bilan tugaydi — ifoda tugallanmagan","Qavs ochilgan","1 son bo‘lgani uchun","Bu xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert('Hello');\n[1, 2].forEach(alert);</code></pre>","options":["<code>Hello, 1, 2</code>","<code>Hello, keyin xato</code>","<code>1, 2</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert('Hello')\n[1, 2].forEach(alert);</code></pre>","options":["<code>Hello, keyin xato</code>","<code>Hello, 1, 2</code>","<code>Faqat xato</code>","<code>1, 2</code>"]},{"q":"alert('Hello') + qator ko‘chishi + [1, 2].forEach(alert) ni dvigatel qanday ko‘radi?","options":["<code>alert('Hello')[1, 2].forEach(alert);</code>","<code>alert('Hello'); [1, 2].forEach(alert);</code>","<code>alert('Hello', 1, 2);</code>","<code>[1, 2].forEach(alert('Hello'));</code>"]},{"q":"Qaysi belgi bilan boshlangan qatordan oldin JavaScript ; qo‘ymaydi?","options":["<code>[</code>","<code>alert</code>","<code>let</code>","<code>//</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 1\n(function() { alert('Salom') })()</code></pre>","options":["<code>TypeError — 1 funksiya emas</code>","<code>Salom</code>","<code>1</code>","<code>Hech narsa</code>"]},{"q":"Nuqtali vergul haqida qanday tavsiya beriladi?","options":["Qator ko‘chishi bo‘lsa ham, instruksiyalar orasiga qo‘yish","Hech qachon qo‘ymaslik","Faqat oxirgi qatorga","Faqat funksiyalarda"]},{"q":"ASI tufayli yuzaga keladigan xatolar qanday?","options":["Topish va tuzatish ancha qiyin","Darhol ko‘rinadi","Hech qachon bo‘lmaydi","Faqat eski brauzerlarda"]},{"q":"Izohlar bajarilishga ta’sir qiladimi?","options":["Yo‘q — dvigatel ularni e’tiborsiz qoldiradi","Ha, sekinlashtiradi","Ha, xato beradi","Faqat ko‘p qatorlilari"]},{"q":"Bir qatorli izoh qanday boshlanadi?","options":["<code>//</code>","<code>/*</code>","<code>#</code>","<code>&lt;!--</code>"]},{"q":"Ko‘p qatorli izoh qanday yoziladi?","options":["<code>/* … */</code>","<code>// … //</code>","<code>&lt;!-- … --&gt;</code>","<code># … #</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert('Salom'); // alert('Dunyo');</code></pre>","options":["<code>Faqat Salom</code>","<code>Salom va Dunyo</code>","<code>Faqat Dunyo</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>/* alert('Bir');\nalert('Ikki'); */\nalert('Uch');</code></pre>","options":["<code>Faqat Uch</code>","<code>Bir, Ikki, Uch</code>","<code>Ikki, Uch</code>","<code>Xato</code>"]},{"q":"Kod qismini vaqtincha o‘chirib qo‘yishning qulay usuli?","options":["Uni izohga olish","Uni o‘chirib tashlash","Uni boshqa faylga ko‘chirish","Uni katta harflarga o‘tkazish"]},{"q":"Ko‘pchilik muharrirlarda qatorni izohga olish tugmasi?","options":["<code>Ctrl+/</code>","<code>Ctrl+C</code>","<code>Ctrl+Z</code>","<code>Ctrl+S</code>"]},{"q":"Mac’da Ctrl+/ o‘rniga odatda nima bosiladi?","options":["<code>Cmd+/</code>","<code>Option+/</code>","<code>Fn+/</code>","<code>Shift+/</code>"]},{"q":"Ichma-ich /* */ izohlar qo‘llanadimi?","options":["Yo‘q — sintaksis xatosi bo‘ladi","Ha","Faqat 2 darajagacha","Faqat Firefox’da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>/*\n  /* ichma-ich */\n*/\nalert('Dunyo');</code></pre>","options":["<code>SyntaxError</code>","<code>Dunyo</code>","<code>Hech narsa</code>","<code>undefined</code>"]},{"q":"// ichida /* … */ yozish mumkinmi?<pre class=\"qcode\"><code>// bu yerda /* ham */ bor\nalert('OK');</code></pre>","options":["<code>Ha — butun qator izoh, OK chiqadi</code>","<code>Yo‘q, xato</code>","<code>Faqat alert izohga aylanadi</code>","<code>Ichma-ich izoh xatosi</code>"]},{"q":"Izohlar kod hajmini oshiradi. Bu muammomi?","options":["Yo‘q — minifikatsiya vositalari ularni olib tashlaydi","Ha, izoh yozmaslik kerak","Ha, sayt sekinlashadi","Faqat mobil qurilmalarda"]},{"q":"Minifikatsiya nima?","options":["Kodni ishchi serverga chiqarishdan oldin qisqartirish (izoh va bo‘shliqlarni olib tashlash)","Kodni shifrlash","Kodni boshqa tilga tarjima qilish","Xatolarni tuzatish"]},{"q":"Yaxshi izoh nimani tushuntiradi?","options":["Kod nima qilishini va nima uchun","Har bir belgini","Muallifning kayfiyatini","Hech narsani"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert('A')\nalert('B')</code></pre>","options":["<code>A, keyin B</code>","<code>Xato</code>","<code>Faqat A</code>","<code>AB</code>"]}]}
+{
+ "id": "24.1",
+ "topic": 24,
+ "title": "Kod tuzilishi",
+ "html": "<h2>Instruksiyalar</h2>\n<p><b>Instruksiyalar</b> (statements) — amal bajaradigan sintaktik konstruksiya va buyruqlar. Masalan <code>alert('Salom')</code> — bitta instruksiya. Kodda xohlancha instruksiya bo'lishi mumkin; ular bir-biridan <b>nuqtali vergul</b> <code>;</code> bilan ajratiladi. Odatda o'qish oson bo'lishi uchun har bir instruksiya <b>alohida qatorga</b> yoziladi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Ikki instruksiya.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">alert</span>(<span class=\"s\">'Salom'</span>);\n<span class=\"t\">alert</span>(<span class=\"s\">'Dunyo'</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Salom\n[alert] Dunyo</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Ikki instruksiya.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;alert(&#x27;Salom&#x27;);\\nalert(&#x27;Dunyo&#x27;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Nuqtali vergul va ASI</h2>\n<p>Ko'p hollarda <b>qator ko'chishi</b> bo'lsa, nuqtali vergulni qo'ymasa ham bo'ladi — JavaScript uni «yashirin» nuqtali vergul deb hisoblaydi. Bu <b>ASI</b> (Automatic Semicolon Insertion, nuqtali vergulni avtomatik qo'yish). Lekin «ko'p hollarda» — «har doim» degani emas: satr <code>+</code> bilan tugasa, ifoda tugallanmagan deb hisoblanadi va nuqtali vergul qo'yilmaydi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;ASI.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">alert</span>(<span class=\"s\">'Salom'</span>)\n<span class=\"t\">alert</span>(<span class=\"s\">'Dunyo'</span>)\n\n<span class=\"t\">alert</span>(3 +\n1\n+ 2)</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Salom\n[alert] Dunyo\n[alert] 6</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;ASI.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;alert(&#x27;Salom&#x27;)\\nalert(&#x27;Dunyo&#x27;)\\n\\nalert(3 +\\n1\\n+ 2)&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>ASI qachon xato keltiradi</h2>\n<p>Ba'zan JavaScript kerakli joyda nuqtali vergulni «unutadi». Masalan qator <code>[</code> bilan boshlansa, dvigatel oldingi qator bilan <b>qo'shib</b> yuboradi:</p>\n<pre><span class=\"t\">alert</span>(<span class=\"s\">'Hello'</span>)\n[1, 2].forEach(<span class=\"t\">alert</span>);\n\n<span class=\"c\">// Dvigatel buni bitta instruksiya deb ko'radi:</span>\n<span class=\"c\">// alert('Hello')[1, 2].forEach(alert);</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Hello\n❌ TypeError: Cannot read properties of undefined (reading '2')</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Kvadrat qavs <code>[</code> yoki ochuvchi qavs <code>(</code> bilan boshlangan qatordan oldin <b>o'zingiz</b> <code>;</code> qo'ying. <code>alert('Hello');</code> deb qo'yilsa, kod to'g'ri: <code>Hello</code>, <code>1</code>, <code>2</code> chiqadi.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Dasturchilar hamjamiyatida keng tarqalgan tavsiya: instruksiyalar orasiga <b>doim</b> nuqtali vergul qo'ying — ayniqsa yangi boshlovchiga xavfsizroq.</div>\n<h2>Izohlar</h2>\n<p><b>Izohlar</b> (comments) kod nima qilishini va nima uchun ekanini tushuntiradi; dvigatel ularni <b>e'tiborsiz</b> qoldiradi. Bir qatorli izoh <code>//</code> bilan boshlanadi (qatorning qolgan qismi izoh); ko'p qatorli izoh <code>/* ... */</code> orasida yoziladi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Izohlar.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"c\">/* Ko'p qatorli izoh:\n   bu misol ikki xabar chiqaradi */</span>\n<span class=\"t\">alert</span>(<span class=\"s\">'Salom'</span>);   <span class=\"c\">// bir qatorli izoh</span>\n<span class=\"t\">alert</span>(<span class=\"s\">'Dunyo'</span>);\n\n<span class=\"c\">/* vaqtincha o'chirib qo'yilgan kod:\nalert('Bu chiqmaydi');\n*/</span>\n<span class=\"t\">alert</span>(<span class=\"s\">'Bu chiqadi'</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Salom\n[alert] Dunyo\n[alert] Bu chiqadi</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Izohlar.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;/* Ko&#x27;p qatorli izoh:\\n   bu misol ikki xabar chiqaradi */\\nalert(&#x27;Salom&#x27;);   // bir qatorli izoh\\nalert(&#x27;Dunyo&#x27;);\\n\\n/* vaqtincha o&#x27;chirib qo&#x27;yilgan kod:\\nalert(&#x27;Bu chiqmaydi&#x27;);\\n*/\\nalert(&#x27;Bu chiqadi&#x27;);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ichma-ich izoh qo'llanmaydi: <code>/* ... /* ... */ ... */</code> — birinchi <code>*/</code> tashqi izohni yopadi, keyingisi kod sifatida o'qilib <b>SyntaxError</b> beradi.</div>\n<div class=\"tip\"><b>📌 Eslatma:</b> Muharrirlarda qatorni tez izohga aylantirish: <b>Ctrl+/</b> (Mac: Cmd+/). Bu kurs muharririda ham ishlaydi. Izohlar ishchi kodga zarar bermaydi — minifikatsiya ularni olib tashlaydi.</div>\n<pre><span class=\"c\">// Chegirma narxini hisoblaymiz (aksiya: 15%)</span>\n<span class=\"k\">let</span> price = 200000;\n<span class=\"k\">let</span> discount = 0.15;\n<span class=\"k\">let</span> finalPrice = price * (1 - discount);\n<span class=\"t\">console</span>.log(finalPrice);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">170000</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Instruksiyalar <code>;</code> bilan ajratiladi; har birini alohida qatorga yozing.</li><li><b>ASI</b> — qator ko'chishini ko'pincha <code>;</code> deb hisoblaydi, lekin <b>har doim emas</b>.</li><li><code>[</code> yoki <code>(</code> bilan boshlangan qatordan oldin <code>;</code> qo'yish xavfsiz.</li><li>Izohlar: <code>//</code> — bir qatorli, <code>/* ... */</code> — ko'p qatorli; dvigatel ularni e'tiborsiz qoldiradi.</li><li>Ichma-ich <code>/* */</code> izoh qo'llanmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Instruksiyalar bir-biridan qaysi belgi bilan ajratiladi?"
+  },
+  {
+   "q": "Qator ko'chishini avtomatik <code>;</code> deb hisoblash qanday ataladi (3 harf)?"
+  },
+  {
+   "q": "Bir qatorli izoh qaysi belgi bilan boshlanadi?"
+  },
+  {
+   "q": "Ko'p qatorli izoh qanday ochiladi?"
+  },
+  {
+   "q": "<code>[</code> bilan boshlangan qatordan oldin nima qo'yish xavfsiz?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Instruksiya nima?",
+   "options": [
+    "Amal bajaradigan sintaktik konstruksiya yoki buyruq",
+    "O'zgaruvchi nomi",
+    "Izoh",
+    "HTML teg"
+   ]
+  },
+  {
+   "q": "Instruksiyalar odatda nima bilan ajratiladi?",
+   "options": [
+    "Ikki nuqta :",
+    "Nuqtali vergul ;",
+    "Vergul ,",
+    "Nuqta ."
+   ]
+  },
+  {
+   "q": "ASI nima?",
+   "options": [
+    "Massiv metodi",
+    "Asinxron skript",
+    "Nuqtali vergulni avtomatik qo'yish",
+    "Avtomatik sintaksis tekshiruvi"
+   ]
+  },
+  {
+   "q": "Qator ko'chishi har doim <code>;</code> ni bildiradimi?",
+   "options": [
+    "Hech qachon",
+    "Yo'q — ko'p hollarda, lekin har doim emas",
+    "Faqat Chrome'da",
+    "Ha, har doim"
+   ]
+  },
+  {
+   "q": "<code>alert(3 +</code> [qator] <code>1</code> [qator] <code>+ 2)</code> natijasi?",
+   "options": [
+    "Xato",
+    "3",
+    "6",
+    "4"
+   ]
+  },
+  {
+   "q": "<code>alert('Hello')</code> keyin yangi qatorda <code>[1,2].forEach(alert)</code> — nuqtali vergulsiz?",
+   "options": [
+    "1, 2",
+    "Hello, 1, 2",
+    "Xato yo'q",
+    "Hello, keyin xato"
+   ]
+  },
+  {
+   "q": "Bir qatorli izoh belgisi?",
+   "options": [
+    "--",
+    "//",
+    "#",
+    "/* */"
+   ]
+  },
+  {
+   "q": "Ichma-ich <code>/* */</code> izoh?",
+   "options": [
+    "Ishlaydi",
+    "Faqat strict rejimda",
+    "Ogohlantirish beradi",
+    "Qo'llanmaydi — SyntaxError"
+   ]
+  }
+ ]
+}

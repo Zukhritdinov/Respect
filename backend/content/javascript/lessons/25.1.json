@@ -1,1 +1,98 @@
-{"id":"25.1","topic":25,"title":"Qat’iy rejim — \"use strict\"","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"2009-yilgacha JavaScript qanday rivojlandi?","options":["Orqaga moslik saqlangan holda — eski funksionallik o‘zgarmadi","Har yili butunlay o‘zgardi","Umuman rivojlanmadi","Faqat Java bilan birga"]},{"q":"Bu yondashuvning kamchiligi nima edi?","options":["Yaratuvchilarning xato qarorlari tilda abadiy qolib ketdi","Eski kod ishlamay qoldi","Til sekinlashdi","Brauzerlar qo‘llamadi"]},{"q":"Qaysi versiya tilga o‘zgarishlar kiritib, &quot;use strict&quot; ni olib keldi?","options":["<code>ECMAScript 5 (2009)</code>","<code>ECMAScript 3</code>","<code>ES2015</code>","<code>ES2020</code>"]},{"q":"Nega ES5 o‘zgarishlari standart holatda qo‘llanmaydi?","options":["Eskirgan kod avvalgidek ishlashi uchun","Ular xavfli bo‘lgani uchun","Brauzerlar ruxsat bermaydi","Ular sekin"]},{"q":"&quot;use strict&quot; qanday ko‘rinishda yoziladi?","options":["<code>&quot;use strict&quot; yoki 'use strict' — satr kabi</code>","<code>use strict() — funksiya kabi</code>","<code>&lt;strict&gt; — teg kabi</code>","<code>#strict — izoh kabi</code>"]},{"q":"&quot;use strict&quot; skript boshida tursa nima bo‘ladi?","options":["Butun skript zamonaviy rejimda ishlaydi","Faqat birinchi qator","Hech narsa","Skript to‘xtaydi"]},{"q":"Qat’iy rejimni faqat bitta funksiya uchun yoqish mumkinmi?","options":["Ha — funksiya boshiga &quot;use strict&quot; qo‘yib","Yo‘q","Faqat klasslarda","Faqat konsolda"]},{"q":"&quot;use strict&quot; qayerda bo‘lishi kerak?","options":["Birinchi bajariladigan qatorda","Istalgan joyda","Faylning oxirida","Har bir qatorda"]},{"q":"&quot;use strict&quot; dan oldin nima bo‘lishi mumkin?","options":["Faqat izohlar","Istalgan kod","Faqat alert","Faqat o‘zgaruvchilar"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(&quot;kod&quot;);\n&quot;use strict&quot;;\nx = 5;\nalert(x);</code></pre>","options":["<code>&quot;kod&quot;, keyin 5 — strict yoqilmagan</code>","<code>&quot;kod&quot;, keyin ReferenceError</code>","<code>Darhol ReferenceError</code>","<code>SyntaxError</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nx = 5;</code></pre>","options":["<code>ReferenceError</code>","<code>x = 5 bo‘ladi</code>","<code>undefined</code>","<code>SyntaxError</code>"]},{"q":"Oddiy rejimda e’lon qilinmagan o‘zgaruvchiga yozilsa nima bo‘ladi?","options":["Jimgina yangi global o‘zgaruvchi yaratiladi","ReferenceError","SyntaxError","Hech narsa"]},{"q":"Qat’iy rejimni bekor qilib bo‘ladimi?","options":["Yo‘q — &quot;no use strict&quot; kabi direktiva yo‘q","Ha, &quot;no use strict&quot; bilan","Ha, sahifani yangilab","Ha, funksiya ichida"]},{"q":"Brauzer konsolida use strict standart holatda?","options":["O‘chiq","Yoqilgan","Faqat Chrome’da yoqilgan","Faqat Firefox’da yoqilgan"]},{"q":"Konsolda strict rejimni qanday yoqamiz?","options":["Birinchi qatorga 'use strict'; yozib, Shift+Enter bilan davom etish","F12 ni ikki marta bosish","Sozlamalardan","Buning iloji yo‘q"]},{"q":"Eski brauzerda strict rejimni ta’minlashning ishonchli usuli?","options":["<code>(function() { 'use strict'; /* kod */ })()</code>","<code>'use strict'.enable()</code>","<code>strict { /* kod */ }</code>","<code>window.strict = true</code>"]},{"q":"Qaysi tuzilmalar strict rejimni avtomatik yoqadi?","options":["Klasslar va modullar","Massivlar va obyektlar","Funksiyalar","Sikllar"]},{"q":"Hozircha qanday tavsiya beriladi?","options":["Skriptlar boshiga &quot;use strict&quot;; qo‘shish","Hech qachon qo‘shmaslik","Faqat oxiriga qo‘shish","Faqat konsolda ishlatish"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nfunction f() { return this; }\nalert(f());</code></pre>","options":["<code>undefined</code>","<code>[object Window]</code>","<code>null</code>","<code>TypeError</code>"]},{"q":"Natija nima bo‘ladi (oddiy rejimda)?<pre class=\"qcode\"><code>function sum(a, a) { return a + a; }\nalert(sum(1, 2));</code></pre>","options":["<code>4</code>","<code>3</code>","<code>2</code>","<code>SyntaxError</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nfunction sum(a, a) { return a + a; }</code></pre>","options":["<code>SyntaxError</code>","<code>Ishlaydi</code>","<code>undefined</code>","<code>4</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nundefined = 5;</code></pre>","options":["<code>TypeError</code>","<code>Hech narsa</code>","<code>undefined = 5</code>","<code>SyntaxError</code>"]},{"q":"Natija nima bo‘ladi (oddiy rejimda)?<pre class=\"qcode\"><code>alert(010);</code></pre>","options":["<code>8</code>","<code>10</code>","<code>2</code>","<code>SyntaxError</code>"]},{"q":"with konstruksiyasi strict rejimda?","options":["Taqiqlangan — SyntaxError","Ruxsat etilgan","Tezroq ishlaydi","Faqat Math bilan ishlaydi"]},{"q":"Strict rejimning asosiy foydasi nima?","options":["Xatolarni yashirish o‘rniga ko‘rsatadi va eskirgan noqulay imkoniyatlarni o‘chiradi","Kodni ikki baravar tezlashtiradi","Yangi sintaksis qo‘shadi","Brauzerlar mosligini oshiradi"]},{"q":"Strict va oddiy rejim o‘rtasidagi farqlar ko‘pmi?","options":["Unchalik ko‘p emas va hammasi foydali","Juda ko‘p, til butunlay boshqa","Faqat bitta","Hech qanday farq yo‘q"]},{"q":"Bu kursdagi misollar qaysi rejimni nazarda tutadi?","options":["Qat’iy rejim (alohida aytilgan holatlardan tashqari)","Oddiy rejim","Ikkalasini aralash","Rejim muhim emas"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>// izoh\n/* yana izoh */\n&quot;use strict&quot;;\ny = 1;</code></pre>","options":["<code>ReferenceError — izohlardan keyin ham strict yoqiladi</code>","<code>y = 1</code>","<code>SyntaxError</code>","<code>Hech narsa</code>"]},{"q":"&quot;no use strict&quot;; satri strict rejimdagi skriptda nima qiladi?","options":["Hech narsa — bu oddiy satr ifodasi","Strict rejimni o‘chiradi","SyntaxError","Skriptni to‘xtatadi"]},{"q":"Klass metodida obyektsiz chaqiruvda this nima bo‘ladi?<pre class=\"qcode\"><code>class A { m() { return this; } }\nlet f = new A().m;\nalert(f());</code></pre>","options":["<code>undefined</code>","<code>A obyekti</code>","<code>window</code>","<code>TypeError</code>"]}]}
+{
+ "id": "25.1",
+ "topic": 25,
+ "title": "Qat'iy rejim — \"use strict\"",
+ "html": "<h2>Tarix: nega ikki rejim?</h2>\n<p>Uzoq vaqt JavaScript <b>orqaga moslik</b> muammosiz rivojlandi: yangi imkoniyatlar qo'shildi, eski funksionallik o'zgarmadi. Afzallik — mavjud kod ishlayverdi; kamchilik — yaratuvchilar qilgan har qanday xato tilda abadiy qoldi. 2009-yilda <b>ECMAScript 5</b> (ES5) ba'zi narsalarni o'zgartirdi. Eski kod buzilmasligi uchun bu o'zgarishlar standart holatda qo'llanmaydi — ularni maxsus direktiva bilan yoqish kerak: <code>\"use strict\"</code>.</p>\n<p>Oddiy (eski) rejimda xatolar «jimgina» o'tib ketadi. Masalan e'lon qilinmagan o'zgaruvchiga yozsangiz — yangi <b>global</b> o'zgaruvchi jimgina yaratiladi va harf xatosi yashirinib qoladi:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Oddiy rejim.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> userName = <span class=\"s\">\"Vali\"</span>;\nuserNmae = <span class=\"s\">\"Ali\"</span>;   <span class=\"c\">// harf xatosi! yangi global jimgina yaratildi</span>\n<span class=\"t\">alert</span>(userName);    <span class=\"c\">// \"Vali\" - biz o'zgartirdik deb o'ylaymiz, lekin yo'q</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] Vali</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Oddiy rejim.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;let userName = \\&quot;Vali\\&quot;;\\nuserNmae = \\&quot;Ali\\&quot;;   // harf xatosi! yangi global jimgina yaratildi\\nalert(userName);    // \\&quot;Vali\\&quot; - biz o&#x27;zgartirdik deb o&#x27;ylaymiz, lekin yo&#x27;q&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>«use strict» direktivasi</h2>\n<p>Direktiva satrga o'xshaydi: <code>\"use strict\"</code> yoki <code>'use strict'</code>. U skript <b>boshida</b> tursa, butun skript zamonaviy rejimda ishlaydi. Endi xuddi o'sha harf xatosi darhol <b>ReferenceError</b> beradi — yashirish o'rniga ko'rsatadi:</p>\n<pre><span class=\"s\">\"use strict\"</span>;\n\n<span class=\"k\">let</span> userName = <span class=\"s\">\"Vali\"</span>;\nuserNaem = <span class=\"s\">\"Ali\"</span>;   <span class=\"c\">// ReferenceError - xato darhol ko'rinadi!</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">❌ ReferenceError: userNaem is not defined</pre></details>\n<h2>Funksiya ichida</h2>\n<p><code>\"use strict\"</code> ni ko'pchilik funksiya turlarining boshiga ham qo'yish mumkin — bu qat'iy rejimni faqat shu funksiyada yoqadi. Lekin odatda uni <b>butun fayl</b> uchun ishlatishadi. Farqiga misol — strict funksiyada <code>this</code> qiymati <code>undefined</code>, oddiy funksiyada esa global obyekt:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;this.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">function</span> modern() {\n  <span class=\"s\">\"use strict\"</span>;\n  <span class=\"k\">return</span> <span class=\"k\">this</span>;          <span class=\"c\">// strict: undefined</span>\n}\n<span class=\"k\">function</span> legacy() {\n  <span class=\"k\">return</span> <span class=\"k\">this</span>;          <span class=\"c\">// oddiy rejim: global obyekt</span>\n}\n\n<span class=\"t\">console</span>.log(modern());                 <span class=\"c\">// undefined</span>\n<span class=\"t\">console</span>.log(legacy() === <span class=\"t\">globalThis</span>);  <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;this.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;function modern() {\\n  \\&quot;use strict\\&quot;;\\n  return this;          // strict: undefined\\n}\\nfunction legacy() {\\n  return this;          // oddiy rejim: global obyekt\\n}\\n\\nconsole.log(modern());                 // undefined\\nconsole.log(legacy() === globalThis);  // true&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>«use strict» boshida bo'lishi kerak</h2>\n<p><code>\"use strict\"</code> skriptning <b>birinchi bajariladigan qatorida</b> bo'lishini tekshiring — undan yuqorida faqat <b>izohlar</b> bo'lishi mumkin. Aks holda qat'iy rejim yoqilmaydi va direktiva oddiy satr sifatida e'tiborsiz qoldiriladi:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Noto'g'ri joy.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">alert</span>(<span class=\"s\">\"kod\"</span>);\n<span class=\"s\">\"use strict\"</span>;       <span class=\"c\">// kech - birinchi qatorda emas, e'tiborsiz qoldiriladi</span>\n\nundeclared = 5;     <span class=\"c\">// strict YOQILMAGAN, shuning uchun xato yo'q</span>\n<span class=\"t\">console</span>.log(undeclared);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[alert] kod\n5</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Noto&#x27;g&#x27;ri joy.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;alert(\\&quot;kod\\&quot;);\\n\\&quot;use strict\\&quot;;       // kech - birinchi qatorda emas, e&#x27;tiborsiz qoldiriladi\\n\\nundeclared = 5;     // strict YOQILMAGAN, shuning uchun xato yo&#x27;q\\nconsole.log(undeclared);&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Bekor qilib bo'lmaydi va konsol</h2>\n<p>Qat'iy rejimga kirgach, uni <b>bekor qilib bo'lmaydi</b> — <code>\"no use strict\"</code> degan narsa yo'q. Brauzer <b>konsolida</b> esa <code>use strict</code> standart holatda o'chirilgan; yoqish uchun birinchi qatorga <code>'use strict'</code> yozib, Shift+Enter bilan davom eting. Ishonchli usul — kodni strict IIFE ichiga o'rash:</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;IIFE.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre>(<span class=\"k\">function</span>() {\n  <span class=\"s\">\"use strict\"</span>;\n  <span class=\"k\">let</span> total = 10;\n  total += 5;\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"strict rejimda:\"</span>, total);\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"this:\"</span>, <span class=\"k\">this</span>);   <span class=\"c\">// undefined - strict ishlayapti</span>\n})();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">strict rejimda: 15\nthis: undefined</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;IIFE.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;(function() {\\n  \\&quot;use strict\\&quot;;\\n  let total = 10;\\n  total += 5;\\n  console.log(\\&quot;strict rejimda:\\&quot;, total);\\n  console.log(\\&quot;this:\\&quot;, this);   // undefined - strict ishlayapti\\n})();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Har doim «use strict» kerakmi?</h2>\n<p>Zamonaviy JavaScript <b>klasslar</b> va <b>modullar</b>ni qo'llaydi — ular qat'iy rejimni <b>avtomatik</b> yoqadi, shuning uchun ularda <code>\"use strict\"</code> yozish shart emas. Xulosa: hozircha skriptlaringiz boshiga <code>\"use strict\";</code> qo'yish juda ma'qul; keyinroq, butun kodingiz klass va modullardan iborat bo'lganda, uni tushirib qoldirsangiz bo'ladi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Klass.&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">class</span> User {\n  whoAmI() { <span class=\"k\">return</span> <span class=\"k\">this</span>; }\n}\n<span class=\"k\">let</span> u = <span class=\"k\">new</span> User();\n<span class=\"k\">let</span> fn = u.whoAmI;               <span class=\"c\">// metodni \"uzib olamiz\"</span>\n<span class=\"t\">console</span>.log(fn());               <span class=\"c\">// undefined - klass ichida doim strict</span>\n\n<span class=\"k\">function</span> plain() { <span class=\"k\">return</span> <span class=\"k\">this</span>; }\n<span class=\"t\">console</span>.log(plain() === <span class=\"t\">globalThis</span>);  <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Klass.&lt;/p&gt;&quot;, &quot;js&quot;: &quot;class User {\\n  whoAmI() { return this; }\\n}\\nlet u = new User();\\nlet fn = u.whoAmI;               // metodni \\&quot;uzib olamiz\\&quot;\\nconsole.log(fn());               // undefined - klass ichida doim strict\\n\\nfunction plain() { return this; }\\nconsole.log(plain() === globalThis);  // true&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>2009-yil <b>ES5</b> qat'iy rejimni olib keldi; eski kod buzilmasligi uchun u standart emas.</li><li><code>\"use strict\"</code> — skript (yoki funksiya) <b>boshida</b> turadigan satr; undan yuqorida faqat izoh.</li><li>Strict rejim xatolarni yashirmaydi (masalan e'lon qilinmagan o'zgaruvchiga yozish — ReferenceError).</li><li>Uni <b>bekor qilib bo'lmaydi</b>.</li><li><b>Klass va modullar</b> strict rejimni avtomatik yoqadi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Qat'iy rejimni yoqadigan direktiva (ikki so'z)?"
+  },
+  {
+   "q": "Qaysi versiya (ES raqami) qat'iy rejimni olib keldi?"
+  },
+  {
+   "q": "<code>\"use strict\"</code> skriptning qaysi qatorida bo'lishi kerak?"
+  },
+  {
+   "q": "Strict rejimni qaysi ikki tuzilma avtomatik yoqadi?"
+  },
+  {
+   "q": "Strict rejimda funksiyadagi <code>this</code> (plain chaqiruvda) qiymati?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "2009-yilgacha JavaScript qanday rivojlandi?",
+   "options": [
+    "Orqaga moslik saqlangan holda — eski funksionallik o'zgarmadi",
+    "Faqat Java bilan",
+    "Har yili butunlay o'zgardi",
+    "Umuman rivojlanmadi"
+   ]
+  },
+  {
+   "q": "Bu yondashuvning kamchiligi nima edi?",
+   "options": [
+    "Til sekinlashdi",
+    "Brauzerlar qo'llamadi",
+    "Yaratuvchilarning xato qarorlari tilda abadiy qoldi",
+    "Eski kod ishlamay qoldi"
+   ]
+  },
+  {
+   "q": "Qaysi versiya \"use strict\" ni olib keldi?",
+   "options": [
+    "ES2015",
+    "ECMAScript 3",
+    "ECMAScript 5 (2009)",
+    "ES2020"
+   ]
+  },
+  {
+   "q": "\"use strict\" qanday ko'rinishda yoziladi?",
+   "options": [
+    "'use strict' — satr kabi",
+    "#strict — izoh kabi",
+    "&lt;strict&gt; — teg kabi",
+    "use strict() — funksiya kabi"
+   ]
+  },
+  {
+   "q": "\"use strict\" skript boshida tursa?",
+   "options": [
+    "Faqat birinchi qator",
+    "Butun skript zamonaviy rejimda ishlaydi",
+    "Hech narsa",
+    "Skript to'xtaydi"
+   ]
+  },
+  {
+   "q": "\"use strict\" qayerda bo'lishi kerak?",
+   "options": [
+    "Istalgan joyda",
+    "Faylning oxirida",
+    "Birinchi bajariladigan qatorda",
+    "Har bir qatorda"
+   ]
+  },
+  {
+   "q": "\"use strict\" dan oldin nima bo'lishi mumkin?",
+   "options": [
+    "Istalgan kod",
+    "Faqat o'zgaruvchilar",
+    "Faqat izohlar",
+    "Faqat alert"
+   ]
+  },
+  {
+   "q": "Strict rejimni qaysi tuzilma avtomatik yoqadi?",
+   "options": [
+    "Faqat sikllar",
+    "Klass va modullar",
+    "Faqat izohlar",
+    "Hech narsa"
+   ]
+  }
+ ]
+}
