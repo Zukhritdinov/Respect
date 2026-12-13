@@ -1,1 +1,98 @@
-{"id":"36.1","topic":36,"title":"\"switch\" konstruksiyasi","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"switch nimaning o‘rnini bosadi?","options":["Bir nechta if ning","Siklning","Funksiyaning","O‘zgaruvchining"]},{"q":"switch qanday tenglik bilan solishtiradi?","options":["<code>Qat’iy: ===</code>","<code>Qat’iy bo‘lmagan: ==</code>","<code>&lt;=</code>","<code>Turga qarab</code>"]},{"q":"default bloki qachon bajariladi?","options":["Hech bir case mos kelmasa","Doim","Birinchi case dan oldin","Hech qachon"]},{"q":"default majburiymi?","options":["Yo‘q, ixtiyoriy","Ha","Faqat break bilan","Faqat oxirida"]},{"q":"Mos case topilgach bajarish qayergacha davom etadi?","options":["Eng yaqin break gacha yoki switch oxirigacha","Faqat shu case oxirigacha","Keyingi case gacha","default gacha"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = 2 + 2;\nswitch (a) {\n  case 3: alert('A'); break;\n  case 4: alert('B'); break;\n  default: alert('C');\n}</code></pre>","options":["<code>B</code>","<code>A</code>","<code>C</code>","<code>B, C</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = 4;\nswitch (a) {\n  case 4: alert('B');\n  case 5: alert('C');\n  default: alert('D');\n}</code></pre>","options":["<code>B, C, D</code>","<code>B</code>","<code>D</code>","<code>C, D</code>"]},{"q":"break bo‘lmasa, keyingi case lar tekshiriladimi?","options":["Yo‘q — tekshiruvsiz bajariladi","Ha, har biri","Faqat default","Xato bo‘ladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = 9;\nswitch (a) {\n  case 3: alert('A'); break;\n  case 4: alert('B'); break;\n}</code></pre>","options":["<code>Hech narsa</code>","<code>A</code>","<code>B</code>","<code>Xato</code>"]},{"q":"switch va case da ifoda ishlatsa bo‘ladimi?","options":["Ha, ikkalasida ham","Yo‘q, faqat literal","Faqat switch da","Faqat case da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = &quot;1&quot;, b = 0;\nswitch (+a) {\n  case b + 1: alert(&quot;X&quot;); break;\n  default: alert(&quot;Y&quot;);\n}</code></pre>","options":["<code>X</code>","<code>Y</code>","<code>X, Y</code>","<code>Xato</code>"]},{"q":"case larni qanday guruhlash mumkin?","options":["Bir nechta case ni ketma-ket, orasida kodsiz yozish","case 3, 5:","case 3 || 5:","case [3, 5]:"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = 5;\nswitch (a) {\n  case 3:\n  case 5:\n    alert('Toq');\n    break;\n  default:\n    alert('Boshqa');\n}</code></pre>","options":["<code>Toq</code>","<code>Boshqa</code>","<code>Toq, Boshqa</code>","<code>Hech narsa</code>"]},{"q":"case 3 || 5: yozuvi qanday ishlaydi?","options":["3 || 5 = 3 — faqat 3 ga mos keladi","3 yoki 5 ga mos keladi","Xato","Faqat 5 ga"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arg = &quot;3&quot;;\nswitch (arg) {\n  case 3: alert('Son'); break;\n  default: alert('Boshqa');\n}</code></pre>","options":["<code>Boshqa</code>","<code>Son</code>","<code>Son, Boshqa</code>","<code>Xato</code>"]},{"q":"prompt natijasini switch’da son bilan solishtirish uchun nima qilish kerak?","options":["switch (+arg) yoki case '3': yozish","Hech narsa","switch == ishlatish","default qo‘shish"]},{"q":"«O‘lik kod» nima?","options":["Hech qachon bajarilmaydigan kod","Xatoli kod","Izohdagi kod","Eski kod"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>switch (true) {\n  case 5 &gt; 3: alert('A'); break;\n  default: alert('B');\n}</code></pre>","options":["<code>A</code>","<code>B</code>","<code>Xato</code>","<code>Hech narsa</code>"]},{"q":"Oxirgi case da break nima uchun qo‘yiladi?","options":["Keyinroq yangi case qo‘shilganda unutmaslik uchun","Majburiy","Tezlik uchun","Aks holda xato"]},{"q":"default switch ning o‘rtasida bo‘la oladimi?","options":["Ha, lekin odatda oxirida yoziladi","Yo‘q, faqat oxirida","Yo‘q, faqat boshida","Xato beradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 0;\nswitch (x) {\n  case false: alert('F'); break;\n  case 0: alert('Z'); break;\n}</code></pre>","options":["<code>Z</code>","<code>F</code>","<code>F, Z</code>","<code>Hech narsa</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = null;\nswitch (x) {\n  case undefined: alert('U'); break;\n  case null: alert('N'); break;\n}</code></pre>","options":["<code>N</code>","<code>U</code>","<code>U, N</code>","<code>Hech narsa</code>"]},{"q":"case ichida return ishlatilsa (funksiyada), break kerakmi?","options":["Yo‘q — return funksiyani darhol tugatadi","Ha, doim","Faqat default da","Xato beradi"]},{"q":"Qachon switch if dan yaxshiroq?","options":["Bitta qiymatni ko‘p aniq variantlar bilan solishtirganda","Diapazonlarni tekshirganda","Har doim","Hech qachon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let n = 2;\nswitch (n) {\n  case 1: alert(1);\n  case 2: alert(2);\n  case 3: alert(3); break;\n  case 4: alert(4);\n}</code></pre>","options":["<code>2, 3</code>","<code>2</code>","<code>2, 3, 4</code>","<code>1, 2, 3</code>"]},{"q":"switch qanday bloklardan iborat?","options":["Bir yoki bir nechta case va ixtiyoriy default","Faqat default","if va else","try va catch"]},{"q":"switch’dagi break sikldagi break bilan bir xil vazifani bajaradimi?","options":["Ha — konstruksiyadan chiqaradi","Yo‘q, switch’da break xato","Yo‘q, faqat sikllarda","Keyingi case ga o‘tkazadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = 3;\nswitch (a) {\n  case 4: alert('To‘g‘ri'); break;\n  case 3:\n  case 5: alert('Noto‘g‘ri'); break;\n}</code></pre>","options":["<code>Noto‘g‘ri</code>","<code>To‘g‘ri</code>","<code>Hech narsa</code>","<code>Noto‘g‘ri, To‘g‘ri</code>"]},{"q":"switch’ni if..else ga o‘tkazishda qaysi taqqoslash ishlatilishi kerak?","options":["===","==","=","!="]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>switch (&quot;a&quot; + &quot;b&quot;) {\n  case &quot;ab&quot;: alert(1); break;\n  default: alert(2);\n}</code></pre>","options":["<code>1</code>","<code>2</code>","<code>1, 2</code>","<code>Xato</code>"]}]}
+{
+ "id": "36.1",
+ "topic": 36,
+ "title": "\"switch\" konstruksiyasi",
+ "html": "<h2>Sintaksis</h2>\n<p><b><code>switch</code></b> bir yo'la bir nechta <code>if</code> o'rnini bosadi — ifodani ko'p variant bilan solishtirishning yaqqolroq usuli. <code>switch(x)</code> ichida bir yoki ko'p <b><code>case</code></b> va ixtiyoriy <b><code>default</code></b> bloki bo'ladi. <code>x</code> har bir <code>case</code> qiymatiga <b>qat'iy tenglik (<code>===</code>)</b> bo'yicha tekshiriladi; moslik topilsa, shu <code>case</code> dan boshlab eng yaqin <b><code>break</code></b> gacha bajariladi. Hech biri mos kelmasa — <code>default</code>.</p>\n<pre><span class=\"k\">let</span> x = <span class=\"s\">'value2'</span>;\n\n<span class=\"k\">switch</span> (x) {\n  <span class=\"k\">case</span> <span class=\"s\">'value1'</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'birinchi'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"s\">'value2'</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'ikkinchi'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'hech biri'</span>);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ikkinchi</pre></details>\n<h2>break bo'lmasa — «fall-through»</h2>\n<p>Agar <b><code>break</code> bo'lmasa</b>, bajarish keyingi <code>case</code> larga <b>pastga davom etadi</b> (qolgan tekshiruvlar e'tiborsiz qoldiriladi). Shuning uchun odatda har bir <code>case</code> oxiriga <code>break</code> qo'yiladi.</p>\n<pre><span class=\"k\">let</span> a = 4;\n\n<span class=\"k\">switch</span> (a) {\n  <span class=\"k\">case</span> 3:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Kamroq'</span>);\n  <span class=\"k\">case</span> 4:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Aniq topdingiz!'</span>);\n  <span class=\"k\">case</span> 5:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Ko\\'proq'</span>);\n  <span class=\"k\">default</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Bunday qiymat yo\\'q'</span>);\n}\n<span class=\"c\">// break yo'q - 4 dan boshlab hammasi bajariladi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Aniq topdingiz!\nKo'proq\nBunday qiymat yo'q</pre></details>\n<h2>Argument ifoda; case larni guruhlash</h2>\n<p><code>switch</code> ham, <code>case</code> ham <b>istalgan ifoda</b> qabul qiladي. Bir xil kodli bir nechta <code>case</code> ni <b>guruhlash</b> mumkin (bu <code>break</code>siz ishlashning natijasi) — birinchi <code>case</code> tanasi bo'sh, u keyingisiga «oqib o'tadi».</p>\n<pre><span class=\"k\">let</span> a = 3;\n\n<span class=\"k\">switch</span> (a) {\n  <span class=\"k\">case</span> 4:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'To\\'g\\'ri!'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> 3:   <span class=\"c\">// guruhlash: 3 va 5 bir xil kod</span>\n  <span class=\"k\">case</span> 5:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Noto\\'g\\'ri!'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Galati'</span>);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Noto'g'ri!</pre></details>\n<h2>Tur muhim (qat'iy ===)</h2>\n<p>Tenglik <b>doim qat'iy</b> (<code>===</code>) — qiymatlar bir xil <b>turda</b> bo'lishi kerak. Masalan <code>prompt</code> doim <b>satr</b> qaytaradi, shuning uchun <code>case 3</code> (son) <code>\"3\"</code> satriga mos kelmaydi — bu «o'lik kod»ga aylanadi, <code>default</code> bajariladi.</p>\n<pre><span class=\"k\">let</span> arg = <span class=\"s\">\"3\"</span>;   <span class=\"c\">// prompt kabi - satr</span>\n\n<span class=\"k\">switch</span> (arg) {\n  <span class=\"k\">case</span> <span class=\"s\">'0'</span>:\n  <span class=\"k\">case</span> <span class=\"s\">'1'</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Bir yoki nol'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> <span class=\"s\">'2'</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Ikki'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">case</span> 3:   <span class=\"c\">// \"o'lik kod\" - \"3\" !== 3</span>\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Hech qachon bajarilmaydi!'</span>);\n    <span class=\"k\">break</span>;\n  <span class=\"k\">default</span>:\n    <span class=\"t\">console</span>.log(<span class=\"s\">'Noma\\'lum qiymat'</span>);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Noma'lum qiymat</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>switch</code> ifodani ko'p <code>case</code> bilan <b>qat'iy (<code>===</code>)</b> solishtiradi.</li><li>Moslik topilsa — shu <code>case</code> dan <code>break</code> gacha bajariladi.</li><li><code>break</code> bo'lmasa — keyingi <code>case</code> larga <b>oqib o'tadi</b> (fall-through).</li><li>Bir xil kodli <code>case</code> larni bo'sh <code>case</code> bilan <b>guruhlash</b> mumkin.</li><li>Tur muhim: <code>\"3\"</code> (satr) <code>3</code> (son) ga mos kelmaydi.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>switch</code> qiymatlarni qaysi tenglik bilan solishtiradi?"
+  },
+  {
+   "q": "Moslik topilganda bajarishni to'xtatadigan kalit so'z?"
+  },
+  {
+   "q": "Hech biri mos kelmaganda bajariladigan blok?"
+  },
+  {
+   "q": "<code>break</code> bo'lmasa nima bo'ladi? (bitta so'z)"
+  },
+  {
+   "q": "<code>case '3'</code> va <code>case 3</code> bir xilmi? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>switch</code> nimani almashtiradي?",
+   "options": [
+    "Siklni",
+    "Funksiyani",
+    "Massivni",
+    "Bir nechta <code>if</code> ni"
+   ]
+  },
+  {
+   "q": "<code>switch</code> qanday tenglik ishlatadi?",
+   "options": [
+    "Oddiy (==)",
+    "Hech qanday",
+    "Qat'iy (===)",
+    "Taxminiy"
+   ]
+  },
+  {
+   "q": "Moslik topilganda qayergacha bajariladi?",
+   "options": [
+    "default gacha",
+    "Eng yaqin break gacha",
+    "Faqat o'sha qator",
+    "switch oxirigacha doim"
+   ]
+  },
+  {
+   "q": "<code>break</code> bo'lmasa?",
+   "options": [
+    "default bajariladi",
+    "Keyingi case larga oqib o'tadi",
+    "Xato",
+    "To'xtaydि"
+   ]
+  },
+  {
+   "q": "Hech biri mos kelmasa?",
+   "options": [
+    "default bajariladi",
+    "Xato",
+    "Birinchi case",
+    "Hech narsa, doim"
+   ]
+  },
+  {
+   "q": "<code>case</code> larni guruhlash nima?",
+   "options": [
+    "Bir xil kodli case larga bo'sh case",
+    "break qo'shish",
+    "case ni o'chirish",
+    "default ko'paytirish"
+   ]
+  },
+  {
+   "q": "<code>prompt</code> qaytargान <code>\"3\"</code> va <code>case 3</code>?",
+   "options": [
+    "default o'chadi",
+    "Mos keladi",
+    "Mos kelmaydi (satr !== son)",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>default</code> qayerda bo'lishi shart?",
+   "options": [
+    "Faqat boshida",
+    "Istalgan joyda (ixtiyoriy)",
+    "Faqat oxirida",
+    "Majburiy birinchi"
+   ]
+  }
+ ]
+}

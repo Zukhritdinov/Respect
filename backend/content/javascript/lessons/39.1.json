@@ -1,1 +1,98 @@
-{"id":"39.1","topic":39,"title":"Strelkali funksiyalar, asoslar","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"Strelkali funksiya sintaksisi?","options":["<code>(a, b) =&gt; a + b</code>","<code>function =&gt; (a, b)</code>","<code>a, b -&gt; a + b</code>","<code>(a, b) =&gt; return a + b</code>"]},{"q":"let sum = (a, b) =&gt; a + b; nimaning qisqa shakli?","options":["let sum = function(a, b) { return a + b; };","function sum(a, b) {}","let sum = a + b;","let sum = function() { a + b };"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sum = (a, b) =&gt; a + b;\nalert( sum(1, 2) );</code></pre>","options":["<code>3</code>","<code>12</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Bitta parametrda qavslar majburiymi?","options":["Yo‘q — n =&gt; n * 2 ham bo‘ladi","Ha, doim","Faqat strict rejimda","Faqat sonlar uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let double = n =&gt; n * 2;\nalert( double(3) );</code></pre>","options":["<code>6</code>","<code>3</code>","<code>undefined</code>","<code>n * 2</code>"]},{"q":"Parametrsiz strelkali funksiya qanday yoziladi?","options":["<code>() =&gt; …</code>","<code>=&gt; …</code>","<code>_ =&gt;</code>","<code>(void) =&gt; …</code>"]},{"q":"let f = =&gt; 5; natijasi?","options":["<code>SyntaxError</code>","<code>5</code>","<code>undefined</code>","<code>Funksiya</code>"]},{"q":"Ko‘p qatorli tana uchun nima kerak?","options":["Figurali qavslar { } va aniq return","Faqat qavslar ( )","Hech narsa","Nuqtali vergul"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sum = (a, b) =&gt; {\n  let result = a + b;\n  return result;\n};\nalert( sum(1, 2) );</code></pre>","options":["<code>3</code>","<code>undefined</code>","<code>12</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = (a, b) =&gt; { a + b };\nalert( f(1, 2) );</code></pre>","options":["<code>undefined</code>","<code>3</code>","<code>Xato</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = x =&gt; { return x * 3; };\nalert( f(2) );</code></pre>","options":["<code>6</code>","<code>undefined</code>","<code>2</code>","<code>Xato</code>"]},{"q":"Strelkali funksiyaning asosiy afzalligi (bu bobda)?","options":["Qisqalik","Tezlik","Xavfsizlik","Ko‘proq parametr"]},{"q":"Strelkali funksiyani Function Expression kabi ishlatish mumkinmi?","options":["Ha — o‘zgaruvchiga tayinlash, argument sifatida berish","Yo‘q","Faqat callback sifatida","Faqat global"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let age = 20;\nlet welcome = (age &lt; 18) ?\n  () =&gt; alert('Salom!') :\n  () =&gt; alert('Assalomu alaykum!');\nwelcome();</code></pre>","options":["<code>Assalomu alaykum!</code>","<code>Salom!</code>","<code>Xato</code>","<code>Hech narsa</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function run(fn) { return fn(); }\nalert( run(() =&gt; &quot;ok&quot;) );</code></pre>","options":["<code>ok</code>","<code>undefined</code>","<code>Funksiya kodi</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = () =&gt; alert(&quot;Salom&quot;);\nlet r = f();\nalert( r );</code></pre>","options":["<code>Salom, keyin undefined</code>","<code>Salom, Salom</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Strelkali funksiyalar qachon ayniqsa qulay?","options":["Oddiy bir qatorli amallar va callback’lar uchun","Murakkab katta funksiyalar uchun","Faqat sikllarda","Hech qachon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let isEven = n =&gt; n % 2 == 0;\nalert( isEven(7) );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>1</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let greet = name =&gt; `Salom, ${name}!`;\nalert( greet(&quot;Ali&quot;) );</code></pre>","options":["<code>Salom, Ali!</code>","<code>Salom, ${name}!</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Qaysi yozuv TO‘G‘RI?","options":["<code>let f = (a, b) =&gt; a * b;</code>","<code>let f = a, b =&gt; a * b;</code>","<code>let f = (a, b) -&gt; a * b;</code>","<code>let f = (a, b) =&gt; return a * b;</code>"]},{"q":"(a, b) =&gt; a + b — bunda nechta parametr?","options":["<code>2</code>","<code>1</code>","<code>3</code>","<code>0</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = (x) =&gt; x;\nalert( typeof f );</code></pre>","options":["<code>function</code>","<code>object</code>","<code>arrow</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let calc = (a, b, op) =&gt; op(a, b);\nalert( calc(6, 3, (x, y) =&gt; x / y) );</code></pre>","options":["<code>2</code>","<code>18</code>","<code>9</code>","<code>3</code>"]},{"q":"Strelkali funksiyalar haqida yana qayerda batafsil gaplashiladi?","options":["«Strelkali funksiyalarni takrorlaymiz» bobida","Hech qayerda","Faqat shu bobda","JSON bobida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = n =&gt; n * 2;\nlet g = f;\nalert( g(5) );</code></pre>","options":["<code>10</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sq = x =&gt; x * x;\nalert( sq(sq(2)) );</code></pre>","options":["<code>16</code>","<code>4</code>","<code>8</code>","<code>Xato</code>"]},{"q":"Strelkali funksiyaning «figurali qavssiz» turi nimani qaytaradi?","options":["O‘ng tomondagi ifoda natijasini","Doim undefined","Birinchi argumentni","Hech narsani"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = () =&gt; { };\nalert( f() );</code></pre>","options":["<code>undefined</code>","<code>{}</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let max = (a, b) =&gt; (a &gt; b) ? a : b;\nalert( max(3, 9) );</code></pre>","options":["<code>9</code>","<code>3</code>","<code>true</code>","<code>Xato</code>"]},{"q":"Function Expression va strelka: qaysi qisqaroq?","options":["Strelkali funksiya","Function Expression","Bir xil","Function Declaration"]}]}
+{
+ "id": "39.1",
+ "topic": 39,
+ "title": "Strelkali funksiyalar, asoslar",
+ "html": "<h2>Strelkali funksiyalar</h2>\n<p>Funksiya yaratishning eng ixcham sintaksisi — <b>strelkali funksiya</b> (arrow function): <code>let func = (arg1, arg2, ...) =&gt; expression;</code>. Bu argumentlarni olib, o'ng tomondagi <b>ifodani hisoblab natijani qaytaradिgan</b> funksiya yaratadि. Ya'ni bu quyidagining qisqa shakli:</p>\n<pre><span class=\"k\">let</span> sum = (a, b) =&gt; a + b;\n\n<span class=\"c\">// xuddi shunga teng:</span>\n<span class=\"c\">// let sum = function(a, b) { return a + b; };</span>\n\n<span class=\"t\">console</span>.log(sum(1, 2));   <span class=\"c\">// 3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3</pre></details>\n<h2>Bitta argument va argumentsिz</h2>\n<p>Argument <b>bitta</b> bo'lsa, qavslarni tushirib qoldirish mumkin: <code>n =&gt; n * 2</code>. Argumentlar <b>yo'q</b> bo'lsa, qavslar bo'sh, lekin <b>majburiy</b>: <code>() =&gt; ...</code>.</p>\n<pre><span class=\"k\">let</span> double = n =&gt; n * 2;        <span class=\"c\">// bitta argument - qavssiz</span>\n<span class=\"t\">console</span>.log(double(3));          <span class=\"c\">// 6</span>\n\n<span class=\"k\">let</span> sayHi = () =&gt; <span class=\"s\">\"Salom!\"</span>;      <span class=\"c\">// argumentsiz - bo'sh qavs majburiy</span>\n<span class=\"t\">console</span>.log(sayHi());            <span class=\"c\">// Salom!</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">6\nSalom!</pre></details>\n<h2>Ko'p qatorli tana va return</h2>\n<p>Murakkabroq funksiya uchun tananı <b>figurali qavslarga</b> oling. Muhim farq: <code>{}</code> ichida qiymat qaytarish uchun <b><code>return</code></b> ni <b>aniq</b> yozish kerak. Tez-tez uchraydigan <b>tuzoq</b>: <code>{}</code> qo'yib, <code>return</code> ni unutish — unda funksiya <code>undefined</code> qaytaradি.</p>\n<pre><span class=\"k\">let</span> sum = (a, b) =&gt; {       <span class=\"c\">// ko'p qatorli tana</span>\n  <span class=\"k\">let</span> result = a + b;\n  <span class=\"k\">return</span> result;            <span class=\"c\">// {} bilan - return majburiy</span>\n};\n<span class=\"t\">console</span>.log(sum(1, 2));     <span class=\"c\">// 3</span>\n\n<span class=\"k\">let</span> broken = (a, b) =&gt; { a + b };   <span class=\"c\">// return yo'q!</span>\n<span class=\"t\">console</span>.log(broken(1, 2));  <span class=\"c\">// undefined</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\nundefined</pre></details>\n<h2>Callback'lar uchun qulay</h2>\n<p>Strelkali funksiyalar <b>callback</b>lar va oddiy bir qatorli amallar uchun juda qulay — kam yozib, aniq ifodalaydी:</p>\n<pre><span class=\"k\">function</span> calc(a, b, op) {\n  <span class=\"k\">return</span> op(a, b);\n}\n\n<span class=\"t\">console</span>.log(calc(6, 3, (x, y) =&gt; x * y));   <span class=\"c\">// 18</span>\n<span class=\"t\">console</span>.log(calc(6, 3, (x, y) =&gt; x - y));   <span class=\"c\">// 3</span>\n\n<span class=\"k\">let</span> describe = (name, age) =&gt; {\n  <span class=\"k\">return</span> name + <span class=\"s\">\", \"</span> + age + <span class=\"s\">\" yosh\"</span>;\n};\n<span class=\"t\">console</span>.log(describe(<span class=\"s\">\"Ali\"</span>, 20));           <span class=\"c\">// Ali, 20 yosh</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">18\n3\nAli, 20 yosh</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Strelkali funksiyalarning yana bir muhim xususiyati bor — ularda <b>o'z <code>this</code></b> yo'q (keyingi, ilg'orroq mavzularda). Hozircha ulardan oddiy amallar va callback'lar uchun foydalanamiz.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>(...args) =&gt; expression</code> — ifodani hisoblab <b>qaytaradi</b> (<code>return</code>siz).</li><li>Bitta argument — qavssiz (<code>n =&gt; n*2</code>); argumentsiz — bo'sh qavs <code>() =&gt;</code>.</li><li>Figurali qavs <code>{}</code> bilan — bir nechta instruksiya, lekin <code>return</code> <b>majburiy</b>.</li><li><code>{}</code> qo'yib <code>return</code> unutsa — natija <code>undefined</code>.</li><li>Callback va bir qatorli amallar uchun ideal.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Strelkali funksiya belgisi?"
+  },
+  {
+   "q": "<code>n =&gt; n * 2</code> necha argument oladी?"
+  },
+  {
+   "q": "Argumentsiz strelkali funksiya qanday yoziladi?"
+  },
+  {
+   "q": "<code>{}</code> bilan qiymat qaytarish uchun nima kerak?"
+  },
+  {
+   "q": "<code>(a, b) =&gt; { a + b }</code> natijasi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>(a, b) =&gt; a + b</code> nima qiladي?",
+   "options": [
+    "Hech narsa",
+    "undefined qaytaradी",
+    "Xato",
+    "Ifodani hisoblab qaytaradी"
+   ]
+  },
+  {
+   "q": "Bitta argument bo'lsa qavs?",
+   "options": [
+    "Kvadrat qavs",
+    "Majburiy",
+    "Tushirib qoldirsa bo'ladि",
+    "Ikki marta"
+   ]
+  },
+  {
+   "q": "Argumentsiz strelkali funksiya?",
+   "options": [
+    "func =&gt; ...",
+    "() =&gt; ...",
+    "=&gt; ...",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "<code>{}</code> bilan qiymat qaytarish?",
+   "options": [
+    "return majburiy",
+    "Avtomatik qaytadი",
+    "undefined doim",
+    "Mumkin emas"
+   ]
+  },
+  {
+   "q": "<code>(a,b) =&gt; { a+b }</code> natijasi?",
+   "options": [
+    "a+b",
+    "Xato",
+    "undefined",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>let f = x =&gt; x * x; f(5)</code> natijasi?",
+   "options": [
+    "10",
+    "undefined",
+    "25",
+    "5"
+   ]
+  },
+  {
+   "q": "Strelkali funksiya nimaga qulay?",
+   "options": [
+    "Faqat global",
+    "Faqat klasslar",
+    "Callback va bir qatorli amallar",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Strelkali funksiyada <code>this</code>?",
+   "options": [
+    "O'z this'i yo'q",
+    "Doim window",
+    "Majburiy",
+    "Doim undefined"
+   ]
+  }
+ ]
+}
