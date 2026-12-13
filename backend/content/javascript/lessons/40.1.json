@@ -1,1 +1,98 @@
-{"id":"40.1","topic":40,"title":"JavaScript xususiyatlari (takrorlash)","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Instruksiyalar odatda nima bilan ajratiladi?","options":["<code>;</code>","<code>,</code>","<code>:</code>","<code>.</code>"]},{"q":"Qaysi holatda ASI (avtomatik ;) ishlamaydi?","options":["Keyingi qator [ bilan boshlanganda","Har doim ishlaydi","Qator alert bilan boshlanganda","Satrdan keyin"]},{"q":"Sikl yoki funksiya e’lonidan keyin ; kerakmi?","options":["Yo‘q, lekin qo‘yilsa xato emas","Ha, majburiy","Faqat sikldan keyin","Faqat funksiyadan keyin"]},{"q":"&quot;use strict&quot; qayerda bo‘lishi kerak?","options":["Skriptning birinchi qatorida yoki funksiya boshida","Istalgan joyda","Faqat oxirida","Har bir qatorda"]},{"q":"Qaysi kalit so‘z konstanta e’lon qiladi?","options":["<code>const</code>","<code>let</code>","<code>var</code>","<code>static</code>"]},{"q":"Qaysi nom NOTO‘G‘RI?","options":["<code>1name</code>","<code>$name</code>","<code>_name</code>","<code>name1</code>"]},{"q":"JavaScript’da nechta ma’lumot turi bor?","options":["<code>8</code>","<code>7</code>","<code>6</code>","<code>10</code>"]},{"q":"typeof null natijasi?","options":["<code>&quot;object&quot;</code>","<code>&quot;null&quot;</code>","<code>&quot;undefined&quot;</code>","<code>Xato</code>"]},{"q":"typeof function(){} natijasi?","options":["<code>&quot;function&quot;</code>","<code>&quot;object&quot;</code>","<code>&quot;undefined&quot;</code>","<code>&quot;method&quot;</code>"]},{"q":"prompt da «Bekor qilish» bosilsa?","options":["<code>null</code>","<code>&quot;&quot;</code>","<code>false</code>","<code>undefined</code>"]},{"q":"confirm nima qaytaradi?","options":["true yoki false","Satr","Son","null"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 + '2' );</code></pre>","options":["<code>&quot;12&quot;</code>","<code>3</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( '6' / '2' );</code></pre>","options":["<code>3</code>","<code>&quot;3&quot;</code>","<code>NaN</code>","<code>&quot;62&quot;</code>"]},{"q":"Uch parametrli yagona operator?","options":["<code>? :</code>","<code>&amp;&amp;</code>","<code>??</code>","<code>||</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( null || 0 || &quot;salom&quot; );</code></pre>","options":["<code>salom</code>","<code>null</code>","<code>0</code>","<code>true</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1 &amp;&amp; 0 &amp;&amp; 2 );</code></pre>","options":["<code>0</code>","<code>2</code>","<code>1</code>","<code>false</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 0 ?? 5 );</code></pre>","options":["<code>0</code>","<code>5</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 0 == '' );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>0</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( null == undefined );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( &quot;Banan&quot; &gt; &quot;Apelsin&quot; );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"=== qachon true?","options":["Turi ham, qiymati ham bir xil bo‘lsa","Qiymati bir xil bo‘lsa (turdan qat’iy nazar)","Ikkalasi ham truthy bo‘lsa","Hech qachon"]},{"q":"Qaysi sikl kamida bir marta bajariladi?","options":["<code>do..while</code>","<code>while</code>","<code>for</code>","<code>Hech qaysi</code>"]},{"q":"for (let i…) dagi i sikldan keyin mavjudmi?","options":["Yo‘q","Ha","Faqat strict rejimda","Faqat break bo‘lsa"]},{"q":"Ichma-ich sikllardan birdaniga chiqish?","options":["Belgi bilan break: break outer","Ikki marta break","continue","return"]},{"q":"switch qanday tenglik ishlatadi?","options":["<code>===</code>","<code>==</code>","<code>=</code>","<code>&gt;=</code>"]},{"q":"Function Declaration’ning o‘ziga xosligi?","options":["E’lonidan oldin chaqirish mumkin","Faqat bir marta chaqiriladi","Nomi bo‘lmaydi","Faqat callback"]},{"q":"Strelkali funksiya figurali qavs bilan yozilsa nima kerak?","options":["return","function","Hech narsa","break"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let double = n =&gt; n * 2;\nalert( double(4) );</code></pre>","options":["<code>8</code>","<code>4</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"return bo‘lmagan funksiya nima qaytaradi?","options":["<code>undefined</code>","<code>null</code>","<code>0</code>","<code>Hech narsa — xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function sum(a = 1, b = 2) { return a + b; }\nalert( sum(5) );</code></pre>","options":["<code>7</code>","<code>3</code>","<code>5</code>","<code>NaN</code>"]}]}
+{
+ "id": "40.1",
+ "topic": 40,
+ "title": "JavaScript xususiyatlari (takrorlash)",
+ "html": "<h2>Kod tuzilishi va qat'iy rejim</h2>\n<p>Instruksiyalar <code>;</code> bilan ajratiladi; qator ko'chishi ham ajratgich (ASI), lekin <b>har doim emas</b> — masalan keyingi qator <code>[</code> bilan boshlansa. Shuning uchun <code>;</code> qo'yib turing. Barcha skriptlarni <b><code>\"use strict\"</code></b> bilan boshlang — zamonaviy xatti-harakat uchun (klass/modullar uni avtomatik yoqadi).</p>\n<pre><span class=\"s\">\"use strict\"</span>;\n<span class=\"k\">let</span> ok = 1;\nnotDeclared = 5;   <span class=\"c\">// ReferenceError - e'lon qilinmagan</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">❌ ReferenceError: notDeclared is not defined</pre></details>\n<h2>O'zgaruvchilar va 8 ta tur</h2>\n<p>E'lon: <code>let</code>, <code>const</code> (o'zgarmas), <code>var</code> (eskirgan). O'zgaruvchilar <b>dinamik</b> — istalgan qiymat saqlaydি. <b>8 tur</b>: <code>number</code>, <code>bigint</code>, <code>string</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>object</code>, <code>symbol</code>. <code>typeof</code> turni qaytaradি, ikki istisno bilan: <code>typeof null == \"object\"</code> (xato), <code>typeof function(){} == \"function\"</code>.</p>\n<pre><span class=\"k\">let</span> x = 5;\nx = <span class=\"s\">\"Vasya\"</span>;   <span class=\"c\">// dinamik tiplash - xato emas</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> x, <span class=\"k\">typeof</span> 10n, <span class=\"k\">typeof</span> <span class=\"k\">true</span>);\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">null</span>);           <span class=\"c\">// \"object\" - tildagi xato</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">function</span>(){});   <span class=\"c\">// \"function\"</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">string bigint boolean\nobject\nfunction</pre></details>\n<h2>Operatorlar va taqqoslash</h2>\n<p>Arifmetika: <code>* + - / % <b></code>; binar <code>+</code> satrni </b>birlashtiradi<b>. Mantiqiy <code>&amp;&amp;</code>/<code>||</code> — </b>qisqartirilgan hisoblash<b> (to'xtagan qiymatni qaytaradি), <code>??</code> — birinchi aniqlangan. Taqqoslashda <code>==</code> turlarni songa aylantiradi (<code>0 == false</code> → true); </b><code>===</code>** aylantirmaydi; <code>null</code>/<code>undefined</code> faqat bir-biriga <code>==</code> teng.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">'1'</span> + 2, 7 % 3, 2 ** 10);   <span class=\"c\">// 12 1 1024</span>\n<span class=\"t\">console</span>.log(0 || <span class=\"s\">\"std\"</span>, 1 &amp;&amp; <span class=\"s\">\"ikki\"</span>, 0 ?? <span class=\"s\">\"std\"</span>); <span class=\"c\">// std ikki 0</span>\n<span class=\"t\">console</span>.log(0 == <span class=\"k\">false</span>, 0 === <span class=\"k\">false</span>);   <span class=\"c\">// true false</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">null</span> == <span class=\"k\">undefined</span>, <span class=\"k\">null</span> == 0); <span class=\"c\">// true false</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12 1 1024\nstd ikki 0\ntrue false\ntrue false</pre></details>\n<h2>Sikllar va switch</h2>\n<p>Uch sikl: <b><code>while</code></b> (shart oldin), <b><code>do..while</code></b> (keyin), <b><code>for(;;)</code></b>. <code>break</code> — sikldan, <code>continue</code> — keyingi iteratsiyaga. <b><code>switch</code></b> ko'p <code>if</code> ni almashtirادi, <b>qat'iy (<code>===</code>)</b> solishtiradი.</p>\n<pre><span class=\"k\">for</span> (<span class=\"k\">let</span> k = 0; k &lt; 5; k++) {\n  <span class=\"k\">if</span> (k == 1) <span class=\"k\">continue</span>;   <span class=\"c\">// 1 ni o'tkazadi</span>\n  <span class=\"k\">if</span> (k == 3) <span class=\"k\">break</span>;      <span class=\"c\">// 3 da to'xtaydi</span>\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"for\"</span>, k);  <span class=\"c\">// 0, 2</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">for 0\nfor 2</pre></details>\n<h2>Funksiyalar</h2>\n<p>Uch usul: <b>Function Declaration</b> (<code>function f(){}</code>, e'londan oldin ham ko'rinadi), <b>Function Expression</b> (<code>let f = function(){}</code>), <b>strelkali</b> (<code>(a,b) =&gt; a+b</code>; <code>{}</code> bilan <code>return</code> kerak). Lokal o'zgaruvchilar faqat funksiya ichida; standart parametr <code>=</code> bilan; <code>return</code> yo'q bo'lsa — <code>undefined</code>.</p>\n<pre><span class=\"k\">function</span> sum(a, b) { <span class=\"k\">return</span> a + b; }\n<span class=\"k\">let</span> sum2 = (a, b) =&gt; a + b;\n<span class=\"k\">function</span> greet(name = <span class=\"s\">\"Mehmon\"</span>) { <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + name; }\n\n<span class=\"t\">console</span>.log(sum(1, 2), sum2(1, 2));\n<span class=\"t\">console</span>.log(greet(), greet(<span class=\"s\">\"Ali\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3 3\nSalom, Mehmon Salom, Ali</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Bu — <b>Fundamental</b> darajaning yakuni. Keyin kod sifati (debug, uslub, izohlar, testlash) va so'ng <b>Amaliy daraja</b> — obyektlardan boshlab — JavaScript'ning chuqurroq imkoniyatlari.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>;</code> va <code>\"use strict\"</code> — kodni ishonchli va zamonaviy qiladި.</li><li>8 tur; <code>typeof null == \"object\"</code> — tildagi xato.</li><li><code>&amp;&amp;</code>/<code>||</code> qisqartirilgan hisoblash; <code>??</code> — aniqlangan; <code>===</code> turni aylantirmaydi.</li><li><code>while</code>/<code>do..while</code>/<code>for</code>; <code>break</code>/<code>continue</code>; <code>switch</code> — qat'iy <code>===</code>.</li><li>Funksiya: Declaration / Expression / strelkali; <code>return</code>siz — <code>undefined</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "JavaScript'da nechta asosiy ma'lumot turi bor?"
+  },
+  {
+   "q": "<code>===</code> turni aylantirادimi? (ha/yo'q)"
+  },
+  {
+   "q": "<code>continue</code> nima qiladি? (qisqa)"
+  },
+  {
+   "q": "<code>return</code>siz funksiya nima qaytaradি?"
+  },
+  {
+   "q": "Fundamental'dan keyingi daraja nomi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ASI (avtomatik <code>;</code>) har doim ishlaydimi?",
+   "options": [
+    "Yo'q — masalan [ bilan boshlansa",
+    "Hech qachon",
+    "Ha",
+    "Faqat strictda"
+   ]
+  },
+  {
+   "q": "<code>typeof null</code> natijasi?",
+   "options": [
+    "null",
+    "object",
+    "object null",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>0 == false</code> natijasi?",
+   "options": [
+    "true",
+    "false",
+    "Xato",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>0 === false</code> natijasi?",
+   "options": [
+    "false",
+    "NaN",
+    "Xato",
+    "true"
+   ]
+  },
+  {
+   "q": "<code>null == undefined</code>?",
+   "options": [
+    "Xato",
+    "true",
+    "NaN",
+    "false"
+   ]
+  },
+  {
+   "q": "Qaysi sikl shartni keyin tekshiradி?",
+   "options": [
+    "do..while",
+    "while",
+    "switch",
+    "for"
+   ]
+  },
+  {
+   "q": "<code>switch</code> qanday tenglık ishlatadი?",
+   "options": [
+    "Yo'q",
+    "Qat'iy ===",
+    "Oddiy ==",
+    "Taxminiy"
+   ]
+  },
+  {
+   "q": "Strelkali funksiyada <code>{}</code> bo'lsa?",
+   "options": [
+    "Avtomatık qaytadი",
+    "Xato",
+    "undefined doim",
+    "return kerak"
+   ]
+  }
+ ]
+}
