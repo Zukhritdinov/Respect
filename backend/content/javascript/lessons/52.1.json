@@ -1,1 +1,98 @@
-{"id":"52.1","topic":52,"title":"Funksiya obyekti, NFE","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"JavaScript’da funksiya qaysi turga mansub?","options":["Obyekt (typeof esa &quot;function&quot; qaytaradi)","Primitiv","Satr","Alohida tur — hech narsaga o‘xshamaydi"]},{"q":"Funksiyaga xususiyat qo‘shish mumkinmi?","options":["Ha — u obyekt","Yo‘q","Faqat strict rejimda","Faqat strelkalarga"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function sayHi() {}\nalert(sayHi.name);</code></pre>","options":["<code>sayHi</code>","<code>function</code>","<code>undefined</code>","<code>&quot;&quot;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sayHi = function() {};\nalert(sayHi.name);</code></pre>","options":["<code>sayHi</code>","<code>&quot;&quot;</code>","<code>anonymous</code>","<code>undefined</code>"]},{"q":"«Kontekstli nom» nima?","options":["Funksiyaning o‘z nomi bo‘lmasa, JavaScript nomni kontekstdan (tayinlashdan) aniqlaydi","Funksiya chaqirilgan joy nomi","Global nom","Xato turi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(g = function() {}) { alert(g.name); }\nf();</code></pre>","options":["<code>g</code>","<code>&quot;&quot;</code>","<code>f</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let user = { sayBye: function() {} };\nalert(user.sayBye.name);</code></pre>","options":["<code>sayBye</code>","<code>user</code>","<code>&quot;&quot;</code>","<code>function</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [function() {}];\nalert(arr[0].name === &quot;&quot;);</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"length xususiyati nimani saqlaydi?","options":["E’londagi parametrlar sonini","Chaqiruvdagi argumentlar sonini","Kod qatorlari sonini","Funksiya nomi uzunligini"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(a, b) {}\nalert(f.length);</code></pre>","options":["<code>2</code>","<code>0</code>","<code>1</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function many(a, b, ...more) {}\nalert(many.length);</code></pre>","options":["<code>2</code>","<code>3</code>","<code>1</code>","<code>Infinity</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = () =&gt; {};\nalert(f.length);</code></pre>","options":["<code>0</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"ask(question, ...handlers) da handler.length nima uchun tekshiriladi?","options":["Ishlov beruvchini qanday chaqirishni tanlash uchun (argumentli yoki argumentsiz)","Xatoni topish uchun","Tezlik uchun","Nomni bilish uchun"]},{"q":"Ad-hoc polimorfizm nima?","options":["Argumentlarni turiga (yoki length kabi xususiyatlariga) qarab turlicha qayta ishlash","Merosxo‘rlik","Rekursiya","Sikl"]},{"q":"sayHi.counter = 0 funksiya ichida counter o‘zgaruvchisini e’lon qiladimi?","options":["Yo‘q — xususiyat va o‘zgaruvchi alohida narsalar","Ha","Faqat let bilan","Faqat strict rejimda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() { f.n++; }\nf.n = 0;\nf(); f(); f();\nalert(f.n);</code></pre>","options":["<code>3</code>","<code>0</code>","<code>undefined</code>","<code>NaN</code>"]},{"q":"count ni yopilishda va funksiya xususiyatida saqlash farqi?","options":["Xususiyat tashqaridan o‘qilishi va o‘zgartirilishi mumkin, yopilishdagi o‘zgaruvchi — yo‘q","Farqi yo‘q","Xususiyat tezroq","Yopilish xato"]},{"q":"Named Function Expression (NFE) nima?","options":["Nomi bor Function Expression","Nomi bor Function Declaration","Strelkali funksiya","Global funksiya"]},{"q":"let sayHi = function func() {} — bu Function Declaration’mi?","options":["Yo‘q — hamon Function Expression (tayinlash qismi)","Ha","Ikkalasi ham","Xato"]},{"q":"NFE ichki nomining birinchi xususiyati?","options":["Funksiya o‘ziga murojaat qila oladi","U global bo‘ladi","U tezroq ishlaydi","U name ni o‘chiradi"]},{"q":"NFE ichki nomining ikkinchi xususiyati?","options":["Funksiyadan tashqarida mavjud emas","Hamma joyda mavjud","window da saqlanadi","Faqat modulda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = function g() {};\nalert(typeof g);</code></pre>","options":["<code>undefined</code>","<code>function</code>","<code>object</code>","<code>Xato</code>"]},{"q":"Nega ichkarida sayHi(...) o‘rniga func(...) ishonchliroq?","options":["sayHi tashqi o‘zgaruvchi — u qayta tayinlanishi mumkin; func doim shu funksiya","func qisqaroq","sayHi sekin","Farqi yo‘q"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sayHi = function(who) {\n  if (!who) return sayHi(&quot;Guest&quot;);\n  return who;\n};\nlet w = sayHi;\nsayHi = null;\nalert(w());</code></pre>","options":["<code>TypeError</code>","<code>Guest</code>","<code>undefined</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sayHi = function func(who) {\n  if (!who) return func(&quot;Guest&quot;);\n  return who;\n};\nlet w = sayHi;\nsayHi = null;\nalert(w());</code></pre>","options":["<code>Guest</code>","<code>TypeError</code>","<code>undefined</code>","<code>null</code>"]},{"q":"Function Declaration’ga qo‘shimcha «ichki» nom berish mumkinmi?","options":["Yo‘q — sintaksis buni ko‘zda tutmaydi; NFE ga qayta yozish kerak","Ha","Faqat strict rejimda","Faqat sinflarda"]},{"q":"jQuery va lodash funksiya xususiyatlaridan qanday foydalanadi?","options":["Bitta asosiy funksiya ($, _) va unga qo‘shilgan ko‘plab yordamchi funksiyalar","Hech qanday","Faqat name dan","Global o‘zgaruvchilar orqali"]},{"q":"Kutubxonalar nega bitta global funksiya beradi?","options":["Global nomlar maydonini kamroq ifloslantirish, to‘qnashuvlarni kamaytirish uchun","Tezlik uchun","Majburiy","Xotira uchun"]},{"q":"sum(1)(2)(3) == 6 ishlashi uchun sum nima qaytarishi kerak?","options":["Funksiya — va u primitivga aylanganda joriy yig‘indini bersin (toString/valueOf)","Son","Massiv","undefined"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(a, b = 1, c) {}\nalert(f.length);</code></pre>","options":["<code>1</code>","<code>3</code>","<code>2</code>","<code>0</code>"]}]}
+{
+ "id": "52.1",
+ "topic": 52,
+ "title": "Funksiya obyekti, NFE",
+ "html": "<h2>Funksiya — obyekt. «name» va «length»</h2>\n<p>JavaScript'da funksiyalar — <b>obyektlar</b> («harakat qila oladıgan obyekt»). Ularga xususiyat qo'shısh, havola orqalı uzatısh mumkin. <b><code>name</code></b> — funksiya nomı: nomsiz yaratıb darhol tayinlansa ham JS uni <b>kontekstdan</b> aniqlaydı («kontekstli nom»). <b><code>length</code></b> — e'londagi parametrlar sonı (<b>qoldıq parametrlar <code>...</code> hisoblanmaydi</b>).</p>\n<pre><span class=\"k\">function</span> sayHi() {}\n<span class=\"t\">console</span>.log(sayHi.name);        <span class=\"c\">// sayHi</span>\n<span class=\"k\">let</span> f = <span class=\"k\">function</span>() {};\n<span class=\"t\">console</span>.log(f.name);            <span class=\"c\">// f (kontekstdan)</span>\n<span class=\"k\">let</span> obj = { greet() {} };\n<span class=\"t\">console</span>.log(obj.greet.name);    <span class=\"c\">// greet</span>\n\n<span class=\"k\">function</span> f1(a) {}\n<span class=\"k\">function</span> many(a, b, ...more) {}\n<span class=\"t\">console</span>.log(f1.length, many.length);   <span class=\"c\">// 1 2 (...more hisoblanmaydi)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">sayHi\nf\ngreet\n1 2</pre></details>\n<h2>Foydalanuvchı xususiyatları</h2>\n<p>Funksiyaga <b>o'z xususiyatlarimizni</b> qo'shısh mumkin — masalan chaqiruvlar sonını sanaydıgan <code>counter</code>. <b>Muhim</b>: funksiya xususiyatı (<code>sayHi.counter</code>) va funksiya ichidagi lokal o'zgaruvchı (<code>let counter</code>) — <b>ikki mustaqıl narsa</b>, parallel dunyolar. Xususiyat funksiya bajarilishiga ta'sir qilmaydi.</p>\n<pre><span class=\"k\">function</span> sayHi() {\n  sayHi.counter++;   <span class=\"c\">// o'z xususiyatini oshiradi</span>\n}\nsayHi.counter = 0;\nsayHi();\nsayHi();\n<span class=\"t\">console</span>.log(sayHi.counter + <span class=\"s\">\" marta chaqirildi\"</span>);   <span class=\"c\">// 2</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2 marta chaqirildi</pre></details>\n<h2>Yopilish o'rniga xususiyat</h2>\n<p>Ba'zan funksiya xususiyatları <b>yopilish o'rniga</b> ishlatiladi. Hisoblagichni <code>count</code> lug'aviy muhitda emas, to'g'ridan-to'g'rı funksiyada saqlash mumkin. <b>Farqı</b>: yopilishda <code>count</code> ga faqat ichki funksiyalar kira oladı; xususiyat bo'lsa, uni <b>tashqaridan ham</b> o'qısh/o'zgartirısh mumkin (<code>counter.count = 10</code>). Tanlov maqsadga bog'lıq.</p>\n<pre><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">function</span> counter() { <span class=\"k\">return</span> counter.count++; }\n  counter.count = 0;\n  <span class=\"k\">return</span> counter;\n}\n<span class=\"k\">let</span> counter = makeCounter();\n<span class=\"t\">console</span>.log(counter());   <span class=\"c\">// 0</span>\n<span class=\"t\">console</span>.log(counter());   <span class=\"c\">// 1</span>\ncounter.count = 10;       <span class=\"c\">// tashqaridan o'zgartirish mumkin!</span>\n<span class=\"t\">console</span>.log(counter());   <span class=\"c\">// 10</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\n1\n10</pre></details>\n<h2>Named Function Expression (NFE)</h2>\n<p><b>NFE</b> — <b>nomı bor</b> Function Expression: <code>let sayHi = function func(who) {...}</code>. Qo'shimcha <code>func</code> nomı: (1) funksiyaga <b>o'ziga murojaat</b> qilish imkonını beradı, (2) funksiyadan <b>tashqarida mavjud emas</b>. Bu funksiya hamon Function Expression (nom uni Declaration qilmaydi).</p>\n<pre><span class=\"k\">let</span> sayHi = <span class=\"k\">function</span> func(who) {\n  <span class=\"k\">if</span> (who) <span class=\"k\">return</span> <span class=\"s\">\"Hello, \"</span> + who;\n  <span class=\"k\">else</span> <span class=\"k\">return</span> func(<span class=\"s\">\"Guest\"</span>);   <span class=\"c\">// func - o'ziga murojaat</span>\n};\n<span class=\"t\">console</span>.log(sayHi());        <span class=\"c\">// Hello, Guest</span>\n<span class=\"t\">console</span>.log(sayHi(<span class=\"s\">\"Ali\"</span>));   <span class=\"c\">// Hello, Ali</span>\n<span class=\"k\">try</span> { func(); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }  <span class=\"c\">// ReferenceError - tashqarida yo'q</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Hello, Guest\nHello, Ali\nReferenceError</pre></details>\n<h2>Nega <code>func</code>, <code>sayHi</code> emas?</h2>\n<p>Ichkı chaqiruvda <code>sayHi</code> ishlatsa, muammo bo'ladi: <code>sayHi</code> <b>tashqı</b> lug'aviy muhitdan olinadi va uning qiymatı <b>o'zgarsa</b> (<code>sayHi = null</code>), kod <b>xato</b> beradı. NFE'dagi ichki <code>func</code> nomı esa spetsifikatsiya bo'yicha <b>doim joriy funksiyaga</b> havola qiladı — shuning uchun ishonchli.</p>\n<pre><span class=\"k\">let</span> sayHi = <span class=\"k\">function</span> func(who) {\n  <span class=\"k\">return</span> who ? <span class=\"s\">\"Hello, \"</span> + who : func(<span class=\"s\">\"Guest\"</span>);\n};\n<span class=\"k\">let</span> welcome = sayHi;\nsayHi = <span class=\"k\">null</span>;               <span class=\"c\">// asl o'zgaruvchi o'zgardi</span>\n<span class=\"t\">console</span>.log(welcome());     <span class=\"c\">// Hello, Guest - ichki func ishlaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Hello, Guest</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> «Ichki nom» hiylası faqat <b>Function Expression</b> uchun ishlaydı, <b>Function Declaration</b> uchun emas. Ishonchli ichki nom kerak bo'lsa, Declaration'ni NFE'ga qayta yozing.</div>\n<h2>Kutubxonalar uslubı: funksiya + xususiyatlar</h2>\n<p>Ko'p kutubxonalar «asosiy» funksiya yaratıb, unga «yordamchı» funksiyalarni xususiyat sifatida qo'shadı (jQuery <code>$</code>, lodash <code>_</code> → <code>_.clone</code>, <code>_.keyBy</code>). Shunda bitta kutubxonadan faqat <b>bitta global nom</b> bo'ladı — nomlar to'qnashuvı ehtimolı kamayadı.</p>\n<pre><span class=\"k\">function</span> $(text) { <span class=\"k\">return</span> <span class=\"s\">\"&lt;\"</span> + text + <span class=\"s\">\"&gt;\"</span>; }\n$.version = <span class=\"s\">\"1.0\"</span>;\n$.upper = (text) =&gt; text.toUpperCase();\n$.repeat = (text, n) =&gt; text.repeat(n);\n\n<span class=\"t\">console</span>.log($(<span class=\"s\">\"salom\"</span>));        <span class=\"c\">// &lt;salom&gt;</span>\n<span class=\"t\">console</span>.log($.upper(<span class=\"s\">\"salom\"</span>));  <span class=\"c\">// SALOM</span>\n<span class=\"t\">console</span>.log($.repeat(<span class=\"s\">\"ha\"</span>, 3)); <span class=\"c\">// hahaha</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">&lt;salom&gt;\nSALOM\nhahaha</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Funksiyalar — <b>obyektlar</b>; xususiyat qo'shısh/uzatısh mumkin.</li><li><b><code>name</code></b> — funksiya nomı (kontekstdan ham aniqlanadı); <b><code>length</code></b> — parametrlar sonı (<code>...</code> emas).</li><li>Funksiyaga <b>o'z xususiyatları</b> qo'shiladi — lokal o'zgaruvchilardan mustaqıl.</li><li><b>NFE</b> — nomı bor Function Expression; ichki nom <b>o'ziga ishonchli</b> murojaat (tashqarida yo'q).</li><li>Kutubxonalar: bitta funksiya + xususiyatlar → kamroq global nom.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Funksiyaning nomını qaysı xususiyat saqlaydı?"
+  },
+  {
+   "q": "E'londagi parametrlar sonını qaysı xususiyat?"
+  },
+  {
+   "q": "<code>function f(a, ...rest)</code> da <code>f.length</code>?"
+  },
+  {
+   "q": "Nomı bor Function Expression qisqartmasi?"
+  },
+  {
+   "q": "NFE ichki nomı funksiyadan tashqarida mavjudmı? (ha/yo'q)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "JavaScript'da funksiya qanday tur?",
+   "options": [
+    "Son",
+    "Obyekt",
+    "String",
+    "Primitiv"
+   ]
+  },
+  {
+   "q": "<code>let f = function() {}</code> da <code>f.name</code>?",
+   "options": [
+    "bo'sh",
+    "f (kontekstdan)",
+    "function",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>function g(a, b, ...c) {}</code> da <code>g.length</code>?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "0"
+   ]
+  },
+  {
+   "q": "Funksiya xususiyatı va lokal o'zgaruvchı?",
+   "options": [
+    "Bitta",
+    "Bir xil",
+    "O'zaro ta'sir qiladı",
+    "Ikki mustaqıl narsa"
+   ]
+  },
+  {
+   "q": "NFE ichki nomı nimaga havola qiladı?",
+   "options": [
+    "Doim joriy funksiyaga",
+    "Global",
+    "Tashqı o'zgaruvchiga",
+    "null"
+   ]
+  },
+  {
+   "q": "NFE ichki nomı qayerda mavjud?",
+   "options": [
+    "Faqat funksiya ichida",
+    "Hamma joyda",
+    "Global",
+    "Tashqarida ham"
+   ]
+  },
+  {
+   "q": "«Ichki nom» qaysı uchun ishlaydı?",
+   "options": [
+    "Ikkalası",
+    "Function Expression",
+    "Hech qaysı",
+    "Function Declaration"
+   ]
+  },
+  {
+   "q": "Kutubxonalar bitta funksiyaga xususiyat qo'shıb nimaga erishadı?",
+   "options": [
+    "Qisqalik",
+    "Xato kam",
+    "Tezlik",
+    "Kamroq global nom"
+   ]
+  }
+ ]
+}

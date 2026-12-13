@@ -1,1 +1,98 @@
-{"id":"53.1","topic":53,"title":"«new Function» sintaksisi","html":"","hasInit":false,"interactive":true,"sections":5,"exercises":[],"quiz":[{"q":"new Function sintaksisi?","options":["<code>new Function([arg1, …, argN], functionBody)</code>","<code>new Function(functionBody, args)</code>","<code>Function.new(body)</code>","<code>function new(args) {}</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let sum = new Function('a', 'b', 'return a + b');\nalert( sum(1, 2) );</code></pre>","options":["<code>3</code>","<code>12</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Argumentsiz new Function uchun nima beriladi?","options":["Faqat tana satri","Bo‘sh massiv va tana","null va tana","Hech narsa"]},{"q":"new Function ning asosiy farqi?","options":["Funksiya ish vaqtida satrdan yaratiladi","Tezroq ishlaydi","Nomi bo‘lmaydi","Faqat strict rejimda"]},{"q":"new Function qachon ishlatiladi?","options":["Juda o‘ziga xos holatlarda — masalan, serverdan kelgan koddan funksiya yasashda","Har doim","Hech qachon","Faqat sikllarda"]},{"q":"new Function bilan yaratilgan funksiya name i?","options":["<code>&quot;anonymous&quot;</code>","<code>&quot;&quot;</code>","<code>&quot;new&quot;</code>","<code>undefined</code>"]},{"q":"new Function bilan yaratilgan funksiyaning [[Environment]] i?","options":["Global lug‘aviy muhit","Yaratilgan joydagi muhit","null","Chaqirilgan joy"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  let x = 5;\n  return new Function('return x');\n}\nf()();</code></pre>","options":["<code>ReferenceError</code>","<code>5</code>","<code>undefined</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  let x = 5;\n  return function() { return x; };\n}\nalert( f()() );</code></pre>","options":["<code>5</code>","<code>ReferenceError</code>","<code>undefined</code>","<code>null</code>"]},{"q":"new Function global o‘zgaruvchilarni ko‘radimi?","options":["Ha","Yo‘q","Faqat var larni","Faqat const larni"]},{"q":"Minifikator nima qiladi?","options":["Kodni siqadi: izohlar va bo‘shliqlarni o‘chiradi, lokal o‘zgaruvchilarni qisqartiradi","Kodni tarjima qiladi","Xatolarni tuzatadi","Testlarni ishga tushiradi"]},{"q":"Minifikator satr ichidagi o‘zgaruvchi nomini o‘zgartiradimi?","options":["Yo‘q","Ha","Faqat new Function da","Faqat global nomlarni"]},{"q":"Nega lokal nomlarni qisqartirish odatda xavfsiz?","options":["O‘zgaruvchi lokal — tashqaridan hech kim unga kirmaydi, ichkarida esa hamma eslatmalar almashtiriladi","Brauzer qaytaradi","Xavfsiz emas","Faqat global nomlar"]},{"q":"new Function tashqi o‘zgaruvchilarni ko‘rganda nima muammo bo‘lardi?","options":["Minifikatsiyadan keyin satrdagi nomlar mavjud bo‘lmay qolardi","Hech qanday","Kod tezlashardi","Xotira tejalardi"]},{"q":"new Function ga qiymatni qanday uzatish kerak?","options":["Argument sifatida","Global o‘zgaruvchi orqali","Satrga ulab","Uzatib bo‘lmaydi"]},{"q":"Qaysi e’lon to‘g‘ri?","options":["<code>new Function('a,b', 'return a + b')</code>","<code>new Function(a, b, 'return a + b')</code>","<code>new Function('return a + b', 'a', 'b')</code>","<code>Function('a b' =&gt; a + b)</code>"]},{"q":"new Function('a , b', 'return a * b').length?","options":["<code>2</code>","<code>1</code>","<code>0</code>","<code>3</code>"]},{"q":"Satrdagi sintaksis xatosi qachon aniqlanadi?","options":["new Function chaqirilganda — ish vaqtida","Skript yuklanganda","Hech qachon","Funksiya chaqirilganda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = new Function('return 2 *');</code></pre>","options":["<code>SyntaxError</code>","<code>undefined</code>","<code>0</code>","<code>NaN</code>"]},{"q":"new Function('a', 'b', 'return a + b')(&quot;1&quot;, 2) natijasi?","options":["<code>&quot;12&quot;</code>","<code>3</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let n = 'x';\nlet body = 'return ' + n + ' * 2';\nlet f = new Function(n, body);\nalert( f(21) );</code></pre>","options":["<code>42</code>","<code>x * 2</code>","<code>NaN</code>","<code>Xato</code>"]},{"q":"Oddiy funksiyalar «yopilish». new Function-chi?","options":["Istisno — tashqi lokal muhitni eslamaydi","Ham yopilish","Ikki marta yopilish","Faqat strict rejimda"]},{"q":"Function Declaration va new Function farqi (yozish vaqti bo‘yicha)?","options":["Birinchisi skriptda yoziladi, ikkinchisi ish vaqtida satrdan yaratiladi","Farqi yo‘q","Ikkalasi ham satrdan","Ikkalasi ham faqat skriptda"]},{"q":"new Function xavfsizlik nuqtai nazaridan?","options":["Ishonchsiz satrdan funksiya yasash xavfli — u istalgan kodni bajaradi","Doim xavfsiz","Brauzer tekshiradi","Faqat global"]},{"q":"new Function ichidan this qanday?","options":["Oddiy funksiya kabi — chaqiruvga bog‘liq","Doim global","Doim undefined","Xato"]},{"q":"new Function bilan rekursiya mumkinmi?","options":["Ha, agar funksiya global o‘zgaruvchida yoki argument orqali o‘ziga havola olsa","Yo‘q umuman","Faqat NFE bilan","Faqat strict rejimda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = new Function('...nums', 'return nums.length');\nalert( f(1, 2, 3) );</code></pre>","options":["<code>3</code>","<code>1</code>","<code>0</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = new Function('a = 10', 'return a');\nalert( f() );</code></pre>","options":["<code>10</code>","<code>undefined</code>","<code>Xato</code>","<code>a = 10</code>"]},{"q":"typeof new Function('return 1')?","options":["<code>&quot;function&quot;</code>","<code>&quot;object&quot;</code>","<code>&quot;string&quot;</code>","<code>&quot;anonymous&quot;</code>"]},{"q":"Tavsiya: new Function o‘rniga qachon oddiy funksiya?","options":["Kod oldindan ma’lum bo‘lganda (deyarli har doim)","Hech qachon","Faqat sikllarda","Faqat serverda"]}]}
+{
+ "id": "53.1",
+ "topic": 53,
+ "title": "«new Function» sintaksisi",
+ "html": "<h2>Sintaksis</h2>\n<p>Funksiya yaratishning yana bir varianti — <b><code>new Function</code></b> (kam ishlatiladi, lekin ba'zan yagona yechim): <code>let func = new Function([arg1, ..., argN], functionBody)</code>. Funksiya berilgan argumentlar va <b>satr</b> ko'rinishidagi tana bilan yaratiladi. Argumentsiz bo'lsa faqat tana yetadi.</p>\n<pre><span class=\"k\">let</span> sum = <span class=\"k\">new</span> Function(<span class=\"s\">'a'</span>, <span class=\"s\">'b'</span>, <span class=\"s\">'return a + b'</span>);\n<span class=\"t\">console</span>.log(sum(1, 2));   <span class=\"c\">// 3</span>\n\n<span class=\"k\">let</span> sayHi = <span class=\"k\">new</span> Function(<span class=\"s\">'return \"Hello\"'</span>);\n<span class=\"t\">console</span>.log(sayHi());     <span class=\"c\">// Hello</span>\n<span class=\"t\">console</span>.log(sum.name);    <span class=\"c\">// anonymous</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\nHello\nanonymous</pre></details>\n<h2>Satrdan — ish vaqtida</h2>\n<p>Asosiy farqı: funksiya <b>ish vaqtida</b> berilgan satrdan to'liq «uchib turib» yaratiladi. Oldingı usullar funksiya e'lonini skriptda yozishni talab qiladi; <code>new Function</code> esa <b>istalgan satrni</b> funksiyaga aylantiradi — masalan serverdan olingan kodni. (Satrdagi sintaksis xatosı <code>new Function</code> chaqirilganda aniqlanadi.)</p>\n<pre><span class=\"k\">let</span> str = <span class=\"s\">\"let result = 1;\"</span> +\n          <span class=\"s\">\"for (let i = 1; i &lt;= n; i++) result *= i;\"</span> +\n          <span class=\"s\">\"return result;\"</span>;\n<span class=\"k\">let</span> factorial = <span class=\"k\">new</span> Function(<span class=\"s\">'n'</span>, str);   <span class=\"c\">// satrdan funksiya!</span>\n<span class=\"t\">console</span>.log(factorial(5));   <span class=\"c\">// 120</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">120</pre></details>\n<h2>Yopilish: [[Environment]] global</h2>\n<p>Odatda funksiya o'zi yaratilgan lug'aviy muhitni <code>[[Environment]]</code> da eslab qoladı. Lekin <b><code>new Function</code></b> bilan yaratilganda <code>[[Environment]]</code> <b>doim global muhitga</b> ishora qiladı — shuning uchun u tashqı <b>lokal</b> o'zgaruvchilardan foydalana <b>olmaydi</b>, faqat global'larga kira oladı.</p>\n<pre><span class=\"k\">function</span> getFunc() {\n  <span class=\"k\">let</span> value = <span class=\"s\">\"test\"</span>;\n  <span class=\"k\">let</span> func = <span class=\"k\">new</span> Function(<span class=\"s\">'return typeof value'</span>);  <span class=\"c\">// global muhit!</span>\n  <span class=\"k\">return</span> func;\n}\n<span class=\"t\">console</span>.log(getFunc()());   <span class=\"c\">// undefined - lokal value ko'rinmaydi</span>\n\n<span class=\"k\">function</span> getFunc2() {\n  <span class=\"k\">let</span> value = <span class=\"s\">\"test\"</span>;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() { <span class=\"k\">return</span> value; };  <span class=\"c\">// oddiy - lug'aviy muhit</span>\n}\n<span class=\"t\">console</span>.log(getFunc2()());  <span class=\"c\">// test</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\ntest</pre></details>\n<h2>Nega bu foydali? Minifikatorlar</h2>\n<p>Agar <code>new Function</code> tashqı o'zgaruvchilarga kira olganda, <b>minifikatorlar</b> bilan muammo bo'lardı: minifikator lokal o'zgaruvchilarnı qisqartiradı (<code>userName</code> → <code>a</code>), lekin <b>satr ichidagi</b> nomni o'zgartirmaydi — kod buzilardı. <code>new Function</code> global'ga bog'langani uchun bu xavfsiz. Kerakli narsani <b>argument</b> orqalı uzating.</p>\n<pre><span class=\"k\">function</span> greet(userName) {\n  <span class=\"k\">let</span> f = <span class=\"k\">new</span> Function(<span class=\"s\">'name'</span>, <span class=\"s\">'return \"Salom, \" + name'</span>);\n  <span class=\"k\">return</span> f(userName);   <span class=\"c\">// argument orqali uzatamiz</span>\n}\n<span class=\"t\">console</span>.log(greet(<span class=\"s\">\"Ali\"</span>));   <span class=\"c\">// Salom, Ali</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Tarixiy sabablarga ko'ra argumentlarni bitta satrda ham berish mumkin: <code>new Function('a,b', '...')</code> yoki <code>new Function('a , b', '...')</code> — uchalası ham <code>new Function('a','b','...')</code> ga teng.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>new Function([args], body)</code> — funksiyani <b>ish vaqtida satrdan</b> yaratadı.</li><li>Argumentlar alohida yoki bitta satrda vergul bilan beriladi; tana — satr.</li><li><code>new Function</code> funksiyasining <code>[[Environment]]</code> i <b>doim global</b> muhitga ishora qiladı.</li><li>Shuning uchun u lokal tashqı o'zgaruvchilardan foydalana <b>olmaydi</b> — <b>minifikatorlar</b> bilan xavfsiz.</li><li>Kerakli ma'lumotni funksiyaga <b>argument</b> orqalı uzating.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Satrdan funksiya yaratadigan sintaksis?"
+  },
+  {
+   "q": "<code>new Function</code> funksiyasining <code>[[Environment]]</code> i qayerga ishora qiladı?"
+  },
+  {
+   "q": "<code>new Function</code> lokal tashqı o'zgaruvchiga kira oladımı? (ha/yo'q)"
+  },
+  {
+   "q": "<code>new Function</code> da tana qanday beriladı?"
+  },
+  {
+   "q": "<code>new Function</code> yaratgan funksiya <code>name</code> i?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>new Function('a','b','return a+b')(2,3)</code> natijası?",
+   "options": [
+    "5",
+    "Xato",
+    "NaN",
+    "23"
+   ]
+  },
+  {
+   "q": "<code>new Function</code> funksiyani qachon yaratadı?",
+   "options": [
+    "Yuklashda",
+    "Hech qachon",
+    "Kompilyatsiyada",
+    "Ish vaqtida (satrdan)"
+   ]
+  },
+  {
+   "q": "<code>new Function</code> <code>[[Environment]]</code> i?",
+   "options": [
+    "Global muhit",
+    "Ota muhit",
+    "Yo'q",
+    "Lokal"
+   ]
+  },
+  {
+   "q": "<code>new Function</code> lokal tashqı o'zgaruvchiga?",
+   "options": [
+    "Ba'zan",
+    "Kira olmaydi",
+    "Kira oladı",
+    "Doim"
+   ]
+  },
+  {
+   "q": "Nega <code>[[Environment]]</code> global — bu foydalımı?",
+   "options": [
+    "Farqsız",
+    "Yo'q",
+    "Xato",
+    "Ha - minifikatorlar bilan xavfsiz"
+   ]
+  },
+  {
+   "q": "Minifikator satr ichidagi nomni?",
+   "options": [
+    "O'zgartirmaydi",
+    "Qisqartiradı",
+    "O'zgartiradı",
+    "O'chiradı"
+   ]
+  },
+  {
+   "q": "<code>new Function</code> ga ma'lumotni qanday beramiz?",
+   "options": [
+    "Global o'zgaruvchı",
+    "Argument orqalı",
+    "Yopilish",
+    "Imkonsiz"
+   ]
+  },
+  {
+   "q": "Satrdagi sintaksis xatosı qachon aniqlanadı?",
+   "options": [
+    "new Function chaqirilganda",
+    "Hech qachon",
+    "Kompilyatsiyada",
+    "Skript yuklanganda"
+   ]
+  }
+ ]
+}

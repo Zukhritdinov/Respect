@@ -1,1 +1,98 @@
-{"id":"54.1","topic":54,"title":"Rejalashtirish: setTimeout va setInterval","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"setTimeout nima qiladi?","options":["Funksiyani belgilangan vaqtdan keyin bir marta chaqiradi","Funksiyani muntazam chaqiradi","Kodni to‘xtatib, kutadi","Funksiyani darhol chaqiradi"]},{"q":"setInterval nima qiladi?","options":["Funksiyani belgilangan interval bilan muntazam chaqiradi","Bir marta chaqiradi","Taymerni bekor qiladi","Kodni to‘xtatadi"]},{"q":"setTimeout/setInterval JavaScript spetsifikatsiyasining qismimi?","options":["Yo‘q — ularni muhit (brauzer, Node.js) taqdim etadi","Ha","Faqat strict rejimda","Faqat Node.js’da"]},{"q":"delay qanday birlikda?","options":["<code>Millisekund</code>","<code>Soniya</code>","<code>Daqiqa</code>","<code>Kadr</code>"]},{"q":"delay standart qiymati?","options":["<code>0</code>","<code>1000</code>","<code>100</code>","<code>undefined — xato</code>"]},{"q":"setTimeout(sayHi, 1000, &quot;Salom&quot;, &quot;Jon&quot;) — &quot;Salom&quot; va &quot;Jon&quot; nima?","options":["sayHi ga uzatiladigan argumentlar","Kechikishlar","Taymer nomlari","Xato"]},{"q":"setTimeout ga satr berish?","options":["Ishlaydi, lekin tavsiya etilmaydi — funksiya bering","Xato beradi","Eng yaxshi usul","Faqat Node.js’da"]},{"q":"setTimeout(sayHi(), 1000) da nima xato?","options":["sayHi darhol chaqiriladi, setTimeout esa uning natijasini (undefined) oladi","Hech narsa","Kechikish noto‘g‘ri","sayHi ikki marta chaqiriladi"]},{"q":"setTimeout nima qaytaradi?","options":["Taymer identifikatorini","Funksiya natijasini","undefined","Promise"]},{"q":"Brauzerda taymer identifikatori qanday turda?","options":["<code>Son</code>","<code>Obyekt</code>","<code>Satr</code>","<code>Funksiya</code>"]},{"q":"setTimeout ni qanday bekor qilish mumkin?","options":["<code>clearTimeout(timerId)</code>","<code>stopTimeout(timerId)</code>","<code>timerId = null</code>","<code>delete timerId</code>"]},{"q":"clearTimeout(timerId) dan keyin timerId qiymati?","options":["O‘zgarmaydi — o‘sha identifikator","null","undefined","0"]},{"q":"setInterval ni qanday to‘xtatish mumkin?","options":["<code>clearInterval(timerId)</code>","<code>clearTimeout(timer)</code>","<code>break</code>","<code>return</code>"]},{"q":"Brauzerda alert ko‘rsatilganda taymer hisoblagichi?","options":["Ishlashda davom etadi (ko‘pchilik brauzerlarda)","To‘xtaydi","Qayta boshlanadi","O‘chadi"]},{"q":"Ichma-ich setTimeout nima?","options":["setTimeout callback ichida keyingi setTimeout rejalashtirish","Ikkita setTimeout ni bir qatorda yozish","setInterval ichida setTimeout","Rekursiv setInterval"]},{"q":"Ichma-ich setTimeout ning setInterval dan afzalligi?","options":["Moslashuvchan: keyingi kechikishni oldingi natijaga qarab o‘zgartirish mumkin va kechikish aniqroq","Tezroq","Kamroq kod","Afzalligi yo‘q"]},{"q":"setInterval da func chaqiruvlari orasidagi haqiqiy tanaffus?","options":["Berilgan delay dan kichik — func bajarilishi intervalning bir qismini oladi","Aniq delay ga teng","delay dan katta","Doim 0"]},{"q":"func har doim delay dan uzoq bajarilsa, setInterval?","options":["Chaqiruvlar umuman tanaffussiz bo‘ladi","Chaqiruvlar o‘tkazib yuborilmaydi va navbatda to‘planadi","Xato beradi","To‘xtaydi"]},{"q":"Ichma-ich setTimeout qanday kechikishni kafolatlaydi?","options":["Chaqiruv tugagandan keyingi qat’iy kechikishni","Boshlanishlar orasidagi kechikishni","Hech qanday","Faqat 4 ms"]},{"q":"setTimeout ga berilgan funksiya qachongacha xotirada qoladi?","options":["Rejalashtiruvchi unga murojaat qilguncha (setInterval uchun — clearInterval gacha)","Darhol o‘chiriladi","Abadiy","Sahifa yopilguncha har doim"]},{"q":"Kerak bo‘lmay qolgan setInterval ni nega bekor qilish kerak?","options":["Funksiya va uning lug‘aviy muhitidagi o‘zgaruvchilar xotirani band qilib turadi","Brauzer qotadi","Xato chiqadi","Kerak emas"]},{"q":"setTimeout(func, 0) qachon bajariladi?","options":["Joriy kod tugagandan keyin iloji boricha tez","Darhol, joriy kod ichida","Hech qachon","1 soniyadan keyin"]},{"q":"Natija tartibi?<pre class=\"qcode\"><code>setTimeout(() =&gt; alert(&quot;Dunyo&quot;));\nalert(&quot;Salom&quot;);</code></pre>","options":["<code>Salom, Dunyo</code>","<code>Dunyo, Salom</code>","<code>Faqat Salom</code>","<code>Faqat Dunyo</code>"]},{"q":"HTML5 standartidagi cheklov?","options":["5 ta ichma-ich taymerdan keyin interval kamida 4 ms","Taymer 1 soniyadan qisqa bo‘lmaydi","10 tadan ko‘p taymer bo‘lmaydi","setInterval taqiqlangan"]},{"q":"4 ms cheklovi qayerda yo‘q?","options":["<code>Server tomonidagi JavaScript’da (Node.js)</code>","<code>Chrome’da</code>","<code>Firefox’da</code>","<code>Hech qayerda</code>"]},{"q":"Rejalashtirish aniq kechikishni kafolatlaydimi?","options":["Yo‘q — taymer sekinlashishi mumkin","Ha, doim","Faqat setInterval","Faqat nol kechikishda"]},{"q":"Brauzer tabi fon rejimida bo‘lsa, taymerlar?","options":["Sekinlashishi mumkin (300–1000 ms gacha)","Tezlashadi","To‘xtaydi abadiy","O‘zgarmaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let i = 0;\nsetTimeout(() =&gt; alert(i), 100);\nfor (let j = 0; j &lt; 100000000; j++) i++;</code></pre>","options":["<code>100000000</code>","<code>0</code>","<code>Taxminan 50000000</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let id = setTimeout(() =&gt; alert(&quot;A&quot;), 100);\nclearTimeout(id);\nsetTimeout(() =&gt; alert(&quot;B&quot;), 200);</code></pre>","options":["<code>B</code>","<code>A, B</code>","<code>A</code>","<code>Hech narsa</code>"]},{"q":"setInterval(f, 2000) va 5 soniyadan keyin clearInterval — f necha marta chaqiriladi?","options":["<code>2</code>","<code>3</code>","<code>5</code>","<code>1</code>"]}]}
+{
+ "id": "54.1",
+ "topic": 54,
+ "title": "Rejalashtirish: setTimeout va setInterval",
+ "html": "<h2>setTimeout</h2>\n<p>Funksiyani <b>hozir emas, keyinroq</b> chaqirish — «rejalashtirish». <b><code>setTimeout</code></b> — belgilangan vaqtdan keyin <b>bir marta</b> chaqiradi. Sintaksis: <code>setTimeout(func, [delay], [arg1], [arg2], ...)</code> — <code>delay</code> millisekundda (standart 0). <code>setTimeout</code> <b>kutib turmaydi</b> — keyingı qator darhol bajariladi.</p>\n<pre><span class=\"k\">function</span> sayHi(phrase, who) {\n  <span class=\"t\">console</span>.log(phrase + <span class=\"s\">\", \"</span> + who);\n}\n<span class=\"t\">setTimeout</span>(sayHi, 1000, <span class=\"s\">\"Salom\"</span>, <span class=\"s\">\"Jon\"</span>);   <span class=\"c\">// 1s dan keyin: Salom, Jon</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"kod kutmasdan davom etdi\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kod kutmasdan davom etdi\nSalom, Jon</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b>Funksiyani bering, ishga tushirmang!</b> <code>setTimeout(sayHi, 1000)</code> — to'g'rı (havola). <code>setTimeout(sayHi(), 1000)</code> — <b>xato</b>: <code>sayHi()</code> <b>darhol</b> bajarilib, natijası (<code>undefined</code>) uzatiladi — hech narsa rejalashtirilmaydi.</div>\n<h2>clearTimeout bilan bekor qilish</h2>\n<p><code>setTimeout</code> <b>taymer identifikatorini</b> (<code>timerId</code>) qaytaradi — undan <b><code>clearTimeout(timerId)</code></b> bilan rejalashtirilgan chaqiruvni bekor qilish mumkin. Brauzerda <code>timerId</code> — son, Node.js'da — obyekt.</p>\n<pre><span class=\"k\">let</span> timerId = <span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"ishlamaydi\"</span>), 1000);\n<span class=\"t\">clearTimeout</span>(timerId);   <span class=\"c\">// bekor qilindi - hech narsa chiqmaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">// (hech narsa chiqmaydi)</pre></details>\n<h2>setInterval</h2>\n<p><b><code>setInterval</code></b> — <code>setTimeout</code> bilan bir xil sintaksis, lekin funksiyani <b>muntazam, davriy</b> chaqirادı. To'xtatish uchun <b><code>clearInterval(timerId)</code></b>.</p>\n<pre><span class=\"k\">let</span> timerId = <span class=\"t\">setInterval</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tick\"</span>), 2000);\n<span class=\"c\">// 5s dan keyin to'xtatish</span>\n<span class=\"t\">setTimeout</span>(() =&gt; { <span class=\"t\">clearInterval</span>(timerId); <span class=\"t\">console</span>.log(<span class=\"s\">\"stop\"</span>); }, 5000);\n<span class=\"c\">// chiqadi: tick (2s), tick (4s), stop (5s)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tick\ntick\nstop</pre></details>\n<h2>Ichma-ich setTimeout va aniqlik</h2>\n<p>Muntazam chaqirishning ikki usulı: <code>setInterval</code> va <b>ichma-ich <code>setTimeout</code></b> (keyingı chaqiruvni <b>joriysı tugagach</b> rejalashtirادı). Ichma-ich <code>setTimeout</code> <b>moslashuvchanroq</b> — keyingı kechikishni oldingı natijaga qarab o'zgartirish mumkin (masalan server band bo'lsa 5→10→20s). U, shuningdek, chaqiruvlar orasidagi <b>aniq kechikishni kafolatlaydı</b>, <code>setInterval</code> esa funksiya bajarilish vaqtını kechikish ichiga <b>qo'shadı</b>.</p>\n<pre><span class=\"c\">// setInterval: func(i) har 100 ms (func vaqti kechikishni \"yeydi\")</span>\n<span class=\"t\">setInterval</span>(() =&gt; func(i), 100);\n\n<span class=\"c\">// ichma-ich setTimeout: aniq 100 ms tanaffus (joriysi tugagach)</span>\n<span class=\"t\">setTimeout</span>(<span class=\"k\">function</span> run() {\n  func(i);\n  <span class=\"t\">setTimeout</span>(run, 100);\n}, 100);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">// setInterval - haqiqiy tanaffus &lt; 100ms; setTimeout - aniq 100ms</pre></details>\n<h2>Nol kechikishlı setTimeout</h2>\n<p><b><code>setTimeout(func, 0)</code></b> (yoki <code>setTimeout(func)</code>) — funksiyani <b>joriy kod tugagach</b> iloji boricha tezroq chaqirادı. Shuning uchun quyida avval «Salom», keyin «Dunyo» chiqadı — garchı <code>setTimeout</code> birinchı yozilgan bo'lsa ham.</p>\n<pre><span class=\"t\">setTimeout</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Dunyo\"</span>));   <span class=\"c\">// 0 ms</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"Salom\"</span>);\n<span class=\"c\">// Avval joriy kod (Salom), keyin rejalashtirilgan (Dunyo)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\nDunyo</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Brauzerda <b>beshta va undan ko'p ichma-ich</b> <code>setTimeout</code> (yoki <code>setInterval</code> 5-chaqiruvdan) orasidagi kechikish kamida <b>4 ms</b> bilan cheklanadi (tarixiy sabab). Node.js'da bu cheklov yo'q (<code>setImmediate</code> ham bor).</div>\n<h2>Chiqindı yig'ish va callback</h2>\n<p>Funksiya <code>setInterval</code>/<code>setTimeout</code> ga berilganda, rejalashtiruvchı unga <b>ichki havola</b> saqlaydı — shuning uchun funksiya (va u havola qilgan tashqı o'zgaruvchilar) <b>xotirada qoladi</b> (<code>setInterval</code> uchun <code>clearInterval</code> gacha). Muntazam chaqiruv kerak bo'lmasa, uni <b>bekor qiling</b> — aks holda katta ma'lumotlar xotirada qoladı.</p>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>setTimeout(func, delay, ...args)</code> — <b>bir marta</b>; <code>setInterval(...)</code> — <b>muntazam</b>.</li><li>Funksiyani <b>bering</b> (<code>sayHi</code>), chaqirmang (<code>sayHi()</code>).</li><li>Bekor qilish: <code>clearTimeout</code> / <code>clearInterval</code> + qaytarilgan <code>timerId</code>.</li><li><b>Ichma-ich <code>setTimeout</code></b> — <code>setInterval</code> dan moslashuvchanroq, aniq kechikish beradı.</li><li><code>setTimeout(func, 0)</code> — joriy kod tugagach; brauzerda ichma-ich taymer min <b>4 ms</b>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Funksiyani bir marta keyinroq chaqiruvchı metod?"
+  },
+  {
+   "q": "Funksiyani muntazam chaqiruvchı metod?"
+  },
+  {
+   "q": "<code>setTimeout</code> ni bekor qiluvchı metod?"
+  },
+  {
+   "q": "<code>setInterval</code> ni bekor qiluvchı metod?"
+  },
+  {
+   "q": "<code>setTimeout(func, 0)</code> qachon bajariladi?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>setTimeout(sayHi(), 1000)</code> nega xato?",
+   "options": [
+    "sayHi() darhol bajariladi, natija uzatiladi",
+    "delay katta",
+    "Sintaksis xato",
+    "Xato emas"
+   ]
+  },
+  {
+   "q": "<code>setTimeout</code> keyingı qatornı kutadımı?",
+   "options": [
+    "Faqat 0 da",
+    "Ba'zan",
+    "Yo'q - darhol davom etadı",
+    "Ha"
+   ]
+  },
+  {
+   "q": "<code>setInterval</code> nima qiladı?",
+   "options": [
+    "Muntazam davriy chaqiradı",
+    "Hech qachon",
+    "Bir marta",
+    "Darhol"
+   ]
+  },
+  {
+   "q": "Rejalashtirishni qanday bekor qilamiz?",
+   "options": [
+    "break",
+    "Imkonsiz",
+    "clearTimeout/clearInterval + timerId",
+    "return"
+   ]
+  },
+  {
+   "q": "Ichma-ich <code>setTimeout</code> <code>setInterval</code> dan?",
+   "options": [
+    "Sekinroq",
+    "Eski",
+    "Bir xil",
+    "Moslashuvchanroq, aniq kechikish"
+   ]
+  },
+  {
+   "q": "<code>setTimeout(() =&gt; ..., 0)</code> va <code>console.log</code> tartibı?",
+   "options": [
+    "Bir vaqtda",
+    "Avval sync kod, keyin timeout",
+    "Avval timeout",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "Brauzerda ichma-ich taymer min kechikishı?",
+   "options": [
+    "4 ms",
+    "100 ms",
+    "0 ms",
+    "1000 ms"
+   ]
+  },
+  {
+   "q": "Rejalashtirilgan funksiya xotirada qoladımı?",
+   "options": [
+    "Hech qachon",
+    "Yo'q",
+    "Ha - bekor qilinmaguncha",
+    "Ba'zan"
+   ]
+  }
+ ]
+}

@@ -1,1 +1,98 @@
-{"id":"51.1","topic":51,"title":"Global obyekt","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"Global obyekt nima?","options":["Dasturning istalgan joyida mavjud o‘zgaruvchi va funksiyalarni saqlovchi obyekt","Har bir funksiyaning lokal obyekti","JSON fayl","Brauzer kengaytmasi"]},{"q":"Brauzerda global obyekt nomi?","options":["<code>window</code>","<code>global</code>","<code>document</code>","<code>self.global</code>"]},{"q":"Node.js’da global obyekt nomi?","options":["<code>global</code>","<code>window</code>","<code>process</code>","<code>module</code>"]},{"q":"Global obyektning standart universal nomi?","options":["<code>globalThis</code>","<code>window</code>","<code>global</code>","<code>root</code>"]},{"q":"alert(&quot;Salom&quot;) nimaga teng?","options":["<code>window.alert(&quot;Salom&quot;)</code>","<code>document.alert(&quot;Salom&quot;)</code>","<code>console.alert(&quot;Salom&quot;)</code>","<code>global.alert()</code>"]},{"q":"Brauzerda global var gVar = 5; dan keyin window.gVar?","options":["<code>5</code>","<code>undefined</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Brauzerda global let gLet = 5; dan keyin window.gLet?","options":["<code>undefined</code>","<code>5</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Global darajadagi Function Declaration?","options":["window xususiyatiga aylanadi","Aylanmaydi","Xato","Faqat modulda aylanadi"]},{"q":"let f = function() {} global darajada — window.f?","options":["<code>undefined</code>","<code>function</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Modullarda global var?","options":["Global obyekt xususiyatiga aylanmaydi","Aylanadi","Xato beradi","Ikki marta yoziladi"]},{"q":"var ning window xususiyatiga aylanishiga tayanish kerakmi?","options":["Yo‘q — bu moslik uchun qoldirilgan","Ha, bu tavsiya etiladi","Faqat modullarda","Faqat Node.js’da"]},{"q":"Muhim qiymatni butun dasturga global qilishning to‘g‘ri usuli?","options":["<code>window.currentUser = {...}</code>","<code>var currentUser = {...}</code>","<code>let currentUser = {...}</code>","<code>currentUser := {...}</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>window.user = { name: &quot;John&quot; };\nalert(user.name);</code></pre>","options":["<code>John</code>","<code>undefined</code>","<code>Xato</code>","<code>user</code>"]},{"q":"Lokal o‘zgaruvchi global bilan bir xil nomli bo‘lsa, globalni qanday olamiz?","options":["<code>window.nom</code>","<code>this.nom</code>","<code>global nom</code>","<code>Olib bo‘lmaydi</code>"]},{"q":"Global o‘zgaruvchilar haqida tavsiya?","options":["Iloji boricha kam ishlatish","Ko‘proq ishlatish","Faqat var bilan","Faqat const bilan"]},{"q":"Nega parametr olib natija qaytaradigan funksiya yaxshiroq?","options":["Tozaroq, ishonchliroq va testlash qulayroq","Tezroq","Qisqaroq","Majburiy"]},{"q":"Promise borligini qanday tekshirish mumkin?","options":["<code>if (!window.Promise) …</code>","<code>if (Promise == null) …</code>","<code>typeof window === &quot;Promise&quot;</code>","<code>checkPromise()</code>"]},{"q":"Polifil global obyekt bilan qanday bog‘liq?","options":["Yetishmayotgan funksiyani global obyektga qo‘shamiz","Global obyektni o‘chiramiz","Hech qanday","Global obyektni nusxalaymiz"]},{"q":"window.innerHeight nima?","options":["Brauzer oynasi balandligi — muhitga xos xususiyat","O‘rnatilgan Array","Sahifa uzunligi","Xato"]},{"q":"Array global obyektdami?","options":["Ha — o‘rnatilgan obyekt sifatida","Yo‘q","Faqat Node.js’da","Faqat modullarda"]},{"q":"Brauzerda globalThis === window?","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi (oddiy skript, brauzer)?<pre class=\"qcode\"><code>var x = 10;\nalert(window.x + 1);</code></pre>","options":["<code>11</code>","<code>NaN</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi (oddiy skript, brauzer)?<pre class=\"qcode\"><code>const y = 10;\nalert(window.y);</code></pre>","options":["<code>undefined</code>","<code>10</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Skript turli muhitlarda ishlasa, qaysi nom yaxshiroq?","options":["<code>globalThis</code>","<code>window</code>","<code>global</code>","<code>document</code>"]},{"q":"var name = &quot;Ali&quot; global darajada nega xavfli bo‘lishi mumkin?","options":["window da allaqachon name xususiyati bor — to‘qnashuv","name zaxiralangan so‘z","Ishlamaydi","Xavfli emas"]},{"q":"Global obyektda qanday qiymatlarni saqlash kerak?","options":["Faqat haqiqatan loyiha uchun global bo‘lganlarni","Hammasini","Hech narsani","Faqat sonlarni"]},{"q":"Global xususiyatga murojaatning tavsiya etilgan usuli?","options":["To‘g‘ridan-to‘g‘ri: window.x","Shunchaki x","var x orqali","eval orqali"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  var local = 1;\n}\nf();\nalert(window.local);</code></pre>","options":["<code>undefined</code>","<code>1</code>","<code>Xato</code>","<code>null</code>"]},{"q":"globalThis qachon tilga qo‘shilgan?","options":["Yaqinda (ES2020) — standart nom sifatida","1995 yilda","Hali qo‘shilmagan","Faqat Node.js’da bor"]},{"q":"window.x = 5 va var x = 5 (global) farqi?","options":["Natija o‘xshash, lekin window.x = … — aniq va modullarda ham ishlaydi","Farqi yo‘q umuman","var x xato","window.x ishlamaydi"]}]}
+{
+ "id": "51.1",
+ "topic": 51,
+ "title": "Global obyekt",
+ "html": "<h2>Global obyekt nima?</h2>\n<p><b>Global obyekt</b> dasturning istalgan joyida mavjud o'zgaruvchı va funksiyalarني (tilga yoki muhitga o'rnatilganlar) taqdim etadি. Brauzerda u <b><code>window</code></b>, Node.js'da — <b><code>global</code></b>. Yaqinda standartlashtirilgan universal nom — <b><code>globalThis</code></b> qo'shildi (istalgan muhitda ishlaydi). Uning xususiyatlariga to'g'ridan-to'g'rı murojaat qilish mumkin.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">globalThis</span>.<span class=\"t\">Array</span>);   <span class=\"c\">// function - o'rnatilgan obyekt</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">globalThis</span>.<span class=\"t\">Math</span>);    <span class=\"c\">// object</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"Array\"</span> <span class=\"k\">in</span> <span class=\"t\">globalThis</span>);     <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">function\nobject\ntrue</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Brauzerda <code>alert(\"Salom\")</code> aslida <code>window.alert(\"Salom\")</code> — <code>alert</code> global obyektning xususiyatı. Brauzerda <code>window === globalThis</code>, Node.js'da <code>global === globalThis</code>.</div>\n<h2>var va Function Declaration → window (faqat brauzer)</h2>\n<p><b>Brauzerda</b> (modul emas skriptda) <code>var</code> bilan va <code>Function Declaration</code> bilan e'lon qilingan <b>global</b> o'zgaruvchı/funksiyalar global obyekt (<code>window</code>) xususiyatiga aylanadি. <code>let</code>/<code>const</code> va <code>Function Expression</code> esa <b>aylanmaydი</b>. Bu faqat moslik uchun — <b>tayanmang</b>. Zamonaviy <b>modullarda</b> (<code>&lt;script type=\"module\"&gt;</code>) <code>var</code> ham aylanmaydi.</p>\n<pre><span class=\"c\">// Brauzerda, global skriptda:</span>\n<span class=\"k\">var</span> gVar = 5;\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.gVar);     <span class=\"c\">// 5 - xususiyatga aylandi</span>\n\n<span class=\"k\">function</span> gFunc() {}\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.gFunc);    <span class=\"c\">// ƒ gFunc</span>\n\n<span class=\"k\">let</span> gLet = 5;\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.gLet);     <span class=\"c\">// undefined - let aylanmaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">// 5, ƒ gFunc, undefined (faqat brauzer global skriptida)</pre></details>\n<h2>Global ma'lumotni aniq saqlash</h2>\n<p>Agar biror qiymat <b>butun dastur</b> uchun kerak bo'lsa, uni global obyektga <b>to'g'ridan-to'g'rı</b> yozing: <code>window.currentUser = {...}</code> (Node'da <code>globalThis.x = ...</code>). Shu nomli lokal o'zgaruvchı bo'lsa, <code>window.currentUser</code> bilan <b>aniq</b> olish xavfsiz. Lekin global o'zgaruvchilarni <b>iloji boricha kam</b> ishlating — parametr olıb natija qaytaradigan funksiya <b>tozaroq va testlash uchun qulayroq</b>.</p>\n<pre><span class=\"t\">globalThis</span>.currentUser = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"t\">console</span>.log(currentUser.name);          <span class=\"c\">// John</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">globalThis</span>.currentUser.name); <span class=\"c\">// John - aniq (xavfsiz)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John\nJohn</pre></details>\n<h2>Polifillar uchun foydalanish</h2>\n<p>Global obyekt yordamida zamonaviy imkoniyat <b>qo'llab-quvvatlanishini</b> tekshirib, yo'q bo'lsa <b>polifil</b> qo'shish mumkin: <code>if (!globalThis.Promise) { globalThis.Promise = ... }</code>. (Bu g'oya «Polifillar va transpilyatorlar» mavzusida batafsil.)</p>\n<pre><span class=\"k\">if</span> (!<span class=\"t\">globalThis</span>.<span class=\"t\">Promise</span>) {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"Brauzer juda eski!\"</span>);\n} <span class=\"k\">else</span> {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"Promise bor - zamonaviy\"</span>);\n}\n<span class=\"c\">// Polifil g'oyasi: yo'q bo'lsa qo'shamiz</span>\n<span class=\"k\">if</span> (!<span class=\"t\">globalThis</span>.sayHello) {\n  <span class=\"t\">globalThis</span>.sayHello = (name) =&gt; <span class=\"s\">\"Salom, \"</span> + name;\n}\n<span class=\"t\">console</span>.log(sayHello(<span class=\"s\">\"Ali\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Promise bor - zamonaviy\nSalom, Ali</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Global obyekt</b> — dasturning istalgan joyida mavjud o'zgaruvchı/funksiyalarni saqlaydi.</li><li>Universal nom — <b><code>globalThis</code></b>; muhitga xos: <code>window</code> (brauzer), <code>global</code> (Node.js).</li><li>Brauzerda <code>var</code>/<code>Function Declaration</code> global obyekt xususiyatiga aylanadι (modulda yo'q).</li><li>Global ma'lumotni <b>aniq</b> (<code>window.x</code>) saqlang; global o'zgaruvchilarni <b>kam</b> ishlating.</li><li>Polifil: <code>if (!globalThis.X) { globalThis.X = ... }</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Global obyektning universal nomı?"
+  },
+  {
+   "q": "Brauzerda global obyekt nomı?"
+  },
+  {
+   "q": "Node.js'da global obyekt nomı?"
+  },
+  {
+   "q": "<code>let</code> global obyekt xususiyatiga aylanadımı? (ha/yo'q)"
+  },
+  {
+   "q": "Brauzerda <code>alert(x)</code> aslida qaysı obyekt metodı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Global obyektning universal nomı?",
+   "options": [
+    "self",
+    "global",
+    "window",
+    "globalThis"
+   ]
+  },
+  {
+   "q": "Node.js'da global obyekt?",
+   "options": [
+    "document",
+    "window",
+    "global",
+    "self"
+   ]
+  },
+  {
+   "q": "Brauzerda <code>var gVar = 5</code> (global skript)?",
+   "options": [
+    "Xato",
+    "window.gVar undefined",
+    "window.gVar == 5",
+    "null"
+   ]
+  },
+  {
+   "q": "Brauzerda <code>let gLet = 5</code>?",
+   "options": [
+    "Xato",
+    "window.gLet == 5",
+    "null",
+    "window.gLet undefined"
+   ]
+  },
+  {
+   "q": "Modulda <code>var</code> global obyektga aylanadımı?",
+   "options": [
+    "Doim",
+    "Yo'q",
+    "Faqat strictda",
+    "Ha"
+   ]
+  },
+  {
+   "q": "Global ma'lumotni qanday saqlash yaxshi?",
+   "options": [
+    "Hech qanday",
+    "Tasodifiy",
+    "let bilan",
+    "Aniq: window.x = ..."
+   ]
+  },
+  {
+   "q": "Global o'zgaruvchilar haqida tavsiya?",
+   "options": [
+    "Ko'proq ishlating",
+    "Iloji boricha kam ishlating",
+    "Doim",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "Polifil qanday qo'shiladi?",
+   "options": [
+    "Hech qachon",
+    "Doim qo'shamiz",
+    "if (!globalThis.X) globalThis.X = ...",
+    "let X = ..."
+   ]
+  }
+ ]
+}
