@@ -1,0 +1,74 @@
+{
+ "id": "1.1",
+ "topic": 1,
+ "title": "Telegram botlar va aiogram nima",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Telegram bot nima ekanini, u qanday ishlashini va nega aiogram tanlashini tushunish.</p>\n<div class=\"theory\"><p>Bu kursда siz <strong>Telegram bot</strong> yozishni noldan o'rganasiz — oddiy \"salom\" degan botdan to to'liq onlayn do'kon botigacha. Boshlashdan oldin, bot nima ekani va u qanday ishlashini tushunib olaylik.</p>\n<h2>Telegram bot nima</h2>\n<p><strong>Telegram bot</strong> — bu Telegram ichidа ishlaydigan <strong>dastur</strong>. U odam kabi Telegram akkaunti bilan ko'rinadi, lekin javoblarни odam emas, siz yozgan <strong>kod</strong> beradi. Bot foydalanuvchi yuborган xabarlarга javob qaytaradi, tugmalar ko'rsatadi, rasm yuboradi, ma'lumotni saqlaydi va hokazo.</p>\n<p>Botlar juda ko'p narsага ishlatiladi:</p>\n<ul><li>onlayn do'kon (mahsulot ko'rsatish, buyurtma qabul qilish);</li><li>xizmat ko'rsatish (navbat, ro'yxatga olish);</li><li>o'yin va test;</li><li>xabar yuborish (yangiliklar, eslatmalar);</li><li>guruhlarни boshqarish (admin botlar).</li></ul>\n<h2>Bot qanday ishlaydi</h2>\n<p>Bot bilan Telegram serveri o'rtasidagi aloqa oddiy:</p>\n<ol><li>Foydalanuvchi botга xabar yozadi (masalan, <code>/start</code>);</li><li>Telegram serveri bu xabarни <strong>sizning dasturingizga</strong> uzatadi;</li><li>Sizning dasturingiz (kod) xabarни ko'rib, javob tayyorlaydi;</li><li>Javob Telegram serveriga, undan foydalanuvchiga yetib boradi.</li></ol>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bot — odam emas, dastur</div><p>Botning \"aqli\" — bu siz yozган kod. Bot o'zidan o'zi hech narsa qilmaydi: siz unга \"agar foydalanuvchi <code>/start</code> yozsa, shunday javob ber\" deб o'rgatasiz. Shuning uchun bot yozish — bu aslida odatiy dasturlash: shartlar, funksiyalar, ma'lumotlar bilan ishlash.</p></div>\n<h2>Bot bilan gaplashishning ikki usuli</h2>\n<p>Telegram botга ulanishning ikki yo'li bor — ularни hozircha faqat nomini bilиб qo'ying:</p>\n<ul><li><strong>Polling</strong> (so'rab turish) — sizning dasturingiz Telegram serveridan \"menga yangi xabar bormi?\" deб doim so'rab turadi. Oddiy va boshlash uchun qulay. <strong>Biz shuni ishlatamiz.</strong></li><li><strong>Webhook</strong> — aksincha, Telegram yangi xabar kelganда sizning serveringizga o'zи xabar beradi. Bu kattaroq, doim ishlab turadigan loyihalar uchun. Keyinroq (deploy bobida) eslaб o'tamiz.</li></ul>\n<h2>Aiogram nima va nega u</h2>\n<p>Bot yozish uchun Telegram API bilan to'g'ridan-to'g'ri ishlash murakkab. Shuning uchun <strong>kutubxona</strong> (tayyor vosita) ishlatamiz. Python'da eng mashhur va zamonaviy kutubxona — <strong>aiogram</strong>.</p>\n<p><strong>aiogram</strong> — Python'да Telegram bot yozish uchun mo'ljallangan kutubxona. U:</p>\n<ul><li><strong>async</strong> (asinxron) ishlaydi — ya'ni ko'p foydalanuvchiга bir vaqtда tez javob bera oladi;</li><li>zamonaviy va kuchli — filtrlar, klaviaturalar, holatlar (FSM), middleware kabi hamma narsага ega;</li><li>yaxshi hujjatlangan va katta hamjamiyatга ega.</li></ul>\n<p>Biz kursда aiogram'ning <strong>3-versiyasini</strong> (aiogram 3.x) ishlatamiz — bu eng yangi va hozirда standart hisoblanadi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">aiogram 2 va 3 farq qiladi</div><p>Internetда aiogram'ning eski (2.x) versiyasiga oid ko'p misollar bor. Ular 3.x da ishlamaydi — sintaksis o'zгарган. Shuning uchun misol qidirganда \"aiogram 3\" ekaniga e'tibor bering. Bu kurs butunlай 3.x ga asoslangan.</p></div>\n<h2>Nima kerak bo'ladi</h2>\n<p>Kursni o'tish uchun sizga kerak:</p>\n<ul><li><strong>kompyuter</strong> (Windows, Mac yoki Linux);</li><li><strong>Python</strong> (keyingi darsда o'rnatamiz);</li><li><strong>Telegram akkaunt</strong> (bot yaratish uchun);</li><li>oddiy <strong>Python bilimи</strong> — o'zgaruvchilar, funksiyalar, shartlar, <code>async</code>/<code>await</code> haqida tushuncha. (Agar <code>async</code> hali notanish bo'lsa, xavotir olmang — yo'l-yo'lakay tushuntiramiz.)</li></ul>\n<p>Keyingi darsда ishchi muhitни tayyorlaymiz — Python, virtual muhit va loyiha papkasi.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Telegram bot nima?</p>",
+   "options": [
+    "Odam boshqaradigan akkaunt",
+    "Telegram ichida ishlaydigan, javoblarni siz yozgan kod beradigan dastur",
+    "Telegramning yangi versiyasi",
+    "Faqat admin ishlatadigan tugma"
+   ]
+  },
+  {
+   "q": "<p>Botning \"aqli\" (qanday javob berishi) nima bilan belgilanadi?</p>",
+   "options": [
+    "Siz yozgan kod bilan",
+    "Foydalanuvchi bilan",
+    "Internet tezligi bilan",
+    "Telegram serveri bilan"
+   ]
+  },
+  {
+   "q": "<p>Foydalanuvchi botga xabar yozganda nima bo'ladi?</p>",
+   "options": [
+    "Telegram serveri xabarni sizning dasturingizga uzatadi, dastur javob tayyorlaydi",
+    "Bot o'zi o'ylab javob topadi",
+    "Hech narsa, bot faqat ko'radi",
+    "Xabar o'chib ketadi"
+   ]
+  },
+  {
+   "q": "<p>Bu kursda botga ulanishning qaysi usulini ishlatamiz?</p>",
+   "options": [
+    "Email",
+    "Webhook",
+    "Polling — dastur serverdan \"yangi xabar bormi?\" deb so'rab turadi",
+    "SMS"
+   ]
+  },
+  {
+   "q": "<p>Aiogram nima?</p>",
+   "options": [
+    "Telegramning admin paneli",
+    "Ma'lumotlar bazasi",
+    "Python'da Telegram bot yozish uchun zamonaviy kutubxona",
+    "Dasturlash tili"
+   ]
+  },
+  {
+   "q": "<p>Aiogram nega async (asinxron) ishlashi muhim?</p>",
+   "options": [
+    "Ko'p foydalanuvchiga bir vaqtda tez javob bera olishi uchun",
+    "Rasm chizishi uchun",
+    "Internetni o'chirishi uchun",
+    "Kodni qisqartirishi uchun"
+   ]
+  },
+  {
+   "q": "<p>Bu kurs aiogram'ning qaysi versiyasiga asoslangan?</p>",
+   "options": [
+    "Versiya ahamiyatsiz",
+    "1.x",
+    "3.x (eng yangi, standart)",
+    "2.x"
+   ]
+  }
+ ],
+ "source": "01-botlar-va-aiogram"
+}

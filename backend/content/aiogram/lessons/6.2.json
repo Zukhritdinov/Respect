@@ -1,0 +1,83 @@
+{
+ "id": "6.2",
+ "topic": 6,
+ "title": "Ma'lumot yozish va o'qish",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> INSERT bilan yozuv qo'shish, SELECT bilan o'qish va parametrlarni xavfsiz uzatishni bilish.</p>\n<div class=\"theory\"><p>O'tган darsда <code>users</code> jadvalini yaratдик. Endi unга ma'лумот <strong>yozамiz</strong> (<code>INSERT</code>) va <strong>o'qiymiz</strong> (<code>SELECT</code>). Yana eng muhim xavfsizlик qoidаsини — <strong>parametrли so'rovlar</strong>ни o'rganamiz.</p>\n<h2>INSERT — yozuv qo'shish</h2>\n<p>Jadvalга yangи qator qo'шиш — <code>INSERT</code>:</p>\n<pre>cursor.execute(\n    \"INSERT INTO users (user_id, ism, yosh) VALUES (?, ?, ?)\",\n    (12345, \"Ali\", 25)\n)\nconn.commit()</pre>\n<p>Tushunтириш:</p>\n<ul><li><code>INSERT INTO users (user_id, ism, yosh)</code> — <code>users</code> jadvaliга, shu uchта ustunга;</li><li><code>VALUES (?, ?, ?)</code> — qiymatlар o'rнида <strong><code>?</code></strong> (savol belgisи) qo'yamiz;</li><li>ikkинchi argument <code>(12345, \"Ali\", 25)</code> — <code>?</code> lar o'rнига qo'yилadigan qiymatlар, tartiб bilan;</li><li><code>id</code> ni yozмадик — u <code>AUTOINCREMENT</code>, baza o'зи qo'yади.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Qiymatlarni HECH QACHON to'g'ridan-to'g'ri yozmang!</div><p>Mana bunday yozмаng:</p>\n<pre># XAVFLI — hech qachon!\ncursor.execute(f\"INSERT INTO users (ism) VALUES ('{ism}')\")</pre>\n<p>Agar <code>ism</code> foydalanuvчидан kelса, u ichига <strong>zararли SQL</strong> joylаб bazаngizni buzиши yoki o'chиришi mumkin (bu \"SQL injection\" hujumi). Doim <strong><code>?</code></strong> ishlатинг va qiymatlарни ikkинchi argumentда tuple bilan bering — baza ularни <strong>xavfsiz</strong> qo'yади:</p>\n<pre># XAVFSIZ\ncursor.execute(\"INSERT INTO users (ism) VALUES (?)\", (ism,))</pre>\n<p>Bitta qiymat bo'lса ham tuple yozинг: <code>(ism,)</code> — vergul muhim!</p></div>\n<h2>SELECT — o'qish</h2>\n<p>Ma'лумотни o'qиш — <code>SELECT</code>. Barcha foydalanuvchиларни olиш:</p>\n<pre>cursor.execute(\"SELECT * FROM users\")\nqatorlar = cursor.fetchall()\n\nfor qator in qatorlar:\n    print(qator)</pre>\n<ul><li><code>SELECT * FROM users</code> — <code>users</code> dan <strong>barcha</strong> (<code>*</code>) ustunlar;</li><li><code>cursor.fetchall()</code> — natijаni <strong>ro'yxат</strong> qilib qaytаради;</li><li>har <code>qator</code> — bu <strong>tuple</strong>: <code>(1, 12345, \"Ali\", 25)</code> (id, user_id, ism, yosh tartibида).</li></ul>\n<h2>Bitta yozuvni olish: fetchone + WHERE</h2>\n<p>Ko'пинча <strong>bitta</strong> foydalanuvчини qidиramiz — <code>WHERE</code> (shart) bilan:</p>\n<pre>cursor.execute(\"SELECT * FROM users WHERE user_id = ?\", (12345,))\nqator = cursor.fetchone()\n\nif qator:\n    print(\"Topildi:\", qator)\nelse:\n    print(\"Bunday foydalanuvchi yo'q\")</pre>\n<ul><li><code>WHERE user_id = ?</code> — faqat <code>user_id</code> 12345 ga teng qatorни;</li><li><code>cursor.fetchone()</code> — faqat <strong>bitta</strong> qator qaytаради (yoki topилмаса <code>None</code>);</li><li>shuning uchun <code>if qator:</code> bilan tekshирамiz.</li></ul>\n<h2>Faqat kerakli ustunlarni olish</h2>\n<p><code>*</code> o'rнига aniq ustun nomларини yozса, faqat ularни qaytаради:</p>\n<pre>cursor.execute(\"SELECT ism, yosh FROM users WHERE user_id = ?\", (12345,))\nqator = cursor.fetchone()   # (\"Ali\", 25) — faqat ism va yosh</pre>\n<h2>UPDATE va DELETE (qisqacha)</h2>\n<p>To'liqлik uchun:</p>\n<pre># O'zgartirish\ncursor.execute(\"UPDATE users SET yosh = ? WHERE user_id = ?\", (26, 12345))\nconn.commit()\n\n# O'chirish\ncursor.execute(\"DELETE FROM users WHERE user_id = ?\", (12345,))\nconn.commit()</pre>\n<p><code>UPDATE</code> va <code>DELETE</code> da ham <code>WHERE</code> <strong>muhim</strong> — busiz <strong>hamма</strong> qatorга ta'sir qiladi!</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">WHERE'siz UPDATE/DELETE — xavfli</div><p><code>DELETE FROM users</code> (WHERE siz) — <strong>butun</strong> jadvalni o'chirади. <code>UPDATE users SET yosh = 0</code> — <strong>hammаning</strong> yoshini 0 qiladi. Doim <code>WHERE</code> bilan aniq qatorни ko'rsатинг.</p></div>\n<h2>To'liq misol</h2>\n<pre>import sqlite3\n\nconn = sqlite3.connect(\"baza.db\")\ncursor = conn.cursor()\n\ncursor.execute(\"\"\"\n    CREATE TABLE IF NOT EXISTS users (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        user_id INTEGER,\n        ism TEXT,\n        yosh INTEGER\n    )\n\"\"\")\nconn.commit()\n\n# Yozamiz\ncursor.execute(\n    \"INSERT INTO users (user_id, ism, yosh) VALUES (?, ?, ?)\",\n    (12345, \"Ali\", 25)\n)\nconn.commit()\n\n# O'qiymiz\ncursor.execute(\"SELECT * FROM users WHERE user_id = ?\", (12345,))\nprint(cursor.fetchone())    # (1, 12345, 'Ali', 25)\n\nconn.close()</pre>\n<h2>✍️ Mashq</h2>\n<p><code>products</code> jadvalига bitta mahsulot qo'шинг (\"Olma\", 5000), so'ng <code>id</code> bo'yicha o'qиб chiqаринг. <strong>Parametrли</strong> so'rov ishlатинг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre># Qo'shish\ncursor.execute(\n    \"INSERT INTO products (nom, narx) VALUES (?, ?)\",\n    (\"Olma\", 5000)\n)\nconn.commit()\n\n# O'qish\ncursor.execute(\"SELECT * FROM products WHERE id = ?\", (1,))\nprint(cursor.fetchone())    # (1, 'Olma', 5000)</pre>\n<p>Qiymatlarни <strong>hech qachon</strong> f-string bilan emas, <code>?</code> bilan bering (SQL injection!).</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Jadvalga yangi yozuv qo'shish uchun qaysi SQL buyrug'i?</p>",
+   "options": [
+    "<code>ADD</code>",
+    "<code>SELECT</code>",
+    "<code>INSERT</code>",
+    "<code>CREATE</code>"
+   ]
+  },
+  {
+   "q": "<p><code>INSERT INTO users (user_id, ism) VALUES (?, ?)</code> da <code>?</code> nima?</p>",
+   "options": [
+    "Xato belgisi",
+    "Noma'lum ustun",
+    "Avtomatik raqam",
+    "Qiymat o'rniga qo'yiladigan xavfsiz o'rin (parametr)"
+   ]
+  },
+  {
+   "q": "<p>Nega qiymatlarni f-string bilan to'g'ridan-to'g'ri SQL'ga yozish xavfli?</p>",
+   "options": [
+    "Hech qanday farqi yo'q",
+    "Sekin ishlaydi",
+    "SQL injection — foydalanuvchi zararli SQL joylab bazani buzishi mumkin",
+    "Xato chiqaradi"
+   ]
+  },
+  {
+   "q": "<p>Bitta qiymatli tuple qanday yoziladi?</p>",
+   "options": [
+    "<code>(ism)</code>",
+    "<code>ism</code>",
+    "<code>(ism,)</code> — vergul bilan",
+    "<code>[ism]</code>"
+   ]
+  },
+  {
+   "q": "<p><code>cursor.fetchall()</code> nima qaytaradi?</p>",
+   "options": [
+    "Barcha mos qatorlarni ro'yxat sifatida",
+    "None",
+    "Bitta qator",
+    "Qatorlar sonini"
+   ]
+  },
+  {
+   "q": "<p><code>cursor.fetchone()</code> hech narsa topmasa nima qaytaradi?</p>",
+   "options": [
+    "Bo'sh ro'yxat",
+    "Xato",
+    "<code>None</code>",
+    "0"
+   ]
+  },
+  {
+   "q": "<p>Aniq bitta foydalanuvchini qidirish uchun SELECT'ga nima qo'shiladi?</p>",
+   "options": [
+    "<code>ONLY 1</code>",
+    "<code>FIRST</code>",
+    "<code>LIMIT</code>",
+    "<code>WHERE user_id = ?</code>"
+   ]
+  },
+  {
+   "q": "<p><code>DELETE FROM users</code> (WHERE'siz) nima qiladi?</p>",
+   "options": [
+    "Hech narsa",
+    "Xato beradi",
+    "Bitta qatorni o'chiradi",
+    "Butun jadvaldagi hamma qatorni o'chiradi"
+   ]
+  }
+ ],
+ "source": "17-yozish-oqish"
+}

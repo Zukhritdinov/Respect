@@ -1,0 +1,83 @@
+{
+ "id": "7.3",
+ "topic": 7,
+ "title": "Xatoliklar va logging",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> try/except bilan xatolarni ushlash, logging bilan jarayonni kuzatish va botni barqaror qilishni bilish.</p>\n<div class=\"theory\"><p>Haqiqий botда xatолар muqarрар: foydalanuvchи kutilмаган narsa yuborади, internet uzilади, baza javob berмайди. Agar xato <strong>ushланмаsa</strong>, bot o'sha handlerда \"yiqilадi\". Bu darsда xatоларни <strong>boshqariш</strong> va jarayonни <strong>kuzatиш</strong>ни o'rganamiz.</p>\n<h2>print() yetarli emas</h2>\n<p>Hozирча tekshириш uchun <code>print()</code> ishlatган bo'lishingiz mumkин. Lekin haqiqий botда bu yetarли emas: <code>print</code> da vaqt yo'q, muhimlик darajаsи yo'q, faylга saqlаб bo'lмайди. Buning o'rнига <strong>logging</strong> bor.</p>\n<h2>logging — jarayonni kuzatish</h2>\n<p><code>logging</code> — Python'ning rasmий \"jurnal\" tizими. Botning har qadamини vaqt bilan yozиб boradi:</p>\n<pre>import logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s - %(levelname)s - %(message)s\",\n)\n\nlogging.info(\"Bot ishga tushdi\")\nlogging.warning(\"Diqqat: token eski\")\nlogging.error(\"Xatolik yuz berdi\")</pre>\n<ul><li><code>basicConfig(...)</code> — logging'ни sozlайди (bir marta, boshида);</li><li><code>level=logging.INFO</code> — <strong>qaйси</strong> darajадан boshlaб ko'rсатишni belgилайди;</li><li>darajalar (muhimlик bo'yicha): <code>DEBUG</code> &lt; <code>INFO</code> &lt; <code>WARNING</code> &lt; <code>ERROR</code> &lt; <code>CRITICAL</code>;</li><li><code>format</code> — har qatор qanday ko'ринishини (vaqt, daraja, xabar).</li></ul>\n<p>aiogram o'зи ham logging ishlатади — <code>level=logging.INFO</code> qo'ysangiz, botning ichки xabarlarини ham ko'rasiz (qaйsi update keldi va h.k.).</p>\n<h2>try / except — xatoni ushlash</h2>\n<p>Xato bo'лиши mumkин bo'lган kodni <code>try</code> ichига olamiz, xatoни <code>except</code> da ushлаймiz:</p>\n<pre>@dp.message(Command(\"bol\"))\nasync def bol_cmd(message: Message):\n    try:\n        son = int(message.text.split()[1])\n        natija = 100 / son\n        await message.answer(f\"Natija: {natija}\")\n    except ZeroDivisionError:\n        await message.answer(\"Nolga bo'lib bo'lmaydi!\")\n    except (ValueError, IndexError):\n        await message.answer(\"Iltimos, to'g'ri son kiriting: /bol 5\")</pre>\n<ul><li><code>try:</code> — \"shu kodни sinаb ko'r\";</li><li><code>except ZeroDivisionError:</code> — nolга bo'лishga urинса;</li><li><code>except (ValueError, IndexError):</code> — son emас, yoki argument yo'q bo'lса;</li><li>xato bo'lса — bot <strong>yiqилмайди</strong>, o'rнига chiroyли xabar berади.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Aniq xato turlarini ushlang</div><p><code>except Exception:</code> (hamма xatoни) ishlатiш mumkин, lekin <strong>aniq</strong> xato turини (<code>ValueError</code>, <code>ZeroDivisionError</code>...) ushlаш yaxshiроq — muammо qaердалигини bilasiz. Hammаni bitta <code>except</code> ga yig'иб qo'yса, haqiqий xatolarни ko'rмай qolаsiz. Avval aniqларини, oxirида (kerак bo'lса) umumий <code>except Exception</code> ni qo'yинг.</p></div>\n<h2>Umumiy xatolarni logga yozish</h2>\n<p>Aniq ushlаб bo'лмаган xatolarни ham loyqaси uchun yozamiz:</p>\n<pre>@dp.message(Command(\"ish\"))\nasync def ish_cmd(message: Message):\n    try:\n        # ... biror murakkab ish ...\n        natija = murakkab_amal()\n        await message.answer(str(natija))\n    except Exception as e:\n        logging.error(f\"Xatolik: {e}\")               # loyqaga yozamiz\n        await message.answer(\"Xatolik yuz berdi. Keyinroq urinib ko'ring.\")</pre>\n<p><code>except Exception as e</code> — har qanday xatoни <code>e</code> o'zgaruvчига oladi; <code>logging.error(f\"...{e}\")</code> uni jurnalга yozади. Foydalanuvchига esа tushunarли, xotirjam xabar beramiz (texnик tafsilotни emas).</p>\n<h2>aiogram'ning xato handleri</h2>\n<p>aiogram'да <strong>barcha</strong> ushланмаган xatolarни bitta joyда tutиш mumkin — <code>@dp.error</code>:</p>\n<pre>from aiogram.types import ErrorEvent\n\n@dp.error()\nasync def error_handler(event: ErrorEvent):\n    logging.error(f\"Handlerда xato: {event.exception}\")\n    return True</pre>\n<p>Bu — \"xavfsizlik to'ri\": agar biror handlerда kutilмаган xato o'tиб ketса, bot yiqилмайди — bu yerда ushланади va logga tushади.</p>\n<h2>To'liq misol</h2>\n<pre>import asyncio, os, logging\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher\nfrom aiogram.filters import Command\nfrom aiogram.types import Message, ErrorEvent\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s - %(levelname)s - %(message)s\",\n)\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\n\n@dp.message(Command(\"bol\"))\nasync def bol_cmd(message: Message):\n    try:\n        son = int(message.text.split()[1])\n        await message.answer(f\"Natija: {100 / son}\")\n    except ZeroDivisionError:\n        await message.answer(\"Nolga bo'lib bo'lmaydi!\")\n    except (ValueError, IndexError):\n        await message.answer(\"To'g'ri son kiriting: /bol 5\")\n\n\n@dp.error()\nasync def error_handler(event: ErrorEvent):\n    logging.error(f\"Kutilmagan xato: {event.exception}\")\n    return True\n\n\nasync def main():\n    logging.info(\"Bot ishga tushdi\")\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<p>Endi botingiz <strong>barqaror</strong>: xatолар ushланади, foydalanuvchи xatoдан xabardор bo'ladi, siz esа logда muammоni ko'rasiz.</p>\n<h2>✍️ Mashq</h2>\n<p><code>/bol &lt;son&gt;</code> buyrug'и 100 ni berilган songа bo'lsин. Nolга bo'лиш va noto'g'rи son xatоларини alohида ushlanг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram.filters import Command\nfrom aiogram.types import Message\n\n@dp.message(Command(\"bol\"))\nasync def bol(message: Message):\n    try:\n        son = int(message.text.split()[1])\n        await message.answer(f\"Natija: {100 / son}\")\n    except ZeroDivisionError:\n        await message.answer(\"Nolga bo'lib bo'lmaydi!\")\n    except (ValueError, IndexError):\n        await message.answer(\"To'g'ri son kiriting: /bol 5\")</pre>\n<p>Aniq xato turlarini ushlang — muammо qaердалигини bilasiz.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Nega <code>print()</code> o'rniga <code>logging</code> ishlatiladi?</p>",
+   "options": [
+    "print tezroq",
+    "Farqi yo'q",
+    "logging vaqt, muhimlik darajasi beradi va faylga saqlasa bo'ladi",
+    "logging faqat xatoni ko'rsatadi"
+   ]
+  },
+  {
+   "q": "<p>logging darajalari to'g'ri tartibda (pastdan yuqoriga) qaysi?</p>",
+   "options": [
+    "ERROR &lt; WARNING &lt; INFO",
+    "INFO &lt; DEBUG &lt; ERROR",
+    "Hammasi teng",
+    "DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL"
+   ]
+  },
+  {
+   "q": "<p>Xato bo'lishi mumkin bo'lgan kod qayerga yoziladi?</p>",
+   "options": [
+    "<code>except:</code> blokiga",
+    "Oddiy joyga",
+    "<code>finally:</code> ga",
+    "<code>try:</code> blokiga"
+   ]
+  },
+  {
+   "q": "<p><code>except ZeroDivisionError:</code> qachon ishlaydi?</p>",
+   "options": [
+    "Hech qachon",
+    "Nolga bo'lishga urinilganda",
+    "Har doim",
+    "Son noto'g'ri bo'lganda"
+   ]
+  },
+  {
+   "q": "<p>Nega umumiy <code>except Exception</code> o'rniga aniq xato turlarini ushlash yaxshiroq?</p>",
+   "options": [
+    "Majburiy",
+    "Tezroq ishlaydi",
+    "Farqi yo'q",
+    "Muammo qayerdaligini bilasiz; haqiqiy xatolarni yashirmaysiz"
+   ]
+  },
+  {
+   "q": "<p><code>except Exception as e:</code> dagi <code>e</code> nima?</p>",
+   "options": [
+    "Yuz bergan xato obyekti — uni logga yozish mumkin",
+    "Foydalanuvchi",
+    "Xato nomi doimo",
+    "Bo'sh qiymat"
+   ]
+  },
+  {
+   "q": "<p>Foydalanuvchiga xato haqida qanday xabar berish to'g'ri?</p>",
+   "options": [
+    "To'liq texnik xato matni",
+    "Hech narsa",
+    "Tushunarli, xotirjam xabar (texnik tafsilotsiz)",
+    "Token"
+   ]
+  },
+  {
+   "q": "<p><code>@dp.error()</code> handleri nima qiladi?</p>",
+   "options": [
+    "Rasm yuboradi",
+    "Botни o'chiradi",
+    "Barcha ushlanmagan xatolarni bitta joyda tutadi — \"xavfsizlik to'ri\"",
+    "Faqat /start xatosini"
+   ]
+  }
+ ],
+ "source": "21-xatoliklar-logging"
+}

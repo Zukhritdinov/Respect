@@ -1,0 +1,83 @@
+{
+ "id": "4.2",
+ "topic": 4,
+ "title": "Inline klaviatura va callback_query",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Xabar ostiga tugmalar (InlineKeyboardMarkup) qo'yish va ularni callback_query bilan ushlashni bilish.</p>\n<div class=\"theory\"><p>Reply klaviatura — pastда, umumий. Lekin ko'пинча tugмани <strong>aynan xabar ostiga</strong> qo'yиш kerak: \"Ha / Yo'q\", \"Keyinги\", \"Sotиб olиш\". Buning uchun <strong>Inline klaviatura</strong> bor.</p>\n<h2>Inline klaviatura nima</h2>\n<p><strong>Inline klaviatura</strong> — xabarнинг <strong>o'з ichига</strong> (ostига) joylaшган tugмалар. Reply'дан farqи:</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Reply</th><th>Inline</th></tr></thead><tbody><tr><td>Chat pastида</td><td>Xabar ostида</td></tr><tr><td>Matn yuborади</td><td><strong>callback</strong> (maxfий belgi) yuborади</td></tr><tr><td><code>F.text</code> bilan ushланади</td><td><code>callback_query</code> bilan ushланади</td></tr></tbody></table></div>\n<p>Inline tugма bosилганда foydalanuvchиnгиз chatга hech narsa yozмайди — buning o'rнига botга <strong>callback_data</strong> (sizning belgилаб qo'yган kodingiz) yuborилади.</p>\n<h2>Inline klaviatura yaratish</h2>\n<pre>from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton\n\nkeyboard = InlineKeyboardMarkup(inline_keyboard=[\n    [\n        InlineKeyboardButton(text=\"Ha\", callback_data=\"javob_ha\"),\n        InlineKeyboardButton(text=\"Yo'q\", callback_data=\"javob_yoq\"),\n    ],\n])</pre>\n<p>Har <code>InlineKeyboardButton</code> da ikки muhim narsa:</p>\n<ul><li><code>text</code> — foydalanuvchи ko'радиган yozуv (\"Ha\");</li><li><code>callback_data</code> — bosилганда botга yuborиладиган <strong>belgi</strong> (\"javob_ha\"). Buni <strong>siz</strong> o'ylaб topаsiz.</li></ul>\n<p>Reply'даги kabi <code>inline_keyboard</code> — ro'yxatlar ro'yxати (qatorлар).</p>\n<p>Yuborиш — xuddi avvalгидек:</p>\n<pre>@dp.message(CommandStart())\nasync def start_cmd(message: Message):\n    await message.answer(\"Tasdiqlaysizmi?\", reply_markup=keyboard)</pre>\n<h2>callback_query — tugma bosilишини ushlash</h2>\n<p>Inline tugма <code>F.text</code> emas, <strong><code>callback_query</code></strong> hodisасини yuborади. Uni alohida handler bilan ushлаймiz:</p>\n<pre>from aiogram.types import CallbackQuery\n\n@dp.callback_query(F.data == \"javob_ha\")\nasync def javob_ha(callback: CallbackQuery):\n    await callback.message.answer(\"Siz 'Ha' ni tanladingiz!\")\n    await callback.answer()</pre>\n<p>Diqqat qiling:</p>\n<ul><li><code>@dp.callback_query(...)</code> — message emas, <strong>callback_query</strong>;</li><li>filtr <code>F.data == \"...\"</code> — tugмаning <code>callback_data</code> siga mos;</li><li>parametr turы <code>CallbackQuery</code> (Message emas);</li><li>javobни <code>callback.message.answer(...)</code> orqали yuboramiz (callback ichидаги xabarга).</li></ul>\n<h2>callback.answer() — nega muhim?</h2>\n<p>Inline tugма bosилганда Telegram'да tugма ustида kичкина <strong>\"soat\" (yuklanиш)</strong> belgiси paydo bo'ladi. <code>await callback.answer()</code> — Telegram'га \"qabul qilдим\" deб xabar beradi va o'sha belgiни yo'qотади.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">callback.answer() ni UNUTMANG!</div><p>Agar <code>await callback.answer()</code> ni yozмаsangiz, foydalanuvchида tugма \"yuklanаётган\" kabi osилиб qoladi (bir necha soniya). Kod ishlайди, lekin ko'ринishи yomon. <strong>Har</strong> callback handlerда oxirида <code>await callback.answer()</code> yozинг.</p>\n<p>Istаsangiz ichига matn ham berиш mumkин — u ekranда <strong>qalqиб chiqади</strong>:</p>\n<pre>await callback.answer(\"Qabul qilindi!\", show_alert=False)</pre>\n<p><code>show_alert=True</code> bo'lса — alohida oynада ko'rсатади.</p></div>\n<h2>Matnni o'zgartirish: edit_text</h2>\n<p>Ko'пинча yangи xabar yuborиш o'rнига, <strong>eski xabarни o'zgartириш</strong> chiroyliроq (masalan, \"Yuklanмоqда...\" ni natija bilan almaштириш):</p>\n<pre>@dp.callback_query(F.data == \"javob_ha\")\nasync def javob_ha(callback: CallbackQuery):\n    await callback.message.edit_text(\"Siz 'Ha' deb javob berdingiz. Rahmat!\")\n    await callback.answer()</pre>\n<p><code>edit_text</code> — o'sha tugмали xabarни <strong>o'rнида</strong> yangi matnга almaшtiradi (tugмалар ham yo'qolади).</p>\n<h2>Havola tugmasi</h2>\n<p><code>callback_data</code> o'rнига <code>url</code> bersangiz — tugма <strong>saytни ochадиган</strong> havolага aylanади (callback handler kerak emas):</p>\n<pre>InlineKeyboardButton(text=\"Saytga o'tish\", url=\"https://example.com\")</pre>\n<h2>To'liq misol</h2>\n<pre>import asyncio, os\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher, F\nfrom aiogram.filters import CommandStart\nfrom aiogram.types import (\n    Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton,\n)\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\nkb = InlineKeyboardMarkup(inline_keyboard=[\n    [\n        InlineKeyboardButton(text=\"Ha\", callback_data=\"javob_ha\"),\n        InlineKeyboardButton(text=\"Yo'q\", callback_data=\"javob_yoq\"),\n    ],\n    [InlineKeyboardButton(text=\"Saytimiz\", url=\"https://example.com\")],\n])\n\n\n@dp.message(CommandStart())\nasync def start_cmd(message: Message):\n    await message.answer(\"Davom etamizmi?\", reply_markup=kb)\n\n\n@dp.callback_query(F.data == \"javob_ha\")\nasync def javob_ha(callback: CallbackQuery):\n    await callback.message.edit_text(\"Ajoyib, davom etamiz!\")\n    await callback.answer()\n\n\n@dp.callback_query(F.data == \"javob_yoq\")\nasync def javob_yoq(callback: CallbackQuery):\n    await callback.message.edit_text(\"Mayli, boshqa safar.\")\n    await callback.answer(\"Bekor qilindi\", show_alert=True)\n\n\nasync def main():\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<h2>Qanday ko'rinadi</h2>\n<p>Inline tugмалар xabarнинг <strong>o'з ostiga</strong> joylaшади. Matnни va tugмalarни tahrирlaб ko'rинг:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;tg\\&quot;&gt;\\n  &lt;div class=\\&quot;msg bot\\&quot;&gt;\\n    Davom etamizmi?\\n    &lt;div class=\\&quot;ikb\\&quot;&gt;\\n      &lt;button&gt;Ha&lt;/button&gt;\\n      &lt;button&gt;Yo&#x27;q&lt;/button&gt;\\n    &lt;/div&gt;\\n    &lt;div class=\\&quot;ikb\\&quot;&gt;\\n      &lt;button&gt;🌐 Saytimiz&lt;/button&gt;\\n    &lt;/div&gt;\\n  &lt;/div&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.tg { background:#dfe6ee; padding:16px; border-radius:12px;\\n      font-family:-apple-system,\\&quot;Segoe UI\\&quot;,Roboto,sans-serif; }\\n.msg { max-width:280px; padding:10px 12px; border-radius:14px; font-size:15px;\\n       background:#fff; color:#17212b; border-bottom-left-radius:4px;\\n       box-shadow:0 1px 1px rgba(0,0,0,.08); }\\n.ikb { display:flex; gap:4px; margin-top:8px; }\\n.ikb button { flex:1; border:none; background:#f0f3f6; color:#3390ec; padding:9px;\\n       border-radius:8px; font-size:14px; cursor:pointer; }\\n.ikb button:hover { background:#e3e9ef; }&quot;, &quot;h&quot;: 210, &quot;first&quot;: &quot;python&quot;}\"></div></div>\n<div class=\"theory\"><h2>✍️ Mashq</h2>\n<p>\"Ha\" va \"Yo'q\" inline tugмаli xabar yuboring, so'ng \"Ha\" bosilишини ushlaydigan callback handler yozинг (javob + <code>callback.answer()</code>).</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram import F\nfrom aiogram.types import CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton\n\nkb = InlineKeyboardMarkup(inline_keyboard=[[\n    InlineKeyboardButton(text=\"Ha\", callback_data=\"ha\"),\n    InlineKeyboardButton(text=\"Yo'q\", callback_data=\"yoq\"),\n]])\n\n# Yuborish: await message.answer(\"Davom etamizmi?\", reply_markup=kb)\n\n@dp.callback_query(F.data == \"ha\")\nasync def ha_bosildi(callback: CallbackQuery):\n    await callback.message.answer(\"Davom etamiz!\")\n    await callback.answer()</pre>\n<p>Oxirда <code>await callback.answer()</code> — tugмадаги \"yuklanмоqда\" belgisини yo'qотади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Inline klaviatura qayerda chiqadi?</p>",
+   "options": [
+    "Xabarning ostida (o'z ichida)",
+    "Menyuda",
+    "Chat pastida",
+    "Alohida oynada"
+   ]
+  },
+  {
+   "q": "<p>Inline tugma bosilganda botga nima yuboriladi?</p>",
+   "options": [
+    "Hech narsa",
+    "Foydalanuvchi ismi",
+    "Tugma matni oddiy xabar sifatida",
+    "<code>callback_data</code> (siz belgilagan maxfiy kod)"
+   ]
+  },
+  {
+   "q": "<p>Inline tugmani qaysi handler ushlaydi?</p>",
+   "options": [
+    "<code>@dp.button(...)</code>",
+    "<code>@dp.inline(...)</code>",
+    "<code>@dp.callback_query(F.data == \"...\")</code>",
+    "<code>@dp.message(F.text == \"...\")</code>"
+   ]
+  },
+  {
+   "q": "<p><code>InlineKeyboardButton</code> da <code>callback_data</code> nima?</p>",
+   "options": [
+    "Tugma bosilganda yuboriladigan belgi — handler shu bilan ushlaydi",
+    "Tugma rangi",
+    "Tugma matni",
+    "Bot tokeni"
+   ]
+  },
+  {
+   "q": "<p>Callback handlerda <code>await callback.answer()</code> ni yozmasang nima bo'ladi?</p>",
+   "options": [
+    "Hech qanday farqi yo'q",
+    "Tugmada \"yuklanmoqda\" belgisi bir necha soniya osilib qoladi",
+    "Bot ishlamaydi",
+    "Xabar o'chadi"
+   ]
+  },
+  {
+   "q": "<p>Tugmali xabarning matnini o'z o'rnida yangisiga almashtirish uchun nima ishlatiladi?</p>",
+   "options": [
+    "<code>bot.delete()</code>",
+    "<code>callback.message.answer(\"...\")</code>",
+    "<code>callback.replace()</code>",
+    "<code>callback.message.edit_text(\"...\")</code>"
+   ]
+  },
+  {
+   "q": "<p><code>InlineKeyboardButton(text=\"Sayt\", url=\"https://...\")</code> qanday ishlaydi?</p>",
+   "options": [
+    "Bosilganda saytni ochadi, callback handler kerak emas",
+    "callback_data yuboradi",
+    "Ishlamaydi",
+    "Matn yuboradi"
+   ]
+  },
+  {
+   "q": "<p>Callback javobini alohida qalqib chiquvchi oynada ko'rsatish uchun nima qo'shiladi?</p>",
+   "options": [
+    "<code>await callback.answer(\"...\", show_alert=True)</code>",
+    "<code>message.popup()</code>",
+    "<code>callback.alert()</code>",
+    "<code>show_alert</code> ishlamaydi"
+   ]
+  }
+ ],
+ "source": "11-inline-klaviatura"
+}

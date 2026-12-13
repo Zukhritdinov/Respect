@@ -1,0 +1,83 @@
+{
+ "id": "4.1",
+ "topic": 4,
+ "title": "Reply klaviatura — tugmalar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Chat pastida chiqadigan tugmalar (ReplyKeyboardMarkup) yaratish, joylash va yashirishni bilish.</p>\n<div class=\"theory\"><p>Foydalanuvchини har safar qo'лда yozишга majburlaш — noqulай. Telegram'да <strong>tugмалар</strong> bor: foydalanuvchи bosса bo'лди. Bu darsда pastда, yoziш oynаси ustида chiqадиган <strong>Reply klaviatura</strong> ни o'rganamiz.</p>\n<h2>Reply klaviatura nima</h2>\n<p><strong>Reply klaviatura</strong> — yoziш maydoни o'rнида chiqадиган tugмалар. Tugмани bossangiz — uning <strong>matni</strong> botга oddiy xabar sifatида yuborилади. Ya'ni \"Menyu\" tugмаси aslида <code>Menyu</code> degan matn yuborади.</p>\n<p>Shuning uchun uni <strong>8-darsдаги <code>F.text == \"...\"</code></strong> bilan birga ishlатамiz: tugма matnни yuborади, handler esа o'sha matnни ushlайди.</p>\n<h2>Oddiy klaviatura yaratish</h2>\n<p>Uchta klassни import qilamiz:</p>\n<pre>from aiogram.types import ReplyKeyboardMarkup, KeyboardButton</pre>\n<ul><li><code>KeyboardButton</code> — bitta tugма;</li><li><code>ReplyKeyboardMarkup</code> — tugмалар <strong>to'plами</strong> (klaviatura).</li></ul>\n<pre>keyboard = ReplyKeyboardMarkup(\n    keyboard=[\n        [KeyboardButton(text=\"Menyu\"), KeyboardButton(text=\"Yordam\")],\n        [KeyboardButton(text=\"Biz haqimizda\")],\n    ],\n    resize_keyboard=True,\n)</pre>\n<p><code>keyboard</code> — bu <strong>ro'yxatlar ro'yxati</strong>. Har ichки ro'yxat — bitta <strong>qator</strong>. Yuqoридаги misolда:</p>\n<ul><li>1-qator: <code>Menyu</code>, <code>Yordam</code> (yonма-yon);</li><li>2-qator: <code>Biz haqimizda</code> (o'зи).</li></ul>\n<p><code>resize_keyboard=True</code> — tugмаларни ekrанга moslaб kичkinaроq qiladi (busiz ular juда katta bo'ладi). <strong>Doim</strong> <code>True</code> qo'yинг.</p>\n<h2>Klaviaturani yuborish</h2>\n<p>Klaviaturани xabar bilan birga <code>reply_markup</code> orqали yuboramiz:</p>\n<pre>@dp.message(CommandStart())\nasync def start_cmd(message: Message):\n    await message.answer(\"Tanlang:\", reply_markup=keyboard)</pre>\n<p>Endi foydalanuvchида pastда 3 ta tugма chiqади. Biror tugмани bossа — uning matni botга yuborилади, va biz uni ushlаймiz:</p>\n<pre>@dp.message(F.text == \"Yordam\")\nasync def help_btn(message: Message):\n    await message.answer(\"Bu yordam bo'limi.\")</pre>\n<h2>one_time_keyboard</h2>\n<p><code>one_time_keyboard=True</code> qo'ysangiz, foydalanuvchи bitta tugма bosganдан keyин klaviatura <strong>yiqilади</strong> (yashiriнади, lekin yo'qolмайди):</p>\n<pre>keyboard = ReplyKeyboardMarkup(\n    keyboard=[[KeyboardButton(text=\"Tayyor\")]],\n    resize_keyboard=True,\n    one_time_keyboard=True,\n)</pre>\n<h2>Klaviaturani olib tashlash</h2>\n<p>Klaviaturани butunlай <strong>yo'qотиш</strong> uchun <code>ReplyKeyboardRemove</code> yuborilади:</p>\n<pre>from aiogram.types import ReplyKeyboardRemove\n\n@dp.message(F.text == \"Yopish\")\nasync def close_kb(message: Message):\n    await message.answer(\"Klaviatura yopildi.\", reply_markup=ReplyKeyboardRemove())</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Tugma matni va handler bir xil bo'lsin</div><p>Reply tugма faqat o'з <strong>matnини</strong> yuborади — hech qanday \"sehrли bog'liqлik\" yo'q. Agar tugма <code>text=\"Menyu\"</code> bo'lса, uni ushlайдиган handler ham aynan <code>F.text == \"Menyu\"</code> bo'лиши kerak. Harf, bo'шлиq yoki emoji farq qilса — handler ishlамайди. Tugма va handlerда <strong>bir xil</strong> matn yozинг.</p></div>\n<h2>To'liq misol</h2>\n<pre>import asyncio, os\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher, F\nfrom aiogram.filters import CommandStart\nfrom aiogram.types import (\n    Message, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove,\n)\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\nmain_kb = ReplyKeyboardMarkup(\n    keyboard=[\n        [KeyboardButton(text=\"Menyu\"), KeyboardButton(text=\"Yordam\")],\n        [KeyboardButton(text=\"Yopish\")],\n    ],\n    resize_keyboard=True,\n)\n\n\n@dp.message(CommandStart())\nasync def start_cmd(message: Message):\n    await message.answer(\"Tanlang:\", reply_markup=main_kb)\n\n\n@dp.message(F.text == \"Menyu\")\nasync def menu_btn(message: Message):\n    await message.answer(\"Bu menyu.\")\n\n\n@dp.message(F.text == \"Yordam\")\nasync def help_btn(message: Message):\n    await message.answer(\"Bu yordam.\")\n\n\n@dp.message(F.text == \"Yopish\")\nasync def close_btn(message: Message):\n    await message.answer(\"Yopildi.\", reply_markup=ReplyKeyboardRemove())\n\n\nasync def main():\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<h2>Qanday ko'rinadi</h2>\n<p>Reply klaviatura yoziш maydoни ustida, katta bo'z tugмалar bo'lib chiqади. Tugмалarни tahrирlaб ko'rинг:</p></div>\n<div class=\"demo\"><p class=\"ex-title\">🧪 Jonli misol</p><div class=\"css-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div class=\\&quot;tg\\&quot;&gt;\\n  &lt;div class=\\&quot;msg bot\\&quot;&gt;Tanlang:&lt;/div&gt;\\n  &lt;div class=\\&quot;rkb\\&quot;&gt;\\n    &lt;button&gt;Menyu&lt;/button&gt;\\n    &lt;button&gt;Yordam&lt;/button&gt;\\n  &lt;/div&gt;\\n  &lt;div class=\\&quot;rkb\\&quot;&gt;\\n    &lt;button&gt;Yopish&lt;/button&gt;\\n  &lt;/div&gt;\\n&lt;/div&gt;&quot;, &quot;css&quot;: &quot;.tg { background:#dfe6ee; padding:14px; border-radius:12px;\\n      font-family:-apple-system,\\&quot;Segoe UI\\&quot;,Roboto,sans-serif; }\\n.msg { max-width:260px; padding:9px 13px; border-radius:14px; font-size:15px;\\n       background:#fff; color:#17212b; border-bottom-left-radius:4px;\\n       box-shadow:0 1px 1px rgba(0,0,0,.08); margin-bottom:12px; }\\n.rkb { display:flex; gap:6px; margin-top:6px; }\\n.rkb button { flex:1; border:none; background:#fff; color:#17212b; padding:11px;\\n       border-radius:8px; font-size:15px; cursor:pointer; box-shadow:0 1px 1px rgba(0,0,0,.1); }\\n.rkb button:hover { background:#f2f5f8; }&quot;, &quot;h&quot;: 230, &quot;first&quot;: &quot;python&quot;}\"></div></div>\n<div class=\"theory\"><h2>✍️ Mashq</h2>\n<p>Ikки qatorли reply klaviatura yasang: 1-qatorда \"Katalog\" va \"Savatcha\", 2-qatorда \"Yordam\". <code>/start</code> da uни yuboring.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram.types import ReplyKeyboardMarkup, KeyboardButton\n\nkb = ReplyKeyboardMarkup(\n    keyboard=[\n        [KeyboardButton(text=\"Katalog\"), KeyboardButton(text=\"Savatcha\")],\n        [KeyboardButton(text=\"Yordam\")],\n    ],\n    resize_keyboard=True,\n)\n\n# /start ichida:\nawait message.answer(\"Tanlang:\", reply_markup=kb)</pre>\n<p>Har ichки ro'yxat — bitta qator; <code>resize_keyboard=True</code> ni unutmanг.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Reply klaviaturada tugma bosilganda botga nima yuboriladi?</p>",
+   "options": [
+    "Tugmaning raqami",
+    "Maxsus kod",
+    "Hech narsa",
+    "Tugmaning matni oddiy xabar sifatida"
+   ]
+  },
+  {
+   "q": "<p><code>ReplyKeyboardMarkup</code> dagi <code>keyboard</code> nima ko'rinishda bo'ladi?</p>",
+   "options": [
+    "Ro'yxatlar ro'yxati — har ichki ro'yxat bitta qator",
+    "Lug'at (dict)",
+    "Matn",
+    "Oddiy bitta ro'yxat"
+   ]
+  },
+  {
+   "q": "<p><code>resize_keyboard=True</code> nima qiladi?</p>",
+   "options": [
+    "Rang beradi",
+    "Tugmalarni ekranga moslab kichikroq qiladi",
+    "Botni qayta ishga tushiradi",
+    "Tugmalarni o'chiradi"
+   ]
+  },
+  {
+   "q": "<p>Klaviatura xabar bilan qaysi parametr orqali yuboriladi?</p>",
+   "options": [
+    "<code>markup=...</code>",
+    "<code>buttons=...</code>",
+    "<code>reply_markup=keyboard</code>",
+    "<code>keyboard=...</code>"
+   ]
+  },
+  {
+   "q": "<p><code>one_time_keyboard=True</code> nima qiladi?</p>",
+   "options": [
+    "Bitta tugma bosilgandan keyin klaviaturani yig'adi (yashiradi)",
+    "Botni to'xtatadi",
+    "Hech narsa",
+    "Tugmalarni ko'paytiradi"
+   ]
+  },
+  {
+   "q": "<p>Klaviaturani butunlay olib tashlash uchun nima yuboriladi?</p>",
+   "options": [
+    "<code>keyboard=[]</code>",
+    "<code>ReplyKeyboardRemove()</code>",
+    "<code>None</code>",
+    "<code>delete_keyboard()</code>"
+   ]
+  },
+  {
+   "q": "<p>Tugma <code>text=\"Menyu\"</code>, lekin handler <code>F.text == \"menyu\"</code> (kichik harf). Nima bo'ladi?</p>",
+   "options": [
+    "Klaviatura yopiladi",
+    "Baribir ishlaydi",
+    "Handler ishlamaydi — matnlar aynan bir xil emas",
+    "Bot xato beradi"
+   ]
+  },
+  {
+   "q": "<p>Ikki tugmani bitta qatorda yonma-yon qo'yish uchun nima qilinadi?</p>",
+   "options": [
+    "<code>resize_keyboard</code>",
+    "Mumkin emas",
+    "Har birini alohida ichki ro'yxatga",
+    "Ularni bitta ichki ro'yxatga joylash: <code>[KeyboardButton(...), KeyboardButton(...)]</code>"
+   ]
+  }
+ ],
+ "source": "10-reply-klaviatura"
+}

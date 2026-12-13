@@ -1,0 +1,83 @@
+{
+ "id": "7.2",
+ "topic": 7,
+ "title": "Middleware — oraliq qatlam",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Middleware g'oyasini tushunish, har xabar oldidan ishlaydigan oraliq qatlam yozishni bilish.</p>\n<div class=\"theory\"><p>Tasavvur qiling: <strong>har</strong> xabarда foydalanuvchини bazага yozиб qo'yиsh kerak, yoki har xabarни log qilиш, yoki har handlerга vaqtни uzatиш kerak. Buni har handlerга alohida yozиш — takror va chalkaш. Yechим — <strong>Middleware</strong>.</p>\n<h2>Middleware nima</h2>\n<p><strong>Middleware</strong> (o'qилishi: \"midl-veer\") — xabar handlerга <strong>yetib borишидан oldin</strong> (yoki keyин) ishlaydigan <strong>oraliq qatlam</strong>. Uni \"nazoratчи\" deб tasavvur qiling: har xabar avval undан o'tади, keyин handlerга boradi.</p>\n<pre>Xabar --&gt; [MIDDLEWARE] --&gt; Handler --&gt; Javob</pre>\n<p>Middleware'да <strong>har xabarга</strong> tegishли umumий ishni bajarasiz: log yoziш, foydalanuvchини bazага qo'шиш, ruxsатни tekshириш, vaqtni o'lchaш va h.k. Handlerни <strong>o'zgaртирмай</strong> turиб.</p>\n<h2>Oddiy middleware</h2>\n<p>Middleware — bu maxsus klass. Eng muhim qism — <code>__call__</code> metodи:</p>\n<pre>from aiogram import BaseMiddleware\nfrom aiogram.types import Message\n\nclass LogMiddleware(BaseMiddleware):\n    async def __call__(self, handler, event, data):\n        # Handler'dan OLDIN:\n        print(f\"Yangi xabar: {event.text}\")\n\n        # Handlerni chaqiramiz:\n        result = await handler(event, data)\n\n        # Handler'dan KEYIN:\n        print(\"Xabar qayta ishlandi\")\n\n        return result</pre>\n<p>Uchта argument <code>__call__</code> da doim keladi:</p>\n<ul><li><code>handler</code> — chaqirилаётган <strong>haqiqий handler</strong> (sizning funksiyangiz);</li><li><code>event</code> — <strong>hodisа</strong> (bu yerда — <code>Message</code>);</li><li><code>data</code> — handlerга uzatилaётган qo'шимча ma'лумотlар (lug'at).</li></ul>\n<p>Eng muhim qatор — <code>result = await handler(event, data)</code>: aynан shu yerда <strong>handler chaqirилади</strong>. Undan <strong>oldinги</strong> kod — handlergача, <strong>keyинги</strong> kod — handlerдан so'ng ishlaydi.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">await handler(...) ni UNUTMANG</div><p>Agar <code>await handler(event, data)</code> ni yozмаsangiz, handler <strong>umuman chaqirилмайди</strong> — ya'ni botingiz hech narsага javob berмайди! Middleware'ning vazifasi — handlerни <strong>o'rab olиш</strong>, uni <strong>to'xтатiш</strong> emas (maxsus holatlarдан tashqари, masalan bloklanган foydalanuvчини to'xtatiш).</p></div>\n<h2>Middleware'ni ulash</h2>\n<p>Yozган middleware'ni dispatcherга <strong>ulaймiz</strong>. Xabarlар uchun <code>message.middleware</code>:</p>\n<pre>dp.message.middleware(LogMiddleware())</pre>\n<p>Endi <strong>har</strong> matnли xabar avval <code>LogMiddleware</code> dan o'тади, keyин handlerга boradi.</p>\n<ul><li><code>dp.message.middleware(...)</code> — xabarlар uchun;</li><li><code>dp.callback_query.middleware(...)</code> — inline tugмалар uchun.</li></ul>\n<h2>Amaliy misol: har foydalanuvchini bazaga yozish</h2>\n<p>Middleware'ning eng ko'p ishlatiladigan holати — har aktiv foydalanuvchини avtomatik bazага qo'шиш (6-modul):</p>\n<pre>import database as db\n\nclass UserMiddleware(BaseMiddleware):\n    async def __call__(self, handler, event, data):\n        # Har xabarда foydalanuvchини bazага qo'shamiz\n        db.user_qosh(event.from_user.id, event.from_user.first_name)\n        return await handler(event, data)</pre>\n<p>Endi hech bir handlerда <code>db.user_qosh(...)</code> yozиш kerak emas — middleware <strong>har</strong> xabarда buni avtomatik qiladi. Kod toza, takror yo'q.</p>\n<h2>data orqali handlerга ma'lumot uzatish</h2>\n<p>Middleware <code>data</code> lug'atига biror narsа qo'ysа, handler uni <strong>parametr</strong> sifatida olа oladi:</p>\n<pre>class DbMiddleware(BaseMiddleware):\n    async def __call__(self, handler, event, data):\n        data[\"baza\"] = db          # handlerга \"baza\" ni uzatamiz\n        return await handler(event, data)</pre>\n<p>Handlerда:</p>\n<pre>@dp.message(Command(\"stat\"))\nasync def stat(message: Message, baza):   # \"baza\" avtomatik keladi\n    son = baza.userlar_soni()\n    await message.answer(f\"{son} ta foydalanuvchi\")</pre>\n<p>Bu — FSM'даги <code>state: FSMContext</code> bilan <strong>bir xil</strong> mexanизм (13-dars): aiogram <code>data</code> dagi narsаni nomи bo'yicha handlerга beradi.</p>\n<h2>To'liq misol</h2>\n<pre>import asyncio, os\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher, BaseMiddleware\nfrom aiogram.filters import CommandStart\nfrom aiogram.types import Message\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\n\nclass LogMiddleware(BaseMiddleware):\n    async def __call__(self, handler, event, data):\n        print(f\"[LOG] {event.from_user.id}: {event.text}\")\n        return await handler(event, data)\n\n\ndp.message.middleware(LogMiddleware())\n\n\n@dp.message(CommandStart())\nasync def start(message: Message):\n    await message.answer(\"Salom!\")\n\n\nasync def main():\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<p>Endi har xabarда terminalда log chiqади, keyин handler ishlaydi.</p>\n<h2>✍️ Mashq</h2>\n<p>Har xabar oldidan foydalanuvчи ID'сини va matnини terminalга chiqаradigan middleware yozинг va uни dispatcher'ga ulanг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram import BaseMiddleware\nfrom aiogram.types import Message\n\nclass LogMiddleware(BaseMiddleware):\n    async def __call__(self, handler, event, data):\n        print(f\"[LOG] {event.from_user.id}: {event.text}\")\n        return await handler(event, data)\n\n\ndp.message.middleware(LogMiddleware())</pre>\n<p><code>return await handler(event, data)</code> ni unutmanг — aks holда bot javob berмайди!</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Middleware nima?</p>",
+   "options": [
+    "Xabar handlerga yetib borishidan oldin/keyin ishlaydigan oraliq qatlam",
+    "Media fayl",
+    "Baza funksiyasi",
+    "Klaviatura turi"
+   ]
+  },
+  {
+   "q": "<p>Middleware qanday vazifalar uchun ishlatiladi?</p>",
+   "options": [
+    "Faqat token olish",
+    "Faqat bazani yaratish",
+    "Har xabarга tegishli umumiy ish: log, foydalanuvchini saqlash, ruxsat tekshirish",
+    "Faqat rasm yuborish"
+   ]
+  },
+  {
+   "q": "<p>Middleware klassida eng muhim metod qaysi?</p>",
+   "options": [
+    "<code>run</code>",
+    "<code>process</code>",
+    "<code>__init__</code>",
+    "<code>__call__(self, handler, event, data)</code>"
+   ]
+  },
+  {
+   "q": "<p>Middleware ichida handler qaysi qator bilan chaqiriladi?</p>",
+   "options": [
+    "<code>await handler(event, data)</code>",
+    "<code>handler.run()</code>",
+    "<code>return handler</code>",
+    "<code>self.handler()</code>"
+   ]
+  },
+  {
+   "q": "<p><code>await handler(event, data)</code> ni yozmasangiz nima bo'ladi?</p>",
+   "options": [
+    "Hech qanday farqi yo'q",
+    "Xato chiqadi",
+    "Handler umuman chaqirilmaydi — bot javob bermaydi",
+    "Bot tezlashadi"
+   ]
+  },
+  {
+   "q": "<p>Xabarlar uchun middleware qanday ulanadi?</p>",
+   "options": [
+    "<code>dp.message.middleware(LogMiddleware())</code>",
+    "<code>dp.middleware = ...</code>",
+    "<code>LogMiddleware.start()</code>",
+    "<code>dp.add(LogMiddleware)</code>"
+   ]
+  },
+  {
+   "q": "<p>Middleware <code>data[\"baza\"] = db</code> qilsa, handler buni qanday oladi?</p>",
+   "options": [
+    "Handlerда <code>baza</code> nomli parametr sifatida avtomatik keladi",
+    "Global o'zgaruvchi orqали",
+    "Olib bo'lmaydi",
+    "<code>data.baza</code> bilan"
+   ]
+  },
+  {
+   "q": "<p>Har foydalanuvchini bazaga yozishда middleware'ning afzalligi nima?</p>",
+   "options": [
+    "Tezroq ishlaydi",
+    "Hech bir handlerда takror yozmay, bitta joyda avtomatik bajariladi",
+    "Token kerak emas",
+    "Baza kerak emas"
+   ]
+  }
+ ],
+ "source": "20-middleware"
+}

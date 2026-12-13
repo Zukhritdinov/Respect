@@ -1,0 +1,735 @@
+{
+ "lessons": {
+  "1.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    0,
+    2,
+    2,
+    0,
+    2
+   ],
+   "explain": [
+    "Botning \"aqli\" — kod; u o'zidan o'zi emas, siz o'rgatganingizcha javob beradi.",
+    "Siz botga \"agar shunday xabar kelsa, shunday javob ber\" deb kod yozasiz.",
+    "Server xabarni kodingizga uzatadi; kod javobni serverga, u foydalanuvchiga qaytaradi.",
+    "Polling oddiy va boshlash uchun qulay; webhook'ni keyinroq eslatamiz.",
+    "aiogram Telegram API bilan ishlashni osonlashtiradigan Python kutubxonasi.",
+    "Async bot ko'p so'rovni bir vaqtda samarali qayta ishlaydi.",
+    "aiogram 2.x sintaksisi 3.x da ishlamaydi; misol qidirganda \"aiogram 3\" ekaniga e'tibor bering."
+   ]
+  },
+  "1.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    0,
+    2,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "<code>python --version</code> o'rnatilgan Python versiyasini chiqaradi (3.10+ kerak).",
+    "venv kutubxonalarni loyihalar orasida aralashtirmaydi — professional standart.",
+    "<code>python -m venv venv</code> loyihada <code>venv</code> papkasini yaratadi.",
+    "Faollashtirgach <code>(venv)</code> ko'rinadi; terminalni qayta ochsangiz, yana activate qilish kerak.",
+    "<code>pip install aiogram</code> kutubxonani virtual muhitga o'rnatadi.",
+    "Maxfiy token <code>.env</code> faylida saqlanadi va <code>.gitignore</code> ga qo'shiladi.",
+    "<code>.env</code> da <code>BOT_TOKEN=qiymat</code> satri turadi; dastur uni o'qib oladi."
+   ]
+  },
+  "1.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   "explain": [
+    "BotFather — \"botlar yaratadigan bot\"; undan yangi bot va token olasiz.",
+    "<code>/newbot</code> dan keyin BotFather nom va username so'raydi.",
+    "Telegram username noyob va <code>bot</code> bilan tugashini talab qiladi.",
+    "Token orqali kodingiz \"men falon botman\" deb isbotlaydi; u maxfiy.",
+    "<code>/revoke</code> eski tokenni bekor qiladi; eskisi bilan endi botni boshqarib bo'lmaydi.",
+    "<code>python-dotenv</code> <code>.env</code> ni o'qiydi; token kodda ko'rinmaydi.",
+    "Tokenni koddа ochiq qoldirib GitHub'ga qo'yish — eng keng tarqalgan xavfli xato."
+   ]
+  },
+  "2.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    3,
+    0,
+    0,
+    1,
+    0,
+    3
+   ],
+   "explain": [
+    "Bot — Telegram bilan gaplashadi, Dispatcher — yo'naltiradi, main() — ishga tushiradi.",
+    "<code>Bot</code> — Telegram bilan aloqadagi obyekt; unga token beriladi.",
+    "Dispatcher — \"yo'naltiruvchi\"; xabarni to'g'ri handlerga uzatadi.",
+    "2.x da <code>Dispatcher(bot)</code> edi; 3.x da bo'sh yaratiladi.",
+    "aiogram async bo'lgani uchun ko'p amallarga <code>await</code> qo'yiladi.",
+    "Async bot bittasini kutayotganda boshqasiga javob bera oladi.",
+    "<code>start_polling</code> — polling'ni boshlaydi; bot Ctrl+C gacha ishlab turadi.",
+    "Bot \"yonadi\", lekin handler bo'lmagani uchun javob bermaydi — keyingi darsda qo'shamiz."
+   ]
+  },
+  "2.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    1,
+    3,
+    3,
+    2,
+    3,
+    1
+   ],
+   "explain": [
+    "Handler kelgan xabar/voqeaga javob beradi; Dispatcher mos handlerni topadi.",
+    "<code>@dp.message(...)</code> dekoratori + <code>async def</code> funksiyasi birga handlerni tashkil qiladi.",
+    "<code>CommandStart()</code> filtri handlerни faqat <code>/start</code> buyrug'iga bog'laydi.",
+    "Filtrlar <code>aiogram.filters</code> modulida joylashgan.",
+    "<code>message</code> da matn, yuboruvchi, chat va boshqalar bor; aiogram uni o'zi beradi.",
+    "<code>message.answer(...)</code> chatga javob yuboradi; serverga murojaat bo'lgani uchun <code>await</code> bilan.",
+    "Odatda <code>answer</code>; <code>reply</code> aynan qaysi xabarga javob ekanini ko'rsatganda qulay.",
+    "<code>message.from_user</code> yuboruvchi haqidagi ma'lumot: <code>id</code>, <code>first_name</code> va h.k."
+   ]
+  },
+  "2.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    1,
+    0,
+    3,
+    3,
+    0,
+    2,
+    0
+   ],
+   "explain": [
+    "Virtual muhit faol bo'lganda <code>python bot.py</code> botni ishga tushiradi.",
+    "<code>start_polling</code> botni Ctrl+C gacha ishlab turadigan holatda ushlab turadi.",
+    "<code>Ctrl + C</code> botni to'xtatadi va terminalni bo'shatadi.",
+    "Terminalni yopsangiz bot \"uxlaydi\"; doim ishlashi uchun serverga deploy kerak.",
+    "Shunda bot qayta ishga tushganda yuzlab eski xabarga birdan javob bermaydi.",
+    "Bu qator polling boshlanishidan oldin eski yangilanishlarni tashlaydi.",
+    "<code>(venv)</code> faol ekanini va <code>pip install aiogram</code> qilinganini tekshiring.",
+    "Handler yoki dekorator bo'lmasa, bot \"yonadi\" lekin javob bermaydi."
+   ]
+  },
+  "3.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    1,
+    3,
+    0,
+    3,
+    0,
+    3
+   ],
+   "explain": [
+    "<code>Command(\"help\")</code> <code>/help</code> ni ushlaydi; <code>/</code> ni yozmaysiz, aiogram o'zi qo'shadi.",
+    "Vergul bilan sanalgan buyruqlarning har biri bir xil handlerni ishlatadi.",
+    "Filtrsiz <code>@dp.message()</code> har qanday (buyruq bo'lmagan) xabarga javob beradi.",
+    "aiogram birinchi mos handlerni ishlatadi; umumiy handler yuqorida bo'lsa, qolganlari ishlamaydi.",
+    "Tartib muhim: umumiy handler barcha xabarni \"yutib\" yuboradi.",
+    "<code>set_my_commands</code> ga <code>BotCommand</code> ro'yxati beriladi; Telegram menyuda ko'rsatadi.",
+    "<code>command</code> — buyruq nomi (/ siz), <code>description</code> — menyuда ko'rinadigan tushuntirish.",
+    "<code>set_my_commands</code> faqat ro'yxatni ko'rsatadi; javobni handlerlar beradi."
+   ]
+  },
+  "3.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    3,
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   "explain": [
+    "<code>F</code> to'g'ridan-to'g'ri <code>aiogram</code> dan import qilinadi.",
+    "<code>F.photo</code> xabarda rasm bor-yo'qligini tekshiradi.",
+    "<code>F.text == \"...\"</code> matnning aniq tengligini tekshiradi (tugma matni uchun ham).",
+    "<code>.lower()</code> matnni kichik harfga o'tkazadi, shunda MENYU/menyu farq qilmaydi.",
+    "<code>.contains(...)</code> matn tarkibida so'z borligini tekshiradi.",
+    "<code>~F.text.contains(\"spam\")</code> — \"spam\" so'zi bo'lmagan xabarlarga ishlaydi.",
+    "<code>|</code> — YOKI; vergul esa VA (hamma shart) ma'nosini beradi.",
+    "Vergul bilan sanalgan shartlar \"VA\" (hammasi bajarilsin) ma'nosida."
+   ]
+  },
+  "3.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2
+   ],
+   "explain": [
+    "Router handlerlarni bo'limlarga ajratadi; <code>dp</code> ularni biriktiradi.",
+    "Alohida faylда handlerlar o'z <code>router</code> iga yoziladi.",
+    "<code>include_router</code> router ichidagi hamma handlerni dispatcher'ga qo'shadi.",
+    "<code>include_routers</code> (ko'plik) bir nechta router'ni birdan ulaydi.",
+    "Router katta loyihani boshqariladigan va toza qiladi; professional standart.",
+    "Router darajasidagi filtr barcha handlerlariga birdan ta'sir qiladi.",
+    "Tartib muhim; umumiy handlerlar oxirga qo'yiladi.",
+    "Bog'liq narsalarni alohida fayllarга joylash — kodni toza saqlaydi."
+   ]
+  },
+  "4.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": [
+    "Reply tugma o'z matnini yuboradi; shuning uchun <code>F.text == \"...\"</code> bilan ushlanadi.",
+    "Har ichki ro'yxat bir qator tugmalarni bildiradi.",
+    "Busiz tugmalar juda katta bo'ladi; doim <code>True</code> qo'yish tavsiya etiladi.",
+    "<code>message.answer(\"...\", reply_markup=keyboard)</code> klaviaturani biriktiradi.",
+    "Foydalanuvchi tanlagach klaviatura yig'iladi, lekin butunlay o'chmaydi.",
+    "<code>reply_markup=ReplyKeyboardRemove()</code> klaviaturani yo'qotadi.",
+    "Tugma matni va handler sharti aynan mos kelishi kerak (harf, bo'shliq, emoji ham).",
+    "Bitta ichki ro'yxatdagi tugmalar bir qatorda yonma-yon chiqadi."
+   ]
+  },
+  "4.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    2,
+    0,
+    1,
+    3,
+    0,
+    0
+   ],
+   "explain": [
+    "Inline tugmalar aynan o'sha xabar ostiga joylashadi.",
+    "Reply'dan farqi: inline tugma matn emas, callback_data yuboradi.",
+    "Inline tugma callback_query hodisasini yuboradi, message emas.",
+    "<code>text</code> — ko'rinadigan yozuv, <code>callback_data</code> — ushlaydigan belgi.",
+    "<code>callback.answer()</code> Telegram'ga \"qabul qilindi\" deydi va soatni yo'qotadi; doim yozing.",
+    "<code>edit_text</code> eski xabarni o'rnida o'zgartiradi (tugmalar ham yo'qoladi).",
+    "<code>url</code> berilgan tugma havola bo'ladi; alohida handler shart emas.",
+    "<code>show_alert=True</code> matnni alohida oyna sifatida ko'rsatadi."
+   ]
+  },
+  "4.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "explain": [
+    "Builder tugmalarni birma-bir (tsiklda) qo'shishga imkon beradi.",
+    "Builder'lar <code>aiogram.utils.keyboard</code> modulida.",
+    "<code>button(...)</code> metodi tugma qo'shadi; uni tsikl ichida istagancha chaqirasiz.",
+    "<code>adjust</code> qatordagi tugmalar sonini belgilaydi.",
+    "<code>as_markup()</code> builder'ni <code>reply_markup</code> ga beriladigan obyektga aylantiradi.",
+    "<code>startswith</code> berilgan boshlanishli barcha callbacklarni ushlaydi.",
+    "<code>.split(\"_\")</code> -&gt; <code>[\"num\", \"7\"]</code>, <code>[1]</code> -&gt; ikkinchi qism <code>\"7\"</code> (matn ko'rinishida).",
+    "callback_data'ga istalgan belgini qo'yish mumkin, ammo 64 belgi chegarasi bor."
+   ]
+  },
+  "5.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    0,
+    3,
+    0,
+    1,
+    2,
+    1
+   ],
+   "explain": [
+    "FSM \"hozir qaysi bosqichdamiz\" degan holatni eslab turadi.",
+    "FSM foydalanuvchini holatdan holatga o'tkazadigan tizim.",
+    "<code>class Registration(StatesGroup): name = State()</code> — har atribut bitta holat.",
+    "aiogram <code>state: FSMContext</code> ni o'zi to'ldiradi; u orqali holatni o'qib-o'zgartirasiz.",
+    "<code>set_state</code> foydalanuvchining joriy holatini belgilaydi.",
+    "Holat filtr sifatida beriladi — handler shu holatdagina ishlaydi.",
+    "<code>clear()</code> holatni tozalaydi, foydalanuvchi \"bosh\" holatga qaytadi.",
+    "Standart MemoryStorage xotirada ishlaydi; qayta ishga tushganda holat yo'qoladi."
+   ]
+  },
+  "5.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "explain": [
+    "<code>state</code> ham holatni, ham kichik \"quticha\" (ma'lumot)ni boshqaradi.",
+    "<code>update_data</code> qutichaga kalit–qiymat qo'shadi.",
+    "<code>update_data</code> mavjud ma'lumotni o'chirmay, ustiga qo'shadi.",
+    "<code>get_data()</code> barcha saqlangan kalit–qiymatlarni lug'at sifatida beradi.",
+    "<code>clear()</code> ma'lumotni ham o'chiradi; shuning uchun oldin o'qib olinadi.",
+    "<code>message.text</code> faqat matnli xabarda bo'ladi; aks holda <code>None</code>.",
+    "<code>.isdigit()</code> matn to'liq raqam ekanini tekshiradi (yosh kabi).",
+    "Holat o'sha bosqichда qolgani uchun bir xil savol qayta beriladi."
+   ]
+  },
+  "5.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    1,
+    3,
+    3,
+    0,
+    0
+   ],
+   "explain": [
+    "<code>\"*\"</code> barcha holatni (va holatsiz paytni) bildiradi.",
+    "Holat yo'q bo'lsa <code>None</code>; shuning uchun bekor qilishdan oldin shuni tekshiramiz.",
+    "<code>get_state()</code> joriy holatni o'qiydi, o'zgartirmaydi.",
+    "Holat callback_query handlerига filtr sifatida qo'yiladi.",
+    "Vergul bilan sanalgan filtrlar \"VA\" ma'nosida (8-dars).",
+    "<code>clear()</code> jarayonni to'xtatadi va holatни tozalaydi.",
+    "<code>return</code> holatni o'zgartirmaydi, shuning uchun bir xil bosqich takrorlanadi.",
+    "Har callback handlerда <code>callback.answer()</code> yozish kerak (11-dars)."
+   ]
+  },
+  "6.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    0,
+    3
+   ],
+   "explain": [
+    "Doimiy saqlash uchun ma'lumot diskdagi bazaga yoziladi.",
+    "Jadval = ustunlar (maydonlar) + qatorlar (yozuvlar).",
+    "SQLite sodda, bepul va kichik botlar uchun yetarli.",
+    "<code>connect</code> baza fayliga ulanish (connection) ochadi.",
+    "Cursor — buyruqlarni bajaradigan vosita.",
+    "<code>CREATE TABLE IF NOT EXISTS ...</code> jadval yaratadi (bor bo'lsa tegmaydi).",
+    "Bu ustunni qo'lda to'ldirmaysiz; baza 1, 2, 3... deb beradi.",
+    "<code>commit()</code> ni unutsangiz o'zgarishlar saqlanmay yo'qoladi."
+   ]
+  },
+  "6.2": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    2,
+    2,
+    0,
+    2,
+    3,
+    3
+   ],
+   "explain": [
+    "<code>INSERT INTO ... VALUES (...)</code> yangi qator qo'shadi.",
+    "<code>?</code> o'rniga qiymatlar ikkinchi argumentда tuple bilan beriladi.",
+    "Doim <code>?</code> va tuple ishlating — baza qiymatlarni xavfsiz qo'yadi.",
+    "Vergulsiz <code>(ism)</code> oddiy qavs bo'ladi, tuple emas.",
+    "<code>fetchall()</code> barcha natijani ro'yxatда beradi; har element — tuple.",
+    "Shuning uchun <code>if qator:</code> bilan tekshiriladi.",
+    "<code>WHERE</code> shart qatorlarni filtrlaydi.",
+    "WHERE'siz UPDATE/DELETE hamma qatorga ta'sir qiladi — doim WHERE bilan ishlang."
+   ]
+  },
+  "6.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    0,
+    3,
+    0
+   ],
+   "explain": [
+    "Router kabi (9-dars), bog'liq kodni alohida faylga ajratish toza usul.",
+    "UNIQUE bir xil user_id ikki marta yozilishiga yo'l qo'ymaydi.",
+    "Har foydalanuvchi bazaga faqat bir marta tushishini ta'minlaydi.",
+    "<code>message.from_user</code> — xabar egasiga oid ma'lumot (id, first_name, username).",
+    "Username ixtiyoriy; bo'lmaganda None keladi.",
+    "<code>IF NOT EXISTS</code> tufayli har safar xavfsiz chaqirsa bo'ladi.",
+    "<code>COUNT(*)</code> qatorlar sonini sanaydi; <code>fetchone()[0]</code> bilan olinadi.",
+    "Katta yuklamada PostgreSQL + asinxron yechimga o'tiladi (9-modul)."
+   ]
+  },
+  "7.1": {
+   "exercises": [],
+   "quiz": [
+    2,
+    0,
+    2,
+    0,
+    2,
+    2,
+    1,
+    0
+   ],
+   "explain": [
+    "Har media turining o'z metodi bor: answer_photo, answer_document, answer_video...",
+    "<code>FSInputFile</code> diskdagi faylni yuborishga tayyorlaydi.",
+    "Bir marta yuborilgan faylni keyin file_id bilan tez qayta yuborasiz.",
+    "file_id botга bog'langan; boshqa botда qayta ishlatib bo'lmaydi.",
+    "<code>F.photo</code> xabarda rasm borligini tekshiradi (8-dars).",
+    "Telegram rasmni bir nechta o'lchamда saqlaydi; oxirgisi eng kattasi.",
+    "<code>answer_photo(..., caption=\"...\")</code> rasm ostiga izoh qo'yadi.",
+    "Hujjat uchun <code>message.document</code> ichida file_name va file_id bor."
+   ]
+  },
+  "7.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0,
+    1
+   ],
+   "explain": [
+    "Har xabar avval middleware'dan o'tadi, keyin handlerga boradi.",
+    "Takrorlanadigan umumiy ishni bir joyda bajaradi.",
+    "<code>__call__</code> har xabarда chaqiriladi; uchta argument keladi.",
+    "Aynan shu qator haqiqiy handlerni ishga tushiradi.",
+    "Middleware handlerni o'rab oladi; uni chaqirmasangiz zanjir uziladi.",
+    "<code>dp.message.middleware(...)</code> xabarlar uchun, <code>dp.callback_query.middleware(...)</code> callbacklar uchun.",
+    "<code>data</code> lug'atидагi narsa nomi bo'yicha handlerга uzatiladi (state kabi).",
+    "Takrorni yo'qotadi — kod toza bo'ladi."
+   ]
+  },
+  "7.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    3,
+    3,
+    1,
+    3,
+    0,
+    2,
+    2
+   ],
+   "explain": [
+    "logging — professional jurnal tizimi; print oddiy chiqarish.",
+    "<code>level=INFO</code> qo'ysangiz INFO va undan yuqori darajalar ko'rinadi.",
+    "<code>try</code> — sinab ko'riladigan kod; <code>except</code> — xatoni ushlaydi.",
+    "Har xato turining o'z <code>except</code> i bo'ladi.",
+    "Avval aniq turlarni, oxirida (kerak bo'lsa) umumiy <code>except Exception</code>.",
+    "<code>logging.error(f\"...{e}\")</code> bilan xato tafsilotini jurnalга yozasiz.",
+    "Texnik tafsilot logga, foydalanuvchiga sodda xabar.",
+    "Kutilmagan xato bu yerда ushlanadi, bot yiqilmaydi."
+   ]
+  },
+  "8.1": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    0,
+    3,
+    3,
+    2,
+    2,
+    1
+   ],
+   "explain": [
+    "Admin — Telegram ID'si ADMIN_ID ga teng bo'lgan foydalanuvchi.",
+    "/id handleri yoki @userinfobot ID'ni ko'rsatadi.",
+    "Maxfiy/sozlama qiymatlar .env da saqlanadi (3-dars).",
+    "<code>message.from_user.id</code> son; taqqoslash uchun ADMIN_ID ham son bo'lsin.",
+    "Admin emaslarni <code>return</code> bilan to'xtatadi.",
+    "Filtr <code>__call__</code> da True bersa handler ishlaydi, False bersa o'tkazib yuboriladi.",
+    "Filtr False qaytaradi, handler ishga tushmaydi.",
+    "Filtr bilan oddiy foydalanuvchi admin buyrug'i borligini ham sezmaydi."
+   ]
+  },
+  "8.2": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    1,
+    2,
+    3,
+    1,
+    2,
+    0
+   ],
+   "explain": [
+    "Router bog'liq handlerlarni ajratadi (9-dars).",
+    "Router darajasidagi filtr hamma handlerига birdan ta'sir qiladi.",
+    "Takror yo'qoladi; hamma handler avtomatik himoyalanadi.",
+    "Umumiy (filtrsiz) handler oldinда bo'lsa admin buyruqlarni yutib yuborishi mumkin.",
+    "Shuning uchun admin router oldinroq ulanadi.",
+    "message va callback_query filtrlari alohida; ikkalasini ham qo'ying.",
+    "callback_query uchun alohida filter kerak.",
+    "Inline tugмалar (11-dars) bilan qulay panel tuziladi."
+   ]
+  },
+  "8.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    3,
+    0,
+    0,
+    3,
+    0,
+    2,
+    3
+   ],
+   "explain": [
+    "\"Rassilka\" — hamma foydalanuvчига e'lon tarqatish.",
+    "fetchall tuplelar beradi; <code>[qator[0] for ...]</code> bilan ID ro'yxati qilinadi.",
+    "<code>answer</code> faqat joriy chatга; boshqa chatга <code>bot.send_message(user_id, ...)</code>.",
+    "Bloklagan foydalanuvчига yuborib bo'lmaydi; xatoни ushlaб keyingiga o'tamiz.",
+    "Admin'dan matn kiritishini FSM holati bilan kutamiz (5-modul).",
+    "Juda tez yuborish Telegram tomonидан vaqtincha bloklanishga olib keladi.",
+    "Asinxron botда time.sleep hamma uchun javobni to'xtatadi (1-modul).",
+    "Bu dars avvalги deyarli barcha modullarni bir joyda ishlatadi."
+   ]
+  },
+  "9.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    1,
+    1,
+    3,
+    2,
+    3,
+    1,
+    2
+   ],
+   "explain": [
+    "Bitta fayl bo'lgani uchun katta yuklamada cheklangan.",
+    "Postgres server; ko'p dastur ulanа oladi, katta hajмни ko'taradi.",
+    "6-modul bilimи bu yerда ham asqotadi; farqlari kichik.",
+    "Object-Relational Mapping: jadval↔klass, qator↔obyekt.",
+    "jadval=klass, qator=obyekt, ustun=atribut.",
+    "Siz SQL yozmaysiz; ORM Python obyektini SQL'ga aylantiradi.",
+    "SQLAlchemy ORM; bazани almaштириш va xavfsizlikни osonlashtiradi.",
+    "<code>asyncpg</code> — asinxron drayver, aiogram bilan mos (<code>pip install sqlalchemy asyncpg</code>)."
+   ]
+  },
+  "9.2": {
+   "exercises": [],
+   "quiz": [
+    0,
+    2,
+    0,
+    1,
+    3,
+    2,
+    2,
+    1
+   ],
+   "explain": [
+    "Har model <code>Base</code> dan meros oladi — \"bu jadval\" belgisi.",
+    "<code>__tablename__ = \"users\"</code> jadval nomini beradi.",
+    "<code>Mapped[int]</code>/<code>Mapped[str]</code> tur, <code>mapped_column(...)</code> sozlama.",
+    "BigInteger katta sonlarni sig'diradi.",
+    "<code>create_async_engine(DB_URL)</code> bilan yaratiladi.",
+    "Parol bor — token kabi .env da saqlanadi.",
+    "<code>async_sessionmaker(engine)</code> session yasovchi yaratadi.",
+    "6-moduldagi CREATE TABLE o'rnini bosadi; <code>async with engine.begin()</code> ichida chaqiriladi."
+   ]
+  },
+  "9.3": {
+   "exercises": [],
+   "quiz": [
+    1,
+    2,
+    1,
+    3,
+    0,
+    3,
+    0,
+    1
+   ],
+   "explain": [
+    "Qo'shish, o'qish, o'zgartirish, o'chirish.",
+    "Obyekt yaratiladi, add qilinadi, commit bilan saqlanadi.",
+    "<code>async with</code> resursni o'zi yopadi (26-dars).",
+    "<code>select(...)</code> SQL SELECT o'rnini bosadi.",
+    "6-moduldagi <code>fetchone</code> kabi; <code>.scalars().all()</code> esa hammasini beradi.",
+    "<code>async def</code> funksiyalar <code>await</code> talab qiladi (1-modul).",
+    "SQLite'dagi <code>INSERT OR IGNORE</code> avtomatik emas; qo'lda tekshiriladi.",
+    "Kichik botда SQLite, katta loyihада SQLAlchemy+PostgreSQL."
+   ]
+  },
+  "10.1": {
+   "exercises": [],
+   "quiz": [
+    0,
+    3,
+    2,
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "explain": [
+    "Oddiy, lekin real onlayn-do'kon botining asosi.",
+    "Professional loyiha papkalarга bo'linadi — har qism o'z faylida.",
+    "Sozlama o'zgarса bitta joyни tahrirlaysiz; <code>from config import ...</code>.",
+    "Postgres o'rnatmay, SQLite bilan ham ishlash uchun qulay.",
+    "Product — nom/narx; Order — kim/nima/telefon.",
+    "Keyboards alohida <code>keyboards/</code> da, baza <code>database.py</code> da.",
+    "Mantiq boshqа fayllarда; bot.py routerларни ulaб ishga tushiradi.",
+    "Umumiy handler oldinда bo'lsa admin buyruqlarni yutib yuborishi mumkin."
+   ]
+  },
+  "10.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    3,
+    3,
+    0,
+    2,
+    0,
+    0,
+    2
+   ],
+   "explain": [
+    "12-dars: Builder tsikl bilan tugmalar yasaydi.",
+    "Keyin <code>.split(\"_\")[1]</code> bilan id ajratiladi (12-dars).",
+    "<code>if not mahsulotlar:</code> bilan tekshiriladi.",
+    "<code>\"mahsulot_5\"</code> -&gt; <code>\"5\"</code> (matn) -&gt; <code>5</code> (son).",
+    "Ketma-ket ma'lumot so'rash — FSM (5-modul).",
+    "14-dars: noto'g'ri bo'lsa <code>return</code> bilan qayta so'raladi.",
+    "23-dars: router darajasidagi filtr butun faylni himoyalaydi.",
+    "Yakuniy loyiha avvalги bilimlarni birga ishlatadi."
+   ]
+  },
+  "10.3": {
+   "exercises": [],
+   "quiz": [
+    2,
+    2,
+    3,
+    1,
+    3,
+    3,
+    2,
+    1
+   ],
+   "explain": [
+    "Keyin id ajratilib, buyurtма jarayoni boshlanadi.",
+    "14-dars: keyin <code>get_data</code> bilan olinadi.",
+    "Bir nechta modul bilimi bitta handlerда birlashadi.",
+    "8-modul: boshqa chatга xabar <code>bot.send_message</code>.",
+    "Barcha sozlama config.py da (28-dars).",
+    "27-dars: SQLAlchemy obyekt bilan qo'shish.",
+    "<code>if not royxat:</code> bilan tekshiriladi (29-dars uslubi).",
+    "Klaviatura, FSM, baza, admin, arxitektura — hammasи birga."
+   ]
+  },
+  "11.1": {
+   "exercises": [],
+   "quiz": [
+    1,
+    0,
+    3,
+    3,
+    1,
+    2,
+    1,
+    3
+   ],
+   "explain": [
+    "Server internetда doim yonib turadi; bot kompyuterга bog'liq bo'lmaydi.",
+    "Virtual Private Server — SSH orqali ulaniladigan Linux server.",
+    "2-modulда Git'ni ko'rganmiz; deploy'да ham ishlatiladi.",
+    "<code>pip freeze &gt; requirements.txt</code>, keyин <code>pip install -r requirements.txt</code>.",
+    "Shuning uchun bot fonда (systemd bilan) ishga tushiriladi.",
+    "Linux xizmat boshqaruvchisi; bot 24/7 barqaror ishlaydi.",
+    "Barqarorlik uchun — bot to'xtasa systemd uni ko'taradi.",
+    "<code>.gitignore</code> ga <code>.env</code> yoziladi; serverда qo'lda yaratiladi."
+   ]
+  },
+  "11.2": {
+   "exercises": [],
+   "quiz": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    1,
+    3
+   ],
+   "explain": [
+    "Eng muhim maslahat — o'z botingizni yozing.",
+    "Logging (7-modul) yordam beradi; muammo hal qilish — dasturlashning asosiy qismi.",
+    "Rasmiy hujjat barcha imkoniyatlarni to'liq ko'rsatadi.",
+    "Asoslarni bilган holда hujjatдан qolganini o'rganasiz.",
+    "To'lovlar — keyingi rivojlanish yo'nalishlaridan biri.",
+    "Webhook — katta botlar uchun samaraliroq (keyingi mavzu).",
+    "O'zingizga foydali narsani yasang — qiziqarli va foydali.",
+    "Qolgani hujjat va amaliyot bilan ochiladi — davom eting! 🚀"
+   ]
+  }
+ },
+ "extra": {}
+}

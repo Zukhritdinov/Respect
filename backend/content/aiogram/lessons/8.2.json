@@ -1,0 +1,83 @@
+{
+ "id": "8.2",
+ "topic": 8,
+ "title": "Admin router va buyruqlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Admin handlerlarni alohida routerга ajratib, router darajasida filtr qo'yish va admin panelini tuzishni bilish.</p>\n<div class=\"theory\"><p>O'tган darsда har admin handlerига <code>IsAdmin(...)</code> filtrини qo'шдик. Admin buyruqlar <strong>ko'п</strong> bo'lса — har biriга takror yozиш zerikarли. Bu darsда adminни <strong>alohida router</strong> ga ajratamiz va filtrни <strong>bir marta</strong> qo'yamiz (9-dars — Router).</p>\n<h2>G'oya: admin uchun alohida router</h2>\n<p>9-darsда routerни o'rganган edik: bog'liq handlerlarни bitta <code>Router</code> ga yig'иб, keyин <code>dp</code> ga ulaymiz. Admin handlerlarини ham alohida <code>admin.py</code> ga olamiz:</p>\n<pre># handlers/admin.py\nfrom aiogram import Router\nfrom aiogram.filters import Command\nfrom aiogram.types import Message\n\nrouter = Router()\n\n\n@router.message(Command(\"panel\"))\nasync def panel(message: Message):\n    await message.answer(\"Admin panel\")</pre>\n<h2>Router darajasida filtr</h2>\n<p>Eng kuchли qism: filtrни <strong>har handlerга</strong> emas, <strong>butun routerга</strong> qo'yamiz (4-modul, 9-dars oxirida eslatган edik):</p>\n<pre>router.message.filter(IsAdmin(ADMIN_ID))</pre>\n<p>Bu — \"<strong>bu routerдаги hamма</strong> message handler faqat admin uchun ishlаsин\" degani. Endi har handlerга alohida <code>IsAdmin(...)</code> yozиш kerak emas — bittа qatор butun routerни himоyа qiladi.</p>\n<pre># handlers/admin.py\nfrom aiogram import Router\nfrom aiogram.filters import Command, BaseFilter\nfrom aiogram.types import Message\n\nrouter = Router()\n\n\nclass IsAdmin(BaseFilter):\n    def __init__(self, admin_id: int):\n        self.admin_id = admin_id\n\n    async def __call__(self, message: Message) -&gt; bool:\n        return message.from_user.id == self.admin_id\n\n\n# Butun routerни himoya qilamiz:\nrouter.message.filter(IsAdmin(ADMIN_ID))\n\n\n@router.message(Command(\"panel\"))\nasync def panel(message: Message):\n    await message.answer(\"🛡 Admin panel\\n/stat — statistika\\n/elon — e'lon\")\n\n\n@router.message(Command(\"stat\"))\nasync def stat(message: Message):\n    await message.answer(\"Statistika: ...\")</pre>\n<p><code>panel</code> ham, <code>stat</code> ham — faqat admin uchun. Oddий foydalanuvchи <code>/panel</code> yozса — bu routerда ushланмайди (keyingi routerларга o'tади).</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">ADMIN_ID ni routerга qanday beramiz?</div><p>Yuqoридаги misolда <code>ADMIN_ID</code> ni to'g'ridан import qilиб ishlатса bo'ladi (masalan <code>config.py</code> dan). Ya'ni <code>admin.py</code> yuqoриsida <code>from config import ADMIN_ID</code>. Keyинги darsда va yakuniy loyihада <code>config.py</code> da barcha sozlамаlarни bir joyда saqlаймiz — bu toza usul.</p></div>\n<h2>Routerни botга ulash</h2>\n<p><code>bot.py</code> da admin routerини boshqа routerlар bilan ulaymiz:</p>\n<pre># bot.py\nfrom handlers.admin import router as admin_router\nfrom handlers.user import router as user_router\n\ndp.include_router(admin_router)     # admin birinchi\ndp.include_router(user_router)      # keyin oddiy foydalanuvchi</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Router tartibi: admin birinchi</div><p>Admin routerини <strong>oldinroq</strong> ulang. Sabab (9-dars): aiogram routerlarни <strong>tartiб bilan</strong> tekshirади. Agar oddий <code>user_router</code> da <code>@router.message()</code> (filtrsiz, hamма matnни ushlaydigan) handler bo'lса va u oldinда ulanган bo'lса, u admin buyruqlarини ham \"yutib\" yuborади. Admin birinchi bo'lса — avval admin buyruqlar tekshirилади, keyин qolgani.</p></div>\n<h2>Admin panel: tugmalar bilan</h2>\n<p>Panelни chiroyли qiliш uchun inline tugмалар (11-dars) qo'yamiz:</p>\n<pre>from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton\n\npanel_kb = InlineKeyboardMarkup(inline_keyboard=[\n    [InlineKeyboardButton(text=\"📊 Statistika\", callback_data=\"admin_stat\")],\n    [InlineKeyboardButton(text=\"📢 E'lon yuborish\", callback_data=\"admin_elon\")],\n])\n\n\n@router.message(Command(\"panel\"))\nasync def panel(message: Message):\n    await message.answer(\"🛡 Admin panel:\", reply_markup=panel_kb)</pre>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">callback_query ham alohida himoya kerak</div><p><code>router.message.filter(...)</code> faqat <strong>message</strong> handlerlarни himоya qiladi. Agar admin panelда inline tugмалar (callback) bo'lса, ularни ham himоya qilиш kerak:</p>\n<pre>router.callback_query.filter(IsAdmin(ADMIN_ID))</pre>\n<p>Busiz oddий foydalanuvchи callback'ni (masalan maxsus yo'l bilan) yuboriб, admin tugмасини bosса ishlаб ketиши mumkin. Message <strong>va</strong> callback_query — ikkаласини ham filtrlang.</p></div>\n<h2>✍️ Mashq</h2>\n<p><code>handlers/admin.py</code> da router yarating va uни <strong>butunlай</strong> faqat admin uchun qiling (router darajаsида filtr). Message va callback — ikkаласини ham.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre># handlers/admin.py\nfrom aiogram import Router\nfrom aiogram.filters import Command\nfrom aiogram.types import Message\n\nrouter = Router()\n\nrouter.message.filter(IsAdmin(ADMIN_ID))\nrouter.callback_query.filter(IsAdmin(ADMIN_ID))\n\n\n@router.message(Command(\"panel\"))\nasync def panel(message: Message):\n    await message.answer(\"Admin panel\")</pre>\n<p>Router darajаsида bir marta — hamма handler avtomatik himоyалanади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Admin handlerlarini qayerga joylash to'g'ri?</p>",
+   "options": [
+    ".env ga",
+    "Alohida routerга (masalan handlers/admin.py)",
+    "Bazaga",
+    "Hammasini bot.py ga"
+   ]
+  },
+  {
+   "q": "<p>Butun routerни faqat admin uchun qilish qanday bajariladi?</p>",
+   "options": [
+    "<code>if</code> bilan",
+    "<code>dp.filter(...)</code>",
+    "<code>router.message.filter(IsAdmin(ADMIN_ID))</code>",
+    "Har handlerга <code>IsAdmin</code> yozib"
+   ]
+  },
+  {
+   "q": "<p>Router darajasida filtr qo'yilsa, har handlerга filtr yozish kerakmi?</p>",
+   "options": [
+    "Faqat birinchisiga",
+    "Yo'q — bitta qator butun routerні himoya qiladi",
+    "Faqat callbackка",
+    "Ha, baribir kerak"
+   ]
+  },
+  {
+   "q": "<p>Admin router boshqa routerларга nisbatan qayerda ulanishi kerak?</p>",
+   "options": [
+    "Oxirida",
+    "Alohida",
+    "Oldinroq (birinchi) — admin buyruqlar avval tekshirilsin",
+    "Tartib muhim emas"
+   ]
+  },
+  {
+   "q": "<p>Agar oddiy routerda filtrsiz <code>@router.message()</code> oldinда ulansa nima bo'ladi?</p>",
+   "options": [
+    "Hech narsa",
+    "Tezroq ishlaydi",
+    "Bot o'chadi",
+    "U admin buyruqlarни ham ushlab, admin routerга yetkazmasligi mumkin"
+   ]
+  },
+  {
+   "q": "<p>Admin panelда inline tugмалar (callback) bo'lsa, ularni qanday himoya qilinadi?</p>",
+   "options": [
+    "Avtomatik himoyalanadi",
+    "<code>router.callback_query.filter(IsAdmin(ADMIN_ID))</code>",
+    "<code>router.message.filter</code> yetarli",
+    "Himoya kerak emas"
+   ]
+  },
+  {
+   "q": "<p><code>router.message.filter(...)</code> faqat nimani himoya qiladi?</p>",
+   "options": [
+    "Butun botni",
+    "Hamma hodisalarni",
+    "Faqat message handlerlarni",
+    "Faqat callbacklarni"
+   ]
+  },
+  {
+   "q": "<p>Admin panelни chiroyли qilish uchun nima ishlatiladi?</p>",
+   "options": [
+    "Inline tugмалар (InlineKeyboardMarkup)",
+    "Rasm",
+    "Faqat matn",
+    "Logging"
+   ]
+  }
+ ],
+ "source": "23-admin-router"
+}

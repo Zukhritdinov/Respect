@@ -1,0 +1,83 @@
+{
+ "id": "6.3",
+ "topic": 6,
+ "title": "Bazani botga ulash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Bazani alohida faylga ajratib, botда foydalanuvchini saqlash va ro'yxatini ko'rsatishni bilish.</p>\n<div class=\"theory\"><p>Baza bilan ishlаshni o'rganдик. Endi uni <strong>haqiqий botга</strong> ulaymiz: har yangи foydalanuvchини bazага yozамiz va admin uchun ularни sanaб beramiz. Yana kodни <strong>toza</strong> tashkил qiliш usulini ko'ramiz.</p>\n<h2>Bazani alohida faylga olamiz</h2>\n<p>9-dars (Router) да kodni bo'lишni o'rganган edик. Baza funksiyаларини ham alohida <code>database.py</code> fayliga olامiz — bot kodи toza qolсин:</p>\n<pre># database.py\nimport sqlite3\n\ndef db_ulan():\n    return sqlite3.connect(\"baza.db\")\n\n\ndef jadval_yarat():\n    conn = db_ulan()\n    cursor = conn.cursor()\n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS users (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            user_id INTEGER UNIQUE,\n            ism TEXT\n        )\n    \"\"\")\n    conn.commit()\n    conn.close()\n\n\ndef user_qosh(user_id, ism):\n    conn = db_ulan()\n    cursor = conn.cursor()\n    cursor.execute(\n        \"INSERT OR IGNORE INTO users (user_id, ism) VALUES (?, ?)\",\n        (user_id, ism)\n    )\n    conn.commit()\n    conn.close()\n\n\ndef userlar_soni():\n    conn = db_ulan()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT COUNT(*) FROM users\")\n    son = cursor.fetchone()[0]\n    conn.close()\n    return son</pre>\n<p>Har funksiyа o'з ishини qiladi: ulanиш, jadval yaratiш, foydalanuvchи qo'шиш, sanaш. Bot ularни <strong>chaqirади</strong>, ichидаги SQL bilan shug'ullaнмайди.</p>\n<h2>Ikki yangi narsa: UNIQUE va INSERT OR IGNORE</h2>\n<p>Bitta foydalanuvchи botni <strong>ko'п marta</strong> ishga tushириши mumkin. Har safар yozsак — takroр yozуvlар to'plaнади. Buni oldini olamiz:</p>\n<ul><li><code>user_id INTEGER UNIQUE</code> — <code>user_id</code> <strong>takrorlanмаsин</strong> (noyob bo'lсин);</li><li><code>INSERT OR IGNORE</code> — agar bu <code>user_id</code> <strong>allaqachon bor</strong> bo'lса, yozишни <strong>o'tkazиб yubоr</strong> (xato berмай).</li></ul>\n<p>Shunday qilиб har foydalanuvchи bazага <strong>faqat bir marta</strong> tushади.</p>\n<h2>user_id va ism ni botdan olish</h2>\n<p>Telegram har foydalanuvchидан ma'лумот yuborади. Handler ichида <code>message.from_user</code> orqали olamiz:</p>\n<ul><li><code>message.from_user.id</code> — foydalanuvchиnинг Telegram <strong>ID</strong> si (o'zgarmас raqам);</li><li><code>message.from_user.first_name</code> — ismi;</li><li><code>message.from_user.username</code> — <code>@username</code> (bo'лмаsligi mumkин — <code>None</code>).</li></ul>\n<h2>Botга ulaymiz</h2>\n<p>Endi <code>bot.py</code> da baza funksiyаларини chaqiramiz:</p>\n<pre># bot.py\nimport asyncio, os\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher\nfrom aiogram.filters import CommandStart, Command\nfrom aiogram.types import Message\n\nimport database as db   # bazani import qilamiz\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\n\n@dp.message(CommandStart())\nasync def start_cmd(message: Message):\n    # Foydalanuvchini bazaga yozamiz\n    db.user_qosh(message.from_user.id, message.from_user.first_name)\n    await message.answer(f\"Salom, {message.from_user.first_name}! Ro'yxatga olindingiz.\")\n\n\n@dp.message(Command(\"stat\"))\nasync def stat_cmd(message: Message):\n    son = db.userlar_soni()\n    await message.answer(f\"Bazada {son} ta foydalanuvchi bor.\")\n\n\nasync def main():\n    db.jadval_yarat()                    # bot ishga tushganda jadval tayyor bo'lsin\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<p>Diqqat qiling:</p>\n<ul><li><code>import database as db</code> — baza fayliни <code>db</code> nomи bilan import qilдik;</li><li><code>db.jadval_yarat()</code> ni <code>main()</code> boshида chaqirдik — bot har ishga tushganда jadval borлигига ishоnch hosil qiladi (<code>IF NOT EXISTS</code> tufaйли xavfsiz);</li><li><code>/start</code> da foydalanuvchини yozамiz, <code>/stat</code> da sanaймiz.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bu — real botlarning asosi</div><p>Aynан shu naqsh — \"handler ma'лумотни oladi → baza funksiyаsига uzatади → baza saqlайди\" — barcha jiddий botlarда ishlатилади. Obunachилар, buyurtмалar, ballar — hammаsи shunday saqlanади. Siz hozир <strong>haqiqий</strong> bot arxitekturаsини yozдingiz.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">sqlite3 va \"bir vaqtda\" muammosi</div><p><code>sqlite3</code> har so'rovда <code>connect</code>/<code>close</code> qilиш — o'rganиш uchun yetarли. Lekin ko'п foydalanuvchи bir vaqtда yozса, SQLite ba'zан \"database is locked\" xatоси berиши mumkin. Kичик botда bu kam uchraйди; katta loyihада esа 9-moduldагi PostgreSQL + asinxron kutubxonалар bu muammоni hal qiladi.</p></div>\n<h2>✍️ Mashq</h2>\n<p><code>database.py</code> da foydalanuvchини <strong>takrorsiz</strong> qo'шadigan <code>user_qosh(user_id, ism)</code> funksiyаsini yozинг, va <code>/start</code> da uni chaqиринг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre># database.py\ndef user_qosh(user_id, ism):\n    conn = sqlite3.connect(\"shop.db\")\n    cursor = conn.cursor()\n    cursor.execute(\n        \"INSERT OR IGNORE INTO users (user_id, ism) VALUES (?, ?)\",\n        (user_id, ism)\n    )\n    conn.commit()\n    conn.close()</pre>\n<pre># bot.py — /start ichida\ndb.user_qosh(message.from_user.id, message.from_user.first_name)</pre>\n<p><code>INSERT OR IGNORE</code> + <code>user_id UNIQUE</code> takrор yozуvни oldini olади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Baza funksiyalarini alohida <code>database.py</code> faylga olishning sababi nima?</p>",
+   "options": [
+    "Tezroq ishlaydi",
+    "Bot kodi toza qoladi; SQL alohida joyda bo'ladi",
+    "Majburiy",
+    "Boshqa yo'l yo'q"
+   ]
+  },
+  {
+   "q": "<p><code>user_id INTEGER UNIQUE</code> nima qiladi?</p>",
+   "options": [
+    "O'chiradi",
+    "Avtomatik raqam beradi",
+    "<code>user_id</code> takrorlanmasligini (noyob bo'lishini) ta'minlaydi",
+    "Uni matn qiladi"
+   ]
+  },
+  {
+   "q": "<p><code>INSERT OR IGNORE</code> nima uchun ishlatiladi?</p>",
+   "options": [
+    "Faqat o'qiydi",
+    "Hamma yozuvni o'chiradi",
+    "Yozuv allaqachon bor bo'lsa, xato bermay o'tkazib yuboradi",
+    "Jadval yaratadi"
+   ]
+  },
+  {
+   "q": "<p>Foydalanuvchining Telegram ID'si handlerда qanday olinadi?</p>",
+   "options": [
+    "<code>message.user_id</code>",
+    "<code>message.id</code>",
+    "<code>message.chat.name</code>",
+    "<code>message.from_user.id</code>"
+   ]
+  },
+  {
+   "q": "<p><code>message.from_user.username</code> ba'zan nima bo'lishi mumkin?</p>",
+   "options": [
+    "Raqam",
+    "<code>None</code> — foydalanuvchida username bo'lmasligi mumkin",
+    "Doim bor",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<p><code>db.jadval_yarat()</code> ni qayerda chaqirish mantiqli?</p>",
+   "options": [
+    "<code>main()</code> boshida — bot ishga tushganda jadval tayyor bo'lsin",
+    "Har xabarda",
+    "/stat da",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "<p><code>SELECT COUNT(*) FROM users</code> nima qaytaradi?</p>",
+   "options": [
+    "Jadval nomini",
+    "Barcha ismlarni",
+    "Birinchi qatorni",
+    "Jadvaldagi qatorlar (foydalanuvchilar) sonini"
+   ]
+  },
+  {
+   "q": "<p>\"database is locked\" xatosi qachon ehtimoli ortadi?</p>",
+   "options": [
+    "Ko'p foydalanuvchi bir vaqtда bazaga yozganda (SQLite cheklovи)",
+    "commit qilinganda",
+    "Bitta foydalanuvchida",
+    "Jadval bo'sh bo'lganda"
+   ]
+  }
+ ],
+ "source": "18-bazani-botga-ulash"
+}

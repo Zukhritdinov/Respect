@@ -1,0 +1,74 @@
+{
+ "id": "1.3",
+ "topic": 1,
+ "title": "BotFather orqali bot yaratish va token",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> BotFather orqali yangi bot yaratish, token olish va uni .env orqali xavfsiz ishlatishni bilish.</p>\n<div class=\"theory\"><p>Kod yozishдан oldin bizга haqiqiy bot va uning <strong>tokeni</strong> kerak. Telegram'да yangi bot yaratish uchun maxsus bot bor — <strong>BotFather</strong>. U \"botlar yaratadigan bot\".</p>\n<h2>BotFather'ni topish</h2>\n<p>Telegram'ни oching va qidiruvга <strong>@BotFather</strong> deб yozing. Yonида ko'k \"tasdiqlangan\" belgisi (✓) bo'lган rasmiy BotFather'ни tanlang. Uni ochиб, <strong>Start</strong> tugмасини bosing.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">To'g'ri BotFather'ni tanlang</div><p>BotFather'га o'xшаб nom qo'ygан soxta botlар ham bor. Faqat ko'k tasdiq belgisи (✓) bo'lган, <code>@BotFather</code> nomli rasmiysini ishlating. Token — maxfiy, uni hech qachon boshqa botга yoki odamга berмang.</p></div>\n<h2>Yangi bot yaratish</h2>\n<p>BotFather bilan suhbatда:</p>\n<ol><li><code>/newbot</code> deб yozing.</li><li>BotFather botга <strong>nom</strong> (name) so'raydi — bu foydalanuvchilarга ko'ринадиган ism (masalan, <code>Mening Dokonim</code>). Istаgaнингизни yozing.</li><li>Keyin <strong>foydalanuvchi nomi</strong> (username) so'raydi — bu <code>@</code> bilan boshlanадиган, <strong><code>bot</code> bilan tugаши shart</strong> bo'lган noyob nom (masalan, <code>mening_dokonim_bot</code>).</li></ol>\n<p>Agar username bo'sh bo'lsa, BotFather botни yaratади va sizга <strong>token</strong> beradi.</p>\n<h2>Token nima</h2>\n<p><strong>Token</strong> — bu botnинг maxfiy \"kaliti\", shunday ko'ринади:</p>\n<pre>7123456789:AAHdqTcvCH1vGWJxfSe1k_zyx-abcDEFghij</pre>\n<p>Bu token orqали siznинг kodingiz Telegram'га \"men falon botman\" deб isbotlайди.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Tokenni hech kimga bermang</div><p>Token — botingizнинг paroli kabi. Uni bilган har kim siznинг botingizни to'liq boshqара oladi. Shuning uchun:</p>\n<ul><li>tokenни hech kimга yubormang;</li><li>kod ichига to'g'ridan-to'g'ri yozмang;</li><li>GitHub'ga tushiрмanг (<code>.env</code> + <code>.gitignore</code>).</li></ul>\n<p>Agar token sizdan \"chiqиб ketса\", BotFather'да <code>/revoke</code> bilan uни bekor qiliб, yangisини olinг.</p></div>\n<h2>Tokenni .env ga qo'yish</h2>\n<p>Endi 2-darsда yaratган <code>.env</code> faylини oching va token o'рнига <strong>haqiqiy tokenни</strong> qo'ying:</p>\n<pre>BOT_TOKEN=7123456789:AAHdqTcvCH1vGWJxfSe1k_zyx-abcDEFghij</pre>\n<p>(O'z tokeningizни, qo'шtirnoqsiz, bo'шluqsiz yozinг.)</p>\n<h2>Tokenni koddan o'qish</h2>\n<p>Keyingi darsда kod yozамiz, lekin tokenни <code>.env</code> dan qanday o'qiшni hozirоq ko'rib qo'yaylik. <code>python-dotenv</code> (2-darsда o'rnatган) buни oson qiladi:</p>\n<pre>import os\nfrom dotenv import load_dotenv\n\n# .env faylini o'qib, qiymatlarni yuklaydi\nload_dotenv()\n\n# token endi o'zgaruvchida\nTOKEN = os.getenv(\"BOT_TOKEN\")</pre>\n<p>Shunday qilиб, token kodда <strong>ko'ринмайди</strong> — u <code>.env</code> dan o'qiladi. Kodни boshqалаrга ko'rsatса yoki GitHub'ga qo'ysа ham, token xavfsiz qoladi.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">BotFather'ning boshqa foydali buyruqlari</div><ul><li><code>/mybots</code> — o'z botlaringizни ko'rish va sozlash;</li><li><code>/setname</code> — bot nomини o'zгартириш;</li><li><code>/setdescription</code> — bot haqидa tavsif (foydalanuvchi \"Start\" bosишдан oldin ko'radi);</li><li><code>/setuserpic</code> — botга rasm (avatar) qo'yиш;</li><li><code>/token</code> — tokenни qaytа ko'рiш;</li><li><code>/revoke</code> — eski tokenни bekor qilиб, yangisини olиш.</li></ul></div>\n<h2>Tayyor</h2>\n<p>Endi sizда:</p>\n<ul><li>✅ haqiqiy bot (BotFather orqали yaratilган);</li><li>✅ token (<code>.env</code> faylда xavfsiz saqlangan).</li></ul>\n<p>1-modul tugadi! Keyingi modulда — birinchi haqiqiy botимизни yozамiz va ishga tushiramiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Telegram'da yangi bot yaratadigan maxsus bot qaysi?</p>",
+   "options": [
+    "@TelegramBot",
+    "@NewBot",
+    "@BotFather",
+    "@Admin"
+   ]
+  },
+  {
+   "q": "<p>BotFather'da yangi bot yaratish uchun qaysi buyruq yoziladi?</p>",
+   "options": [
+    "<code>/start bot</code>",
+    "<code>/addbot</code>",
+    "<code>/create</code>",
+    "<code>/newbot</code>"
+   ]
+  },
+  {
+   "q": "<p>Bot username'i haqida qaysi qoida to'g'ri?</p>",
+   "options": [
+    "Noyob bo'lishi va <code>bot</code> bilan tugashi kerak (masalan, mening_dokonim_bot)",
+    "Faqat raqamlardan iborat bo'lishi kerak",
+    "Istalgancha bo'laveradi",
+    "Albatta katta harflardan iborat bo'lishi kerak"
+   ]
+  },
+  {
+   "q": "<p>Token nima?</p>",
+   "options": [
+    "Foydalanuvchi ismi",
+    "Bot avatari",
+    "Botning nomi",
+    "Botning maxfiy \"kaliti\" — kod uning yordamida Telegramga botni tasdiqlaydi"
+   ]
+  },
+  {
+   "q": "<p>Token \"chiqib ketsa\" (begonalar bilsa) nima qilinadi?</p>",
+   "options": [
+    "Telegramni qayta o'rnatiladi",
+    "Hech narsa, token o'zgarmaydi",
+    "Botni o'chirib tashlanadi",
+    "BotFather'da <code>/revoke</code> bilan bekor qilib, yangi token olinadi"
+   ]
+  },
+  {
+   "q": "<p>Token qayerda saqlanadi va koddan qanday o'qiladi?</p>",
+   "options": [
+    "Telegram serverida",
+    "Kod ichida ochiq matn sifatida",
+    "Hech qayerda saqlanmaydi",
+    "<code>.env</code> faylida; koddan <code>load_dotenv()</code> va <code>os.getenv(\"BOT_TOKEN\")</code> bilan"
+   ]
+  },
+  {
+   "q": "<p>Token haqida qaysi amal XATO?</p>",
+   "options": [
+    "<code>.gitignore</code> ga <code>.env</code> ni qo'shish",
+    "Hech kimga bermaslik",
+    "<code>.env</code> da saqlash",
+    "Uni kod ichiga yozib, GitHub'ga qo'yish"
+   ]
+  }
+ ],
+ "source": "03-botfather-token"
+}

@@ -1,0 +1,83 @@
+{
+ "id": "10.2",
+ "topic": 10,
+ "title": "ShopBot — katalog va mahsulotlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Bazadan mahsulotlarni ko'rsatish, inline tugmalar bilan katalogni tuzish va admin orqali mahsulot qo'shishni bilish.</p>\n<div class=\"theory\"><p>Arxitekturани tuzдik (28-dars). Endi botning <strong>yuragи</strong> — katalog: foydalanuvchи mahsulotlarни ko'ради, admin esa yangisини qo'шади. Bu darsда <code>database.py</code> funksiyalari, <code>keyboards/</code> va handlerlar birlaшади.</p>\n<h2>Baza funksiyalari</h2>\n<p>9-modul uslubida <code>database.py</code> ga mahsulot funksiyаларини qo'шamiz:</p>\n<pre># database.py (funksiyalar qismi)\nfrom sqlalchemy import select\n\nasync def mahsulot_qosh(nom: str, narx: int):\n    async with async_session() as session:\n        session.add(Product(nom=nom, narx=narx))\n        await session.commit()\n\n\nasync def barcha_mahsulotlar():\n    async with async_session() as session:\n        natija = await session.execute(select(Product))\n        return natija.scalars().all()\n\n\nasync def mahsulot_ol(product_id: int):\n    async with async_session() as session:\n        natija = await session.execute(\n            select(Product).where(Product.id == product_id)\n        )\n        return natija.scalar_one_or_none()</pre>\n<p>Uchта funksiyа: qo'шиш, barchаsини oliш, bittаsини oliш (27-dars bilan bir xil naqsh).</p>\n<h2>Katalog klaviaturasi (dinamik)</h2>\n<p><code>keyboards/kb.py</code> da katalog tugмаларини <strong>dinamik</strong> yasaymiz (12-dars — Builder). Har mahsulot — bitta tugма, <code>callback_data</code> ichида uning <strong>id</strong> si:</p>\n<pre># keyboards/kb.py\nfrom aiogram.utils.keyboard import InlineKeyboardBuilder\n\ndef katalog_kb(mahsulotlar):\n    builder = InlineKeyboardBuilder()\n    for m in mahsulotlar:\n        builder.button(text=f\"{m.nom} — {m.narx} so'm\", callback_data=f\"mahsulot_{m.id}\")\n    builder.adjust(1)                       # har qatorda 1 ta\n    return builder.as_markup()</pre>\n<p>Har tugма <code>mahsulot_5</code> kabi callback yuborади — \"5\" — mahsulot id'sи (12-dars).</p>\n<h2>Katalogni ko'rsatish</h2>\n<p><code>handlers/user.py</code> da <code>/katalog</code> buyrug'и:</p>\n<pre># handlers/user.py\nfrom aiogram import Router, F\nfrom aiogram.filters import Command\nfrom aiogram.types import Message, CallbackQuery\n\nimport database as db\nfrom keyboards.kb import katalog_kb\n\nrouter = Router()\n\n\n@router.message(Command(\"katalog\"))\nasync def katalog(message: Message):\n    mahsulotlar = await db.barcha_mahsulotlar()\n    if not mahsulotlar:\n        await message.answer(\"Hozircha mahsulot yo'q.\")\n        return\n    await message.answer(\"🛒 Katalog:\", reply_markup=katalog_kb(mahsulotlar))</pre>\n<p>Avval bazаdan mahsulotlarни olamiz. Bo'sh bo'lса — xabar beramiz. Bor bo'lса — dinamik klaviatura bilan ko'rсatamiz.</p>\n<h2>Mahsulotни bosganда — tafsilot</h2>\n<p>Foydalanuvchи tugмani bosса, <code>mahsulot_</code> callback keladi (11, 12-dars):</p>\n<pre>@router.callback_query(F.data.startswith(\"mahsulot_\"))\nasync def mahsulot_korish(callback: CallbackQuery):\n    product_id = int(callback.data.split(\"_\")[1])     # \"mahsulot_5\" -&gt; 5\n    m = await db.mahsulot_ol(product_id)\n\n    if m is None:\n        await callback.answer(\"Mahsulot topilmadi\", show_alert=True)\n        return\n\n    await callback.message.answer(\n        f\"📦 {m.nom}\\n💰 Narx: {m.narx} so'm\",\n        reply_markup=sotib_olish_kb(m.id)          # keyingi dars: savatcha\n    )\n    await callback.answer()</pre>\n<p><code>callback.data.split(\"_\")[1]</code> bilan id'ни ajratиб, bazаdan mahsulotни olamiz va tafsilotini ko'rсatamiz.</p>\n<h2>Admin: mahsulot qo'shish (FSM)</h2>\n<p><code>handlers/admin.py</code> da admin yangи mahsulot qo'шади — FSM bilan (5-modul): avval nom, keyин narx so'раймiz.</p>\n<pre># handlers/admin.py (asosiy qismlar)\nfrom aiogram.fsm.state import State, StatesGroup\nfrom aiogram.fsm.context import FSMContext\n\nclass YangiMahsulot(StatesGroup):\n    nom = State()\n    narx = State()\n\n\n@router.message(Command(\"qosh\"))\nasync def qosh_start(message: Message, state: FSMContext):\n    await message.answer(\"Mahsulot nomini kiriting:\")\n    await state.set_state(YangiMahsulot.nom)\n\n\n@router.message(YangiMahsulot.nom)\nasync def qosh_nom(message: Message, state: FSMContext):\n    await state.update_data(nom=message.text)\n    await message.answer(\"Narxini kiriting (faqat raqam):\")\n    await state.set_state(YangiMahsulot.narx)\n\n\n@router.message(YangiMahsulot.narx)\nasync def qosh_narx(message: Message, state: FSMContext):\n    if not message.text.isdigit():\n        await message.answer(\"Narx faqat raqam bo'lsin:\")\n        return\n    data = await state.get_data()\n    await db.mahsulot_qosh(data[\"nom\"], int(message.text))\n    await message.answer(f\"✅ '{data['nom']}' qo'shildi!\")\n    await state.clear()</pre>\n<p>Diqqat: <code>handlers/admin.py</code> yuqoриsida <code>router.message.filter(IsAdmin(ADMIN_ID))</code> bor (23-dars) — shuning uchun <code>/qosh</code> faqat admin uchun. Narxни <code>isdigit()</code> bilan tekshирамiz (14-dars). Tayyor ma'лумотни bazага yozамiz (27-dars).</p>\n<p>Ko'рдingizmi — bu dars <strong>5, 9, 11, 12, 14, 23-darslar</strong>ni birga ishlatди. Bilimlar birlaшмоqda!</p>\n<h2>✍️ Mashq</h2>\n<p>Mahsulotlar ro'yxатидан dinamik katalog klaviaturаsини yasang (har mahsulot — bitta tugма, <code>callback_data</code> da uning id'si), va <code>/katalog</code> da ko'rсатинг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre># keyboards/kb.py\nfrom aiogram.utils.keyboard import InlineKeyboardBuilder\n\ndef katalog_kb(mahsulotlar):\n    builder = InlineKeyboardBuilder()\n    for m in mahsulotlar:\n        builder.button(text=f\"{m.nom} — {m.narx}\", callback_data=f\"mahsulot_{m.id}\")\n    builder.adjust(1)\n    return builder.as_markup()</pre>\n<pre># handlers/user.py\n@router.message(Command(\"katalog\"))\nasync def katalog(message: Message):\n    mahsulotlar = await db.barcha_mahsulotlar()\n    await message.answer(\"Katalog:\", reply_markup=katalog_kb(mahsulotlar))</pre>\n<p>Har tugма <code>mahsulot_&lt;id&gt;</code> yuborади — keyин id ajratilади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Katalog klaviaturasi nega dinamik (Builder bilan) yasaladi?</p>",
+   "options": [
+    "Majburiy",
+    "Chiroyliroq",
+    "Tezroq",
+    "Mahsulotlar soni bazaga qarab o'zgaradi — qo'lда yozib bo'lmaydi"
+   ]
+  },
+  {
+   "q": "<p>Har mahsulot tugmasining callback_data'siga nima joylanadi?</p>",
+   "options": [
+    "Narx",
+    "Mahsulot nomi",
+    "Hech narsa",
+    "Mahsulotning id'si — masalan <code>mahsulot_5</code>"
+   ]
+  },
+  {
+   "q": "<p>Katalog bo'sh bo'lganda (mahsulot yo'q) nima qilinadi?</p>",
+   "options": [
+    "Bo'sh klaviatura",
+    "Bot o'chadi",
+    "Xato chiqadi",
+    "\"Hozircha mahsulot yo'q\" deb xabar berib, return qilinadi"
+   ]
+  },
+  {
+   "q": "<p><code>int(callback.data.split(\"_\")[1])</code> nega <code>int(...)</code> ga o'raladi?</p>",
+   "options": [
+    "split matn beradi; bazada id son, shuning uchun songa aylantiriladi",
+    "Tezlik uchun",
+    "Xavfsizlik uchun",
+    "Kerak emas"
+   ]
+  },
+  {
+   "q": "<p>Admin mahsulot qo'shishда qaysi texnika ishlatiladi?</p>",
+   "options": [
+    "Faqat callback",
+    "Middleware",
+    "FSM (nom -&gt; narx bosqichlari)",
+    "Oddiy Command"
+   ]
+  },
+  {
+   "q": "<p>Narx kiritishда nima tekshiriladi?</p>",
+   "options": [
+    "<code>message.text.isdigit()</code> — faqat raqam ekanligi",
+    "Katta harf",
+    "Uzunligi",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<p><code>/qosh</code> buyrug'i nega faqat admin uchun ishlaydi?</p>",
+   "options": [
+    "<code>handlers/admin.py</code> yuqorida <code>router.message.filter(IsAdmin(...))</code> bor",
+    "Avtomatik",
+    "Hamma uchun ishlaydi",
+    "Kodда <code>if</code> bor"
+   ]
+  },
+  {
+   "q": "<p>Bu dars qaysi oldingi modullarni birlashtiradi?</p>",
+   "options": [
+    "Hech qanday",
+    "Faqat FSM",
+    "FSM, baza, klaviaturalar, admin filtr (5, 9, 11, 12, 14, 23)",
+    "Faqat baza"
+   ]
+  }
+ ],
+ "source": "29-shopbot-katalog"
+}

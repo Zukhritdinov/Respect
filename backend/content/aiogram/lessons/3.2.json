@@ -1,0 +1,83 @@
+{
+ "id": "3.2",
+ "topic": 3,
+ "title": "Magic filter (F) — matn va shartlar",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Magic filter F bilan matn mazmuniga, xabar turiga va shartlarga qarab handler yozishni bilish.</p>\n<div class=\"theory\"><p>Buyruqlar (<code>/start</code>, <code>/help</code>) — faqat bir usul. Ko'pincha botга oddiy so'z yoki tugма matni yuboriladi (\"Menyu\", \"Biz haqimizda\"). Bunday <strong>mazmunга qarab</strong> javob berиш uchun aiogram'да <strong>magic filter</strong> — <code>F</code> bor.</p>\n<h2>F nima</h2>\n<p><strong>F</strong> — bu xabarнинг biror xususiyатини <strong>tekshiradigan</strong> maxsus obyekt. Uni yuqorида import qilamiz:</p>\n<pre>from aiogram import F</pre>\n<p><code>F</code> ni \"xabar\" deб tasavvur qiling: <code>F.text</code> — \"xabar matni\", <code>F.photo</code> — \"xabardagi rasm\" va h.k. <code>F</code> orqали turli shartlar yozamiz.</p>\n<h2>Xabar turiga qarab</h2>\n<p>Foydalanuvchi rasm yuborса javob berамiz:</p>\n<pre>@dp.message(F.photo)\nasync def got_photo(message: Message):\n    await message.answer(\"Chiroyli rasm!\")</pre>\n<p><code>F.photo</code> — \"agar xabarда rasm bo'lsa\". Xuddi shunday <code>F.text</code> (matn), <code>F.video</code>, <code>F.document</code>, <code>F.voice</code>, <code>F.sticker</code> va h.k.</p>\n<h2>Matnni aniq tekshirish</h2>\n<p>Matn <strong>aynan</strong> biror so'zга teng bo'lса:</p>\n<pre>@dp.message(F.text == \"Menyu\")\nasync def menu_btn(message: Message):\n    await message.answer(\"Bu menyu.\")</pre>\n<p>Bu foydalanuvchi aynan <code>Menyu</code> deб yozса (yoki shu matnли tugмани bossа — 4-modulда) ishlaydi.</p>\n<p>Katta-kичик harf farqини yo'qотиш uchun <code>.lower()</code> qo'шamiz:</p>\n<pre>@dp.message(F.text.lower() == \"menyu\")\nasync def menu_btn(message: Message):\n    await message.answer(\"Bu menyu.\")</pre>\n<p>Endi <code>Menyu</code>, <code>MENYU</code>, <code>menyu</code> — hammasига ishlaydi.</p>\n<h2>Matn ichida qidirish: contains</h2>\n<p>Matn ichида biror so'z <strong>bo'lса</strong> (to'liq teng bo'лмаsа ham):</p>\n<pre>@dp.message(F.text.lower().contains(\"salom\"))\nasync def hello(message: Message):\n    await message.answer(\"Va sizga ham salom!\")</pre>\n<p>Bu \"Salom\", \"salom bot\", \"assalom\" — tarkibида <code>salom</code> bor har qanday matnга ishlaydi.</p>\n<h2>Shartlarni birlashtirish</h2>\n<p><strong>VA (and)</strong> — vergul bilan. Hamма shart bajariлsа ishlaydi:</p>\n<pre># matn bo'lsin VA \"spam\" so'zi BO'LMASIN\n@dp.message(F.text, ~F.text.lower().contains(\"spam\"))\nasync def clean(message: Message):\n    await message.answer(\"Toza xabar.\")</pre>\n<p>Bu yerда <code>~</code> (tilda) — <strong>inkor</strong> (not): \"bu shart bajariлмаsин\" degani.</p>\n<p><strong>YOKI (or)</strong> — <code>|</code> belgisi bilan. Bittаси bajariлsа yetarли:</p>\n<pre>@dp.message((F.text.lower() == \"menyu\") | (F.text.lower() == \"bosh menyu\"))\nasync def menu_btn(message: Message):\n    await message.answer(\"Bu menyu.\")</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">F — bu \"magic\" (sehrli) filtr</div><p><code>F</code> ni \"sehrли\" deyишгa sabab — u oddiy Python ifodаsига o'xшайди (<code>==</code>, <code>.contains()</code>, <code>~</code>, <code>|</code>), lekin aslида ichkariда xabarни tekshириш shartига aylanади. Buni yodlаш shart emas — kerakли shartни yozаверинг, ishлайди. Eng ko'p ishlatiladiganlar: <code>F.text == \"...\"</code>, <code>F.text.lower() == \"...\"</code>, <code>F.photo</code>, <code>F.text</code>.</p></div>\n<h2>Buyruq yoki F — qachon qaysi?</h2>\n<ul><li><strong>Buyruqlar</strong> (<code>/start</code>, <code>/help</code>) uchun → <code>Command(...)</code> yoki <code>CommandStart()</code>;</li><li><strong>tugма matni yoki oddiy so'zlar</strong> uchun → <code>F.text == \"...\"</code>;</li><li><strong>xabar turи</strong> (rasm, video...) uchun → <code>F.photo</code>, <code>F.video</code> va h.k.</li></ul>\n<p>Amalда ikkаласини ham ko'p ishlatasiz — buyruqlар \"rasmий\" komandalar uchun, <code>F</code> esа tugмалар va erkин matn uchun.</p>\n<h2>✍️ Mashq</h2>\n<p>Faqat matn ichида <strong>\"salom\"</strong> so'зи bo'lса (katta-kичик harfга qaramай) javob beradigan handler yozинг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram import F\nfrom aiogram.types import Message\n\n@dp.message(F.text.lower().contains(\"salom\"))\nasync def salom(message: Message):\n    await message.answer(\"Va sizga ham salom!\")</pre>\n<p><code>.lower()</code> katta-kичик harf farqини yo'qотади, <code>.contains(...)</code> ichidан qidiради.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Magic filter <code>F</code> qayerdan import qilinadi?</p>",
+   "options": [
+    "<code>from aiogram.types import F</code>",
+    "<code>from aiogram import F</code>",
+    "<code>from aiogram.filters import F</code>",
+    "Import kerak emas"
+   ]
+  },
+  {
+   "q": "<p><code>@dp.message(F.photo)</code> qachon ishlaydi?</p>",
+   "options": [
+    "Har qanday matnda",
+    "Hech qachon",
+    "Foydalanuvchi rasm yuborganda",
+    "Faqat /photo buyrug'ida"
+   ]
+  },
+  {
+   "q": "<p>Foydalanuvchi aynan \"Menyu\" deb yozganda ishlashi uchun qaysi filtr?</p>",
+   "options": [
+    "<code>F.photo</code>",
+    "<code>Command(\"Menyu\")</code>",
+    "<code>F.text.contains</code>",
+    "<code>F.text == \"Menyu\"</code>"
+   ]
+  },
+  {
+   "q": "<p>Katta-kichik harf farqini yo'qotish uchun nima qo'shiladi?</p>",
+   "options": [
+    "<code>.lower()</code> — masalan <code>F.text.lower() == \"menyu\"</code>",
+    "<code>.upper()</code> majburiy",
+    "<code>.strip()</code>",
+    "Hech narsa, aiogram o'zi qiladi"
+   ]
+  },
+  {
+   "q": "<p>Matn ichida biror so'z bor-yo'qligini (to'liq tenglik emas) qanday tekshirasiz?</p>",
+   "options": [
+    "<code>F.text.contains(\"...\")</code> (odatda <code>.lower()</code> bilan)",
+    "<code>Command(\"...\")</code>",
+    "<code>F.photo</code>",
+    "<code>F.text == \"...\"</code>"
+   ]
+  },
+  {
+   "q": "<p>Magic filter'da <code>~</code> (tilda) belgisi nima qiladi?</p>",
+   "options": [
+    "VA",
+    "YOKI",
+    "Inkor (not) — \"bu shart bajarilMAsin\"",
+    "Takrorlash"
+   ]
+  },
+  {
+   "q": "<p>Ikki shartni \"YOKI\" (bittasi bajarilsa) sifatida birlashtirish uchun qaysi belgi?</p>",
+   "options": [
+    "<code>&amp;&amp;</code>",
+    "<code>|</code>",
+    "<code>~</code>",
+    "<code>,</code> (vergul)"
+   ]
+  },
+  {
+   "q": "<p>Vergul bilan ajratilgan shartlar (<code>F.text, ~F.text.contains(\"spam\")</code>) qanday ishlaydi?</p>",
+   "options": [
+    "VA — hamma shart bajarilsa handler ishlaydi",
+    "Faqat birinchisi",
+    "Inkor",
+    "YOKI"
+   ]
+  }
+ ],
+ "source": "08-magic-filter"
+}

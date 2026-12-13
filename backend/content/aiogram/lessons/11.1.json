@@ -1,0 +1,83 @@
+{
+ "id": "11.1",
+ "topic": 11,
+ "title": "Botni serverga joylash (deploy)",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Bot nima uchun serverga joylanishini tushunish va VPS'ga deploy qilishning asosiy qadamlarini bilish.</p>\n<div class=\"theory\"><p>Botingiz kompyuterда ishlаyapti. Lekin kompyuterни o'chirsangiz — bot ham <strong>o'chади</strong>. Haqiqий bot <strong>24/7</strong> (kecha-kunduz) ishlаши kerak. Buning uchun uni <strong>serverга</strong> joylаymiz. Bu darsда <strong>deploy</strong> (joylaш) asosларини ko'ramiz.</p>\n<h2>Nega server kerak</h2>\n<p>Hozир bot sizнинг kompyuteringizда <code>python bot.py</code> bilan ishlaydi. Muammо:</p>\n<ul><li>kompyuterni <strong>o'chirsangiz</strong> — bot o'chади;</li><li>internetingiz <strong>uzilса</strong> — bot javob berмайди;</li><li>kompyuterни doim yoqиб qo'yиш — noqulай va qimmат.</li></ul>\n<p><strong>Server</strong> (VPS) — internetда doim yonиб turадиган masofавий kompyuter. Botni unга joylasangiz — u <strong>24/7</strong> ishlaydi, sizнing kompyuteringizга bog'liq emas.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">VPS nima?</div><p><strong>VPS</strong> (Virtual Private Server) — ijarага olinadigan masofавий kompyuter. Oyiga bir necha dollarдан boshlanади (DigitalOcean, Hetzner, Aeza va h.k.). Unга internet orqali ulanasiz (SSH) va xuddi o'з kompyuteringizдек ishlатasiz — Linux tizими bilan. Kичik bot uchun eng arzon tarif ham yetarли.</p></div>\n<h2>Deploy'ning asosiy qadamlari</h2>\n<p>Serverга bot joylaшning umumий yo'li (Linux VPS):</p>\n<p><strong>1. Serverга ulanish</strong> (SSH orqali):</p>\n<pre>ssh root@server_ip</pre>\n<p><strong>2. Python va kerakли narsаlarни o'rnatish:</strong></p>\n<pre>apt update &amp;&amp; apt install python3 python3-pip python3-venv git -y</pre>\n<p><strong>3. Kodни serverга oliб kelish</strong> (odatda Git orqали — 2-modulда ko'rган edik):</p>\n<pre>git clone https://github.com/sizning/shopbot.git\ncd shopbot</pre>\n<p><strong>4. Virtual muhit va kutubxonalar</strong> (2-modul):</p>\n<pre>python3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt</pre>\n<p><strong>5. <code>.env</code> faylini yaratish</strong> (token, admin id — 3-modul). <code>.env</code> ni <strong>Git'ga qo'ymaganmiz</strong> (maxfiy!), shuning uchun serverда qo'лда yaratamiz.</p>\n<p><strong>6. Botni ishga tushirish:</strong></p>\n<pre>python bot.py</pre>\n<h2>requirements.txt — kutubxonalar ro'yxati</h2>\n<p>Serverда aynан o'sha kutubxonаlar kerak. Loyihangizdaги kutubxonаlarни faylга yozamiz:</p>\n<pre>pip freeze &gt; requirements.txt</pre>\n<p>Bu <code>aiogram</code>, <code>sqlalchemy</code> va boshqа o'rnatilган kutubxonаlarни versiyаsи bilan <code>requirements.txt</code> ga yozади. Serverда <code>pip install -r requirements.txt</code> bilan hammасини bir buyruqда o'rnatasiz.</p>\n<h2>Muammo: SSH yopilsa bot o'chadi</h2>\n<p>Agar oddий <code>python bot.py</code> qilсangiz, SSH oynасини yopганда bot <strong>to'xтайди</strong>. Bot <strong>doim</strong> ishlаши uchun uni <strong>fonда</strong> (background) ishlатiш kerak. Eng yaxshи usul — <strong>systemd</strong> xizmати.</p>\n<h2>systemd — botni avtomatik boshqarish</h2>\n<p><strong>systemd</strong> — Linux'ning xizmат boshqaruvчиsи. Botни unга \"xizmат\" sifatида ro'yxатдан o'тkazsangiz:</p>\n<ul><li>bot <strong>doim</strong> ishlaydi (SSH yopilса ham);</li><li>server <strong>qayta yuklanса</strong> — bot <strong>avtomatik</strong> qayta ishga tushади;</li><li>bot <strong>yiqilса</strong> — systemd uни <strong>qaйtа</strong> ishga tushiradi.</li></ul>\n<p>Xizmат fayli (<code>/etc/systemd/system/shopbot.service</code>) taxminан:</p>\n<pre>[Unit]\nDescription=ShopBot\nAfter=network.target\n\n[Service]\nWorkingDirectory=/root/shopbot\nExecStart=/root/shopbot/venv/bin/python bot.py\nRestart=always\n\n[Install]\nWantedBy=multi-user.target</pre>\n<p>Keyин:</p>\n<pre>systemctl enable shopbot     # avtomatik ishga tushsin\nsystemctl start shopbot      # hozir ishga tushir\nsystemctl status shopbot     # holatini ko'r</pre>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Deploy — alohida katta mavzu</div><p>Serverга joylaш, Linux, SSH, systemd — bularнинг har biri alohida o'rganишга arzийди. Bu dars <strong>umumий yo'l</strong>ни ko'rсatди, har qadamни yodlаш shart emas. Keyинchалик aynан kerak bo'lганда, server provayderининг qo'llanmаsи va bu qadamlар bilan deploy qila olasiz. Muhimi — <strong>bot serverда 24/7 ishlаши kerak</strong> degan tushunchани bilиб qo'yиш.</p></div>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">.env ni hech qachon Git'ga qo'ymang</div><p><code>.env</code> da token va parollar bor. Uni GitHub'ga yuklasangiz, <strong>hamма</strong> ko'ради va botingizни o'g'irlаши mumkin! Loyihада <code>.gitignore</code> fayliga <code>.env</code> ni yozинг — u Git'ga tushмайди. Serverда <code>.env</code> ni qo'лда yaratasiz. Bu — xavfsizlikнинг asosий qoidаsи.</p></div>\n<h2>✍️ Mashq</h2>\n<p>Loyihангиз kutubxonаlarини <code>requirements.txt</code> ga yozib, serverда o'rnatish buyruqlarини yozинг.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre># Kompyuterда — ro'yxatni yaratish\npip freeze &gt; requirements.txt\n\n# Serverда — o'rnatish\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt</pre>\n<p><code>requirements.txt</code> barcha kutubxonани versiyaси bilan saqlайди — serverда bir buyruqда o'rnatilади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Nega bot serverga joylanadi?</p>",
+   "options": [
+    "Tezroq bo'lishi uchun",
+    "24/7 ishlashi uchun — kompyuter o'chsa ham to'xtamasin",
+    "Bepul bo'lishi uchun",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<p>VPS nima?</p>",
+   "options": [
+    "Ijaraga olinadigan, doim ishlaydigan masofaviy kompyuter (server)",
+    "Baza",
+    "Python kutubxonasi",
+    "Telegram xizmati"
+   ]
+  },
+  {
+   "q": "<p>Kod serverга odatda qanday olib kelinadi?</p>",
+   "options": [
+    "Telegram orqали",
+    "Nusxa-joylashtirish bilan",
+    "Email bilan",
+    "Git orqали (<code>git clone</code>)"
+   ]
+  },
+  {
+   "q": "<p><code>requirements.txt</code> nima uchun kerak?</p>",
+   "options": [
+    "Handler uchun",
+    "Baza uchun",
+    "Token saqlash uchun",
+    "Loyihaning kutubxonalarini ro'yxatga olib, serverда bir buyruqда o'rnatish uchun"
+   ]
+  },
+  {
+   "q": "<p>Oddiy <code>python bot.py</code> da SSH oynasi yopilsa nima bo'ladi?</p>",
+   "options": [
+    "Hech narsa",
+    "Bot to'xtaydi",
+    "Server o'chadi",
+    "Bot ishlaydi"
+   ]
+  },
+  {
+   "q": "<p>systemd nima qiladi?</p>",
+   "options": [
+    "Baza yaratadi",
+    "Kodni yozadi",
+    "Botni xizmat sifatida boshqaradi: doim ishlatadi, yiqilsa/qayta yuklansa avtomatik qayta ishga tushiradi",
+    "Token beradi"
+   ]
+  },
+  {
+   "q": "<p><code>Restart=always</code> systemd xizmatida nima qiladi?</p>",
+   "options": [
+    "Faqat bir marta ishga tushiradi",
+    "Bot yiqilsa avtomatik qayta ishga tushiradi",
+    "Botni o'chiradi",
+    "Tezlashtiradi"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>.env</code> hech qachon Git'ga qo'yilmaydi?</p>",
+   "options": [
+    "Juda katta",
+    "Git uni qo'llamaydi",
+    "Kerak emas",
+    "Ichida token va parollar bor — ochiq bo'lsa botни o'g'irlashadi"
+   ]
+  }
+ ],
+ "source": "31-botni-serverga-joylash"
+}

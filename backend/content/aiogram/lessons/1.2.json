@@ -1,0 +1,74 @@
+{
+ "id": "1.2",
+ "topic": 1,
+ "title": "Muhitni tayyorlash",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Python'ni tekshirish, loyiha papkasi va virtual muhit (venv) yaratish, aiogram o'rnatish va .env sozlash.</p>\n<div class=\"theory\"><p>Bot yozishdan oldin ishchi <strong>muhitни</strong> tayyorlaymiz: Python, loyiha papkasi, virtual muhit va aiogram kutubxonasi. Bu bir marta qilinadi, keyin faqat kod yozasiz.</p>\n<h2>Python'ni tekshirish</h2>\n<p>Avval Python o'rnatilganini tekshiring. Terminal (Windows'да — buyruqlar oynasi yoki PowerShell) ni ochиб:</p>\n<pre>python --version</pre>\n<p>Agar <code>Python 3.10</code> yoki undan yuqori versiya chiqsa — yaxshi. Agar chiqмаsа yoki versiya eski bo'lsa, <a href=\"https://python.org\" target=\"_blank\" rel=\"noopener\">python.org</a> dan eng yangisини o'rnating.</p>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Nega 3.10+?</div><p>aiogram 3 zamonaviy Python imkoniyatlarини ishlatadi. Shuning uchun Python 3.10 yoki undan yuqori bo'lгани ma'qul. Windows'да o'rnatганда \"Add Python to PATH\" qutisini belgilashни unutмang.</p></div>\n<h2>Loyiha papkasini yaratish</h2>\n<p>Botимиз uchun alohida papka ochamiz va o'sha papkага kiramiz:</p>\n<pre>mkdir mening-botim\ncd mening-botim</pre>\n<p>Butun ishni shu papка ichida qilamiz.</p>\n<h2>Virtual muhit (venv)</h2>\n<p><strong>Virtual muhit</strong> (venv) — bu loyihангиз uchun alohida, mustaqil Python \"qutisi\". Unга o'rnatган kutubxonalар (aiogram kabi) faqat shu loyihага tegishli bo'ladi, boshqa loyihаларга aralaшмайди. Bu — professional Python ishининг standarti.</p>\n<p>Virtual muhit yaratish:</p>\n<pre>python -m venv venv</pre>\n<p>Bu <code>venv</code> degan papка yaratadi. Endi uni <strong>faollaштириш</strong> (activate) kerak:</p>\n<pre># Windows:\nvenv\\Scripts\\activate\n\n# Mac / Linux:\nsource venv/bin/activate</pre>\n<p>Faollaшгач, terminal satri boshida <code>(venv)</code> paydo bo'ladi — demak virtual muhit ichidasiz.</p>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Har safar faollashtiring</div><p>Terminalни yopib, keyin qaytа ochsangiz, virtual muhit o'chади. Ishни davom ettirishдан oldin yana <code>activate</code> qilишни unutмang (satr boshида <code>(venv)</code> turganини tekshiring). Aks holда aiogram \"topилмайди\" deган xato chiqади.</p></div>\n<h2>Aiogram'ni o'rnatish</h2>\n<p>Virtual muhit faol bo'лganда (<code>(venv)</code> ko'ринса), aiogram'ни o'rnatamiz:</p>\n<pre>pip install aiogram</pre>\n<p>Bu aiogram va u kerak qiladigan boshqa kutubxonalarни yuklaб oladi. Bir necha soniyа kutasiz.</p>\n<p>Yana bitta foydали kutubxona — <code>python-dotenv</code> (maxfiy sozlamalarни saqlash uchun, keyin tushuntiramiz):</p>\n<pre>pip install python-dotenv</pre>\n<h2>.env fayli — token uchun</h2>\n<p>Botnинг <strong>tokeni</strong> (keyingi darsда olamiz) — bu maxfiy kalit. Uni kod ichиға to'g'ridan-to'g'ri yozиш <strong>xavfli</strong> (ayniqsa GitHub'ga qo'ysangiz). Shuning uchun uni alohida <strong><code>.env</code></strong> faylда saqlaymiz.</p>\n<p>Loyiha papkасида <code>.env</code> degan fayl yaratиб, ichiга yozamiz:</p>\n<pre>BOT_TOKEN=bu_yerga_tokenni_qo'yasiz</pre>\n<p>Hozircha token o'рнига biror narsa yoziб turing — haqiqiy tokenни keyingi darsда olamiz.</p>\n<div class=\"callout callout-tip\"><div class=\"callout-title\">.gitignore'ga qo'shing</div><p>Agar loyihани Git bilan saqlasangiz (Git kursini eslang!), <code>.env</code> ni <strong><code>.gitignore</code></strong> ga qo'shиб qo'ying — токен hech qachon GitHub'ga tushмаsин. Bu xavfsizlikнинг asosий qoidаси.</p></div>\n<h2>Tayyormiz</h2>\n<p>Endi muhit tayyor:</p>\n<ul><li>✅ Python o'rnatilgan;</li><li>✅ loyiha papkаси bor;</li><li>✅ virtual muhit (venv) yaratilган va faol;</li><li>✅ aiogram va python-dotenv o'rnatilган;</li><li>✅ <code>.env</code> fayli tayyor.</li></ul>\n<p>Keyingi darsда BotFather orqали haqiqiy bot yaratiб, token olamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Python o'rnatilganini qaysi buyruq tekshiradi?</p>",
+   "options": [
+    "<code>check python</code>",
+    "<code>pip install python</code>",
+    "<code>python --version</code>",
+    "<code>python start</code>"
+   ]
+  },
+  {
+   "q": "<p>Virtual muhit (venv) nima uchun kerak?</p>",
+   "options": [
+    "Internetni tezlashtirish uchun",
+    "Python'ni o'rnatish uchun",
+    "Loyiha uchun alohida, mustaqil Python \"qutisi\" — kutubxonalar faqat shu loyihaga tegishli bo'ladi",
+    "Botni ishga tushirish uchun"
+   ]
+  },
+  {
+   "q": "<p>Virtual muhit qaysi buyruq bilan yaratiladi?</p>",
+   "options": [
+    "<code>python -m venv venv</code>",
+    "<code>pip venv</code>",
+    "<code>install venv</code>",
+    "<code>python venv new</code>"
+   ]
+  },
+  {
+   "q": "<p>Virtual muhit faol ekanini qanday bilasiz?</p>",
+   "options": [
+    "Hech qanday belgi yo'q",
+    "Kompyuter o'chadi",
+    "Terminal satri boshida <code>(venv)</code> paydo bo'ladi",
+    "Internet uziladi"
+   ]
+  },
+  {
+   "q": "<p>Aiogram qaysi buyruq bilan o'rnatiladi (venv faol bo'lganda)?</p>",
+   "options": [
+    "<code>aiogram setup</code>",
+    "<code>venv install aiogram</code>",
+    "<code>pip install aiogram</code>",
+    "<code>python aiogram</code>"
+   ]
+  },
+  {
+   "q": "<p>Bot tokeni nega kod ichiga to'g'ridan-to'g'ri yozilmaydi?</p>",
+   "options": [
+    "Token juda uzun",
+    "Token tez-tez o'zgaradi",
+    "Token kodda ishlamaydi",
+    "Token maxfiy; kodga yozilsa (ayniqsa GitHub'da) xavfli — shuning uchun <code>.env</code> da saqlanadi"
+   ]
+  },
+  {
+   "q": "<p><code>.env</code> faylida token qanday yoziladi?</p>",
+   "options": [
+    "Faylga yozilmaydi",
+    "<code>BOT_TOKEN=...</code> ko'rinishida",
+    "<code>token: ...</code> (kod ichida)",
+    "<code>print(token)</code>"
+   ]
+  }
+ ],
+ "source": "02-muhitni-tayyorlash"
+}

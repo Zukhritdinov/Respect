@@ -1,0 +1,83 @@
+{
+ "id": "9.1",
+ "topic": 9,
+ "title": "Nega PostgreSQL va ORM",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> SQLite cheklovlarini, PostgreSQL afzalliklarini va ORM g'oyasini (SQL yozmasdan Python obyektlari bilan ishlash) tushunish.</p>\n<div class=\"theory\"><p>6-modulда SQLite bilan ishladik — o'rganиш va kичик botlar uchun ideal. Lekin bot <strong>o'сса</strong> (minglaб foydalanuvchи, ko'п yozуv), SQLite yetишмай qolади. Bu modulда <strong>PostgreSQL</strong> va <strong>SQLAlchemy</strong> — ilg'or, \"kattalar\" uslubини ko'ramiz.</p>\n<h2>SQLite cheklovlari</h2>\n<p>SQLite — bitta fayl (6-modul). Uning chegаралari:</p>\n<ul><li><strong>bir vaqtда yoziш</strong> muammо: ko'п foydalanuvchи birданига yozса \"database is locked\" (7-modul oxirida ko'rдik);</li><li><strong>serverда masshtab</strong>: bir nechта bot nusxаsи (instance) bir bazага ulanа olмайди;</li><li><strong>katta hajм</strong>: millionlaб yozуvда sekиnlashадi.</li></ul>\n<p>Kичик botда bular sezилmайди. Lekin jiddий, ko'п foydalanuvchили loyihада kuchлироq baza kerak.</p>\n<h2>PostgreSQL nima</h2>\n<p><strong>PostgreSQL</strong> (qisqача \"Postgres\") — kuchли, bepul, professional ma'лумотlar bazаsи <strong>serverи</strong>. Dunyoдаги eng mashhur bazаlardan biri. Afzalliklari:</p>\n<ul><li><strong>ko'п foydalanuvchи</strong> bir vaqtда yozа oladi (blok muammоsi yo'q);</li><li><strong>katta hajм</strong>ni bemalоl ko'tаради;</li><li>serverда alohida <strong>xizmат</strong> (service) sifatида ishlaydi — bir nechта dastur ulanа oladi;</li><li>murakkab so'rovlар, indekslar, ishonchlиlik.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">SQLite va PostgreSQL — qachon qaysi?</div><p><strong>SQLite</strong>: o'rganиш, prototiп, kичik bot (bitta fayl, o'rнатish yo'q). <strong>PostgreSQL</strong>: real, o'сиб boradigan loyiha (server, ko'п foydalanuvchи). SQL tushunчаsи <strong>bir xil</strong> — faqat SQLite fayl, Postgres esа server. Shuning uchun 6-modul bilimи bu yerда ham asqоtади.</p></div>\n<h2>Muammo: har baza uchun boshqa SQL</h2>\n<p>SQLite va PostgreSQL SQL'и biroz <strong>farq qiladi</strong> (masalan <code>AUTOINCREMENT</code> SQLite'да, Postgres'да <code>SERIAL</code>). Agar SQL'ni qo'лда yozsangiz, bazани almaштирганда kodni qaйtа yozишга to'g'rи keladi. Bundan tashqари, qo'лда SQL yozиш — xatога moyил (tirnoqlар, parametrlар...).</p>\n<p>Yechим — <strong>ORM</strong>.</p>\n<h2>ORM nima</h2>\n<p><strong>ORM</strong> (Object-Relational Mapping) — SQL o'rнига <strong>Python obyektlari</strong> bilan ishlаш imkonини beradigan vosita. G'oyа:</p>\n<ul><li>jadval → Python <strong>klass</strong>i;</li><li>qator (yozуv) → shu klass <strong>obyekti</strong> (nusxа);</li><li>ustun → obyektning <strong>atributи</strong>.</li></ul>\n<p>Ya'ni SQL <code>INSERT INTO users...</code> yozиш o'rнига, oddий Python:</p>\n<pre>user = User(ism=\"Ali\", yosh=25)   # obyekt yaratamiz\nsession.add(user)                  # bazaga qo'shamiz</pre>\n<p>ORM buni o'зи SQL'ga aylanтириб, bazага yuborади. Siz <strong>SQL yozмайsiz</strong> — faqat Python obyektlar bilan ishlайsiz.</p>\n<h2>SQLAlchemy — Python'ning ORM'и</h2>\n<p><strong>SQLAlchemy</strong> — Python'даги eng mashhur ORM. Uning afzalligи:</p>\n<ul><li>SQL yozмай, Python obyektlari bilan ishlайsiz;</li><li>bazани almaштириш oson (SQLite → PostgreSQL — deyarли kod o'zgaрмайди);</li><li>xavfsiz (SQL injection'дан himоya o'зi);</li><li>murakkab bog'lanишlar (foydalanuvchи → buyurtмалар) qulай.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">Bu modul — tushuncha uchun</div><p>PostgreSQL + SQLAlchemy'ни to'liq o'rnatиш va sozlаш — alohida katta mavzu (server, Docker, migratsiyалар...). Bu modulda <strong>asosий g'oyа va kod tuzилишини</strong> o'rganamiz: ORM qanday ishlайди, model qanday yoziladi, asinxron session nima. Amaliyотда bu bilim bilan hujjatларни (SQLAlchemy docs) o'qib, to'liq sozlaб olasiz. Maqсад — \"kattalar\" kodи qanday ko'rinishини tushunиш.</p></div>\n<h2>Kutubxonalarni o'rnatish</h2>\n<p>PostgreSQL bilan <strong>asinxron</strong> ishlаш uchun (botimiz asinxron — 1-modul):</p>\n<pre>pip install sqlalchemy asyncpg</pre>\n<ul><li><code>sqlalchemy</code> — ORM'nинг o'зи;</li><li><code>asyncpg</code> — PostgreSQL bilan <strong>asinxron</strong> gaplaшadigan drayver (aiogram bilan mos).</li></ul>\n<p>Keyинги darsда model yozаmiz va bazага ulanamiz.</p></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>SQLite'ning asosiy cheklovi nima?</p>",
+   "options": [
+    "Faqat matn saqlaydi",
+    "Ko'p foydalanuvchi bir vaqtда yozganда sekinlashadi / \"database is locked\"",
+    "Bepul emas",
+    "Internet kerak"
+   ]
+  },
+  {
+   "q": "<p>PostgreSQL nima?</p>",
+   "options": [
+    "Bitta fayl",
+    "Kuchli, bepul, server sifatida ishlaydigan professional baza",
+    "Telegram xizmati",
+    "Python moduli"
+   ]
+  },
+  {
+   "q": "<p>SQL tushunchasi SQLite va PostgreSQL'да qanday?</p>",
+   "options": [
+    "Postgres'da SQL yo'q",
+    "Asosan bir xil (kichik farqlar bor); SQLite fayl, Postgres server",
+    "Bir xil, farqsiz",
+    "Butunlay boshqacha"
+   ]
+  },
+  {
+   "q": "<p>ORM nima?</p>",
+   "options": [
+    "Telegram API",
+    "Baza turi",
+    "Drayver",
+    "SQL o'rniga Python obyektlari bilan ishlash imkonini beruvchi vosita"
+   ]
+  },
+  {
+   "q": "<p>ORM'da jadval nimaga mos keladi?</p>",
+   "options": [
+    "Funksiya",
+    "Fayl",
+    "Python klassi (qator — obyekt, ustun — atribut)",
+    "Lug'at"
+   ]
+  },
+  {
+   "q": "<p><code>session.add(User(ism=\"Ali\"))</code> ORM'да nimani anglatadi?</p>",
+   "options": [
+    "Faqat o'qish",
+    "Xato",
+    "SQL yozish kerak",
+    "Obyektni bazaga qo'shish — ORM uni o'zi INSERT SQL'ga aylantiradi"
+   ]
+  },
+  {
+   "q": "<p>SQLAlchemy nima?</p>",
+   "options": [
+    "Drayver",
+    "Python'ning eng mashhur ORM kutubxonasi",
+    "Telegram bot",
+    "Baza serveri"
+   ]
+  },
+  {
+   "q": "<p>PostgreSQL bilan asinxron ishlash uchun qaysi drayver o'rnatiladi?</p>",
+   "options": [
+    "<code>sqlite3</code>",
+    "<code>requests</code>",
+    "<code>asyncpg</code>",
+    "<code>psycopg2</code> (sinxron)"
+   ]
+  }
+ ],
+ "source": "25-nega-postgresql"
+}

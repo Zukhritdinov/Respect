@@ -1,0 +1,83 @@
+{
+ "id": "5.3",
+ "topic": 5,
+ "title": "FSM — bekor qilish va to'liq forma",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Jarayonni istalgan paytda bekor qilish, holatni tekshirish va tugmalar bilan to'liq so'rovnoma yasashni bilish.</p>\n<div class=\"theory\"><p>Formani yozдik, lekin bitta muhim narsa yetишмайди: foydalanuvchи <strong>o'rtада fikrидан qaйтsa</strong>? Hozир u \"qamаб\" qolади — ism yoki yosh kutilаверади. Bu darsда <strong>bekor qilиш</strong>ни qo'шamiz va to'liqроq forma yasaymiz.</p>\n<h2>/bekor — jarayonni to'xtatish</h2>\n<p>Istаlган holatда ishlайдиган bekor qilиш buyrug'и yozamiz. Buning uchun handlerга <code>StateFilter(\"*\")</code> beramiz — \"<strong>har qanday</strong> holatда ishlа\":</p>\n<pre>from aiogram.filters import Command, StateFilter\n\n@dp.message(Command(\"bekor\"), StateFilter(\"*\"))\nasync def cancel(message: Message, state: FSMContext):\n    current = await state.get_state()\n    if current is None:\n        await message.answer(\"Hozir bekor qiladigan jarayon yo'q.\")\n        return\n\n    await state.clear()\n    await message.answer(\"Bekor qilindi.\")</pre>\n<p>Bu yerда:</p>\n<ul><li><code>StateFilter(\"*\")</code> — \"<code>*</code>\" degani <strong>barcha</strong> holat (va holatsiz paytни ham);</li><li><code>await state.get_state()</code> — hozирги holatни qaytаради (holat yo'q bo'лsa — <code>None</code>);</li><li>agar jarayон ketayотган bo'lса — <code>clear()</code> bilan to'xtатamiz.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">get_state() — \"hozir qaysi holatdamiz?\"</div><p><code>await state.get_state()</code> holatни <strong>o'qиб ko'ради</strong> (o'zgaртирмайди). U yo <code>\"Registration:age\"</code> kabi qiymat, yo <code>None</code> qaytаради. <code>None</code> — foydalanuvchи hech qanday jarayонда emas (bo'sh). Buni bekor qiliш, yoki \"hozир nима qilaётган edik?\" ni bilиш uchun ishlатamiz.</p></div>\n<h2>Tugmalar bilan tanlov so'rash</h2>\n<p>Ba'zан foydalanuvchи <strong>o'зи yozишi</strong> emas, <strong>tanlаши</strong> kerак (jins, viloyat...). Bunда holatда matn emas, <strong>inline tugмани</strong> kutamiz. Masalan jinsни so'раймiz:</p>\n<pre>from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton\nfrom aiogram import F\n\njins_kb = InlineKeyboardMarkup(inline_keyboard=[[\n    InlineKeyboardButton(text=\"Erkak\", callback_data=\"jins_erkak\"),\n    InlineKeyboardButton(text=\"Ayol\", callback_data=\"jins_ayol\"),\n]])</pre>\n<p>So'рашда tugмани yuboramiz va <code>gender</code> holatига o'тamiz:</p>\n<pre>@dp.message(Registration.age)\nasync def get_age(message: Message, state: FSMContext):\n    await state.update_data(age=message.text)\n    await message.answer(\"Jinsingizni tanlang:\", reply_markup=jins_kb)\n    await state.set_state(Registration.gender)</pre>\n<p>Endi <code>gender</code> holatида <strong>matn</strong> emas, <strong>callback</strong> kutamiz — shuning uchun <code>callback_query</code> handlerига holatни filtr qilamiz:</p>\n<pre>@dp.callback_query(Registration.gender, F.data.startswith(\"jins_\"))\nasync def get_gender(callback: CallbackQuery, state: FSMContext):\n    jins = callback.data.split(\"_\")[1]        # \"erkak\" yoki \"ayol\"\n    await state.update_data(gender=jins)\n\n    data = await state.get_data()\n    await callback.message.edit_text(\n        f\"✅ Tayyor!\\nIsm: {data['name']}\\nYosh: {data['age']}\\nJins: {data['gender']}\"\n    )\n    await state.clear()\n    await callback.answer()</pre>\n<p>Diqqat: handlerга <code>Registration.gender</code> <strong>ham</strong> filtr — ya'ni \"<code>gender</code> holatида <strong>va</strong> callback <code>jins_</code> bilan boshlanса\". Ikки filtr vergul bilan birlaшган (8-dars — \"VA\").</p>\n<h2>To'liq misol (ism → yosh → jins)</h2>\n<pre>import asyncio, os\nfrom dotenv import load_dotenv\nfrom aiogram import Bot, Dispatcher, F\nfrom aiogram.filters import CommandStart, Command, StateFilter\nfrom aiogram.types import (\n    Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton,\n)\nfrom aiogram.fsm.state import State, StatesGroup\nfrom aiogram.fsm.context import FSMContext\n\nload_dotenv()\nbot = Bot(token=os.getenv(\"BOT_TOKEN\"))\ndp = Dispatcher()\n\n\nclass Registration(StatesGroup):\n    name = State()\n    age = State()\n    gender = State()\n\n\njins_kb = InlineKeyboardMarkup(inline_keyboard=[[\n    InlineKeyboardButton(text=\"Erkak\", callback_data=\"jins_erkak\"),\n    InlineKeyboardButton(text=\"Ayol\", callback_data=\"jins_ayol\"),\n]])\n\n\n@dp.message(CommandStart())\nasync def start(message: Message, state: FSMContext):\n    await message.answer(\"Ismingizni kiriting (/bekor — to'xtatish):\")\n    await state.set_state(Registration.name)\n\n\n@dp.message(Command(\"bekor\"), StateFilter(\"*\"))\nasync def cancel(message: Message, state: FSMContext):\n    if await state.get_state() is None:\n        await message.answer(\"Hozir jarayon yo'q.\")\n        return\n    await state.clear()\n    await message.answer(\"Bekor qilindi.\")\n\n\n@dp.message(Registration.name)\nasync def get_name(message: Message, state: FSMContext):\n    await state.update_data(name=message.text)\n    await message.answer(\"Yoshingizni kiriting:\")\n    await state.set_state(Registration.age)\n\n\n@dp.message(Registration.age)\nasync def get_age(message: Message, state: FSMContext):\n    if not message.text or not message.text.isdigit():\n        await message.answer(\"Yoshingizni raqamda kiriting:\")\n        return\n    await state.update_data(age=message.text)\n    await message.answer(\"Jinsingizni tanlang:\", reply_markup=jins_kb)\n    await state.set_state(Registration.gender)\n\n\n@dp.callback_query(Registration.gender, F.data.startswith(\"jins_\"))\nasync def get_gender(callback: CallbackQuery, state: FSMContext):\n    await state.update_data(gender=callback.data.split(\"_\")[1])\n    data = await state.get_data()\n    await callback.message.edit_text(\n        f\"✅ Tayyor!\\nIsm: {data['name']}\\nYosh: {data['age']}\\nJins: {data['gender']}\"\n    )\n    await state.clear()\n    await callback.answer()\n\n\nasync def main():\n    await bot.delete_webhook(drop_pending_updates=True)\n    await dp.start_polling(bot)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())</pre>\n<p>Bu — to'liq, <strong>professional</strong> ro'yxатдан o'tкazиш formаси: matn, raqам tekshiриши, tugма tanlови va bekor qiliш. 9-moduldагi ShopBot'да buyurtma qabul qilишда aynан shu usul ishlатилади.</p>\n<h2>✍️ Mashq</h2>\n<p>Istаlган holatда ishlaydigan <code>/bekor</code> buyrug'ини yozинг: jarayон bo'lса — tozalaб xabar bersин, bo'лмаsа — \"jarayon yo'q\" desин.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from aiogram.filters import Command, StateFilter\n\n@dp.message(Command(\"bekor\"), StateFilter(\"*\"))\nasync def bekor(message: Message, state: FSMContext):\n    if await state.get_state() is None:\n        await message.answer(\"Hozir bekor qiladigan jarayon yo'q.\")\n        return\n    await state.clear()\n    await message.answer(\"Bekor qilindi.\")</pre>\n<p><code>StateFilter(\"*\")</code> — har qanday holatда; <code>get_state()</code> <code>None</code> bo'lса jarayон yo'q.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Istalgan holatда ishlaydigan handler uchun qaysi filtr beriladi?</p>",
+   "options": [
+    "<code>Command(\"*\")</code>",
+    "<code>StateFilter(\"*\")</code>",
+    "<code>AnyState()</code>",
+    "<code>F.text</code>"
+   ]
+  },
+  {
+   "q": "<p><code>await state.get_state()</code> nima qaytaradi, agar foydalanuvchi hech qanday jarayonda bo'lmasa?</p>",
+   "options": [
+    "<code>\"bosh\"</code>",
+    "<code>False</code>",
+    "<code>None</code>",
+    "Bo'sh lug'at"
+   ]
+  },
+  {
+   "q": "<p><code>get_state()</code> holatni o'zgartiradimi?</p>",
+   "options": [
+    "Ha, tozalaydi",
+    "Ha, keyingiga o'tkazadi",
+    "Yo'q — faqat o'qib ko'radi",
+    "Ha, qayta boshlaydi"
+   ]
+  },
+  {
+   "q": "<p>Jins holatida matn emas, inline tugma kutilsa, handler qanday yoziladi?</p>",
+   "options": [
+    "<code>@dp.message(F.data)</code>",
+    "<code>@dp.callback_query(Registration.gender, F.data.startswith(\"jins_\"))</code>",
+    "<code>@dp.callback_query(F.text)</code>",
+    "<code>@dp.message(Registration.gender)</code>"
+   ]
+  },
+  {
+   "q": "<p><code>@dp.callback_query(Registration.gender, F.data.startswith(\"jins_\"))</code> dagi ikki filtr qanday bog'langan?</p>",
+   "options": [
+    "Inkor",
+    "Hech qanday",
+    "YOKI",
+    "VA — gender holatida VA callback \"jins_\" bilan boshlansa"
+   ]
+  },
+  {
+   "q": "<p>Bekor qilishда jarayon ketayotgan bo'lsa nima qilinadi?</p>",
+   "options": [
+    "Hech narsa",
+    "Xabar o'chiriladi",
+    "Bot o'chiriladi",
+    "<code>await state.clear()</code> bilan holat tozalanadi"
+   ]
+  },
+  {
+   "q": "<p>Nega yosh handlerida noto'g'ri kiritishда <code>return</code> ishlatiladi?</p>",
+   "options": [
+    "Holatni o'zgartirmay, foydalanuvchidan qayta so'rash uchun",
+    "Botni to'xtatish uchun",
+    "Xatoni yashirish uchun",
+    "Keyingi bosqichga o'tish uchun"
+   ]
+  },
+  {
+   "q": "<p>callback handler oxirida <code>callback.answer()</code> nega kerak?</p>",
+   "options": [
+    "Tugmadagi \"yuklanmoqda\" belgisini yo'qotish uchun",
+    "Yangi tugma qo'shish uchun",
+    "Holatni saqlash uchun",
+    "Botni tezlashtirish uchun"
+   ]
+  }
+ ],
+ "source": "15-fsm-bekor-va-amaliyot"
+}

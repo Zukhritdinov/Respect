@@ -1,0 +1,83 @@
+{
+ "id": "8.3",
+ "topic": 8,
+ "title": "E'lon yuborish (broadcast)",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Admin barcha foydalanuvchilarga xabar yuborishni (rassilka), bloklangan foydalanuvchilarни hisobga olib, FSM bilan tashkil qilishni bilish.</p>\n<div class=\"theory\"><p>Admin panelining eng muhim imkoniyати — <strong>e'лon</strong> (broadcast / \"rassilka\"): botning <strong>barcha</strong> foydalanuvchиlariga bitta xabar yuboriш. Bu darsда shuни yasaymiz — bazаdan foydalanuvchиlarni olиб, har biriga xabar yuboramiz.</p>\n<h2>G'oya</h2>\n<p>Broadcast uch bosqич:</p>\n<ol><li>bazаdan <strong>barcha</strong> foydalanuvchи ID'larини oliш (6-modul);</li><li>admin'дан yuborиладиган <strong>matnны</strong> so'раш (FSM, 5-modul);</li><li>har foydalanuvchиga navbat bilan xabar yuborиш.</li></ol>\n<p>Ko'rдingizми — bu modul avvalги <strong>hammа</strong> bilimни birlаштиради: baza, FSM, admin filtr.</p>\n<h2>Bazadan barcha ID'larni olish</h2>\n<p>6-modul uslubida <code>database.py</code> ga funksiya qo'шamiz:</p>\n<pre># database.py\ndef barcha_user_idlar():\n    conn = db_ulan()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT user_id FROM users\")\n    qatorlar = cursor.fetchall()        # [(123,), (456,), ...]\n    conn.close()\n    return [qator[0] for qator in qatorlar]   # [123, 456, ...]</pre>\n<p><code>fetchall()</code> tuplelar ro'yxатини beradi: <code>[(123,), (456,)]</code>. <code>[qator[0] for ...]</code> — har tuple'dан birinchi qiymatни olib, oddий ID ro'yxати qiladi: <code>[123, 456]</code>.</p>\n<h2>Admin'dan matnni so'rash (FSM)</h2>\n<p>E'лon matnини FSM bilan so'раймiz (5-modul):</p>\n<pre>from aiogram.fsm.state import State, StatesGroup\nfrom aiogram.fsm.context import FSMContext\n\nclass Elon(StatesGroup):\n    matn = State()\n\n\n@router.message(Command(\"elon\"))\nasync def elon_start(message: Message, state: FSMContext):\n    await message.answer(\"Yuboriladigan xabarni kiriting:\")\n    await state.set_state(Elon.matn)</pre>\n<h2>Xabarni hammaga yuborish</h2>\n<p><code>matn</code> holatида kelган xabarни olib, hammага yuboramiz:</p>\n<pre>import asyncio\nimport database as db\n\n@router.message(Elon.matn)\nasync def elon_yubor(message: Message, state: FSMContext):\n    idlar = db.barcha_user_idlar()\n    yuborildi = 0\n    xato = 0\n\n    for user_id in idlar:\n        try:\n            await message.bot.send_message(user_id, message.text)\n            yuborildi += 1\n        except Exception:\n            xato += 1          # foydalanuvchi botni bloklagan bo'lishi mumkin\n        await asyncio.sleep(0.05)   # Telegram limitiga rioya\n\n    await message.answer(f\"✅ Yuborildi: {yuborildi} ta\\n❌ Xato: {xato} ta\")\n    await state.clear()</pre>\n<p>Diqqat qiling:</p>\n<ul><li><code>message.bot.send_message(user_id, matn)</code> — <strong>boshqа</strong> foydalanuvчига xabar yuborиш (<code>message.answer</code> faqat o'sha chatга yuborади; bu yerда boshqа chat kerак);</li><li><code>try/except</code> (7-modul) — ba'zи foydalanuvchилар botни <strong>bloklaган</strong> bo'ladi; ularга yuboriб bo'лмайди, lekin bu butun jarayonни <strong>to'xtатмаsин</strong> — xatони ushlаб, keyingiга o'тamiz;</li><li><code>yuborildi</code> / <code>xato</code> — natijани sanaймiz va admin'ga hisоbot beramiz.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">asyncio.sleep — Telegram limitiга rioya</div><p>Telegram <strong>juда tez</strong> xabar yuborишга ruxsat berмайди (soniyaга ~30 ta atrofида). Agar 1000 foydalanuvchиga <strong>bir zumда</strong> yuborса, Telegram botni vaqtинcha <strong>bloklайди</strong> (flood limit). <code>await asyncio.sleep(0.05)</code> — har xabardан keyин kичkina <strong>to'xtаш</strong> qo'shади, limitга tushиб qolмаslik uchun. Katta bazада bu muhim.</p></div>\n<div class=\"callout callout-info\"><div class=\"callout-title\">await asyncio.sleep — oddiy sleep emas</div><p><code>time.sleep(...)</code> emas, <strong><code>await asyncio.sleep(...)</code></strong> ishlатing. Botimiz asinxron (1-modul): oddий <code>time.sleep</code> <strong>butun botni</strong> muzlатиб qo'yади — shu paytда hech kimга javob berмайди. <code>asyncio.sleep</code> esа faqat shu vazифani kuttiradi, bot boshqаlarga javob berаverади.</p></div>\n<h2>To'liq oqim</h2>\n<pre># handlers/admin.py (asosiy qismlar)\nimport asyncio\nimport database as db\nfrom aiogram import Router\nfrom aiogram.filters import Command\nfrom aiogram.types import Message\nfrom aiogram.fsm.state import State, StatesGroup\nfrom aiogram.fsm.context import FSMContext\n\nrouter = Router()\n# router.message.filter(IsAdmin(ADMIN_ID))  # 23-darsdagi himoya\n\n\nclass Elon(StatesGroup):\n    matn = State()\n\n\n@router.message(Command(\"elon\"))\nasync def elon_start(message: Message, state: FSMContext):\n    await message.answer(\"Yuboriladigan xabarni kiriting (/bekor — to'xtatish):\")\n    await state.set_state(Elon.matn)\n\n\n@router.message(Elon.matn)\nasync def elon_yubor(message: Message, state: FSMContext):\n    idlar = db.barcha_user_idlar()\n    yuborildi, xato = 0, 0\n\n    for user_id in idlar:\n        try:\n            await message.bot.send_message(user_id, message.text)\n            yuborildi += 1\n        except Exception:\n            xato += 1\n        await asyncio.sleep(0.05)\n\n    await message.answer(f\"✅ Yuborildi: {yuborildi}\\n❌ Xato: {xato}\")\n    await state.clear()</pre>\n<p>Tabriklaymiz — bu <strong>to'liq ishlaydigan</strong> admin broadcast tizими. Siz baza, FSM, xato boshqaruvи va admin himоyаsини bitta joyда birlaштirдingiz.</p>\n<h2>✍️ Mashq</h2>\n<p><code>/elon</code> buyrug'ини yozинг: admin'dан matn so'rang (FSM), so'ng uни <strong>barcha</strong> foydalanuvchиларга yuboring. Bloklaganlarни o'tkaziб yuboring va flood limit uchun kutиng.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>import asyncio\n\nclass Elon(StatesGroup):\n    matn = State()\n\n\n@router.message(Command(\"elon\"))\nasync def elon_start(message: Message, state: FSMContext):\n    await message.answer(\"Xabar matnini kiriting:\")\n    await state.set_state(Elon.matn)\n\n\n@router.message(Elon.matn)\nasync def elon_yubor(message: Message, state: FSMContext):\n    yuborildi, xato = 0, 0\n    for user_id in db.barcha_user_idlar():\n        try:\n            await message.bot.send_message(user_id, message.text)\n            yuborildi += 1\n        except Exception:\n            xato += 1\n        await asyncio.sleep(0.05)\n    await message.answer(f\"Yuborildi: {yuborildi}, Xato: {xato}\")\n    await state.clear()</pre>\n<p><code>try/except</code> bloklaganlarни, <code>asyncio.sleep</code> flood limitни hal qiladi.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Broadcast (e'lon) nima?</p>",
+   "options": [
+    "Bitta odamга xabar",
+    "Botning barcha foydalanuvchиларига bitta xabar yuborish",
+    "Statistika",
+    "Rasm yuborish"
+   ]
+  },
+  {
+   "q": "<p>Bazadан barcha foydalanuvchи ID'lari qanday olinadi?</p>",
+   "options": [
+    "getenv",
+    "from_user.id",
+    "<code>SELECT *</code> bitta qator",
+    "<code>SELECT user_id FROM users</code> + fetchall, keyin ro'yxatга aylantirish"
+   ]
+  },
+  {
+   "q": "<p>Boshqa foydalanuvchига (o'sha chat emas) xabar yuborish uchun nima ishlatiladi?</p>",
+   "options": [
+    "<code>message.bot.send_message(user_id, matn)</code>",
+    "<code>message.forward()</code>",
+    "<code>message.reply(matn)</code>",
+    "<code>message.answer(matn)</code>"
+   ]
+  },
+  {
+   "q": "<p>Nega har foydalanuvчига yuborишда <code>try/except</code> ishlatiladi?</p>",
+   "options": [
+    "Ba'zilar botni bloklagan bo'lishi mumkin; xato butun jarayonни to'xtatмasin",
+    "Xabarni shifrlash uchun",
+    "Majburiy emas",
+    "Tezlik uchun"
+   ]
+  },
+  {
+   "q": "<p>E'lon matnини admin'dан so'rash uchun qaysi texnika qo'llaniladi?</p>",
+   "options": [
+    "file_id",
+    "Middleware",
+    "Oddiy Command",
+    "FSM (holat: Elon.matn)"
+   ]
+  },
+  {
+   "q": "<p><code>await asyncio.sleep(0.05)</code> nega qo'shiladi?</p>",
+   "options": [
+    "Telegram flood limitiга tushmaslik uchun har xabardан keyin to'xtash",
+    "Xabarni kechiktirish uchun",
+    "Kerak emas",
+    "Botni tezlashtirish uchun"
+   ]
+  },
+  {
+   "q": "<p>Nega <code>time.sleep</code> emas, <code>asyncio.sleep</code> ishlatiladi?</p>",
+   "options": [
+    "time.sleep tezroq",
+    "asyncio.sleep xato beradi",
+    "time.sleep butun botni muzlatadi; asyncio.sleep faqat shu vazифani kutadi",
+    "Farqi yo'q"
+   ]
+  },
+  {
+   "q": "<p>Broadcast moduli qaysi oldingi bilimlarni birlashtiradi?</p>",
+   "options": [
+    "Faqat media",
+    "Faqat FSM",
+    "Faqat baza",
+    "Baza, FSM, xato boshqaruvи va admin filtr"
+   ]
+  }
+ ],
+ "source": "24-elon-yuborish"
+}

@@ -1,0 +1,83 @@
+{
+ "id": "9.2",
+ "topic": 9,
+ "title": "SQLAlchemy — model va engine",
+ "html": "<p class=\"goal\"><b>Maqsad:</b> Model (jadval klassi) yozish, engine va async session yaratishni va jadvallarni ochishni bilish.</p>\n<div class=\"theory\"><p>O'tган darsда ORM g'oyаsini ko'rдik: jadval → klass, qator → obyekt. Endi buni <strong>amalда</strong> yozаmiz: foydalanuvchилар modeli, bazага ulanиш (engine) va <strong>asinxron session</strong>.</p>\n<h2>Model — jadval klassi</h2>\n<p>Avval barcha modellar uchun <strong>asosий klass</strong> (Base) yaratamiz:</p>\n<pre>from sqlalchemy.orm import DeclarativeBase\n\nclass Base(DeclarativeBase):\n    pass</pre>\n<p><code>Base</code> — SQLAlchemy'nинг \"bu klass jadval\" degan belgisини beradi. Har model shundan <strong>meros</strong> oladi.</p>\n<p>Endi <code>User</code> modeli:</p>\n<pre>from sqlalchemy.orm import Mapped, mapped_column\nfrom sqlalchemy import BigInteger, String\n\nclass User(Base):\n    __tablename__ = \"users\"\n\n    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)\n    user_id: Mapped[int] = mapped_column(BigInteger, unique=True)\n    ism: Mapped[str] = mapped_column(String(100))</pre>\n<p>Tushunтириш:</p>\n<ul><li><code>class User(Base)</code> — <code>Base</code> dan meros (ya'ni \"bu jadval\");</li><li><code>__tablename__ = \"users\"</code> — bazадаги jadval <strong>nomi</strong>;</li><li>har atribut — bitta <strong>ustun</strong>:<ul><li><code>Mapped[int]</code> / <code>Mapped[str]</code> — ustun <strong>turи</strong> (son / matn);</li><li><code>mapped_column(...)</code> — ustun sozlамалари;</li><li><code>primary_key=True</code> — asosий kalit (6-moduldagi <code>id</code> kabi);</li><li><code>BigInteger</code> — katta son (Telegram ID'lar katta!);</li><li><code>unique=True</code> — takrorlanмаsин (8-modul, <code>UNIQUE</code>);</li><li><code>String(100)</code> — eng ko'п 100 belgили matn.</li></ul></li></ul>\n<p>Taqqoslang: 6-modulда SQL <code>CREATE TABLE</code> yozган edик. Bu yerда <strong>Python klass</strong> — o'qиshга osonroq va baza-mustaqил.</p>\n<h2>Engine — bazaga ulanish</h2>\n<p><strong>Engine</strong> — bazага ulanишni boshqaradigan asosий obyekt. Asinxron versiyаsини yaratamiz:</p>\n<pre>from sqlalchemy.ext.asyncio import create_async_engine\n\nengine = create_async_engine(\n    \"postgresql+asyncpg://user:parol@localhost:5432/mydb\"\n)</pre>\n<p>Bu uzun satr — <strong>ulanиш manzили</strong> (connection string):</p>\n<ul><li><code>postgresql+asyncpg</code> — Postgres, <code>asyncpg</code> drayveri bilan (25-dars);</li><li><code>user:parol</code> — baza foydalanuvchиsи va paroli;</li><li><code>localhost:5432</code> — server manzили va porti (5432 — Postgres standart porti);</li><li><code>mydb</code> — baza nomi.</li></ul>\n<div class=\"callout callout-warn\"><div class=\"callout-title\">Ulanish manzilini .env'da saqlang</div><p>Ulanиш satrида <strong>parol</strong> bor — uni kodга yozмаng! Tokenны kabi (3-dars) <code>.env</code> da saqlang:</p>\n<pre>DB_URL=postgresql+asyncpg://user:parol@localhost:5432/mydb</pre>\n<p>Kodда:</p>\n<pre>engine = create_async_engine(os.getenv(\"DB_URL\"))</pre></div>\n<h2>Session — baza bilan muloqot</h2>\n<p><strong>Session</strong> — baza bilan bitta \"suhbat\". Har amal (qo'шиш, o'qиш) session orqали bajarilади. Asinxron session \"fabrikа\"sini yaratamiz:</p>\n<pre>from sqlalchemy.ext.asyncio import async_sessionmaker\n\nasync_session = async_sessionmaker(engine, expire_on_commit=False)</pre>\n<ul><li><code>async_sessionmaker(engine)</code> — shu engine uchun session yasovчи;</li><li><code>expire_on_commit=False</code> — commit'dan keyин obyektlar ishlаyverсин (qulай sozlama);</li><li><code>async_session</code> — endi har safар yangи session ochamiz (keyинgi darsда).</li></ul>\n<h2>Jadvallarni yaratish</h2>\n<p>Dastlab jadvallarни bazада <strong>ochиш</strong> kerak (6-moduldagi <code>CREATE TABLE</code> o'rнида). Modellardan avtomatик:</p>\n<pre>async def jadvallar_yarat():\n    async with engine.begin() as conn:\n        await conn.run_sync(Base.metadata.create_all)</pre>\n<ul><li><code>Base.metadata.create_all</code> — <code>Base</code> dan meros olган <strong>barcha</strong> modellar uchun jadval yaratади (yo'q bo'lса);</li><li><code>async with engine.begin()</code> — asinxron ulanиш ochиб, ish tugагач o'зи yopадi;</li><li>bu funksiyани bot ishga tushganда bir marta chaqiramiz.</li></ul>\n<div class=\"callout callout-info\"><div class=\"callout-title\">async with — asinxron \"with\"</div><p><code>async with</code> — oddий <code>with</code> ning asinxron versiyаsи. Resursни (ulanиш) ochади va blok tugагач <strong>avtomatik yopади</strong> — hatто xato bo'lса ham. Bu baza ulanишларини \"ochиq qolдириб\" ketмаslik uchun muhim. Keyингi darsда session'ни ham <code>async with</code> bilan ochаmiz.</p></div>\n<h2>To'liq misol (database.py)</h2>\n<pre>import os\nfrom dotenv import load_dotenv\nfrom sqlalchemy import BigInteger, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\nfrom sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker\n\nload_dotenv()\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n\n    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)\n    user_id: Mapped[int] = mapped_column(BigInteger, unique=True)\n    ism: Mapped[str] = mapped_column(String(100))\n\n\nengine = create_async_engine(os.getenv(\"DB_URL\"))\nasync_session = async_sessionmaker(engine, expire_on_commit=False)\n\n\nasync def jadvallar_yarat():\n    async with engine.begin() as conn:\n        await conn.run_sync(Base.metadata.create_all)</pre>\n<p>Keyингi darsда shu model bilan foydalanuvchи <strong>qo'шamiz</strong> va <strong>o'qiymiz</strong> — asinxron CRUD.</p>\n<h2>✍️ Mashq</h2>\n<p>SQLAlchemy'да <code>User</code> modelини yozинг (<code>id</code>, <code>user_id</code> — noyob BigInteger, <code>ism</code>), engine va async session yarating.</p>\n<div class=\"callout callout-check\"><div class=\"callout-title\">Yechim</div><pre>from sqlalchemy import BigInteger, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\nfrom sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)\n    user_id: Mapped[int] = mapped_column(BigInteger, unique=True)\n    ism: Mapped[str] = mapped_column(String(100))\n\n\nengine = create_async_engine(os.getenv(\"DB_URL\"))\nasync_session = async_sessionmaker(engine, expire_on_commit=False)</pre>\n<p>Telegram ID katta — <code>BigInteger</code> ishlatилади.</p></div></div>",
+ "hasInit": false,
+ "exercises": [],
+ "quiz": [
+  {
+   "q": "<p>Barcha modellar uchun asosiy klass qanday yaratiladi?</p>",
+   "options": [
+    "<code>DeclarativeBase</code> dan meros olган <code>Base</code> klassi",
+    "Funksiya",
+    "Lug'at",
+    "Oddiy klass"
+   ]
+  },
+  {
+   "q": "<p><code>__tablename__</code> nima belgilaydi?</p>",
+   "options": [
+    "Ustun turini",
+    "Klass nomini",
+    "Bazadagi jadval nomini",
+    "Fayl nomini"
+   ]
+  },
+  {
+   "q": "<p>Modelда ustun qanday e'lon qilinadi?</p>",
+   "options": [
+    "<code>atribut: Mapped[tur] = mapped_column(...)</code>",
+    "<code>atribut = Column</code>",
+    "<code>def atribut</code>",
+    "SQL bilan"
+   ]
+  },
+  {
+   "q": "<p>Telegram ID uchun nega <code>BigInteger</code> ishlatiladi?</p>",
+   "options": [
+    "Majburiy",
+    "Telegram ID'lar katta sonlar — oddiy Integer yetmasligi mumkin",
+    "Tezlik uchun",
+    "Matn bo'lgani uchun"
+   ]
+  },
+  {
+   "q": "<p>Engine nima?</p>",
+   "options": [
+    "Jadval",
+    "Model",
+    "Session",
+    "Bazaga ulanishni boshqaradigan asosiy obyekt"
+   ]
+  },
+  {
+   "q": "<p>Ulanish manzilidagi parol qayerda saqlanishi kerak?</p>",
+   "options": [
+    "Kodда to'g'ridan-to'g'ri",
+    "Modelда",
+    "<code>.env</code> faylida (DB_URL sifatида)",
+    "Bazада"
+   ]
+  },
+  {
+   "q": "<p>Session nima?</p>",
+   "options": [
+    "Jadval nomi",
+    "Drayver",
+    "Baza bilan bitta \"suhbat\" — amallar shu orqali bajariladi",
+    "Ulanish manzili"
+   ]
+  },
+  {
+   "q": "<p><code>Base.metadata.create_all</code> nima qiladi?</p>",
+   "options": [
+    "Bazani o'chiradi",
+    "Base'dan meros olган barcha modellar uchun jadvallarни yaratadi",
+    "Session ochadi",
+    "Ma'lumot qo'shadi"
+   ]
+  }
+ ],
+ "source": "26-sqlalchemy-model"
+}
