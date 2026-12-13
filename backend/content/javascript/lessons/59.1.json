@@ -1,1 +1,98 @@
-{"id":"59.1","topic":59,"title":"Getter va setter xususiyatlari","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"Obyekt xususiyatlarining qanday ikki turi bor?","options":["Ma’lumot xususiyatlari va aksessor xususiyatlari","Ochiq va yopiq","Statik va dinamik","Oddiy va maxfiy"]},{"q":"Getter qachon ishga tushadi?","options":["Xususiyat o‘qilganda","Xususiyatga yozilganda","Obyekt yaratilganda","Faqat chaqirilganda: obj.prop()"]},{"q":"Setter qachon ishga tushadi?","options":["Xususiyatga qiymat berilganda","O‘qilganda","O‘chirilganda","Hech qachon"]},{"q":"Literalda getter qanday yoziladi?","options":["<code>get fullName() { … }</code>","<code>getter fullName() { … }</code>","<code>fullName: get() { … }</code>","<code>function get fullName() { … }</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let user = {\n  name: &quot;John&quot;, surname: &quot;Smith&quot;,\n  get fullName() { return this.name + &quot; &quot; + this.surname; }\n};\nalert(user.fullName);</code></pre>","options":["<code>John Smith</code>","<code>undefined</code>","<code>function</code>","<code>Xato</code>"]},{"q":"Getterni qanday ishlatamiz?","options":["Oddiy xususiyat kabi o‘qiymiz: user.fullName","Funksiya kabi chaqiramiz: user.fullName()","user.get(&quot;fullName&quot;)","user.fullName.get()"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let o = { get x() { return 5; } };\nalert( typeof o.x );</code></pre>","options":["<code>number</code>","<code>function</code>","<code>undefined</code>","<code>object</code>"]},{"q":"Qat’iy rejimda faqat getterli xususiyatga yozilsa?","options":["TypeError","Qiymat yoziladi","Getter o‘chadi","undefined"]},{"q":"Natija nima bo‘ladi (qat’iy rejimsiz)?<pre class=\"qcode\"><code>let o = { get x() { return 1; } };\no.x = 5;\nalert(o.x);</code></pre>","options":["<code>1</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = {\n  name: &quot;&quot;, surname: &quot;&quot;,\n  set fullName(v) { [this.name, this.surname] = v.split(&quot; &quot;); }\n};\nu.fullName = &quot;Alice Cooper&quot;;\nalert(u.surname);</code></pre>","options":["<code>Cooper</code>","<code>Alice</code>","<code>Alice Cooper</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { set x(v) { this._x = v * 2; } };\nu.x = 5;\nalert(u.x);</code></pre>","options":["<code>undefined</code>","<code>10</code>","<code>5</code>","<code>Xato</code>"]},{"q":"«Virtual» xususiyat nima?","options":["Saqlanmaydigan, getter/setter orqali hisoblanadigan xususiyat","Sanalmaydigan xususiyat","O‘chirilgan xususiyat","Prototipdagi xususiyat"]},{"q":"Aksessor deskriptorida nima bo‘lmaydi?","options":["value va writable","get va set","enumerable","configurable"]},{"q":"Aksessor deskriptori tarkibi?","options":["get, set, enumerable, configurable","value, writable, enumerable, configurable","get, value","set, writable"]},{"q":"Deskriptordagi get qanday funksiya?","options":["Argumentsiz, o‘qishda ishlaydi","Bitta argumentli, yozishda ishlaydi","Ikki argumentli","Hech qachon chaqirilmaydi"]},{"q":"defineProperty bilan aksessor yaratish?","options":["<code>Object.defineProperty(obj, &quot;x&quot;, { get() {…}, set(v) {…} })</code>","<code>Object.defineProperty(obj, &quot;x&quot;, { value: get })</code>","<code>Object.defineGetter(obj, &quot;x&quot;)</code>","<code>obj.define(&quot;x&quot;, get, set)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { a: 1 };\nObject.defineProperty(u, &quot;b&quot;, { get() { return 2; } });\nalert( Object.keys(u) );</code></pre>","options":["<code>a</code>","<code>a,b</code>","<code>b</code>","<code>Xato</code>"]},{"q":"Deskriptorda ham get, ham value bo‘lsa?","options":["TypeError: Invalid property descriptor","value ustun keladi","get ustun keladi","Ikkalasi ishlaydi"]},{"q":"Aqlli setter nima uchun?","options":["Qiymatni tekshirish va nazorat qilish uchun","Tezlik uchun","Xotirani tejash uchun","Xususiyatni yashirish uchun"]},{"q":"Aqlli setterda haqiqiy qiymat odatda qayerda saqlanadi?","options":["Alohida ichki xususiyatda, masalan _name","O‘sha name xususiyatida","Global o‘zgaruvchida","Saqlanmaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = {\n  get name() { return this._name; },\n  set name(v) { if (v.length &lt; 4) return; this._name = v; }\n};\nu.name = &quot;Pete&quot;;\nu.name = &quot;Al&quot;;\nalert(u.name);</code></pre>","options":["<code>Pete</code>","<code>Al</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"&quot;_&quot; bilan boshlanadigan xususiyat nimani bildiradi?","options":["Kelishuv bo‘yicha ichki — tashqaridan murojaat qilinmaydi","Til uni yashiradi","Faqat o‘qish uchun","Sanalmaydi"]},{"q":"user._name = &quot;X&quot; tashqaridan yozilsa?","options":["Yoziladi — setter tekshiruvi chetlab o‘tiladi","Xato","Setter ishlaydi","E’tiborsiz"]},{"q":"get name() { return this.name; } nima beradi?","options":["Cheksiz rekursiya — RangeError","undefined","&quot;name&quot;","Ishlaydi"]},{"q":"Aksessorlarning moslik uchun foydasi?","options":["Oddiy xususiyatni eski kodni buzmasdan getter/setterga almashtirish mumkin","Eski kodni o‘chiradi","Tezlikni oshiradi","Xatolarni yashiradi"]},{"q":"age o‘rniga birthday saqlansa, eski john.age kodi uchun?","options":["<code>Object.defineProperty(this, &quot;age&quot;, { get() { … } })</code>","<code>Barcha kodni qayta yozish</code>","<code>this.age = birthday</code>","<code>delete this.age</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function User(b) {\n  this.b = b;\n  Object.defineProperty(this, &quot;age&quot;, { get() { return 2026 - this.b; } });\n}\nalert( new User(2000).age );</code></pre>","options":["<code>26</code>","<code>2000</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Getter har safar o‘qilganda...","options":["Qayta bajariladi — qiymat doim dolzarb","Faqat birinchi marta","Hech qachon","Keshlanadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let c = { n: 0, get next() { return ++this.n; } };\nc.next; c.next;\nalert( c.next );</code></pre>","options":["<code>3</code>","<code>1</code>","<code>0</code>","<code>2</code>"]},{"q":"Bir xususiyat bir vaqtda ham aksessor, ham ma’lumot bo‘la oladimi?","options":["Yo‘q","Ha","Faqat defineProperty bilan","Faqat qat’iy rejimda"]}]}
+{
+ "id": "59.1",
+ "topic": 59,
+ "title": "Getter va setter xususiyatlari",
+ "html": "<h2>Ikki xil xususiyat: get va set</h2>\n<p>Xususiyatlar ikki xil: <b>ma'lumot xususiyatları</b> (data properties — hozirgacha ishlatganimiz) va <b>aksessor xususiyatları</b> (accessor properties). Aksessorlar — o'qish uchun <b>getter</b> va yozısh uchun <b>setter</b> funksiyaları, lekin tashqaridan <b>oddiy xususiyat</b> kabı ko'rinadı. Literalda <code>get</code> va <code>set</code> bilan belgilanadı:</p>\n<pre><span class=\"k\">let</span> obj = {\n  <span class=\"k\">get</span> propName() { <span class=\"k\">return</span> 42; },\n  <span class=\"k\">set</span> propName(value) { <span class=\"t\">console</span>.log(<span class=\"s\">\"set: \"</span> + value); }\n};\n<span class=\"t\">console</span>.log(obj.propName);   <span class=\"c\">// getter -&gt; 42</span>\nobj.propName = 7;            <span class=\"c\">// setter: 7</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">42\nset: 7</pre></details>\n<h2>Virtual fullName (getter + setter)</h2>\n<p><code>name</code> va <code>surname</code> dan <b>«virtual»</b> <code>fullName</code> yasaymız — u hech qayerda saqlanmaydi, <b>getter</b> hisoblab beradı. <code>setter</code> esa qiymatnı bo'lib, <code>name</code>/<code>surname</code> ga yozadı. Uni funksiya sifatida emas, <b>oddiy xususiyat kabı</b> o'qıb/yozamız. (Faqat getter bo'lsa, yozısh qat'iy rejimda <code>TypeError</code>.)</p>\n<pre><span class=\"k\">let</span> user = {\n  name: <span class=\"s\">\"John\"</span>, surname: <span class=\"s\">\"Smith\"</span>,\n  <span class=\"k\">get</span> fullName() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name + <span class=\"s\">\" \"</span> + <span class=\"k\">this</span>.surname; },\n  <span class=\"k\">set</span> fullName(value) { [<span class=\"k\">this</span>.name, <span class=\"k\">this</span>.surname] = value.split(<span class=\"s\">\" \"</span>); }\n};\n<span class=\"t\">console</span>.log(user.fullName);     <span class=\"c\">// John Smith (getter)</span>\nuser.fullName = <span class=\"s\">\"Alice Cooper\"</span>; <span class=\"c\">// setter</span>\n<span class=\"t\">console</span>.log(user.name, user.surname);   <span class=\"c\">// Alice Cooper</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John Smith\nAlice Cooper</pre></details>\n<h2>Aksessor deskriptorı</h2>\n<p>Aksessor deskriptorıda <code>value</code>/<code>writable</code> <b>o'rniga</b> <code>get</code> va <code>set</code> bo'ladı (<code>enumerable</code>, <code>configurable</code> — xuddı o'sha). <code>Object.defineProperty</code> bilan ham yaratısh mumkin. <b>Xususiyat yo aksessor (get/set), yo ma'lumot (value)</b> — ikkalasını birga ko'rsatsa <code>TypeError</code>.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span>, surname: <span class=\"s\">\"Smith\"</span> };\n<span class=\"t\">Object</span>.defineProperty(user, <span class=\"s\">\"fullName\"</span>, {\n  <span class=\"k\">get</span>() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name + <span class=\"s\">\" \"</span> + <span class=\"k\">this</span>.surname; },\n  <span class=\"k\">set</span>(v) { [<span class=\"k\">this</span>.name, <span class=\"k\">this</span>.surname] = v.split(<span class=\"s\">\" \"</span>); }\n});\n<span class=\"t\">console</span>.log(user.fullName);   <span class=\"c\">// John Smith</span>\n\n<span class=\"k\">try</span> {\n  <span class=\"t\">Object</span>.defineProperty({}, <span class=\"s\">\"p\"</span>, { <span class=\"k\">get</span>() {}, value: 2 });\n} <span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John Smith\nTypeError</pre></details>\n<h2>Aqlli setter (tekshiruv bilan)</h2>\n<p>Setter — qiymat ustidan <b>nazorat</b>: masalan qisqa ismnı taqiqlab, qiymatnı alohida <code>_name</code> da saqlash. Kelishuv: <b><code>_</code></b> bilan boshlangan xususiyatlar <b>ichki</b> — tashqaridan tegilmaydi.</p>\n<pre><span class=\"k\">let</span> user = {\n  <span class=\"k\">get</span> name() { <span class=\"k\">return</span> <span class=\"k\">this</span>._name; },\n  <span class=\"k\">set</span> name(value) {\n    <span class=\"k\">if</span> (value.length &lt; 4) { <span class=\"t\">console</span>.log(<span class=\"s\">\"Ism juda qisqa\"</span>); <span class=\"k\">return</span>; }\n    <span class=\"k\">this</span>._name = value;\n  }\n};\nuser.name = <span class=\"s\">\"Pete\"</span>;\n<span class=\"t\">console</span>.log(user.name);   <span class=\"c\">// Pete</span>\nuser.name = <span class=\"s\">\"\"</span>;           <span class=\"c\">// juda qisqa</span>\n<span class=\"t\">console</span>.log(user.name);   <span class=\"c\">// Pete (eski qiymat)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pete\nIsm juda qisqa\nPete</pre></details>\n<h2>Moslik uchun foydalanish</h2>\n<p>Aksessorlar istalgan paytda <b>«oddiy» xususiyatnı getter/setterga almashtirısh</b> imkonını beradı — eski kod bilan <b>moslik</b>ni buzmasdan. Masalan <code>age</code> ma'lumot xususiyatı o'rniga <code>birthYear</code> saqlab, <code>age</code> ni <b>getter</b> qilsak, <code>age</code> ni ishlatgan eski kod ishlab turadı:</p>\n<pre><span class=\"k\">const</span> THIS_YEAR = 2026;\n<span class=\"k\">function</span> User(name, birthYear) {\n  <span class=\"k\">this</span>.name = name;\n  <span class=\"k\">this</span>.birthYear = birthYear;\n  <span class=\"t\">Object</span>.defineProperty(<span class=\"k\">this</span>, <span class=\"s\">\"age\"</span>, {\n    <span class=\"k\">get</span>() { <span class=\"k\">return</span> THIS_YEAR - <span class=\"k\">this</span>.birthYear; }\n  });\n}\n<span class=\"k\">let</span> john = <span class=\"k\">new</span> User(<span class=\"s\">\"John\"</span>, 1992);\n<span class=\"t\">console</span>.log(john.birthYear);   <span class=\"c\">// 1992</span>\n<span class=\"t\">console</span>.log(john.age);         <span class=\"c\">// 34</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1992\n34</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Aksessor xususiyatı</b> = <code>get</code> (o'qish) + <code>set</code> (yozısh) funksiyaları; tashqaridan oddiy xususiyat kabı.</li><li><b>Virtual</b> xususiyat (<code>fullName</code>) — saqlanmaydi, getter hisoblab beradı.</li><li>Aksessor deskriptorıda <code>value</code>/<code>writable</code> o'rniga <code>get</code>/<code>set</code>; ikkalasını birga — xato.</li><li><b>Aqlli setter</b> — qiymatnı tekshiradı; <code>_name</code> — ichki saqlash kelishuvı.</li><li>Aksessorlar eski kodga <b>moslik</b>nı saqlab xususiyat xatti-harakatını o'zgartiradı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "O'qish paytida ishlaydıgan funksiya — ... ?"
+  },
+  {
+   "q": "Yozısh paytida ishlaydıgan funksiya — ... ?"
+  },
+  {
+   "q": "Saqlanmaydıgan, hisoblab beriladıgan xususiyat — ... ?"
+  },
+  {
+   "q": "Ichki xususiyat nomı qaysı belgı bilan boshlanadı?"
+  },
+  {
+   "q": "Aksessor deskriptorıda <code>value</code> o'rniga nima?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Aksessor xususiyatı nima?",
+   "options": [
+    "Massiv",
+    "Oddiy qiymat",
+    "Metod",
+    "get/set funksiyaları"
+   ]
+  },
+  {
+   "q": "<code>user.fullName</code> (getter) qanday o'qiladı?",
+   "options": [
+    "Oddiy xususiyat kabı",
+    "Massiv",
+    "Funksiya: fullName()",
+    "get fullName()"
+   ]
+  },
+  {
+   "q": "Faqat getter bo'lsa, yozısh (strict)?",
+   "options": [
+    "undefined",
+    "null",
+    "Ishlaydı",
+    "TypeError"
+   ]
+  },
+  {
+   "q": "Aksessor deskriptorıda nima bor?",
+   "options": [
+    "Hech narsa",
+    "get, set, enumerable, configurable",
+    "Faqat value",
+    "value, writable"
+   ]
+  },
+  {
+   "q": "<code>get</code> va <code>value</code> ni birga?",
+   "options": [
+    "undefined",
+    "Ishlaydı",
+    "Birlashadı",
+    "TypeError"
+   ]
+  },
+  {
+   "q": "Aqlli setter nima qiladı?",
+   "options": [
+    "O'chiradı",
+    "Qiymatnı tekshirادı",
+    "Faqat o'qiydı",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<code>_name</code> nimani bildiradı?",
+   "options": [
+    "Global",
+    "Xato",
+    "Konstanta",
+    "Ichki xususiyat (kelishuv)"
+   ]
+  },
+  {
+   "q": "Aksessorlar moslik uchun qanday foydali?",
+   "options": [
+    "Tezlash",
+    "Qisqalik",
+    "Xato kam",
+    "Oddiy xususiyatnı get/set ga almashtiradı"
+   ]
+  }
+ ]
+}

@@ -1,1 +1,98 @@
-{"id":"60.1","topic":60,"title":"Prototip orqali meros olish","html":"","hasInit":false,"interactive":true,"sections":11,"exercises":[],"quiz":[{"q":"[[Prototype]] nima?","options":["Obyektning yashirin xususiyati: boshqa obyektga havola yoki null","Har bir funksiyaning nomi","Massiv uzunligi","Global obyekt"]},{"q":"Obyektda xususiyat topilmasa, JavaScript nima qiladi?","options":["Uni prototipda qidiradi","Darhol undefined qaytaradi","Xato beradi","Global obyektda qidiradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = { jumps: true };\nrabbit.__proto__ = animal;\nalert( rabbit.eats );</code></pre>","options":["<code>true</code>","<code>undefined</code>","<code>false</code>","<code>Xato</code>"]},{"q":"Literal ichida prototipni qanday berish mumkin?","options":["<code>{ jumps: true, __proto__: animal }</code>","<code>{ jumps: true, prototype: animal }</code>","<code>{ jumps: true } extends animal</code>","<code>new animal({ jumps: true })</code>"]},{"q":"«Meros» xususiyat nima?","options":["Obyektning o‘zida emas, prototipidan olinadigan xususiyat","Sanalmaydigan xususiyat","Getter","O‘chirilgan xususiyat"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { walk() { return &quot;walk&quot;; } };\nlet rabbit = { __proto__: animal };\nlet longEar = { __proto__: rabbit };\nalert( longEar.walk() );</code></pre>","options":["<code>walk</code>","<code>undefined</code>","<code>Xato</code>","<code>rabbit</code>"]},{"q":"longEar → rabbit → animal zanjirida qidiruv tartibi?","options":["longEar, rabbit, animal (keyin Object.prototype)","animal, rabbit, longEar","Tasodifiy","Faqat longEar"]},{"q":"__proto__ ni aylana bo‘yicha o‘rnatsak?","options":["TypeError: Cyclic __proto__ value","Cheksiz sikl","Ishlaydi","undefined"]},{"q":"__proto__ ga 5 berilsa?","options":["E’tiborsiz qoldiriladi","5 prototip bo‘ladi","Xato","null bo‘ladi"]},{"q":"Obyektning nechta [[Prototype]] i bo‘lishi mumkin?","options":["Faqat bitta","Ikkita","Cheksiz","Hech qancha"]},{"q":"__proto__ va [[Prototype]] farqi?","options":["__proto__ — [[Prototype]] uchun tarixiy getter/setter","Ular bir xil","__proto__ — yangi standart","[[Prototype]] — eskirgan"]},{"q":"Prototipni olish/o‘rnatishning zamonaviy usuli?","options":["<code>Object.getPrototypeOf / Object.setPrototypeOf</code>","<code>obj.prototype</code>","<code>obj.parent</code>","<code>Object.proto()</code>"]},{"q":"Prototip qaysi amalda ishlatiladi?","options":["Faqat o‘qishda","Yozishda","O‘chirishda","Hammasida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = { __proto__: animal };\nrabbit.eats = false;\nalert( animal.eats );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = { __proto__: animal, eats: false };\ndelete rabbit.eats;\nalert( rabbit.eats );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Prototipdagi setterga yozilsa?","options":["Setter chaqiriladi (bu funksiya chaqiruvi)","Obyektda yangi xususiyat yaratiladi","Xato","E’tiborsiz"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let user = {\n  name: &quot;John&quot;,\n  set n(v) { this.name = v; }\n};\nlet admin = { __proto__: user };\nadmin.n = &quot;Alice&quot;;\nalert( user.name );</code></pre>","options":["<code>John</code>","<code>Alice</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Prototipdan olingan metodda this nima?","options":["Nuqtadan oldingi obyekt","Prototip","Doim undefined","window"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { sleep() { this.isSleeping = true; } };\nlet rabbit = { __proto__: animal };\nrabbit.sleep();\nalert( animal.isSleeping );</code></pre>","options":["<code>undefined</code>","<code>true</code>","<code>false</code>","<code>Xato</code>"]},{"q":"«Metodlar umumiy, holat esa yo‘q» degani?","options":["Metodlar prototipda bo‘ladi, ma’lumot esa har bir obyektning o‘zida","Holat prototipda saqlanadi","Metodlar nusxalanadi","Hech narsa umumiy emas"]},{"q":"for..in meros xususiyatlarni ko‘radimi?","options":["Ha, o‘z va meros (sanaladigan) xususiyatlarni","Yo‘q","Faqat meros","Faqat metodlarni"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = { jumps: true, __proto__: animal };\nalert( Object.keys(rabbit) );</code></pre>","options":["<code>jumps</code>","<code>jumps,eats</code>","<code>eats</code>","<code>Xato</code>"]},{"q":"obj.hasOwnProperty(key) nima qaytaradi?","options":["key obyektning o‘z (meros bo‘lmagan) xususiyati bo‘lsa — true","key zanjirning istalgan joyida bo‘lsa — true","Qiymatni","Prototipni"]},{"q":"hasOwnProperty metodi qayerdan keladi?","options":["Object.prototype dan meros","Har bir obyektga nusxalanadi","Global funksiya","Faqat massivlarda"]},{"q":"Nega hasOwnProperty for..in da ko‘rinmaydi?","options":["U sanalmaydigan (enumerable: false)","U o‘chirilgan","U getter","for..in metodlarni ko‘rmaydi"]},{"q":"Literal obyektning zanjiri qayerda tugaydi?","options":["Object.prototype → null","animal","window","undefined"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let animal = { eats: true };\nlet rabbit = { __proto__: animal };\nalert( &quot;eats&quot; in rabbit );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let h = { stomach: [] , eat(f) { this.stomach.push(f); } };\nlet a = { __proto__: h }, b = { __proto__: h };\na.eat(&quot;olma&quot;);\nalert( b.stomach.length );</code></pre>","options":["<code>1</code>","<code>0</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Hamsterlar muammosini qanday tuzatish mumkin?","options":["Har bir hamsterga o‘z stomach: [] berish","eat ni o‘chirish","stomach ni const qilish","for..in ishlatish"]},{"q":"pockets.glasses va head.glasses — qaysi tezroq (zamonaviy dvigatelda)?","options":["Farq yo‘q — dvigatel qidiruvni keshlaydi","head.glasses ancha tez","pockets.glasses tez","Faqat birinchisi ishlaydi"]}]}
+{
+ "id": "60.1",
+ "topic": 60,
+ "title": "Prototip orqali meros olish",
+ "html": "<h2>[[Prototype]] va __proto__</h2>\n<p>Har bir obyektda yashirin <b><code>[[Prototype]]</code></b> havolası bor — boshqa obyektga yoki <code>null</code> ga. Obyektdan xususiyatni o'qib, u topilmasa, JavaScript uni <b>prototipdan</b> oladı. Bunı o'rnatishning bir usulı — <b><code>__proto__</code></b> (literalda ham). Prototipga qo'yilgan obyekt — <b>«prototip»</b>, undagı xususiyatlar — <b>«meros» (inherited)</b>:</p>\n<pre><span class=\"k\">let</span> animal = { eats: <span class=\"k\">true</span>, walk() { <span class=\"k\">return</span> <span class=\"s\">\"Animal walk\"</span>; } };\n<span class=\"k\">let</span> rabbit = { jumps: <span class=\"k\">true</span>, __proto__: animal };\n<span class=\"k\">let</span> longEar = { earLength: 10, __proto__: rabbit };\n\n<span class=\"t\">console</span>.log(rabbit.eats);      <span class=\"c\">// true (animal dan)</span>\n<span class=\"t\">console</span>.log(longEar.walk());   <span class=\"c\">// Animal walk (zanjirdan)</span>\n<span class=\"t\">console</span>.log(longEar.jumps);    <span class=\"c\">// true (rabbit dan)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nAnimal walk\ntrue</pre></details>\n<h2>Ikki cheklov</h2>\n<p><b>Aylana</b> hosil qilıb bo'lmaydi (<code>Cyclic __proto__</code>). <code>__proto__</code> <b>obyekt yoki <code>null</code></b> bo'lishı kerak — boshqa turlar e'tiborsız qoldiriladi. Va <code>[[Prototype]]</code> <b>faqat bitta</b> — obyekt ikki obyektdan meros ola olmaydi. Zamonaviy usul: <b><code>Object.getPrototypeOf</code>/<code>setPrototypeOf</code></b> (<code>__proto__</code> — tarixiy getter/setter).</p>\n<pre><span class=\"k\">let</span> a = {};\n<span class=\"k\">let</span> b = { __proto__: a };\n<span class=\"k\">try</span> { a.__proto__ = b; }               <span class=\"c\">// aylana</span>\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.constructor.name); }   <span class=\"c\">// TypeError</span>\n\n<span class=\"k\">let</span> c = { __proto__: 5 };              <span class=\"c\">// 5 e'tiborsiz</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf(c) === <span class=\"t\">Object</span>.prototype);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.getPrototypeOf({ __proto__: <span class=\"k\">null</span> }));      <span class=\"c\">// null</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\ntrue\nnull</pre></details>\n<h2>Yozısh prototipdan foydalanmaydi</h2>\n<p>Prototip faqat <b>o'qish</b> uchun. <b>Yozısh/o'chirish</b> to'g'ridan-to'g'rı <b>obyektning o'zı</b> bilan ishlaydı — prototipga tegmaydi. Masalan <code>rabbit.walk = ...</code> rabbit ga <b>o'zining</b> metodını beradı, animal o'zgarmaydi.</p>\n<pre><span class=\"k\">let</span> animal = { eats: <span class=\"k\">true</span>, walk() { <span class=\"k\">return</span> <span class=\"s\">\"animal\"</span>; } };\n<span class=\"k\">let</span> rabbit = { __proto__: animal };\nrabbit.walk = <span class=\"k\">function</span>() { <span class=\"k\">return</span> <span class=\"s\">\"rabbit!\"</span>; };   <span class=\"c\">// rabbit ga o'ziniki</span>\n\n<span class=\"t\">console</span>.log(rabbit.walk());                    <span class=\"c\">// rabbit!</span>\n<span class=\"t\">console</span>.log(animal.walk());                    <span class=\"c\">// animal (o'zgarmadi)</span>\n<span class=\"t\">console</span>.log(rabbit.hasOwnProperty(<span class=\"s\">\"walk\"</span>));    <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">rabbit!\nanimal\ntrue</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b>Istisno</b>: aksessor (<code>get</code>/<code>set</code>) xususiyatı — yozısh setter <b>funksiyası</b> orqalı bajariladı, shuning uchun prototipdagi setter ishga tushadı va holat <b>chaqiruvchı</b> obyektda saqlanadı.</div>\n<h2>«this» qiymatı</h2>\n<p><b>Prototiplar <code>this</code> ga ta'sir qilmaydi.</b> Metod qayerda bo'lishidan qat'i nazar (obyektdami, prototipdami), chaqirilganda <code>this</code> — <b>doim nuqtadan oldingı</b> obyekt. Shuning uchun meros metod <b>chaqiruvchı</b> obyektning holatını o'zgartiradı — metodlar umumiy, holat esa har kimniki:</p>\n<pre><span class=\"k\">let</span> animal = {\n  walk() { <span class=\"k\">if</span> (!<span class=\"k\">this</span>.isSleeping) <span class=\"k\">return</span> <span class=\"k\">this</span>.name + <span class=\"s\">\" walks\"</span>; },\n  sleep() { <span class=\"k\">this</span>.isSleeping = <span class=\"k\">true</span>; }\n};\n<span class=\"k\">let</span> rabbit = { name: <span class=\"s\">\"Rabbit\"</span>, __proto__: animal };\nrabbit.sleep();                      <span class=\"c\">// this = rabbit</span>\n<span class=\"t\">console</span>.log(rabbit.isSleeping);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(animal.isSleeping);      <span class=\"c\">// undefined (prototipga tegmadi)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nundefined</pre></details>\n<h2>for..in va hasOwnProperty</h2>\n<p><b><code>for..in</code></b> o'z <b>va meros</b> xususiyatlar bo'ylab yuradı. <b><code>Object.keys</code>/<code>values</code></b>, <code>JSON.stringify</code> esa faqat <b>o'z</b> xususiyatlarni oladı. <code>in</code> operatorı va oddiy o'qιsh prototipnı ham ko'radı. Merosnı ajratısh uchun <b><code>obj.hasOwnProperty(key)</code></b> (o'zı sanalmaydi — <code>Object.prototype</code> da <code>enumerable: false</code>).</p>\n<pre><span class=\"k\">let</span> animal = { eats: <span class=\"k\">true</span> };\n<span class=\"k\">let</span> rabbit = { jumps: <span class=\"k\">true</span>, __proto__: animal };\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> k <span class=\"k\">in</span> rabbit) <span class=\"t\">console</span>.log(k);        <span class=\"c\">// jumps, eats</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Object</span>.keys(rabbit));            <span class=\"c\">// [ 'jumps' ]</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"eats\"</span> <span class=\"k\">in</span> rabbit);               <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(rabbit.hasOwnProperty(<span class=\"s\">\"eats\"</span>));  <span class=\"c\">// false (meros)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">jumps\neats\n[ 'jumps' ]\ntrue\nfalse</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har bir obyektda yashirin <b><code>[[Prototype]]</code></b> — boshqa obyekt yoki <code>null</code> (<code>__proto__</code> yoki <code>getPrototypeOf</code>/<code>setPrototypeOf</code>).</li><li>Xususiyat topilmasa — <b>prototiplar zanjirı</b> bo'ylab qidiriladi (o'qιsh uchun).</li><li><b>Yozısh/o'chirιsh</b> obyektning o'zıga tegadı, prototipga emas (aksessor — istisno).</li><li>Meros metodda <b><code>this</code> — chaqiruvchı obyekt</b> (nuqtadan oldingı): metodlar umumiy, holat har kimniki.</li><li><b><code>for..in</code></b> — o'z + meros; <code>Object.keys</code>/<code>values</code> — faqat o'z; <b><code>hasOwnProperty</code></b> merosnı ajratادı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Yashirin prototip havolası nomi?"
+  },
+  {
+   "q": "Prototipnı o'rnatadιgan eski usul?"
+  },
+  {
+   "q": "Prototipnı oladıgan zamonaviy metod?"
+  },
+  {
+   "q": "O'z xususiyatnı tekshiradıgan metod?"
+  },
+  {
+   "q": "Meros metodda <code>this</code> nimaga teng?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Xususiyat obyektda yo'q bo'lsa?",
+   "options": [
+    "Prototipdan qidiriladi",
+    "undefined darhol",
+    "Xato",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>__proto__</code> aslida nima?",
+   "options": [
+    "Metod",
+    "[[Prototype]] ning o'zı",
+    "Oddiy xususiyat",
+    "getter/setter (tarixiy)"
+   ]
+  },
+  {
+   "q": "<code>__proto__</code> qiymatı nima bo'lا oladı?",
+   "options": [
+    "Faqat son",
+    "Faqat obyekt",
+    "Istalgan tur",
+    "Obyekt yoki null"
+   ]
+  },
+  {
+   "q": "Obyekt necha prototipdan meros oladı?",
+   "options": [
+    "Cheksız",
+    "Ikki",
+    "Nol",
+    "Bitta"
+   ]
+  },
+  {
+   "q": "<code>rabbit.walk = ...</code> nima qiladı?",
+   "options": [
+    "Prototipga yozadı",
+    "animal nı o'zgartiradı",
+    "Xato",
+    "rabbit ga o'ziniki beradı"
+   ]
+  },
+  {
+   "q": "Meros metodda <code>this</code>?",
+   "options": [
+    "undefined",
+    "window",
+    "Prototip",
+    "Chaqiruvchı obyekt"
+   ]
+  },
+  {
+   "q": "<code>for..in</code> nimani aylanadı?",
+   "options": [
+    "Faqat o'z",
+    "Hech narsa",
+    "O'z + meros",
+    "Faqat meros"
+   ]
+  },
+  {
+   "q": "<code>Object.keys(rabbit)</code> meros kalitnı?",
+   "options": [
+    "Ko'rsatmaydi",
+    "Ko'rsatadi",
+    "Xato",
+    "null"
+   ]
+  }
+ ]
+}

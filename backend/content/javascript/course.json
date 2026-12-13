@@ -950,37 +950,35 @@
   },
   {
    "id": 59,
-   "title": "Getter va setter xususiyatlari",
-   "emoji": "📘",
-   "description": "Xususiyatlar ikki xil bo‘ladi: biz biladigan ma’lumot xususiyatlari va aksessor xususiyatlari. Aksessorlar — o‘qish (get) va yozish (set) paytida ishlaydigan…",
    "group": "Chuqur",
+   "title": "Getter va setter xususiyatlari",
+   "emoji": "🔌",
+   "description": "Xususiyatlar ikki xil: ma'lumot xususiyatlari va aksessor xususiyatlari. Aksessorlar — o'qish (get) va yozish (set) paytida ishlaydigan funksiyalar, lekin tashqi koddan oddiy xususiyat kabi ko'rinadi. «Virtual» xususiyatlar, «aqlli» setterlar va eski kod bilan moslik.",
    "lessons": [
     {
      "id": "59.1",
      "title": "Getter va setter xususiyatlari",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>get</code>/<code>set</code> bilan <code>fullName</code> virtual xususiyatını yarating.</p><p>2) Setter bilan 4 belgidan qisqa ismnı rad etuvchı tekshiruv yozing.</p><p>3) <code>birthYear</code> dan <code>age</code> ni hisoblovchı getter yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 60,
-   "title": "Prototip orqali meros olish",
-   "emoji": "📘",
-   "description": "JavaScript’da har bir obyektning yashirin [[Prototype]] havolasi bor — u boshqa obyektga yoki null ga ishora qiladi. Obyektda xususiyat topilmasa, JavaScript uni…",
    "group": "Chuqur",
+   "title": "Prototip orqali meros olish",
+   "emoji": "🔗",
+   "description": "Har bir obyektning yashirin [[Prototype]] havolasi bor — boshqa obyektga yoki null ga. Xususiyat topilmasa, JavaScript uni prototiplar zanjiri bo'ylab qidiradi. __proto__, zanjir, yozish nega prototipga tegmasligi, this qiymati va for..in.",
    "lessons": [
     {
      "id": "60.1",
      "title": "Prototip orqali meros olish",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 11
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>animal</code>, <code>rabbit</code>, <code>longEar</code> zanjirını <code>__proto__</code> bilan tuzing.</p><p>2) Meros metodnı chaqirıb, <code>this</code> chaqiruvchı obyektga tegishini tekshiring.</p><p>3) <code>for..in</code> + <code>hasOwnProperty</code> bilan o'z va meros kalitlarnı ajrating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 61,
@@ -4273,6 +4271,100 @@
      "undefined",
      "true",
      "false (muhrlangan, muzlamagan)"
+    ]
+   }
+  ],
+  "59": [
+   {
+    "q": "<code>get propName()</code> qachon ishlaydı?",
+    "options": [
+     "Yaratilganda",
+     "Xususiyat o'qilganda",
+     "Yozilganda",
+     "Hech qachon"
+    ]
+   },
+   {
+    "q": "<code>set propName(value)</code> qachon ishlaydı?",
+    "options": [
+     "O'qilganda",
+     "Hech qachon",
+     "Doim",
+     "Qiymat berilganda"
+    ]
+   },
+   {
+    "q": "Virtual xususiyat qayerda saqlanadı?",
+    "options": [
+     "Prototipda",
+     "Obyektda",
+     "Global",
+     "Hech qayerda (hisoblanadı)"
+    ]
+   },
+   {
+    "q": "Aksessornı <code>defineProperty</code> bilan?",
+    "options": [
+     "value li",
+     "Faqat writable",
+     "Imkonsiz",
+     "get/set li deskriptor"
+    ]
+   },
+   {
+    "q": "<code>enumerable</code> defineProperty da ko'rsatilmasa?",
+    "options": [
+     "undefined",
+     "true",
+     "false",
+     "Xato"
+    ]
+   }
+  ],
+  "60": [
+   {
+    "q": "<code>Object.getPrototypeOf(obj)</code> nima qaytaradı?",
+    "options": [
+     "null doim",
+     "Xato",
+     "obj ning o'zı",
+     "obj ning prototipı"
+    ]
+   },
+   {
+    "q": "Aylana <code>__proto__</code>?",
+    "options": [
+     "TypeError (Cyclic)",
+     "undefined",
+     "Ishlaydı",
+     "null"
+    ]
+   },
+   {
+    "q": "Aksessor xususiyatga yozιsh prototip orqalι?",
+    "options": [
+     "Xato",
+     "E'tiborsız",
+     "Prototipga yozadı",
+     "Setter chaqiriladi"
+    ]
+   },
+   {
+    "q": "<code>\"eats\" in rabbit</code> (meros)?",
+    "options": [
+     "undefined",
+     "false",
+     "Xato",
+     "true"
+    ]
+   },
+   {
+    "q": "<code>hasOwnProperty</code> nega <code>for..in</code> da yo'q?",
+    "options": [
+     "Yashirin emas",
+     "enumerable: false",
+     "O'chirilgan",
+     "Xato"
     ]
    }
   ],
