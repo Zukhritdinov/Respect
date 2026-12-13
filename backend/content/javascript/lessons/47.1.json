@@ -1,1 +1,98 @@
-{"id":"47.1","topic":47,"title":"Rekursiya va stek","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Rekursiya nima?","options":["Funksiyaning o‘zini o‘zi chaqirishi","Sikl turi","Xato turi","O‘zgaruvchi turi"]},{"q":"Rekursiya bazasi nima?","options":["Darhol ravshan natija beradigan, boshqa chaqiruv talab qilmaydigan holat","Birinchi chaqiruv","Eng chuqur xato","Funksiya nomi"]},{"q":"Rekursiya qadami nima?","options":["Vazifani oddiyroq amalga va oddiyroq o‘xshash vazifaga keltirish (o‘zini chaqirish)","Siklning bir aylanishi","return","Baza"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function pow(x, n) {\n  return (n == 1) ? x : x * pow(x, n - 1);\n}\nalert( pow(3, 3) );</code></pre>","options":["<code>27</code>","<code>9</code>","<code>3</code>","<code>Xato</code>"]},{"q":"Rekursiya chuqurligi nima?","options":["Ichma-ich chaqiruvlarning umumiy soni (birinchisi bilan)","Funksiya qatorlari soni","Argumentlar soni","Natija qiymati"]},{"q":"Odatda nechta ichma-ich chaqiruvga aniq ishonish mumkin?","options":["<code>10000</code>","<code>100</code>","<code>1000000</code>","<code>Cheklanmagan</code>"]},{"q":"Stek to‘lib ketganda qaysi xato chiqadi?","options":["<code>RangeError: Maximum call stack size exceeded</code>","<code>SyntaxError</code>","<code>TypeError</code>","<code>ReferenceError</code>"]},{"q":"Bajarilish kontekstida nima saqlanadi?","options":["Kod joyi, lokal o‘zgaruvchilar, this va xizmat ma’lumotlari","Faqat natija","Faqat funksiya nomi","Butun dastur kodi"]},{"q":"Bitta funksiya chaqiruviga nechta bajarilish konteksti to‘g‘ri keladi?","options":["<code>Aynan bitta</code>","<code>Ikkita</code>","<code>Funksiya qatorlari soniga teng</code>","<code>Hech qancha</code>"]},{"q":"Ichki chaqiruv paytida joriy kontekst qayerga qo‘yiladi?","options":["Bajarilish kontekstlari stekiga","O‘chiriladi","Global obyektga","Konsolga"]},{"q":"Stekdagi qaysi kontekst joriy?","options":["Eng tepadagisi","Eng pastdagisi","O‘rtadagisi","Hech biri"]},{"q":"pow(2, 3) chaqiruvida stekda bir vaqtda maksimal nechta kontekst bo‘ladi?","options":["<code>3</code>","<code>1</code>","<code>2</code>","<code>8</code>"]},{"q":"Funksiya tugaganda uning konteksti nima bo‘ladi?","options":["Xotiradan o‘chiriladi, stekdan oldingisi tiklanadi","Stekda qoladi","Global bo‘ladi","Qayta ishlatiladi"]},{"q":"Rekursiv pow ning xotira talabi?","options":["n ta kontekst — n ga bog‘liq","O‘zgarmas, kichik","Nol","Har doim 1 MB"]},{"q":"Iterativ pow ning xotira talabi?","options":["Bitta kontekst — n ga bog‘liq emas","n ta kontekst","n² kontekst","Cheksiz"]},{"q":"Har qanday rekursiyani siklga aylantirish mumkinmi?","options":["Ha, lekin ba’zan bu oson emas","Yo‘q","Faqat oddiy holatlarda","Faqat strict rejimda"]},{"q":"Nega baribir rekursiya ishlatiladi?","options":["Kod ko‘pincha qisqaroq, tushunarliroq va qo‘llab-quvvatlash osonroq","U doim tezroq","U kam xotira oladi","Sikllar taqiqlangan"]},{"q":"sumSalaries da rekursiya bazasi qaysi holat?","options":["Bo‘lim — massiv bo‘lsa (ish haqlarini qo‘shamiz)","Bo‘lim — obyekt bo‘lsa","Ish haqi 0 bo‘lsa","Kompaniya bo‘sh bo‘lsa"]},{"q":"sumSalaries(company) natijasi (bobdagi ma’lumotlar bilan)?","options":["<code>6700</code>","<code>5100</code>","<code>1600</code>","<code>3800</code>"]},{"q":"Rekursiv aylanib chiqishning afzalligi?","options":["Istalgan ichma-ichlik darajasida ishlaydi","Faqat 2 darajada ishlaydi","Sikl kerak emas umuman","Tezroq har doim"]},{"q":"Rekursiv ma’lumotlar tuzilmasi nima?","options":["Qismlarida o‘zini o‘zi takrorlaydigan tuzilma","Faqat sonlar massivi","Global o‘zgaruvchi","Satr"]},{"q":"HTML hujjati nega rekursiv tuzilma?","options":["Teg ichida boshqa teglar bo‘lishi mumkin, ularning ichida yana…","Unda sikllar bor","U uzun","U rekursiv emas"]},{"q":"Bog‘langan ro‘yxat elementi nimalardan iborat?","options":["<code>value va next</code>","<code>index va value</code>","<code>key va value</code>","<code>prev va index</code>"]},{"q":"Ro‘yxatning oxirgi elementida next qiymati?","options":["<code>null</code>","<code>undefined</code>","<code>0</code>","<code>o‘zi</code>"]},{"q":"Massivning qaysi amallari qimmat?","options":["Boshidan qo‘shish/o‘chirish (unshift/shift) — qayta raqamlash kerak","push/pop","arr[n] o‘qish","length o‘qish"]},{"q":"Ro‘yxat boshiga element qo‘shish?","options":["<code>list = { value: x, next: list };</code>","<code>list.push(x);</code>","<code>list.next = x;</code>","<code>list.unshift(x);</code>"]},{"q":"Ro‘yxatdan list.next ni o‘chirish?","options":["<code>list.next = list.next.next;</code>","<code>delete list.next;</code>","<code>list.next = null;</code>","<code>list = list.next;</code>"]},{"q":"Bog‘langan ro‘yxatning asosiy kamchiligi?","options":["Elementga indeks bo‘yicha tez murojaat qilib bo‘lmaydi","Boshiga qo‘shish sekin","Ko‘p xotira","Ishlamaydi"]},{"q":"Ro‘yxatni orqaga yurish uchun qanday yaxshilash mumkin?","options":["<code>prev xususiyatini qo‘shish</code>","<code>index qo‘shish</code>","<code>length qo‘shish</code>","<code>Massivga aylantirish</code>"]},{"q":"Fibonachchi sonlarini oddiy rekursiya bilan hisoblash muammosi?","options":["Bir xil qiymatlar qayta-qayta hisoblanadi — eksponensial sekin","Stek to‘lmaydi","Natija noto‘g‘ri","Sintaksis xatosi"]}]}
+{
+ "id": "47.1",
+ "topic": 47,
+ "title": "Rekursiya va stek",
+ "html": "<h2>Rekursiya nima?</h2>\n<p><b>Rekursiya</b> — funksiya <b>o'zini o'zi chaqirishi</b>. U vazifani bir nechta o'xshash, lekin <b>soddaroq</b> vazifalarga bo'lish mumkin bo'lganda foydali. <code>x</code> ni <code>n</code>-darajaga ko'taradigan <code>pow(x, n)</code> ni ikki usulda yozish mumkin — <b>iterativ</b> (sikl) va <b>rekursiv</b>.</p>\n<pre><span class=\"c\">// Iterativ (sikl) usul</span>\n<span class=\"k\">function</span> pow(x, n) {\n  <span class=\"k\">let</span> result = 1;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; n; i++) result *= x;\n  <span class=\"k\">return</span> result;\n}\n<span class=\"t\">console</span>.log(pow(2, 3));   <span class=\"c\">// 8</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8</pre></details>\n<h2>Rekursiv usul: baza va qadam</h2>\n<p><code>pow(x, n)</code> ikki tarmoqga bo'linadi: agar <code>n == 1</code> → <code>x</code> (bu <b>rekursiya bazasi</b> — darhol ravshan natija); aks holda → <code>x * pow(x, n-1)</code> (bu <b>rekursiya qadami</b> — vazifani soddaroq o'xshashiga keltirادi). <code>pow(2,4)</code> = <code>2*pow(2,3)</code> = <code>2*2*pow(2,2)</code> = … <code>n==1</code> gacha. Ichma-ich chaqiruvlar sonı — <b>rekursiya chuqurligı</b> (bu yerda <code>n</code>).</p>\n<pre><span class=\"k\">function</span> pow(x, n) {\n  <span class=\"k\">return</span> (n == 1) ? x : x * pow(x, n - 1);\n}\n<span class=\"t\">console</span>.log(pow(2, 3));    <span class=\"c\">// 8</span>\n<span class=\"t\">console</span>.log(pow(2, 10));   <span class=\"c\">// 1024</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8\n1024</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Maksimal rekursiya chuqurligı dvigatel tomonidan <b>cheklangan</b> (odatda ~10000-17000). Oshsa <code>RangeError: Maximum call stack size exceeded</code> chiqadı.</div>\n<h2>Bajarilish konteksti va stek</h2>\n<p>Har funksiya chaqiruvıning holatı <b>bajarilιsh kontekstida</b> (lokal o'zgaruvchilar, qaysı kod joyı turgani) saqlanadı. Funksiya ichki chaqiruv qilganda joriy kontekst <b>kontekstlar stekiga</b> qo'yiladi, ichki chaqiruv tuganach esa stekdan olinib, to'xtagan joydan davom etادı. Chuqurlık — stekda bir vaqtda turgan kontekstlarning maksimal soni.</p>\n<pre><span class=\"k\">function</span> pow(x, n, depth = 0) {\n  <span class=\"k\">let</span> pad = <span class=\"s\">\"| \"</span>.repeat(depth);\n  <span class=\"t\">console</span>.log(pad + <span class=\"s\">\"-&gt; pow(\"</span> + x + <span class=\"s\">\", \"</span> + n + <span class=\"s\">\")\"</span>);\n  <span class=\"k\">let</span> result = (n == 1) ? x : x * pow(x, n - 1, depth + 1);\n  <span class=\"t\">console</span>.log(pad + <span class=\"s\">\"&lt;- \"</span> + result);\n  <span class=\"k\">return</span> result;\n}\npow(2, 3);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-&gt; pow(2, 3)\n| -&gt; pow(2, 2)\n| | -&gt; pow(2, 1)\n| | &lt;- 2\n| &lt;- 4\n&lt;- 8</pre></details>\n<h2>Rekursiya va sikl: xotira</h2>\n<p>Rekursiya <b>tugallanmagan</b> chaqiruvlarning hammaسini stekda saqlaydı — <code>n</code>-daraja xotirada <code>n</code> ta kontekst. Sikl varianti esa <b>bitta</b> kontekstdan foydalanadı (xotira <code>n</code> ga bog'liq emas), shuning uchun <b>tejamkorroq</b>. Har rekursiyani siklga aylantirış mumkin, lekin rekursiya ko'pincha <b>qisqaroq va tushunarlıroq</b>.</p>\n<pre><span class=\"k\">function</span> powRec(x, n) { <span class=\"k\">return</span> (n == 1) ? x : x * powRec(x, n - 1); }\n<span class=\"k\">function</span> powLoop(x, n) { <span class=\"k\">let</span> r = 1; <span class=\"k\">for</span> (<span class=\"k\">let</span> i = 0; i &lt; n; i++) r *= x; <span class=\"k\">return</span> r; }\n\n<span class=\"t\">console</span>.log(powRec(2, 20), powLoop(2, 20));\n<span class=\"k\">try</span> { powRec(1, 100000); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(<span class=\"s\">\"powRec(1, 100000): \"</span> + e.name); }\n<span class=\"t\">console</span>.log(<span class=\"s\">\"powLoop(1, 100000) = \"</span> + powLoop(1, 100000));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1048576 1048576\npowRec(1, 100000): RangeError\npowLoop(1, 100000) = 1</pre></details>\n<h2>Rekursiv aylanıb chiqısh</h2>\n<p>Rekursiya murakkab <b>ichma-ich tuzilmalarni</b> aylanıb chiqışda ajoyib ishlaydı. Kompaniya bo'lımı yo <b>massiv</b> (xodimlar — rekursiya bazası, <code>reduce</code> bilan yig'amiz), yo <b>obyekt</b> (kichik bo'lımlar — rekursiya qadamı, har biri uchun rekursiv chaqıramiz). Shunda istalgan ichma-ichlık darajasida ishlaydı:</p>\n<pre><span class=\"k\">let</span> company = {\n  sales: [{name: <span class=\"s\">'Jasur'</span>, salary: 1000}, {name: <span class=\"s\">'Aziza'</span>, salary: 600}],\n  development: {\n    sites: [{name: <span class=\"s\">'Botir'</span>, salary: 2000}, {name: <span class=\"s\">'Alisher'</span>, salary: 1800}],\n    internals: [{name: <span class=\"s\">'Javlon'</span>, salary: 1300}]\n  }\n};\n<span class=\"k\">function</span> sumSalaries(dep) {\n  <span class=\"k\">if</span> (<span class=\"t\">Array</span>.isArray(dep)) {\n    <span class=\"k\">return</span> dep.reduce((sum, e) =&gt; sum + e.salary, 0);   <span class=\"c\">// baza</span>\n  } <span class=\"k\">else</span> {\n    <span class=\"k\">let</span> sum = 0;\n    <span class=\"k\">for</span> (<span class=\"k\">let</span> sub <span class=\"k\">of</span> <span class=\"t\">Object</span>.values(dep)) sum += sumSalaries(sub);  <span class=\"c\">// qadam</span>\n    <span class=\"k\">return</span> sum;\n  }\n}\n<span class=\"t\">console</span>.log(sumSalaries(company));   <span class=\"c\">// 6700</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">6700</pre></details>\n<h2>Rekursiv tuzilmalar va bog'langan ro'yxat</h2>\n<p><b>Rekursiv tuzilma</b> — qismlarıda o'zını takrorlaydı (kompaniya, HTML daraxtı). <b>Bog'langan ro'yxat</b> (linked list) — har elementı <code>{value, next}</code> bo'lgan obyekt; <code>next</code> keyingiga havola yoki oxirida <code>null</code>. Massivdan farqlı o'laroq, boshıga qo'shısh/o'chırısh <b>tez</b> (qayta raqamlash yo'q): <code>list = {value: \"yangi\", next: list}</code>.</p>\n<pre><span class=\"k\">function</span> show(list) {\n  <span class=\"k\">let</span> p = [];\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> node = list; node; node = node.next) p.push(node.value);\n  <span class=\"k\">return</span> p.join(<span class=\"s\">\" -&gt; \"</span>) + <span class=\"s\">\" -&gt; null\"</span>;\n}\n<span class=\"k\">let</span> list = { value: 1, next: { value: 2, next: { value: 3, next: <span class=\"k\">null</span> } } };\n<span class=\"t\">console</span>.log(show(list));\n\nlist = { value: <span class=\"s\">\"yangi\"</span>, next: list };   <span class=\"c\">// boshiga qo'shish</span>\n<span class=\"t\">console</span>.log(show(list));\n\nlist.next = list.next.next;               <span class=\"c\">// o'rtadan o'chirish</span>\n<span class=\"t\">console</span>.log(show(list));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 -&gt; 2 -&gt; 3 -&gt; null\nyangi -&gt; 1 -&gt; 2 -&gt; 3 -&gt; null\nyangi -&gt; 2 -&gt; 3 -&gt; null</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Rekursiya</b> — funksiya o'zını chaqırışı: <b>baza</b> (ravshan natija) + <b>qadam</b> (soddaroq o'xshash vazifa).</li><li><b>Chuqurlık</b> — ichma-ich chaqiruvlar sonı; dvigatel uni <b>cheklaydı</b> (RangeError).</li><li>Har chaqiruv <b>kontekstı</b> stekda saqlanadı; rekursiya sikldan <b>ko'proq xotira</b> oladı.</li><li>Rekursiya murakkab <b>ichma-ich tuzilmalar</b> (bo'lımlar, HTML daraxt) uchun qisqa va tushunarlı.</li><li><b>Bog'langan ro'yxat</b> <code>{value, next}</code> — boshdan qo'shısh/o'chırısh tez.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Funksiya o'zını o'zı chaqırışı — ... ?"
+  },
+  {
+   "q": "Darhol ravshan natija beradıgan tarmoq — rekursiya ... ?"
+  },
+  {
+   "q": "Vazifani soddaroqqa keltiradıgan tarmoq — rekursiya ... ?"
+  },
+  {
+   "q": "Ichma-ich chaqiruvlar sonı — rekursiya ... ?"
+  },
+  {
+   "q": "Chuqurlık oshsa qanday xato chiqadı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rekursiya bazası nima?",
+   "options": [
+    "Darhol ravshan natija beradıgan holat",
+    "Xato",
+    "Sikl",
+    "Eng chuqur chaqiruv"
+   ]
+  },
+  {
+   "q": "Rekursiya qadamı nima qiladı?",
+   "options": [
+    "Vazifani soddaroq o'xshashiga keltiradı",
+    "Xato tashlaydı",
+    "Darhol javob beradı",
+    "To'xtatadı"
+   ]
+  },
+  {
+   "q": "Har funksiya chaqiruvı nima bilan bog'langan?",
+   "options": [
+    "Stek",
+    "Hech narsa",
+    "Ikki kontekst",
+    "Bitta bajarilısh kontekstı"
+   ]
+  },
+  {
+   "q": "Rekursiya sikl bilan solishtirganda xotira?",
+   "options": [
+    "Kamroq",
+    "Ko'proq oladı (n ta kontekst)",
+    "Bir xil",
+    "Xotira olmaydı"
+   ]
+  },
+  {
+   "q": "<code>RangeError</code> qachon chiqadı?",
+   "options": [
+    "Chuqurlık chegaradan oshsa",
+    "n == 1 da",
+    "Baza yo'q bo'lsa",
+    "Doim"
+   ]
+  },
+  {
+   "q": "Rekursiya qaysı holatda ayniqsa qulay?",
+   "options": [
+    "Murakkab ichma-ich tuzilmalar",
+    "Oddiy qo'shısh",
+    "Hech qachon",
+    "Bitta son"
+   ]
+  },
+  {
+   "q": "Bog'langan ro'yxat elementı nimadan iborat?",
+   "options": [
+    "{value, next}",
+    "{index, data}",
+    "Faqat value",
+    "[value]"
+   ]
+  },
+  {
+   "q": "Bog'langan ro'yxatga boshdan qo'shısh?",
+   "options": [
+    "Tez - qayta raqamlash yo'q",
+    "Imkonsiz",
+    "Sekin",
+    "Massivdek"
+   ]
+  }
+ ]
+}

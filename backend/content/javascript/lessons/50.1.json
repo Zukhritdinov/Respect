@@ -1,1 +1,98 @@
-{"id":"50.1","topic":50,"title":"Eskirgan «var» kalit so‘zi","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"var qaysi davrga tegishli?","options":["Eskirgan — eski skriptlarda uchraydi","Eng zamonaviy usul","Faqat ES2020 dan","Faqat Node.js da"]},{"q":"let va const ko‘rinish sohasi bo‘yicha?","options":["Bir xil ishlaydi","Butunlay farqli","const global","let funksiyaviy"]},{"q":"var ning ko‘rinish sohasi nima bilan cheklanadi?","options":["Funksiya (yoki global bo‘lsa — skript)","Blok","Sikl","Fayl qatori"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>if (true) { var a = 1; }\nalert(a);</code></pre>","options":["<code>1</code>","<code>ReferenceError</code>","<code>undefined</code>","<code>SyntaxError</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>if (true) { let a = 1; }\nalert(a);</code></pre>","options":["<code>ReferenceError</code>","<code>1</code>","<code>undefined</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>for (var i = 0; i &lt; 5; i++) {}\nalert(i);</code></pre>","options":["<code>5</code>","<code>4</code>","<code>ReferenceError</code>","<code>undefined</code>"]},{"q":"Funksiya ichidagi if blokida var e’lon qilinsa?","options":["Butun funksiyada lokal","Faqat if ichida","Global","Xato"]},{"q":"Nega var bloklarni e’tiborsiz qoldiradi?","options":["Dastlabki JavaScript’da bloklarning lug‘aviy muhiti bo‘lmagan","Bu xato","Tezlik uchun","Brauzerlar shunday qiladi"]},{"q":"let user; let user; natijasi?","options":["<code>SyntaxError</code>","<code>Ishlaydi</code>","<code>undefined</code>","<code>TypeError</code>"]},{"q":"var user; var user; natijasi?","options":["<code>Ishlaydi — takroriy e’lon e’tiborsiz</code>","<code>SyntaxError</code>","<code>TypeError</code>","<code>ReferenceError</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>var u = &quot;Pyotr&quot;;\nvar u = &quot;Ivan&quot;;\nalert(u);</code></pre>","options":["<code>Ivan</code>","<code>Pyotr</code>","<code>SyntaxError</code>","<code>undefined</code>"]},{"q":"Hoisting nima?","options":["var e’lonlarining funksiya boshiga «ko‘tarilishi»","Funksiyani o‘chirish","Xotirani tozalash","Sikl turi"]},{"q":"var x = 5; dagi qaysi qism ko‘tariladi?","options":["Faqat e’lon (var x)","Faqat tayinlash","Ikkalasi","Hech biri"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  alert(x);\n  var x = 5;\n}\nf();</code></pre>","options":["<code>undefined</code>","<code>5</code>","<code>ReferenceError</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  alert(x);\n  let x = 5;\n}\nf();</code></pre>","options":["<code>ReferenceError</code>","<code>undefined</code>","<code>5</code>","<code>null</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  p = &quot;Salom&quot;;\n  if (false) { var p; }\n  alert(p);\n}\nf();</code></pre>","options":["<code>Salom</code>","<code>undefined</code>","<code>ReferenceError</code>","<code>SyntaxError</code>"]},{"q":"Global var o‘zgaruvchilar qachon e’lon qilinadi?","options":["Skript ishga tushishi boshida","Birinchi ishlatilganda","Hech qachon","Sahifa yopilganda"]},{"q":"IIFE qanday tarjima qilinadi?","options":["<code>Darhol chaqiriladigan funksional ifoda</code>","<code>Ichki funksiya</code>","<code>Cheksiz sikl</code>","<code>Import</code>"]},{"q":"IIFE nima uchun o‘ylab topilgan?","options":["var bilan blokli ko‘rinish sohasini taqlid qilish uchun","Tezlik uchun","Rekursiya uchun","Xatolarni yashirish uchun"]},{"q":"Bugun IIFE yozish kerakmi?","options":["Odatda yo‘q — let/const va bloklar bor","Ha, doim","Faqat sikllarda","Majburiy"]},{"q":"Qaysi IIFE to‘g‘ri?","options":["<code>(function() { … })();</code>","<code>function() { … }();</code>","<code>function go() { … }();</code>","<code>{ function() { … } }();</code>"]},{"q":"function() { … }(); nega xato?","options":["Asosiy oqimda bu Function Declaration deb qabul qilinadi — nomi kerak","Qavslar ortiqcha","alert yo‘q","Xato emas"]},{"q":"function go() {}(); nega xato?","options":["Function Declaration’ni darhol chaqirib bo‘lmaydi","Nom noto‘g‘ri","Ishlaydi","go band"]},{"q":"Qaysi biri ham IIFE hosil qiladi?","options":["<code>!function() { … }();</code>","<code>new function;</code>","<code>function!() {}</code>","<code>() function {}</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>(function() {\n  var secret = 1;\n})();\nalert(typeof secret);</code></pre>","options":["<code>undefined</code>","<code>number</code>","<code>1</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>var fs = [];\nfor (var i = 0; i &lt; 3; i++) fs.push(() =&gt; i);\nalert(fs[0]());</code></pre>","options":["<code>3</code>","<code>0</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let fs = [];\nfor (let i = 0; i &lt; 3; i++) fs.push(() =&gt; i);\nalert(fs[0]());</code></pre>","options":["<code>0</code>","<code>3</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"var va let ning ikki asosiy farqi?","options":["Blokli soha yo‘qligi va funksiya boshida e’lon qilinishi (hoisting)","Tezlik va xotira","Turi va qiymati","Farqi yo‘q"]},{"q":"var ning yana bitta kichik farqi nimaga oid (keyingi bobda)?","options":["Global obyektga","Massivlarga","Satrlarga","Sikllarga"]},{"q":"Nega let va const standartga kiritilgan?","options":["Blokli ko‘rinish sohasi qulay va xatolarni kamaytiradi","var ni tezlashtirish uchun","Moda uchun","Brauzerlar talab qilgan"]}]}
+{
+ "id": "50.1",
+ "topic": 50,
+ "title": "Eskirgan «var» kalit so'zi",
+ "html": "<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Bu mavzu <b>eski skriptlarni tushunish</b> uchun. Zamonaviy kodni biz bunday yozmaymiz — <code>let</code>/<code>const</code> ishlatamิz.</div>\n<h2>«var» uchun blokli ko'rinish sohasi yo'q</h2>\n<p><code>var</code> o'zgaruvchilari ko'rinish sohasi yo <b>funksiya</b> bilan, yo (global bo'lsa) <b>skript</b> bilan cheklanadi — ular <code>if</code>, <code>for</code> kabi <b>bloklardan tashqarida ham</b> mavjud. <code>let</code> esa faqat blok ichida. Buning sababı — JavaScript boshlang'ich davrida kod bloklarining lug'aviy muhitı bo'lmagan.</p>\n<pre><span class=\"k\">if</span> (<span class=\"k\">true</span>) {\n  <span class=\"k\">var</span> test = <span class=\"k\">true</span>;\n}\n<span class=\"t\">console</span>.log(test);   <span class=\"c\">// true - var blokdan chiqadi</span>\n\n<span class=\"k\">function</span> sayHi() {\n  <span class=\"k\">if</span> (<span class=\"k\">true</span>) { <span class=\"k\">var</span> phrase = <span class=\"s\">\"Salom\"</span>; }\n  <span class=\"t\">console</span>.log(phrase);   <span class=\"c\">// Salom - funksiya ichida lokal</span>\n}\nsayHi();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nSalom</pre></details>\n<h2>«var» qayta e'lon qilishga ruxsat beradi</h2>\n<p><code>let</code> ni ikki marta e'lon qilsa → <code>SyntaxError</code>. <code>var</code> bilan esa o'zgaruvchıni <b>istalgancha qayta e'lon</b> qilish mumkin — takroriy <code>var</code> e'tiborsiz qoldiriladi (qiymat berilsa — yangilanadi).</p>\n<pre><span class=\"k\">var</span> user = <span class=\"s\">\"Pyotr\"</span>;\n<span class=\"k\">var</span> user;              <span class=\"c\">// e'tiborsiz - xato yo'q</span>\n<span class=\"t\">console</span>.log(user);     <span class=\"c\">// Pyotr</span>\n<span class=\"k\">var</span> user = <span class=\"s\">\"Ivan\"</span>;     <span class=\"c\">// qiymat bilan - yangilanadi</span>\n<span class=\"t\">console</span>.log(user);     <span class=\"c\">// Ivan</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Pyotr\nIvan</pre></details>\n<h2>Hoisting: e'lonlar ko'tariladi, tayinlashlar — yo'q</h2>\n<p><code>var</code> o'zgaruvchı e'lonları funksiya (yoki skript) bajarilishi <b>boshida</b> qayta ishlanadi — qaysı qatorda yozilganidan qat'i nazar «eng yuqoriga <b>ko'tariladi</b>» (<b>hoisting</b>). Lekin <b>qiymat tayinlash</b> — o'z qatorida. Shu sabab e'lon qatorigacha o'zgaruvchı <code>undefined</code> bo'ladi (xato emas).</p>\n<pre><span class=\"k\">function</span> sayHi() {\n  <span class=\"t\">console</span>.log(phrase);   <span class=\"c\">// undefined - e'lon ko'tarilgan, qiymat hali yo'q</span>\n  <span class=\"k\">var</span> phrase = <span class=\"s\">\"Salom\"</span>;\n  <span class=\"t\">console</span>.log(phrase);   <span class=\"c\">// Salom</span>\n}\nsayHi();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\nSalom</pre></details>\n<h2>IIFE (darhol chaqiriladigan funksiya)</h2>\n<p><code>var</code> ning blokli sohası bo'lmagani uchun o'tmishda <b>IIFE</b> (Immediately-Invoked Function Expression) o'ylab topilgan — Function Expression yaratib, <b>darhol chaqirib</b>, o'z lokal o'zgaruvchilarini oladi. Qavslar JS'ga bu <b>ifoda</b> (Function Expression) ekanini bildiradi. <b>Bugun kerak emas</b> — blok + <code>let</code> yetadি.</p>\n<pre>(<span class=\"k\">function</span>() {\n  <span class=\"k\">var</span> message = <span class=\"s\">\"Salom\"</span>;\n  <span class=\"t\">console</span>.log(message);   <span class=\"c\">// Salom</span>\n})();\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> message);   <span class=\"c\">// undefined - tashqarida yo'q</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\nundefined</pre></details>\n<h2>«var» va yopilishlar: klassik muammo</h2>\n<p>Sikl ichida <code>var</code> bitta <b>umumiy</b> o'zgaruvchı bo'lgani uchun, siklda yaratilgan funksiyalar hammasi <b>oxirgi</b> qiymatni ko'radi (3 3 3). <code>let</code> esa <b>har iteratsiyada yangisini</b> yaratadı (0 1 2) — shuning uchun <code>let</code> afzal:</p>\n<pre><span class=\"k\">var</span> fs = [];\n<span class=\"k\">for</span> (<span class=\"k\">var</span> i = 0; i &lt; 3; i++) fs.push(() =&gt; i);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"var:\"</span>, fs[0](), fs[1](), fs[2]());   <span class=\"c\">// 3 3 3</span>\n\n<span class=\"k\">let</span> gs = [];\n<span class=\"k\">for</span> (<span class=\"k\">let</span> j = 0; j &lt; 3; j++) gs.push(() =&gt; j);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"let:\"</span>, gs[0](), gs[1](), gs[2]());   <span class=\"c\">// 0 1 2</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">var: 3 3 3\nlet: 0 1 2</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>var</code> da <b>blokli</b> ko'rinish yo'q — kamida <b>funksiya</b> bilan cheklanadi.</li><li><code>var</code> ni <b>qayta e'lon</b> qilish mumkin (takror e'tiborsiz).</li><li><b>Hoisting</b>: <code>var</code> e'lonı boshga ko'tariladi, tayinlash — o'z qatorida (oldidan <code>undefined</code>).</li><li><b>IIFE</b> — <code>var</code> davrining blok-soha taqlidı; bugun <code>let</code> + blok yetadı.</li><li>Sikl + <code>var</code> → yopilishlar <b>oxirgi</b> qiymatní ko'radı; <b><code>let</code> afzal</b>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>var</code> da blokli ko'rinish sohası bormı? (ha/yo'q)"
+  },
+  {
+   "q": "<code>var</code> kamida qaysı doira bilan cheklanadi?"
+  },
+  {
+   "q": "E'lonning boshga ko'tarilishi — ... ?"
+  },
+  {
+   "q": "Darhol chaqiriladıgan funksional ifoda qisqartmasi?"
+  },
+  {
+   "q": "Zamonaviy kodda <code>var</code> o'rniga nima ishlatamız?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>if (true) { var x = 1; }</code> dan keyin <code>x</code>?",
+   "options": [
+    "undefined",
+    "1 - blokdan chiqadı",
+    "ReferenceError",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>var</code> ni ikki marta e'lon qilsa?",
+   "options": [
+    "undefined",
+    "SyntaxError",
+    "null",
+    "Ishlaydı (takror e'tiborsiz)"
+   ]
+  },
+  {
+   "q": "<code>let</code> ni ikki marta e'lon qilsa?",
+   "options": [
+    "Ishlaydı",
+    "null",
+    "undefined",
+    "SyntaxError"
+   ]
+  },
+  {
+   "q": "Hoisting nimani ko'taradı?",
+   "options": [
+    "Qiymatni",
+    "Butun qatorni",
+    "E'lonni (tayinlashni emas)",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "<code>var</code> e'londan oldın murojaat?",
+   "options": [
+    "undefined",
+    "Xato",
+    "null",
+    "ReferenceError"
+   ]
+  },
+  {
+   "q": "IIFE nima uchun o'ylab topilgan?",
+   "options": [
+    "Qisqalik",
+    "Xato",
+    "Tezlik",
+    "Blokli sohaنı taqlid qilish"
+   ]
+  },
+  {
+   "q": "Sikl + <code>var</code> da yopilishlar nimani ko'radı?",
+   "options": [
+    "undefined",
+    "Xato",
+    "Oxirgi qiymatni (3 3 3)",
+    "Har xil (0 1 2)"
+   ]
+  },
+  {
+   "q": "Sikl + <code>let</code> da?",
+   "options": [
+    "undefined",
+    "Xato",
+    "Oxirgi (3 3 3)",
+    "Har iteratsiyada o'z qiymatı (0 1 2)"
+   ]
+  }
+ ]
+}

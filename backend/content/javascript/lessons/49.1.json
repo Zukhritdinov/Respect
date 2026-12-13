@@ -1,1 +1,98 @@
-{"id":"49.1","topic":49,"title":"O‘zgaruvchilar ko‘rinish sohasi, yopilish","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"{...} blokida let bilan e’lon qilingan o‘zgaruvchi qayerda ko‘rinadi?","options":["Faqat shu blok ichida","Butun skriptda","Faqat funksiyada","Blokdan keyin"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>{\n  let m = &quot;Hi&quot;;\n}\nalert(m);</code></pre>","options":["<code>ReferenceError</code>","<code>Hi</code>","<code>undefined</code>","<code>null</code>"]},{"q":"Bir xil nomli let ni ikki marta bir doirada e’lon qilish?","options":["<code>SyntaxError</code>","<code>Ishlaydi</code>","<code>Ikkinchisi e’tiborsiz</code>","<code>TypeError</code>"]},{"q":"for (let i = 0; …) dagi i qaysi blokka tegishli?","options":["Sikl blokiga — sikldan keyin ko‘rinmaydi","Global","Tashqi funksiyaga","Hech qayerga"]},{"q":"Ichma-ich funksiya nima?","options":["Boshqa funksiya ichida yaratilgan funksiya","Rekursiv funksiya","Strelkali funksiya","Global funksiya"]},{"q":"Lug‘aviy muhit (LexicalEnvironment) qaysi ikki qismdan iborat?","options":["Environment Record va tashqi muhitga havola","Kod va ma’lumot","Stek va uyum","this va arguments"]},{"q":"«O‘zgaruvchi» aslida nima?","options":["Environment Record ichki obyektining xususiyati","Xotira manzili","Satr","Funksiya"]},{"q":"Global lug‘aviy muhitning outer havolasi?","options":["<code>null</code>","<code>window</code>","<code>undefined</code>","<code>o‘zi</code>"]},{"q":"Skript boshida let o‘zgaruvchilar qaysi holatda?","options":["«Initsializatsiya qilinmagan» — murojaat qilib bo‘lmaydi","undefined","null","0"]},{"q":"Function Declaration lug‘aviy muhitda qachon tayyor bo‘ladi?","options":["Muhit yaratilishi bilan darhol","E’lon qatoriga yetganda","Birinchi chaqiruvda","Hech qachon"]},{"q":"Funksiya chaqirilganda nima yaratiladi?","options":["Lokal o‘zgaruvchilar va parametrlar uchun yangi lug‘aviy muhit","Yangi global muhit","Hech narsa","Yangi skript"]},{"q":"O‘zgaruvchi qanday tartibda qidiriladi?","options":["Ichki muhit → tashqi → … → global","Global → ichki","Faqat ichki","Tasodifiy"]},{"q":"Qat’iy rejimda o‘zgaruvchi hech qayerda topilmasa?","options":["Xato (ReferenceError)","Yangi global yaratiladi","undefined","null"]},{"q":"[[Environment]] nima?","options":["Funksiya yaratilgan lug‘aviy muhitga havola saqlovchi yashirin xususiyat","Funksiya nomi","Chaqiruvlar soni","Global obyekt"]},{"q":"[[Environment]] qachon o‘rnatiladi?","options":["Funksiya yaratilganda — bir marta va abadiy","Har bir chaqiruvda","Hech qachon","Funksiya o‘chganda"]},{"q":"Funksiya chaqiruvining outer havolasi qayerdan olinadi?","options":["Funksiyaning [[Environment]] idan","Chaqirilgan joydan","Globaldan doim","Stekdan"]},{"q":"counter() count ni o‘zgartirsa, o‘zgarish qayerda bo‘ladi?","options":["count mavjud bo‘lgan makeCounter muhitida","counter() ning o‘z muhitida","Globalda","Hech qayerda"]},{"q":"Yopilish (closure) nima?","options":["Tashqi o‘zgaruvchilarini eslab qolib, ularga kira oladigan funksiya","Yopiq obyekt","Funksiyani o‘chirish","Sintaksis xatosi"]},{"q":"JavaScript’da qaysi funksiyalar yopilish?","options":["Barchasi (new Function istisno)","Faqat ichma-ich funksiyalar","Faqat strelkalar","Hech biri"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let name = &quot;John&quot;;\nfunction sayHi() { alert(&quot;Hi, &quot; + name); }\nname = &quot;Pete&quot;;\nsayHi();</code></pre>","options":["<code>Hi, Pete</code>","<code>Hi, John</code>","<code>Hi, undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function make() {\n  let n = &quot;Pete&quot;;\n  return () =&gt; alert(n);\n}\nlet n = &quot;John&quot;;\nmake()();</code></pre>","options":["<code>Pete</code>","<code>John</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Bitta makeCounter dan ikki hisoblagich — ular?","options":["Mustaqil — har birida o‘z count","Umumiy count ga ega","Xato beradi","Ikkinchisi ishlamaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function sum(a) {\n  return function(b) { return a + b; };\n}\nalert( sum(2)(3) );</code></pre>","options":["<code>5</code>","<code>23</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 1;\nfunction f() {\n  console.log(x);\n  let x = 2;\n}\nf();</code></pre>","options":["<code>ReferenceError</code>","<code>1</code>","<code>2</code>","<code>undefined</code>"]},{"q":"Funksiya chaqiruvi tugagach lug‘aviy muhit odatda?","options":["Xotiradan o‘chiriladi (havola qolmasa)","Abadiy saqlanadi","Globalga qo‘shiladi","Stekka yoziladi"]},{"q":"Lug‘aviy muhit chaqiruv tugagach ham qachon saqlanadi?","options":["Unga havola qiluvchi ichma-ich funksiya hali erishib bo‘ladigan bo‘lsa","Hech qachon","Doim","Faqat strict rejimda"]},{"q":"let g = f(); g = null; dan keyin nima bo‘ladi?","options":["f chaqiruvining muhiti xotiradan tozalanadi","Hech narsa","Xato","g qayta yaratiladi"]},{"q":"V8 optimallashtirishining debugdagi ta’siri?","options":["Ishlatilmagan tashqi o‘zgaruvchi debuggerda ko‘rinmay qolishi mumkin","Kod sekinlashadi","Xatolar yashiriladi","Hech qanday"]},{"q":"while sikli ichida yaratilgan funksiyalar (makeArmy) nega bir xil i ni ko‘radi?","options":["i makeArmy muhitida bitta — hammasi unga havola qiladi","while xato","Funksiyalar nusxalanadi","i global"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let fs = [];\nfor (let i = 0; i &lt; 3; i++) {\n  fs.push(() =&gt; i);\n}\nalert( fs[0]() + fs[2]() );</code></pre>","options":["<code>2</code>","<code>6</code>","<code>0</code>","<code>Xato</code>"]}]}
+{
+ "id": "49.1",
+ "topic": 49,
+ "title": "O'zgaruvchilar ko'rinish sohasi, yopilish",
+ "html": "<h2>Kod bloklari va ichma-ich funksiyalar</h2>\n<p><code>{...}</code> blok ichida <code>let</code>/<code>const</code> bilan e'lon qilingan o'zgaruvchi faqat <b>shu blok ichida</b> ko'rinadi — <code>if</code>, <code>for</code>, <code>while</code> bloklari uchun ham. Bu kodni izolyatsiya qilishga yordam beradি. Funksiya boshqa funksiya ichida yaratilsa — <b>ichma-ich funksiya</b>; u tashqı o'zgaruvchilarga kira oladি.</p>\n<pre>{\n  <span class=\"k\">let</span> message = <span class=\"s\">\"Salom\"</span>;\n  <span class=\"t\">console</span>.log(message);   <span class=\"c\">// Salom</span>\n}\n<span class=\"k\">try</span> { <span class=\"t\">console</span>.log(message); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }   <span class=\"c\">// ReferenceError - blokdan tashqarida yo'q</span>\n\n<span class=\"k\">function</span> sayHiBye(first, last) {\n  <span class=\"k\">function</span> getFullName() { <span class=\"k\">return</span> first + <span class=\"s\">\" \"</span> + last; }  <span class=\"c\">// ichma-ich</span>\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"Salom, \"</span> + getFullName());\n}\nsayHiBye(<span class=\"s\">\"Ali\"</span>, <span class=\"s\">\"Valiyev\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\nReferenceError\nSalom, Ali Valiyev</pre></details>\n<h2>Ichma-ich funksiyani qaytarish: makeCounter</h2>\n<p>Ichma-ich funksiya <b>qaytarilishi</b> mumkin va istalgan joyda ishlatiladi — u baribir <b>o'zi yaratilgan</b> tashqı o'zgaruvchilarni «ko'radි». <code>makeCounter</code> har chaqirilganda mustaqil «hisoblagich» yaratadি:</p>\n<pre><span class=\"k\">function</span> makeCounter() {\n  <span class=\"k\">let</span> count = 0;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() { <span class=\"k\">return</span> count++; };\n}\n<span class=\"k\">let</span> counter = makeCounter();\n<span class=\"k\">let</span> counter2 = makeCounter();\n<span class=\"t\">console</span>.log(counter(), counter(), counter());   <span class=\"c\">// 0 1 2</span>\n<span class=\"t\">console</span>.log(counter2());                         <span class=\"c\">// 0 - mustaqil</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0 1 2\n0</pre></details>\n<h2>Lug'aviy muhit (LexicalEnvironment)</h2>\n<p>Har bir funksiya, <code>{...}</code> blok va skript bilan yashirin <b>lug'aviy muhit</b> obyektı bog'langan. U ikki qismdan iborat: <b>Environment Record</b> (lokal o'zgaruvchilar xususiyat sifatida) va <b><code>outer</code></b> — tashqı muhitga havola. Kod o'zgaruvchiga murojaat qilsa, avval <b>ichki</b> muhitda, keyin <code>outer</code> bo'ylab tashqiga, globalgacha <b>qidiradি</b>.</p>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b>Hoisting farqi</b>: <code>Function Declaration</code> lug'aviy muhit yaratilishi bilan <b>darhol to'liq tayyor</b> — e'londan oldın chaqirish mumkin. <code>let</code> esa e'longacha <b>«initsializatsiya qilinmagan»</b> holatda — undan oldın murojaat → xato.</div>\n<pre>say(<span class=\"s\">\"Ali\"</span>);   <span class=\"c\">// e'londan oldin ishlaydi (Function Declaration)</span>\n<span class=\"k\">function</span> say(name) { <span class=\"t\">console</span>.log(<span class=\"s\">\"Salom, \"</span> + name); }</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali</pre></details>\n<pre><span class=\"t\">console</span>.log(phrase);   <span class=\"c\">// let e'longacha</span>\n<span class=\"k\">let</span> phrase = <span class=\"s\">\"Hello\"</span>;</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">❌ ReferenceError: Cannot access 'phrase' before initialization</pre></details>\n<h2>Yopilish (closure)</h2>\n<p><b>Yopilish (closure)</b> — o'zining <b>tashqı o'zgaruvchilarini eslab qoladigan</b> va ularga murojaat qila oladigan funksiya. Texnik jihatdan har funksiyada yashirin <b><code>[[Environment]]</code></b> xususiyati bor — u funksiya <b>yaratilgan</b> muhitga havola saqlaydী (bir marta, abadiy). <b>JavaScript'da barcha funksiyalar — yopilishlar</b> (bitta istisno — <code>new Function</code>).</p>\n<pre><span class=\"k\">function</span> makeGreeter(greeting) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span>(name) { <span class=\"k\">return</span> greeting + <span class=\"s\">\", \"</span> + name + <span class=\"s\">\"!\"</span>; };\n}\n<span class=\"k\">let</span> hello = makeGreeter(<span class=\"s\">\"Salom\"</span>);\n<span class=\"k\">let</span> hi = makeGreeter(<span class=\"s\">\"Assalomu alaykum\"</span>);\n<span class=\"t\">console</span>.log(hello(<span class=\"s\">\"Ali\"</span>));   <span class=\"c\">// greeting yaratilgan joydan eslab qolindi</span>\n<span class=\"t\">console</span>.log(hi(<span class=\"s\">\"Vali\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali!\nAssalomu alaykum, Vali!</pre></details>\n<h2>Chiqindi yig'ish (garbage collection)</h2>\n<p>Funksiya o'z muhitiga havola saqlaganda, o'sha muhit o'zgaruvchilari <b>xotirada</b> qoladি. Havola yo'qolsa (<code>g = null</code>) — muhit xotiradan <b>tozalanادি</b>. V8 kabi dvigatellar <b>ishlatilmaydigan</b> o'zgaruvchilarni optimallashtirib olib tashlaydi.</p>\n<pre><span class=\"k\">function</span> f() {\n  <span class=\"k\">let</span> value = 123;\n  <span class=\"k\">return</span> <span class=\"k\">function</span>() { <span class=\"k\">return</span> value; };\n}\n<span class=\"k\">let</span> g = f();\n<span class=\"t\">console</span>.log(g());   <span class=\"c\">// 123 - value hamon xotirada</span>\ng = <span class=\"k\">null</span>;           <span class=\"c\">// endi muhitga havola yo'q - tozalanadi</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"tozalandi\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">123\ntozalandi</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>let</code>/<code>const</code> — <b>blokli</b> ko'rinish: faqat <code>{...}</code> ichida.</li><li>Ichma-ich funksiya tashqı o'zgaruvchilarni ko'radि va <b>qaytarilishi</b> mumkin.</li><li><b>Lug'aviy muhit</b> = Environment Record + <code>outer</code>; qidiruv ichkidan tashqiga.</li><li><b><code>Function Declaration</code></b> darhol tayyor; <b><code>let</code></b> e'longacha ishlatib bo'lmaydi.</li><li><b>Yopilish</b> — tashqı o'zgaruvchilarni eslab qoladıgan funksiya; JS'da hammasi yopilish.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>let</code>/<code>const</code> qaysı doirada ko'rinadi?"
+  },
+  {
+   "q": "Boshqa funksiya ichida yaratilgan funksiya — ... ?"
+  },
+  {
+   "q": "Tashqı o'zgaruvchilarni eslab qoladıgan funksiya — ... ?"
+  },
+  {
+   "q": "Funksiya yaratilgan muhitga havola saqlovchı yashirin xususiyat?"
+  },
+  {
+   "q": "Lug'aviy muhitda tashqiga havola nomı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>{ let x = 1; }</code> dan tashqarida <code>x</code>?",
+   "options": [
+    "ReferenceError - ko'rinmaydı",
+    "1",
+    "null",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Ikki <code>makeCounter()</code> hisoblagichı?",
+   "options": [
+    "Umumiy count",
+    "Bir xil son",
+    "Mustaqıl - har biri o'z count i",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Lug'aviy muhit nimadan iborat?",
+   "options": [
+    "Massiv",
+    "Environment Record + outer",
+    "Stek",
+    "Faqat o'zgaruvchilar"
+   ]
+  },
+  {
+   "q": "<code>Function Declaration</code> ni e'londan oldın chaqırısh?",
+   "options": [
+    "Ishlaydı (darhol tayyor)",
+    "ReferenceError",
+    "SyntaxError",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>let</code> ni e'longacha ishlatısh?",
+   "options": [
+    "undefined",
+    "ReferenceError",
+    "null",
+    "Ishlaydı"
+   ]
+  },
+  {
+   "q": "Yopilish nima eslab qoladı?",
+   "options": [
+    "Hech narsa",
+    "Tashqı o'zgaruvchilarını",
+    "Global",
+    "Faqat o'zını"
+   ]
+  },
+  {
+   "q": "JS'da qancha funksiya yopilish?",
+   "options": [
+    "Barchası (new Function dan tashqarı)",
+    "Faqat ichma-ich",
+    "Hech qaysı",
+    "Faqat strelkalı"
+   ]
+  },
+  {
+   "q": "<code>g = null</code> qilinsa (yagona havola)?",
+   "options": [
+    "Muhit xotiradan tozalanادı",
+    "Ikkilanادı",
+    "Xato",
+    "Qoladı"
+   ]
+  }
+ ]
+}

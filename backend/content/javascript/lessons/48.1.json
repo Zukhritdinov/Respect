@@ -1,1 +1,98 @@
-{"id":"48.1","topic":48,"title":"Qoldiq parametrlar va yoyish operatori","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Funksiyani e’londagidan ko‘p argument bilan chaqirish?","options":["Mumkin — ortiqchalari xato bermaydi","SyntaxError","TypeError","Funksiya chaqirilmaydi"]},{"q":"Qoldiq parametrlar qanday belgilanadi?","options":["<code>...</code>","<code>**</code>","<code>&amp;&amp;</code>","<code>=&gt;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(...args) { return args.length; }\nalert( f(1, 2, 3) );</code></pre>","options":["<code>3</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(a, ...rest) { return rest; }\nalert( f(1, 2, 3) );</code></pre>","options":["<code>2,3</code>","<code>1,2,3</code>","<code>1</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(a, ...rest) { return rest.length; }\nalert( f(1) );</code></pre>","options":["<code>0</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Qoldiq parametr qayerda bo‘lishi kerak?","options":["Parametrlar ro‘yxatining oxirida","Boshida","Istalgan joyda","Faqat yolg‘iz"]},{"q":"function f(...a, b) {} natijasi?","options":["<code>SyntaxError</code>","<code>Ishlaydi</code>","<code>TypeError</code>","<code>b = undefined</code>"]},{"q":"Qoldiq parametr qanday turdagi qiymat?","options":["Haqiqiy massiv","Psevdomassiv","Obyekt","Satr"]},{"q":"arguments nima?","options":["Barcha argumentlarni saqlovchi psevdomassiv","Haqiqiy massiv","Funksiya nomi","Parametrlar soni"]},{"q":"arguments.map(...) ishlaydimi?","options":["Yo‘q — arguments massiv emas","Ha","Faqat strict rejimda","Faqat strelkada"]},{"q":"arguments bilan argumentlarning faqat bir qismini olish mumkinmi?","options":["Yo‘q — doim hammasi; rest parametrlar esa bunga imkon beradi","Ha","Faqat birinchisini","Faqat oxirgisini"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() { return arguments.length; }\nalert( f(&quot;a&quot;, &quot;b&quot;) );</code></pre>","options":["<code>2</code>","<code>0</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Strelkali funksiyada arguments?","options":["O‘zi yo‘q — tashqi oddiy funksiyaning arguments i olinadi","Bor, o‘ziniki","Doim bo‘sh","SyntaxError"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  let g = () =&gt; arguments[0];\n  return g(2);\n}\nalert( f(1) );</code></pre>","options":["<code>1</code>","<code>2</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [3, 5, 1];\nalert( Math.max(arr) );</code></pre>","options":["<code>NaN</code>","<code>5</code>","<code>3</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [3, 5, 1];\nalert( Math.max(...arr) );</code></pre>","options":["<code>5</code>","<code>NaN</code>","<code>3,5,1</code>","<code>Xato</code>"]},{"q":"Yoyish operatori nima qiladi?","options":["Iteratsiyalanuvchi obyektni alohida elementlarga yoyadi","Argumentlarni massivga yig‘adi","Massivni o‘chiradi","Massivni saralaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = [1, -2];\nlet b = [8, 3];\nalert( Math.max(...a, ...b) );</code></pre>","options":["<code>8</code>","<code>3</code>","<code>1</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = [1, 2];\nalert( Math.max(10, ...a, 25) );</code></pre>","options":["<code>25</code>","<code>10</code>","<code>2</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let a = [3, 5];\nlet b = [8];\nalert( [0, ...a, 2, ...b] );</code></pre>","options":["<code>0,3,5,2,8</code>","<code>0,3,5,8</code>","<code>3,5,8</code>","<code>0,2</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( [...&quot;Salom&quot;] );</code></pre>","options":["<code>S,a,l,o,m</code>","<code>Salom</code>","<code>[Salom]</code>","<code>Xato</code>"]},{"q":"Yoyish operatori «kapot ostida» nimadan foydalanadi?","options":["Iteratorlardan (for..of kabi)","arguments dan","length dan","JSON dan"]},{"q":"[...obj] qaysi obyektlar bilan ishlaydi?","options":["Faqat iteratsiyalanuvchilar bilan","Istalgan obyekt bilan","Faqat massivlar bilan","Faqat satrlar bilan"]},{"q":"Array.from(obj) va [...obj] farqi?","options":["Array.from psevdomassivlar bilan ham ishlaydi","Farqi yo‘q","[...obj] universalroq","Array.from faqat satrlar bilan"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let obj = { 0: &quot;a&quot;, 1: &quot;b&quot;, length: 2 };\nalert( Array.from(obj) );</code></pre>","options":["<code>a,b</code>","<code>TypeError</code>","<code>[object Object]</code>","<code>undefined</code>"]},{"q":"[...{ 0: &quot;a&quot;, length: 1 }] natijasi?","options":["<code>TypeError</code>","<code>[&quot;a&quot;]</code>","<code>[]</code>","<code>undefined</code>"]},{"q":"... funksiya parametrlari oxirida bo‘lsa — bu?","options":["<code>Qoldiq parametrlar</code>","<code>Yoyish operatori</code>","<code>Destrukturizatsiya</code>","<code>Xato</code>"]},{"q":"... funksiya chaqiruvida bo‘lsa — bu?","options":["<code>Yoyish operatori</code>","<code>Qoldiq parametrlar</code>","<code>Xato</code>","<code>Izoh</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(first, ...others) { return others; }\nlet nums = [10, 20, 30];\nalert( f(...nums) );</code></pre>","options":["<code>20,30</code>","<code>10,20,30</code>","<code>10</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let arr = [1, 2];\nlet copy = [...arr];\ncopy.push(3);\nalert( arr.length );</code></pre>","options":["<code>2</code>","<code>3</code>","<code>1</code>","<code>undefined</code>"]}]}
+{
+ "id": "48.1",
+ "topic": 48,
+ "title": "Qoldiq parametrlar va yoyish operatori",
+ "html": "<h2>Ixtiyorıy sondagi argumentlar</h2>\n<p>Funksiyani <b>istalgan</b> sondagi argument bilan chaqırısh mumkın — ortiqchaları xato bermaydı, lekin e'lon qilingan parametrlargina hisobga olinadı. Ko'p o'rnatilgan funksiyalar (<code>Math.max</code>, <code>Object.assign</code>) ixtiyorıy argumentni qo'llaydı.</p>\n<pre><span class=\"k\">function</span> sum(a, b) { <span class=\"k\">return</span> a + b; }\n<span class=\"t\">console</span>.log(sum(1, 2, 3, 4, 5));   <span class=\"c\">// 3 - faqat a, b hisoblanadi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3</pre></details>\n<h2>Qoldıq parametrlar (...)</h2>\n<p><b>Qoldıq parametrlar</b> <code>...</code> bilan belgilanadı: «qolgan parametrlarni <b>yig'ıb, massivga joyla</b>». Birinchı bir nechta parametrni alohida olıb, qolganini massivga yig'ısh mumkın. <b><code>...rest</code> doim oxirida</b> bo'lışı kerak — aks holda <code>SyntaxError</code>.</p>\n<pre><span class=\"k\">function</span> sumAll(...args) {   <span class=\"c\">// args - massiv</span>\n  <span class=\"k\">let</span> sum = 0;\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> arg <span class=\"k\">of</span> args) sum += arg;\n  <span class=\"k\">return</span> sum;\n}\n<span class=\"t\">console</span>.log(sumAll(1), sumAll(1, 2), sumAll(1, 2, 3));\n\n<span class=\"k\">function</span> showName(first, last, ...titles) {\n  <span class=\"k\">return</span> first + <span class=\"s\">\" \"</span> + last + <span class=\"s\">\" (\"</span> + titles.join(<span class=\"s\">\", \"</span>) + <span class=\"s\">\")\"</span>;\n}\n<span class=\"t\">console</span>.log(showName(<span class=\"s\">\"Yuliy\"</span>, <span class=\"s\">\"Sezar\"</span>, <span class=\"s\">\"Konsul\"</span>, <span class=\"s\">\"Imperator\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 3 6\nYuliy Sezar (Konsul, Imperator)</pre></details>\n<pre><span class=\"k\">function</span> f(arg1, ...rest, arg2) {  <span class=\"c\">// arg2 ...rest dan keyin?!</span>\n  <span class=\"c\">// ...</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">❌ SyntaxError: Rest parameter must be last formal parameter</pre></details>\n<h2>«arguments» psevdomassivı</h2>\n<p>Funksiyaning <b>barcha</b> argumentları eski <code>arguments</code> psevdomassivida ham bor. U massivga o'xshaydı (<code>length</code>, indekslar, <code>for..of</code>), lekin <b>massiv emas</b> — <code>map</code> kabı metodları yo'q, qismini olıb bo'lmaydı. Shuning uchun <b>qoldıq parametrlar afzal</b>. Strelkalı funksiyaning <b>o'z <code>arguments</code> i yo'q</b> — tashqı funksiyanikini oladı.</p>\n<pre><span class=\"k\">function</span> f() {\n  <span class=\"t\">console</span>.log(arguments.length, arguments[0]);\n  <span class=\"t\">console</span>.log(<span class=\"t\">Array</span>.isArray(arguments));          <span class=\"c\">// false - massiv emas</span>\n  <span class=\"t\">console</span>.log(<span class=\"t\">Array</span>.<span class=\"k\">from</span>(arguments).map(x =&gt; x * 2));  <span class=\"c\">// massivga aylantirsa bo'ladi</span>\n}\nf(1, 2, 3);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3 1\nfalse\n[ 2, 4, 6 ]</pre></details>\n<h2>Yoyısh operatorı (spread)</h2>\n<p><b>Yoyısh operatorı</b> — teskarisı: <code>...arr</code> funksiya chaqiruvida iteratsiyalanuvchı obyektni <b>argumentlar ro'yxatiga yoyadı</b>. <code>Math.max(arr)</code> → <code>NaN</code> (massivni kutmaydı), lekin <code>Math.max(...arr)</code> → to'g'rı. Bir nechta massiv va oddiy qiymatlarni aralashtirıb, massivlarni <b>birlashtirısh</b> ham mumkın.</p>\n<pre><span class=\"k\">let</span> arr = [3, 5, 1];\n<span class=\"t\">console</span>.log(<span class=\"t\">Math</span>.max(arr));      <span class=\"c\">// NaN</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Math</span>.max(...arr));   <span class=\"c\">// 5</span>\n\n<span class=\"k\">let</span> a = [3, 5, 1], b = [8, 9, 15];\n<span class=\"t\">console</span>.log([0, ...a, 2, ...b].join(<span class=\"s\">\",\"</span>));  <span class=\"c\">// birlashtirish</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Math</span>.max(1, ...a, 2, ...b));    <span class=\"c\">// aralash</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">NaN\n5\n0,3,5,1,2,8,9,15\n15</pre></details>\n<h2>Iteratsiyalanuvchı obyekt va Array.from</h2>\n<p>Yoyısh operatorı <b>har qanday iteratsiyalanuvchı</b> obyekt bilan ishlaydı (xuddı <code>for..of</code> kabı) — masalan satrni belgilar massiviga aylantiradı: <code>[...str]</code>. <b><code>Array.from</code></b> ham shuni qiladı, lekin u <b>psevdomassivlar bilan ham</b> ishlaydı (yoyısh faqat iteratsiyalanuvchı bilan). Shuning uchun universalroq — <code>Array.from</code>.</p>\n<pre><span class=\"t\">console</span>.log([...<span class=\"s\">\"Salom\"</span>]);          <span class=\"c\">// ['S','a','l','o','m']</span>\n\n<span class=\"k\">let</span> arrayLike = { 0: <span class=\"s\">\"a\"</span>, 1: <span class=\"s\">\"b\"</span>, length: 2 };\n<span class=\"t\">console</span>.log(<span class=\"t\">Array</span>.<span class=\"k\">from</span>(arrayLike)); <span class=\"c\">// ['a','b'] - ishlaydi</span>\n<span class=\"k\">try</span> { <span class=\"t\">console</span>.log([...arrayLike]); }\n<span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }  <span class=\"c\">// TypeError - iteratsiyalanmaydi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[ 'S', 'a', 'l', 'o', 'm' ]\n[ 'a', 'b' ]\nTypeError</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><code>...</code> <b>parametrlar oxirida</b> → <b>qoldıq parametrlar</b>: ortiqcha argumentlarni <b>massivga yig'adı</b>.</li><li><code>...</code> <b>chaqiruv/literalda</b> → <b>yoyısh operatorı</b>: massivni elementlarga <b>yoyadı</b>.</li><li><code>...rest</code> doım <b>oxirgı</b> parametr bo'lışı kerak.</li><li>Eski <code>arguments</code> — psevdomassiv (massiv emas); strelkalıda yo'q; qoldıq parametr afzal.</li><li><code>Array.from</code> psevdomassiv va iteratsiyalanuvchı bilan; yoyısh faqat iteratsiyalanuvchı bilan.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ortiqcha argumentlarni massivga yig'adıgan <code>...</code> — ... ?"
+  },
+  {
+   "q": "Massivni argumentlarga yoyadıgan <code>...</code> — ... ?"
+  },
+  {
+   "q": "<code>...rest</code> qaysı o'rinda bo'lışı kerak?"
+  },
+  {
+   "q": "Eski barcha argumentlar qaysı psevdomassivda?"
+  },
+  {
+   "q": "Psevdomassivni ham massivga aylantiradıgan metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>...</code> parametrlar oxirida nima?",
+   "options": [
+    "Qoldıq parametrlar (yig'adı)",
+    "Xato",
+    "Izoh",
+    "Yoyısh (yoyadı)"
+   ]
+  },
+  {
+   "q": "<code>...</code> chaqiruvda nima?",
+   "options": [
+    "Qoldıq parametr",
+    "Xato",
+    "Izoh",
+    "Yoyısh operatorı (yoyadı)"
+   ]
+  },
+  {
+   "q": "<code>Math.max(arr)</code> natijası (arr - massiv)?",
+   "options": [
+    "Xato",
+    "arr",
+    "NaN",
+    "5"
+   ]
+  },
+  {
+   "q": "<code>Math.max(...arr)</code> nima qiladı?",
+   "options": [
+    "NaN qaytaradı",
+    "Massivni argumentlarga yoyadı",
+    "Massiv qaytaradı",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>arguments</code> massivmi?",
+   "options": [
+    "Yo'q - psevdomassiv",
+    "Ha",
+    "Faqat strelkalıda",
+    "Faqat strictda"
+   ]
+  },
+  {
+   "q": "Strelkalı funksiyaning <code>arguments</code> i?",
+   "options": [
+    "Xato",
+    "Bo'sh",
+    "Yo'q - tashqını oladı",
+    "O'z arguments i bor"
+   ]
+  },
+  {
+   "q": "<code>...rest</code> dan keyin parametr bo'lsa?",
+   "options": [
+    "SyntaxError",
+    "Ishlaydı",
+    "undefined",
+    "NaN"
+   ]
+  },
+  {
+   "q": "<code>Array.from</code> yoyıshdan nimasi bilan farq qiladı?",
+   "options": [
+    "Qisqaroq",
+    "Tezroq",
+    "Farq yo'q",
+    "Psevdomassiv bilan ham ishlaydı"
+   ]
+  }
+ ]
+}
