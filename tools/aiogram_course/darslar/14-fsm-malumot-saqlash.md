@@ -129,12 +129,51 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## ✍️ Mashq
+@pytask Anketani yakunlash
+Anketani yakunlang: ismni saqlang (`update_data`), shahar kelganda ikkalasini birga ko'rsating (`get_data`).
+--- kod
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
 
-Oldingi anketани yakunlang: ismni saqlang, shahar kelganда ikkаласини birga ko'rsатинг. Shahar bo'sh bo'lса (matn emas) qayta so'rang.
+dp = Dispatcher()
 
-:::check Yechim
-```python
+
+class Anketa(StatesGroup):
+    ism = State()
+    shahar = State()
+
+
+@dp.message(CommandStart())
+async def start(message: Message, state: FSMContext):
+    await message.answer("Ismingiz?")
+    await state.set_state(Anketa.ism)
+
+
+# TODO: get_ism (ismni saqlash) va get_shahar (ikkalasini ko'rsatish)
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
+
+class Anketa(StatesGroup):
+    ism = State()
+    shahar = State()
+
+
+@dp.message(CommandStart())
+async def start(message: Message, state: FSMContext):
+    await message.answer("Ismingiz?")
+    await state.set_state(Anketa.ism)
+
+
 @dp.message(Anketa.ism)
 async def get_ism(message: Message, state: FSMContext):
     await state.update_data(ism=message.text)
@@ -144,16 +183,17 @@ async def get_ism(message: Message, state: FSMContext):
 
 @dp.message(Anketa.shahar)
 async def get_shahar(message: Message, state: FSMContext):
-    if not message.text:
-        await message.answer("Iltimos, matn kiriting:")
-        return
     await state.update_data(shahar=message.text)
     data = await state.get_data()
     await message.answer(f"Ism: {data['ism']}, Shahar: {data['shahar']}")
     await state.clear()
-```
-`get_data()` ni `clear()` dan **oldin** chaqiring.
-:::
+--- tekshir
+await feed(text="/start")
+await feed(text="Ali")
+r = await feed(text="Toshkent")
+ok(r.fired, "shahar handleri ishlasin")
+ok("Ali" in r.all_text() and "Toshkent" in r.all_text(), "oxirida ism va shaharni birga ko'rsating")
+@end
 
 @test
 ? FSMContext holatdan tashqari yana nima qiladi?

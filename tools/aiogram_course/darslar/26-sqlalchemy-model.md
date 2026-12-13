@@ -143,15 +143,26 @@ async def jadvallar_yarat():
 
 Keyингi darsда shu model bilan foydalanuvchи **qo'шamiz** va **o'qiymiz** — asinxron CRUD.
 
-## ✍️ Mashq
-
-SQLAlchemy'да `User` modelини yozинг (`id`, `user_id` — noyob BigInteger, `ism`), engine va async session yarating.
-
-:::check Yechim
-```python
+@pytask SQLAlchemy User modeli
+SQLAlchemy'da `User` modelini yozing (`id`, `user_id` — noyob `BigInteger`, `ism`), engine va `async_session` yarating.
+--- kod
+import os
 from sqlalchemy import BigInteger, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+# TODO: User modeli, engine, async_session
+--- yechim
+import os
+from sqlalchemy import BigInteger, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+
 
 class Base(DeclarativeBase):
     pass
@@ -164,11 +175,17 @@ class User(Base):
     ism: Mapped[str] = mapped_column(String(100))
 
 
-engine = create_async_engine(os.getenv("DB_URL"))
+engine = create_async_engine(os.getenv("DB_URL", "sqlite+aiosqlite:///shop.db"))
 async_session = async_sessionmaker(engine, expire_on_commit=False)
-```
-Telegram ID katta — `BigInteger` ishlatилади.
-:::
+--- tekshir
+U = ns.get("User")
+ok(U is not None, "User modelini yozing")
+ok(getattr(U, "__tablename__", None) == "users", "__tablename__ = 'users' bo'lsin")
+ok(U is not None and hasattr(U, "id") and hasattr(U, "user_id") and hasattr(U, "ism"), "id, user_id, ism ustunlari bo'lsin")
+uid = getattr(U, "user_id", None)
+ok(uid is not None and getattr(uid, "kw", {}).get("unique") is True, "user_id unique=True bo'lsin")
+ok("async_session" in ns, "async_session (async_sessionmaker) yarating")
+@end
 
 @test
 ? Barcha modellar uchun asosiy klass qanday yaratiladi?

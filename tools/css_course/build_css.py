@@ -57,6 +57,11 @@ def live(data: dict) -> str:
     return f'<div class="css-live" data-live="{html.escape(json.dumps(data, ensure_ascii=False), quote=True)}"></div>'
 
 
+def pylive(data: dict) -> str:
+    """Aiogram kursi: Python mashqi bloki (frontend/src/components/pyLive.ts). FIRST kerak emas."""
+    return f'<div class="py-live" data-live="{html.escape(json.dumps(data, ensure_ascii=False), quote=True)}"></div>'
+
+
 def lesson_html(L: dict) -> tuple[str, list]:
     parts, quiz = [], []
     if L["goal"]:
@@ -74,6 +79,10 @@ def lesson_html(L: dict) -> tuple[str, list]:
                          + live({"html": b["html"], "css": b["css"], "h": b["height"],
                                  "steps": [b["checks"]] if b["checks"] else [],
                                  "sol": {"html": b["solutionHtml"], "css": b["solution"]}}) + "</div>")
+        elif t == "pytask":
+            parts.append(f'<div class="task"><p class="task-head">✍️ {b["n"]}-mashq. {html.escape(b["title"])}</p>'
+                         + pylive({"shart": f'<div class="task-q">{b["shart"]}</div>',
+                                   "start": b["start"], "sol": b["sol"], "check": b["check"]}) + "</div>")
         elif t == "practice":
             self_check = "<p class=\"muted\">👀 Bu qadamni natijaga qarab o'zingiz tekshirasiz.</p>"
             steps = "".join(f"<li>{snippets(s['text'])}{'' if s['checks'] else self_check}</li>" for s in b["steps"])
@@ -163,7 +172,7 @@ def build(slug: str, lessons_dir: Path, emoji: dict, first: str = "css") -> int:
     count = lambda kind: sum(1 for L in src for b in L["blocks"] if b["type"] == kind)
     nq = sum(len(a["quiz"]) for a in answers.values())
     print(f"✅ {len(topics)} mavzu, {len(lessons)} dars, {count('demo')} jonli misol, {count('task')} mashq, "
-          f"{count('practice')} amaliyot; test savollari: {nq}.")
+          f"{count('pytask')} Python mashq, {count('practice')} amaliyot; test savollari: {nq}.")
     return 0
 
 

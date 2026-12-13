@@ -165,13 +165,27 @@ Reply klaviatura yoziш maydoни ustida, katta bo'z tugмалar bo'lib chiqад
 .rkb button:hover { background:#f2f5f8; }
 @end
 
-## ✍️ Mashq
+@pytask Reply klaviatura
+Ikki qatorli reply klaviatura yasang: 1-qatorda "Katalog" va "Savatcha", 2-qatorda "Yordam". `/start` da uni yuboring.
+--- kod
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
 
-Ikки qatorли reply klaviatura yasang: 1-qatorда "Katalog" va "Savatcha", 2-qatorда "Yordam". `/start` da uни yuboring.
+dp = Dispatcher()
 
-:::check Yechim
-```python
-from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
+kb = None  # TODO: klaviaturani yasang
+
+
+@dp.message(CommandStart())
+async def start(message: Message):
+    await message.answer("Tanlang:", reply_markup=kb)
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
+
+dp = Dispatcher()
 
 kb = ReplyKeyboardMarkup(
     keyboard=[
@@ -181,11 +195,20 @@ kb = ReplyKeyboardMarkup(
     resize_keyboard=True,
 )
 
-# /start ichida:
-await message.answer("Tanlang:", reply_markup=kb)
-```
-Har ichки ro'yxat — bitta qator; `resize_keyboard=True` ni unutmanг.
-:::
+
+@dp.message(CommandStart())
+async def start(message: Message):
+    await message.answer("Tanlang:", reply_markup=kb)
+--- tekshir
+r = await feed(text="/start")
+ok(r.fired and r.answers(), "/start javob bersin")
+a = r.event.rec["answers"]
+kb = a[0]["kw"].get("reply_markup") if a else None
+ok(kb is not None, "javobda reply_markup=kb bo'lsin")
+texts = [b.text for row in (kb.keyboard if kb else []) for b in row]
+ok("Katalog" in texts and "Savatcha" in texts and "Yordam" in texts, "tugmalar: Katalog, Savatcha, Yordam")
+ok(kb is not None and len(kb.keyboard) == 2, "ikki qator bo'lsin")
+@end
 
 @test
 ? Reply klaviaturada tugma bosilganda botga nima yuboriladi?

@@ -139,14 +139,32 @@ if __name__ == "__main__":
 
 Endi har xabarда terminalда log chiqади, keyин handler ishlaydi.
 
-## ✍️ Mashq
-
-Har xabar oldidan foydalanuvчи ID'сини va matnини terminalга chiqаradigan middleware yozинг va uни dispatcher'ga ulanг.
-
-:::check Yechim
-```python
-from aiogram import BaseMiddleware
+@pytask Log middleware
+Har xabar oldidan foydalanuvchi ID'sini va matnini chop etadigan middleware yozing va `dp.message.middleware(...)` bilan ulang.
+--- kod
+from aiogram import Dispatcher, BaseMiddleware
 from aiogram.types import Message
+
+dp = Dispatcher()
+
+
+@dp.message()
+async def echo(message: Message):
+    await message.answer("ok")
+
+
+# TODO: LogMiddleware yozing va dp.message.middleware(...) bilan ulang
+--- yechim
+from aiogram import Dispatcher, BaseMiddleware
+from aiogram.types import Message
+
+dp = Dispatcher()
+
+
+@dp.message()
+async def echo(message: Message):
+    await message.answer("ok")
+
 
 class LogMiddleware(BaseMiddleware):
     async def __call__(self, handler, event, data):
@@ -155,9 +173,17 @@ class LogMiddleware(BaseMiddleware):
 
 
 dp.message.middleware(LogMiddleware())
-```
-`return await handler(event, data)` ni unutmanг — aks holда bot javob berмайди!
-:::
+--- tekshir
+dp = ns.get("dp")
+ok(dp is not None and len(dp.message._mws) >= 1, "middleware'ni dp.message.middleware(...) bilan ulang")
+import io as _io, sys as _sys
+_buf = _io.StringIO(); _old = _sys.stdout; _sys.stdout = _buf
+r = await feed(text="salom", user_id=55)
+_sys.stdout = _old
+ok(r.fired, "handler ishlasin")
+ok("55" in _buf.getvalue() and "salom" in _buf.getvalue(), "middleware har xabar oldidan ID va matnni chop etsin")
+ok("return await handler" in src, "return await handler(event, data) ni unutmang")
+@end
 
 @test
 ? Middleware nima?

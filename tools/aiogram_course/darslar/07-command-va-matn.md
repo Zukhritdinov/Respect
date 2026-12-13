@@ -141,27 +141,39 @@ Foydalanuvchи buyruq (o'ngда, ko'k) yuborади, bot javob berади (chapд�
 .out { background:#3390ec; color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
 @end
 
-## ✍️ Mashq
-
-`/help` buyrug'иga javob beradigan handler va **har qanday** oddiy matnга javob qaytаradigan handler yozинг. Ularні **to'g'rи tartibда** joylaштиринг.
-
-:::check Yechim
-```python
+@pytask /help va echo handlerlari
+`/help` buyrug'iga javob beradigan handler va har qanday matnga javob qaytaradigan echo handler yozing — ularni to'g'ri tartibda joylashtiring.
+--- kod
+from aiogram import Dispatcher
 from aiogram.filters import Command
 from aiogram.types import Message
+
+dp = Dispatcher()
+
+# TODO: /help handleri va echo handleri (to'g'ri tartibda)
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import Command
+from aiogram.types import Message
+
+dp = Dispatcher()
+
 
 @dp.message(Command("help"))
 async def help_cmd(message: Message):
     await message.answer("Bu yordam matni.")
 
 
-# Umumiy handler ENG PASTDA bo'lsin:
 @dp.message()
 async def echo(message: Message):
     await message.answer(f"Siz yozdingiz: {message.text}")
-```
-Filtrsiz `@dp.message()` oxirда turади, aks holда u hamма xabarни yutib yuborади.
-:::
+--- tekshir
+r1 = await feed(text="/help")
+ok(r1.fired, "/help handleri ishlasin")
+ok("yordam" in r1.all_text().lower(), "/help yordam matnini qaytarsin (echo'ga tushib ketmasin — tartik!)")
+r2 = await feed(text="salom")
+ok(r2.fired and "salom" in r2.all_text().lower(), "oddiy matnga echo handler javob bersin")
+@end
 
 @test
 ? `/help` buyrug'iga javob beradigan handler uchun qaysi filtr ishlatiladi?

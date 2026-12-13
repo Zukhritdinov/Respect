@@ -122,31 +122,37 @@ Router loyihангизни **tartibli** qiladi:
 
 Professional aiogram loyihalari **doim** router'larга bo'linади. 9-moduldаги yakuniy loyihамiz ham shunday qurilади.
 
-## ✍️ Mashq
-
-`handlers/user.py` da bitta router yarating, unга `/start` handlerини qo'шинг, so'ng `bot.py` da shu routerни dispatcher'ga ulanг.
-
-:::check Yechim
-```python
-# handlers/user.py
-from aiogram import Router
+@pytask Router va include_router
+Bitta `router` yarating, unga `/start` handlerini qo'shing, so'ng `dp.include_router(router)` bilan dispatcher'ga ulang.
+--- kod
+from aiogram import Dispatcher, Router
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 
+dp = Dispatcher()
+
+# TODO: router yarating, /start handlerini qo'shing, dp'ga ulang
+--- yechim
+from aiogram import Dispatcher, Router
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+
+dp = Dispatcher()
 router = Router()
 
 
 @router.message(CommandStart())
 async def start_cmd(message: Message):
     await message.answer("Salom!")
-```
-```python
-# bot.py
-from handlers.user import router as user_router
-dp.include_router(user_router)
-```
-Handlerда `@dp` emas, `@router` ishlatилади; `bot.py` da `include_router` bilan ulanади.
-:::
+
+
+dp.include_router(router)
+--- tekshir
+ok("router" in ns, "router = Router() yarating")
+r = await feed(text="/start")
+ok(r.fired, "/start ishlamadi — dp.include_router(router) qildingizmi?")
+ok(bool(r.answers()), "router handleri javob bersin")
+@end
 
 @test
 ? Router nima?

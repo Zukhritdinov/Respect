@@ -148,13 +148,16 @@ if __name__ == "__main__":
 
 `bot.py` **qisqа va toza** — faqat yig'иш va ishga tushириш. Barcha mantиq boshqа fayllarда. Keyингi darsда `handlers/` va `keyboards/` ni to'лдiramiz.
 
-## ✍️ Mashq
+@pytask config.py
+`config.py` yozing: `.env` dan `BOT_TOKEN`, `ADMIN_ID` (son) ni o'qing; `DB_URL` bo'lmasa SQLite ishlatilsin.
+--- kod
+import os
+from dotenv import load_dotenv
 
-`config.py` yozинг: `.env` dan `BOT_TOKEN`, `ADMIN_ID` (son) ni o'qисин; `DB_URL` bo'лмаsа SQLite ishlатilsин.
+load_dotenv()
 
-:::check Yechim
-```python
-# config.py
+# TODO: BOT_TOKEN, ADMIN_ID (int), DB_URL (default sqlite)
+--- yechim
 import os
 from dotenv import load_dotenv
 
@@ -163,9 +166,11 @@ load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID"))
 DB_URL = os.getenv("DB_URL", "sqlite+aiosqlite:///shop.db")
-```
-`ADMIN_ID` ni `int(...)` ga o'rang; `DB_URL` da ikkинchи argument — standart qiymat.
-:::
+--- tekshir
+ok(bool(ns.get("BOT_TOKEN")), "BOT_TOKEN ni o'qing")
+ok(ns.get("ADMIN_ID") == 42 and isinstance(ns.get("ADMIN_ID"), int), "ADMIN_ID = int(os.getenv('ADMIN_ID')) bo'lsin")
+ok("sqlite" in str(ns.get("DB_URL", "")), "DB_URL bo'lmasa SQLite default ishlatilsin (os.getenv(..., default))")
+@end
 
 @test
 ? ShopBot nimalar qila oladi?

@@ -134,15 +134,54 @@ async def user_qosh(user_id, ism):
 
 G'oyа **bir xil** — faqat SQLAlchemy'да SQL o'rнида Python obyektlari va `await`. Kichik botда SQLite, katta loyihада SQLAlchemy + PostgreSQL. Endi ikkаласини ham bilasiz!
 
-## ✍️ Mashq
+@pytask Async CRUD
+SQLAlchemy bilan ikki asinxron funksiya yozing: `user_qosh(user_id, ism)` va `userlar_soni()`.
+--- kod
+import os
+from sqlalchemy import BigInteger, String, select, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-SQLAlchemy bilan ikки asinxron funksiyа yozинг: `user_qosh(user_id, ism)` va `userlar_soni()`.
 
-:::check Yechim
-```python
-from sqlalchemy import select, func
+class Base(DeclarativeBase):
+    pass
 
-async def user_qosh(user_id: int, ism: str):
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    ism: Mapped[str] = mapped_column(String(100))
+
+
+engine = create_async_engine("sqlite+aiosqlite:///shop.db")
+async_session = async_sessionmaker(engine, expire_on_commit=False)
+
+
+# TODO: user_qosh(user_id, ism) va userlar_soni()
+--- yechim
+import os
+from sqlalchemy import BigInteger, String, select, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    ism: Mapped[str] = mapped_column(String(100))
+
+
+engine = create_async_engine("sqlite+aiosqlite:///shop.db")
+async_session = async_sessionmaker(engine, expire_on_commit=False)
+
+
+async def user_qosh(user_id, ism):
     async with async_session() as session:
         session.add(User(user_id=user_id, ism=ism))
         await session.commit()
@@ -152,9 +191,14 @@ async def userlar_soni():
     async with async_session() as session:
         natija = await session.execute(select(func.count(User.id)))
         return natija.scalar()
-```
-Botда bu funksiyalarни `await` bilan chaqiring.
-:::
+--- tekshir
+ok("user_qosh" in ns and "userlar_soni" in ns, "ikkala funksiyani yozing")
+if "user_qosh" in ns and "userlar_soni" in ns:
+    await ns["user_qosh"](1, "Ali")
+    await ns["user_qosh"](2, "Vali")
+    n = await ns["userlar_soni"]()
+    ok(n == 2, "user_qosh ikki marta qo'shgach userlar_soni() 2 qaytarsin")
+@end
 
 @test
 ? CRUD nimani anglatadi?

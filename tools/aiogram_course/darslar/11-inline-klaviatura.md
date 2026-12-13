@@ -179,29 +179,42 @@ Inline tugмалар xabarнинг **o'з ostiga** joylaшади. Matnни va tu
 .ikb button:hover { background:#e3e9ef; }
 @end
 
-## ✍️ Mashq
-
-"Ha" va "Yo'q" inline tugмаli xabar yuboring, so'ng "Ha" bosilишини ushlaydigan callback handler yozинг (javob + `callback.answer()`).
-
-:::check Yechim
-```python
-from aiogram import F
+@pytask Inline tugma va callback
+"Ha" bosilishini ushlaydigan callback handler yozing (`F.data == "ha"`): javob yuborsin va `callback.answer()` chaqirsin.
+--- kod
+from aiogram import Dispatcher, F
 from aiogram.types import CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+
+dp = Dispatcher()
 
 kb = InlineKeyboardMarkup(inline_keyboard=[[
     InlineKeyboardButton(text="Ha", callback_data="ha"),
     InlineKeyboardButton(text="Yo'q", callback_data="yoq"),
 ]])
 
-# Yuborish: await message.answer("Davom etamizmi?", reply_markup=kb)
+# TODO: "ha" callback handlerini yozing
+--- yechim
+from aiogram import Dispatcher, F
+from aiogram.types import CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+
+dp = Dispatcher()
+
+kb = InlineKeyboardMarkup(inline_keyboard=[[
+    InlineKeyboardButton(text="Ha", callback_data="ha"),
+    InlineKeyboardButton(text="Yo'q", callback_data="yoq"),
+]])
+
 
 @dp.callback_query(F.data == "ha")
 async def ha_bosildi(callback: CallbackQuery):
     await callback.message.answer("Davom etamiz!")
     await callback.answer()
-```
-Oxirда `await callback.answer()` — tugмадаги "yuklanмоqда" belgisини yo'qотади.
-:::
+--- tekshir
+r = await feed_callback(data="ha")
+ok(r.fired, "'ha' callback handleri ishlasin (F.data == 'ha')")
+ok(bool(r.answers()), "callback.message.answer bilan javob bering")
+ok(r.cb_answered(), "oxirida await callback.answer() chaqiring")
+@end
 
 @test
 ? Inline klaviatura qayerda chiqadi?

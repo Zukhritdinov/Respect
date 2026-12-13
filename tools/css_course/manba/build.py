@@ -376,6 +376,23 @@ def build_lesson(path: Path, number: int) -> dict:
                 "height": int(s.get("balandlik", "") or 170),
             })
             continue
+        if line.startswith("@pytask"):
+            flush()
+            task_no += 1
+            title = line[7:].strip()
+            text, i = take_until_end(i + 1)
+            where = f"{path.name}: '{title}' Python mashqi"
+            s = split_sections(text, "shart", {"kod", "yechim", "tekshir"}, where)
+            if not s.get("tekshir", "").strip():
+                raise BuildError(f"{where}: '--- tekshir' yo'q")
+            blocks.append({
+                "type": "pytask", "n": task_no, "title": title,
+                "shart": markdown(s.get("shart", "")),
+                "start": s.get("kod", ""),
+                "sol": s.get("yechim", ""),
+                "check": s.get("tekshir", ""),
+            })
+            continue
         if line.startswith("@amaliyot"):
             flush()
             title = line[9:].strip()

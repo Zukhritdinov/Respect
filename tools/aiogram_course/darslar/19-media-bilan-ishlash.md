@@ -154,14 +154,23 @@ Rasm `caption` (izoh) bilan birga shunday chiqади — rasm tepада, izoh os
 .cap { padding:8px 9px 6px; font-size:15px; }
 @end
 
-## ✍️ Mashq
-
-`/rasm` buyrug'ида diskдаги `logo.png` ни caption bilan yuboring. Alohida, foydalanuvchи rasm yuborса — uning `file_id` sini qaytаринг.
-
-:::check Yechim
-```python
-from aiogram import F
+@pytask Rasm yuborish va qabul qilish
+`/rasm` da diskdagi `logo.png` ni caption bilan yuboring. Alohida, foydalanuvchi rasm yuborsa — uning `file_id` sini qaytaring.
+--- kod
+from aiogram import Dispatcher, F
+from aiogram.filters import Command
 from aiogram.types import Message, FSInputFile
+
+dp = Dispatcher()
+
+# TODO: /rasm handleri (answer_photo) va F.photo handleri
+--- yechim
+from aiogram import Dispatcher, F
+from aiogram.filters import Command
+from aiogram.types import Message, FSInputFile
+
+dp = Dispatcher()
+
 
 @dp.message(Command("rasm"))
 async def rasm(message: Message):
@@ -171,9 +180,13 @@ async def rasm(message: Message):
 @dp.message(F.photo)
 async def photo_qabul(message: Message):
     await message.answer(f"file_id: {message.photo[-1].file_id}")
-```
-`message.photo[-1]` — eng katta (sifatли) o'lchам.
-:::
+--- tekshir
+r1 = await feed(text="/rasm")
+ok(r1.fired and r1.photos(), "/rasm rasm yuborsin (answer_photo)")
+r2 = await feed(photo="ABC123")
+ok(r2.fired, "rasmli xabarga javob bersin (F.photo)")
+ok("ABC123" in r2.all_text(), "yuborilgan rasmning file_id sini qaytaring")
+@end
 
 @test
 ? Botdan rasm yuborish uchun qaysi metod ishlatiladi?

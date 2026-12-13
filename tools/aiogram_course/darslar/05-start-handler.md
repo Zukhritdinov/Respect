@@ -129,21 +129,36 @@ Foydalanuvchи `/start` bosganда, bot shunday xabar yuborади. Quyidаги T
 .bot { background:#fff; color:#17212b; border-bottom-left-radius:4px; }
 @end
 
-## ✍️ Mashq
-
-`/start` buyrug'ига javob beradigan handler yozинг — u foydalanuvchиni **ismi bilan** salomlasин (masalan: "Salom, Ali!").
-
-:::check Yechim
-```python
+@pytask /start handleri
+`/start` buyrug'iga javob beradigan handler yozing — u foydalanuvchini **ismi bilan** salomlasin (masalan: "Salom, Ali!"). Ism `message.from_user.first_name` dan olinadi. Pastdagi `...` o'rniga javobni yozing va **Tekshirish** ni bosing.
+--- kod
+from aiogram import Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import Message
+
+dp = Dispatcher()
+
+
+@dp.message(CommandStart())
+async def start_cmd(message: Message):
+    ...  # foydalanuvchini ismi bilan salomlang
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+
+dp = Dispatcher()
+
 
 @dp.message(CommandStart())
 async def start_cmd(message: Message):
     await message.answer(f"Salom, {message.from_user.first_name}!")
-```
-Ism `message.from_user.first_name` dan olinади.
-:::
+--- tekshir
+r = await feed(text="/start", first_name="Ali")
+ok(r.fired, "/start uchun handler ishlamadi — @dp.message(CommandStart()) qo'ydingizmi?")
+ok(bool(r.answers()), "Handler javob (message.answer) yubormadi")
+ok("Ali" in r.all_text(), "Javobda foydalanuvchining ismi (Ali) bo'lishi kerak — f-string bilan first_name ni qo'shing")
+@end
 
 @test
 ? Handler nima?

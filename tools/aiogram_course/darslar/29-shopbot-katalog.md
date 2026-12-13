@@ -145,14 +145,15 @@ Diqqat: `handlers/admin.py` yuqoриsida `router.message.filter(IsAdmin(ADMIN_ID
 
 Ko'рдingizmi — bu dars **5, 9, 11, 12, 14, 23-darslar**ni birga ishlatди. Bilimlar birlaшмоqda!
 
-## ✍️ Mashq
-
-Mahsulotlar ro'yxатидан dinamik katalog klaviaturаsини yasang (har mahsulot — bitta tugма, `callback_data` da uning id'si), va `/katalog` da ko'rсатинг.
-
-:::check Yechim
-```python
-# keyboards/kb.py
+@pytask Dinamik katalog klaviaturasi
+Mahsulotlar ro'yxatidan dinamik `katalog_kb(mahsulotlar)` yasang: har mahsulot — bitta tugma, `callback_data` da uning id'si (`mahsulot_<id>`).
+--- kod
 from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+# TODO: katalog_kb(mahsulotlar) funksiyasini yozing
+--- yechim
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
 
 def katalog_kb(mahsulotlar):
     builder = InlineKeyboardBuilder()
@@ -160,16 +161,17 @@ def katalog_kb(mahsulotlar):
         builder.button(text=f"{m.nom} — {m.narx}", callback_data=f"mahsulot_{m.id}")
     builder.adjust(1)
     return builder.as_markup()
-```
-```python
-# handlers/user.py
-@router.message(Command("katalog"))
-async def katalog(message: Message):
-    mahsulotlar = await db.barcha_mahsulotlar()
-    await message.answer("Katalog:", reply_markup=katalog_kb(mahsulotlar))
-```
-Har tugма `mahsulot_<id>` yuborади — keyин id ajratilади.
-:::
+--- tekshir
+ok("katalog_kb" in ns, "katalog_kb(mahsulotlar) funksiyasini yozing")
+if "katalog_kb" in ns:
+    class P:
+        def __init__(self, i, n, p):
+            self.id = i; self.nom = n; self.narx = p
+    mk = ns["katalog_kb"]([P(1, "Olma", 5000), P(2, "Non", 3000)])
+    btns = [b for row in mk.inline_keyboard for b in row]
+    ok(len(btns) == 2, "har mahsulot uchun bitta tugma bo'lsin")
+    ok(any(b.callback_data == "mahsulot_1" for b in btns), "callback_data = mahsulot_<id> (masalan mahsulot_1)")
+@end
 
 @test
 ? Katalog klaviaturasi nega dinamik (Builder bilan) yasaladi?

@@ -143,14 +143,27 @@ if __name__ == "__main__":
 
 Keyинги darsда kiritilган ism va yoshни **saqlаб**, oxirида birga ko'rсatamiz.
 
-## ✍️ Mashq
-
-Ikки bosqичли holatlar guruhи yarating (`ism`, `shahar`). `/start` da ism so'rang va `ism` holatига o'тинг; ism kelganда shaharні so'rang va `shahar` holatига o'тинг.
-
-:::check Yechim
-```python
+@pytask Ikki bosqichli FSM
+Ikki holatli guruh (`ism`, `shahar`) yarating. `/start` da ism so'rab `ism` holatiga o'ting; ism kelganda shaharni so'rab `shahar` holatiga o'ting.
+--- kod
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
+# TODO: Anketa (ism, shahar) va ikki handler
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
 
 class Anketa(StatesGroup):
     ism = State()
@@ -167,9 +180,14 @@ async def start(message: Message, state: FSMContext):
 async def get_ism(message: Message, state: FSMContext):
     await message.answer("Shahringiz?")
     await state.set_state(Anketa.shahar)
-```
-Har handlerга `state: FSMContext` parametrини qo'шинг.
-:::
+--- tekshir
+r1 = await feed(text="/start")
+ok(r1.fired and r1.answers(), "/start ism so'rasin")
+ok(at.state_of() is not None, "/start dan keyin 'ism' holatiga o'ting (set_state)")
+r2 = await feed(text="Ali")
+ok(r2.fired and r2.answers(), "ism kelganda shahar so'rasin")
+ok(at.state_of() is not None and "shahar" in at.state_of().lower(), "ism dan keyin 'shahar' holatiga o'ting")
+@end
 
 @test
 ? FSM nimani hal qiladi?

@@ -140,14 +140,23 @@ if __name__ == "__main__":
 
 Endi botingiz **barqaror**: xatолар ushланади, foydalanuvchи xatoдан xabardор bo'ladi, siz esа logда muammоni ko'rasiz.
 
-## ✍️ Mashq
-
-`/bol <son>` buyrug'и 100 ni berilган songа bo'lsин. Nolга bo'лиш va noto'g'rи son xatоларини alohида ushlanг.
-
-:::check Yechim
-```python
+@pytask try/except bilan bo'lish
+`/bol <son>` buyrug'i 100 ni berilgan songa bo'lsin. Nolga bo'lish va noto'g'ri son xatolarini alohida ushlang.
+--- kod
+from aiogram import Dispatcher
 from aiogram.filters import Command
 from aiogram.types import Message
+
+dp = Dispatcher()
+
+# TODO: /bol handleri (try/except)
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import Command
+from aiogram.types import Message
+
+dp = Dispatcher()
+
 
 @dp.message(Command("bol"))
 async def bol(message: Message):
@@ -158,9 +167,14 @@ async def bol(message: Message):
         await message.answer("Nolga bo'lib bo'lmaydi!")
     except (ValueError, IndexError):
         await message.answer("To'g'ri son kiriting: /bol 5")
-```
-Aniq xato turlarini ushlang — muammо qaердалигини bilasiz.
-:::
+--- tekshir
+r1 = await feed(text="/bol 5")
+ok(r1.fired and "20" in r1.all_text(), "/bol 5 -> 20.0 natijani bering")
+r2 = await feed(text="/bol 0")
+ok("nol" in r2.all_text().lower(), "nolga bo'lishda maxsus xabar")
+r3 = await feed(text="/bol abc")
+ok("son" in r3.all_text().lower(), "noto'g'ri son uchun maxsus xabar")
+@end
 
 @test
 ? Nega `print()` o'rniga `logging` ishlatiladi?

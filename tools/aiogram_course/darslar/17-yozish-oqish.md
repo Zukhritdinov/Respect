@@ -133,25 +133,35 @@ print(cursor.fetchone())    # (1, 12345, 'Ali', 25)
 conn.close()
 ```
 
-## ✍️ Mashq
+@pytask INSERT va SELECT (parametrli)
+`products` jadvaliga mahsulot qo'shing ("Olma", 5000), so'ng uni o'qing. **Parametrli** (`?`) so'rov ishlating.
+--- kod
+import sqlite3
 
-`products` jadvalига bitta mahsulot qo'шинг ("Olma", 5000), so'ng `id` bo'yicha o'qиб chiqаринг. **Parametrли** so'rov ishlатинг.
+conn = sqlite3.connect("shop.db")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, narx INTEGER)")
 
-:::check Yechim
-```python
-# Qo'shish
-cursor.execute(
-    "INSERT INTO products (nom, narx) VALUES (?, ?)",
-    ("Olma", 5000)
-)
+# TODO: Olma, 5000 ni qo'shing (parametrli), commit qiling
+--- yechim
+import sqlite3
+
+conn = sqlite3.connect("shop.db")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, narx INTEGER)")
+cursor.execute("INSERT INTO products (nom, narx) VALUES (?, ?)", ("Olma", 5000))
 conn.commit()
-
-# O'qish
-cursor.execute("SELECT * FROM products WHERE id = ?", (1,))
-print(cursor.fetchone())    # (1, 'Olma', 5000)
-```
-Qiymatlarни **hech qachon** f-string bilan emas, `?` bilan bering (SQL injection!).
-:::
+cursor.execute("SELECT * FROM products WHERE nom = ?", ("Olma",))
+print(cursor.fetchone())
+--- tekshir
+import sqlite3
+conn = sqlite3.connect("shop.db")
+rows = conn.execute("SELECT nom, narx FROM products WHERE nom='Olma'").fetchall()
+conn.close()
+ok(len(rows) >= 1, "'Olma' mahsuloti qo'shilsin")
+ok(bool(rows) and rows[0][1] == 5000, "narxi 5000 bo'lsin")
+ok("?" in src, "parametrli so'rov (?) ishlating — f-string EMAS (SQL injection!)")
+@end
 
 @test
 ? Jadvalga yangi yozuv qo'shish uchun qaysi SQL buyrug'i?

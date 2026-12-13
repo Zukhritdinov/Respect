@@ -135,39 +135,65 @@ async def elon_yubor(message: Message, state: FSMContext):
 
 Tabriklaymiz — bu **to'liq ishlaydigan** admin broadcast tizими. Siz baza, FSM, xato boshqaruvи va admin himоyаsини bitta joyда birlaштirдingiz.
 
-## ✍️ Mashq
-
-`/elon` buyrug'ини yozинг: admin'dан matn so'rang (FSM), so'ng uни **barcha** foydalanuvchиларга yuboring. Bloklaganlarни o'tkaziб yuboring va flood limit uchun kutиng.
-
-:::check Yechim
-```python
+@pytask Broadcast (e'lon)
+`/elon` buyrug'ini yozing: admindan matn so'rang (FSM), so'ng uni **barcha** `USERS` ga yuboring. Xatoliklarni o'tkazib yuboring.
+--- kod
 import asyncio
+from aiogram import Dispatcher
+from aiogram.filters import Command
+from aiogram.types import Message
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+USERS = [111, 222, 333]
+
 
 class Elon(StatesGroup):
     matn = State()
 
 
-@router.message(Command("elon"))
+# TODO: elon_start (/elon -> matn so'rash) va elon_yubor (barchaga yuborish)
+--- yechim
+import asyncio
+from aiogram import Dispatcher
+from aiogram.filters import Command
+from aiogram.types import Message
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+USERS = [111, 222, 333]
+
+
+class Elon(StatesGroup):
+    matn = State()
+
+
+@dp.message(Command("elon"))
 async def elon_start(message: Message, state: FSMContext):
     await message.answer("Xabar matnini kiriting:")
     await state.set_state(Elon.matn)
 
 
-@router.message(Elon.matn)
+@dp.message(Elon.matn)
 async def elon_yubor(message: Message, state: FSMContext):
-    yuborildi, xato = 0, 0
-    for user_id in db.barcha_user_idlar():
+    yuborildi = 0
+    for user_id in USERS:
         try:
             await message.bot.send_message(user_id, message.text)
             yuborildi += 1
         except Exception:
-            xato += 1
-        await asyncio.sleep(0.05)
-    await message.answer(f"Yuborildi: {yuborildi}, Xato: {xato}")
+            pass
+        await asyncio.sleep(0.01)
+    await message.answer(f"Yuborildi: {yuborildi}")
     await state.clear()
-```
-`try/except` bloklaganlarни, `asyncio.sleep` flood limitни hal qiladi.
-:::
+--- tekshir
+await feed(text="/elon")
+r = await feed(text="E'lon matni")
+ok(r.fired, "elon matn handleri ishlasin")
+ok(len(r.sent()) == 3, "xabar barcha 3 foydalanuvchiga yuborilsin (message.bot.send_message)")
+@end
 
 @test
 ? Broadcast (e'lon) nima?

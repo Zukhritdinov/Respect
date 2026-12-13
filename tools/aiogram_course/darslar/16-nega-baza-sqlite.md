@@ -136,29 +136,32 @@ conn.close()
 
 Bu kodни ishga tushirsangiz, papkада `baza.db` fayli paydo bo'ladi — ichида bo'sh `users` jadvali bor. Keyинги darsда unga yozуv qo'шamiz va o'qiymiz.
 
-## ✍️ Mashq
-
-`shop.db` bazаsига ulanиб, `products` jadvalини yarating: `id` (avto), `nom` (matn), `narx` (son). O'zgаришни saqlang.
-
-:::check Yechim
-```python
+@pytask products jadvalini yaratish
+`shop.db` bazasiga ulanib, `products` jadvalini yarating: `id` (avto), `nom` (matn), `narx` (son). O'zgarishni saqlang.
+--- kod
 import sqlite3
 
 conn = sqlite3.connect("shop.db")
 cursor = conn.cursor()
 
-cursor.execute("""
-    CREATE TABLE IF NOT EXISTS products (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nom TEXT,
-        narx INTEGER
-    )
-""")
+# TODO: products jadvalini yarating, commit qiling, conn.close()
+--- yechim
+import sqlite3
+
+conn = sqlite3.connect("shop.db")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, narx INTEGER)")
 conn.commit()
 conn.close()
-```
-`IF NOT EXISTS` — jadval bor bo'lса qayta yaratмайди; `commit()` ni unutmanг.
-:::
+--- tekshir
+import sqlite3
+conn = sqlite3.connect("shop.db")
+cols = [r[1] for r in conn.execute("PRAGMA table_info(products)").fetchall()]
+conn.close()
+ok("id" in cols, "id ustuni bo'lsin")
+ok("nom" in cols, "nom ustuni bo'lsin")
+ok("narx" in cols, "narx ustuni bo'lsin")
+@end
 
 @test
 ? Nega oddiy o'zgaruvchilar yoki FSM ma'lumotni doimiy saqlash uchun yaramaydi?

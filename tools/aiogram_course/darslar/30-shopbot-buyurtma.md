@@ -138,26 +138,50 @@ Siz endi **noldan to'liq Telegram bot** yoza olasiz: handlerlar, klaviaturала
 ShopBot'ni kengaytирinг: mahsulot **rasmlari** (7-modul, `file_id`), **savatchага ko'п mahsulot** (bazага `Cart` modeli), **to'lov** (Telegram Payments), mahsulotни **tahrirlaш/o'chириш** (admin). Har qo'шимча — o'rganган bilimingizни mustahkamlaydi.
 :::
 
-## ✍️ Mashq
+@pytask Buyurtma jarayoni (FSM)
+"Sotib olish" (`olish_<id>`) bosilganda buyurtma jarayonini boshlang: mahsulot id'sini saqlang (`update_data`) va telefon so'rab `telefon` holatiga o'ting.
+--- kod
+from aiogram import Dispatcher, F
+from aiogram.types import CallbackQuery
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
 
-"Sotib olish" (`olish_<id>`) bosilганда buyurtма jarayonини boshlanг: mahsulot id'сини saqlang va telefon so'rang (FSM).
+dp = Dispatcher()
 
-:::check Yechim
-```python
+
 class Buyurtma(StatesGroup):
     telefon = State()
 
 
-@router.callback_query(F.data.startswith("olish_"))
+# TODO: olish_ callback handleri (id saqlash, telefon so'rash, holat)
+--- yechim
+from aiogram import Dispatcher, F
+from aiogram.types import CallbackQuery
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
+
+class Buyurtma(StatesGroup):
+    telefon = State()
+
+
+@dp.callback_query(F.data.startswith("olish_"))
 async def olish_start(callback: CallbackQuery, state: FSMContext):
     product_id = int(callback.data.split("_")[1])
     await state.update_data(product_id=product_id)
     await callback.message.answer("Telefon raqamingizni yuboring:")
     await state.set_state(Buyurtma.telefon)
     await callback.answer()
-```
-`update_data` bilan `product_id` ni saqlaб, telefon kelganда buyurtmani yozasiz.
-:::
+--- tekshir
+r = await feed_callback(data="olish_5")
+ok(r.fired, "olish_ callback handleri ishlasin")
+ok(bool(r.answers()), "telefon so'rang (callback.message.answer)")
+ok(at.data_storage.get(1, {}).get("product_id") == 5, "product_id (5) ni FSM'da saqlang (update_data)")
+ok(at.state_of() is not None and "telefon" in at.state_of().lower(), "telefon holatiga o'ting")
+ok(r.cb_answered(), "callback.answer() chaqiring")
+@end
 
 @test
 ? "Sotib olish" tugmasi qanday callback yuboradi?

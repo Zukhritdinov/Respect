@@ -159,13 +159,25 @@ if __name__ == "__main__":
 
 Bu — to'liq, **professional** ro'yxатдан o'tкazиш formаси: matn, raqам tekshiриши, tugма tanlови va bekor qiliш. 9-moduldагi ShopBot'да buyurtma qabul qilишда aynан shu usul ishlатилади.
 
-## ✍️ Mashq
-
-Istаlган holatда ishlaydigan `/bekor` buyrug'ини yozинг: jarayон bo'lса — tozalaб xabar bersин, bo'лмаsа — "jarayon yo'q" desин.
-
-:::check Yechim
-```python
+@pytask /bekor buyrug'i
+Istalgan holatda ishlaydigan `/bekor` buyrug'ini yozing: jarayon bo'lsa — tozalab xabar bersin, bo'lmasa — "jarayon yo'q" desin.
+--- kod
+from aiogram import Dispatcher
 from aiogram.filters import Command, StateFilter
+from aiogram.types import Message
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
+# TODO: /bekor handleri (StateFilter("*"))
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import Command, StateFilter
+from aiogram.types import Message
+from aiogram.fsm.context import FSMContext
+
+dp = Dispatcher()
+
 
 @dp.message(Command("bekor"), StateFilter("*"))
 async def bekor(message: Message, state: FSMContext):
@@ -174,9 +186,15 @@ async def bekor(message: Message, state: FSMContext):
         return
     await state.clear()
     await message.answer("Bekor qilindi.")
-```
-`StateFilter("*")` — har qanday holatда; `get_state()` `None` bo'lса jarayон yo'q.
-:::
+--- tekshir
+r1 = await feed(text="/bekor")
+ok(r1.fired, "/bekor handleri ishlasin (StateFilter('*'))")
+ok("yo'q" in r1.all_text().lower() or "yoq" in r1.all_text().lower(), "jarayon yo'q bo'lsa shuni ayting")
+at.storage[1] = "Test:bosqich"
+r2 = await feed(text="/bekor")
+ok("bekor" in r2.all_text().lower(), "jarayon bor bo'lsa bekor qilindi deng")
+ok(at.storage.get(1) is None, "bekor qilganda holatni tozalang (state.clear)")
+@end
 
 @test
 ? Istalgan holatда ishlaydigan handler uchun qaysi filtr beriladi?

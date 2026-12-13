@@ -93,12 +93,16 @@ Bu qator botни **doim ishlаб turадиган** holатда ushlaб turadi �
 
 Agar bu kodни hozир ishга tushirsangiz, bot "yonади" (ishlaб turadi), lekin xabarга **javob berмайди** — chunki biz hali birorта **handler** (javob beradigan funksiya) yozmadik. Aynan shuни keyingi darsда qilamiz: `/start` ga javob beradigan birinchi handlerни.
 
-## ✍️ Mashq
+@pytask .env dan bot va dispatcher
+`.env` dan tokenni o'qib, `Bot` va `Dispatcher` obyektlarini yarating (`bot` va `dp` o'zgaruvchilari).
+--- kod
+import os
+from dotenv import load_dotenv
+from aiogram import Bot, Dispatcher
 
-`.env` dan tokenни o'qib, `Bot` va `Dispatcher` obyektlarини yaratuvchi dastlabки kodни yozинг (hali handler shart emas).
-
-:::check Yechim
-```python
+load_dotenv()
+# TODO: bot va dp ni yarating
+--- yechim
 import os
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
@@ -106,9 +110,12 @@ from aiogram import Bot, Dispatcher
 load_dotenv()
 bot = Bot(token=os.getenv("BOT_TOKEN"))
 dp = Dispatcher()
-```
-`load_dotenv()` ni `os.getenv` dan **oldin** chaqirish muhim.
-:::
+--- tekshir
+ok("bot" in ns, "bot o'zgaruvchisini yarating: bot = Bot(token=...)")
+ok("dp" in ns, "dp o'zgaruvchisini yarating: dp = Dispatcher()")
+ok(type(ns.get("bot")).__name__ == "Bot", "bot — Bot obyekti bo'lsin")
+ok(type(ns.get("dp")).__name__ == "Dispatcher", "dp — Dispatcher obyekti bo'lsin")
+@end
 
 @test
 ? Har bir aiogram botida bo'ladigan uchta asosiy qism qaysi?

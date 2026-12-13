@@ -94,21 +94,33 @@ async def menu_btn(message: Message):
 
 Amalда ikkаласини ham ko'p ishlatasiz — buyruqlар "rasmий" komandalar uchun, `F` esа tugмалар va erkин matn uchun.
 
-## ✍️ Mashq
-
-Faqat matn ichида **"salom"** so'зи bo'lса (katta-kичик harfга qaramай) javob beradigan handler yozинг.
-
-:::check Yechim
-```python
-from aiogram import F
+@pytask Matnda 'salom' bo'lsa
+Faqat matn ichida **salom** so'zi bo'lsa (katta-kichik harfga qaramay) javob beradigan handler yozing.
+--- kod
+from aiogram import Dispatcher, F
 from aiogram.types import Message
+
+dp = Dispatcher()
+
+# TODO: F.text.lower().contains(...) bilan handler
+--- yechim
+from aiogram import Dispatcher, F
+from aiogram.types import Message
+
+dp = Dispatcher()
+
 
 @dp.message(F.text.lower().contains("salom"))
 async def salom(message: Message):
     await message.answer("Va sizga ham salom!")
-```
-`.lower()` katta-kичик harf farqини yo'qотади, `.contains(...)` ichidан qidiради.
-:::
+--- tekshir
+r1 = await feed(text="Assalomu alaykum")
+ok(r1.fired, "ichida 'salom' bo'lgan matn javob olsin (katta-kichik harf farq qilmasin)")
+r2 = await feed(text="Salom!")
+ok(r2.fired, "'Salom!' ham javob olsin")
+r3 = await feed(text="xayr")
+ok(not r3.fired, "'salom' bo'lmagan matn javob OLMASIN")
+@end
 
 @test
 ? Magic filter `F` qayerdan import qilinadi?

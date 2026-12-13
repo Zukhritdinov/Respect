@@ -10,6 +10,7 @@ import { initSimulators } from "../components/legacy";
 import { initJsLive } from "../components/jsLive";
 import { initSqlLive } from "../components/sqlLive";
 import { initCssLive } from "../components/cssLive";
+import { initPyLive } from "../components/pyLive";
 
 export default function LessonPage() {
   const { slug = "", lessonId = "" } = useParams();
@@ -35,6 +36,7 @@ export default function LessonPage() {
   useEffect(() => { if (l?.html) return initJsLive(); }, [l]); // "Ishga tushirish" tugmalari
   useEffect(() => { if (l?.html) initSqlLive(); }, [l]); // SQL misollari
   useEffect(() => { if (l?.html) return initCssLive(); }, [l]); // CSS kursi: jonli muharrir va mashq tekshiruvi
+  useEffect(() => { if (l?.html) return initPyLive(); }, [l]); // Aiogram kursi: Python mashqlarini Pyodide bilan tekshirish
 
   async function startQuiz() { setQuiz(await api<QuizStart>(`/courses/${slug}/lessons/${lessonId}/quiz`)); }
   async function toggleDone() {

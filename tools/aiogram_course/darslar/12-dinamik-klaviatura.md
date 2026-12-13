@@ -158,15 +158,23 @@ Klaviaturани alohida **funksiyага** (`raqamlar_kb()`) olдik — bu toza u
 .grid button:hover { background:#e3e9ef; }
 @end
 
-## ✍️ Mashq
-
-Builder bilan 1 dan 5 gacha raqamли inline tugмалar yasang (bitta qatorда), va bosilган raqамни ko'rsатadigan callback handler yozинг.
-
-:::check Yechim
-```python
-from aiogram import F
+@pytask Builder bilan raqamlar
+Builder bilan 1 dan 5 gacha inline tugmali `raqamlar_kb()` yasang, va bosilgan raqamni ko'rsatadigan callback handler yozing (`F.data.startswith("son_")`).
+--- kod
+from aiogram import Dispatcher, F
 from aiogram.types import CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+dp = Dispatcher()
+
+# TODO: raqamlar_kb() va son_ callback handleri
+--- yechim
+from aiogram import Dispatcher, F
+from aiogram.types import CallbackQuery
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+dp = Dispatcher()
+
 
 def raqamlar_kb():
     builder = InlineKeyboardBuilder()
@@ -181,9 +189,15 @@ async def son_bosildi(callback: CallbackQuery):
     raqam = callback.data.split("_")[1]
     await callback.message.answer(f"Tanladingiz: {raqam}")
     await callback.answer()
-```
-`startswith("son_")` barcha raqам tugмаларини bitta handlerда ushlайди.
-:::
+--- tekshir
+ok("raqamlar_kb" in ns, "raqamlar_kb() funksiyasini yozing")
+if "raqamlar_kb" in ns:
+    btns = [b for row in ns["raqamlar_kb"]().inline_keyboard for b in row]
+    ok(len(btns) == 5, "klaviaturada 5 ta tugma bo'lsin")
+r = await feed_callback(data="son_3")
+ok(r.fired, "son_ callback handleri ishlasin")
+ok("3" in r.all_text(), "bosilgan raqam (3) javobda ko'rinsin")
+@end
 
 @test
 ? Ko'p yoki ma'lumotga qarab o'zgaradigan tugmalarni yaratishning qulay usuli qaysi?

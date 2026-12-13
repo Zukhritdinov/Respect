@@ -140,29 +140,43 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## ✍️ Mashq
-
-`IsAdmin` filtrини yozинг va `/stat` buyrug'ини **faqat** admin ko'ра oladigan qiling (filtr bilan, `if` siz).
-
-:::check Yechim
-```python
+@pytask IsAdmin filtri
+`IsAdmin` filtrini yozing va `/stat` buyrug'ini **faqat** admin ko'ra oladigan qiling (filtr bilan, `if` siz). `ADMIN_ID` berilgan.
+--- kod
+from aiogram import Dispatcher
 from aiogram.filters import BaseFilter, Command
 from aiogram.types import Message
 
+dp = Dispatcher()
+ADMIN_ID = 42
+
+# TODO: IsAdmin(BaseFilter) va /stat handleri (filtr bilan)
+--- yechim
+from aiogram import Dispatcher
+from aiogram.filters import BaseFilter, Command
+from aiogram.types import Message
+
+dp = Dispatcher()
+ADMIN_ID = 42
+
+
 class IsAdmin(BaseFilter):
-    def __init__(self, admin_id: int):
+    def __init__(self, admin_id):
         self.admin_id = admin_id
 
-    async def __call__(self, message: Message) -> bool:
+    async def __call__(self, message):
         return message.from_user.id == self.admin_id
 
 
 @dp.message(Command("stat"), IsAdmin(ADMIN_ID))
 async def stat(message: Message):
     await message.answer("Statistika: ...")
-```
-Filtr `False` qaytаrса handler umuman chaqirилмайди.
-:::
+--- tekshir
+r1 = await feed(text="/stat", user_id=42)
+ok(r1.fired, "admin (42) uchun /stat ishlasin")
+r2 = await feed(text="/stat", user_id=999)
+ok(not r2.fired, "oddiy foydalanuvchi uchun /stat ISHLAMASIN")
+@end
 
 @test
 ? Admin — bu kim?

@@ -95,13 +95,26 @@ Tabriklaймiz — 2-modulни tugatdingiz! Endi sizда haqiqatan ishlаydиг�
 
 Keyingi modulда handlerlar va filtrlarни chuqurroq o'rganamiz: turli buyruqlar, matnga javob, magic filtr (F) va kodни modullarга bo'lиш (Router).
 
-## ✍️ Mashq
-
-Botни ishga tushiradigan `main()` funksiyаsini yozинг: eski xabarlarni tashlaб, polling'ни boshlasин. Va uни `asyncio` bilan ishga tushiring.
-
-:::check Yechim
-```python
+@pytask Botni ishga tushirish (main)
+Botni ishga tushiradigan `main()` funksiyasini yozing: eski xabarlarni tashlab (`drop_pending_updates=True`), polling'ni boshlasin.
+--- kod
 import asyncio
+from aiogram import Bot, Dispatcher
+
+bot = Bot(token="123:ABC")
+dp = Dispatcher()
+
+# TODO: async def main() yozing
+
+if __name__ == "__main__":
+    asyncio.run(main())
+--- yechim
+import asyncio
+from aiogram import Bot, Dispatcher
+
+bot = Bot(token="123:ABC")
+dp = Dispatcher()
+
 
 async def main():
     await bot.delete_webhook(drop_pending_updates=True)
@@ -110,9 +123,14 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-```
-`drop_pending_updates=True` — bot o'chиq paytdagi eski xabarlarни o'tkaziб yuborади.
-:::
+--- tekshir
+import inspect as _i
+ok("main" in ns and _i.iscoroutinefunction(ns["main"]), "async def main() yozing")
+ok("drop_pending_updates" in src, "eski xabarlarni tashlang: drop_pending_updates=True")
+ok("start_polling" in src, "dp.start_polling(bot) ni chaqiring")
+if "main" in ns and _i.iscoroutinefunction(ns["main"]):
+    await ns["main"]()
+@end
 
 @test
 ? Botni ishga tushirish uchun terminalda nima yoziladi?

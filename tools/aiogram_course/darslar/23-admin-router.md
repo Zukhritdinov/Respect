@@ -113,29 +113,59 @@ router.callback_query.filter(IsAdmin(ADMIN_ID))
 Busiz oddий foydalanuvchи callback'ni (masalan maxsus yo'l bilan) yuboriб, admin tugмасини bosса ishlаб ketиши mumkin. Message **va** callback_query — ikkаласини ham filtrlang.
 :::
 
-## ✍️ Mashq
-
-`handlers/admin.py` da router yarating va uни **butunlай** faqat admin uchun qiling (router darajаsида filtr). Message va callback — ikkаласини ham.
-
-:::check Yechim
-```python
-# handlers/admin.py
-from aiogram import Router
-from aiogram.filters import Command
+@pytask Admin router (router filtri)
+Router yarating va uni **butunlay** faqat admin uchun qiling (router darajasida filtr), unga `/panel` handlerini qo'shing, dp'ga ulang.
+--- kod
+from aiogram import Dispatcher, Router
+from aiogram.filters import BaseFilter, Command
 from aiogram.types import Message
 
-router = Router()
+dp = Dispatcher()
+ADMIN_ID = 42
 
+
+class IsAdmin(BaseFilter):
+    def __init__(self, admin_id):
+        self.admin_id = admin_id
+
+    async def __call__(self, event):
+        return event.from_user.id == self.admin_id
+
+
+# TODO: router yarating, router.message.filter(IsAdmin(ADMIN_ID)), /panel handleri, dp'ga ulang
+--- yechim
+from aiogram import Dispatcher, Router
+from aiogram.filters import BaseFilter, Command
+from aiogram.types import Message
+
+dp = Dispatcher()
+ADMIN_ID = 42
+
+
+class IsAdmin(BaseFilter):
+    def __init__(self, admin_id):
+        self.admin_id = admin_id
+
+    async def __call__(self, event):
+        return event.from_user.id == self.admin_id
+
+
+router = Router()
 router.message.filter(IsAdmin(ADMIN_ID))
-router.callback_query.filter(IsAdmin(ADMIN_ID))
 
 
 @router.message(Command("panel"))
 async def panel(message: Message):
     await message.answer("Admin panel")
-```
-Router darajаsида bir marta — hamма handler avtomatik himоyалanади.
-:::
+
+
+dp.include_router(router)
+--- tekshir
+r1 = await feed(text="/panel", user_id=42)
+ok(r1.fired, "admin uchun /panel ishlasin")
+r2 = await feed(text="/panel", user_id=5)
+ok(not r2.fired, "admin bo'lmaganga /panel ISHLAMASIN (router darajasida filtr)")
+@end
 
 @test
 ? Admin handlerlarini qayerga joylash to'g'ri?

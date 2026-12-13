@@ -126,29 +126,44 @@ Aynан shu naqsh — "handler ma'лумотни oladi → baza funksiyаsига
 `sqlite3` har so'rovда `connect`/`close` qilиш — o'rganиш uchun yetarли. Lekin ko'п foydalanuvchи bir vaqtда yozса, SQLite ba'zан "database is locked" xatоси berиши mumkin. Kичик botда bu kam uchraйди; katta loyihада esа 9-moduldагi PostgreSQL + asinxron kutubxonалар bu muammоni hal qiladi.
 :::
 
-## ✍️ Mashq
+@pytask Takrorsiz user qo'shish
+Foydalanuvchini **takrorsiz** qo'shadigan `user_qosh(user_id, ism)` funksiyasini yozing (`INSERT OR IGNORE`, `user_id UNIQUE`).
+--- kod
+import sqlite3
 
-`database.py` da foydalanuvchини **takrorsiz** qo'шadigan `user_qosh(user_id, ism)` funksiyаsini yozинг, va `/start` da uni chaqиринг.
+conn = sqlite3.connect("shop.db")
+conn.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER UNIQUE, ism TEXT)")
+conn.commit()
+conn.close()
 
-:::check Yechim
-```python
-# database.py
+
+# TODO: user_qosh(user_id, ism) funksiyasini yozing
+--- yechim
+import sqlite3
+
+conn = sqlite3.connect("shop.db")
+conn.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER UNIQUE, ism TEXT)")
+conn.commit()
+conn.close()
+
+
 def user_qosh(user_id, ism):
     conn = sqlite3.connect("shop.db")
     cursor = conn.cursor()
-    cursor.execute(
-        "INSERT OR IGNORE INTO users (user_id, ism) VALUES (?, ?)",
-        (user_id, ism)
-    )
+    cursor.execute("INSERT OR IGNORE INTO users (user_id, ism) VALUES (?, ?)", (user_id, ism))
     conn.commit()
     conn.close()
-```
-```python
-# bot.py — /start ichida
-db.user_qosh(message.from_user.id, message.from_user.first_name)
-```
-`INSERT OR IGNORE` + `user_id UNIQUE` takrор yozуvни oldini olади.
-:::
+--- tekshir
+ok("user_qosh" in ns, "user_qosh(user_id, ism) funksiyasini yozing")
+if "user_qosh" in ns:
+    ns["user_qosh"](100, "Ali")
+    ns["user_qosh"](100, "Ali")
+    import sqlite3
+    conn = sqlite3.connect("shop.db")
+    n = conn.execute("SELECT COUNT(*) FROM users WHERE user_id=100").fetchone()[0]
+    conn.close()
+    ok(n == 1, "bir xil user_id ikki marta qo'shilmasin (INSERT OR IGNORE + UNIQUE)")
+@end
 
 @test
 ? Baza funksiyalarini alohida `database.py` faylga olishning sababi nima?
