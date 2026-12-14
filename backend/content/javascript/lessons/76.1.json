@@ -1,1 +1,98 @@
-{"id":"76.1","topic":76,"title":"Promislar: xatolarni qayta ishlash","html":"","hasInit":false,"interactive":true,"sections":9,"exercises":[],"quiz":[{"q":"Promis rad etilsa, boshqaruv qayerga o‘tadi?","options":["Eng yaqin xato ishlovchisiga","Birinchi .then ga","Hech qayerga","Zanjir boshiga"]},{"q":".catch xatodan darhol keyin turishi shartmi?","options":["Yo‘q — bir nechta .then dan keyin ham bo‘lishi mumkin","Ha","Faqat birinchi .then dan keyin","Faqat zanjir boshida"]},{"q":"Barcha xatolarni ushlashning eng oson yo‘li?","options":["Zanjir oxiriga .catch qo‘shish","Har then ga try..catch","window.onerror","finally"]},{"q":"Ijrochidagi throw nimaga teng?","options":["<code>reject(error)</code>","<code>resolve(error)</code>","<code>Sahifa xatosi</code>","<code>E’tiborsiz</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise(() =&gt; { throw new Error(&quot;x&quot;); })\n  .catch(e =&gt; alert(e.message));</code></pre>","options":["<code>x</code>","<code>Error</code>","<code>Hech narsa</code>","<code>Ushlanmagan xato</code>"]},{"q":".then ishlovchisidagi throw?","options":["Promis rad etiladi, eng yaqin xato ishlovchisiga o‘tiladi","Sahifa yiqiladi","E’tiborsiz","Keyingi then ga qiymat sifatida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve()\n  .then(() =&gt; blabla())\n  .catch(e =&gt; alert(e.name));</code></pre>","options":["<code>ReferenceError</code>","<code>TypeError</code>","<code>Error</code>","<code>Hech narsa</code>"]},{"q":".catch xatoni qayta ishlab, odatiy tugasa?","options":["Keyingi .then ishlaydi","Keyingi .catch ishlaydi","Zanjir to‘xtaydi","Xato qayta tashlanadi"]},{"q":".catch ichida throw?","options":["Keyingi eng yaqin xato ishlovchisiga o‘tiladi","Keyingi then ga","E’tiborsiz","Sahifa yiqiladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.reject(new Error(&quot;e&quot;))\n  .catch(e =&gt; 1)\n  .then(r =&gt; alert(r + 1));</code></pre>","options":["<code>2</code>","<code>1</code>","<code>e</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.reject(new Error(&quot;e&quot;))\n  .then(() =&gt; alert(&quot;A&quot;))\n  .then(() =&gt; alert(&quot;B&quot;))\n  .catch(() =&gt; alert(&quot;C&quot;));</code></pre>","options":["<code>C</code>","<code>A, B, C</code>","<code>A, C</code>","<code>Hech narsa</code>"]},{"q":"Xato ishlovchisi yo‘q bo‘lsa?","options":["Xato «tiqilib qoladi», global xato hosil bo‘ladi","Xato yo‘qoladi","Promis qayta bajariladi","Sahifa qayta yuklanadi"]},{"q":"Brauzerda ushlanmagan promis xatolarini qanday ushlash mumkin?","options":["<code>window.addEventListener('unhandledrejection', …)</code>","<code>window.onerror</code>","<code>try..catch atrofida</code>","<code>promise.onerror</code>"]},{"q":"unhandledrejection hodisasining xususiyatlari?","options":["<code>event.promise va event.reason</code>","<code>event.error va event.message</code>","<code>event.target</code>","<code>event.data</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise((res, rej) =&gt; {\n  setTimeout(() =&gt; { throw new Error(&quot;x&quot;); }, 0);\n}).catch(() =&gt; alert(&quot;ushlandi&quot;));</code></pre>","options":["<code>catch ishlamaydi — xato global</code>","<code>ushlandi</code>","<code>ikkalasi</code>","<code>Sintaksis xatosi</code>"]},{"q":"Yashirin try..catch qaysi xatolarni ushlaydi?","options":["Ijrochi/ishlovchi bajarilayotganda yuz bergan sinxron xatolarni","Barcha xatolarni, taymerlardagilarni ham","Faqat reject ni","Faqat TypeError ni"]},{"q":".then(f1, f2) xatoni qachon ushlaydi?","options":["Ikkinchi argument (f2) berilgan bo‘lsa — oldingi promis xatosini","Hech qachon","Faqat f1 dagi xatoni","Har doim"]},{"q":"Noma’lum xatoni catch da nima qilish kerak?","options":["Qayta tashlash (throw err)","Yashirish","console.log va unutish","null qaytarish"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.reject(new TypeError(&quot;t&quot;))\n  .catch(e =&gt; {\n    if (e instanceof URIError) return &quot;uri&quot;;\n    throw e;\n  })\n  .catch(e =&gt; alert(e.name));</code></pre>","options":["<code>TypeError</code>","<code>uri</code>","<code>URIError</code>","<code>Hech narsa</code>"]},{"q":"unhandledrejection qachon hosil bo‘ladi (aniqrog‘i)?","options":["Rad etilgan promisga mikrovazifalar navbati tugaguncha ishlovchi qo‘shilmasa","Darhol reject da","1 soniyadan keyin","Sahifa yopilganda"]},{"q":"Kechikib qo‘shilgan catch dan keyin qaysi hodisa keladi?","options":["rejectionhandled","unhandledrejection yana","error","Hech qaysi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve(1)\n  .then(r =&gt; { throw r + 1; })\n  .catch(v =&gt; alert(v));</code></pre>","options":["<code>2</code>","<code>1</code>","<code>Error: 2</code>","<code>undefined</code>"]},{"q":"Nega reject/throw uchun Error obyekti afzal?","options":["stack, name va instanceof tekshiruvlari ishlaydi","Tezroq","Majburiy","Konsolda ko‘rinmaydi"]},{"q":".catch ni qayerga qo‘yish kerak?","options":["Xatoni qayta ishlay oladigan va bunga qaror qilgan joyga","Har bir then dan keyin","Faqat boshiga","Hech qayerga"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.reject(new Error(&quot;x&quot;))\n  .finally(() =&gt; alert(&quot;f&quot;))\n  .catch(e =&gt; alert(e.message));</code></pre>","options":["<code>f, x</code>","<code>x, f</code>","<code>faqat x</code>","<code>faqat f</code>"]},{"q":"fetch('https://no-such-server.blabla') — nima bo‘ladi?","options":["Promis TypeError bilan rad etiladi","404 response","Sinxron xato","Bo‘sh response"]},{"q":"response.json() noto‘g‘ri JSON bilan?","options":["Promis SyntaxError bilan rad etiladi","null qaytaradi","Satr qaytaradi","Sahifa yiqiladi"]},{"q":"Node.js da ushlanmagan rad etishlar?","options":["Boshqa mexanizm bilan kuzatiladi (process hodisasi)","Umuman kuzatilmaydi","unhandledrejection oynasi","window.onerror"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = Promise.reject(new Error(&quot;x&quot;));\np.catch(() =&gt; alert(&quot;1&quot;));\np.catch(() =&gt; alert(&quot;2&quot;));</code></pre>","options":["<code>1, 2</code>","<code>1</code>","<code>2</code>","<code>Hech narsa</code>"]},{"q":"Tiklanib bo‘lmaydigan xatolarda nima qilgan ma’qul?","options":["Foydalanuvchini xabardor qilish va xatoni serverga yuborish","Sahifani yopish","Cheksiz qayta urinish","Hech narsa"]}]}
+{
+ "id": "76.1",
+ "topic": 76,
+ "title": "Promislar: xatolarni qayta ishlash",
+ "html": "<h2>Eng yaqın xato ishlovchisı</h2>\n<p>Promis <b>rad etilsa</b> (rejected), boshqaruv <b>eng yaqın xato ishlovchisıga</b> — zanjirdagi keyingı <code>.catch</code> ga o'tadı. <code>.catch</code> xatodan <b>darhol keyin</b> bo'lishi shart emas: orada bir yoki bir nechta <code>.then</code> bo'lsa ham, ular <b>chetlab o'tiladı</b>.</p>\n<pre><span class=\"k\">function</span> fetchData() {               <span class=\"c\">// soxta \"fetch\" — rad etiladi</span>\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt;\n    <span class=\"t\">setTimeout</span>(() =&gt; reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"tarmoq xatosi\"</span>)), 100)\n  );\n}\n\nfetchData()\n  .then((data) =&gt; data.value)        <span class=\"c\">// chetlab o'tiladi</span>\n  .then((v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"qiymat: \"</span> + v))  <span class=\"c\">// chetlab o'tiladi</span>\n  .<span class=\"k\">catch</span>((err) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Ushlandi: \"</span> + err.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ushlandi: tarmoq xatosi</pre></details>\n<p>Shuning uchun barcha xatolarnı ushlashning eng oson yo'lı — zanjir <b>oxirıga bitta <code>.catch</code></b> qo'yιsh. Hammasi joyida bo'lsa, u <b>umuman ishlamaydi</b>.</p>\n<h2>Yashirin try..catch (throw = reject)</h2>\n<p>Ijrochı va ishlovchilar atrofıda <b>«ko'rinmas try..catch»</b> bor: istisno yuz bersa, u ushlanıb, promis <b>shu xato bilan rad etilgan</b> hisoblanadı. Ya'nı ijrochıdagi <b><code>throw</code></b> aynan <code>reject</code> kabı ishlaydı.</p>\n<pre><span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>);         <span class=\"c\">// throw</span>\n}).<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"A: \"</span> + e.message));\n\n<span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n  reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>));       <span class=\"c\">// reject — xuddi shunday</span>\n}).<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"B: \"</span> + e.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">A: Xato!\nB: Xato!</pre></details>\n<h2>Ishlovchilardagi xatolar</h2>\n<p>Bu nafaqat ijrochıda, <b><code>.then</code> ishlovchisıda</b> ham ishlaydı: ishlovchıda <code>throw</code> qilsak yoki <b>dasturchı xatosı</b> (masalan, mavjud bo'lmagan funksiyanı chaqirιsh) yuz bersa — promis rad etiladi va eng yaqın <code>.catch</code> uni ushlaydı.</p>\n<pre><span class=\"t\">Promise</span>.resolve(<span class=\"s\">\"ok\"</span>)\n  .then((result) =&gt; { <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>); })   <span class=\"c\">// throw</span>\n  .<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"1: \"</span> + e.name + <span class=\"s\">\": \"</span> + e.message));\n\n<span class=\"t\">Promise</span>.resolve(<span class=\"s\">\"ok\"</span>)\n  .then((result) =&gt; { blabla(); })                   <span class=\"c\">// dasturchi xatosi</span>\n  .<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"2: \"</span> + e.name));        <span class=\"c\">// ReferenceError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1: Error: Xato!\n2: ReferenceError</pre></details>\n<h2>Xatonı qayta ishlash → davom etιsh</h2>\n<p><code>.catch</code> o'zını <b><code>try..catch</code> kabı</b> tutadı. Agar <code>.catch</code> xatonı <b>qayta ishlab</b>, odatiy tarzda tugasa (throw qilmasa), zanjir <b>yana muvaffaqiyat rejimıda</b> davom etadı — keyingı <code>.then</code> ishlaydı.</p>\n<pre><span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>);\n})\n  .<span class=\"k\">catch</span>((error) =&gt; {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato qayta ishlandi, davom etamiz\"</span>);\n    <span class=\"c\">// throw yo'q =&gt; odatiy tugadi</span>\n  })\n  .then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Boshqaruv keyingi then ga o'tdi\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Xato qayta ishlandi, davom etamiz\nBoshqaruv keyingi then ga o'tdi</pre></details>\n<h2>Xatonı qayta tashlash (catch → catch)</h2>\n<p>Agar <code>.catch</code> xatonı <b>qayta ishlay olmasa</b> (faqat ba'zı turnı biladı), uni <b><code>throw</code></b> bilan qayta tashlaydı — boshqaruv <b>keyingı eng yaqın</b> xato ishlovchisıga o'tadı.</p>\n<pre><span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>);\n})\n  .<span class=\"k\">catch</span>((error) =&gt; {                 <span class=\"c\">// (*)</span>\n    <span class=\"k\">if</span> (error <span class=\"k\">instanceof</span> URIError) {\n      <span class=\"c\">// bu turni qayta ishlaymiz</span>\n    } <span class=\"k\">else</span> {\n      <span class=\"t\">console</span>.log(<span class=\"s\">\"Bu xatoni qayta ishlay olmayman\"</span>);\n      <span class=\"k\">throw</span> error;                    <span class=\"c\">// keyingi catch ga uzatamiz</span>\n    }\n  })\n  .then(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"bajarilmaydi\"</span>))\n  .<span class=\"k\">catch</span>((error) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Noma'lum xato: \"</span> + error.message)); <span class=\"c\">// (**)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Bu xatoni qayta ishlay olmayman\nNoma'lum xato: Xato!</pre></details>\n<h2>Ushlanmagan xatolar</h2>\n<p>Xato <b>qayta ishlanmasa</b> (oxirda <code>.catch</code> yo'q), u «tiqilıb qoladı» — jiddiy nosozlık belgisı. Brauzerda <b><code>unhandledrejection</code></b> hodisası hosil bo'ladı; <b>Node.js</b>'da esa <b><code>process.on(\"unhandledRejection\", ...)</code></b> bilan ushlaymız. Bu — ilovanı «jimgina o'lish»dan saqlash uchun oxirgı chora.</p>\n<pre><span class=\"c\">// Node.js: global ushlanmagan rad etish ishlovchisi</span>\nprocess.on(<span class=\"s\">\"unhandledRejection\"</span>, (reason) =&gt; {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"Ushlanmagan rad etish: \"</span> + reason.message);\n});\n\n<span class=\"k\">new</span> <span class=\"t\">Promise</span>(() =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>);    <span class=\"c\">// .catch yo'q!</span>\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ushlanmagan rad etish: Xato!</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Ushlanmagan rad etishlarnı <b>albatta</b> kuzating (<code>unhandledrejection</code> yoki Node'da <code>process.on</code>): foydalanuvchini xabardor qiling yoki xatonı serverga yuboring — shunda ilova kutilmaganda ishlamay qolmaydi.</div>\n<h2>Amaliy misol: HttpError bilan</h2>\n<p>Foydalanuvchı xato klassı (<b><code>HttpError</code></b>) bilan: <code>.catch</code> faqat o'zı <b>biladıgan</b> (404) xatonı qayta ishlaydı, qolganını <b>qayta tashlaydı</b>. Quyida tarmoqnı soxta <code>loadJson</code> bilan taqlıd qilamız.</p>\n<pre><span class=\"k\">class</span> HttpError <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(status, url) {\n    <span class=\"k\">super</span>(status + <span class=\"s\">\" for \"</span> + url);\n    <span class=\"k\">this</span>.name = <span class=\"s\">\"HttpError\"</span>;\n    <span class=\"k\">this</span>.status = status;\n  }\n}\n\n<span class=\"k\">function</span> loadJson(url) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt;\n    <span class=\"t\">setTimeout</span>(() =&gt; {\n      <span class=\"k\">if</span> (url.includes(<span class=\"s\">\"no-such\"</span>)) resolve({ status: 404, url });\n      <span class=\"k\">else</span> resolve({ status: 200, user: { name: <span class=\"s\">\"iliakan\"</span> } });\n    }, 100)\n  ).then((resp) =&gt; {\n    <span class=\"k\">if</span> (resp.status === 200) <span class=\"k\">return</span> resp.user;\n    <span class=\"k\">throw</span> <span class=\"k\">new</span> HttpError(resp.status, resp.url);\n  });\n}\n\n<span class=\"k\">function</span> show(url) {\n  <span class=\"k\">return</span> loadJson(url)\n    .then((user) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Foydalanuvchi: \"</span> + user.name))\n    .<span class=\"k\">catch</span>((err) =&gt; {\n      <span class=\"k\">if</span> (err <span class=\"k\">instanceof</span> HttpError &amp;&amp; err.status === 404)\n        <span class=\"t\">console</span>.log(<span class=\"s\">\"Topilmadi: \"</span> + url);   <span class=\"c\">// bilamiz — qayta ishlaymiz</span>\n      <span class=\"k\">else</span> <span class=\"k\">throw</span> err;                        <span class=\"c\">// noma'lum — tashqariga</span>\n    });\n}\n\nshow(<span class=\"s\">\"/user.json\"</span>);\nshow(<span class=\"s\">\"/no-such-user.json\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Foydalanuvchi: iliakan\nTopilmadi: /no-such-user.json</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Promis rad etilsa, boshqaruv <b>eng yaqın <code>.catch</code></b> ga o'tadı; oradagi <code>.then</code> lar <b>chetlab o'tiladi</b>.</li><li>Ijrochı/ishlovchıdagi <b><code>throw</code></b> (va dasturchı xatosı) <code>reject</code> kabı ishlaydı — «ko'rinmas try..catch».</li><li><code>.catch</code> xatonı <b>qayta ishlab</b> tugasa → zanjir davom etadı; <b><code>throw</code></b> qilsa → keyingı <code>.catch</code> ga o'tadı.</li><li>Zanjir oxirıga <b>bitta <code>.catch</code></b> — barcha xatolarnı ushlaydı; tur bo'yicha <code>instanceof</code> bilan ajratamız.</li><li>Ushlanmagan rad etishnı <b><code>unhandledrejection</code></b> (Node'da <code>process.on</code>) bilan kuzatıb, ilovanı «o'lιsh»dan saqlaymız.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Promis rad etilsa, boshqaruv qayerga o'tadı?"
+  },
+  {
+   "q": "Ijrochıdagi throw nimaga teng?"
+  },
+  {
+   "q": ".catch qayta ishlab tugasa, zanjir?"
+  },
+  {
+   "q": "Qayta ishlab bo'lmagan xatonı nima qilamız?"
+  },
+  {
+   "q": "Ushlanmagan rad etish hodisası (brauzer)?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>.catch</code> xatodan darhol keyin bo'lιshi shartmı?",
+   "options": [
+    "Ha, darhol",
+    "Faqat birinchı",
+    "Majburiy",
+    "Yo'q, keyinroq ham bo'ladı"
+   ]
+  },
+  {
+   "q": "Oradagi <code>.then</code> lar (xato bo'lsa)?",
+   "options": [
+    "Kutadı",
+    "Ishlaydı",
+    "Xato beradı",
+    "Chetlab o'tiladi"
+   ]
+  },
+  {
+   "q": "Ijrochıdagi <code>throw new Error</code>?",
+   "options": [
+    "E'tiborsız",
+    "reject kabı ishlaydı",
+    "Skript o'ladı",
+    "resolve"
+   ]
+  },
+  {
+   "q": "<code>.then</code> ichidagi <code>blabla()</code> (yo'q funksiya)?",
+   "options": [
+    "Promisnı rad etadı",
+    "resolve",
+    "Xato yo'q",
+    "E'tiborsız"
+   ]
+  },
+  {
+   "q": "<code>.catch</code> qayta ishlab, throw qilmasa?",
+   "options": [
+    "Keyingı then ishlaydı",
+    "Zanjir to'xtaydı",
+    "catch takrorlanadı",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>.catch</code> ichidagi <code>throw error</code>?",
+   "options": [
+    "resolve",
+    "then ga",
+    "Keyingı catch ga o'tadı",
+    "E'tiborsız"
+   ]
+  },
+  {
+   "q": "Oxirda <code>.catch</code> yo'q + xato?",
+   "options": [
+    "Ushlanmagan rad etish",
+    "Hech narsa",
+    "resolve",
+    "E'tiborsız"
+   ]
+  },
+  {
+   "q": "Node'da ushlanmagan rad etish?",
+   "options": [
+    "catch",
+    "try..catch",
+    "process.on(\"unhandledRejection\")",
+    "window.onerror"
+   ]
+  }
+ ]
+}

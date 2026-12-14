@@ -1222,20 +1222,19 @@
   },
   {
    "id": 76,
-   "title": "Promislar: xatolarni qayta ishlash",
-   "emoji": "📘",
-   "description": "Promislar zanjiri xatolarni ushlash uchun juda qulay: promis rad etilsa, boshqaruv eng yaqin xato ishlovchisiga o‘tadi. Promis atrofidagi «ko‘rinmas try..catch»,…",
    "group": "Chuqur",
+   "title": "Promislar: xatolarni qayta ishlash",
+   "emoji": "🧯",
+   "description": "Promis rad etilsa, boshqaruv eng yaqin xato ishlovchisiga o'tadi. Promis atrofidagi «ko'rinmas try..catch», ishlovchilardagi xatolar, xatoni qayta tashlash (catch→catch) va ushlanmagan xatolar (unhandledRejection).",
    "lessons": [
     {
      "id": "76.1",
      "title": "Promislar: xatolarni qayta ishlash",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 9
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>reject</code> qiladıgan promis yozıb, 2 <code>.then</code> dan keyin <code>.catch</code> bilan ushlang.</p><p>2) <code>.catch</code> ichidagi xatonı <code>throw</code> qilıb, keyingı <code>.catch</code> ga uzating.</p><p>3) <code>process.on(\"unhandledRejection\", ...)</code> qo'shιb, <code>.catch</code>sız promisnı kuzating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 77,
@@ -5055,6 +5054,53 @@
      "O'ngga",
      "Chapga",
      "Pastga (tekis)"
+    ]
+   }
+  ],
+  "76": [
+   {
+    "q": "Zanjir oxirıdagi bitta <code>.catch</code> nimani ushlaydı?",
+    "options": [
+     "Faqat reject",
+     "Hech narsanı",
+     "Barcha xatolarnı",
+     "Faqat oxirgisını"
+    ]
+   },
+   {
+    "q": "<code>.then(f, g)</code> dagi <code>g</code>?",
+    "options": [
+     "Yo'q",
+     "Muvaffaqiyat",
+     "Xato ishlovchisı",
+     "finally"
+    ]
+   },
+   {
+    "q": "Xatodan tiklanιsh yo'lı bo'lmasa?",
+    "options": [
+     "throw doim",
+     "<code>.catch</code> dan foydalanmasa ham bo'ladı",
+     "Majburiy catch",
+     "Skript o'ladı"
+    ]
+   },
+   {
+    "q": "<code>instanceof HttpError</code> nega?",
+    "options": [
+     "Majburiy",
+     "Xato kam",
+     "Faqat bilgan xatonı ishlash uchun",
+     "Tezlik"
+    ]
+   },
+   {
+    "q": "<code>unhandledrejection</code> qayerda?",
+    "options": [
+     "Hech qayerda",
+     "Brauzerda (HTML standartı)",
+     "Node faqat",
+     "Hamma joyda"
     ]
    }
   ],
