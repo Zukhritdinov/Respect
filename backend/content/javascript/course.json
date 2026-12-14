@@ -1174,37 +1174,35 @@
   },
   {
    "id": 73,
-   "title": "Kirish: kolbeklar",
-   "emoji": "📘",
-   "description": "JavaScript dagi ko‘p amallar asinxron: ular hozir emas, keyinroq tugaydi. Natijani bilish uchun funksiyaga kolbek (callback) — ish tugaganda chaqiriladigan funksiya…",
    "group": "Chuqur",
+   "title": "Kirish: kolbeklar",
+   "emoji": "⏳",
+   "description": "JavaScript dagi ko'p amallar asinxron — hozir emas, keyinroq tugaydi. Kolbek (callback) — ish tugaganda chaqiriladigan funksiya. «Xato birinchi» qoidasi va «kolbeklar do'zaxi» (pyramid of doom) bilan tanishamiz.",
    "lessons": [
     {
      "id": "73.1",
      "title": "Kirish: kolbeklar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>setTimeout</code> bilan soxta <code>loadScript(src, cb)</code> yozıb, 2 skriptnı ketma-ket yuklang.</p><p>2) «Xato birinchi» qoidasını qo'llab, xatonı va natijanı bitta funksiyada ushlang.</p><p>3) 3 ta ichma-ich kolbek yozιb, «piramida» qanday ko'rinishını his qiling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 74,
-   "title": "Promis (Promise)",
-   "emoji": "📘",
-   "description": "Promis — «yaratuvchi» kod (vaqt talab qiladigan ish) va «iste’molchi» kodni (natijani kutayotgan funksiyalarni) bog‘laydigan maxsus obyekt. Ijrochi (executor),…",
    "group": "Chuqur",
+   "title": "Promis (Promise)",
+   "emoji": "🎤",
+   "description": "Promis — «yaratuvchi» kod (uzoq ish) va «iste'molchi» kodni (natijani kutayotgan funksiyalarni) bog'laydigan obyekt. Ijrochi (executor), resolve/reject, state/result holati va iste'molchilar .then, .catch, .finally.",
    "lessons": [
     {
      "id": "74.1",
      "title": "Promis (Promise)",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 10
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>setTimeout</code> bilan 100ms keyin <code>resolve(\"OK\")</code> qiladıgan promis yozıb, <code>.then</code> bilan chiqaring.</p><p>2) <code>reject(new Error(...))</code> qiladıgan promis yozıb, <code>.catch</code> bilan ushlang.</p><p>3) <code>.finally</code> qo'shιb, u natija/xatodan oldın ishlashını ko'ring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 75,
@@ -4917,6 +4915,100 @@
      "throw err",
      "alert",
      "cause"
+    ]
+   }
+  ],
+  "73": [
+   {
+    "q": "<code>setTimeout(fn, 100)</code> nima qiladı?",
+    "options": [
+     "Xato",
+     "fn ni 100ms keyin chaqiradı",
+     "Darhol",
+     "Hech qachon"
+    ]
+   },
+   {
+    "q": "Asinxron amal fonda ketganda asosiy kod?",
+    "options": [
+     "To'xtaydı",
+     "Davom etadı",
+     "Kutadı",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Kolbek anonim funksiya bo'lsa?",
+    "options": [
+     "Bo'ladı",
+     "Xato",
+     "Bo'lmaydı",
+     "Faqat nomli"
+    ]
+   },
+   {
+    "q": "Error-first kolbekda 2-argument?",
+    "options": [
+     "null doim",
+     "Natija",
+     "Xato",
+     "Yo'q"
+    ]
+   },
+   {
+    "q": "Kolbeklar piramidası nega yomon?",
+    "options": [
+     "Ishlamaydı",
+     "Sekin",
+     "Xato ko'p",
+     "O'qιsh/qo'llab-quvvatlash qiyin"
+    ]
+   }
+  ],
+  "74": [
+   {
+    "q": "<code>state</code> boshlang'ıch qiymatı?",
+    "options": [
+     "done",
+     "rejected",
+     "pending",
+     "fulfilled"
+    ]
+   },
+   {
+    "q": "<code>resolve</code> dan keyin <code>reject</code>?",
+    "options": [
+     "Xato",
+     "E'tiborsız qoldiriladı",
+     "Ikkala ishlaydı",
+     "Holatnı o'zgartiradı"
+    ]
+   },
+   {
+    "q": "<code>result</code> ga to'g'rıdan kirsa bo'ladımı?",
+    "options": [
+     "Faqat reject da",
+     "Ha",
+     "Faqat resolve da",
+     "Yo'q, .then orqalı"
+    ]
+   },
+   {
+    "q": "<code>.then</code> ga bitta funksiya?",
+    "options": [
+     "Xato",
+     "Faqat muvaffaqiyatnı oladı",
+     "Faqat xatonı",
+     "Ikkalasını"
+    ]
+   },
+   {
+    "q": "Promisli funksiya nimaga imkon beradı?",
+    "options": [
+     "Zanjir (.then.then)",
+     "Sinxronlık",
+     "Kolbek piramidası",
+     "Faqat bitta amal"
     ]
    }
   ],

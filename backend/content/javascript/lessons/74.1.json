@@ -1,1 +1,98 @@
-{"id":"74.1","topic":74,"title":"Promis (Promise)","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Promis nima?","options":["«Yaratuvchi» va «iste’molchi» kodni bog‘laydigan maxsus obyekt","Funksiya turi","Massiv metodi","Taymer"]},{"q":"Ijrochi (executor) qachon ishga tushadi?","options":["new Promise chaqirilganda darhol, avtomatik","Birinchi .then da","1 soniyadan keyin","Qo‘lda chaqirilganda"]},{"q":"resolve va reject ni kim yozadi?","options":["JavaScript ning o‘zi beradi","Dasturchi har safar yozadi","Brauzer kengaytmasi","Ular global funksiyalar"]},{"q":"Promisning boshlang‘ich holati?","options":["<code>&quot;pending&quot;</code>","<code>&quot;fulfilled&quot;</code>","<code>&quot;rejected&quot;</code>","<code>&quot;settled&quot;</code>"]},{"q":"resolve(value) dan keyin state?","options":["<code>&quot;fulfilled&quot;</code>","<code>&quot;resolved&quot;</code>","<code>&quot;done&quot;</code>","<code>&quot;pending&quot;</code>"]},{"q":"reject(error) dan keyin result nima?","options":["error obyekti","undefined","null","false"]},{"q":"Promis holati necha marta o‘zgarishi mumkin?","options":["Bir marta","Ikki marta","Istalgancha","Hech qachon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise((resolve, reject) =&gt; {\n  resolve(&quot;a&quot;);\n  resolve(&quot;b&quot;);\n}).then(alert);</code></pre>","options":["<code>a</code>","<code>b</code>","<code>a, b</code>","<code>Xato</code>"]},{"q":"reject ni nima bilan chaqirish tavsiya etiladi?","options":["Error obyekti bilan","Satr bilan","Raqam bilan","Argumentsiz"]},{"q":"state va result ga to‘g‘ridan-to‘g‘ri kira olamizmi?","options":["Yo‘q — ular ichki; .then/.catch/.finally ishlatiladi","Ha, promise.state","Faqat strict rejimda","Faqat Node.js da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise((resolve, reject) =&gt; {\n  reject(new Error(&quot;x&quot;));\n}).then(r =&gt; alert(&quot;ok&quot;), e =&gt; alert(e.message));</code></pre>","options":["<code>x</code>","<code>ok</code>","<code>Error</code>","<code>Hech narsa</code>"]},{"q":".catch(f) nimaga teng?","options":["<code>.then(null, f)</code>","<code>.then(f)</code>","<code>.then(f, f)</code>","<code>.finally(f)</code>"]},{"q":"«Tugagan» (settled) promis — bu?","options":["fulfilled yoki rejected bo‘lgan promis","Faqat fulfilled","Faqat rejected","pending"]},{"q":".finally ishlovchisi argument oladimi?","options":["Yo‘q","Ha, natijani","Ha, xatoni","Ikkalasini"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve(&quot;v&quot;)\n  .finally(() =&gt; alert(&quot;f&quot;))\n  .then(alert);</code></pre>","options":["<code>f, keyin v</code>","<code>v, keyin f</code>","<code>faqat f</code>","<code>faqat v</code>"]},{"q":"finally qaytargan qiymat bilan nima bo‘ladi?","options":["E’tiborsiz qoldiriladi","Keyingi then ga o‘tadi","Xato beradi","result ni almashtiradi"]},{"q":"finally ichida xato tashlansa?","options":["Bu xato keyingi xato ishlovchisiga o‘tadi","E’tiborsiz qoldiriladi","Dastur to‘xtaydi","Asl natija saqlanadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.reject(new Error(&quot;e1&quot;))\n  .finally(() =&gt; { throw new Error(&quot;e2&quot;); })\n  .catch(e =&gt; alert(e.message));</code></pre>","options":["<code>e2</code>","<code>e1</code>","<code>e1, e2</code>","<code>Hech narsa</code>"]},{"q":"Tugagan promisga .then qo‘shilsa?","options":["Ishlovchi darhol (navbat bilan) chaqiriladi","Hech qachon chaqirilmaydi","Xato","Promis qayta ishlaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = new Promise(r =&gt; { alert(1); r(); });\nalert(2);</code></pre>","options":["<code>1, 2</code>","<code>2, 1</code>","<code>faqat 2</code>","<code>faqat 1</code>"]},{"q":"Bitta promisga nechta .then qo‘shish mumkin?","options":["Istalgancha","Faqat bitta","Ikkita","Uchta"]},{"q":"Kolbeklarga nisbatan promislarning afzalligi?","options":["Tabiiy tartib: avval amal, keyin .then; ko‘p obunachi","Tezroq ishlaydi","Kamroq xotira","Sinxron bo‘ladi"]},{"q":"Promisli loadScript nima qaytaradi?","options":["Promis","script elementini","undefined","kolbekni"]},{"q":"loadScript da script.onerror nima qiladi?","options":["<code>reject(new Error(...))</code>","<code>resolve(null)</code>","<code>throw</code>","<code>callback(err)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = new Promise(r =&gt; setTimeout(() =&gt; r(5), 100));\np.then(v =&gt; alert(v * 2));\np.then(v =&gt; alert(v + 1));</code></pre>","options":["<code>10, 6</code>","<code>10, 11</code>","<code>5, 5</code>","<code>6, 10</code>"]},{"q":"Ijrochi ichida throw?","options":["Promis rad etiladi (reject kabi)","Sahifa yiqiladi","E’tiborsiz","Promis fulfilled bo‘ladi"]},{"q":"resolve ga ikkita argument berilsa?","options":["Faqat birinchisi olinadi","Ikkalasi massiv bo‘ladi","Xato","Oxirgisi olinadi"]},{"q":"delay(ms) ning to‘g‘ri amalga oshirilishi?","options":["<code>return new Promise(r =&gt; setTimeout(r, ms))</code>","<code>return setTimeout(ms)</code>","<code>new Promise(setTimeout(ms))</code>","<code>return Promise(ms)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise((res, rej) =&gt; rej(new Error(&quot;x&quot;)))\n  .then(v =&gt; alert(&quot;then&quot;))\n  .catch(e =&gt; alert(&quot;catch&quot;));</code></pre>","options":["<code>catch</code>","<code>then</code>","<code>then, catch</code>","<code>Hech narsa</code>"]},{"q":"Promis hech qachon resolve/reject chaqirmasa?","options":["Abadiy pending bo‘lib qoladi","Avtomatik fulfilled","1 daqiqadan keyin rejected","Xato tashlaydi"]}]}
+{
+ "id": "74.1",
+ "topic": 74,
+ "title": "Promis (Promise)",
+ "html": "<h2>Ijrochi (executor), resolve / reject</h2>\n<p><b><code>new Promise(executor)</code></b> — argumentı <b>ijrochi</b> funksiya, u promis yaratilgan zahotı <b>avtomatik</b> ishga tushadı. Ijrochı uzoq ishnı bajaradı va yakunda <b><code>resolve(value)</code></b> (muvaffaqiyat) yoki <b><code>reject(error)</code></b> (xato) nı chaqiradı. <code>resolve</code>/<code>reject</code> — JS o'zı beradıgan kolbeklar.</p>\n<pre><span class=\"k\">let</span> promise = <span class=\"k\">new</span> <span class=\"t\">Promise</span>(<span class=\"k\">function</span> (resolve, reject) {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"ijrochi darhol ishga tushdi\"</span>);\n  <span class=\"c\">// uzoq ish taqlidi: 100ms keyin muvaffaqiyat</span>\n  <span class=\"t\">setTimeout</span>(() =&gt; resolve(<span class=\"s\">\"done\"</span>), 100);\n});\n\n<span class=\"t\">console</span>.log(<span class=\"s\">\"new Promise dan keyingi kod\"</span>);\n\n<span class=\"c\">// natijaga obuna bo'lamiz (then haqida pastda)</span>\npromise.then((result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"natija: \"</span> + result));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ijrochi darhol ishga tushdi\nnew Promise dan keyingi kod\nnatija: done</pre></details>\n<p>Ichki holat: <b><code>state</code></b> — avval <code>\"pending\"</code>, keyin <code>\"fulfilled\"</code> (resolve) yoki <code>\"rejected\"</code> (reject); <b><code>result</code></b> — avval <code>undefined</code>, keyin <code>value</code> yoki <code>error</code>. Bu xususiyatlarga to'g'ridan-to'g'rı kirib bo'lmaydi — natijanı <b><code>.then/.catch/.finally</code></b> orqalı olamız.</p>\n<h2>Faqat bitta natija</h2>\n<p>Ijrochı <b>faqat bittanı</b> chaqiradı: <code>resolve</code> <b>yoki</b> <code>reject</code>. Promis holatı faqat <b>bir marta</b> o'zgaradı — keyingı barcha <code>resolve</code>/<code>reject</code> chaqiruvları <b>e'tiborsız</b> qoldiriladi. <code>reject</code> ni odatda <b><code>Error</code></b> obyektı bilan chaqiramız.</p>\n<pre><span class=\"k\">let</span> promise = <span class=\"k\">new</span> <span class=\"t\">Promise</span>(<span class=\"k\">function</span> (resolve, reject) {\n  resolve(<span class=\"s\">\"done\"</span>);\n  reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"...\"</span>));     <span class=\"c\">// e'tiborsiz qoldiriladi</span>\n  resolve(<span class=\"s\">\"boshqa\"</span>);            <span class=\"c\">// bu ham e'tiborsiz</span>\n});\n\npromise.then(\n  (result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"natija: \"</span> + result),   <span class=\"c\">// done</span>\n  (error) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"xato: \"</span> + error)         <span class=\"c\">// hech qachon</span>\n);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">natija: done</pre></details>\n<h2>Iste'molchilar: then va catch</h2>\n<p><b><code>.then(onOk, onErr)</code></b>: 1-funksiya natijanı (fulfilled), 2-funksiya xatonı (rejected) oladı. Faqat xato kerak bo'lsa — <b><code>.catch(onErr)</code></b>, bu <code>.then(null, onErr)</code> ning qisqa shaklı.</p>\n<pre><span class=\"k\">let</span> ok = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(<span class=\"s\">\"tayyor\"</span>), 100));\nok.then(\n  (result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"OK: \"</span> + result),\n  (error) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + error.message)\n);\n\n<span class=\"k\">let</span> bad = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt;\n  <span class=\"t\">setTimeout</span>(() =&gt; reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Voy!\"</span>)), 200)\n);\nbad.<span class=\"k\">catch</span>((error) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + error.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK: tayyor\nXato: Voy!</pre></details>\n<h2>Tozalash: finally</h2>\n<p><b><code>.finally(f)</code></b> promis <b>qanday tugashidan qat'ı nazar</b> (muvaffaqiyat yoki xato) bajariladi — tozalash/yakunlash uchun (indikatornı o'chirιsh va h.k.). Farqı: <code>f</code> <b>argumentsız</b> chaqiladı va natija/xatonı <b>keyingı</b> ishlovchiga <b>o'tkazib</b> yuboradı.</p>\n<pre><span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(<span class=\"s\">\"value\"</span>), 100))\n  .<span class=\"k\">finally</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"tozalash (finally) — birinchi ishladi\"</span>))\n  .then((result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"natija: \"</span> + result));   <span class=\"c\">// value o'tib keldi</span>\n\n<span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n  <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"xato\"</span>);       <span class=\"c\">// ijrochidagi throw = reject</span>\n})\n  .<span class=\"k\">finally</span>(() =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"finally baribir ishladi\"</span>))\n  .<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"catch: \"</span> + e.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">finally baribir ishladi\ncatch: xato\ntozalash (finally) — birinchi ishladi\nnatija: value</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Natija tartibıga e'tibor bering: <b>throw bo'lgan</b> promis darhol (0ms) tugab <code>finally</code>+<code>catch</code> ni ishga tushirdı, <code>resolve(\"value\")</code> esa 100ms keyin — shuning uchun «xato» juftlıgı <b>oldin</b> chiqdı. <code>finally</code> natijanı o'zgartirmaydi, faqat o'tkazadı.</div>\n<h2>Tugagan promisda ishlovchı darhol ishlaydı</h2>\n<p>Agar promis allaqachon <b>tugagan</b> bo'lsa, unga keyin qo'shilgan <code>.then</code> ham baribir <b>ishlaydı</b> — natija saqlanıb qoladı. Ya'nı obunaga kech qolιsh muammo emas.</p>\n<pre><span class=\"k\">let</span> promise = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; resolve(<span class=\"s\">\"tayyor!\"</span>));\n\npromise.then((r) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"1-obunachi: \"</span> + r));\n\n<span class=\"c\">// 100ms keyin — promis allaqachon tugagan, lekin baribir olamiz</span>\n<span class=\"t\">setTimeout</span>(() =&gt; {\n  promise.then((r) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"kech obunachi ham oldi: \"</span> + r));\n}, 100);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-obunachi: tayyor!\nkech obunachi ham oldi: tayyor!</pre></details>\n<h2>Misol: promisli loadScript</h2>\n<p>Kolbeklı <code>loadScript</code> nı <b>promis</b> qaytaradıgan qilıb yozamız: muvaffaqiyatda <code>resolve</code>, xatoda <code>reject</code>. Endı iste'molchı <code>.then/.catch</code> bilan ishlaydı — kolbeklar piramidası o'rniga <b>zanjir</b> quramız.</p>\n<pre><span class=\"k\">function</span> loadScript(src) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n    <span class=\"t\">setTimeout</span>(() =&gt; {\n      <span class=\"k\">if</span> (src.includes(<span class=\"s\">\"yoq\"</span>)) reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(src + <span class=\"s\">\" yuklanmadi\"</span>));\n      <span class=\"k\">else</span> resolve(src);\n    }, 100);\n  });\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>)\n  .then((src) =&gt; <span class=\"t\">console</span>.log(src + <span class=\"s\">\" yuklandi\"</span>))\n  .<span class=\"k\">catch</span>((err) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + err.message));\n\nloadScript(<span class=\"s\">\"yoq.js\"</span>)\n  .then((src) =&gt; <span class=\"t\">console</span>.log(src + <span class=\"s\">\" yuklandi\"</span>))\n  .<span class=\"k\">catch</span>((err) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + err.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1.js yuklandi\nXato: yoq.js yuklanmadi</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>new Promise(executor)</code></b> — ijrochı darhol ishga tushadı, yakunda <b><code>resolve(value)</code></b> yoki <b><code>reject(error)</code></b> nı chaqiradı.</li><li>Holat: <code>state</code> (<code>pending</code>→<code>fulfilled</code>/<code>rejected</code>), <code>result</code>; faqat <b>bir marta</b> o'zgaradı, qolgan chaqiruvlar e'tiborsız.</li><li>Natijanı <b><code>.then(onOk, onErr)</code></b> yoki xatonı <b><code>.catch(onErr)</code></b> bilan olamız (<code>.catch</code> = <code>.then(null, f)</code>).</li><li><b><code>.finally(f)</code></b> natijadan qat'ı nazar ishlaydı, argumentsız va natijanı <b>o'tkazadı</b> — tozalash uchun.</li><li>Tugagan promisga kech obuna bo'lsa ham natija keladı; promisli funksiyalار <b>zanjir</b> qurishga imkon beradı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "<code>new Promise</code> ga beriladıgan funksiya nomı?"
+  },
+  {
+   "q": "Muvaffaqiyat kolbekı?"
+  },
+  {
+   "q": "Xato kolbekı?"
+  },
+  {
+   "q": "Faqat xatonı qayta ishlaydıgan metod?"
+  },
+  {
+   "q": "Doim ishlaydıgan (tozalash) metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ijrochı qachon ishga tushadı?",
+   "options": [
+    "then da",
+    "resolve da",
+    "Hech qachon",
+    "new Promise zahotı"
+   ]
+  },
+  {
+   "q": "Promis holatı necha marta o'zgaradı?",
+   "options": [
+    "Bir marta",
+    "Cheksız",
+    "Ikkı",
+    "Nol"
+   ]
+  },
+  {
+   "q": "<code>reject</code> nima bilan chaqiladı (tavsiya)?",
+   "options": [
+    "Satr",
+    "Error obyektı",
+    "Son",
+    "null"
+   ]
+  },
+  {
+   "q": "<code>.catch(f)</code> nimaga teng?",
+   "options": [
+    ".then(f)",
+    ".finally(f)",
+    ".then(null, f)",
+    ".then(f, f)"
+   ]
+  },
+  {
+   "q": "<code>.finally(f)</code> argument oladımı?",
+   "options": [
+    "Xatonı",
+    "Ikkala",
+    "Natijanı",
+    "Yo'q (argumentsız)"
+   ]
+  },
+  {
+   "q": "<code>.finally</code> natijanı?",
+   "options": [
+    "Yutadı",
+    "Keyingiga o'tkazadı",
+    "O'zgartiradı",
+    "Xato qiladı"
+   ]
+  },
+  {
+   "q": "Tugagan promisga kech obuna?",
+   "options": [
+    "undefined",
+    "Xato",
+    "Hech narsa",
+    "Natijanı baribir oladı"
+   ]
+  },
+  {
+   "q": "Ijrochıdagi <code>throw</code> nima?",
+   "options": [
+    "resolve kabi",
+    "Xato",
+    "reject kabi",
+    "E'tiborsız"
+   ]
+  }
+ ]
+}

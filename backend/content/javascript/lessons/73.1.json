@@ -1,1 +1,98 @@
-{"id":"73.1","topic":73,"title":"Kirish: kolbeklar","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"«Asinxron» funksiya nima?","options":["Amalni boshlab, darhol qaytadi; amal keyinroq tugaydi","Tezroq ishlaydigan funksiya","Faqat serverda ishlaydigan funksiya","Hech qachon tugamaydigan funksiya"]},{"q":"loadScript(src) dan keyingi kod skript yuklanishini kutadimi?","options":["Yo‘q","Ha","Faqat birinchi qatori","Brauzerga bog‘liq"]},{"q":"Kolbek nima?","options":["Asinxron amal tugaganda chaqiriladigan, argument sifatida berilgan funksiya","Xato obyekti","Qaytariladigan qiymat","Global o‘zgaruvchi"]},{"q":"Skriptdagi funksiyani qayerda chaqirish kerak?","options":["Kolbek ichida","loadScript dan keyingi qatorda","loadScript dan oldin","Istalgan joyda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>setTimeout(() =&gt; alert('kolbek'), 0);\nalert('asosiy');</code></pre>","options":["<code>asosiy, keyin kolbek</code>","<code>kolbek, keyin asosiy</code>","<code>faqat asosiy</code>","<code>faqat kolbek</code>"]},{"q":"script.onload qachon ishlaydi?","options":["Skript yuklanib, bajarilgandan keyin","Skript yaratilganda","append dan oldin","Hech qachon"]},{"q":"Yuklash xatosida qaysi hodisa ishlaydi?","options":["<code>script.onerror</code>","<code>script.onload</code>","<code>script.onfail</code>","<code>window.onload</code>"]},{"q":"«Xato birinchi» kolbekda birinchi argument nima uchun?","options":["Xato uchun (xato bo‘lmasa — null)","Natija uchun","this uchun","Vaqt uchun"]},{"q":"Muvaffaqiyatda kolbek qanday chaqiriladi?","options":["<code>callback(null, result)</code>","<code>callback(result)</code>","<code>callback(result, null)</code>","<code>callback()</code>"]},{"q":"Xatoda kolbek qanday chaqiriladi?","options":["<code>callback(err)</code>","<code>callback(null, err)</code>","<code>throw err</code>","<code>callback(false)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function load(ok, cb) {\n  setTimeout(() =&gt; ok ? cb(null, 'data') : cb(new Error('voy')), 10);\n}\nload(false, (err, res) =&gt; alert(err ? err.message : res));</code></pre>","options":["<code>voy</code>","<code>data</code>","<code>null</code>","<code>undefined</code>"]},{"q":"«Kolbeklar do‘zaxi» nima?","options":["Ketma-ket asinxron amallarning ichma-ich kolbeklari o‘ngga o‘sadigan «piramida»","Kolbeksiz kod","Xato tashlaydigan kolbek","Cheksiz tsikl"]},{"q":"Piramidaning asosiy muammosi?","options":["Kodni o‘qish va qo‘llab-quvvatlash qiyinlashadi","Kod ishlamaydi","Tezlik pasayadi","Xotira tugaydi"]},{"q":"Har amalni step1, step2… funksiyalariga ajratishning kamchiligi?","options":["Kod bo‘laklanadi, o‘qish qiyin; bir martalik nomlar nomlar fazosini ifloslantiradi","Ishlamaydi","Sekinroq","Xatolarni ushlab bo‘lmaydi"]},{"q":"Bobga ko‘ra eng yaxshi yechimlardan biri?","options":["Promislar","Global o‘zgaruvchilar","Sinxron yuklash","setInterval"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 1;\nsetTimeout(() =&gt; alert(x), 100);\nx = 2;</code></pre>","options":["<code>2</code>","<code>1</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Ikkinchi skriptni birinchisidan KEYIN yuklash uchun?","options":["Ikkinchi loadScript ni birinchisining kolbeki ichida chaqirish","Ikkalasini ketma-ket qatorlarda chaqirish","await ishlatish","Hech qanday usul yo‘q"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(cb) { setTimeout(() =&gt; cb('A'), 200); }\nfunction g(cb) { setTimeout(() =&gt; cb('B'), 100); }\nf(alert);\ng(alert);</code></pre>","options":["<code>B, keyin A</code>","<code>A, keyin B</code>","<code>faqat A</code>","<code>faqat B</code>"]},{"q":"Asinxron funksiya natijasini return bilan olish mumkinmi?","options":["Yo‘q — natija keyin keladi, kolbek orqali olinadi","Ha, har doim","Faqat strict rejimda","Faqat brauzerda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function getData() {\n  let result;\n  setTimeout(() =&gt; result = 42, 0);\n  return result;\n}\nalert( getData() );</code></pre>","options":["<code>undefined</code>","<code>42</code>","<code>0</code>","<code>Xato</code>"]},{"q":"Kolbekni try ichida chaqirishning xavfi?","options":["Kolbekdagi xatoni catch ushlab, kolbek ikkinchi marta chaqirilishi mumkin","Hech qanday xavf yo‘q","Kolbek umuman chaqirilmaydi","Sintaksis xatosi"]},{"q":"try..catch setTimeout kolbekidagi xatoni ushlaydimi (try tashqarida bo‘lsa)?","options":["Yo‘q — kolbek keyin, try dan tashqarida ishlaydi","Ha","Faqat 0 ms bo‘lsa","Faqat strict rejimda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function run(cb) { cb(null, 'ok'); }\nrun((err, res) =&gt; alert(err === null &amp;&amp; res));</code></pre>","options":["<code>ok</code>","<code>true</code>","<code>false</code>","<code>null</code>"]},{"q":"Odatda kolbek sifatida qanday funksiya beriladi?","options":["Ko‘pincha anonim funksiya","Faqat nomlangan","Faqat strelkali","Faqat klass"]},{"q":"Asinxron amallarga misol?","options":["Skript yuklash, setTimeout, tarmoq so‘rovlari","Math.max","String.slice","Qo‘shish amali"]},{"q":"Kolbek nechta marta chaqirilishi kerak (odatda)?","options":["Roppa-rosa bir marta","Har doim ikki marta","Kamida ikki marta","Ahamiyati yo‘q"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let log = [];\nfunction task(name, ms, cb) { setTimeout(() =&gt; { log.push(name); cb(); }, ms); }\ntask('a', 30, () =&gt; task('b', 10, () =&gt; alert(log)));</code></pre>","options":["<code>a,b</code>","<code>b,a</code>","<code>a</code>","<code>b</code>"]},{"q":"loadScript ichidagi document.head.append(script) nima qiladi?","options":["Skriptni hujjatga qo‘shadi — brauzer uni yuklay boshlaydi","Skriptni darhol bajaradi va kutadi","Skriptni o‘chiradi","Hech narsa"]},{"q":"Bitta kolbek ham xato, ham natija uchun ishlatilishi qaysi uslub?","options":["«Xato birinchi» (error-first)","«Natija birinchi»","Sinxron uslub","Promis"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function ask(cb) { setTimeout(() =&gt; cb(new Error('yo‘q')), 0); }\ntry {\n  ask((err) =&gt; { if (err) throw err; });\n  alert('try tugadi');\n} catch (e) {\n  alert('ushlandi');\n}</code></pre>","options":["<code>try tugadi (keyin ushlanmagan xato)</code>","<code>ushlandi</code>","<code>try tugadi, keyin ushlandi</code>","<code>Hech narsa</code>"]}]}
+{
+ "id": "73.1",
+ "topic": 73,
+ "title": "Kirish: kolbeklar",
+ "html": "<h2>Asinxron amallar</h2>\n<p>Ko'p amallar (fayl/skript yuklash, tarmoq so'rovı, taymer) <b>asinxron</b>: funksiya ishni <b>boshlaydı</b> va darhol qaytadı, ish esa <b>keyinroq</b> tugaydı. Shuning uchun undan keyingı kod natijani <b>kutmaydi</b>. Misollarda <code>setTimeout</code> bilan «uzoq» amalnı taqlid qilamız.</p>\n<pre><span class=\"k\">function</span> loadScript(src, callback) {\n  <span class=\"c\">// \"yuklash\" uzoq davom etadi (bu yerda - 100ms taqlid)</span>\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(src), 100);\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>, (src) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"yuklandi: \"</span> + src));\n<span class=\"t\">console</span>.log(<span class=\"s\">\"asosiy kod — yuklanishni kutmaydi\"</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">asosiy kod — yuklanishni kutmaydi\nyuklandi: 1.js</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Diqqat: «asosiy kod» <b>birinchı</b> chiqdı, kolbek esa keyin — garchı kodda yuqorıda yozilgan bo'lsa ham. Asinxron amal fonda ketadı, qolgan kod to'xtamaydi.</div>\n<h2>Kolbek — ish tugaganda chaqiladı</h2>\n<p><b>Kolbek (callback)</b> — funksiyaga argument sifatida beriladıgan boshqa funksiya; u amal <b>tugaganda</b> chaqiladı. Natijadan foydalanadıgan kod shu kolbek <b>ichida</b> bo'lishi kerak — faqat o'sha paytda natija tayyor.</p>\n<pre><span class=\"k\">function</span> loadScript(src, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(src), 100);\n}\n\nloadScript(<span class=\"s\">\"modul.js\"</span>, <span class=\"k\">function</span> (src) {\n  <span class=\"c\">// bu faqat \"yuklangandan\" keyin ishlaydi</span>\n  <span class=\"t\">console</span>.log(src + <span class=\"s\">\" tayyor, ishlatsa bo'ladi\"</span>);\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">modul.js tayyor, ishlatsa bo'ladi</pre></details>\n<h2>Kolbek ichida kolbek — ketma-ket</h2>\n<p>Ikkı amalnı <b>birin-ketin</b> bajarιsh kerak bo'lsa (avval biri, keyin ikkinchisı), ikkinchı chaqiruvnı birinchisıning kolbekı <b>ichiga</b> qo'yamız.</p>\n<pre><span class=\"k\">function</span> loadScript(src, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(src), 100);\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>, <span class=\"k\">function</span> () {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"1.js yuklandi\"</span>);\n  loadScript(<span class=\"s\">\"2.js\"</span>, <span class=\"k\">function</span> () {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"2.js yuklandi\"</span>);\n  });\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1.js yuklandi\n2.js yuklandi</pre></details>\n<h2>Xatolarni ushlash: «xato birinchi» kolbek</h2>\n<p>Keng tarqalgan qoida — <b>«error-first callback»</b>: kolbekning <b>1-argumentı</b> — xato uchun. Xato bo'lsa <code>callback(err)</code>, muvaffaqiyatda <code>callback(null, natija)</code>. Bitta funksiya har ikkı holnı ham qayta ishlaydı.</p>\n<pre><span class=\"k\">function</span> loadScript(src, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; {\n    <span class=\"k\">if</span> (src.includes(<span class=\"s\">\"yoq\"</span>)) callback(<span class=\"k\">new</span> <span class=\"t\">Error</span>(src + <span class=\"s\">\" topilmadi\"</span>));\n    <span class=\"k\">else</span> callback(<span class=\"k\">null</span>, src);\n  }, 100);\n}\n\n<span class=\"k\">function</span> handle(err, src) {\n  <span class=\"k\">if</span> (err) <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + err.message);\n  <span class=\"k\">else</span> <span class=\"t\">console</span>.log(<span class=\"s\">\"OK: \"</span> + src);\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>, handle);\nloadScript(<span class=\"s\">\"yoq.js\"</span>, handle);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK: 1.js\nXato: yoq.js topilmadi</pre></details>\n<h2>Kolbeklar piramidası (do'zaxı)</h2>\n<p>Ketma-ket ko'p amal kerak bo'lsa, kolbeklar bir-birining ichiga joylashadı va kod <b>o'ngga</b> o'sab boradı — o'qιsh va qo'llab-quvvatlash qiyinlashadı. Buni <b>«kolbeklar do'zaxı»</b> yoki <b>«pyramid of doom»</b> deyishadı.</p>\n<pre><span class=\"k\">function</span> loadScript(src, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(<span class=\"k\">null</span>, src), 100);\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>, <span class=\"k\">function</span> (err, s) {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"1.js\"</span>);\n  loadScript(<span class=\"s\">\"2.js\"</span>, <span class=\"k\">function</span> (err, s) {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"2.js\"</span>);\n    loadScript(<span class=\"s\">\"3.js\"</span>, <span class=\"k\">function</span> (err, s) {\n      <span class=\"t\">console</span>.log(<span class=\"s\">\"3.js — hammasi tayyor\"</span>);   <span class=\"c\">// (*) chuqurlashib ketdi</span>\n    });\n  });\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1.js\n2.js\n3.js — hammasi tayyor</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Piramidadan qutulιsh uchun har amalnı alohida funksiyaga ajratιsh mumkin, lekin kod bo'lak-bo'lak bo'lib o'qιsh qiyinlashadı. <b>Eng yaxshı yechım — keyingı mavzudagi promislar.</b></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Asinxron</b> funksiya amalnı boshlab darhol qaytadı; undan keyingı kod natijanı <b>kutmaydi</b>.</li><li><b>Kolbek</b> — amal tugaganda chaqiladıgan funksiya; natijadan foydalanadıgan kod uning <b>ichida</b> bo'ladı.</li><li>Ketma-ket amallar uchun kolbeklar bir-biriga <b>ichma-ich</b> joylashadı.</li><li><b>«Xato birinchi»</b>: <code>callback(err)</code> — xato, <code>callback(null, natija)</code> — muvaffaqiyat.</li><li>Ko'p ichma-ich kolbek → <b>«kolbeklar piramidası»</b>; buni promislar yaxshiroq hal qiladı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Amalni boshlab kutmasdan qaytadıgan funksiyalar qanaqa?"
+  },
+  {
+   "q": "Ish tugaganda chaqiladıgan funksiya?"
+  },
+  {
+   "q": "«Xato birinchi»da err qaysı argument?"
+  },
+  {
+   "q": "Ichma-ich kolbeklar muammosı nomı?"
+  },
+  {
+   "q": "Piramidanı yaxshiroq hal qiladıgan narsa?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Asinxron amaldan keyingı kod?",
+   "options": [
+    "Kutadı",
+    "Ishlamaydı",
+    "Natijanı kutmaydı",
+    "Xato beradı"
+   ]
+  },
+  {
+   "q": "Kolbek qachon chaqiladı?",
+   "options": [
+    "Darhol",
+    "Avval",
+    "Amal tugaganda",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "Natijadan qayerda foydalanamız?",
+   "options": [
+    "Global",
+    "Avval",
+    "Kolbek ichida",
+    "Undan keyin"
+   ]
+  },
+  {
+   "q": "«Xato birinchi»da muvaffaqiyat?",
+   "options": [
+    "callback(null, natija)",
+    "callback(natija)",
+    "throw",
+    "callback(err)"
+   ]
+  },
+  {
+   "q": "Ketma-ket amallar kolbekları?",
+   "options": [
+    "Yo'qoladı",
+    "Bitta",
+    "Parallel",
+    "Ichma-ich joylashadı"
+   ]
+  },
+  {
+   "q": "«Pyramid of doom» nima?",
+   "options": [
+    "Tez kod",
+    "Xatosız kod",
+    "Promis",
+    "Ko'p ichma-ich kolbek"
+   ]
+  },
+  {
+   "q": "Eng yaxshı yechım?",
+   "options": [
+    "Ko'proq kolbek",
+    "Promislar",
+    "Global o'zgaruvchı",
+    "setTimeout"
+   ]
+  },
+  {
+   "q": "<code>callback(new Error(...))</code> nima?",
+   "options": [
+    "Muvaffaqiyat",
+    "Hech narsa",
+    "Natija",
+    "Xatonı bildiradı"
+   ]
+  }
+ ]
+}
