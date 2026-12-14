@@ -1,1 +1,98 @@
-{"id":"85.1","topic":85,"title":"Dinamik importlar","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"Statik import yo‘li nima bo‘lishi kerak?","options":["Satr primitivi","Istalgan ifoda","Funksiya chaqiruvi","O‘zgaruvchi"]},{"q":"Statik importni shart ichida ishlatish mumkinmi?","options":["Yo‘q — faqat yuqori darajada","Ha","Faqat if da","Faqat try da"]},{"q":"Nega statik import shunchalik qat’iy?","options":["Tuzilmani tahlil qilish, yig‘ish va tree-shaking uchun","Tezlik uchun","Brauzer cheklovi","Tarixiy sabab"]},{"q":"import(module) nima qaytaradi?","options":["Modul obyekti bilan bajariladigan promis","Modul obyektini","undefined","Generator"]},{"q":"import() ni qayerda ishlatish mumkin?","options":["Kodning istalgan joyida (shart, funksiya, hodisa ishlovchisi…)","Faqat fayl boshida","Faqat modullarda","Faqat async funksiyalarda"]},{"q":"async funksiya ichida dinamik import?","options":["<code>let module = await import(path);</code>","<code>let module = import(path).value;</code>","<code>let module = require(path);</code>","<code>import module from path;</code>"]},{"q":"Dinamik importda standart eksportga qanday kiriladi?","options":["<code>obj.default</code>","<code>obj.main</code>","<code>obj()</code>","<code>obj[0]</code>"]},{"q":"Bir qatorda standart eksportni olish?","options":["<code>let {default: say} = await import('./say.js');</code>","<code>let say = await import('./say.js').default;</code>","<code>let {say} = await import('./say.js');</code>","<code>import default say from …</code>"]},{"q":"Dinamik import uchun type=&quot;module&quot; shartmi?","options":["Yo‘q — oddiy skriptlarda ham ishlaydi","Ha","Faqat Firefox da","Faqat async bilan"]},{"q":"import() funksiyami?","options":["Yo‘q — maxsus sintaksis (super() kabi)","Ha, global funksiya","Ha, window metodi","Promise metodi"]},{"q":"let f = import; — nima bo‘ladi?","options":["SyntaxError","f funksiya bo‘ladi","undefined","TypeError"]},{"q":"import.call(null, './a.js')?","options":["Xato — call/apply yo‘q","Ishlaydi","undefined","Promis"]},{"q":"Mavjud bo‘lmagan modulni import() qilsa?","options":["Promis rad etiladi — catch bilan ushlanadi","SyntaxError sahifani yiqitadi","undefined","Bo‘sh obyekt"]},{"q":"import() bilan bir modulni ikki marta yuklasa?","options":["Bir marta bajariladi, bitta modul obyekti qaytadi","Ikki marta bajariladi","Xato","Ikkinchisi bo‘sh"]},{"q":"Dinamik importning amaliy foydasi?","options":["Modulni faqat kerak bo‘lganda yuklash (sahifa tezroq ochiladi)","Kod qisqaradi","Xavfsizlik","Strict rejim"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>import('./say.js').then(m =&gt; alert(typeof m.hi));\n// say.js: export function hi() {}</code></pre>","options":["<code>function</code>","<code>object</code>","<code>undefined</code>","<code>promise</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = import('./say.js');\nalert(p instanceof Promise);</code></pre>","options":["<code>true</code>","<code>false</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Dinamik yo‘l: import(`./lang/${lang}.js`) — mumkinmi?","options":["Ha — yo‘l ish vaqtida hisoblanadi","Yo‘q","Faqat satr literal","Faqat modullarda"]},{"q":"Modul obyektidagi eksportlar qanday ko‘rinadi?","options":["Xususiyatlar sifatida (nomli + default)","Massiv sifatida","Satr sifatida","Ko‘rinmaydi"]},{"q":"Tugma bosilganda modul yuklash uchun?","options":["Ishlovchi ichida await import(...) yoki import(...).then","Statik import tugma ichida","&lt;script src&gt; ni o‘zgartirish","eval"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>(async () =&gt; {\n  let {default: f} = await import('./m.js');\n  alert(f());\n})();\n// m.js: export default () =&gt; 7;</code></pre>","options":["<code>7</code>","<code>undefined</code>","<code>[object Module]</code>","<code>Xato</code>"]},{"q":"Modulda yuqori darajadagi await import(...)?","options":["Ishlaydi (ES2022)","SyntaxError","Faqat Node.js da","Faqat oddiy skriptda"]},{"q":"import() qachon yuklashni boshlaydi?","options":["Ifoda bajarilgan paytda","Sahifa yuklanganda","Hech qachon","Faylning boshida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let name = 'say';\nimport { hi } from './' + name + '.js';</code></pre>","options":["<code>SyntaxError</code>","<code>Ishlaydi</code>","<code>undefined</code>","<code>Promis</code>"]},{"q":"Yig‘uvchilar dinamik importni qanday ko‘radi?","options":["Odatda alohida «chunk» — kerak bo‘lganda yuklanadi","Hammasini birlashtiradi","E’tiborsiz qoldiradi","Xato beradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>import('./no.js')\n  .then(() =&gt; alert('ok'))\n  .catch(() =&gt; alert('xato'));</code></pre>","options":["<code>xato</code>","<code>ok</code>","<code>Hech narsa</code>","<code>SyntaxError</code>"]},{"q":"super() va import() qaysi jihatdan o‘xshash?","options":["Ikkalasi funksiya chaqiruviga o‘xshagan maxsus sintaksis","Ikkalasi klasslarda","Ikkalasi promis qaytaradi","O‘xshamaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>async function f() {\n  let m = await import('./say.js');\n  return Object.keys(m).includes('default');\n}\nf().then(alert);\n// say.js: export default 1; export let x = 2;</code></pre>","options":["<code>true</code>","<code>false</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Statik va dinamik importni birga ishlatish mumkinmi?","options":["Ha — bir xil modul bitta nusxada bo‘ladi","Yo‘q","Faqat turli fayllarda","Faqat Node.js da"]},{"q":"import() rad etilganda xato turi (tarmoq/topilmadi)?","options":["Odatda TypeError","SyntaxError doim","RangeError","Hech qanday"]}]}
+{
+ "id": "85.1",
+ "topic": 85,
+ "title": "Dinamik importlar",
+ "html": "<h2>Statik importlarning cheklovları</h2>\n<p>Oldingı <code>import/export</code> — <b>«statik»</b>: sintaksisı qat'iy. Yo'l <b>oddiy satr</b> bo'lιshi kerak (<code>getPath()</code> ishlamaydi), va <b>shart yoki blok</b> ichiga qo'yιb bo'lmaydi (<code>if (...) { import ... }</code> — xato). Bu qat'iylik yig'uvchilarga kod tuzilmasını tahlıl qilιsh va keraksız eksportnı o'chirιsh imkonını beradı.</p>\n<p>Modulnı <b>talab bo'yicha</b> yuklash uchun — <b><code>import(module)</code></b> ifodası. U modulnı yuklaydı va <b>promis</b> qaytaradı; natija — barcha eksportlı <b>modul obyektı</b>. Uni kodning istalgan joyıda ishlatιsh mumkın.</p>\n<p class=\"ex-title\">📄 say.mjs</p><pre class=\"out\">export function hi() { return \"Salom!\"; }\nexport function bye() { return \"Xayr!\"; }\nexport default function () { return \"Modul yuklandi (default eksport)!\"; }</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> modulePath = <span class=\"s\">\"./say.mjs\"</span>;   <span class=\"c\">// yo'l dinamik hisoblanishi mumkin</span>\n\n<span class=\"k\">let</span> obj = <span class=\"k\">await</span> <span class=\"k\">import</span>(modulePath);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"eksportlar: \"</span> + <span class=\"t\">Object</span>.keys(obj).sort().join(<span class=\"s\">\",\"</span>));\n<span class=\"t\">console</span>.log(obj.hi());\n\n<span class=\"k\">try</span> {\n  <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./yoq-modul.mjs\"</span>);\n} <span class=\"k\">catch</span> (err) {\n  <span class=\"t\">console</span>.log(<span class=\"s\">\"mavjud emas: \"</span> + err.code);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">eksportlar: bye,default,hi\nSalom!\nmavjud emas: ERR_MODULE_NOT_FOUND</pre></details>\n<h2>await import(...)</h2>\n<p><code>import()</code> promis qaytargani uchun <b><code>await</code></b> bilan ishlatamız (modulda yoki <code>async</code> funksiya ichida). Eksportlarnı <b>destrukturizatsiya</b> bilan ham olιsh mumkın.</p>\n<p class=\"ex-title\">📄 say.mjs</p><pre class=\"out\">export function hi() { return \"Salom!\"; }\nexport function bye() { return \"Xayr!\"; }\nexport default function () { return \"Modul yuklandi (default eksport)!\"; }</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> { hi, bye } = <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./say.mjs\"</span>);\n\n<span class=\"t\">console</span>.log(hi());   <span class=\"c\">// Salom!</span>\n<span class=\"t\">console</span>.log(bye());  <span class=\"c\">// Xayr!</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom!\nXayr!</pre></details>\n<h2>Standart eksport — default xususiyatı</h2>\n<p>Modulda <b>standart eksport</b> bo'lsa, unga <b><code>.default</code></b> xususiyatı orqalı kiramız (yoki <code>let { default: say } = await import(...)</code>).</p>\n<p class=\"ex-title\">📄 say-default.mjs</p><pre class=\"out\">export default function () { return \"Modul yuklandi (default)!\"; }</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> obj = <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./say-default.mjs\"</span>);\n<span class=\"k\">let</span> say = obj.<span class=\"k\">default</span>;\n<span class=\"c\">// yoki: let { default: say } = await import(\"./say-default.mjs\");</span>\n\n<span class=\"t\">console</span>.log(say());</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Modul yuklandi (default)!</pre></details>\n<h2>To'liq misol: talab bo'yicha yuklash</h2>\n<p>Modul faqat <b>kerak bo'lganda</b> (masalan, funksiya chaqilganda) yuklanadı — bu dastur boshlanιsh vaqtını tezlashtiradı («lazy loading»).</p>\n<p class=\"ex-title\">📄 say.mjs</p><pre class=\"out\">export function hi() { return \"Salom!\"; }\nexport function bye() { return \"Xayr!\"; }\nexport default function () { return \"Modul yuklandi (default eksport)!\"; }</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">async</span> <span class=\"k\">function</span> load() {\n  <span class=\"k\">let</span> say = <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./say.mjs\"</span>);   <span class=\"c\">// faqat shu yerda yuklanadi</span>\n  <span class=\"t\">console</span>.log(say.hi());\n  <span class=\"t\">console</span>.log(say.bye());\n  <span class=\"t\">console</span>.log(say.<span class=\"k\">default</span>());\n}\n\nload();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom!\nXayr!\nModul yuklandi (default eksport)!</pre></details>\n<h2>import() — funksiya emas</h2>\n<p>Eslatmalar: dinamik import <b>oddiy skriptlarda</b> ham ishlaydı (<code>type=\"module\"</code> shart emas). Va <code>import()</code> funksiya chaqiruviga o'xshasa ham, aslıda <b>maxsus sintaksis</b> (<code>super()</code> kabı) — uni o'zgaruvchiga <b>nusxalab bo'lmaydi</b>, <code>.call/.apply</code> bilan chaqirιb bo'lmaydi.</p>\n<pre><span class=\"c\">// import — funksiya emas, o'zgaruvchiga nusxalab bo'lmaydi</span>\n<span class=\"k\">try</span> {\n  <span class=\"k\">new</span> Function(<span class=\"s\">\"let f = import;\"</span>);\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// SyntaxError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">SyntaxError</pre></details>\n<h2>Modul bir marta yuklanadı</h2>\n<p><code>import()</code> nı bir xil modul uchun <b>bir necha marta</b> chaqirsak, modul faqat <b>birinchı marta</b> yuklanadı va bajariladı; keyingı chaqiruvlar <b>o'sha</b> modul obyektını darhol beradı — statık importdagı kabı.</p>\n<p class=\"ex-title\">📄 heavy.mjs</p><pre class=\"out\">await new Promise((r) =&gt; setTimeout(r, 200));   // \"og'ir\" yuklanish (ES2022 top-level await)\nconsole.log(\"heavy.mjs bajarildi\");\nexport let data = [1, 2, 3];</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> m1 = <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./heavy.mjs\"</span>);   <span class=\"c\">// birinchi: yuklanadi va bajariladi</span>\n<span class=\"k\">let</span> m2 = <span class=\"k\">await</span> <span class=\"k\">import</span>(<span class=\"s\">\"./heavy.mjs\"</span>);   <span class=\"c\">// ikkinchi: tayyor modul, qayta bajarilmaydi</span>\n\n<span class=\"t\">console</span>.log(m1 === m2);            <span class=\"c\">// true — bitta modul obyekti</span>\n<span class=\"t\">console</span>.log(m1.data.join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// 1,2,3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">heavy.mjs bajarildi\ntrue\n1,2,3</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Statık <code>import/export</code> <b>qat'iy</b>: yo'l — satr, shart/blok ichida <b>ishlamaydi</b>.</li><li><b><code>import(module)</code></b> — dinamık, talab bo'yicha; <b>promis</b> qaytaradı (modul obyektı bilan).</li><li><code>await import(...)</code> modulda yoki <code>async</code> funksiya ichida ishlaydı; destrukturizatsiya mumkın.</li><li>Standart eksportga <b><code>.default</code></b> orqalı kiramız; <code>import()</code> oddiy skriptda ham ishlaydı.</li><li><code>import()</code> — <b>maxsus sintaksis</b> (funksiya emas); modul <b>bir marta</b> yuklanadı, keyin keshdan.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Dinamık yuklash ifodasi?"
+  },
+  {
+   "q": "<code>import()</code> nima qaytaradı?"
+  },
+  {
+   "q": "Standart eksportga kirιsh xususiyatı?"
+  },
+  {
+   "q": "<code>await import</code> qayerda ishlaydı?"
+  },
+  {
+   "q": "Modul necha marta yuklanadı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Statık <code>import</code> yo'lı?",
+   "options": [
+    "Oddiy satr bo'lιshi kerak",
+    "Dinamık",
+    "Funksiya chaqiruvı",
+    "O'zgaruvchı"
+   ]
+  },
+  {
+   "q": "<code>if (...) { import ... }</code>?",
+   "options": [
+    "Dinamık",
+    "Xato (statık blokda bo'lmaydi)",
+    "Ishlaydı",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>import(path)</code> nima qaytaradı?",
+   "options": [
+    "Promis (modul obyektı)",
+    "undefined",
+    "Modul",
+    "Funksiya"
+   ]
+  },
+  {
+   "q": "Standart eksportnı olιsh?",
+   "options": [
+    "default()",
+    "obj",
+    "obj.default",
+    "obj.hi"
+   ]
+  },
+  {
+   "q": "Dinamık import oddiy skriptda?",
+   "options": [
+    "Ishlaydı",
+    "type=module kerak",
+    "Faqat modulda",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>import()</code> — funksiyami?",
+   "options": [
+    "Obyekt",
+    "Ha",
+    "Yo'q, maxsus sintaksis",
+    "Metod"
+   ]
+  },
+  {
+   "q": "Bir modulnı 2 marta <code>import()</code>?",
+   "options": [
+    "Ikkı marta",
+    "Bir marta yuklanadı, keyin kesh",
+    "Yangı obyekt",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Dinamık importnıng foydası?",
+   "options": [
+    "Strict",
+    "Talab bo'yicha (lazy) yuklash",
+    "Xato kam",
+    "Tezroq yoziladi"
+   ]
+  }
+ ]
+}
