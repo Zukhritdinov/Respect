@@ -1,1 +1,98 @@
-{"id":"90.1","topic":90,"title":"Bitli operatorlar","html":"","hasInit":false,"interactive":true,"sections":12,"exercises":[],"quiz":[{"q":"Bitli operatorlar sonlarni qanday ko‘rinishda ishlaydi?","options":["32 bitli ishorali butun son (qo‘shimcha kod)","64 bitli kasr son","8 bitli bayt","Satr"]},{"q":"Ishora biti qaysi?","options":["Eng chapdagi bit","Eng o‘ngdagi bit","O‘rtadagi bit","Ishora biti yo‘q"]},{"q":"-n ning ikkilik ko‘rinishi qanday olinadi?","options":["n ning bitlarini teskarisiga almashtirib, 1 qo‘shish","Birinchi bitni 1 qilish","Bitlarni teskarisiga almashtirish","1 ayirish"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 14 &amp; 9 );</code></pre>","options":["<code>8</code>","<code>15</code>","<code>7</code>","<code>23</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 14 | 9 );</code></pre>","options":["<code>15</code>","<code>8</code>","<code>7</code>","<code>23</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 14 ^ 9 );</code></pre>","options":["<code>7</code>","<code>8</code>","<code>15</code>","<code>5</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( ~9 );</code></pre>","options":["<code>-10</code>","<code>-9</code>","<code>10</code>","<code>8</code>"]},{"q":"~n formulasi?","options":["<code>-(n+1)</code>","<code>-n</code>","<code>n-1</code>","<code>-n+1</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 9 &lt;&lt; 2 );</code></pre>","options":["<code>36</code>","<code>18</code>","<code>2</code>","<code>11</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( -9 &gt;&gt; 2 );</code></pre>","options":["<code>-3</code>","<code>-2</code>","<code>1073741821</code>","<code>2</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( -9 &gt;&gt;&gt; 2 );</code></pre>","options":["<code>1073741821</code>","<code>-3</code>","<code>-2</code>","<code>2</code>"]},{"q":"&gt;&gt;&gt; natijasi qanday?","options":["Har doim manfiy emas","Har doim manfiy","Ishora saqlanadi","Kasr bo‘lishi mumkin"]},{"q":"a ^ b ^ b nimaga teng?","options":["<code>a</code>","<code>b</code>","<code>0</code>","<code>a ^ b</code>"]},{"q":"parseInt(&quot;11000&quot;, 2) natijasi?","options":["<code>24</code>","<code>11000</code>","<code>3</code>","<code>16</code>"]},{"q":"n.toString(2) nima qaytaradi?","options":["Ikkilik yozuv satri","Son","Massiv","Ikki xonali son"]},{"q":"Bitli operatorlar kasr qismni nima qiladi?","options":["Tashlab yuboradi","Yaxlitlaydi","Xato beradi","Saqlaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 12.9 ^ 0 );</code></pre>","options":["<code>12</code>","<code>13</code>","<code>12.9</code>","<code>0</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 1.1 + 1.2 ^ 0 );</code></pre>","options":["<code>2</code>","<code>2.3</code>","<code>1</code>","<code>3</code>"]},{"q":"a == b^0 qanday bajariladi?","options":["(a == b) ^ 0","a == (b ^ 0)","Xato","Tasodifiy"]},{"q":"Mehmon ruxsati 10100 o‘nlikda?","options":["<code>20</code>","<code>10100</code>","<code>12</code>","<code>24</code>"]},{"q":"Ruxsatlarni birlashtirish uchun qaysi operator?","options":["<code>|</code>","<code>&amp;</code>","<code>^</code>","<code>~</code>"]},{"q":"Ruxsat borligini tekshirish uchun?","options":["<code>&amp;</code>","<code>|</code>","<code>^</code>","<code>&lt;&lt;</code>"]},{"q":"Bit maskasi nima?","options":["Kerakli pozitsiyalardagi birlarni tekshirish/tanlash uchun bitlar kombinatsiyasi","CSS maska","Shifr kaliti","Massiv"]},{"q":"Maskalarning cheklovi?","options":["32 tadan ortiq bayroqni bitta songa qadoqlab bo‘lmaydi","Faqat 8 ta bayroq","Faqat musbat sonlar","Cheklov yo‘q"]},{"q":"if (~n) qachon bajarilmaydi?","options":["n == -1 bo‘lganda","n == 0 bo‘lganda","n musbat bo‘lganda","Hech qachon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( ~&quot;abc&quot;.indexOf(&quot;z&quot;) );</code></pre>","options":["<code>0</code>","<code>-1</code>","<code>1</code>","<code>-2</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 100 &gt;&gt; 3 );</code></pre>","options":["<code>12</code>","<code>12.5</code>","<code>800</code>","<code>13</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 10000000000 &lt;&lt; 1 );</code></pre>","options":["<code>-1474836480</code>","<code>20000000000</code>","<code>0</code>","<code>Infinity</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( (5 ^ 3) == (3 ^ 5) );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>6</code>","<code>Xato</code>"]},{"q":"Bayroqni olib tashlash ifodasi?","options":["<code>mask &amp; ~flag</code>","<code>mask | flag</code>","<code>mask ^ ~flag</code>","<code>mask &gt;&gt; flag</code>"]}]}
+{
+ "id": "90.1",
+ "topic": 90,
+ "title": "Bitli operatorlar",
+ "html": "<div class=\"idea\"><b>💡 Maslahat:</b> Bu <b>qo'shimcha</b> mavzu — unchalik muhim emas. Birinchı o'qishda o'tkazıb yuborıb, bitli operatorlar kerak bo'lganda qaytιshingiz mumkın.</div>\n<h2>32 bitli ishorali butun son</h2>\n<p>Bitli operatorlar operandlarnı <b>32 bitli</b> ketma-ketlık (nol va bir) sifatıda ko'radı. Manfiy sonlar <b>qo'shimcha kod</b> (two's complement) bilan: eng chapdagı bit <b>ishora bitı</b> (0 — musbat, 1 — manfiy). Yordamchılar: <b><code>parseInt(str, 2)</code></b> (ikkilik satr → son), <b><code>n.toString(2)</code></b> (son → ikkilik satr).</p>\n<pre><span class=\"k\">let</span> access = parseInt(<span class=\"s\">\"11000\"</span>, 2);   <span class=\"c\">// ikkilik satrdan son</span>\n<span class=\"t\">console</span>.log(access);                  <span class=\"c\">// 24</span>\n\n<span class=\"t\">console</span>.log(access.toString(2));      <span class=\"c\">// 11000 — sondan ikkilik satr</span>\n\n<span class=\"c\">// 32 bitli ko'rinish (manfiylar uchun ham): &gt;&gt;&gt; 0 va padStart</span>\n<span class=\"t\">console</span>.log((-314 &gt;&gt;&gt; 0).toString(2).padStart(32, <span class=\"s\">\"0\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">24\n11000\n11111111111111111111111011000110</pre></details>\n<h2>&amp;, |, ^ (VA, YOKI, istisno YOKI)</h2>\n<p><b><code>&amp;</code></b> (VA) — ikkala bit 1 bo'lganda 1. <b><code>|</code></b> (YOKI) — kamıda bittası 1. <b><code>^</code></b> (XOR, istisno YOKI) — <b>faqat bittası</b> 1 (ikkalası emas).</p>\n<pre><span class=\"t\">console</span>.log(14 &amp; 9);   <span class=\"c\">// 8  — ikkala bit ham 1 bo'lgan joylar</span>\n<span class=\"t\">console</span>.log(14 | 9);   <span class=\"c\">// 15 — kamida bittasi 1</span>\n<span class=\"t\">console</span>.log(14 ^ 9);   <span class=\"c\">// 7  — faqat bittasi 1</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">8\n15\n7</pre></details>\n<h2>XOR shifrlashda</h2>\n<p>XOR <b>to'liq qaytariluvchı</b>: <b><code>a ^ b ^ b == a</code></b>. Bir xil kalıt bilan ikkı marta XOR asl qiymatnı beradı — oddiy shifrlash.</p>\n<pre><span class=\"k\">let</span> key = 1220461917;\n<span class=\"k\">let</span> data = 9;\n\n<span class=\"k\">let</span> encrypted = data ^ key;\n<span class=\"t\">console</span>.log(encrypted);           <span class=\"c\">// 1220461908 — shifr</span>\n\n<span class=\"k\">let</span> decrypted = encrypted ^ key;\n<span class=\"t\">console</span>.log(decrypted);           <span class=\"c\">// 9 — asl (a ^ b ^ b == a)</span>\n\n<span class=\"c\">// satrni belgima-belgi shifrlash</span>\n<span class=\"k\">let</span> message = <span class=\"s\">\"Salom\"</span>;\n<span class=\"k\">let</span> secret = [...message].map((ch) =&gt; ch.charCodeAt(0) ^ 42);\n<span class=\"t\">console</span>.log(secret.join(<span class=\"s\">\",\"</span>));    <span class=\"c\">// shifrlangan kodlar</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>.fromCharCode(...secret.map((c) =&gt; c ^ 42)));  <span class=\"c\">// Salom</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1220461908\n9\n121,75,70,69,71\nSalom</pre></details>\n<h2>~ (bitli EMAS)</h2>\n<p><b><code>~a</code></b> har bir bitnı teskarisıga almashtiradı. Manfiy sonlarning ichkı ko'rinishı tufaylı <b><code>~n == -(n + 1)</code></b>.</p>\n<pre><span class=\"t\">console</span>.log(~9);    <span class=\"c\">// -10</span>\n<span class=\"t\">console</span>.log(~3);    <span class=\"c\">// -4</span>\n<span class=\"t\">console</span>.log(~-1);   <span class=\"c\">// 0  — ~n == -(n+1)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-10\n-4\n0</pre></details>\n<h2>&lt;&lt; (chapga surιsh)</h2>\n<p><b><code>a &lt;&lt; b</code></b> — <code>a</code> nı <code>b</code> bitga chapga suradı (o'ngdan nollar). Taxminan <b>2 ga <code>b</code> marta ko'paytirιsh</b> (32 bit chegarasıda).</p>\n<pre><span class=\"t\">console</span>.log(9 &lt;&lt; 2);   <span class=\"c\">// 36</span>\n<span class=\"t\">console</span>.log(3 &lt;&lt; 1);   <span class=\"c\">// 6  — 2 ga ko'paytirish</span>\n<span class=\"t\">console</span>.log(3 &lt;&lt; 2);   <span class=\"c\">// 12 — 2 ga ikki marta</span>\n<span class=\"t\">console</span>.log(3 &lt;&lt; 3);   <span class=\"c\">// 24 — 2 ga uch marta</span>\n\n<span class=\"t\">console</span>.log(10000000000 &lt;&lt; 1);   <span class=\"c\">// -1474836480 — 32 bitdan oshdi, yuqori bit tashlandi</span>\n<span class=\"t\">console</span>.log(10000000000 * 2);    <span class=\"c\">// 20000000000 — oddiy ko'paytirish</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">36\n6\n12\n24\n-1474836480\n20000000000</pre></details>\n<h2>&gt;&gt; va &gt;&gt;&gt; (o'ngga surιsh)</h2>\n<p><b><code>a &gt;&gt; b</code></b> — ishoranı <b>saqlab</b> o'ngga suradı (taxminan 2 ga bo'lιsh, butun qism). <b><code>a &gt;&gt;&gt; b</code></b> — chapdan <b>nollar</b> qo'shıb suradı; musbatlarda <code>&gt;&gt;</code> bilan bir xil, manfiylarda farqlı.</p>\n<pre><span class=\"t\">console</span>.log(9 &gt;&gt; 2);    <span class=\"c\">// 2</span>\n<span class=\"t\">console</span>.log(-9 &gt;&gt; 2);   <span class=\"c\">// -3 — ishora saqlandi</span>\n<span class=\"t\">console</span>.log(100 &gt;&gt; 1);  <span class=\"c\">// 50 — 2 ga bo'lish</span>\n<span class=\"t\">console</span>.log(100 &gt;&gt; 3);  <span class=\"c\">// 12 — butun qism</span>\n\n<span class=\"t\">console</span>.log(9 &gt;&gt;&gt; 2);   <span class=\"c\">// 2 — musbat: &gt;&gt; bilan bir xil</span>\n<span class=\"t\">console</span>.log(-9 &gt;&gt;&gt; 2);  <span class=\"c\">// 1073741821 — chapdan nollar</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n-3\n50\n12\n2\n1073741821</pre></details>\n<h2>Ehtiyot bo'ling — ustuvorlık!</h2>\n<p>Bitli operatorlarning <b>ustuvorlıgı past</b> — <code>==</code> dan ham pastroq. Shuning uchun <b>qavslar</b> zarur.</p>\n<pre><span class=\"k\">let</span> a = 5, b = 5;\n\n<span class=\"t\">console</span>.log(a == b ^ 0);     <span class=\"c\">// 1    — (a == b) ^ 0 → true ^ 0 → 1</span>\n<span class=\"t\">console</span>.log(a == (b ^ 0));   <span class=\"c\">// true — qavslar bilan to'g'ri tartib</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\ntrue</pre></details>\n<h2>Maska (ruxsatlar)</h2>\n<p>Har bir ruxsat — alohida <b>bit</b>. <b><code>|</code></b> bilan birlashtiramız, <b><code>&amp;</code></b> bilan tekshiramız.</p>\n<pre><span class=\"k\">const</span> ACCESS_ADMIN = 1;          <span class=\"c\">// 00001</span>\n<span class=\"k\">const</span> ACCESS_GOODS_EDIT = 2;     <span class=\"c\">// 00010</span>\n<span class=\"k\">const</span> ACCESS_GOODS_VIEW = 4;     <span class=\"c\">// 00100</span>\n<span class=\"k\">const</span> ACCESS_ARTICLE_EDIT = 8;   <span class=\"c\">// 01000</span>\n<span class=\"k\">const</span> ACCESS_ARTICLE_VIEW = 16;  <span class=\"c\">// 10000</span>\n\n<span class=\"k\">const</span> editor = ACCESS_ARTICLE_VIEW | ACCESS_GOODS_VIEW | ACCESS_ARTICLE_EDIT | ACCESS_GOODS_EDIT;\n<span class=\"k\">const</span> admin = editor | ACCESS_ADMIN;\n\n<span class=\"t\">console</span>.log(editor);   <span class=\"c\">// 30</span>\n<span class=\"t\">console</span>.log(admin);    <span class=\"c\">// 31</span>\n\n<span class=\"t\">console</span>.log(editor &amp; ACCESS_ADMIN);        <span class=\"c\">// 0 — ruxsat yo'q</span>\n<span class=\"t\">console</span>.log(editor &amp; ACCESS_ARTICLE_EDIT); <span class=\"c\">// 8 — ruxsat bor</span>\n\n<span class=\"k\">const</span> check = ACCESS_GOODS_VIEW | ACCESS_GOODS_EDIT; <span class=\"c\">// 6</span>\n<span class=\"t\">console</span>.log(admin &amp; check);   <span class=\"c\">// 6 — 0 emas, demak ruxsat bor</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">30\n31\n0\n8\n6</pre></details>\n<h2>Yaxlitlash va -1 ni tekshirιsh</h2>\n<p><b><code>~~x</code></b> yoki <b><code>x ^ 0</code></b> sonnı <b>nolga qarab</b> yaxlitlaydı (<code>Math.trunc</code> kabı). <b><code>~n</code></b> — <code>indexOf</code> natijasını tekshirιshda qulay: <code>indexOf</code> <b>-1</b> qaytarsa <code>~(-1) === 0</code> (yolg'on), topilsa musbat (rost).</p>\n<pre><span class=\"t\">console</span>.log(~~12.345);        <span class=\"c\">// 12</span>\n<span class=\"t\">console</span>.log(12.345 ^ 0);      <span class=\"c\">// 12</span>\n<span class=\"t\">console</span>.log(-12.5 ^ 0);       <span class=\"c\">// -12 — nolga qarab (Math.trunc), floor emas</span>\n\n<span class=\"k\">let</span> str = <span class=\"s\">\"Tekshirish\"</span>;\n<span class=\"k\">if</span> (~str.indexOf(<span class=\"s\">\"shir\"</span>)) <span class=\"t\">console</span>.log(<span class=\"s\">\"topildi!\"</span>);   <span class=\"c\">// ~3 = -4 (rost)</span>\n<span class=\"k\">if</span> (~str.indexOf(<span class=\"s\">\"yoq\"</span>)) <span class=\"t\">console</span>.log(<span class=\"s\">\"...\"</span>); <span class=\"k\">else</span> <span class=\"t\">console</span>.log(<span class=\"s\">\"topilmadi\"</span>);  <span class=\"c\">// ~(-1)=0</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12\n12\n-12\ntopildi!\ntopilmadi</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Bitli operatorlar <b>32 bitli</b> ishoralı butun sonlar (two's complement) bilan ishlaydı.</li><li><b><code>&amp;</code></b> VA, <b><code>|</code></b> YOKI, <b><code>^</code></b> XOR (qaytariluvchı — shifrlashda), <b><code>~</code></b> EMAS (<code>~n == -(n+1)</code>).</li><li><b><code>&lt;&lt;</code></b> chapga (×2), <b><code>&gt;&gt;</code></b> ishoranı saqlab o'ngga (÷2), <b><code>&gt;&gt;&gt;</code></b> nollar bilan o'ngga.</li><li>Ustuvorlıgı <b>past</b> — <code>==</code> bilan ishlatganda qavslar zarur.</li><li>Amaliy: <b>maskalar</b> (ruxsatlar), <b><code>~~x</code>/<code>x^0</code></b> yaxlitlash, <b><code>~indexOf</code></b> topilgannı tekshirιsh.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Nechta bitli ketma-ketlık?"
+  },
+  {
+   "q": "Ikkala bit 1 bo'lganda 1 (operator)?"
+  },
+  {
+   "q": "Faqat bittası 1 bo'lganda 1 (XOR)?"
+  },
+  {
+   "q": "Chapga surιsh (×2) operatorı?"
+  },
+  {
+   "q": "<code>~5</code> qiymatı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>14 &amp; 9</code>?",
+   "options": [
+    "15",
+    "8",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "q": "<code>14 | 9</code>?",
+   "options": [
+    "8",
+    "15",
+    "7",
+    "14"
+   ]
+  },
+  {
+   "q": "<code>14 ^ 9</code>?",
+   "options": [
+    "15",
+    "7",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "q": "<code>~n</code> nimaga teng?",
+   "options": [
+    "-n",
+    "-(n+1)",
+    "n-1",
+    "n+1"
+   ]
+  },
+  {
+   "q": "<code>a ^ b ^ b</code>?",
+   "options": [
+    "b",
+    "a^b",
+    "0",
+    "a (qaytariluvchı)"
+   ]
+  },
+  {
+   "q": "<code>9 &lt;&lt; 2</code>?",
+   "options": [
+    "36",
+    "11",
+    "2",
+    "18"
+   ]
+  },
+  {
+   "q": "<code>-9 &gt;&gt; 2</code>?",
+   "options": [
+    "-3 (ishora saqlandi)",
+    "1073741821",
+    "2",
+    "-2"
+   ]
+  },
+  {
+   "q": "<code>a == b ^ 0</code> nega 1?",
+   "options": [
+    "Xato",
+    "true",
+    "Ustuvorlık: (a==b)^0",
+    "Qavs"
+   ]
+  }
+ ]
+}
