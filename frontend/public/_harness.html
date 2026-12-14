@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>harness</title></head>
+<body>
+<div id="rs-js-app" class="jscourse"></div>
+<script src="/js-runtime.js"></script>
+<script>
+  const p = new URLSearchParams(location.search);
+  const topic = Number(p.get('topic') || '20');
+  const view = p.get('view') || 'theory';
+  function go() {
+    if (!window.RS_JS) { setTimeout(go, 50); return; }
+    try { window.RS_JS.mount(topic, view); document.title = 'ok:' + topic + ':' + view; }
+    catch (e) { document.title = 'err:' + e.message; document.body.insertAdjacentHTML('beforeend', '<pre>'+e.message+'</pre>'); }
+  }
+  go();
+</script>
+</body></html>

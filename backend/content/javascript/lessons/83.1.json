@@ -1,1 +1,98 @@
-{"id":"83.1","topic":83,"title":"Modullar, kirish","html":"","hasInit":false,"interactive":true,"sections":14,"exercises":[],"quiz":[{"q":"Modul nima?","options":["Fayl — bitta skript bitta modul","Funksiya","Klass","Papka"]},{"q":"Til darajasidagi modullar standartga qachon kirgan?","options":["2015-yil (ES6)","2009","2020","Hali kirmagan"]},{"q":"Node.js uchun yaratilgan eski modul tizimi?","options":["<code>CommonJS</code>","<code>AMD</code>","<code>UMD</code>","<code>ESM</code>"]},{"q":"require.js qaysi tizimni amalga oshirgan?","options":["<code>AMD</code>","<code>CommonJS</code>","<code>UMD</code>","<code>ESM</code>"]},{"q":"export nima qiladi?","options":["Moduldan tashqarida mavjud bo‘lishi kerak bo‘lganlarni belgilaydi","Faylni o‘chiradi","Global o‘zgaruvchi yaratadi","Modulni yuklaydi"]},{"q":"Brauzerga skript modul ekanini qanday aytamiz?","options":["<code>&lt;script type=&quot;module&quot;&gt;</code>","<code>&lt;script module&gt;</code>","<code>&lt;module&gt;</code>","<code>&lt;script type=&quot;import&quot;&gt;</code>"]},{"q":"Modullar file:// orqali ishlaydimi?","options":["Yo‘q — HTTP(s) kerak (lokal server)","Ha","Faqat Chrome da","Faqat Firefox da"]},{"q":"Modullarda qaysi rejim doim yoqilgan?","options":["use strict","sloppy","async","defer emas"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&lt;script type=&quot;module&quot;&gt;\n  let x = 1;\n&lt;/script&gt;\n&lt;script type=&quot;module&quot;&gt;\n  alert(typeof x);\n&lt;/script&gt;</code></pre>","options":["<code>undefined</code>","<code>number</code>","<code>1</code>","<code>object</code>"]},{"q":"Modul kodi necha marta bajariladi?","options":["Birinchi importda bir marta","Har importda","Hech qachon","Ikki marta"]},{"q":"Ikki fayl bitta modulning obyektini import qilsa?","options":["Ikkalasi bitta obyektni oladi — o‘zgarishlar umumiy","Har biri nusxa oladi","Xato","Faqat birinchisi oladi"]},{"q":"Modulni birinchi importda sozlash nima uchun mumkin?","options":["Chunki modul bir marta bajariladi va obyekt umumiy","Chunki modullar global","Chunki this window","Mumkin emas"]},{"q":"import.meta nima?","options":["Joriy modul haqidagi ma’lumot (masalan, url)","Import qilingan modullar ro‘yxati","Meta teglar","Global obyekt"]},{"q":"Modulning yuqori darajasida this?","options":["<code>undefined</code>","<code>window</code>","<code>module</code>","<code>{}</code>"]},{"q":"Modullar qanday rejimda bajariladi (brauzerda)?","options":["Kechiktirilgan (defer kabi)","Darhol (bloklovchi)","Faqat async","Tasodifiy"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&lt;script type=&quot;module&quot;&gt;alert(typeof btn);&lt;/script&gt;\n&lt;button id=&quot;btn&quot;&gt;&lt;/button&gt;</code></pre>","options":["<code>object</code>","<code>undefined</code>","<code>Xato</code>","<code>function</code>"]},{"q":"Modul skriptlarining nisbiy tartibi?","options":["Saqlanadi — oldingisi oldin bajariladi","Tasodifiy","Teskari","Yuklanish tezligiga bog‘liq"]},{"q":"async atributi modullarda qayerda ishlaydi?","options":["Istalgan (ichki ham) modul skriptida","Faqat tashqi skriptlarda","Hech qayerda","Faqat nomodule da"]},{"q":"async modul qachon bajariladi?","options":["Tayyor bo‘lishi bilan — boshqalarni va hujjatni kutmaydi","Hujjat tugagach","Oxirgi bo‘lib","Hech qachon"]},{"q":"Bir xil src li ikkita module-skript?","options":["Faqat bir marta bajariladi","Ikki marta","Xato","Ikkinchisi birinchini almashtiradi"]},{"q":"Boshqa domendan modul yuklash uchun?","options":["Server CORS sarlavhasini (Access-Control-Allow-Origin) qo‘yishi kerak","Hech narsa kerak emas","nomodule atributi","async atributi"]},{"q":"«Yalang‘och» modul nima?","options":["Yo‘lsiz modul nomi (import … from 'sayHi')","Eksportsiz modul","Bo‘sh fayl","default eksportli modul"]},{"q":"nomodule atributi nima uchun?","options":["type=module ni tushunmaydigan eski brauzerlar uchun zaxira skript","Modulni o‘chirish","Strict rejimni o‘chirish","Modulni kechiktirish"]},{"q":"Yig‘uvchiga misol?","options":["<code>Webpack</code>","<code>Babel</code>","<code>Node.js</code>","<code>npm</code>"]},{"q":"«Tree-shaking» nima?","options":["Ishlatilmaydigan eksportlarni o‘chirish","Kodni formatlash","Testlash","Modullarni yuklash"]},{"q":"Yig‘ilgan bundle.js ni qanday ulash mumkin?","options":["Oddiy &lt;script src=&quot;bundle.js&quot;&gt; sifatida","Faqat type=module bilan","import bilan","Ulab bo‘lmaydi"]},{"q":"Global o‘zgaruvchi kerak bo‘lsa modulda?","options":["window.user = … — lekin bu istisno bo‘lishi kerak","let user global bo‘ladi","var global bo‘ladi","Mumkin emas"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&lt;script type=&quot;module&quot;&gt;\n  import './x.js';\n  import './x.js';\n&lt;/script&gt;\n(x.js fayli: alert(&quot;x&quot;))</code></pre>","options":["<code>x bir marta</code>","<code>x ikki marta</code>","<code>Xato</code>","<code>Hech narsa</code>"]},{"q":"import yo‘li nimaga nisbatan hisoblanadi?","options":["Joriy modul fayli manziliga","Sahifa ildiziga doim","Node_modules ga","Brauzer papkasiga"]},{"q":"Modullar sahifani bloklaydimi (tashqi modul yuklanayotganda)?","options":["Yo‘q — HTML qayta ishlanishi davom etadi","Ha","Faqat async bo‘lmasa","Faqat CORS bo‘lsa"]}]}
+{
+ "id": "83.1",
+ "topic": 83,
+ "title": "Modullar, kirish",
+ "html": "<h2>Modul nima?</h2>\n<p>Ilova o'sgani sarı kodnı ko'p <b>fayllarga — modullarga</b> ajratamız. <b>Modul — bu shunchaki fayl</b>; bitta skript — bitta modul. Modullar <b><code>export</code></b> (tashqarıga ochιladigan narsalar) va <b><code>import</code></b> (boshqa moduldan olιsh) orqalı funksionallık almashadı. Node'da modullar <b><code>.mjs</code></b> faylları (yoki <code>package.json</code>'da <code>type: module</code>), brauzerda <b><code>&lt;script type=\"module\"&gt;</code></b> bilan ishlaydı.</p>\n<p class=\"ex-title\">📄 say.mjs</p><pre class=\"out\">export function sayHi(user) {\n  return \"Hello, \" + user + \"!\";\n}</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { sayHi } <span class=\"k\">from</span> <span class=\"s\">\"./say.mjs\"</span>;\n\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> sayHi);     <span class=\"c\">// function</span>\n<span class=\"t\">console</span>.log(sayHi(<span class=\"s\">\"John\"</span>));    <span class=\"c\">// Hello, John!</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">function\nHello, John!</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Brauzerda modullar <b>lokal</b> (<code>file://</code>) ishlamaydi — faqat <b>HTTP(s)</b> orqalı (CORS sabablı). Sinash uchun lokal server kerak.</div>\n<h2>Modullar har doim «use strict»</h2>\n<p>Modulda <b>har doim <code>use strict</code></b> rejimı. Masalan, <b>e'lon qilinmagan</b> o'zgaruvchiga qiymat tayinlash — xato (ReferenceError).</p>\n<pre><span class=\"c\">// modul (.mjs) har doim strict</span>\n<span class=\"k\">try</span> {\n  undeclaredVar = 5;   <span class=\"c\">// e'lon qilinmagan — strict rejimda xato</span>\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name); <span class=\"c\">// ReferenceError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ReferenceError</pre></details>\n<h2>Har bir modulning o'z ko'rinιsh sohası</h2>\n<p>Har bir modulning <b>o'z sohası</b> bor: unda e'lon qilingan o'zgaruvchı/funksiyalar boshqa modullarda <b>ko'rinmaydi</b>. Tashqarıga kerak narsanı <b><code>export</code></b> qilιsh, boshqa modulda esა <b><code>import</code></b> qilιsh kerak — global o'zgaruvchilarga tayanmasdan.</p>\n<p class=\"ex-title\">📄 user.mjs</p><pre class=\"out\">export let user = \"John\";   // eksport qilingani uchun ko'rinadi</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { user } <span class=\"k\">from</span> <span class=\"s\">\"./user.mjs\"</span>;\n\n<span class=\"t\">console</span>.log(user);   <span class=\"c\">// John</span>\n<span class=\"c\">// eksport qilinmagan o'zgaruvchilar boshqa modulda ko'rinmasdi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John</pre></details>\n<h2>Modul kodı — faqat bir marta bajariladı</h2>\n<p>Agar bitta modul <b>bir nechta joyda</b> import qilinsa, uning kodı <b>faqat bir marta</b> bajariladı (birinchı importda), so'ng eksportlar <b>barcha import qiluvchilarga</b> uzatiladı. Quyida <code>admin.mjs</code> uch joyda import qilingan, lekin <b>bitta</b> <code>admin</code> obyektı — <code>a.mjs</code> dagi o'zgarιsh <b>hamma joyda</b> ko'rinadı. Bog'liqliklar <b>avval</b> bajariladı (admin → a → b → asosiy).</p>\n<p class=\"ex-title\">📄 admin.mjs</p><pre class=\"out\">export let admin = { name: \"John\" };\nconsole.log(\"admin.mjs bajarildi\");</pre>\n<p class=\"ex-title\">📄 a.mjs</p><pre class=\"out\">import { admin } from \"./admin.mjs\";\nadmin.name = \"Pete\";\nconsole.log(\"a.mjs: nomni o'zgartirdim\");</pre>\n<p class=\"ex-title\">📄 b.mjs</p><pre class=\"out\">import { admin } from \"./admin.mjs\";\nconsole.log(\"b.mjs: \" + admin.name);</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">import</span> { admin } <span class=\"k\">from</span> <span class=\"s\">\"./admin.mjs\"</span>;\n<span class=\"k\">import</span> <span class=\"s\">\"./a.mjs\"</span>;\n<span class=\"k\">import</span> <span class=\"s\">\"./b.mjs\"</span>;\n\n<span class=\"t\">console</span>.log(<span class=\"s\">\"asosiy: admin.name = \"</span> + admin.name);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">admin.mjs bajarildi\na.mjs: nomni o'zgartirdim\nb.mjs: Pete\nasosiy: admin.name = Pete</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Bu xususiyat modulnı <b>birinchı importda sozlash</b> imkonını beradı: hisob ma'lumotlarını (masalan <code>admin.name</code>) bir marta o'rnatsak, keyingı importlar uni <b>allaqachon sozlangan</b> holda oladı.</div>\n<h2>import.meta va this</h2>\n<p><b><code>import.meta</code></b> joriy modul haqidagı ma'lumot (brauzerda skript manzilı, Node'da fayl URL'ı). Modulda <b>yuqorı darajada <code>this</code> — <code>undefined</code></b> (modul bo'lmagan skriptda esா global obyekt).</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">this</span>);            <span class=\"c\">// undefined — modulda yuqori darajada</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"k\">import</span>.meta.url); <span class=\"c\">// string — joriy modul manzili</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">undefined\nstring</pre></details>\n<h2>Brauzerda: modullar kechiktirilgan (deferred)</h2>\n<p>Brauzerda <code>type=\"module\"</code> skriptlar <b>har doim <code>defer</code> kabı</b> ishlaydı: tashqı modulnı yuklash HTML'nı <b>bloklamaydi</b>, modul <b>butun hujjat yuklangach</b> bajariladı (shuning uchun pastdagi DOM elementlarını ko'ra oladı), skriptlar <b>tartibı</b> saqlanadı.</p>\n<p>Oddiy skript esা hujjatni kutmaydi — darhol ishlaydı va pastdagi elementlarnı hali ko'rmaydi. <code>async</code> atributı modul skriptlarıda ham ishlaydı: modul boshqa skript/hujjatnı kutmaydι, tayyor bo'lganda darhol ishlaydı (mustaqıl analitika va h.k. uchun).</p>\n<h2>Boshqa brauzer xususiyatları</h2>\n<ul><li><b>«Yalang' och» modullar</b> (<code>import x from 'sayHi'</code> — yo'lsız) brauzerda <b>ishlamaydi</b>: yo'l <code>./sayHi.js</code> yoki absolyut bo'lιshi kerak (Node/yig'uvchilar ruxsat beradı).</li><li><b><code>nomodule</code></b> atributı — eskı brauzerlar uchun zaxira: zamonaviy brauzér <code>type=module</code> nı ishlatadı, <code>nomodule</code> nı o'tkazιb yuboradı.</li><li><b>Yig'uvchilar</b> (Webpack, Rollup, Vite...) ko'p modulnı bitta faylga yig'adı, yo'llarnı hal qiladı, keraksız kodnı olıb tashlaydı (tree-shaking) va kichraytiradı (minify).</li></ul>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Modul — bu fayl</b>; <code>export</code> tashqarıga ochadı, <code>import</code> boshqa moduldan oladı.</li><li>Modullar <b>har doim strict</b>, har birining <b>o'z sohası</b> bor.</li><li>Modul kodı <b>bir marta</b> bajariladı; eksportlar barcha import qiluvchilarga <b>ulashıb</b> beriladı (bitta umumiy obyekt).</li><li>Modulda <code>this</code> — <b><code>undefined</code></b>; <code>import.meta</code> joriy modul haqidagı ma'lumotnı beradı.</li><li>Brauzerda modullar <b>deferred</b> (hujjatni kutadı); «yalang'och» yo'llar ishlamaydi, yig'uvchilar yordamda.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Tashqarıga ochadıgan direktiva?"
+  },
+  {
+   "q": "Boshqa moduldan oladıgan direktiva?"
+  },
+  {
+   "q": "Modullar qaysı rejimda?"
+  },
+  {
+   "q": "Modul kodı necha marta bajariladı?"
+  },
+  {
+   "q": "Modulda yuqorı darajada <code>this</code>?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Modul nima?",
+   "options": [
+    "Klass",
+    "Bitta fayl",
+    "Funksiya",
+    "Obyekt"
+   ]
+  },
+  {
+   "q": "<code>export</code> nima qiladı?",
+   "options": [
+    "Yashiradı",
+    "Tashqarıga ochadı",
+    "Bajaradı",
+    "Import qiladı"
+   ]
+  },
+  {
+   "q": "Modullar qaysı rejimda ishlaydı?",
+   "options": [
+    "Har doim strict",
+    "Tanlanadı",
+    "Sloppy",
+    "Oddiy"
+   ]
+  },
+  {
+   "q": "Modul necha marta bajariladı?",
+   "options": [
+    "Har importda",
+    "Hech qachon",
+    "Ikkı marta",
+    "Bir marta (keyin kesh)"
+   ]
+  },
+  {
+   "q": "Ikkı modul bitta obyektnı import qilsa?",
+   "options": [
+    "Xato",
+    "Nusxa",
+    "Bir xil obyektnı oladı",
+    "Alohida"
+   ]
+  },
+  {
+   "q": "Modulda <code>this</code>?",
+   "options": [
+    "Modul obyektı",
+    "global",
+    "window",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Brauzerda modullar qanday ishlaydı?",
+   "options": [
+    "Bloklab",
+    "Darhol",
+    "Deferred (hujjatni kutadı)",
+    "Hech qachon"
+   ]
+  },
+  {
+   "q": "«Yalang'och» <code>import x from 'lib'</code> brauzerda?",
+   "options": [
+    "Ishlamaydi (yo'l kerak)",
+    "strict",
+    "Avtomatık",
+    "Ishlaydı"
+   ]
+  }
+ ]
+}
