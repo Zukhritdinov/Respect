@@ -1,1 +1,98 @@
-{"id":"91.1","topic":91,"title":"BigInt","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"BigInt nima uchun kerak?","options":["Ixtiyoriy uzunlikdagi butun sonlar bilan aniq ishlash","Kasr sonlarni aniqroq hisoblash","Satrlarni tezlashtirish","Massivlar uchun"]},{"q":"BigInt literal qanday yoziladi?","options":["<code>123n</code>","<code>123b</code>","<code>BigInt 123</code>","<code>123L</code>"]},{"q":"typeof 10n?","options":["<code>&quot;bigint&quot;</code>","<code>&quot;number&quot;</code>","<code>&quot;object&quot;</code>","<code>&quot;integer&quot;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(5n / 2n);</code></pre>","options":["<code>2</code>","<code>2.5</code>","<code>3</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(1n + 2);</code></pre>","options":["<code>TypeError</code>","<code>3</code>","<code>3n</code>","<code>&quot;12&quot;</code>"]},{"q":"bigint ni number ga qanday aylantirish kerak?","options":["<code>Number(big)</code>","<code>+big</code>","<code>parseInt(big)</code>","<code>big.toNumber()</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(+1n);</code></pre>","options":["<code>TypeError</code>","<code>1</code>","<code>1n</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(1 == 1n);</code></pre>","options":["<code>true</code>","<code>false</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(1 === 1n);</code></pre>","options":["<code>false</code>","<code>true</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(2n &gt; 1);</code></pre>","options":["<code>true</code>","<code>false</code>","<code>TypeError</code>","<code>undefined</code>"]},{"q":"if (0n) ichidagi kod...","options":["Bajarilmaydi","Bajariladi","Xato beradi","Bir marta bajariladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(0n || 2);</code></pre>","options":["<code>2</code>","<code>0</code>","<code>0n</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(1n || 2);</code></pre>","options":["<code>1</code>","<code>2</code>","<code>true</code>","<code>Xato</code>"]},{"q":"Number.MAX_SAFE_INTEGER nimaga teng?","options":["<code>2^53 - 1</code>","<code>2^31 - 1</code>","<code>2^64</code>","<code>2^32</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(9007199254740993);</code></pre>","options":["<code>9007199254740992</code>","<code>9007199254740993</code>","<code>Infinity</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(9007199254740993n);</code></pre>","options":["<code>9007199254740993</code>","<code>9007199254740992</code>","<code>Xato</code>","<code>Infinity</code>"]},{"q":"Katta bigint ni Number() bilan aylantirsa?","options":["Jim aylanadi, lekin aniqlik yo‘qolishi mumkin","Xato tashlaydi","Infinity bo‘ladi","bigint qaytaradi"]},{"q":"BigInt(1.5) natijasi?","options":["<code>RangeError</code>","<code>1n</code>","<code>2n</code>","<code>1.5n</code>"]},{"q":"BigInt(&quot;123&quot;) natijasi?","options":["<code>123n</code>","<code>&quot;123&quot;</code>","<code>123</code>","<code>Xato</code>"]},{"q":"Math.max(1n, 2n) natijasi?","options":["<code>TypeError</code>","<code>2n</code>","<code>2</code>","<code>1n</code>"]},{"q":"JSON.stringify({a: 1n}) natijasi?","options":["<code>TypeError</code>","<code>{&quot;a&quot;:1}</code>","<code>{&quot;a&quot;:&quot;1n&quot;}</code>","<code>{}</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(-7n / 2n);</code></pre>","options":["<code>-3</code>","<code>-4</code>","<code>-3.5</code>","<code>Xato</code>"]},{"q":"bigint bilan qaysi operator YO‘Q?","options":["<code>&gt;&gt;&gt;</code>","<code>&lt;&lt;</code>","<code>&amp;</code>","<code>**</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(typeof (2n ** 64n));</code></pre>","options":["<code>&quot;bigint&quot;</code>","<code>&quot;number&quot;</code>","<code>&quot;object&quot;</code>","<code>Xato</code>"]},{"q":"Nega BigInt uchun yaxshi polifil yo‘q?","options":["Operatorlar (+, - va h.k.) bigint bilan boshqacha ishlaydi — kodni qayta yozish kerak bo‘lardi","BigInt juda yangi","Brauzerlar taqiqlaydi","Polifil kerak emas"]},{"q":"JSBI qanday ishlaydi?","options":["Amallarni funksiyalar orqali bajaradi (JSBI.add(a, b)); Babel plagini ularni o‘rnatilgan BigInt ga almashtiradi","BigInt ni o‘chiradi","Faqat Node.js da","Satrlar bilan ishlaydi xolos"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(Boolean(0n));</code></pre>","options":["<code>false</code>","<code>true</code>","<code>0n</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert(10n + BigInt(5));</code></pre>","options":["<code>15</code>","<code>105</code>","<code>TypeError</code>","<code>15.0</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert((255n).toString(16));</code></pre>","options":["<code>ff</code>","<code>255</code>","<code>0xff</code>","<code>Xato</code>"]},{"q":"Qachon BigInt ishlatish to‘g‘ri?","options":["2^53 dan katta butun sonlar aniq kerak bo‘lganda (ID, kriptografiya)","Har doim number o‘rniga","Kasr hisoblar uchun","Tezlik uchun"]}]}
+{
+ "id": "91.1",
+ "topic": 91,
+ "title": "BigInt",
+ "html": "<h2>BigInt nima va qanday yaratiladi</h2>\n<p><b><code>number</code></b> — 64 bitli kasr son (IEEE-754): butun sonlar faqat <b>±(2⁵³−1) = ±9007199254740991</b> gacha aniq. <b><code>bigint</code></b> — <b>uzunlıgı cheklanmagan</b> butun son, har doim aniq (xotira yetguncha). Yaratιsh: literal oxiriga <b><code>n</code></b> (<code>10n</code>) yoki <b><code>BigInt(arg)</code></b> (son yoki satrdan).</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> Node'da <code>console.log(5n)</code> bigintnı <b><code>5n</code></b> ko'rinishida chiqaradı (oxirıda <code>n</code>). Shuning uchun bu misollarda qiymatnı <b><code>String(...)</code></b> bilan o'rab, sof sonnı ko'rsatamız.</div>\n<pre><span class=\"k\">const</span> big = 1234567890123456789012345678901234567890n;\n<span class=\"k\">const</span> same = BigInt(<span class=\"s\">\"1234567890123456789012345678901234567890\"</span>);\n\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(big));          <span class=\"c\">// uzun son</span>\n<span class=\"t\">console</span>.log(big === same);         <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> BigInt(10));    <span class=\"c\">// bigint</span>\n\n<span class=\"c\">// Nega kerak? number aniq saqlaydigan eng katta butun son:</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Number</span>.MAX_SAFE_INTEGER);       <span class=\"c\">// 9007199254740991 (2^53 - 1)</span>\n<span class=\"t\">console</span>.log(9007199254740993);              <span class=\"c\">// 9007199254740992 — aniqlik yo'qoldi!</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(9007199254740993n));     <span class=\"c\">// 9007199254740993 — BigInt aniq</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1234567890123456789012345678901234567890\ntrue\nbigint\n9007199254740991\n9007199254740992\n9007199254740993</pre></details>\n<h2>Matematik operatorlar</h2>\n<p>BigInt'nı oddiy sonlar kabı ishlatιsh mumkın. <b>Bo'lιsh</b> kasr qismsız (nolga qarab kesiladi). Barcha amallar <b>bigint</b> qaytaradı. Bitli <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code> ham ishlaydı, lekin <b><code>&gt;&gt;&gt;</code> yo'q</b> (bigint'da «ishorasız» tushunchası yo'q).</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"t\">String</span>(1n + 2n));    <span class=\"c\">// 3  — qo'shish</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(5n / 2n));    <span class=\"c\">// 2  — butun qism, kasr tashlanadi</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(2n ** 64n));  <span class=\"c\">// 18446744073709551616 — daraja, aniq</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(7n % 3n));    <span class=\"c\">// 1  — qoldiq</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(-7n / 2n));   <span class=\"c\">// -3 — nolga qarab kesiladi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n2\n18446744073709551616\n1\n-3</pre></details>\n<h2>BigInt va number'nı aralashtirıb bo'lmaydi</h2>\n<p>Matematik amallarda bigint va number'nı <b>aralashtirıb bo'lmaydi</b> — aniq aylantirιsh kerak: <b><code>BigInt()</code></b> yoki <b><code>Number()</code></b>. Diqqat: juda katta bigint'nı <code>Number</code>'ga aylantirganda <b>aniqlık yo'qoladi</b>.</p>\n<pre><span class=\"k\">try</span> {\n  1n + 2;   <span class=\"c\">// Cannot mix BigInt and other types</span>\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}\n\n<span class=\"k\">let</span> bigint = 1n, number = 2;\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(bigint + BigInt(number)));   <span class=\"c\">// 3 — number -&gt; bigint</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Number</span>(bigint) + number);           <span class=\"c\">// 3 — bigint -&gt; number</span>\n\n<span class=\"c\">// Ehtiyot: juda katta bigint number'ga sig'maydi</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Number</span>(2n ** 64n + 1n));             <span class=\"c\">// 18446744073709552000 (taxminiy)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\n3\n3\n18446744073709552000</pre></details>\n<h2>Unar plyus ishlamaydi</h2>\n<p>Unar <b><code>+value</code></b> «bu number» kafolatı sifatıda ishlatiladi (asm.js va b.), shuning uchun bigint uchun <b>ataylab taqiqlangan</b>. BigInt → number uchun <b><code>Number()</code></b> ishlating.</p>\n<pre><span class=\"k\">let</span> bigint = 1n;\n\n<span class=\"k\">try</span> {\n  +bigint;   <span class=\"c\">// Cannot convert a BigInt value to a number</span>\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}\n\n<span class=\"t\">console</span>.log(<span class=\"t\">Number</span>(bigint));   <span class=\"c\">// 1 — to'g'ri usul</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\n1</pre></details>\n<h2>Taqqoslash amalları</h2>\n<p><b><code>&lt;</code>, <code>&gt;</code></b> oddiy ishlaydı. Diqqat: bigint va number <b>har xil tur</b> — ular faqat <b>nostrikt <code>==</code></b> da teng bo'lıshi mumkın, <code>===</code> da emas.</p>\n<pre><span class=\"t\">console</span>.log(2n &gt; 1n);    <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(2n &gt; 1);     <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(1 == 1n);    <span class=\"c\">// true  — nostrikt</span>\n<span class=\"t\">console</span>.log(1 === 1n);   <span class=\"c\">// false — turlar har xil</span>\n\n<span class=\"c\">// aralash massivni saralash ham ishlaydi (taqqoslash orqali)</span>\n<span class=\"k\">let</span> arr = [3n, 1, 2n];\narr.sort((a, b) =&gt; (a &lt; b ? -1 : a &gt; b ? 1 : 0));\n<span class=\"t\">console</span>.log(arr.map(<span class=\"t\">String</span>).join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// 1,2,3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\ntrue\nfalse\n1,2,3</pre></details>\n<h2>Mantiqiy amallar</h2>\n<p><code>if</code> va mantiqiy operatorlarda bigint oddiy son kabı: <b><code>0n</code></b> — yolg'on, qolganları rost.</p>\n<pre><span class=\"k\">if</span> (0n) <span class=\"t\">console</span>.log(<span class=\"s\">\"bu chiqmaydi\"</span>);   <span class=\"c\">// 0n yolg'on</span>\n\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(1n || 2));   <span class=\"c\">// 1 — 1n rost</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(0n || 2));   <span class=\"c\">// 2 — 0n yolg'on</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">Boolean</span>(0n));       <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(!!5n);              <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n2\nfalse\ntrue</pre></details>\n<h2>Cheklovlar (qo'shimcha)</h2>\n<p>**<code>Math.*</code><b> faqat number bilan. </b><code>JSON.stringify</code><b> bigint'nı bilmaydi — satrga aylantirιsh kerak. </b><code>BigInt(1.5)</code><b> → <code>RangeError</code>. bigint amallar number'dan </b>sekinroq** — faqat haqiqatan katta butun sonlar (ID, kriptografiya) uchun.</p>\n<pre><span class=\"k\">try</span> { <span class=\"t\">Math</span>.max(1n, 2n); } <span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }      <span class=\"c\">// TypeError</span>\n<span class=\"k\">try</span> { <span class=\"t\">JSON</span>.stringify({ id: 1n }); } <span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }  <span class=\"c\">// TypeError</span>\n\n<span class=\"c\">// Yechim: replacer bilan satrga aylantirish</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(\n  { id: 12345678901234567890n },\n  (k, v) =&gt; (<span class=\"k\">typeof</span> v === <span class=\"s\">\"bigint\"</span> ? v.toString() : v)\n));\n\n<span class=\"k\">try</span> { BigInt(1.5); } <span class=\"k\">catch</span> (e) { <span class=\"t\">console</span>.log(e.name); }   <span class=\"c\">// RangeError</span>\n\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(BigInt(<span class=\"s\">\"0x1f\"</span>)));   <span class=\"c\">// 31 — boshqa sanoq tizimlari</span>\n<span class=\"t\">console</span>.log((255n).toString(2));       <span class=\"c\">// 11111111</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError\nTypeError\n{\"id\":\"12345678901234567890\"}\nRangeError\n31\n11111111</pre></details>\n<h2>Polifillar (JSBI)</h2>\n<p>BigInt polifilı murakkab — ko'p operatorlar bigint'da boshqacha ishlaydı. <b>JSBI</b> kutubxonası katta sonlarnı <b>o'z metodları</b> bilan amalga oshiradı (<code>JSBI.add</code>, <code>JSBI.subtract</code>...), keyin Babel plagini ularnı o'rnatilgan <code>BigInt</code>'ga almashtiradı. Quyıda — JSBI uslubıning soddalashtirilgan namunası.</p>\n<pre><span class=\"k\">const</span> JSBI = {\n  BigInt: (x) =&gt; BigInt(x),\n  add: (a, b) =&gt; a + b,\n  subtract: (a, b) =&gt; a - b,\n  multiply: (a, b) =&gt; a * b,\n};\n\n<span class=\"k\">let</span> a = JSBI.BigInt(789);\n<span class=\"k\">let</span> b = JSBI.BigInt(11);\n\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(JSBI.add(a, b)));       <span class=\"c\">// 800</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(JSBI.subtract(a, b)));  <span class=\"c\">// 778</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(JSBI.multiply(a, b)));  <span class=\"c\">// 8679</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">800\n778\n8679</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>bigint</code></b> — cheklanmagan uzunlikdagı <b>aniq</b> butun son; <code>number</code> faqat ±(2⁵³−1) gacha aniq.</li><li>Yaratιsh: <b><code>123n</code></b> yoki <b><code>BigInt(arg)</code></b>; bo'lιsh kasrsız, barcha amallar bigint qaytaradı.</li><li>bigint va number'nı <b>aralashtirιb bo'lmaydi</b> — <code>BigInt()</code>/<code>Number()</code> bilan aylanting; unar <code>+</code> taqiqlानgan.</li><li><code>&lt;</code>/<code>&gt;</code> ishlaydı; <code>==</code> teng bo'lıshi mumkın, <b><code>===</code> emas</b> (turlar har xil). <code>0n</code> — yolg'on.</li><li>Cheklovlar: <code>Math.*</code>/<code>JSON.stringify</code> yo'q, <code>BigInt(1.5)</code> xato, sekinroq — faqat katta sonlar uchun.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "BigInt literal qo'shimchası?"
+  },
+  {
+   "q": "<code>typeof 1n</code>?"
+  },
+  {
+   "q": "bigint → number aylantirιsh?"
+  },
+  {
+   "q": "number aniq saqlaydıgan eng katta butun son nomı?"
+  },
+  {
+   "q": "<code>5n / 2n</code>?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>typeof 10n</code>?",
+   "options": [
+    "number",
+    "bigint",
+    "int",
+    "object"
+   ]
+  },
+  {
+   "q": "<code>5n / 2n</code>?",
+   "options": [
+    "2.5",
+    "2 (butun qism)",
+    "2.5n",
+    "3"
+   ]
+  },
+  {
+   "q": "<code>1n + 2</code> nima bo'ladı?",
+   "options": [
+    "TypeError",
+    "3n",
+    "3",
+    "12"
+   ]
+  },
+  {
+   "q": "<code>1 == 1n</code>?",
+   "options": [
+    "Xato",
+    "true",
+    "1",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>1 === 1n</code>?",
+   "options": [
+    "1",
+    "true",
+    "Xato",
+    "false"
+   ]
+  },
+  {
+   "q": "<code>+bigint</code>?",
+   "options": [
+    "TypeError",
+    "number",
+    "1",
+    "bigint"
+   ]
+  },
+  {
+   "q": "<code>if (0n)</code>?",
+   "options": [
+    "Yolg'on",
+    "Xato",
+    "undefined",
+    "Rost"
+   ]
+  },
+  {
+   "q": "<code>BigInt(1.5)</code>?",
+   "options": [
+    "1.5n",
+    "1n",
+    "RangeError",
+    "2n"
+   ]
+  }
+ ]
+}
