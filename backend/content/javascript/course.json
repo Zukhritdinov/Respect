@@ -1238,20 +1238,19 @@
   },
   {
    "id": 77,
-   "title": "Promise API",
-   "emoji": "📘",
-   "description": "Promise klassining 6 ta statik metodi: Promise.all, Promise.allSettled, Promise.race, Promise.any, Promise.resolve va Promise.reject. Ko‘p promislarni parallel ishga…",
    "group": "Chuqur",
+   "title": "Promise API",
+   "emoji": "🏁",
+   "description": "Promise klassining 6 ta statik metodi: Promise.all, Promise.allSettled, Promise.race, Promise.any, Promise.resolve va Promise.reject. Ko'p promislarni parallel ishga tushirish, birinchisini kutish va natijalarni yig'ish.",
    "lessons": [
     {
      "id": "77.1",
      "title": "Promise API",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 11
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) 3 ta turlı kechikishli promisnı <code>Promise.all</code> bilan kutıb, natija tartibını ko'ring.</p><p>2) Bitta promisnı rad etıb, <code>Promise.all</code> va <code>Promise.allSettled</code> farqını solishtiring.</p><p>3) <code>Promise.race</code> va <code>Promise.any</code> nı bir xil promislarda sinab, farqını toping.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 78,
@@ -5101,6 +5100,53 @@
      "Brauzerda (HTML standartı)",
      "Node faqat",
      "Hamma joyda"
+    ]
+   }
+  ],
+  "77": [
+   {
+    "q": "<code>Promise.all([p, 2, 3])</code> — 2 va 3?",
+    "options": [
+     "Promisga aylanadı",
+     "E'tiborsız",
+     "Xato",
+     "Massivga shundaı o'tadı"
+    ]
+   },
+   {
+    "q": "<code>allSettled</code> qachon kerak?",
+    "options": [
+     "Har doim",
+     "Hech qachon",
+     "Bitta yiqilsa ham qolganı kerak bo'lsa",
+     "Tezlik uchun"
+    ]
+   },
+   {
+    "q": "<code>race</code> birinchı reject bo'lsa?",
+    "options": [
+     "E'tiborsız",
+     "Keyingisını kutadı",
+     "any kabı",
+     "race ham rad etiladi"
+    ]
+   },
+   {
+    "q": "<code>AggregateError.errors</code>?",
+    "options": [
+     "Bitta xato",
+     "undefined",
+     "Barcha xatolar massivı",
+     "Satr"
+    ]
+   },
+   {
+    "q": "Nega <code>Promise.resolve</code> keraksız bo'lib qoladı?",
+    "options": [
+     "async/await bilan",
+     "Har doim",
+     "all bilan",
+     "Hech qachon"
     ]
    }
   ],

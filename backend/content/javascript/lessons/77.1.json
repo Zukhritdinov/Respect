@@ -1,1 +1,98 @@
-{"id":"77.1","topic":77,"title":"Promise API","html":"","hasInit":false,"interactive":true,"sections":11,"exercises":[],"quiz":[{"q":"Promise.all nima qaytaradi?","options":["Yangi promis — barcha natijalar massivi bilan","Birinchi natijani","Massivni darhol","undefined"]},{"q":"Promise.all natijalari tartibi?","options":["Asl promislar tartibida","Tugash tartibida","Tasodifiy","Teskari"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.all([\n  new Promise(r =&gt; setTimeout(() =&gt; r(&quot;a&quot;), 300)),\n  new Promise(r =&gt; setTimeout(() =&gt; r(&quot;b&quot;), 100))\n]).then(alert);</code></pre>","options":["<code>a,b</code>","<code>b,a</code>","<code>a</code>","<code>b</code>"]},{"q":"Promise.all da bitta promis rad etilsa?","options":["Promise.all darhol shu xato bilan rad etiladi","Qolganlar kutiladi","Xato e’tiborsiz qoldiriladi","null qaytadi"]},{"q":"Promise.all rad etilganda qolgan promislar?","options":["Bajarilishda davom etadi, lekin natijalari e’tiborsiz","Avtomatik bekor qilinadi","To‘xtatiladi","Qayta ishga tushadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.all([1, Promise.resolve(2), 3]).then(alert);</code></pre>","options":["<code>1,2,3</code>","<code>[object Promise]</code>","<code>Xato</code>","<code>2</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.all([]).then(r =&gt; alert(r.length));</code></pre>","options":["<code>0</code>","<code>undefined</code>","<code>Hech narsa</code>","<code>Xato</code>"]},{"q":"Promise.allSettled hech qachon rad etiladimi?","options":["Yo‘q — har doim barcha natijalar bilan bajariladi","Ha, birinchi xatoda","Ha, hammasi xato bo‘lsa","Faqat bo‘sh massivda"]},{"q":"allSettled da rad etilgan element formati?","options":["<code>{status: 'rejected', reason: xato}</code>","<code>{status: 'error', value: xato}</code>","<code>{rejected: xato}</code>","<code>xato obyekti</code>"]},{"q":"allSettled da muvaffaqiyatli element formati?","options":["<code>{status: 'fulfilled', value: natija}</code>","<code>{status: 'resolved', value}</code>","<code>{ok: natija}</code>","<code>natijaning o‘zi</code>"]},{"q":"Promise.race nimani kutadi?","options":["Birinchi tugagan promisni (muvaffaqiyat yoki xato)","Birinchi muvaffaqiyatlini","Hammasini","Oxirgisini"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.race([\n  new Promise((r, j) =&gt; setTimeout(() =&gt; j(new Error(&quot;x&quot;)), 50)),\n  new Promise(r =&gt; setTimeout(() =&gt; r(1), 100))\n]).then(alert, e =&gt; alert(e.message));</code></pre>","options":["<code>x</code>","<code>1</code>","<code>x, 1</code>","<code>Hech narsa</code>"]},{"q":"Promise.any nimani kutadi?","options":["Birinchi muvaffaqiyatli promisni","Birinchi tugaganini","Hammasini","Birinchi xatoni"]},{"q":"Promise.any da hammasi rad etilsa?","options":["<code>AggregateError</code>","<code>Birinchi xato</code>","<code>undefined</code>","<code>Oxirgi xato</code>"]},{"q":"AggregateError dagi xatolar qayerda?","options":["<code>error.errors massivida</code>","<code>error.message da</code>","<code>error.cause da</code>","<code>error.list da</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.any([\n  Promise.reject(new Error(&quot;a&quot;)),\n  Promise.resolve(&quot;b&quot;)\n]).then(alert);</code></pre>","options":["<code>b</code>","<code>a</code>","<code>Error: a</code>","<code>AggregateError</code>"]},{"q":"Promise.resolve(value) nimaga teng?","options":["<code>new Promise(resolve =&gt; resolve(value))</code>","<code>new Promise(value)</code>","<code>value</code>","<code>Promise.all([value])</code>"]},{"q":"loadCached da Promise.resolve nega kerak?","options":["Funksiya har doim promis qaytarishi uchun (keshdan olinganda ham)","Tezlik uchun","Keshni tozalash uchun","Xatolarni ushlash uchun"]},{"q":"Promise.reject(error) nimaga teng?","options":["<code>new Promise((resolve, reject) =&gt; reject(error))</code>","<code>throw error</code>","<code>Promise.resolve(error)</code>","<code>error</code>"]},{"q":"Eng ko‘p ishlatiladigan Promise API metodi?","options":["Promise.all","Promise.reject","Promise.any","Promise.race"]},{"q":"«Hammasi yoki hech narsa» vaziyati uchun qaysi metod?","options":["Promise.all","Promise.allSettled","Promise.any","Promise.race"]},{"q":"Ba’zi so‘rovlar xato bersa ham qolganlari kerak bo‘lsa?","options":["Promise.allSettled","Promise.all","Promise.race","Promise.resolve"]},{"q":"Vaqt chegarasi (timeout) uchun qaysi metod qulay?","options":["Promise.race","Promise.all","Promise.allSettled","Promise.reject"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.allSettled([Promise.reject(new Error(&quot;x&quot;)), 1])\n  .then(r =&gt; alert(r.map(x =&gt; x.status)));</code></pre>","options":["<code>rejected,fulfilled</code>","<code>fulfilled,fulfilled</code>","<code>Xato</code>","<code>x,1</code>"]},{"q":"Map + Promise.all usuli nima uchun?","options":["Har bir element uchun promis yaratib, hammasini parallel kutish","Promislarni ketma-ket bajarish","Xatolarni yashirish","Keshlash"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = Promise.resolve(Promise.resolve(5));\np.then(alert);</code></pre>","options":["<code>5</code>","<code>[object Promise]</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Promise.allSettled qachon qo‘shilgan?","options":["Nisbatan yaqinda — eski brauzerlarda polifil kerak bo‘lishi mumkin","ES5 da","Hech qachon standart emas","Faqat Node.js da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.race([]).then(() =&gt; alert(&quot;tugadi&quot;));\nsetTimeout(() =&gt; alert(&quot;taymer&quot;), 100);</code></pre>","options":["<code>taymer (race abadiy pending)</code>","<code>tugadi, taymer</code>","<code>tugadi</code>","<code>Xato</code>"]},{"q":"Polifil Promise.resolve(p) ni nega ishlatadi?","options":["Elementlar promis bo‘lmasa ham, ularni promisga aylantirish uchun","Tezlik uchun","Xatolarni yashirish uchun","Keshlash uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.all([\n  Promise.reject(new Error(&quot;a&quot;)),\n  Promise.reject(new Error(&quot;b&quot;))\n]).catch(e =&gt; alert(e.message));</code></pre>","options":["<code>a</code>","<code>b</code>","<code>a,b</code>","<code>AggregateError</code>"]}]}
+{
+ "id": "77.1",
+ "topic": 77,
+ "title": "Promise API",
+ "html": "<h2>Promise.all — hammasını kutadı</h2>\n<p><b><code>Promise.all(iterable)</code></b> promislar massivını oladı va <b>yangı promis</b> qaytaradı — u <b>barchası</b> bajarilganda tugaydı, natijası esa <b>natijalar massivı</b>. Muhimı: massiv tartibı <b>asl promislar tartibıga</b> aynan mos (birinchı promis eng uzoq bajarilsa ham).</p>\n<pre><span class=\"t\">Promise</span>.all([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; r(1), 300)),   <span class=\"c\">// eng sekin</span>\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; r(2), 200)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; r(3), 100)),   <span class=\"c\">// eng tez</span>\n]).then((res) =&gt; <span class=\"t\">console</span>.log(res.join(<span class=\"s\">\", \"</span>)));   <span class=\"c\">// tartib: 1, 2, 3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1, 2, 3</pre></details>\n<h2>map + Promise.all</h2>\n<p>Keng tarqalgan usul: ma'lumotlar massivını <b><code>.map</code></b> bilan promislarga aylantirıb, natijanı <code>Promise.all</code> ga o'rash. Masalan, har sonning kvadratını «parallel» hisoblash.</p>\n<pre><span class=\"k\">let</span> nums = [1, 2, 3];\n<span class=\"k\">let</span> tasks = nums.map((n) =&gt;\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((r) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; r(n * n), 100))\n);\n\n<span class=\"t\">Promise</span>.all(tasks).then((res) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"kvadratlar: \"</span> + res.join(<span class=\"s\">\", \"</span>)));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kvadratlar: 1, 4, 9</pre></details>\n<h2>Xato bo'lsa — darhol rad etadı</h2>\n<p>Promislardan <b>birortası</b> rad etilsa, <code>Promise.all</code> <b>darhol</b> o'sha xato bilan tugaydı. Qolgan promislar natijası <b>e'tiborsız</b> qoldiriladi (ularnı «bekor qilish» tushunchası promisda yo'q — baribir tugaydı, lekin kuzatilmaydi).</p>\n<pre><span class=\"t\">Promise</span>.all([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(1), 100)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res, rej) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; rej(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>)), 200)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(3), 300)),\n])\n  .then((res) =&gt; <span class=\"t\">console</span>.log(res))\n  .<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Ushlandi: \"</span> + e.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Ushlandi: Xato!</pre></details>\n<h2>Promis bo'lmagan qiymatlar</h2>\n<p><code>Promise.all</code> ga <b>promis bo'lmagan</b> tayyor qiymatlarnı ham berιsh mumkin — ular yakuniy massivga <b>«qanday bo'lsa shundaı»</b> o'tadı.</p>\n<pre><span class=\"t\">Promise</span>.all([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(1), 100)),\n  2,     <span class=\"c\">// promis emas</span>\n  3,     <span class=\"c\">// promis emas</span>\n]).then((res) =&gt; <span class=\"t\">console</span>.log(res.join(<span class=\"s\">\", \"</span>)));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1, 2, 3</pre></details>\n<h2>Promise.allSettled — har doim hammasını kutadı</h2>\n<p><b><code>Promise.allSettled(iterable)</code></b> har doim <b>barcha</b> promislar tugashını kutadı (xato bo'lsa ham). Natija — obyektlar massivı: muvaffaqiyatda <b><code>{status:\"fulfilled\", value}</code></b>, xatoda <b><code>{status:\"rejected\", reason}</code></b>. «Hammasi kerak, lekin bittası yiqilsa ham qolganı qiziq» vaziyatları uchun.</p>\n<pre><span class=\"t\">Promise</span>.allSettled([\n  <span class=\"t\">Promise</span>.resolve(1),\n  <span class=\"t\">Promise</span>.reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"voy\"</span>)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(3), 100)),\n]).then((results) =&gt; {\n  <span class=\"k\">for</span> (<span class=\"k\">let</span> r <span class=\"k\">of</span> results) {\n    <span class=\"k\">if</span> (r.status === <span class=\"s\">\"fulfilled\"</span>) <span class=\"t\">console</span>.log(<span class=\"s\">\"OK: \"</span> + r.value);\n    <span class=\"k\">else</span> <span class=\"t\">console</span>.log(<span class=\"s\">\"XATO: \"</span> + r.reason.message);\n  }\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK: 1\nXATO: voy\nOK: 3</pre></details>\n<h2>Promise.race — birinchı tugagan</h2>\n<p><b><code>Promise.race(iterable)</code></b> faqat <b>birinchı tugagan</b> promisnı kutadı — uning natijası <b>yoki xatosı</b> yakuniy natija bo'ladı, qolganları e'tiborsız. (Natija muvaffaqiyat bo'lishi shart emas — birinchı <b>reject</b> bo'lsa, race ham rad etiladi.)</p>\n<pre><span class=\"t\">Promise</span>.race([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res, rej) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; rej(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"tez xato\"</span>)), 100)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(2), 200)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(3), 300)),\n]).then(\n  (v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"natija: \"</span> + v),\n  (e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"race xato: \"</span> + e.message)   <span class=\"c\">// birinchi tugadi — reject</span>\n);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">race xato: tez xato</pre></details>\n<h2>Promise.any — birinchı MUVAFFAQIYATLI</h2>\n<p><b><code>Promise.any(iterable)</code></b> faqat <b>birinchı muvaffaqiyatlı</b> promisnı kutadı — rad etilganlarnı o'tkazıb yuboradı. Agar <b>hamması</b> rad etilsa, u <b><code>AggregateError</code></b> bilan tugaydı (barcha xatolar uning <b><code>.errors</code></b> massivıda).</p>\n<pre><span class=\"t\">Promise</span>.any([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res, rej) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; rej(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato!\"</span>)), 100)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(2), 200)),   <span class=\"c\">// birinchi muvaffaqiyat</span>\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(3), 300)),\n]).then((v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"any: \"</span> + v));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">any: 2</pre></details>\n<pre><span class=\"c\">// hammasi rad etilsa — AggregateError</span>\n<span class=\"t\">Promise</span>.any([\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res, rej) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; rej(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato 1\"</span>)), 100)),\n  <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res, rej) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; rej(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"Xato 2\"</span>)), 200)),\n]).<span class=\"k\">catch</span>((error) =&gt; {\n  <span class=\"t\">console</span>.log(error.constructor.name);    <span class=\"c\">// AggregateError</span>\n  <span class=\"t\">console</span>.log(error.errors[0].message);   <span class=\"c\">// Xato 1</span>\n  <span class=\"t\">console</span>.log(error.errors[1].message);   <span class=\"c\">// Xato 2</span>\n});</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">AggregateError\nXato 1\nXato 2</pre></details>\n<h2>Promise.resolve / Promise.reject</h2>\n<p><b><code>Promise.resolve(value)</code></b> — <code>value</code> bilan tayyor muvaffaqiyatlı promis (<code>new Promise(r =&gt; r(value))</code> kabı). <b><code>Promise.reject(error)</code></b> — xatolı promis. Asosiy foyda — <b>moslik</b>: funksiya <b>har doim promis</b> qaytarıshi kerak bo'lganda (masalan, kesh).</p>\n<pre><span class=\"k\">let</span> ok = <span class=\"t\">Promise</span>.resolve(<span class=\"s\">\"qiymat\"</span>);\n<span class=\"k\">let</span> bad = <span class=\"t\">Promise</span>.reject(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"xato\"</span>));\n\nok.then((v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"resolve: \"</span> + v));\nbad.<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"reject: \"</span> + e.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">resolve: qiymat\nreject: xato</pre></details>\n<pre><span class=\"c\">// Promise.resolve — kesh: qaytariladigan qiymat HAR DOIM promis bo'lsin</span>\n<span class=\"k\">let</span> cache = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n<span class=\"k\">function</span> loadCached(key) {\n  <span class=\"k\">if</span> (cache.has(key)) <span class=\"k\">return</span> <span class=\"t\">Promise</span>.resolve(cache.<span class=\"k\">get</span>(key)); <span class=\"c\">// keshdan — darhol</span>\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt;\n    <span class=\"t\">setTimeout</span>(() =&gt; { <span class=\"k\">let</span> v = key.toUpperCase(); cache.<span class=\"k\">set</span>(key, v); res(v); }, 100)\n  );\n}\n\nloadCached(<span class=\"s\">\"data\"</span>)\n  .then((v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"1-marta: \"</span> + v))\n  .then(() =&gt; loadCached(<span class=\"s\">\"data\"</span>))          <span class=\"c\">// endi keshdan</span>\n  .then((v) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"2-marta (kesh): \"</span> + v));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1-marta: DATA\n2-marta (kesh): DATA</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>Promise.all</code></b> — hammasını kutadı, natijalarnı <b>asl tartibda</b> massivga yig'adı; bittası xato → <b>darhol</b> o'sha xato.</li><li><b><code>Promise.allSettled</code></b> — har doim <b>hammasını</b> kutadı; har biri uchun <code>{status, value}</code> yoki <code>{status, reason}</code>.</li><li><b><code>Promise.race</code></b> — <b>birinchı tugagan</b> (muvaffaqiyat yoki xato); qolganları e'tiborsız.</li><li><b><code>Promise.any</code></b> — birinchı <b>muvaffaqiyatlı</b>; hamması rad etilsa → <b><code>AggregateError</code></b> (<code>.errors</code>).</li><li><b><code>Promise.resolve(v)</code></b> / <b><code>Promise.reject(e)</code></b> — tayyor promis yasaydı (moslik uchun); eng ko'p ishlatiladigan — <code>Promise.all</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hammasını kutıb natijalarnı yig'adıgan metod?"
+  },
+  {
+   "q": "Xato bo'lsa ham hammasını kutadıgan metod?"
+  },
+  {
+   "q": "Birinchı tugaganını oladıgan metod?"
+  },
+  {
+   "q": "Birinchı muvaffaqiyatlını oladıgan metod?"
+  },
+  {
+   "q": "Promise.all natijası qanday tartibda?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>Promise.all</code> bittası rad etilsa?",
+   "options": [
+    "allSettled kabı",
+    "Darhol o'sha xato bilan tugaydı",
+    "E'tiborsız",
+    "Kutadı"
+   ]
+  },
+  {
+   "q": "<code>Promise.all</code> natija tartibı?",
+   "options": [
+    "Teskarı",
+    "Asl promislar tartibı",
+    "Tasodifiy",
+    "Tugash tartibı"
+   ]
+  },
+  {
+   "q": "<code>Promise.allSettled</code> natija elementı?",
+   "options": [
+    "Faqat value",
+    "Faqat xato",
+    "Massiv",
+    "{status, value/reason}"
+   ]
+  },
+  {
+   "q": "<code>Promise.race</code> nimani oladı?",
+   "options": [
+    "Hammasını",
+    "Oxirgisını",
+    "Birinchı tugaganını",
+    "Birinchı muvaffaqiyatlını"
+   ]
+  },
+  {
+   "q": "<code>Promise.any</code> birinchı reject nı?",
+   "options": [
+    "Xato beradı",
+    "Qaytaradı",
+    "O'tkazıb yuboradı",
+    "Kutadı"
+   ]
+  },
+  {
+   "q": "<code>Promise.any</code> hamması rad etilsa?",
+   "options": [
+    "null",
+    "Birinchı xato",
+    "AggregateError",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>Promise.all</code> da promis bo'lmagan qiymat?",
+   "options": [
+    "undefined",
+    "E'tiborsız",
+    "Xato",
+    "«Qanday bo'lsa shundaı» o'tadı"
+   ]
+  },
+  {
+   "q": "<code>Promise.resolve(5)</code> nima?",
+   "options": [
+    "Xato",
+    "5 bilan tayyor promis",
+    "undefined",
+    "Son"
+   ]
+  }
+ ]
+}
