@@ -1302,20 +1302,19 @@
   },
   {
    "id": 81,
-   "title": "Generatorlar",
-   "emoji": "📘",
-   "description": "Oddiy funksiyalar faqat bitta qiymat qaytaradi. Generatorlar esa talab bo‘yicha birin-ketin ko‘p qiymat «hosil qiladi» (yield). Ular iteratsiya qilinadigan obyektlar…",
    "group": "Chuqur",
+   "title": "Generatorlar",
+   "emoji": "⏯",
+   "description": "Oddiy funksiyalar bitta qiymat qaytaradi. Generatorlar esa talab bo'yicha birin-ketin ko'p qiymat «hosil qiladi» (yield). Ular iteratsiya qilinadigan obyektlar bilan ishlaydi, yield* bilan kompozitsiya qilinadi va tashqi kod bilan ikki tomonlama ma'lumot almashadi (next(value), throw).",
    "lessons": [
     {
      "id": "81.1",
      "title": "Generatorlar",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 13
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>function*</code> bilan 1..3 ni <code>yield</code> qiladıgan generator yozıb, <code>for..of</code> bilan chiqaring.</p><p>2) <code>range</code> obyektının iteratorını <code>*[Symbol.iterator]()</code> generatorı bilan yozing.</p><p>3) <code>yield</code> orqalı tashqı koddan javob olıb, <code>next(value)</code> bilan uzatıb ko'ring (ping-pong).</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 82,
@@ -5285,6 +5284,53 @@
      "undefined",
      "Kutadı",
      "SyntaxError (modulda ruxsat)"
+    ]
+   }
+  ],
+  "81": [
+   {
+    "q": "<code>function* f</code> vs <code>function *f</code>?",
+    "options": [
+     "Ikkinchisi xato",
+     "Birinchisi xato",
+     "Har xil ishlaydı",
+     "Farqı yo'q (ikkalası to'g'rı)"
+    ]
+   },
+   {
+    "q": "Generator necha marta iteratsiya qilinadı?",
+    "options": [
+     "Bir marta (tugasa tamom)",
+     "Cheksız",
+     "Ikkı marta",
+     "Doim"
+    ]
+   },
+   {
+    "q": "<code>...gen()</code> nima beradı?",
+    "options": [
+     "undefined",
+     "Massiv (qiymatlar)",
+     "Generator",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>yield*</code> xotira ishlatadımı?",
+    "options": [
+     "Doim",
+     "Faqat massivda",
+     "Ha, ko'p",
+     "Yo'q (oraliq saqlamaydi)"
+    ]
+   },
+   {
+    "q": "Birinchı <code>next(arg)</code> dagi arg?",
+    "options": [
+     "Xato",
+     "E'tiborsız (bajarilishnı boshlaydı)",
+     "return",
+     "yield natijası"
     ]
    }
   ],
