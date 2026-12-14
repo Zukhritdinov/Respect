@@ -1,1 +1,98 @@
-{"id":"89.1","topic":89,"title":"Havola turi (Reference Type)","html":"","hasInit":false,"interactive":true,"sections":4,"exercises":[],"quiz":[{"q":"Havola turi (Reference Type) nima?","options":["Nuqtadan chaqiruv qavslarigacha ma’lumot uzatadigan ichki tur","Obyekt turi","typeof qaytaradigan tur","Massiv turi"]},{"q":"Havola turi qiymati qanday tuzilgan?","options":["<code>(base, name, strict)</code>","<code>(this, args)</code>","<code>(key, value)</code>","<code>(object, prototype)</code>"]},{"q":"base nima?","options":["Xususiyat olingan obyekt","Xususiyat nomi","Bajarilish rejimi","Funksiya"]},{"q":"Havola turini kodda bevosita ishlatish mumkinmi?","options":["Yo‘q — u faqat til ichida","Ha, ReferenceType()","typeof bilan","Faqat strict rejimda"]},{"q":"obj.method() da nechta amal bor?","options":["Ikki: nuqta (xususiyat olish) va () (chaqiruv)","Bitta","Uchta","To‘rtta"]},{"q":"Natija nima bo‘ladi (strict)?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nlet u = { n: 1, f() { return this; } };\nlet g = u.f;\nalert(g());</code></pre>","options":["<code>undefined</code>","<code>[object Object]</code>","<code>1</code>","<code>Xato</code>"]},{"q":"Qaysi chaqiruv this ni saqlaydi?","options":["user['hi']()","(user.hi || 0)()","(x = user.hi)()","(0, user.hi)()"]},{"q":"(user.hi)() da this?","options":["user","undefined","global","Xato"]},{"q":"Shartli operator ?: nima qaytaradi?","options":["Qiymat (havola emas) — this yo‘qoladi","Havola turini","undefined","bind qilingan funksiyani"]},{"q":"Natija nima bo‘ladi (strict)?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nlet u = { name: &quot;A&quot;, hi() { return this.name; } };\ntry { alert((true ? u.hi : null)()); } catch (e) { alert(e.name); }</code></pre>","options":["<code>TypeError</code>","<code>A</code>","<code>undefined</code>","<code>ReferenceError</code>"]},{"q":"this ni yo‘qotmaslik usullaridan biri?","options":["<code>func.bind(obj)</code>","<code>func.length</code>","<code>delete</code>","<code>typeof</code>"]},{"q":"Tayinlashda havola turi bilan nima bo‘ladi?","options":["Xususiyat qiymatiga (funksiyaga) aylanadi","Saqlanadi","Xato","null bo‘ladi"]},{"q":"(obj.go || obj.stop)() da this?","options":["undefined (strict) — || qiymat qaytaradi","obj","obj.stop","Xato doim"]},{"q":"(method = obj.go)() da this?","options":["undefined (strict)","obj","method","global doim"]},{"q":"Rejimsiz kodda this undefined bo‘lganda nima bo‘ladi?","options":["Global obyektga almashtiriladi","undefined qoladi","Xato","null"]},{"q":"strict qismi havolada nimani bildiradi?","options":["Bajarilish qat’iy rejimdami","Xususiyat yozib bo‘lmasligini","Obyekt muzlatilganini","Tur tekshiruvini"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { f() { return Array.isArray(this); } };\nalert( [u.f][0]() );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"user?.hi() da this?","options":["user","undefined","global","Xato"]},{"q":"(0, user.hi)() da this?","options":["undefined (strict)","user","0","Xato"]},{"q":"Havola turi qachon ahamiyatga ega?","options":["Metod ifoda yordamida dinamik olinib chaqirilganda","Har doim","Hech qachon","Faqat klasslarda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let user = {\n  name: &quot;John&quot;,\n  go() { alert(this.name) }\n}\n(user.go)()</code></pre>","options":["<code>Xato (nuqtali vergul yo‘q)</code>","<code>John</code>","<code>undefined</code>","<code>Hech narsa</code>"]},{"q":"user.hi.bind(user)() da this?","options":["user","undefined","global","bind obyekti"]},{"q":"Strelkali funksiya metod bo‘lsa, havola turi this ni beradimi?","options":["Yo‘q — strelkali funksiyaning o‘z this i yo‘q, u tashqi this ni oladi","Ha","Faqat strict da","Faqat bind bilan"]},{"q":"Natija nima bo‘ladi (strict)?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nlet obj = { f() { return this === obj; } };\nlet { f } = obj;\nalert( f() );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"setTimeout(user.hi, 0) da this?","options":["Yo‘qoladi (funksiya qiymat sifatida uzatildi)","user","Xato doim","setTimeout"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { n: 5, f() { return this.n; } };\nalert( u[&quot;f&quot;]() );</code></pre>","options":["<code>5</code>","<code>undefined</code>","<code>Xato</code>","<code>NaN</code>"]},{"q":"Havola turi kimga ma’lumot uzatadi?","options":["Nuqtadan chaqiruv qavslariga","Tayinlashga","typeof ga","return ga"]},{"q":"Ko‘p tajribali dasturchilar havola turini bilishi shartmi (materialga ko‘ra)?","options":["Shart emas — ilg‘or, kam ahamiyatli mavzu","Ha, majburiy","Faqat frontend da","Faqat Node.js da"]},{"q":"Natija nima bo‘ladi (strict)?<pre class=\"qcode\"><code>&quot;use strict&quot;;\nlet o = { f() { return typeof this; } };\nalert( (o.f)() + &quot;,&quot; + (o.f = o.f)() );</code></pre>","options":["<code>object,undefined</code>","<code>object,object</code>","<code>undefined,undefined</code>","<code>Xato</code>"]},{"q":"this yo‘qolishini tushuntiradigan asosiy fakt?","options":["Faqat to‘g‘ridan-to‘g‘ri obj.method() / obj['method']() chaqiruvi havola turini oladi","Funksiyalar obyekt emas","this doim global","Qavslar this ni o‘chiradi"]}]}
+{
+ "id": "89.1",
+ "topic": 89,
+ "title": "Havola turi (Reference Type)",
+ "html": "<div class=\"idea\"><b>💡 Maslahat:</b> Bu <b>ilg'or</b> mavzu — «kapot ostida» nima bo'lishını tushuntirish uchun. Ko'p tajribalı dasturchilar bu haqda bilmasa ham yaxshı ishlaydı. Qiziqsa — o'qing.</div>\n<h2>this yo'qoladıgan holat</h2>\n<p>Metodnı chaqirιshnıng ba'zı <b>ayyorona</b> usulları <code>this</code> nı <b>yo'qotadı</b>. <code>user.hi()</code> ishlaydı, lekin <b>shartlı operator</b> orqalı tanlab chaqirιsh — <code>(cond ? user.hi : user.bye)()</code> — ishlamaydi!</p>\n<pre><span class=\"k\">let</span> user = {\n  name: <span class=\"s\">\"John\"</span>,\n  hi() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; },\n  bye() { <span class=\"k\">return</span> <span class=\"s\">\"Xayr\"</span>; },\n};\n\n<span class=\"t\">console</span>.log(user.hi());   <span class=\"c\">// John — oddiy metod chaqiruvi ishlaydi</span>\n\n<span class=\"k\">try</span> {\n  <span class=\"c\">// shartli operator metodni tanladi, lekin this yo'qoldi</span>\n  <span class=\"t\">console</span>.log((user.name == <span class=\"s\">\"John\"</span> ? user.hi : user.bye)());\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);    <span class=\"c\">// TypeError (this = undefined)</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John\nTypeError</pre></details>\n<h2>Nega? Alohida qatorlarga ajratsak</h2>\n<p><code>obj.method()</code> da <b>ikkı amal</b> bor: avval nuqta <code>.</code> metodnı <b>oladı</b>, so'ng <code>()</code> uni <b>chaqiradı</b>. Agar ularnı <b>ajratsak</b> (<code>let hi = user.hi; hi()</code>), <code>this</code> tabiiy yo'qoladı — funksiya <b>obyektsız</b>, o'z-o'zıdan chaqiladi.</p>\n<pre><span class=\"k\">let</span> user = {\n  name: <span class=\"s\">\"John\"</span>,\n  hi() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name; },\n};\n\n<span class=\"k\">let</span> hi = user.hi;   <span class=\"c\">// funksiyani o'zgaruvchiga saqladik</span>\n\n<span class=\"k\">try</span> {\n  hi();             <span class=\"c\">// obyektsiz chaqiruv — this = undefined</span>\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TypeError</pre></details>\n<h2>(base, name, strict) uchligı</h2>\n<p>Nuqta <code>.</code> funksiyanıng <b>o'zini emas</b>, maxsus <b>Havola turi (Reference Type)</b> qiymatını qaytaradı — <b>uchlık</b>: <b><code>(base, name, strict)</code></b> (<code>base</code> — obyekt, <code>name</code> — xususiyat nomı, <code>strict</code> — rejim). Qavslar <code>()</code> shu uchlikdan obyektnı olıb, to'g'rı <b><code>this = base</code></b> o'rnatadı.</p>\n<p><code>this</code> <b>faqat</b> to'g'ridan-to'g'rı <b><code>obj.method()</code></b> yoki <b><code>obj['method']()</code></b> (va <code>(obj.method)()</code>) da to'g'rı uzatiladı. Har qanday boshqa amal (<code>hi = user.hi</code>, shartlı operator, <code>(f = user.hi)</code>, <code>(0, user.hi)</code>) havola turini <b>oddiy funksiyaga</b> aylantiradı — <code>base</code> yo'qoladı. Yechım — <b><code>bind</code></b>.</p>\n<pre><span class=\"k\">let</span> user = {\n  name: <span class=\"s\">\"John\"</span>,\n  hi() { <span class=\"k\">return</span> <span class=\"k\">this</span> === user ? <span class=\"s\">\"this = user\"</span> : <span class=\"s\">\"this yo'qoldi\"</span>; },\n};\n\n<span class=\"t\">console</span>.log(user.hi());      <span class=\"c\">// this = user — (user, \"hi\", true) Reference</span>\n<span class=\"t\">console</span>.log(user[<span class=\"s\">\"hi\"</span>]());   <span class=\"c\">// this = user — kvadrat qavslar ham</span>\n<span class=\"t\">console</span>.log((user.hi)());    <span class=\"c\">// this = user — oddiy qavslar Reference'ni saqlaydi</span>\n\n<span class=\"k\">let</span> hi = user.hi;            <span class=\"c\">// tayinlash — Reference oddiy funksiyaga aylandi</span>\n<span class=\"t\">console</span>.log(hi());           <span class=\"c\">// this yo'qoldi (strict: this = undefined)</span>\n\n<span class=\"k\">let</span> bound = user.hi.bind(user);   <span class=\"c\">// yechim: bind</span>\n<span class=\"t\">console</span>.log(bound());        <span class=\"c\">// this = user</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">this = user\nthis = user\nthis = user\nthis yo'qoldi\nthis = user</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Qat'iy rejimda (modullar har doim strict) yo'qolgan <code>this</code> — <b><code>undefined</code></b>. <b>Qat'iy rejimsız</b> esा u <b>global obyekt</b> (brauzerda <code>window</code>, Node'da <code>globalThis</code>) bo'lıb qoladı — shuning uchun <code>(f = user.hi)()</code> yoki <code>(0, user.hi)()</code> qat'iy rejimsız xato bermaydi, lekin <code>this</code> noto'g'rı.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Havola turi</b> — tilning <b>ichkı</b> turı; nuqta <code>.</code> xususiyat qiymatını ham, u olingan <b>obyektnı</b> ham saqlaydı.</li><li>Bu <code>()</code> chaqirιshda obyektnı olıb <b><code>this</code></b> o'rnatιsh uchun kerak.</li><li>Uchlık: <b><code>(base, name, strict)</code></b> — <code>base</code> obyekt, <code>name</code> nom, <code>strict</code> rejim.</li><li><code>this</code> faqat <b><code>obj.method()</code></b> / <b><code>obj['method']()</code></b> da to'g'rı; boshqa amallar havolanı <b>oddiy funksiyaga</b> aylantiradı.</li><li>Yo'qolgan <code>this</code>: strict'da <b><code>undefined</code></b>, rejimsız <b>global obyekt</b>. Yechım — <b><code>bind</code></b>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Nuqta <code>.</code> qaytaradıgan ichkı tur?"
+  },
+  {
+   "q": "Uchlıkning birinchı qismı (obyekt)?"
+  },
+  {
+   "q": "Uchlıkning ikkinchı qismı (nom)?"
+  },
+  {
+   "q": "this to'g'rı uzatiladıgan sintaksis?"
+  },
+  {
+   "q": "this yo'qolishıni hal qilιsh?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>user.hi()</code> da this?",
+   "options": [
+    "hi",
+    "global",
+    "user",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>let hi = user.hi; hi()</code> da this (strict)?",
+   "options": [
+    "hi",
+    "user",
+    "global",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Nuqta <code>.</code> nimani qaytaradı?",
+   "options": [
+    "Obyekt",
+    "Funksiya",
+    "Havola turi (uchlık)",
+    "this"
+   ]
+  },
+  {
+   "q": "<code>(cond ? user.hi : user.bye)()</code> da?",
+   "options": [
+    "this yo'qoladı",
+    "this = user",
+    "Ishlaydı",
+    "base"
+   ]
+  },
+  {
+   "q": "<code>user['hi']()</code> da this?",
+   "options": [
+    "Xato",
+    "global",
+    "user",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Uchlıkning <code>strict</code> qismı?",
+   "options": [
+    "Bajarιsh rejimı",
+    "Funksiya",
+    "Obyekt",
+    "Nom"
+   ]
+  },
+  {
+   "q": "Rejimsız yo'qolgan this?",
+   "options": [
+    "undefined",
+    "user",
+    "null",
+    "Global obyekt"
+   ]
+  },
+  {
+   "q": "this'nı qotirιsh yechimı?",
+   "options": [
+    "nuqta",
+    "call",
+    "bind(user)",
+    "yangı obyekt"
+   ]
+  }
+ ]
+}
