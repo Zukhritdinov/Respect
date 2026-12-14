@@ -1686,20 +1686,19 @@
   },
   {
    "id": 105,
-   "title": "Koordinatalar",
-   "emoji": "📘",
-   "description": "Elementlarni siljitish uchun ikki koordinata tizimi: oynaga nisbatan (clientX/clientY, position:fixed kabi) va hujjatga nisbatan (pageX/pageY, position:absolute…",
    "group": "Brauzer",
+   "title": "Koordinatalar",
+   "emoji": "🧭",
+   "description": "Elementlarni siljitish uchun ikki koordinata tizimi: oynaga nisbatan (clientX/Y, fixed kabi) va hujjatga nisbatan (pageX/Y, absolute kabi). getBoundingClientRect, DOMRect, elementFromPoint va hujjat koordinatalarini hisoblash.",
    "lessons": [
     {
      "id": "105.1",
      "title": "Koordinatalar",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 5
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Elementga <code>getBoundingClientRect</code> qo'llab, <code>x/y/width/height/right/bottom</code> ni chiqaring.</p><p>2) Sahifanı aylantirıb, <code>client</code> koordinatasının o'zgarganını, <code>page</code> ning o'zgarmaganini tekshiring.</p><p>3) <code>getCoords(elem)</code> yordamchısı bilan elementnı hujjat bo'ylab joylashtiring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 106,
@@ -6389,6 +6388,53 @@
      "Xato",
      "Ishlamaydi (DOM yo'q)",
      "Ishlaydı"
+    ]
+   }
+  ],
+  "105": [
+   {
+    "q": "DOMRect ni nima aniqlaydı?",
+    "options": [
+     "id",
+     "Faqat top",
+     "CSS",
+     "x/y + width/height"
+    ]
+   },
+   {
+    "q": "Manfiy <code>top</code> qachon?",
+    "options": [
+     "Doim",
+     "Xato",
+     "Hech",
+     "Element oynadan yuqorıda"
+    ]
+   },
+   {
+    "q": "<code>elementFromPoint</code> koordinatası?",
+    "options": [
+     "Ekran",
+     "CSS",
+     "Hujjatga",
+     "Oynaga nisbatan"
+    ]
+   },
+   {
+    "q": "<code>position:fixed</code> uchun qaysı koordinata?",
+    "options": [
+     "page (hujjat)",
+     "CSS right",
+     "Ekran",
+     "client (oyna)"
+    ]
+   },
+   {
+    "q": "<code>position:absolute</code> uchun?",
+    "options": [
+     "fixed",
+     "page (hujjat)",
+     "client (oyna)",
+     "Ekran"
     ]
    }
   ],

@@ -1,1 +1,98 @@
-{"id":"105.1","topic":105,"title":"Koordinatalar","html":"","hasInit":false,"interactive":true,"sections":5,"exercises":[],"quiz":[{"q":"Oynaga nisbatan koordinatalar CSS dagi qaysi pozitsiyaga mos?","options":["<code>position:fixed</code>","<code>position:absolute</code>","<code>position:relative</code>","<code>position:static</code>"]},{"q":"Hujjatga nisbatan koordinatalar?","options":["<code>position:absolute (yuqori daraja)</code>","<code>position:fixed</code>","<code>position:sticky</code>","<code>float</code>"]},{"q":"Oyna koordinatalari qanday belgilanadi?","options":["<code>clientX/clientY</code>","<code>pageX/pageY</code>","<code>offsetX/offsetY</code>","<code>screenX/screenY</code>"]},{"q":"Hujjat koordinatalari?","options":["<code>pageX/pageY</code>","<code>clientX/clientY</code>","<code>docX/docY</code>","<code>scrollX/scrollY</code>"]},{"q":"Aylantirilganda qaysi koordinata o‘zgaradi?","options":["clientY","pageY","Ikkalasi","Hech qaysi"]},{"q":"Sahifa eng boshida bo‘lsa?","options":["Ikki tizim mos keladi","pageY doim katta","clientY 0","Farq qiladi"]},{"q":"getBoundingClientRect qaytaradi?","options":["<code>DOMRect obyekti</code>","<code>Massiv</code>","<code>Satr</code>","<code>Element</code>"]},{"q":"DOMRect ning asosiy xossalari?","options":["x, y, width, height","top, left faqat","left, right faqat","offset va client"]},{"q":"right = ?","options":["<code>x + width</code>","<code>CSS right kabi o‘ngdan masofa</code>","<code>width</code>","<code>x - width</code>"]},{"q":"bottom = ?","options":["<code>y + height</code>","<code>Oyna pastidan masofa</code>","<code>height</code>","<code>y</code>"]},{"q":"Koordinatalar kasr bo‘lishi mumkinmi?","options":["Ha, masalan 10.5","Yo‘q","Faqat Firefox da","Faqat zoom da"]},{"q":"getBoundingClientRect().top manfiy bo‘lishi mumkinmi?","options":["Ha — element oynadan yuqorida","Yo‘q","Faqat RTL","Faqat iframe da"]},{"q":"Nega left/top ham bor, x/y bor ekan?","options":["width/height manfiy bo‘lsa farq qiladi; qulaylik uchun","Tarixiy xato","Ular har doim farq qiladi","IE uchun"]},{"q":"getBoundingClientRect natijasida width manfiy bo‘ladimi?","options":["Amalda yo‘q — doim musbat","Ha, ko‘pincha","Faqat RTL da","Aylantirilganda"]},{"q":"IE va eski Edge da x/y?","options":["Qo‘llab-quvvatlanmaydi — top/left ishlating","Ishlaydi","Faqat x","Faqat polifil bilan ishlamaydi"]},{"q":"CSS right va DOMRect right?","options":["Har xil: CSS — o‘ng chetdan, JS — chap chetdan","Bir xil","JS — o‘ng chetdan","CSS — chap chetdan"]},{"q":"Nuqtadagi eng chuqur element?","options":["<code>document.elementFromPoint(x, y)</code>","<code>document.getElementAt(x, y)</code>","<code>window.pointElement</code>","<code>elem.closest(x, y)</code>"]},{"q":"elementFromPoint qaysi koordinatalarda?","options":["Oyna (client)","Hujjat (page)","Ekran","Element"]},{"q":"Oynadan tashqaridagi nuqta uchun elementFromPoint?","options":["<code>null</code>","<code>document.body</code>","<code>html</code>","<code>Xato</code>"]},{"q":"elementFromPoint(-1, 0).style ...?","options":["Xato — null ning xossasi yo‘q","Ishlaydi","body ga qo‘llanadi","Hech narsa"]},{"q":"position:fixed xabar aylantirilganda?","options":["Oynada joyida qoladi — elementdan «suzib» ketadi","Element bilan siljiydi","Yo‘qoladi","Sakraydi"]},{"q":"Element yonida doim turuvchi xabar uchun?","options":["position:absolute + hujjat koordinatalari","position:fixed + client koordinatalar","position:static","float"]},{"q":"pageY = ?","options":["<code>clientY + pageYOffset</code>","<code>clientY - pageYOffset</code>","<code>clientY</code>","<code>pageYOffset</code>"]},{"q":"Hujjat koordinatalarini qaytaruvchi standart metod bormi?","options":["Yo‘q — getCoords ni o‘zimiz yozamiz","Ha, getPageRect","Ha, offsetTop","Ha, getCoords"]},{"q":"getCoords(elem).top?","options":["<code>elem.getBoundingClientRect().top + window.pageYOffset</code>","<code>elem.offsetTop</code>","<code>elem.clientTop</code>","<code>elem.scrollTop</code>"]},{"q":"style.left ga koordinata berishda?","options":["<code>coords.left + 'px'</code>","<code>coords.left</code>","<code>coords</code>","<code>Math.round(coords)</code>"]},{"q":"Ichki yuqori chap burchak (ramka ichida)?","options":["<code>rect.left + elem.clientLeft, rect.top + elem.clientTop</code>","<code>rect.left, rect.top</code>","<code>rect.right, rect.bottom</code>","<code>offsetLeft, offsetTop</code>"]},{"q":"Eslatmani anchor ustiga (top-out) qo‘yish: top = ?","options":["<code>anchor top − note.offsetHeight</code>","<code>anchor top</code>","<code>anchor bottom</code>","<code>anchor top + note.offsetHeight</code>"]},{"q":"right-in: left = ?","options":["<code>anchor left + anchor.offsetWidth − note.offsetWidth</code>","<code>anchor right</code>","<code>anchor left</code>","<code>anchor left − note.offsetWidth</code>"]},{"q":"Qaysi koordinata tizimi har doim yaxshiroq?","options":["Vaziyatga bog‘liq — fixed va absolute kabi","Doim client","Doim page","Hech qaysi"]}]}
+{
+ "id": "105.1",
+ "topic": 105,
+ "title": "Koordinatalar",
+ "html": "<h2>Ikki koordinata tizimı</h2>\n<p>Ko'pchilık metodlar ikki tizimdan birıda ishlaydı: <b>oynaga nisbatan</b> (<code>clientX/clientY</code>, <code>position:fixed</code> kabı — hisob oynanıng yuqorı chap burchagidan) va <b>hujjatga nisbatan</b> (<code>pageX/pageY</code>, <code>position:absolute</code> kabı — hujjat boshidan). Sahifa <b>aylantirilsa</b>, client koordinatalar o'zgaradı, page koordinatalar esa <b>o'zgarmaydi</b>.</p>\n<h2>getBoundingClientRect</h2>\n<p><b><code>elem.getBoundingClientRect()</code></b> — elementnı o'rab turgan to'rtburchakning <b>oynaga nisbatan</b> koordinatalarını <b>DOMRect</b> obyektı sifatıda qaytaradı: <code>x</code>/<code>y</code>, <code>width</code>/<code>height</code>, va qulaylık uchun <code>top</code>/<code>bottom</code>/<code>left</code>/<code>right</code>.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> elem = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\n<span class=\"t\">document</span>.body.append(elem);\nelem.style.cssText = <span class=\"s\">\"position:fixed;left:120px;top:60px;width:180px;height:80px\"</span>;\n\n<span class=\"k\">let</span> r = elem.getBoundingClientRect();\n<span class=\"t\">console</span>.log(r.x + <span class=\"s\">\", \"</span> + r.y);           <span class=\"c\">// 120, 60 — boshi</span>\n<span class=\"t\">console</span>.log(r.width + <span class=\"s\">\", \"</span> + r.height);  <span class=\"c\">// 180, 80</span>\n<span class=\"t\">console</span>.log(r.right + <span class=\"s\">\", \"</span> + r.bottom);  <span class=\"c\">// 300, 140 — x+width, y+height</span>\n<span class=\"t\">console</span>.log(r.left === r.x);             <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(r.top === r.y);              <span class=\"c\">// true</span>\n\nelem.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">120, 60\n180, 80\n300, 140\ntrue\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.createElement(\\&quot;div\\&quot;);\\ndocument.body.append(elem);\\nelem.style.cssText = \\&quot;position:fixed;left:120px;top:60px;width:180px;height:80px\\&quot;;\\n\\nlet r = elem.getBoundingClientRect();\\nconsole.log(r.x + \\&quot;, \\&quot; + r.y);           // 120, 60 — boshi\\nconsole.log(r.width + \\&quot;, \\&quot; + r.height);  // 180, 80\\nconsole.log(r.right + \\&quot;, \\&quot; + r.bottom);  // 300, 140 — x+width, y+height\\nconsole.log(r.left === r.x);             // true\\nconsole.log(r.top === r.y);              // true\\n\\nelem.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>DOMRect xossaları</h2>\n<p><code>x</code>/<code>y</code> va <code>width</code>/<code>height</code> to'rtburchaknı <b>to'liq</b> aniqlaydı. Qolganları — qulaylık uchun: <b><code>left = x</code></b>, <b><code>top = y</code></b>, <b><code>right = x + width</code></b>, <b><code>bottom = y + height</code></b>. Koordinatalar <b>kasr</b> (<code>10.5</code>) yoki <b>manfiy</b> (element oynadan yuqorıga chiqıb ketsa) bo'lιshi mumkın.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> elem = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\n<span class=\"t\">document</span>.body.append(elem);\nelem.style.cssText = <span class=\"s\">\"position:fixed;left:10px;top:20px;width:100px;height:50px\"</span>;\n\n<span class=\"k\">let</span> r = elem.getBoundingClientRect();\n<span class=\"t\">console</span>.log(r.right === r.x + r.width);     <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(r.bottom === r.y + r.height);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(r.left === r.x, r.top === r.y); <span class=\"c\">// true true</span>\n\nelem.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\ntrue true</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let elem = document.createElement(\\&quot;div\\&quot;);\\ndocument.body.append(elem);\\nelem.style.cssText = \\&quot;position:fixed;left:10px;top:20px;width:100px;height:50px\\&quot;;\\n\\nlet r = elem.getBoundingClientRect();\\nconsole.log(r.right === r.x + r.width);     // true\\nconsole.log(r.bottom === r.y + r.height);   // true\\nconsole.log(r.left === r.x, r.top === r.y); // true true\\n\\nelem.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> JS'dagi <code>right</code>/<code>bottom</code> CSS'dagi <code>position:fixed</code> ning <code>right</code>/<code>bottom</code> idan <b>farq qiladı</b>! JS'da barcha koordinatalar <b>yuqorı chap</b> burchakdan sanaladi, CSS'da esa <code>right</code> — o'ng chetdan masofa.</div>\n<h2>client va page: aylantirιshda farqı</h2>\n<p>Mana tizimlar farqı. <code>position:absolute</code> element hujjatda turaptı. Sahifa aylantirilsa, uning <b>oynaga nisbatan</b> (<code>getBoundingClientRect().top</code>) qiymatı o'zgaradı, lekin <b>hujjatga nisbatan</b> (<code>+ pageYOffset</code>) qiymatı <b>o'zgarmaydi</b>.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"3000px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n\n<span class=\"k\">let</span> elem = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\nelem.style.cssText = <span class=\"s\">\"position:absolute;left:0;top:500px;width:10px;height:10px\"</span>;\n<span class=\"t\">document</span>.body.append(elem);\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\n<span class=\"t\">console</span>.log(elem.getBoundingClientRect().top);                   <span class=\"c\">// 500 (oyna)</span>\n<span class=\"t\">console</span>.log(elem.getBoundingClientRect().top + <span class=\"t\">window</span>.pageYOffset); <span class=\"c\">// 500 (hujjat)</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 200);   <span class=\"c\">// 200px pastga aylantiramiz</span>\n<span class=\"t\">console</span>.log(elem.getBoundingClientRect().top);                   <span class=\"c\">// 300 (oyna) — kamaydi</span>\n<span class=\"t\">console</span>.log(elem.getBoundingClientRect().top + <span class=\"t\">window</span>.pageYOffset); <span class=\"c\">// 500 (hujjat) — o'sha</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\ntall.remove();\nelem.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">500\n500\n300\n500</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;3000px\\&quot;;\\ndocument.body.append(tall);\\n\\nlet elem = document.createElement(\\&quot;div\\&quot;);\\nelem.style.cssText = \\&quot;position:absolute;left:0;top:500px;width:10px;height:10px\\&quot;;\\ndocument.body.append(elem);\\n\\nwindow.scrollTo(0, 0);\\nconsole.log(elem.getBoundingClientRect().top);                   // 500 (oyna)\\nconsole.log(elem.getBoundingClientRect().top + window.pageYOffset); // 500 (hujjat)\\n\\nwindow.scrollTo(0, 200);   // 200px pastga aylantiramiz\\nconsole.log(elem.getBoundingClientRect().top);                   // 300 (oyna) — kamaydi\\nconsole.log(elem.getBoundingClientRect().top + window.pageYOffset); // 500 (hujjat) — o&#x27;sha\\n\\nwindow.scrollTo(0, 0);\\ntall.remove();\\nelem.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <b><code>pageY = clientY + pageYOffset</code></b> (aylantirilgan masofa). <code>getBoundingClientRect</code> oynaga nisbatan beradı — hujjat koordinatasını olιsh uchun joriy aylantirιshnı qo'shamız.</div>\n<h2>elementFromPoint(x, y)</h2>\n<p><b><code>document.elementFromPoint(x, y)</code></b> — <b>oynaga nisbatan</b> (x, y) nuqtadagi eng <b>chuqur</b> (ichma-ich) elementnı qaytaradı. Nuqta oynadan tashqarıda bo'lsa — <b><code>null</code></b>.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\nbox.style.cssText = <span class=\"s\">\"position:fixed;left:0;top:0;width:200px;height:100px;z-index:99999\"</span>;\nbox.innerHTML = <span class=\"s\">'&lt;p id=\"inner\" style=\"margin:0\"&gt;matn&lt;/p&gt;'</span>;\n<span class=\"t\">document</span>.body.append(box);\n\n<span class=\"k\">let</span> el = <span class=\"t\">document</span>.elementFromPoint(50, 10);   <span class=\"c\">// (50,10) nuqtadagi element</span>\n<span class=\"t\">console</span>.log(el.id);                            <span class=\"c\">// inner — eng chuqur element</span>\n<span class=\"t\">console</span>.log(el.tagName);                       <span class=\"c\">// P</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.elementFromPoint(-10, 10)); <span class=\"c\">// null — oynadan tashqari</span>\n\nbox.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">inner\nP\nnull</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let box = document.createElement(\\&quot;div\\&quot;);\\nbox.style.cssText = \\&quot;position:fixed;left:0;top:0;width:200px;height:100px;z-index:99999\\&quot;;\\nbox.innerHTML = &#x27;&lt;p id=\\&quot;inner\\&quot; style=\\&quot;margin:0\\&quot;&gt;matn&lt;/p&gt;&#x27;;\\ndocument.body.append(box);\\n\\nlet el = document.elementFromPoint(50, 10);   // (50,10) nuqtadagi element\\nconsole.log(el.id);                            // inner — eng chuqur element\\nconsole.log(el.tagName);                       // P\\nconsole.log(document.elementFromPoint(-10, 10)); // null — oynadan tashqari\\n\\nbox.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Hujjatga nisbatan koordinatalar</h2>\n<p><code>getBoundingClientRect</code> <b>oynaga</b> nisbatan beradı. Elementnı <b>hujjat</b> bo'ylab joylashtirιsh (<code>position:absolute</code>) uchun aylantirιshnı qo'shamız — mana universal <b><code>getCoords</code></b> yordamchısı.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"3000px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n\n<span class=\"k\">let</span> elem = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\nelem.style.cssText = <span class=\"s\">\"position:absolute;left:0;top:500px;width:10px;height:10px\"</span>;\n<span class=\"t\">document</span>.body.append(elem);\n\n<span class=\"k\">function</span> getCoords(el) {\n  <span class=\"k\">let</span> box = el.getBoundingClientRect();\n  <span class=\"k\">return</span> {\n    top: box.top + <span class=\"t\">window</span>.pageYOffset,\n    left: box.left + <span class=\"t\">window</span>.pageXOffset,\n    bottom: box.bottom + <span class=\"t\">window</span>.pageYOffset,\n    right: box.right + <span class=\"t\">window</span>.pageXOffset,\n  };\n}\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\n<span class=\"k\">let</span> c = getCoords(elem);\n<span class=\"t\">console</span>.log(c.top, c.left, c.bottom, c.right);   <span class=\"c\">// 500 0 510 10</span>\n\ntall.remove();\nelem.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">500 0 510 10</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;3000px\\&quot;;\\ndocument.body.append(tall);\\n\\nlet elem = document.createElement(\\&quot;div\\&quot;);\\nelem.style.cssText = \\&quot;position:absolute;left:0;top:500px;width:10px;height:10px\\&quot;;\\ndocument.body.append(elem);\\n\\nfunction getCoords(el) {\\n  let box = el.getBoundingClientRect();\\n  return {\\n    top: box.top + window.pageYOffset,\\n    left: box.left + window.pageXOffset,\\n    bottom: box.bottom + window.pageYOffset,\\n    right: box.right + window.pageXOffset,\\n  };\\n}\\n\\nwindow.scrollTo(0, 0);\\nlet c = getCoords(elem);\\nconsole.log(c.top, c.left, c.bottom, c.right);   // 500 0 510 10\\n\\ntall.remove();\\nelem.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Ikki tizim: <b>oynaga nisbatan</b> (<code>clientX/Y</code>, <code>fixed</code>) va <b>hujjatga nisbatan</b> (<code>pageX/Y</code>, <code>absolute</code>).</li><li><b><code>getBoundingClientRect()</code></b> — DOMRect (<code>x</code>/<code>y</code>, <code>width</code>/<code>height</code>, <code>top</code>/<code>bottom</code>/<code>left</code>/<code>right</code>), <b>oynaga</b> nisbatan.</li><li><code>right = x + width</code>, <code>bottom = y + height</code>; koordinatalar kasr yoki manfiy bo'lιshi mumkın.</li><li>Aylantirιshda <b>client</b> o'zgaradı, <b>page</b> (<code>client + pageYOffset</code>) <b>o'zgarmaydi</b>.</li><li><b><code>elementFromPoint(x, y)</code></b> — nuqtadagi eng chuqur element (tashqarıda <code>null</code>); hujjat koordinatası — <code>rect + pageXOffset/pageYOffset</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Oynaga nisbatan koordinatalar metodı?"
+  },
+  {
+   "q": "Nuqtadagi elementnı topadı?"
+  },
+  {
+   "q": "<code>fixed</code> qaysı tizimda?"
+  },
+  {
+   "q": "<code>absolute</code> qaysı tizimda?"
+  },
+  {
+   "q": "page = client + ?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>getBoundingClientRect</code> qaysı tizim?",
+   "options": [
+    "Ekran",
+    "CSS",
+    "Oynaga nisbatan",
+    "Hujjatga"
+   ]
+  },
+  {
+   "q": "<code>right</code> DOMRect'da?",
+   "options": [
+    "Manfiy",
+    "O'ng chetdan",
+    "CSS",
+    "x + width"
+   ]
+  },
+  {
+   "q": "Aylantirγanda <code>clientY</code>?",
+   "options": [
+    "null",
+    "Xato",
+    "O'zgarmaydi",
+    "O'zgaradı"
+   ]
+  },
+  {
+   "q": "Aylantirγanda <code>pageY</code>?",
+   "options": [
+    "0",
+    "O'zgarmaydi",
+    "O'zgaradı",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>elementFromPoint</code> tashqarıda?",
+   "options": [
+    "0",
+    "null",
+    "body",
+    "Xato"
+   ]
+  },
+  {
+   "q": "DOMRect koordinatası kasrmı?",
+   "options": [
+    "Faqat butun",
+    "Manfiy emas",
+    "Xato",
+    "Bo'lιshi mumkın"
+   ]
+  },
+  {
+   "q": "Hujjat koordinatası?",
+   "options": [
+    "client",
+    "rect",
+    "Xato",
+    "rect + pageYOffset"
+   ]
+  },
+  {
+   "q": "<code>r.left === r.x</code> (musbat w/h)?",
+   "options": [
+    "false",
+    "true",
+    "Xato",
+    "null"
+   ]
+  }
+ ]
+}
