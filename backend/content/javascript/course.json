@@ -1350,20 +1350,19 @@
   },
   {
    "id": 84,
-   "title": "Eksport va import",
-   "emoji": "📘",
-   "description": "export va import direktivalarining barcha variantlari: e’londan oldin va alohida eksport, import *, as bilan qayta nomlash, standart eksport (export default), default…",
    "group": "Chuqur",
+   "title": "Eksport va import",
+   "emoji": "🔀",
+   "description": "export va import direktivalarining barcha variantlari: e'londan oldin va alohida eksport, import *, as bilan qayta nomlash, standart eksport (export default), «default» nomi va qayta eksport (export … from).",
    "lessons": [
     {
      "id": "84.1",
      "title": "Eksport va import",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 13
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Modulda 2 funksiyanı <code>export { a, b }</code> bilan eksport qilıb, <code>import * as</code> orqalı chaqiring.</p><p>2) Bitta klassnı <code>export default</code> qilıb, uni <b>turlı nomlar</b> bilan import qilıb ko'ring.</p><p>3) <code>auth/index.mjs</code> yasab, <code>export { ... } from</code> orqalı ikkı modulnı qayta eksport qiling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 85,
@@ -5423,6 +5422,53 @@
      "Faqat xato",
      "Modullarnı yig'adı/optimallashtiradı",
      "Server"
+    ]
+   }
+  ],
+  "84": [
+   {
+    "q": "<code>export class User {}</code> oxirıda <code>;</code>?",
+    "options": [
+     "Majburiy",
+     "Doim",
+     "Kerak emas",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>import {MyUser} from './user.js'</code> (nomli <code>User</code>)?",
+    "options": [
+     "default",
+     "Xato — aynan nom kerak",
+     "as qo'shadı",
+     "Ishlaydı"
+    ]
+   },
+   {
+    "q": "<code>import</code> fayl oxirıda yozilsa?",
+    "options": [
+     "undefined",
+     "Xato",
+     "Oxirgı ishlaydı",
+     "Baribir ishlaydı (ko'tariladi)"
+    ]
+   },
+   {
+    "q": "<code>default</code>siz nomsız eksport?",
+    "options": [
+     "SyntaxError",
+     "Ishlaydı",
+     "default bo'ladı",
+     "undefined"
+    ]
+   },
+   {
+    "q": "Nomli eksport nega yaxshı?",
+    "options": [
+     "Qavssız",
+     "Nomini o'zı bilan olıb yuradı",
+     "Tezroq",
+     "Bitta"
     ]
    }
   ],
