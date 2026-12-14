@@ -1,1 +1,98 @@
-{"id":"75.1","topic":75,"title":"Promislar zanjiri","html":"","hasInit":false,"interactive":true,"sections":11,"exercises":[],"quiz":[{"q":"Promislar zanjirining g‘oyasi?","options":["Natija .then ishlovchilari zanjiri bo‘ylab uzatiladi","Bir nechta promis parallel ishlaydi","Promis qayta bajariladi","Xatolar yashiriladi"]},{"q":"Nega .then dan keyin yana .then chaqirish mumkin?","options":["promise.then ham promis qaytaradi","then o‘sha promisni qaytaradi","then massiv qaytaradi","Bu sintaksis xatosi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve(1)\n  .then(r =&gt; r + 1)\n  .then(r =&gt; r * 3)\n  .then(alert);</code></pre>","options":["<code>6</code>","<code>4</code>","<code>3</code>","<code>2</code>"]},{"q":"Bitta promisga uchta .then qo‘shish — bu?","options":["Zanjir emas: hammasi bir xil natijani oladi","Zanjir","Xato","Promis uch marta bajariladi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = Promise.resolve(2);\np.then(r =&gt; r * 2);\np.then(alert);</code></pre>","options":["<code>2</code>","<code>4</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Ishlovchi promis qaytarsa?","options":["Keyingi ishlovchilar uni kutadi va natijasini oladi","Promis obyekti keyingi then ga o‘tadi","Xato","E’tiborsiz qoldiriladi"]},{"q":"Natija nima bo‘ladi (vaqt)?<pre class=\"qcode\"><code>Promise.resolve(1)\n  .then(r =&gt; new Promise(res =&gt; setTimeout(() =&gt; res(r + 1), 1000)))\n  .then(alert);</code></pre>","options":["<code>1 soniyadan keyin 2</code>","<code>darhol 2</code>","<code>darhol [object Promise]</code>","<code>1 soniyadan keyin 1</code>"]},{"q":"Promislar zanjiri kodi qaysi tomonga o‘sadi?","options":["Pastga (tekis)","O‘ngga (piramida)","Chapga","O‘smaydi"]},{"q":".then ni har bir loadScript ga ichma-ich qo‘shish qachon maqbul?","options":["Ichki funksiya tashqi o‘zgaruvchilarga (script1…) kirishi kerak bo‘lsa","Har doim","Hech qachon","Faqat 2 ta skriptda"]},{"q":"«Thenable» nima?","options":["then metodi bor istalgan obyekt","Promis turi","then bilan tugaydigan funksiya","Tugagan promis"]},{"q":"Thenable qaytarilganda JavaScript nima qiladi?","options":["Uning then(resolve, reject) ini chaqiradi va kutadi","Uni keyingi then ga obyekt sifatida beradi","Xato tashlaydi","E’tiborsiz qoldiradi"]},{"q":"Thenable ning foydasi?","options":["Kutubxonalar Promise dan meros olmasdan zanjirga qo‘shila oladi","Tezroq ishlaydi","Sinxron bo‘ladi","Xatolarni yashiradi"]},{"q":"fetch(url) nima qaytaradi?","options":["Promis — response obyekti bilan bajariladi","Matn","JSON obyekt","undefined"]},{"q":"fetch promisi qachon bajariladi?","options":["Server sarlavhalarni yuborgach, javob to‘liq yuklanishidan oldin","Javob to‘liq yuklangach","So‘rov yuborilgan zahoti","Sahifa yuklanganda"]},{"q":"response.json() nima qaytaradi?","options":["Promis — JSON tahlil qilingan ma’lumot bilan","Obyektni darhol","Satr","Response"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve(5)\n  .then(r =&gt; { r * 2 })\n  .then(alert);</code></pre>","options":["<code>undefined</code>","<code>10</code>","<code>5</code>","<code>Xato</code>"]},{"q":"Nega asinxron funksiyalar har doim promis qaytarishi kerak?","options":["Keyin qo‘shimcha amallarni rejalashtirish uchun (kengaytirilish)","Tezlik uchun","Xotira uchun","Brauzer talab qiladi"]},{"q":"Avatar misolida birinchi variantning muammosi?","options":["Avatar olib tashlangandan keyin biror amal qilib bo‘lmaydi","Avatar ko‘rinmaydi","Ikki marta yuklanadi","fetch ishlamaydi"]},{"q":"Muammoning yechimi?","options":["setTimeout tugaganda resolve qiladigan new Promise qaytarish","setTimeout ni olib tashlash","await","Ikkinchi fetch"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>Promise.resolve(1)\n  .then(r =&gt; { throw new Error(&quot;x&quot;); })\n  .then(r =&gt; alert(&quot;then&quot;))\n  .catch(e =&gt; alert(e.message));</code></pre>","options":["<code>x</code>","<code>then</code>","<code>then, x</code>","<code>Hech narsa</code>"]},{"q":"promise.then(f1).catch(f2) va promise.then(f1, f2) farqi?","options":["Birinchisida f1 dagi xatoni f2 ushlaydi","Farqi yo‘q","Ikkinchisida f2 hech qachon ishlamaydi","Birinchisi sinxron"]},{"q":"Ishlovchidagi throw nima qiladi?","options":["then qaytargan promisni shu xato bilan rad etadi","Sahifani yiqitadi","E’tiborsiz","Asl promisni rad etadi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p1 = Promise.resolve(1);\nlet p2 = p1.then(r =&gt; r);\nalert(p1 === p2);</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Ketma-ket yuklashda loadScript ni kim chaqiradi?","options":["Oldingi .then ishlovchisi, return bilan","Hammasi boshida","Brauzer","finally"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>new Promise(r =&gt; r(1))\n  .then(r =&gt; ({ then(res) { res(r + 10); } }))\n  .then(alert);</code></pre>","options":["<code>11</code>","<code>[object Object]</code>","<code>1</code>","<code>undefined</code>"]},{"q":"loadJson(url) funksiyasi nima qaytarishi kerak?","options":["<code>fetch(url).then(response =&gt; response.json())</code>","<code>response.json()</code>","<code>fetch(url)</code>","<code>undefined</code>"]},{"q":".then(showAvatar) — nima uzatiladi?","options":["Oldingi natija (githubUser) showAvatar ga argument sifatida","showAvatar chaqiriladi va natijasi","Hech narsa","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let log = [];\nPromise.resolve()\n  .then(() =&gt; log.push('a'))\n  .then(() =&gt; log.push('b'));\nlog.push('c');\nsetTimeout(() =&gt; alert(log), 0);</code></pre>","options":["<code>c,a,b</code>","<code>a,b,c</code>","<code>a,c,b</code>","<code>c</code>"]},{"q":"Zanjirdagi har bir .then qachon ishlaydi?","options":["Oldingi promis tugagandan keyin","Hammasi bir vaqtda","Darhol","Faqat xato bo‘lsa"]},{"q":"Asinxron amallar ketma-ketligi uchun eng yaxshi usul (bu bobda)?","options":["Promislar zanjiri","Ichma-ich kolbeklar","Global o‘zgaruvchilar","setInterval"]}]}
+{
+ "id": "75.1",
+ "topic": 75,
+ "title": "Promislar zanjiri",
+ "html": "<h2>Zanjir: .then().then().then()</h2>\n<p><b><code>promise.then(...)</code></b> o'zı ham <b>yangı promis</b> qaytaradı — shuning uchun unda yana <code>.then</code> chaqırıb, <b>zanjir</b> quramız. Ishlovchı <b>qaytargan qiymat</b> o'sha promisning natijasıga aylanadı va <b>keyingı</b> <code>.then</code> ga o'tadı. Natijada qiymat zanjir bo'ylab oqadı: <code>1 → 2 → 4</code>.</p>\n<pre><span class=\"k\">let</span> h = (result) =&gt; {\n  <span class=\"t\">console</span>.log(result);\n  <span class=\"k\">return</span> result * 2;     <span class=\"c\">// qaytargan qiymat keyingi .then ga o'tadi</span>\n};\n\n<span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(1), 100))\n  .then(h)\n  .then(h)\n  .then(h);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n2\n4</pre></details>\n<h2>Klassik xato: bu zanjir emas</h2>\n<p>Yangı boshlovchilarning klassik xatosı: bitta promisga <b>ko'p mustaqıl</b> <code>.then</code> qo'shιsh — bu <b>zanjir emas</b>. Ular bir-biriga qiymat <b>uzatmaydi</b>, hamması <b>o'sha</b> promisning bir xil natijasını oladı.</p>\n<pre><span class=\"k\">let</span> promise = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(1), 100));\n\npromise.then((r) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"A: \"</span> + r));\npromise.then((r) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"B: \"</span> + r));\npromise.then((r) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"C: \"</span> + r));\n<span class=\"c\">// hammasi bir xil natijani (1) oladi — zanjir emas</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">A: 1\nB: 1\nC: 1</pre></details>\n<h2>Ishlovchi promis qaytarsa — kutiladı</h2>\n<p>Agar <code>.then</code> ning ishlovchisı <b>promis qaytarsa</b>, zanjirning keyingı elementı u <b>bajarilishını kutadı</b>, keyin uning <b>natijasını</b> oladı. Shundaı qilıb asinxron amallar zanjirını quramız — bu safar oralıqda pauzalar bor.</p>\n<pre><span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(1), 100))\n  .then((result) =&gt; {\n    <span class=\"t\">console</span>.log(result);               <span class=\"c\">// 1</span>\n    <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(result * 2), 100));\n  })\n  .then((result) =&gt; {\n    <span class=\"t\">console</span>.log(result);               <span class=\"c\">// 2</span>\n    <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((res) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; res(result * 2), 100));\n  })\n  .then((result) =&gt; <span class=\"t\">console</span>.log(result)); <span class=\"c\">// 4</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n2\n4</pre></details>\n<h2>Misol: skriptlarnı ketma-ket yuklash</h2>\n<p>Promisli <code>loadScript</code> bilan skriptlarnı <b>birin-ketin</b> yuklamız: har <code>.then</code> ichida keyingı <code>loadScript</code> nı <b><code>return</code></b> qilamız — zanjir uni kutadı. Kod <b>pastga</b> o'sadı (tekis), «kolbeklar piramidası» yo'q.</p>\n<pre><span class=\"k\">function</span> loadScript(src) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(src), 100));\n}\n\nloadScript(<span class=\"s\">\"1.js\"</span>)\n  .then((s) =&gt; { <span class=\"t\">console</span>.log(s + <span class=\"s\">\" yuklandi\"</span>); <span class=\"k\">return</span> loadScript(<span class=\"s\">\"2.js\"</span>); })\n  .then((s) =&gt; { <span class=\"t\">console</span>.log(s + <span class=\"s\">\" yuklandi\"</span>); <span class=\"k\">return</span> loadScript(<span class=\"s\">\"3.js\"</span>); })\n  .then((s) =&gt; <span class=\"t\">console</span>.log(s + <span class=\"s\">\" yuklandi — hammasi tayyor\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1.js yuklandi\n2.js yuklandi\n3.js yuklandi — hammasi tayyor</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Texnık jihatdan har <code>loadScript</code> ga <code>.then</code> nı <b>ichma-ich</b> qo'shsa ham bo'ladi, lekin unda kod yana <b>o'ngga o'sadi</b> — kolbeklardagi muammo qaytadı. Shuning uchun <b>zanjir</b> afzalroq.</div>\n<h2>Thenable obyektlar</h2>\n<p>Ishlovchı aynan promis emas, balkı <b><code>.then</code> metodı bor</b> istalgan obyekt (<b>thenable</b>) nı qaytarishı mumkin — u promis kabı qayta ishlanadı. JS uning <code>then(resolve, reject)</code> metodını chaqiradı. Bu uchinchı tomon kutubxonalarıga o'z «promisga mos» obyektlarını berιsh imkonını beradı.</p>\n<pre><span class=\"k\">class</span> Thenable {\n  constructor(num) { <span class=\"k\">this</span>.num = num; }\n  then(resolve, reject) {\n    <span class=\"t\">console</span>.log(<span class=\"s\">\"then metodi chaqirildi\"</span>);\n    <span class=\"t\">setTimeout</span>(() =&gt; resolve(<span class=\"k\">this</span>.num * 2), 100);   <span class=\"c\">// promis kabi</span>\n  }\n}\n\n<span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; resolve(1))\n  .then((result) =&gt; <span class=\"k\">new</span> Thenable(result))   <span class=\"c\">// thenable qaytardik</span>\n  .then((result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"natija: \"</span> + result));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">then metodi chaqirildi\nnatija: 2</pre></details>\n<h2>Real misol: fetch (tarmoq so'rovı)</h2>\n<p>Frontend'da promislar ko'pincha <b>tarmoq so'rovları</b> uchun. <code>fetch(url)</code> promis qaytaradı → <code>response</code> obyektı; to'liq ma'lumotnı o'qιsh uchun <code>response.json()</code> (u ham promis). Quyida tarmoqnı <b>soxta fetch</b> bilan taqlıd qilamız.</p>\n<pre><span class=\"c\">// tarmoqni taqlid qiluvchi soxta fetch</span>\n<span class=\"k\">function</span> fetchUser() {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt;\n    <span class=\"t\">setTimeout</span>(() =&gt; resolve({\n      json: () =&gt; <span class=\"t\">Promise</span>.resolve({ name: <span class=\"s\">\"iliakan\"</span>, isAdmin: <span class=\"k\">true</span> }),\n    }), 100)\n  );\n}\n\nfetchUser()\n  .then((response) =&gt; response.json())   <span class=\"c\">// yana promis qaytaradi</span>\n  .then((user) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Foydalanuvchi: \"</span> + user.name));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Foydalanuvchi: iliakan</pre></details>\n<h2>Har doim promis qaytaring</h2>\n<p>Qoida: <b>barcha asinxron amallar promis qaytarsın</b> — shunda ulardan <b>keyin</b> boshqa amal rejalashtirιsh mumkin. Quyida <code>showUser</code> «ko'rsatιsh tugaganda» resolve qiladıgan promis qaytaradı, zanjirning keyingı <code>.then</code> esა uni kutadı.</p>\n<pre><span class=\"k\">function</span> showUser(user) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; {\n    <span class=\"t\">console</span>.log(user.name + <span class=\"s\">\" ko'rsatilmoqda...\"</span>);\n    <span class=\"t\">setTimeout</span>(() =&gt; resolve(user), 100);   <span class=\"c\">// ko'rsatish tugadi</span>\n  });\n}\n\n<span class=\"t\">Promise</span>.resolve({ name: <span class=\"s\">\"iliakan\"</span> })\n  .then(showUser)\n  .then((user) =&gt; <span class=\"t\">console</span>.log(user.name + <span class=\"s\">\" ni ko'rsatish tugadi\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">iliakan ko'rsatilmoqda...\niliakan ni ko'rsatish tugadi</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Takrorlanadıgan kodnı <b>alohida funksiyalarga</b> (<code>loadJson</code>, <code>loadUser</code>, <code>showUser</code>...) ajratıb, zanjirnı toza va qayta ishlatiladıgan qilamız: <code>loadJson(url).then(loadUser).then(showUser)...</code>.</div>\n<h2>.then yangı promis qaytaradı (to'liq manzara)</h2>\n<p><code>p2 = p1.then(...)</code> — <code>p2</code> <b>boshqa</b>, yangı promis. Ishlovchı: <b>qiymat qaytarsa</b> → shu qiymat bilan resolve; <b>promis/thenable qaytarsa</b> → uni kutib resolve/reject; <b>xato tashlasa</b> → shu xato bilan reject (keyingı <code>.catch</code> ushlaydı).</p>\n<pre><span class=\"k\">let</span> p1 = <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; <span class=\"t\">setTimeout</span>(() =&gt; resolve(1), 100));\n<span class=\"k\">let</span> p2 = p1.then((result) =&gt; result + 1);   <span class=\"c\">// then YANGI promis qaytaradi</span>\n\n<span class=\"t\">console</span>.log(p2 <span class=\"k\">instanceof</span> <span class=\"t\">Promise</span>);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(p2 === p1);               <span class=\"c\">// false — boshqa promis</span>\n\np2.then((result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"p2 natijasi: \"</span> + result));   <span class=\"c\">// 2</span>\n\n<span class=\"c\">// ishlovchi xato tashlasa — keyingi promis rad etiladi</span>\np1.then(() =&gt; { <span class=\"k\">throw</span> <span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"ishlovchida xato\"</span>); })\n  .<span class=\"k\">catch</span>((err) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"ushlandi: \"</span> + err.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfalse\np2 natijasi: 2\nushlandi: ishlovchida xato</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>.then</code> yangı promis qaytaradı</b> — shuning uchun zanjir quramız; ishlovchı qaytargan qiymat keyingı <code>.then</code> ga o'tadı.</li><li>Bitta promisga <b>ko'p mustaqıl</b> <code>.then</code> — zanjir <b>emas</b>; hamması bir xil natija oladı.</li><li>Ishlovchı <b>promis (yoki thenable) qaytarsa</b>, zanjir uni <b>kutadı</b>, keyin natijasını oladı.</li><li>Asinxron amallar <b>promis qaytarsın</b> — ulardan keyin yana amal rejalashtirιsh uchun; kod <b>pastga</b> o'sadı.</li><li>Ishlovchı: qiymat→resolve, promis→kutadı, <b>xato→reject</b> (keyingı <code>.catch</code> ushlaydı).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": ".then nima qaytaradı?"
+  },
+  {
+   "q": "Ishlovchı qaytargan qiymat qayerga boradı?"
+  },
+  {
+   "q": ".then promis qaytarsa, zanjir nima qiladı?"
+  },
+  {
+   "q": ".then metodı bor obyekt nomı?"
+  },
+  {
+   "q": "Ishlovchı xato tashlasa, keyingı promis?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>.then().then().then()</code> nima?",
+   "options": [
+    "Mustaqıl ishlovchilar",
+    "Promislar zanjirı",
+    "Xato",
+    "Kolbek"
+   ]
+  },
+  {
+   "q": "Bitta promisga 3 ta <code>.then</code>?",
+   "options": [
+    "Hammasi bir xil natija",
+    "Zanjir",
+    "1→2→4",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Ishlovchı <code>return 5</code> qilsa?",
+   "options": [
+    "Zanjir to'xtaydı",
+    "Xato",
+    "undefined",
+    "5 keyingı .then ga o'tadı"
+   ]
+  },
+  {
+   "q": "Ishlovchı promis qaytarsa?",
+   "options": [
+    "Darhol",
+    "Xato",
+    "Zanjir uni kutadı",
+    "E'tiborsız"
+   ]
+  },
+  {
+   "q": "Thenable nima?",
+   "options": [
+    ".then metodı bor obyekt",
+    "Massiv",
+    "Funksiya",
+    "Promis"
+   ]
+  },
+  {
+   "q": "<code>p2 = p1.then(f)</code> da <code>p2 === p1</code>?",
+   "options": [
+    "Xato",
+    "true",
+    "false",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Ishlovchıdagi <code>throw</code>?",
+   "options": [
+    "resolve",
+    "Keyingı promisnı rad etadı",
+    "Zanjirnı buzadı",
+    "E'tiborsız"
+   ]
+  },
+  {
+   "q": "Nega asinxron amal promis qaytarsın?",
+   "options": [
+    "Xato kam",
+    "Tezlik",
+    "Keyin amal rejalashtirιsh uchun",
+    "Majburiy"
+   ]
+  }
+ ]
+}

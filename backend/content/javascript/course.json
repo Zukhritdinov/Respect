@@ -1206,20 +1206,19 @@
   },
   {
    "id": 75,
-   "title": "Promislar zanjiri",
-   "emoji": "📘",
-   "description": "Ketma-ket bajarilishi kerak bo‘lgan asinxron vazifalar uchun promislar zanjiri: .then yangi promis qaytaradi, ishlovchi qaytargan qiymat keyingi .then ga o‘tadi,…",
    "group": "Chuqur",
+   "title": "Promislar zanjiri",
+   "emoji": "⛓",
+   "description": "Ketma-ket asinxron vazifalar uchun promislar zanjiri: .then yangi promis qaytaradi, ishlovchi qaytargan qiymat keyingi .then ga o'tadi, qaytarilgan promis esa kutiladi. Thenable obyektlar va kodni qayta ishlatiladigan funksiyalarga ajratish.",
    "lessons": [
     {
      "id": "75.1",
      "title": "Promislar zanjiri",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 11
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>setTimeout</code> bilan 3 bosqichlı zanjir yozıb, qiymatnı <code>1 → 2 → 4</code> qiling.</p><p>2) Ishlovchıda <code>return new Promise(...)</code> qaytarıb, oralıqda pauza hosil qiling.</p><p>3) Zanjirda bir ishlovchıda <code>throw</code> qilıb, oxirda <code>.catch</code> bilan ushlang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 76,
@@ -5009,6 +5008,53 @@
      "Sinxronlık",
      "Kolbek piramidası",
      "Faqat bitta amal"
+    ]
+   }
+  ],
+  "75": [
+   {
+    "q": "<code>promise.then(f).then(g)</code> da <code>g</code> qachon ishlaydı?",
+    "options": [
+     "Darhol",
+     "Hech qachon",
+     "f bilan birga",
+     "f tugab natija kelganda"
+    ]
+   },
+   {
+    "q": "Mustaqıl <code>.then</code> lar o'zaro?",
+    "options": [
+     "Zanjir",
+     "Qiymat uzatmaydi",
+     "Xato",
+     "Kutadı"
+    ]
+   },
+   {
+    "q": "<code>response.json()</code> nima qaytaradı?",
+    "options": [
+     "undefined",
+     "Satr",
+     "Obyekt",
+     "Promis"
+    ]
+   },
+   {
+    "q": "Thenable qanday ishlanadı?",
+    "options": [
+     "Massiv kabı",
+     "Xato",
+     "E'tiborsız",
+     "Promis kabı (.then chaqiladı)"
+    ]
+   },
+   {
+    "q": "Zanjir kodı qaysı tomonga o'sadı?",
+    "options": [
+     "Yuqorıga",
+     "O'ngga",
+     "Chapga",
+     "Pastga (tekis)"
     ]
    }
   ],
