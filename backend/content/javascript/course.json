@@ -1318,20 +1318,19 @@
   },
   {
    "id": 82,
-   "title": "Asinxron iteratorlar va generatorlar",
-   "emoji": "📘",
-   "description": "Asinxron iteratorlar asinxron keladigan ma’lumotlarni — masalan, tarmoqdan qismlarga bo‘lib yuklanadiganlarni — aylanib chiqish imkonini beradi. Symbol.asyncIterator,…",
    "group": "Chuqur",
+   "title": "Asinxron iteratorlar va generatorlar",
+   "emoji": "📄",
+   "description": "Asinxron iteratorlar asinxron keladigan ma'lumotlarni — masalan, tarmoqdan qismlarga bo'lib yuklanadiganlarni — aylanib chiqish imkonini beradi. Symbol.asyncIterator, for await..of, async function* va sahifali API dan o'qishning real misoli.",
    "lessons": [
     {
      "id": "82.1",
      "title": "Asinxron iteratorlar va generatorlar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 9
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>range</code> obyektını <code>Symbol.asyncIterator</code> va <code>async next()</code> (setTimeout bilan) qilıb yozing.</p><p>2) <code>async function*</code> generatorı yozıb, <code>for await..of</code> bilan aylanıb chiqing.</p><p>3) Soxta sahifali API yozıb, asinxron generator orqalı <code>for await..of</code> bilan N element oling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 83,
@@ -5331,6 +5330,53 @@
      "E'tiborsız (bajarilishnı boshlaydı)",
      "return",
      "yield natijası"
+    ]
+   }
+  ],
+  "82": [
+   {
+    "q": "<code>Symbol.iterator</code> o'rniga asinxronda?",
+    "options": [
+     "Symbol.async",
+     "asyncIterator",
+     "next",
+     "Symbol.asyncIterator"
+    ]
+   },
+   {
+    "q": "<code>for await..of</code> qayerda ishlaydı?",
+    "options": [
+     "Hamma joyda",
+     "Faqat generatorda",
+     "async funksiya ichida",
+     "Hech qayerda"
+    ]
+   },
+   {
+    "q": "Asinxron generatorda <code>yield</code>?",
+    "options": [
+     "Xato",
+     "Ishlamaydi",
+     "await bilan birga ishlaydı",
+     "Sinxron"
+    ]
+   },
+   {
+    "q": "Sinxron vositalar asinxronda?",
+    "options": [
+     "Ishlaydı",
+     "Ishlamaydi (yoyιsh, for..of)",
+     "Avtomatık",
+     "Faqat next"
+    ]
+   },
+   {
+    "q": "Streams (oqımlar) API qayerda?",
+    "options": [
+     "Hamma joyda",
+     "Hech qayerda",
+     "Node faqat",
+     "Ba'zı muhitlar (brauzer)"
     ]
    }
   ],
