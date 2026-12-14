@@ -1110,71 +1110,67 @@
   },
   {
    "id": 69,
-   "title": "Klassni tekshirish: «instanceof»",
-   "emoji": "📘",
-   "description": "instanceof operatori obyekt berilgan klassga — merosni hisobga olgan holda — tegishli ekanini tekshiradi. Uning ishlash algoritmini (prototiplar zanjiri va…",
    "group": "Chuqur",
+   "title": "Klassni tekshirish: «instanceof»",
+   "emoji": "🔍",
+   "description": "instanceof operatori obyekt berilgan klassga (merosni hisobga olib) tegishli ekanini tekshiradi. Ishlash algoritmi (prototiplar zanjiri, Symbol.hasInstance) va «steroidlardagi typeof» — Object.prototype.toString, Symbol.toStringTag.",
    "lessons": [
     {
      "id": "69.1",
      "title": "Klassni tekshirish: «instanceof»",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 9
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>class Rabbit extends Animal</code> da <code>rabbit instanceof Animal</code> nı tekshiring.</p><p>2) <code>Symbol.hasInstance</code> bilan <code>instanceof</code> nı qo'lda sozlang.</p><p>3) <code>getType(v)</code> funksiyasını <code>toString.call(v).slice(8,-1)</code> bilan yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 70,
-   "title": "Aralashmalar (mixins)",
-   "emoji": "📘",
-   "description": "JavaScript’da faqat bitta obyektdan meros olish mumkin — klass faqat bitta klassni kengaytiradi. Ba’zan bu cheklaydi. Bunday hollar uchun aralashmalar (mixins) bor:…",
    "group": "Chuqur",
+   "title": "Aralashmalar (mixins)",
+   "emoji": "🧩",
+   "description": "JavaScript'da faqat bitta klassdan meros olinadi. Aralashmalar (mixins) — metodlarni nusxalash orqali funksionallik qo'shadigan obyektlar. Object.assign, aralashmalar merosi va super ([[HomeObject]]), hamda hodisalar uchun eventMixin.",
    "lessons": [
     {
      "id": "70.1",
      "title": "Aralashmalar (mixins)",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 7
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>sayHiMixin</code> ni <code>Object.assign</code> bilan <code>User.prototype</code> ga qo'shing.</p><p>2) <code>extends</code> + aralashmani bir klassda birga ishlating.</p><p>3) <code>eventMixin</code> (<code>on</code>/<code>trigger</code>) bilan oddiy hodisa tizimını yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 71,
-   "title": "Xatolarni qayta ishlash, «try..catch»",
-   "emoji": "📘",
-   "description": "Qanchalik yaxshi dasturchi bo‘lmaylik, skriptlarda xatolar bo‘ladi: o‘z xatolarimiz, kutilmagan kiritish, serverning noto‘g‘ri javobi… try..catch konstruksiyasi…",
    "group": "Chuqur",
+   "title": "Xatolarni qayta ishlash, «try..catch»",
+   "emoji": "🛤️",
+   "description": "try..catch xatolarni «ushlash» va skript yiqilishi o'rniga mazmunli ish qilish imkonini beradi. Xato obyekti (name, message, stack), throw, xatoni qayta tashlash, finally va global ushlagich window.onerror.",
    "lessons": [
     {
      "id": "71.1",
      "title": "Xatolarni qayta ishlash, «try..catch»",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 20
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>JSON.parse</code> ni <code>try..catch</code> ga o'rab, noto'g'rı JSON nı qayta ishlang.</p><p>2) Kerakli maydon yo'q bo'lsa <code>throw new SyntaxError(...)</code> qiling.</p><p>3) <code>finally</code> bilan har bir urinιsh yakunini jurnalga yozing.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 72,
-   "title": "Foydalanuvchi xatolari, Error ni kengaytirish",
-   "emoji": "📘",
-   "description": "Ishlab chiqishda ko‘pincha o‘z xato klasslarimiz kerak bo‘ladi: tarmoq uchun HttpError, ma’lumotlar bazasi uchun DbError, qidiruv uchun NotFoundError… Ularni Error…",
    "group": "Chuqur",
+   "title": "Foydalanuvchi xatolari, Error ni kengaytirish",
+   "emoji": "🌳",
+   "description": "O'z xato klasslari: HttpError, DbError, NotFoundError... Ularni Error dan meros qilish, name ni to'g'ri o'rnatish, xatolar ierarxiyasi, instanceof bilan tekshirish va istisnolarni o'rash (wrapping).",
    "lessons": [
     {
      "id": "72.1",
      "title": "Foydalanuvchi xatolari, Error ni kengaytirish",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 8
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>ValidationError extends Error</code> yozıb, <code>name</code> nı to'g'ri o'rnating.</p><p>2) <code>PropertyRequiredError</code> qo'shιb, <code>instanceof</code> bilan tekshiring.</p><p>3) <code>ReadError</code> + <code>cause</code> bilan istisnonı o'rab ko'ring.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 73,
@@ -4733,6 +4729,194 @@
      "Object",
      "Hamma",
      "Massiv va Promise"
+    ]
+   }
+  ],
+  "69": [
+   {
+    "q": "<code>isPrototypeOf</code> nima qiladı?",
+    "options": [
+     "Xato",
+     "Nusxalaydı",
+     "Zanjirda borligını tekshiradı",
+     "O'chiradı"
+    ]
+   },
+   {
+    "q": "<code>instanceof</code> qaytaradı?",
+    "options": [
+     "true/false",
+     "Son",
+     "Satr",
+     "Obyekt"
+    ]
+   },
+   {
+    "q": "<code>{}.toString</code> qaytaradı?",
+    "options": [
+     "Satr",
+     "true/false",
+     "Son",
+     "Obyekt"
+    ]
+   },
+   {
+    "q": "<code>typeof</code> qachon ishlaydı?",
+    "options": [
+     "Hamma",
+     "Obyektlar",
+     "Klasslar",
+     "Primitivlar uchun"
+    ]
+   },
+   {
+    "q": "<code>instanceof</code> qachon ideal?",
+    "options": [
+     "Klasslar ierarxiyası",
+     "Satr olιsh",
+     "Son",
+     "Primitivlar"
+    ]
+   }
+  ],
+  "70": [
+   {
+    "q": "Ko'p meros JavaScriptda bormı?",
+    "options": [
+     "Doim",
+     "Ha",
+     "Yo'q (aralashma bilan taqlid)",
+     "Ba'zan"
+    ]
+   },
+   {
+    "q": "Aralashma metodları <code>enumerable</code>?",
+    "options": [
+     "Xato",
+     "false",
+     "null",
+     "true (nusxalangan)"
+    ]
+   },
+   {
+    "q": "<code>super</code> aralashma prototipıdan qidiradı chunkı?",
+    "options": [
+     "[[HomeObject]] = aralashma",
+     "Klass",
+     "Global",
+     "this"
+    ]
+   },
+   {
+    "q": "eventMixin <code>trigger</code> nima qiladı?",
+    "options": [
+     "Obuna",
+     "O'chiradı",
+     "Ishlov beruvchilarnı chaqiradı",
+     "Xato"
+    ]
+   },
+   {
+    "q": "Konfliktdan qanday qochιsh?",
+    "options": [
+     "Xato",
+     "Object.assign",
+     "Noyob nom",
+     "super"
+    ]
+   }
+  ],
+  "71": [
+   {
+    "q": "<code>catch (err)</code> siz sintaksis qachon?",
+    "options": [
+     "Xato",
+     "Tafsilot kerak bo'lmasa",
+     "Hech qachon",
+     "Doim"
+    ]
+   },
+   {
+    "q": "<code>err.stack</code> nima uchun?",
+    "options": [
+     "Xabar",
+     "Tur",
+     "Debug (chaqiruvlar steki)",
+     "Nom"
+    ]
+   },
+   {
+    "q": "<code>new TypeError(msg).name</code>?",
+    "options": [
+     "TypeError",
+     "msg",
+     "undefined",
+     "Error"
+    ]
+   },
+   {
+    "q": "Turni qanday ajratιsh kelajak uchun yaxshi?",
+    "options": [
+     "String",
+     "instanceof",
+     "typeof",
+     "err.name"
+    ]
+   },
+   {
+    "q": "<code>window.onerror</code>?",
+    "options": [
+     "Global ushlagıch",
+     "try..catch",
+     "finally",
+     "throw"
+    ]
+   }
+  ],
+  "72": [
+   {
+    "q": "<code>super(message)</code> siz voris xato?",
+    "options": [
+     "ReferenceError (this yo'q)",
+     "Ishlaydı",
+     "null",
+     "undefined"
+    ]
+   },
+   {
+    "q": "Xatolar ierarxiyası nega foydalı?",
+    "options": [
+     "Tezroq",
+     "Qisqa",
+     "Xato kam",
+     "instanceof umumiy klass ushlaydı"
+    ]
+   },
+   {
+    "q": "Uchinchı tomon xatosı (klass yo'q)?",
+    "options": [
+     "Imkonsız",
+     "err.name bilan aniqlanadı",
+     "Xato",
+     "instanceof doim"
+    ]
+   },
+   {
+    "q": "<code>e.cause</code> nima beradı?",
+    "options": [
+     "stack",
+     "Xabar",
+     "Asl (ichki) xatonı",
+     "Nom"
+    ]
+   },
+   {
+    "q": "catch noma'lum xatonı?",
+    "options": [
+     "E'tiborsız",
+     "throw err",
+     "alert",
+     "cause"
     ]
    }
   ],

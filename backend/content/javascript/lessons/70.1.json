@@ -1,1 +1,98 @@
-{"id":"70.1","topic":70,"title":"Aralashmalar (mixins)","html":"","hasInit":false,"interactive":true,"sections":7,"exercises":[],"quiz":[{"q":"JavaScript’da obyekt nechta [[Prototype]] ga ega?","options":["Bitta","Ikkita","Istalgancha","Hech qancha"]},{"q":"Aralashma (mixin) nima?","options":["Metodlari boshqa klasslarda, meros olmasdan foydalanish uchun mo‘ljallangan klass/obyekt","Ota klass","Prototip","Hodisa"]},{"q":"JavaScript’da aralashmani eng oddiy amalga oshirish?","options":["Foydali metodli obyekt yaratib, ularni klass prototipiga nusxalash","extends ikki marta","Ko‘plab meros","Global funksiyalar"]},{"q":"Aralashmani klassga qo‘shish?","options":["<code>Object.assign(User.prototype, sayHiMixin)</code>","<code>User extends sayHiMixin</code>","<code>User.mixin(sayHiMixin)</code>","<code>new User(sayHiMixin)</code>"]},{"q":"Aralashma qo‘shish — bu meros olishmi?","options":["Yo‘q — shunchaki metodlarni nusxalash","Ha","Ko‘plab meros","Statik meros"]},{"q":"Klass ham extends qilib, ham aralashma qo‘sha oladimi?","options":["Ha","Yo‘q","Faqat bitta aralashma","Faqat extends siz"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let m = { hi() { return &quot;hi &quot; + this.name; } };\nclass U { constructor(n) { this.name = n; } }\nObject.assign(U.prototype, m);\nalert( new U(&quot;Ali&quot;).hi() );</code></pre>","options":["<code>hi Ali</code>","<code>hi undefined</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Aralashmalar bir-biridan meros oladimi?","options":["Ha — __proto__ yoki Object.setPrototypeOf bilan","Yo‘q","Faqat klasslar orqali","Faqat extends bilan"]},{"q":"Aralashma metodidagi super.say() qayerdan qidiriladi?","options":["Aralashmaning o‘z prototipidan ([[HomeObject]].[[Prototype]])","Klass prototipidan","Global obyektdan","this.__proto__ dan"]},{"q":"Nusxalangan metodning [[HomeObject]] i?","options":["Asl yaratilgan obyekt (aralashma)","Nusxalangan joy (User.prototype)","null","this"]},{"q":"Object.assign aralashmaning prototipidagi metodlarni nusxalaydimi?","options":["Yo‘q — faqat o‘z sanaladigan xususiyatlarni","Ha","Faqat getterlarni","Faqat super metodlarni"]},{"q":"Object.assign bilan nusxalangan metodlar sanaladimi?","options":["Ha — enumerable: true (klass metodlaridan farqli)","Yo‘q","Faqat ba’zilari","Bog‘liq emas"]},{"q":"Object.assign getterni qanday nusxalaydi?","options":["Getterni chaqirib, qiymatini nusxalaydi","Getter sifatida","Umuman nusxalamaydi","Xato beradi"]},{"q":"eventMixin.on(eventName, handler) nima qiladi?","options":["Ishlov beruvchini _eventHandlers[eventName] ro‘yxatiga qo‘shadi","Hodisa hosil qiladi","Ishlov beruvchini o‘chiradi","Hech narsa"]},{"q":"eventMixin.off nima qiladi?","options":["Ko‘rsatilgan funksiyani ro‘yxatdan olib tashlaydi","Barcha hodisalarni o‘chiradi","Hodisa hosil qiladi","Obyektni o‘chiradi"]},{"q":"eventMixin.trigger(name, ...args) nima qiladi?","options":["Barcha ishlov beruvchilarni args bilan chaqiradi","Faqat birinchisini","Yangi ishlov beruvchi qo‘shadi","Ro‘yxatni tozalaydi"]},{"q":"Ishlov beruvchilar qayerda saqlanadi?","options":["this._eventHandlers obyektida (nom → massiv)","Aralashmaning o‘zida","Global massivda","Prototipda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let em = {\n  on(n, h) { (this.h ??= {})[n] = [...(this.h[n] || []), h]; },\n  trigger(n, ...a) { (this.h?.[n] || []).forEach(f =&gt; f(...a)); }\n};\nlet o = Object.assign({}, em);\no.on(&quot;x&quot;, v =&gt; alert(v * 2));\no.trigger(&quot;x&quot;, 21);</code></pre>","options":["<code>42</code>","<code>21</code>","<code>Hech narsa</code>","<code>Xato</code>"]},{"q":"trigger da handler.apply(this, args) — this nima?","options":["Hodisani hosil qilgan obyekt (masalan, menu)","window","Ishlov beruvchi","undefined"]},{"q":"_eventHandlers da ishlov beruvchi bo‘lmasa trigger?","options":["Shunchaki qaytadi — hech narsa qilmaydi","Xato","undefined chiqaradi","Barcha hodisalarni chaqiradi"]},{"q":"off nega i-- qiladi (handlers.splice(i--, 1))?","options":["O‘chirilgandan keyin keyingi element shu indeksga siljiydi — uni o‘tkazib yubormaslik uchun","Teskari sikl uchun","Xato","Tezlik uchun"]},{"q":"eventMixin ning foydasi?","options":["Hodisalar xatti-harakatini meros zanjiriga aralashmasdan istalgan klassga qo‘shish","Tezlik","Xavfsizlik","Klasslarni o‘chirish"]},{"q":"JavaScript ko‘plab merosni qo‘llab-quvvatlaydimi?","options":["Yo‘q — lekin aralashmalar bilan o‘xshash narsa qilish mumkin","Ha","Faqat klasslarda","Faqat obyektlarda"]},{"q":"Aralashmalarning xavfi?","options":["Klassning mavjud metodlarini qayta yozib, konflikt keltirib chiqarishi","Sekinlik","Xotira oqishi","Hech qanday"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class U { hi() { return &quot;U&quot;; } }\nObject.assign(U.prototype, { hi() { return &quot;M&quot;; } });\nalert( new U().hi() );</code></pre>","options":["<code>M</code>","<code>U</code>","<code>Xato</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P {}\nclass U extends P {}\nObject.assign(U.prototype, { x() {} });\nalert( Object.getPrototypeOf(U.prototype) === P.prototype );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Aralashmani oddiy obyektga qo‘shish mumkinmi?","options":["Ha — Object.assign(obj, mixin)","Yo‘q, faqat klasslarga","Faqat new bilan","Faqat prototipga"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let m = { a() {} };\nclass U {}\nObject.assign(U.prototype, m);\nalert( Object.keys(U.prototype) );</code></pre>","options":["<code>a</code>","<code>(bo‘sh)</code>","<code>constructor,a</code>","<code>Xato</code>"]},{"q":"Getterlarni ham to‘g‘ri ko‘chirish uchun?","options":["<code>Object.defineProperties(target, Object.getOwnPropertyDescriptors(mixin))</code>","<code>Object.assign(target, mixin)</code>","<code>{...mixin}</code>","<code>JSON.parse(JSON.stringify(mixin))</code>"]},{"q":"StreetSweepingBicycle kabi «aralash» klass uchun JavaScript’da?","options":["Bir klassdan extends, boshqasining funksionalligini aralashma sifatida qo‘shish","Ikkita extends","Ikkita constructor","Imkonsiz"]}]}
+{
+ "id": "70.1",
+ "topic": 70,
+ "title": "Aralashmalar (mixins)",
+ "html": "<h2>Aralashma nima?</h2>\n<p>JavaScriptda obyektning <b>yagona <code>[[Prototype]]</code></b> i bor — klass faqat <b>bitta</b> klassnı kengaytiradı. <b>Aralashma (mixin)</b> — metodlarini boshqa klasslarga <b>meros orqalı emas, nusxalash</b> orqalı beradıgan obyekt. Eng oddiy usul: foydalı metodlı obyekt yasab, <b><code>Object.assign(Class.prototype, mixin)</code></b> bilan prototipga nusxalash.</p>\n<pre><span class=\"k\">let</span> sayHiMixin = {\n  sayHi() { <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + <span class=\"k\">this</span>.name; },\n  sayBye() { <span class=\"k\">return</span> <span class=\"s\">\"Xayr, \"</span> + <span class=\"k\">this</span>.name; }\n};\n<span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n}\n<span class=\"t\">Object</span>.assign(User.prototype, sayHiMixin);\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> User(<span class=\"s\">\"Ali\"</span>).sayHi());   <span class=\"c\">// Salom, Ali</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom, Ali</pre></details>\n<h2>Meros + aralashma</h2>\n<p>Bu meros emas, <b>nusxalash</b> — shuning uchun klass boshqa klassdan <b>meros olιb</b> ham, aralashma bilan ham imkoniyat qo'shιsh mumkin.</p>\n<pre><span class=\"k\">let</span> sayHiMixin = { sayHi() { <span class=\"k\">return</span> <span class=\"s\">\"Salom, \"</span> + <span class=\"k\">this</span>.name; } };\n<span class=\"k\">class</span> Person {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  walk() { <span class=\"k\">return</span> <span class=\"k\">this</span>.name + <span class=\"s\">\" yurmoqda\"</span>; }\n}\n<span class=\"k\">class</span> User <span class=\"k\">extends</span> Person {}\n<span class=\"t\">Object</span>.assign(User.prototype, sayHiMixin);\n\n<span class=\"k\">let</span> u = <span class=\"k\">new</span> User(<span class=\"s\">\"Vali\"</span>);\n<span class=\"t\">console</span>.log(u.walk());    <span class=\"c\">// merosdan</span>\n<span class=\"t\">console</span>.log(u.sayHi());   <span class=\"c\">// aralashmadan</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Vali yurmoqda\nSalom, Vali</pre></details>\n<h2>Aralashmalar merosı va [[HomeObject]]</h2>\n<p>Aralashmalar <b>bir-biridan</b> meros olishı mumkin (<code>__proto__</code>). Aralashma ichida <b><code>super.say()</code></b> chaqirilsa, u metodning <b><code>[[HomeObject]]</code></b> i (ya'ni aralashma) prototipıdan qidiriladi — <b>klass</b> prototipıdan emas. Shuning uchun User da ham <code>say</code> bo'lsa, <code>super.say</code> baribir <b>aralashma</b> zanjiridaginı oladı.</p>\n<pre><span class=\"k\">let</span> sayMixin = { say(p) { <span class=\"k\">return</span> <span class=\"s\">\"mixin: \"</span> + p; } };\n<span class=\"k\">let</span> sayHiMixin = {\n  __proto__: sayMixin,\n  sayHi() { <span class=\"k\">return</span> <span class=\"k\">super</span>.say(<span class=\"s\">\"Salom, \"</span> + <span class=\"k\">this</span>.name); }\n};\n<span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  say(p) { <span class=\"k\">return</span> <span class=\"s\">\"User: \"</span> + p; }\n}\n<span class=\"t\">Object</span>.assign(User.prototype, sayHiMixin);\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> User(<span class=\"s\">\"Ali\"</span>).sayHi());   <span class=\"c\">// mixin: ... (User.say emas!)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">mixin: Salom, Ali</pre></details>\n<h2>eventMixin — hodisalar</h2>\n<p>Keng tarqalgan aralashma — <b>hodisalar</b>. <code>on(name, handler)</code> obuna qiladı, <code>off(...)</code> olıb tashlaydı, <code>trigger(name, ...args)</code> hodisa hosil qilıb barcha ishlov beruvchilarnı chaqiradı. Istalgan obyekt/klassga <code>Object.assign</code> bilan qo'shiladi — meros zanjiriga <b>aralashmasdan</b>.</p>\n<pre><span class=\"k\">let</span> eventMixin = {\n  on(e, h) { (<span class=\"k\">this</span>._h ||= {})[e] ||= []; <span class=\"k\">this</span>._h[e].push(h); },\n  trigger(e, ...a) { (<span class=\"k\">this</span>._h?.[e] || []).forEach(h =&gt; h.apply(<span class=\"k\">this</span>, a)); }\n};\n<span class=\"k\">class</span> Menu {\n  choose(v) { <span class=\"k\">this</span>.trigger(<span class=\"s\">\"select\"</span>, v); }\n}\n<span class=\"t\">Object</span>.assign(Menu.prototype, eventMixin);\n\n<span class=\"k\">let</span> menu = <span class=\"k\">new</span> Menu();\n<span class=\"k\">let</span> log = [];\nmenu.on(<span class=\"s\">\"select\"</span>, v =&gt; log.push(<span class=\"s\">\"tanlandi: \"</span> + v));\nmenu.choose(<span class=\"s\">\"123\"</span>);\n<span class=\"t\">console</span>.log(log[0]);   <span class=\"c\">// tanlandi: 123</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">tanlandi: 123</pre></details>\n<h2>Konflikt xavfı</h2>\n<p>Aralashma klassning <b>mavjud metodını qayta yozsa</b> — konflikt. <code>Object.assign</code> <b>o'z</b> metodnı ustiga nusxalaydi. Shuning uchun aralashma metodlariga <b>noyob nom</b> berιsh kerak.</p>\n<pre><span class=\"k\">class</span> User {\n  constructor(name) { <span class=\"k\">this</span>.name = name; }\n  toString() { <span class=\"k\">return</span> <span class=\"s\">\"User(\"</span> + <span class=\"k\">this</span>.name + <span class=\"s\">\")\"</span>; }\n}\n<span class=\"k\">let</span> debugMixin = { toString() { <span class=\"k\">return</span> <span class=\"s\">\"[debug]\"</span>; } };\n<span class=\"t\">Object</span>.assign(User.prototype, debugMixin);\n<span class=\"t\">console</span>.log(<span class=\"t\">String</span>(<span class=\"k\">new</span> User(<span class=\"s\">\"Ali\"</span>)));   <span class=\"c\">// [debug] (klass metodi yo'qoldi!)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[debug]</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Aralashma (mixin)</b> — metodlarini boshqa klasslarga <b>nusxalash</b> orqalı beradıgan obyekt (ko'p meros o'rniga).</li><li><b><code>Object.assign(Class.prototype, mixin)</code></b> — metodlarnı prototipga nusxalaydı (faqat o'z xususiyatlar).</li><li>Meros bilan birga ishlatiladı: klass bir klassnı kengaytırıb, bir nechta aralashma qo'shadı.</li><li>Aralashma ichidagi <b><code>super</code></b> uning <b><code>[[HomeObject]]</code></b> i orqalı ishlaydı (klass emas).</li><li><b>Konflikt</b> xavfı bor — aralashma metodlariga noyob nom bering (<code>eventMixin</code> kabı namuna).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "JavaScriptda nechta klassdan meros olinadı?"
+  },
+  {
+   "q": "Metodlarnı prototipga nusxalovchı metod?"
+  },
+  {
+   "q": "Aralashma metodlarnı qanday beradı?"
+  },
+  {
+   "q": "Hodisa hosil qiladıgan eventMixin metodı?"
+  },
+  {
+   "q": "Aralashma metodlarıda super qaysı xususiyat orqalı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Aralashma nima?",
+   "options": [
+    "Meros",
+    "Klass",
+    "Metodलarni nusxalovchı obyekt",
+    "Massiv"
+   ]
+  },
+  {
+   "q": "<code>Object.assign</code> nimani nusxalaydı?",
+   "options": [
+    "O'z xususiyatlarnı",
+    "Meros ham",
+    "Faqat getter",
+    "Hech narsa"
+   ]
+  },
+  {
+   "q": "Aralashma — meros?",
+   "options": [
+    "Doim",
+    "Ha",
+    "Ba'zan",
+    "Yo'q (nusxalash)"
+   ]
+  },
+  {
+   "q": "Aralashma + extends?",
+   "options": [
+    "Imkonsız",
+    "Birga ishlaydı",
+    "Konflikt doim",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Aralashma ichida <code>super.say</code>?",
+   "options": [
+    "Global",
+    "[[HomeObject]] prototipıdan",
+    "Klass prototipıdan",
+    "Xato"
+   ]
+  },
+  {
+   "q": "User da ham <code>say</code> bo'lsa, <code>super.say</code>?",
+   "options": [
+    "Xato",
+    "undefined",
+    "User.say",
+    "Aralashmaniki"
+   ]
+  },
+  {
+   "q": "eventMixin <code>on</code> nima qiladı?",
+   "options": [
+    "Xato",
+    "Hodisa hosil qiladı",
+    "O'chiradı",
+    "Obuna qiladı"
+   ]
+  },
+  {
+   "q": "Aralashma mavjud metodnı qayta yozsa?",
+   "options": [
+    "Hech narsa",
+    "Konflikt (qayta yoziladı)",
+    "Xato",
+    "Birlashadı"
+   ]
+  }
+ ]
+}

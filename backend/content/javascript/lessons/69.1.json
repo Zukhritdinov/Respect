@@ -1,1 +1,98 @@
-{"id":"69.1","topic":69,"title":"Klassni tekshirish: «instanceof»","html":"","hasInit":false,"interactive":true,"sections":9,"exercises":[],"quiz":[{"q":"instanceof nima qiladi?","options":["Obyekt klassga (merosni hisobga olib) tegishli ekanini tekshiradi","Obyekt turini satr sifatida qaytaradi","Yangi obyekt yaratadi","Klassni nusxalaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class Rabbit {}\nalert( new Rabbit() instanceof Rabbit );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function F() {}\nalert( new F() instanceof F );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( [1, 2] instanceof Object );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Symbol.hasInstance nima?","options":["instanceof xatti-harakatini sozlovchi statik metod","Obyektning xususiyati","Prototip","Iterator"]},{"q":"Klassda Symbol.hasInstance bo‘lsa?","options":["U chaqiriladi va natija shu bilan tugaydi","Zanjir ham tekshiriladi","E’tiborsiz","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A {\n  static [Symbol.hasInstance](o) { return o.ok; }\n}\nalert( { ok: true } instanceof A );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Standart algoritm nimani solishtiradi?","options":["Class.prototype ni obj prototiplar zanjiridagi har bir prototip bilan","Class ni obj.constructor bilan","Class nomini","obj ning xususiyatlarini"]},{"q":"class Rabbit extends Animal; rabbit instanceof Animal — moslik qaysi qadamda?","options":["Ikkinchi: rabbit.__proto__.__proto__","Birinchi","Uchinchi","Hech qachon"]},{"q":"obj instanceof Class ning muqobili?","options":["<code>Class.prototype.isPrototypeOf(obj)</code>","<code>obj.isPrototypeOf(Class)</code>","<code>Class.isPrototypeOf(obj)</code>","<code>obj.constructor === Class</code>"]},{"q":"Konstruktorning o‘zi instanceof tekshiruvida qatnashadimi?","options":["Yo‘q — faqat Class.prototype muhim","Ha","Faqat klasslarda","Faqat hasInstance bo‘lsa"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function R() {}\nlet r = new R();\nR.prototype = {};\nalert( r instanceof R );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function A() {}\nfunction B() {}\nA.prototype = B.prototype = {};\nalert( new A() instanceof B );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( 5 instanceof Number );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.create(null) instanceof Object );</code></pre>","options":["<code>false</code>","<code>true</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( Object.prototype.toString.call([]) );</code></pre>","options":["<code>[object Array]</code>","<code>[object Object]</code>","<code></code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( {}.toString.call(null) );</code></pre>","options":["<code>[object Null]</code>","<code>[object Object]</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( {}.toString.call(123) );</code></pre>","options":["<code>[object Number]</code>","<code>123</code>","<code>[object Object]</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( {}.toString.call(undefined) );</code></pre>","options":["<code>[object Undefined]</code>","<code>undefined</code>","<code>[object Object]</code>","<code>Xato</code>"]},{"q":"Nega toString.call bilan chaqiramiz?","options":["toString ni boshqa qiymat (this) kontekstida bajarish uchun","Tezlik uchun","Xatoni oldini olish uchun","Kerak emas"]},{"q":"Symbol.toStringTag nima qiladi?","options":["{}.toString natijasidagi [object …] qismini sozlaydi","typeof ni o‘zgartiradi","instanceof ni o‘zgartiradi","Obyekt nomini o‘zgartiradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let u = { [Symbol.toStringTag]: &quot;User&quot; };\nalert( {}.toString.call(u) );</code></pre>","options":["<code>[object User]</code>","<code>[object Object]</code>","<code>User</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof [] );</code></pre>","options":["<code>object</code>","<code>array</code>","<code>Array</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( typeof null );</code></pre>","options":["<code>object</code>","<code>null</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"«Steroidlardagi typeof» deb nimani aytishadi?","options":["{}.toString.call(x)","instanceof","typeof x === typeof y","x.constructor.name"]},{"q":"typeof qayerda ishlaydi?","options":["Primitivlar uchun (satr qaytaradi)","Faqat obyektlar uchun","Klasslar ierarxiyasi uchun","Hech qayerda"]},{"q":"instanceof qachon eng yaxshi tanlov?","options":["Klasslar ierarxiyasi bilan ishlab, merosni hisobga olish kerak bo‘lganda","Primitivlar uchun","Turni satr sifatida olish uchun","Hech qachon"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A {}\nclass B extends A {}\nalert( A.prototype.isPrototypeOf(new B()) );</code></pre>","options":["<code>true</code>","<code>false</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class M { get [Symbol.toStringTag]() { return &quot;Mashina&quot;; } }\nalert( String(new M()) );</code></pre>","options":["<code>[object Mashina]</code>","<code>[object Object]</code>","<code>Mashina</code>","<code>Xato</code>"]},{"q":"Brauzerda {}.toString.call(window)?","options":["[object Window]","[object Object]","[object Global]","Xato"]}]}
+{
+ "id": "69.1",
+ "topic": 69,
+ "title": "Klassni tekshirish: «instanceof»",
+ "html": "<h2>instanceof operatorı</h2>\n<p><b><code>obj instanceof Class</code></b> — obyekt <code>Class</code> ga <b>yoki undan meros oluvchı</b> klassga tegishlı bo'lsa <code>true</code>. Konstruktor funksiyalar va o'rnatilgan klasslar (<code>Array</code>...) bilan ham ishlaydı. <code>Array</code> <code>Object</code> dan meros olgani uchun massiv <code>Object</code> ga ham tegishlı.</p>\n<pre><span class=\"k\">class</span> Rabbit {}\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> Rabbit() <span class=\"k\">instanceof</span> Rabbit);   <span class=\"c\">// true</span>\n\n<span class=\"k\">let</span> arr = [1, 2, 3];\n<span class=\"t\">console</span>.log(arr <span class=\"k\">instanceof</span> <span class=\"t\">Array</span>);    <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(arr <span class=\"k\">instanceof</span> <span class=\"t\">Object</span>);   <span class=\"c\">// true (Array -&gt; Object)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\ntrue</pre></details>\n<h2>Standart algoritm — prototiplar zanjirı</h2>\n<p>Odatda <code>instanceof</code> <b>prototiplar zanjirını</b> tekshiradı: <code>obj.__proto__ === Class.prototype</code>? keyin <code>obj.__proto__.__proto__ === Class.prototype</code>? ... Bittası mos kelsa — <code>true</code>. <code>Class.prototype.isPrototypeOf(obj)</code> ham xuddı shunı qiladı. <b>Konstruktorning o'zı qatnashmaydi</b> — faqat <code>Class.prototype</code> muhim.</p>\n<pre><span class=\"k\">class</span> Animal {}\n<span class=\"k\">class</span> Rabbit <span class=\"k\">extends</span> Animal {}\n<span class=\"k\">let</span> rabbit = <span class=\"k\">new</span> Rabbit();\n<span class=\"t\">console</span>.log(rabbit <span class=\"k\">instanceof</span> Animal);                    <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(Animal.prototype.isPrototypeOf(rabbit));      <span class=\"c\">// true</span>\n\n<span class=\"k\">function</span> F() {}\n<span class=\"k\">let</span> obj = <span class=\"k\">new</span> F();\nF.prototype = {};   <span class=\"c\">// prototipnı almashtirdik</span>\n<span class=\"t\">console</span>.log(obj <span class=\"k\">instanceof</span> F);   <span class=\"c\">// false (endi mos emas)</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue\nfalse</pre></details>\n<h2>Symbol.hasInstance bilan sozlash</h2>\n<p><code>Class</code> da <b><code>static [Symbol.hasInstance](obj)</code></b> bo'lsa, <code>instanceof</code> <b>o'shanı</b> chaqiradı (<code>true</code>/<code>false</code>) — prototip zanjirını tekshirmaydi. Bu <code>instanceof</code> nı <b>qo'lda sozlash</b>.</p>\n<pre><span class=\"k\">class</span> Eater {\n  <span class=\"k\">static</span> [<span class=\"t\">Symbol</span>.hasInstance](obj) { <span class=\"k\">return</span> <span class=\"t\">Boolean</span>(obj.canEat); }\n}\n<span class=\"t\">console</span>.log({ canEat: <span class=\"k\">true</span> } <span class=\"k\">instanceof</span> Eater);    <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log({} <span class=\"k\">instanceof</span> Eater);                  <span class=\"c\">// false</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfalse</pre></details>\n<h2>«Steroidlardagi typeof» — {}.toString</h2>\n<p><code>Object.prototype.toString</code> nı <b><code>call</code></b> bilan istalgan qiymat ustida chaqirsa, <b>tur</b>ini beradı: son → <code>[object Number]</code>, <code>null</code> → <code>[object Null]</code>, massiv → <code>[object Array]</code>... <b><code>Symbol.toStringTag</code></b> xususiyatı bilan <b>sozlash</b> mumkin. Bu <code>typeof</code> dan kuchliroq (o'rnatilgan obyektlarnı ham ajratadı).</p>\n<pre><span class=\"k\">let</span> s = <span class=\"t\">Object</span>.prototype.toString;\n<span class=\"t\">console</span>.log(s.call(123));          <span class=\"c\">// [object Number]</span>\n<span class=\"t\">console</span>.log(s.call(<span class=\"k\">null</span>));         <span class=\"c\">// [object Null]</span>\n<span class=\"t\">console</span>.log(s.call([]));           <span class=\"c\">// [object Array]</span>\n<span class=\"t\">console</span>.log(s.call(<span class=\"k\">new</span> <span class=\"t\">Date</span>()));   <span class=\"c\">// [object Date]</span>\n\n<span class=\"k\">let</span> user = { [<span class=\"t\">Symbol</span>.toStringTag]: <span class=\"s\">\"User\"</span> };\n<span class=\"t\">console</span>.log(s.call(user));         <span class=\"c\">// [object User]</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[object Number]\n[object Null]\n[object Array]\n[object Date]\n[object User]</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> Turnı <b>satr</b> sifatida olιsh uchun: <code>Object.prototype.toString.call(v).slice(8, -1)</code> — <code>getType(42)</code> → <code>\"Number\"</code>, <code>getType(null)</code> → <code>\"Null\"</code>, <code>getType(new Map())</code> → <code>\"Map\"</code>.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>obj instanceof Class</code></b> — merosnı hisobga olıb tegishlılιkni tekshiradı (<code>true</code>/<code>false</code>).</li><li>Standart algoritm — <b>prototiplar zanjirı</b> (<code>Class.prototype.isPrototypeOf(obj)</code> bilan bir xil); konstruktorning o'zı qatnashmaydi.</li><li><b><code>static [Symbol.hasInstance](obj)</code></b> <code>instanceof</code> nı qo'lda sozlaydı.</li><li><b><code>{}.toString.call(v)</code></b> — «steroidlardagi typeof»: <code>[object Number]</code>, <code>[object Array]</code>...</li><li><b><code>Symbol.toStringTag</code></b> natijanı sozlaydı; <code>.slice(8,-1)</code> bilan sof tur satrı.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Obyekt klassga tegishliligını tekshiradıgan operator?"
+  },
+  {
+   "q": "<code>instanceof</code> nimani ko'rib chiqadı?"
+  },
+  {
+   "q": "<code>instanceof</code> ni sozlovchı statik metod?"
+  },
+  {
+   "q": "Turnı satr qaytaradıgan metod?"
+  },
+  {
+   "q": "toString natijasını sozlovchı xususiyat?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>arr instanceof Object</code> (arr massiv)?",
+   "options": [
+    "Xato",
+    "true (Array-&gt;Object)",
+    "false",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>instanceof</code> standart algoritmı?",
+   "options": [
+    "Prototiplar zanjirı",
+    "typeof",
+    "constructor",
+    "Nom"
+   ]
+  },
+  {
+   "q": "<code>instanceof</code> da konstruktor qatnashadımı?",
+   "options": [
+    "Ba'zan",
+    "Yo'q (faqat prototype)",
+    "Ha",
+    "Doim"
+   ]
+  },
+  {
+   "q": "<code>Symbol.hasInstance</code> bo'lsa?",
+   "options": [
+    "O'sha chaqiriladi",
+    "Xato",
+    "Zanjir tekshiriladi",
+    "undefined"
+   ]
+  },
+  {
+   "q": "prototype almashtirilsa <code>obj instanceof F</code>?",
+   "options": [
+    "undefined",
+    "false",
+    "Xato",
+    "true"
+   ]
+  },
+  {
+   "q": "<code>{}.toString.call(null)</code>?",
+   "options": [
+    "null",
+    "[object Object]",
+    "[object Null]",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>typeof []</code> va <code>{}.toString.call([])</code>?",
+   "options": [
+    "Array ikkalası",
+    "Xato",
+    "object va [object Array]",
+    "Bir xil"
+   ]
+  },
+  {
+   "q": "<code>Symbol.toStringTag=\"User\"</code>?",
+   "options": [
+    "User",
+    "[object Object]",
+    "Xato",
+    "[object User]"
+   ]
+  }
+ ]
+}

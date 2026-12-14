@@ -1,1 +1,98 @@
-{"id":"72.1","topic":72,"title":"Foydalanuvchi xatolari, Error ni kengaytirish","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"Nega o‘z xato klasslarimiz kerak?","options":["Turli vaziyatlar uchun aniq xato turlari va qo‘shimcha ma’lumot (masalan statusCode)","Tezlik uchun","Xatolarni yashirish uchun","Brauzer talab qiladi"]},{"q":"Xato klassini Error dan meros qilishning foydasi?","options":["obj instanceof Error bilan aniqlash mumkin, stack va boshqalar bor","Majburiy, aks holda throw ishlamaydi","Tezroq","Foydasi yo‘q"]},{"q":"Voris xato konstruktorida super(message) nima uchun?","options":["Majburiy; ota konstruktor message ni o‘rnatadi","Ixtiyoriy","name ni o‘rnatish uchun","stack ni o‘chirish uchun"]},{"q":"Nega this.name ni qayta o‘rnatamiz?","options":["Aks holda name — &quot;Error&quot; bo‘lib qoladi","message uchun","instanceof uchun","Kerak emas"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class E extends Error {\n  constructor(m) { super(m); this.name = &quot;E&quot;; }\n}\nalert( String(new E(&quot;voy&quot;)) );</code></pre>","options":["<code>E: voy</code>","<code>Error: voy</code>","<code>voy</code>","<code>[object Error]</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class E extends Error {}\nalert( new E(&quot;x&quot;).name );</code></pre>","options":["<code>Error</code>","<code>E</code>","<code>undefined</code>","<code>x</code>"]},{"q":"ValidationError qanday xato uchun?","options":["Sintaktik to‘g‘ri, lekin mazmunan noto‘g‘ri ma’lumot (masalan maydon yo‘q)","JSON sintaksis xatosi","Tarmoq xatosi","Dasturchi xatosi"]},{"q":"Xato turini tekshirishning yaxshiroq usuli?","options":["instanceof — meros bilan ham ishlaydi","err.name ==","typeof err","err.constructor === …"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class V extends Error { constructor(m) { super(m); this.name = &quot;V&quot;; } }\nclass P extends V { constructor(m) { super(m); this.name = &quot;P&quot;; } }\nlet e = new P(&quot;x&quot;);\nalert( [e.name == &quot;V&quot;, e instanceof V] );</code></pre>","options":["<code>false,true</code>","<code>true,true</code>","<code>false,false</code>","<code>true,false</code>"]},{"q":"catch noma’lum xatoga duch kelsa?","options":["Uni qayta tashlashi kerak","Yashirishi kerak","Konsolga yozib unutishi","null qaytarishi"]},{"q":"PropertyRequiredError nima beradi?","options":["Yo‘q xususiyat nomi (property) va avtomatik xabar","Faqat boshqa nom","Tezlik","Hech narsa"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class P extends Error {\n  constructor(p) { super(&quot;Xususiyat yo‘q: &quot; + p); this.property = p; }\n}\nalert( new P(&quot;age&quot;).message );</code></pre>","options":["<code>Xususiyat yo‘q: age</code>","<code>age</code>","<code>undefined</code>","<code>P</code>"]},{"q":"MyError asosiy klassi nima qiladi?","options":["this.name = this.constructor.name — har bir vorisda name avtomatik to‘g‘ri","stack ni o‘chiradi","message ni o‘zgartiradi","Xatolarni ushlaydi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class MyError extends Error {\n  constructor(m) { super(m); this.name = this.constructor.name; }\n}\nclass DbError extends MyError {}\nalert( new DbError(&quot;x&quot;).name );</code></pre>","options":["<code>DbError</code>","<code>MyError</code>","<code>Error</code>","<code>undefined</code>"]},{"q":"Tekshiruvlar tartibi qanday bo‘lishi kerak?","options":["Aniqroq (voris) klasslar birinchi, umumiylari keyin","Umumiylari birinchi","Farqi yo‘q","Alifbo tartibida"]},{"q":"«Istisnolarni o‘rash» nima?","options":["Past darajadagi xatolarni ushlab, bitta yuqori darajadagi xato (masalan ReadError) tashlash","Xatolarni yashirish","try ni ichma-ich yozish","Xatoni satrga aylantirish"]},{"q":"O‘rashda asl xato qayerda saqlanadi?","options":["cause xususiyatida","message da","stack da","Saqlanmaydi"]},{"q":"O‘rashning foydasi?","options":["Tashqi kod faqat bitta turni (ReadError) tekshiradi, tafsilot kerak bo‘lsa — cause","Tezlik","Xotira","Xatolar yo‘qoladi"]},{"q":"readUser dasturchi xatosini (TypeError) ham ReadError ga o‘rashi kerakmi?","options":["Yo‘q — noma’lum xatolar qayta tashlanadi","Ha, hammasini","Faqat TypeError ni","Faqat SyntaxError dan keyin"]},{"q":"ES2022 dagi o‘rnatilgan cause sintaksisi?","options":["<code>new Error(message, { cause: err })</code>","<code>new Error(message, err)</code>","<code>new Error({ message, cause })</code>","<code>Error.wrap(err)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let inner = new TypeError(&quot;ichki&quot;);\nlet e = new Error(&quot;tashqi&quot;, { cause: inner });\nalert( e.cause.message );</code></pre>","options":["<code>ichki</code>","<code>tashqi</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Uchinchi tomon xatosining klassiga kira olmasak?","options":["err.name bo‘yicha tekshiramiz","Tekshirib bo‘lmaydi","typeof bilan","instanceof Object bilan"]},{"q":"FormatError extends SyntaxError — e instanceof Error?","options":["true","false","undefined","Xato"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class F extends SyntaxError {\n  constructor(m) { super(m); this.name = &quot;F&quot;; }\n}\nlet e = new F(&quot;x&quot;);\nalert( [e instanceof SyntaxError, e.name] );</code></pre>","options":["<code>true,F</code>","<code>true,SyntaxError</code>","<code>false,F</code>","<code>false,SyntaxError</code>"]},{"q":"stack xususiyati nima beradi?","options":["Xato yaratilgan joydagi chaqiruvlar ro‘yxati","Xatolar soni","Xato nomi","Xato kodi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class H extends Error {\n  constructor(code) { super(&quot;HTTP &quot; + code); this.statusCode = code; }\n}\ntry { throw new H(404); }\ncatch (e) { alert(e.statusCode + &quot; &quot; + e.message); }</code></pre>","options":["<code>404 HTTP 404</code>","<code>undefined HTTP 404</code>","<code>404 undefined</code>","<code>Xato</code>"]},{"q":"throw new ValidationError(...) dan keyin try qolgan qismi?","options":["Bajarilmaydi — boshqaruv catch ga o‘tadi","Bajariladi","Faqat return gacha","Ikki marta"]},{"q":"Xatolar ierarxiyasi nima uchun?","options":["Umumiy va aniq turlarni instanceof bilan qulay ajratish uchun","Kodni uzaytirish uchun","Tezlik uchun","Brauzer uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>class A extends Error {}\nclass B extends A {}\ntry { throw new B(); }\ncatch (e) {\n  if (e instanceof A) alert(&quot;A&quot;);\n  else if (e instanceof B) alert(&quot;B&quot;);\n}</code></pre>","options":["<code>A</code>","<code>B</code>","<code>A va B</code>","<code>Hech narsa</code>"]},{"q":"err.name bilan tekshirishning kamchiligi?","options":["Voris klasslarni hisobga olmaydi","Ishlamaydi","Sekin","Faqat brauzerda"]}]}
+{
+ "id": "72.1",
+ "topic": 72,
+ "title": "Foydalanuvchi xatolari, Error ni kengaytirish",
+ "html": "<h2>Error ni kengaytirιsh</h2>\n<p>O'z xatolarimız <b><code>Error</code></b> dan meros olsa yaxshı — shunda <code>message</code>, <code>name</code>, <code>stack</code> ishlab turadı va <b><code>instanceof Error</code></b> bilan aniqlash mumkin. Voris konstruktorda <b><code>super(message)</code></b> majburiy (u <code>message</code> nı o'rnatadı); keyin <code>name</code> nı <b>qo'lda</b> to'g'rilash kerak (ota uni <code>\"Error\"</code> qilib qo'yadı).</p>\n<pre><span class=\"k\">class</span> ValidationError <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(message) {\n    <span class=\"k\">super</span>(message);               <span class=\"c\">// (1) majburiy</span>\n    <span class=\"k\">this</span>.name = <span class=\"s\">\"ValidationError\"</span>; <span class=\"c\">// (2) name ni to'g'rilaymiz</span>\n  }\n}\n<span class=\"k\">try</span> { <span class=\"k\">throw</span> <span class=\"k\">new</span> ValidationError(<span class=\"s\">\"Voy!\"</span>); }\n<span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.message);               <span class=\"c\">// Voy!</span>\n  <span class=\"t\">console</span>.log(e.name);                  <span class=\"c\">// ValidationError</span>\n  <span class=\"t\">console</span>.log(e <span class=\"k\">instanceof</span> <span class=\"t\">Error</span>);      <span class=\"c\">// true</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Voy!\nValidationError\ntrue</pre></details>\n<h2>instanceof yoki err.name?</h2>\n<p>Turnı tekshirishda <b><code>instanceof</code></b> <code>err.name</code> dan afzal: u <b>voris</b> klasslarnı ham qamrab oladı. Masalan <code>PropertyRequiredError extends ValidationError</code> — <code>err.name == \"ValidationError\"</code> <b><code>false</code></b>, lekin <code>err instanceof ValidationError</code> <b><code>true</code></b>.</p>\n<pre><span class=\"k\">class</span> ValidationError <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(m) { <span class=\"k\">super</span>(m); <span class=\"k\">this</span>.name = <span class=\"s\">\"ValidationError\"</span>; }\n}\n<span class=\"k\">class</span> PropertyRequiredError <span class=\"k\">extends</span> ValidationError {\n  constructor(prop) { <span class=\"k\">super</span>(<span class=\"s\">\"Xususiyat yo'q: \"</span> + prop); <span class=\"k\">this</span>.name = <span class=\"s\">\"PropertyRequiredError\"</span>; <span class=\"k\">this</span>.property = prop; }\n}\n<span class=\"k\">let</span> err = <span class=\"k\">new</span> PropertyRequiredError(<span class=\"s\">\"age\"</span>);\n<span class=\"t\">console</span>.log(err.name === <span class=\"s\">\"ValidationError\"</span>);   <span class=\"c\">// false</span>\n<span class=\"t\">console</span>.log(err <span class=\"k\">instanceof</span> ValidationError);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(err <span class=\"k\">instanceof</span> <span class=\"t\">Error</span>);             <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(err.property);                     <span class=\"c\">// age</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">false\ntrue\ntrue\nage</pre></details>\n<h2>MyError — asosiy klass (name avtomatik)</h2>\n<p>Har klassda <code>this.name = ...</code> yozιsh zerikarlı. <b>Asosiy klass</b> yasab, unda <code>this.name = this.constructor.name</code> qilsak, barcha voris xatolarda <code>name</code> <b>avtomatik</b> to'g'rı bo'ladı.</p>\n<pre><span class=\"k\">class</span> MyError <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(message) { <span class=\"k\">super</span>(message); <span class=\"k\">this</span>.name = <span class=\"k\">this</span>.constructor.name; }\n}\n<span class=\"k\">class</span> ValidationError <span class=\"k\">extends</span> MyError {}\n<span class=\"k\">class</span> PropertyRequiredError <span class=\"k\">extends</span> ValidationError {\n  constructor(prop) { <span class=\"k\">super</span>(<span class=\"s\">\"Xususiyat yo'q: \"</span> + prop); <span class=\"k\">this</span>.property = prop; }\n}\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> ValidationError(<span class=\"s\">\"x\"</span>).name);          <span class=\"c\">// ValidationError</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> PropertyRequiredError(<span class=\"s\">\"f\"</span>).name);    <span class=\"c\">// PropertyRequiredError</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ValidationError\nPropertyRequiredError</pre></details>\n<h2>Istisnolarnı o'rash (wrapping)</h2>\n<p>Tashqı kod ko'p xato turını <b>birma-bir</b> tekshirishni xohlamaydi — unga umumlashtirilgan <b><code>ReadError</code></b> kerak. Funksiya ichidagi past darajalı xatolarnı ushlab, <b><code>ReadError</code></b> ga <b>o'raydı</b>, aslını esा <b><code>cause</code></b> xususiyatıda saqlaydı. Tashqı kod faqat <b><code>instanceof ReadError</code></b> nı tekshiradı.</p>\n<pre><span class=\"k\">class</span> ReadError <span class=\"k\">extends</span> <span class=\"t\">Error</span> {\n  constructor(message, cause) { <span class=\"k\">super</span>(message); <span class=\"k\">this</span>.cause = cause; <span class=\"k\">this</span>.name = <span class=\"s\">\"ReadError\"</span>; }\n}\n<span class=\"k\">function</span> readUser(json) {\n  <span class=\"k\">try</span> { <span class=\"k\">return</span> <span class=\"t\">JSON</span>.parse(json); }\n  <span class=\"k\">catch</span> (err) {\n    <span class=\"k\">if</span> (err <span class=\"k\">instanceof</span> SyntaxError) <span class=\"k\">throw</span> <span class=\"k\">new</span> ReadError(<span class=\"s\">\"Sintaksis xatosi\"</span>, err);\n    <span class=\"k\">else</span> <span class=\"k\">throw</span> err;\n  }\n}\n<span class=\"k\">try</span> { readUser(<span class=\"s\">\"{bad json}\"</span>); }\n<span class=\"k\">catch</span> (e) {\n  <span class=\"k\">if</span> (e <span class=\"k\">instanceof</span> ReadError) {\n    <span class=\"t\">console</span>.log(e.name);           <span class=\"c\">// ReadError</span>\n    <span class=\"t\">console</span>.log(e.cause.name);     <span class=\"c\">// SyntaxError (asl xato)</span>\n  } <span class=\"k\">else</span> <span class=\"k\">throw</span> e;\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ReadError\nSyntaxError</pre></details>\n<div class=\"idea\"><b>💡 Maslahat:</b> <b>Zamonaviy usul (ES2022)</b>: <code>throw new Error(msg, { cause: err })</code> — <code>cause</code> o'rnatilgan imkoniyat. <code>e.cause</code> bilan asl xatoga erishiladi; o'z klassda <code>super(message, options)</code> ga uzatsa bo'ladı.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>O'z xatolarnı <b><code>Error</code></b> dan meros qiling — <code>instanceof Error</code> ishlaydı; <code>super(message)</code> majburiy, <code>name</code> nı to'g'rilang.</li><li>Turnı <b><code>instanceof</code></b> bilan tekshiring (voris klasslarnı ham qamraydı), <code>err.name</code> dan afzal.</li><li><b>Asosiy klass</b> (<code>this.name = this.constructor.name</code>) har voris uchun <code>name</code> nı avtomatik beradı.</li><li><b>Istisnolarnı o'rash</b>: past darajalı xatonı umumiy klassga (<code>ReadError</code>) o'rab, aslını <b><code>cause</code></b> da saqlang.</li><li>Zamonaviy: <code>new Error(msg, { cause })</code> — o'rnatilgan <code>cause</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "O'z xatolar qaysı klassdan meros olishı kerak?"
+  },
+  {
+   "q": "Voris konstruktorda message nı kim o'rnatadı?"
+  },
+  {
+   "q": "Turni tekshirishda afzal usul?"
+  },
+  {
+   "q": "name nı avtomatik beradıgan ifoda?"
+  },
+  {
+   "q": "Asl xatonı saqlaydıgan xususiyat?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega Error dan meros olιsh yaxshı?",
+   "options": [
+    "Majburiy",
+    "Tezroq",
+    "instanceof Error ishlaydı",
+    "Qisqa"
+   ]
+  },
+  {
+   "q": "Voris konstruktorda super(message) nima qiladı?",
+   "options": [
+    "message nı o'rnatadı",
+    "Hech narsa",
+    "stack nı",
+    "name nı"
+   ]
+  },
+  {
+   "q": "name nı kim buzadı (super dan keyin)?",
+   "options": [
+    "Global",
+    "Ota \"Error\" qiladı",
+    "Hech kim",
+    "Voris"
+   ]
+  },
+  {
+   "q": "<code>err.name==\"ValidationError\"</code> (PropertyRequiredError)?",
+   "options": [
+    "true",
+    "Xato",
+    "false",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>err instanceof ValidationError</code> (voris)?",
+   "options": [
+    "false",
+    "true",
+    "Xato",
+    "undefined"
+   ]
+  },
+  {
+   "q": "<code>this.constructor.name</code>?",
+   "options": [
+    "Xato",
+    "Error doim",
+    "Klass nomını beradı",
+    "undefined"
+   ]
+  },
+  {
+   "q": "Istisnolarnı o'rash nima?",
+   "options": [
+    "Qayta tashlash",
+    "O'chirιsh",
+    "finally",
+    "Past xatonı umumiyga o'rash"
+   ]
+  },
+  {
+   "q": "<code>new Error(msg, {cause})</code>?",
+   "options": [
+    "undefined",
+    "ES2022 o'rnatilgan cause",
+    "Eski",
+    "Xato"
+   ]
+  }
+ ]
+}
