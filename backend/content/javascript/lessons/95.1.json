@@ -1,1 +1,98 @@
-{"id":"95.1","topic":95,"title":"Brauzer muhiti, spetsifikatsiyalar","html":"","hasInit":false,"interactive":true,"sections":5,"exercises":[],"quiz":[{"q":"Spetsifikatsiya JavaScript ishlaydigan va o‘z funksiyalarini beradigan joyni nima deb ataydi?","options":["Muhit (host environment)","Interpretator","Modul","Dvigatel"]},{"q":"Brauzerda ildiz obyekt qaysi?","options":["<code>window</code>","<code>document</code>","<code>navigator</code>","<code>global</code>"]},{"q":"window qaysi ikki rolni bajaradi?","options":["Global obyekt va brauzer oynasi","Hujjat va stil","Faqat global obyekt","Tarmoq va xotira"]},{"q":"Global funksiya sayHi ni yana qanday chaqirish mumkin?","options":["<code>window.sayHi()</code>","<code>document.sayHi()</code>","<code>navigator.sayHi()</code>","<code>this.window()</code>"]},{"q":"let bilan e’lon qilingan global o‘zgaruvchi window xossasi bo‘ladimi?","options":["Yo‘q","Ha","Faqat brauzerda","Faqat strict rejimda"]},{"q":"Oynaning ichki balandligi?","options":["<code>window.innerHeight</code>","<code>document.height</code>","<code>screen.height</code>","<code>window.height</code>"]},{"q":"DOM nima?","options":["Sahifa tarkibini o‘zgartiriladigan obyektlar ko‘rinishida ifodalovchi model","Brauzer modeli","Stil modeli","Server modeli"]},{"q":"DOM ga asosiy kirish nuqtasi?","options":["<code>document</code>","<code>window.dom</code>","<code>body</code>","<code>html</code>"]},{"q":"Fonni qizil qilish?","options":["<code>document.body.style.background = &quot;red&quot;</code>","<code>document.background = &quot;red&quot;</code>","<code>window.style = &quot;red&quot;</code>","<code>body.color(&quot;red&quot;)</code>"]},{"q":"DOM spetsifikatsiyasi manzili?","options":["<code>dom.spec.whatwg.org</code>","<code>html.spec.whatwg.org</code>","<code>tc39.es</code>","<code>w3.org/TR/cssom-1</code>"]},{"q":"DOM faqat brauzerda ishlatiladimi?","options":["Yo‘q — HTML ni qayta ishlovchi server skriptlari ham ishlatishi mumkin","Ha, faqat brauzerda","Faqat Node.js da","Faqat Chrome da"]},{"q":"Stillarni obyekt sifatida tasvirlovchi spetsifikatsiya?","options":["<code>CSSOM</code>","<code>DOM</code>","<code>BOM</code>","<code>CSS3</code>"]},{"q":"CSSOM qanchalik tez-tez kerak bo‘ladi?","options":["Kam — odatda CSS qoidalari statik","Har doim","Hech qachon","Faqat animatsiyada"]},{"q":"BOM nima?","options":["Hujjatdan tashqari hamma narsa bilan ishlash uchun brauzer obyektlari","Hujjat modeli","Stil modeli","Tilning bir qismi"]},{"q":"Brauzer haqida ma’lumot beruvchi obyekt?","options":["<code>navigator</code>","<code>location</code>","<code>document</code>","<code>screen</code>"]},{"q":"navigator.platform nimani beradi?","options":["Platforma (OT) haqida ma’lumot","Brauzer versiyasi","Ekran o‘lchami","URL"]},{"q":"Joriy URL ni olish va boshqa manzilga o‘tish uchun?","options":["<code>location</code>","<code>navigator</code>","<code>history.url</code>","<code>document.url()</code>"]},{"q":"Boshqa sahifaga yo‘naltirish?","options":["<code>location.href = &quot;https://...&quot;</code>","<code>navigator.go(&quot;https://...&quot;)</code>","<code>document.url = ...</code>","<code>window.redirect(...)</code>"]},{"q":"alert/confirm/prompt qaysi modelga kiradi?","options":["<code>BOM</code>","<code>DOM</code>","<code>CSSOM</code>","<code>ECMAScript</code>"]},{"q":"BOM qaysi spetsifikatsiyaning bir qismi?","options":["<code>HTML</code>","<code>DOM</code>","<code>ECMAScript</code>","<code>CSSOM</code>"]},{"q":"HTML spetsifikatsiyasi faqat teglar haqidami?","options":["Yo‘q — BOM, ko‘plab obyekt va metodlarni ham qamraydi","Ha","Faqat atributlar","Faqat CSS"]},{"q":"setTimeout qaysi spetsifikatsiyada?","options":["<code>HTML</code>","<code>ECMAScript</code>","<code>DOM</code>","<code>Fetch</code>"]},{"q":"querySelector qaysi spetsifikatsiyada?","options":["<code>DOM</code>","<code>HTML</code>","<code>CSSOM</code>","<code>ECMAScript</code>"]},{"q":"Array.prototype.map qaysi spetsifikatsiyada?","options":["<code>ECMAScript</code>","<code>DOM</code>","<code>HTML</code>","<code>Fetch</code>"]},{"q":"Alohida spetsifikatsiyalar ro‘yxati qayerda?","options":["<code>spec.whatwg.org</code>","<code>mdn.org</code>","<code>w3schools.com</code>","<code>github.com</code>"]},{"q":"Tez ma’lumot uchun yaxshi ma’lumotnoma?","options":["<code>MDN (developer.mozilla.org)</code>","<code>Wikipedia</code>","<code>Stack Overflow</code>","<code>npm</code>"]},{"q":"Eng to‘liq bilim manbai?","options":["Spetsifikatsiya","Video darslar","Blog postlar","Kitob"]},{"q":"Qidiruvda qulay so‘rov shakli?","options":["«WHATWG localstorage» yoki «MDN localstorage»","«localstorage nima»","«js help»","«brauzer api»"]},{"q":"Diagrammada window ostida qaysi uchta guruh bor?","options":["DOM, BOM, JavaScript","HTML, CSS, JS","document, body, head","Node, Element, Text"]},{"q":"BOM ga kirmaydigan obyekt?","options":["<code>document</code>","<code>navigator</code>","<code>location</code>","<code>history</code>"]}]}
+{
+ "id": "95.1",
+ "topic": 95,
+ "title": "Brauzer muhiti, spetsifikatsiyalar",
+ "html": "<h2>Muhit va window obyektı</h2>\n<p>JavaScript turlı <b>muhitlarda</b> ishlaydı: brauzer, Node.js, va h.k. Har muhit o'z obyekt va funksiyalarını beradı (<b>host environment</b>). Brauzerda ildiz — <b><code>window</code></b>, u <b>ikkı rolda</b>: (1) JavaScript uchun <b>global obyekt</b>, (2) <b>brauzer oynası</b> (uni boshqarιsh metodları bilan).</p>\n<div class=\"tip\"><b>📌 Eslatma:</b> <code>var</code> bilan e'lon qilingan global o'zgaruvchı va funksiya <b><code>window</code></b> xossasıga tushadı; <b><code>let</code>/<code>const</code></b> esa tushmaydi.</div>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Sahifa matni&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">var</span> city = <span class=\"s\">\"Toshkent\"</span>;\n<span class=\"k\">function</span> sayHi() { <span class=\"k\">return</span> <span class=\"s\">\"Salom\"</span>; }\n<span class=\"k\">let</span> country = <span class=\"s\">\"Ozbekiston\"</span>;\n\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.sayHi());   <span class=\"c\">// Salom — global funksiya window metodi</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.city);      <span class=\"c\">// Toshkent — var window xossasi</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.country);   <span class=\"c\">// undefined — let window ga tushmaydi</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">window</span>);    <span class=\"c\">// object</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\nToshkent\nundefined\nobject</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Sahifa matni&lt;/p&gt;&quot;, &quot;js&quot;: &quot;var city = \\&quot;Toshkent\\&quot;;\\nfunction sayHi() { return \\&quot;Salom\\&quot;; }\\nlet country = \\&quot;Ozbekiston\\&quot;;\\n\\nconsole.log(window.sayHi());   // Salom — global funksiya window metodi\\nconsole.log(window.city);      // Toshkent — var window xossasi\\nconsole.log(window.country);   // undefined — let window ga tushmaydi\\nconsole.log(typeof window);    // object&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>window — brauzer oynası</h2>\n<p><code>window</code> oynanı boshqarιsh xossalarını ham beradı: <b><code>window.innerWidth</code></b>, <b><code>window.innerHeight</code></b> — oynanıng ichkı o'lchamları va h.k.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;demo&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">window</span>.innerWidth);    <span class=\"c\">// number</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">window</span>.innerHeight);   <span class=\"c\">// number</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.innerWidth &gt; 0);       <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">number\nnumber\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;demo&lt;/p&gt;&quot;, &quot;js&quot;: &quot;console.log(typeof window.innerWidth);    // number\\nconsole.log(typeof window.innerHeight);   // number\\nconsole.log(window.innerWidth &gt; 0);       // true&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>DOM (Document Object Model)</h2>\n<p><b>DOM</b> — hujjatnı <b>obyektlar</b> ko'rinishida ifodalaydı; kirish nuqtası — <b><code>document</code></b>. U orqalı sahifanı yaratιsh/o'zgartirιsh mumkın. DOM standartı: <b>dom.spec.whatwg.org</b>. DOM faqat brauzer uchun emas (server skriptları ham ishlatadı).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">document</span>.title = <span class=\"s\">\"Sahifa\"</span>;\n<span class=\"t\">document</span>.body.style.background = <span class=\"s\">\"red\"</span>;\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.body.style.background);   <span class=\"c\">// red</span>\n\n<span class=\"k\">let</span> p = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"p\"</span>);\np.textContent = <span class=\"s\">\"Salom DOM\"</span>;\n<span class=\"t\">document</span>.body.append(p);\n\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelectorAll(<span class=\"s\">\"p\"</span>).length);    <span class=\"c\">// 1</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>).textContent);  <span class=\"c\">// Salom DOM</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.title);                           <span class=\"c\">// Sahifa</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">red\n1\nSalom DOM\nSahifa</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.title = \\&quot;Sahifa\\&quot;;\\ndocument.body.style.background = \\&quot;red\\&quot;;\\nconsole.log(document.body.style.background);   // red\\n\\nlet p = document.createElement(\\&quot;p\\&quot;);\\np.textContent = \\&quot;Salom DOM\\&quot;;\\ndocument.body.append(p);\\n\\nconsole.log(document.querySelectorAll(\\&quot;p\\&quot;).length);    // 1\\nconsole.log(document.querySelector(\\&quot;p\\&quot;).textContent);  // Salom DOM\\nconsole.log(document.title);                           // Sahifa&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"tip\"><b>📌 Eslatma:</b> <b>CSSOM</b> — stillarnı obyekt sifatıda ifodalaydı (DOM bilan birga). Amalda kam kerak — odatda CSS statik.</div>\n<h2>BOM (Browser Object Model)</h2>\n<p><b>BOM</b> — hujjatdan tashqarı hamma narsa: <b><code>navigator</code></b> (brauzer/OT haqida — <code>userAgent</code>, <code>platform</code>), <b><code>location</code></b> (joriy URL, yo'naltirιsh), hamda <b><code>alert</code>/<code>confirm</code>/<code>prompt</code></b>. BOM — umumiy <b>HTML spetsifikatsiyası</b>ning qismı (html.spec.whatwg.org).</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;BOM&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">navigator</span>.userAgent);   <span class=\"c\">// string — brauzer haqida</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">navigator</span>.platform);    <span class=\"c\">// string — platforma</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">location</span>.href);         <span class=\"c\">// string — joriy URL</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">alert</span>);                 <span class=\"c\">// function — BOM metodi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">string\nstring\nstring\nfunction</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;BOM&lt;/p&gt;&quot;, &quot;js&quot;: &quot;console.log(typeof navigator.userAgent);   // string — brauzer haqida\\nconsole.log(typeof navigator.platform);    // string — platforma\\nconsole.log(typeof location.href);         // string — joriy URL\\nconsole.log(typeof alert);                 // function — BOM metodi&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Qaysı spetsifikatsiya?</h2>\n<p>Har bir API o'z standartıda: <b>ECMAScript</b> (til — <code>Array</code>, <code>Object</code>), <b>DOM</b> (<code>document.*</code>), <b>HTML/BOM</b> (<code>setTimeout</code>, <code>location</code>, <code>alert</code>), <b>CSSOM</b> (<code>styleSheets</code>), alohida spetsifikatsiyalar (<b>Fetch</b> — <code>fetch</code>).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> apis = {\n  <span class=\"s\">\"Array.prototype.map\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">Array</span>.prototype.map,        <span class=\"c\">// ECMAScript (til)</span>\n  <span class=\"s\">\"document.querySelector\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">document</span>.querySelector,  <span class=\"c\">// DOM</span>\n  <span class=\"s\">\"setTimeout\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">setTimeout</span>,                          <span class=\"c\">// HTML (BOM)</span>\n  <span class=\"s\">\"location\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">location</span>,                              <span class=\"c\">// HTML (BOM)</span>\n  <span class=\"s\">\"document.styleSheets\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">document</span>.styleSheets,      <span class=\"c\">// CSSOM</span>\n  <span class=\"s\">\"fetch\"</span>: <span class=\"k\">typeof</span> <span class=\"t\">fetch</span>,                                    <span class=\"c\">// Fetch</span>\n};\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> [name, type] <span class=\"k\">of</span> <span class=\"t\">Object</span>.entries(apis)) {\n  <span class=\"t\">console</span>.log(name + <span class=\"s\">\" -&gt; \"</span> + type);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Array.prototype.map -&gt; function\ndocument.querySelector -&gt; function\nsetTimeout -&gt; function\nlocation -&gt; object\ndocument.styleSheets -&gt; object\nfetch -&gt; function</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let apis = {\\n  \\&quot;Array.prototype.map\\&quot;: typeof Array.prototype.map,        // ECMAScript (til)\\n  \\&quot;document.querySelector\\&quot;: typeof document.querySelector,  // DOM\\n  \\&quot;setTimeout\\&quot;: typeof setTimeout,                          // HTML (BOM)\\n  \\&quot;location\\&quot;: typeof location,                              // HTML (BOM)\\n  \\&quot;document.styleSheets\\&quot;: typeof document.styleSheets,      // CSSOM\\n  \\&quot;fetch\\&quot;: typeof fetch,                                    // Fetch\\n};\\n\\nfor (let [name, type] of Object.entries(apis)) {\\n  console.log(name + \\&quot; -&gt; \\&quot; + type);\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Har muhit (brauzer, Node) o'z obyektlarını beradı; brauzerda ildiz — <b><code>window</code></b>.</li><li><b><code>window</code></b> ikkı rolda: <b>global obyekt</b> + <b>brauzer oynası</b> (<code>innerWidth</code>...).</li><li><b>DOM</b> (<code>document</code>) — hujjat tuzilması; kirish nuqtası <code>document</code>.</li><li><b>BOM</b> — <code>navigator</code>, <code>location</code>, <code>alert/confirm/prompt</code> (HTML spetsifikatsiyası).</li><li>Standartlar: <b>ECMAScript</b> (til), <b>DOM</b>, <b>HTML</b> (BOM), <b>CSSOM</b>, alohida (Fetch...).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Brauzer muhitıning ildiz obyektı?"
+  },
+  {
+   "q": "Hujjatga kirish nuqtası?"
+  },
+  {
+   "q": "Hujjat obyekt modelı qisqartması?"
+  },
+  {
+   "q": "Brauzer obyekt modelı qisqartması?"
+  },
+  {
+   "q": "Brauzer/OT haqida ma'lumot beruvchı obyekt?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>window</code> nechta rolda?",
+   "options": [
+    "Uchta",
+    "Bitta",
+    "Yo'q",
+    "Ikkı (global + oyna)"
+   ]
+  },
+  {
+   "q": "<code>var x</code> global darajada <code>window</code>ga?",
+   "options": [
+    "Ba'zan",
+    "Xato",
+    "Tushmaydi",
+    "Tushadı"
+   ]
+  },
+  {
+   "q": "<code>document</code> qaysı modelga tegishlı?",
+   "options": [
+    "CSSOM",
+    "ECMAScript",
+    "BOM",
+    "DOM"
+   ]
+  },
+  {
+   "q": "<code>navigator</code>, <code>location</code> qaysı model?",
+   "options": [
+    "BOM",
+    "Til",
+    "DOM",
+    "CSSOM"
+   ]
+  },
+  {
+   "q": "<code>alert</code> qayerga tegishlı?",
+   "options": [
+    "ECMAScript",
+    "CSSOM",
+    "BOM",
+    "DOM"
+   ]
+  },
+  {
+   "q": "<code>Array</code>, <code>Object</code> qaysı standart?",
+   "options": [
+    "DOM",
+    "ECMAScript",
+    "HTML",
+    "CSSOM"
+   ]
+  },
+  {
+   "q": "Stillar uchun model?",
+   "options": [
+    "DOM",
+    "HTML",
+    "CSSOM",
+    "BOM"
+   ]
+  },
+  {
+   "q": "DOM faqat brauzer uchunmı?",
+   "options": [
+    "Ha",
+    "Yo'q (serverda ham)",
+    "Faqat Chrome",
+    "Faqat Node"
+   ]
+  }
+ ]
+}
