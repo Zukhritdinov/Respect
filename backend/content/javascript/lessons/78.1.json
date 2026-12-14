@@ -1,1 +1,98 @@
-{"id":"78.1","topic":78,"title":"Promisifikatsiya","html":"","hasInit":false,"interactive":true,"sections":5,"exercises":[],"quiz":[{"q":"Promisifikatsiya nima?","options":["Kolbekli funksiyani promis qaytaradigan funksiyaga aylantirish","Promisni kolbekka aylantirish","Promisni tezlashtirish","Xatolarni yashirish"]},{"q":"Nega promisifikatsiya kerak?","options":["Ko‘p kutubxonalar kolbekli, promislar esa qulayroq","Kolbeklar ishlamaydi","Tezlik uchun","Brauzer talab qiladi"]},{"q":"loadScriptPromise(src) nima qabul qiladi?","options":["Faqat src","src va callback","callback","Hech narsa"]},{"q":"promisify(f) nima qaytaradi?","options":["O‘rovchi funksiya","Promis","f ning o‘zi","Kolbek"]},{"q":"O‘rovchi ichida kolbek qayerga qo‘shiladi?","options":["<code>args.push(callback) — argumentlar oxiriga</code>","<code>Boshiga</code>","<code>this ga</code>","<code>Qo‘shilmaydi</code>"]},{"q":"Nega f.call(this, ...args)?","options":["Metod sifatida chaqirilganda this ni saqlash uchun","Tezlik uchun","Argumentlarni teskari qilish uchun","Majburiy sintaksis"]},{"q":"callback(err) chaqirilsa?","options":["Promis rad etiladi","Promis bajariladi","E’tiborsiz","Sahifa yiqiladi"]},{"q":"callback(null, result) chaqirilsa?","options":["Promis result bilan bajariladi","Rad etiladi","null bilan bajariladi","Hech narsa"]},{"q":"promisify(f, true) nima beradi?","options":["Barcha natijalar massivini","Faqat birinchi natijani","Xatoni","undefined"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(cb) { cb(null, 1, 2); }\npromisify(f)().then(alert);</code></pre>","options":["<code>1</code>","<code>1,2</code>","<code>[1,2]</code>","<code>undefined</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(cb) { cb(null, 1, 2); }\npromisify(f, true)().then(alert);</code></pre>","options":["<code>1,2</code>","<code>1</code>","<code>2</code>","<code>undefined</code>"]},{"q":"Xatosiz callback(result) formati uchun?","options":["Qo‘lda promisifikatsiya qilish kerak","promisify ishlaydi","Iloji yo‘q","promisify(f, true)"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function ask(cb) { cb(&quot;javob&quot;); }\npromisify(ask)().then(alert, e =&gt; alert(&quot;xato: &quot; + e));</code></pre>","options":["<code>xato: javob</code>","<code>javob</code>","<code>undefined</code>","<code>Hech narsa</code>"]},{"q":"Node.js dagi o‘rnatilgan promisifikatsiya?","options":["<code>util.promisify</code>","<code>fs.promisify</code>","<code>Promise.from</code>","<code>process.promisify</code>"]},{"q":"Promis nechta natijaga ega bo‘lishi mumkin?","options":["Bitta","Istalgancha","Ikkita","Natijasi yo‘q"]},{"q":"Kolbek 3 marta chaqirilsa, promisifikatsiya qilingan versiya?","options":["Faqat birinchi natijani oladi","Uchala natijani","Oxirgisini","Xato beradi"]},{"q":"Promisifikatsiya qaysi funksiyalar uchun mos?","options":["Kolbekni bir marta chaqiradiganlar","Hodisa tinglovchilari","setInterval","Har qanday"]},{"q":"Promisifikatsiya ayniqsa nima bilan qulay?","options":["async/await","for..in","eval","with"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let p = new Promise((res, rej) =&gt; {\n  setTimeout(() =&gt; res('a'), 100);\n  setTimeout(() =&gt; rej(new Error('b')), 50);\n});\np.then(alert, e =&gt; alert(e.message));</code></pre>","options":["<code>b</code>","<code>a</code>","<code>a, b</code>","<code>b, a</code>"]},{"q":"promisify kolbegi qanday parametrlarga ega (oddiy versiya)?","options":["<code>(err, result)</code>","<code>(result)</code>","<code>(result, err)</code>","<code>(...args)</code>"]},{"q":"loadScriptPromise ichida asl loadScript nima oladi?","options":["src va maxsus kolbek","Faqat src","Promis","resolve"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let obj = {\n  n: 5,\n  get(cb) { cb(null, this.n); }\n};\nobj.getP = promisify(obj.get);\nobj.getP().then(alert);</code></pre>","options":["<code>5</code>","<code>undefined</code>","<code>Xato</code>","<code>null</code>"]},{"q":"Teskari amal (promis → kolbek) nomi (Node.js)?","options":["<code>util.callbackify</code>","<code>util.unpromisify</code>","<code>util.depromise</code>","<code>Promise.toCallback</code>"]},{"q":"Promisifikatsiya kolbeklarning to‘liq o‘rnini bosadimi?","options":["Yo‘q — faqat bir marta chaqiriladigan kolbeklar uchun","Ha, har doim","Faqat brauzerda","Faqat Node.js da"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(a, b, cb) { cb(null, a * b); }\nlet g = promisify(f);\ng(3, 4).then(alert);</code></pre>","options":["<code>12</code>","<code>7</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"es6-promisify nima?","options":["Moslashuvchanroq promisifikatsiya moduli","O‘rnatilgan metod","Brauzer API si","Polifil"]},{"q":"promisify ichidagi return new Promise — nima uchun?","options":["Har chaqiruvda yangi promis qaytarish uchun","Bitta promisni qayta ishlatish uchun","Kolbekni yashirish uchun","Xatoni yutish uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f(cb) { throw new Error(&quot;sinxron&quot;); }\npromisify(f)().catch(e =&gt; alert(e.message));</code></pre>","options":["<code>sinxron</code>","<code>Ushlanmagan xato</code>","<code>Hech narsa</code>","<code>undefined</code>"]},{"q":"Kolbekli API ni promisifikatsiya qilgandan keyin nima qila olamiz?","options":[".then zanjirlari, Promise.all va async/await dan foydalanish","Faqat kolbek berish","Hech narsa","Sinxron chaqirish"]},{"q":"promisify qaysi bobdagi loadScript ni o‘raydi?","options":["«Kirish: kolbeklar»","«Promise API»","«Modullar»","«Generatorlar»"]}]}
+{
+ "id": "78.1",
+ "topic": 78,
+ "title": "Promisifikatsiya",
+ "html": "<h2>Qo'lda promisifikatsiya</h2>\n<p><b>Promisifikatsiya</b> — <b>kolbek</b> qabul qiladıgan funksiyanı olıb, o'rniga <b>promis qaytaradıgan</b> funksiyaga aylantirιsh. Ko'p kutubxonalar kolbeklarga asoslangan, promislar bilan ishlash esa qulayroq. O'rovchı funksiya butun ishnı asl funksiyaga topshiradı, unga o'z <b>kolbegını</b> beradı — o'sha kolbek chaqilganda promis <code>resolve</code>/<code>reject</code> bo'ladı.</p>\n<pre><span class=\"c\">// kolbekli (error-first) asl funksiya</span>\n<span class=\"k\">function</span> readFile(name, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; {\n    <span class=\"k\">if</span> (name.includes(<span class=\"s\">\"yoq\"</span>)) callback(<span class=\"k\">new</span> <span class=\"t\">Error</span>(<span class=\"s\">\"topilmadi: \"</span> + name));\n    <span class=\"k\">else</span> callback(<span class=\"k\">null</span>, name + <span class=\"s\">\" mazmuni\"</span>);\n  }, 100);\n}\n\n<span class=\"c\">// promisli versiya</span>\n<span class=\"k\">function</span> readFilePromise(name) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n    readFile(name, (err, data) =&gt; {\n      <span class=\"k\">if</span> (err) reject(err);\n      <span class=\"k\">else</span> resolve(data);\n    });\n  });\n}\n\nreadFilePromise(<span class=\"s\">\"a.txt\"</span>).then((d) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"OK: \"</span> + d));\nreadFilePromise(<span class=\"s\">\"yoq.txt\"</span>).<span class=\"k\">catch</span>((e) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"Xato: \"</span> + e.message));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">OK: a.txt mazmuni\nXato: topilmadi: yoq.txt</pre></details>\n<h2>promisify(f) yordamchisı</h2>\n<p>Ko'p funksiyanı promisifikatsiya qilιsh kerak bo'lsa — umumiy <b><code>promisify(f)</code></b> yordamchisı yasaymız. U <code>f</code> nı olıb, <b>o'rovchı funksiya</b> qaytaradı: o'rovchı promis qaytaradı, chaqiruvnı <code>f</code> ga uzatadı va natijanı <b>o'z kolbegıda</b> kuzatadı. <code>f.call(this, ...args)</code> — o'rovchı metod sifatida chaqilsa, <code>this</code> saqlanadı.</p>\n<pre><span class=\"k\">function</span> promisify(f) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> (...args) {              <span class=\"c\">// o'rovchi funksiya</span>\n    <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n      <span class=\"k\">function</span> callback(err, result) {     <span class=\"c\">// f uchun maxsus kolbek</span>\n        <span class=\"k\">if</span> (err) reject(err);\n        <span class=\"k\">else</span> resolve(result);\n      }\n      args.push(callback);                 <span class=\"c\">// kolbekni oxiriga qo'shamiz</span>\n      f.call(<span class=\"k\">this</span>, ...args);               <span class=\"c\">// asl funksiyani chaqiramiz</span>\n    });\n  };\n}\n\n<span class=\"k\">function</span> readFile(name, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(<span class=\"k\">null</span>, name + <span class=\"s\">\" mazmuni\"</span>), 100);\n}\n\n<span class=\"k\">let</span> readFileP = promisify(readFile);\nreadFileP(<span class=\"s\">\"a.txt\"</span>).then((d) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"promisify: \"</span> + d));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">promisify: a.txt mazmuni</pre></details>\n<h2>Ko'p natijalı kolbeklar: promisify(f, true)</h2>\n<p>Asl <code>f</code> kolbegı <b>bir nechta</b> natija bersa (<code>callback(err, res1, res2, ...)</code>), yaxshilangan <code>promisify(f, true)</code> promisnı <b>natijalar massivı</b> bilan resolve qiladı. <code>manyArgs</code> berilmasa — faqat <b>birinchı</b> natija.</p>\n<pre><span class=\"k\">function</span> promisify(f, manyArgs = <span class=\"k\">false</span>) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> (...args) {\n    <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n      <span class=\"k\">function</span> callback(err, ...results) {\n        <span class=\"k\">if</span> (err) reject(err);\n        <span class=\"k\">else</span> resolve(manyArgs ? results : results[0]);\n      }\n      args.push(callback);\n      f.call(<span class=\"k\">this</span>, ...args);\n    });\n  };\n}\n\n<span class=\"c\">// kolbekka ikki natija beradi: callback(err, width, height)</span>\n<span class=\"k\">function</span> getImageSize(name, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(<span class=\"k\">null</span>, 800, 600), 100);\n}\n\npromisify(getImageSize)(<span class=\"s\">\"rasm.png\"</span>)\n  .then((result) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"manyArgs siz: \"</span> + result));          <span class=\"c\">// 800</span>\npromisify(getImageSize, <span class=\"k\">true</span>)(<span class=\"s\">\"rasm.png\"</span>)\n  .then(([w, h]) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"manyArgs bilan: \"</span> + w + <span class=\"s\">\"x\"</span> + h));   <span class=\"c\">// 800x600</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">manyArgs siz: 800\nmanyArgs bilan: 800x600</pre></details>\n<h2>Ekzotik formatlar — «qo'lda»</h2>\n<p>Kolbek <b>ekzotık</b> formatda bo'lsa (masalan <b>err'siz</b>: <code>callback(result)</code>), uni yordamchisız, <b>qo'lda</b> o'raymız. (Node.js'da tayyor <b><code>util.promisify</code></b> ham bor — standart «error-first» funksiyalar uchun.)</p>\n<pre><span class=\"c\">// err'siz kolbek: callback(result)</span>\n<span class=\"k\">function</span> askLater(question, callback) {\n  <span class=\"t\">setTimeout</span>(() =&gt; callback(<span class=\"s\">\"«\"</span> + question + <span class=\"s\">\"» javobi: 42\"</span>), 100);\n}\n\n<span class=\"c\">// qo'lda promisifikatsiya</span>\n<span class=\"k\">function</span> askPromise(question) {\n  <span class=\"k\">return</span> <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve) =&gt; askLater(question, resolve));\n}\n\naskPromise(<span class=\"s\">\"Hayot ma'nosi?\"</span>).then((a) =&gt; <span class=\"t\">console</span>.log(a));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">«Hayot ma'nosi?» javobi: 42</pre></details>\n<h2>Chegara: promis faqat bitta natija</h2>\n<p>Promisifikatsiya har qanday kolbekning <b>o'rnını bosmaydi</b>: <b>promis faqat bitta natijaga</b> ega bo'ladı, kolbek esა texnık jihatdan <b>ko'p marta</b> chaqilishı mumkin. Shuning uchun u faqat kolbeknı <b>bir marta</b> chaqiradıgan funksiyalar uchun. Keyingı chaqiruvlar <b>e'tiborsız</b>.</p>\n<pre><span class=\"c\">// kolbekni 3 marta chaqiradigan funksiya</span>\n<span class=\"k\">function</span> everySecond(callback) {\n  <span class=\"k\">let</span> n = 0;\n  <span class=\"k\">let</span> timer = <span class=\"t\">setInterval</span>(() =&gt; {\n    n++;\n    callback(<span class=\"k\">null</span>, n);\n    <span class=\"k\">if</span> (n === 3) <span class=\"t\">clearInterval</span>(timer);\n  }, 100);\n}\n\neverySecond((err, n) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"kolbek: \"</span> + n));   <span class=\"c\">// 1, 2, 3</span>\n\n<span class=\"k\">function</span> promisify(f) {\n  <span class=\"k\">return</span> (...args) =&gt;\n    <span class=\"k\">new</span> <span class=\"t\">Promise</span>((resolve, reject) =&gt; {\n      f(...args, (err, result) =&gt; (err ? reject(err) : resolve(result)));\n    });\n}\n\npromisify(everySecond)().then((n) =&gt; <span class=\"t\">console</span>.log(<span class=\"s\">\"promis: \"</span> + n)); <span class=\"c\">// faqat 1</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">kolbek: 1\npromis: 1\nkolbek: 2\nkolbek: 3</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Promisifikatsiya</b> — kolbeklı funksiyanı <b>promis qaytaradıgan</b> funksiyaga aylantirιsh.</li><li>O'rovchı funksiya <code>new Promise</code> ichida asl <code>f</code> nı chaqiradı, unga <b>kolbek</b> beradı: xatoda <code>reject</code>, natijada <code>resolve</code>.</li><li>Umumiy <b><code>promisify(f)</code></b> — har qanday error-first funksiyanı o'raydı; <code>f.call(this, ...args)</code> bilan <code>this</code> saqlanadı.</li><li><b><code>promisify(f, true)</code></b> ko'p natijanı <b>massiv</b> sifatida beradı; Node'da tayyor <b><code>util.promisify</code></b>.</li><li>Chegara: promis <b>bitta</b> natijalı — faqat kolbeknı <b>bir marta</b> chaqiradıgan funksiyalar uchun.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kolbeklı funksiyanı promisliga aylantirιsh?"
+  },
+  {
+   "q": "Umumiy yordamchı funksiya nomı?"
+  },
+  {
+   "q": "Ko'p natija uchun 2-argument?"
+  },
+  {
+   "q": "Node'dagi tayyor metod?"
+  },
+  {
+   "q": "Promis necha natijaga ega?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Promisifikatsiya nima qiladı?",
+   "options": [
+    "Promisnı kolbekli",
+    "Kolbeklını promisli qiladı",
+    "Sinxron qiladı",
+    "Tezlashtiradı"
+   ]
+  },
+  {
+   "q": "O'rovchı ichida xatoda?",
+   "options": [
+    "reject(err)",
+    "resolve(err)",
+    "throw",
+    "return"
+   ]
+  },
+  {
+   "q": "<code>f.call(this, ...args)</code> nega?",
+   "options": [
+    "Tezlik",
+    "this nı saqlash uchun",
+    "Xato uchun",
+    "Majburiy"
+   ]
+  },
+  {
+   "q": "<code>promisify(f, true)</code> natijası?",
+   "options": [
+    "Birinchı natija",
+    "undefined",
+    "Xato",
+    "Natijalar massivı"
+   ]
+  },
+  {
+   "q": "<code>promisify(f)</code> (manyArgs'sız) natijası?",
+   "options": [
+    "undefined",
+    "Massiv",
+    "Birinchı natija (results[0])",
+    "Hammasi"
+   ]
+  },
+  {
+   "q": "Err'siz kolbek (callback(result))?",
+   "options": [
+    "Imkonsız",
+    "Qo'lda promisifikatsiya",
+    "util.promisify",
+    "promisify(f)"
+   ]
+  },
+  {
+   "q": "Kolbek 3 marta chaqilsa, promis?",
+   "options": [
+    "Xato",
+    "3 marta resolve",
+    "Faqat 1-chaqiruvnı oladı",
+    "Hammasını"
+   ]
+  },
+  {
+   "q": "Promisifikatsiya chegarası?",
+   "options": [
+    "Hamma uchun",
+    "Faqat xato",
+    "Bir martalık kolbeklar uchun",
+    "Faqat sinxron"
+   ]
+  }
+ ]
+}
