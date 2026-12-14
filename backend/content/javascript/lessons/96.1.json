@@ -1,1 +1,98 @@
-{"id":"96.1","topic":96,"title":"DOM daraxti","html":"","hasInit":false,"interactive":true,"sections":7,"exercises":[],"quiz":[{"q":"DOM ga ko‘ra har bir HTML teg nima?","options":["Obyekt","Satr","Funksiya","Massiv"]},{"q":"Teg ichidagi matn DOM da nima?","options":["Matn tuguni (obyekt)","Teg xossasi","Atribut","Hech narsa"]},{"q":"document.body nima?","options":["<code>&lt;body&gt; tegi uchun obyekt</code>","<code>Sahifa matni</code>","<code>CSS</code>","<code>window</code>"]},{"q":"DOM daraxtining ildiz elementi?","options":["<code>&lt;html&gt;</code>","<code>&lt;body&gt;</code>","<code>&lt;head&gt;</code>","<code>document.title</code>"]},{"q":"Matn tugunining bolalari bo‘lishi mumkinmi?","options":["Yo‘q — u doim eng quyi darajada","Ha","Faqat &lt;b&gt; teglar","Faqat izohlar"]},{"q":"DOM rasmlarida ↵ belgisi nimani bildiradi?","options":["Qator ko‘chishi (\\n)","Bo‘sh joy","Tab","Teg oxiri"]},{"q":"␣ belgisi?","options":["Bo‘sh joy","Qator ko‘chishi","Izoh","Atribut"]},{"q":"Bo‘sh joylar DOM da matn tugunlarini hosil qiladimi?","options":["Ha — ular to‘laqonli belgilar","Yo‘q","Faqat &lt;pre&gt; da","Faqat body da"]},{"q":"Qaysi bo‘sh joylar e’tiborga olinmaydi?","options":["&lt;head&gt; dan oldingi","&lt;title&gt; ichidagi","Barcha","&lt;li&gt; orasidagi"]},{"q":"&lt;/body&gt; dan keyin yozilgan matn qayerga tushadi?","options":["body oxiriga","html oxiriga","O‘chiriladi","head ga"]},{"q":"HTML fayl faqat «Salom» dan iborat bo‘lsa, DOM da qaysi teglar bo‘ladi?","options":["html, head, body","Faqat #text","Faqat body","Hech qaysi"]},{"q":"Yopilmagan &lt;li&gt; teglar bilan nima bo‘ladi?","options":["Brauzer ularni o‘zi yopadi","Xato chiqadi","Sahifa bo‘sh qoladi","Ular matn bo‘ladi"]},{"q":"&lt;table&gt; ichida &lt;tbody&gt; yozilmasa?","options":["DOM da baribir bo‘ladi","Bo‘lmaydi","Xato","tr yo‘qoladi"]},{"q":"Izoh DOM ning bir qismimi?","options":["Ha — #comment tuguni","Yo‘q","Faqat DevTools da","Faqat XML da"]},{"q":"&lt;!DOCTYPE&gt; DOM tugunimi?","options":["Ha, &lt;html&gt; dan oldin","Yo‘q","Faqat XHTML da","Bu atribut"]},{"q":"document obyekti tugunmi?","options":["Ha, rasman DOM tuguni","Yo‘q","Faqat window","Bu element"]},{"q":"Nechta tugun turi bor?","options":["<code>12</code>","<code>4</code>","<code>3</code>","<code>20</code>"]},{"q":"Amalda asosan qaysi 4 tur bilan ishlaymiz?","options":["document, element, matn, izoh","html, head, body, title","div, span, p, a","Node, Element, Text, Attr"]},{"q":"Izohlardan nima uchun foydalanish mumkin?","options":["Ko‘rsatilmaydigan, lekin JS o‘qiy oladigan ma’lumot uchun","Stil berish","Skript yuklash","Hech narsa"]},{"q":"DevTools da DOM ko‘rinadigan yorliq?","options":["<code>Elements</code>","<code>Console</code>","<code>Network</code>","<code>Sources</code>"]},{"q":"DevTools Elements da bo‘sh matn tugunlari ko‘rsatiladimi?","options":["Odatda yo‘q — soddalashtirilgan ko‘rinish","Ha, hammasi","Faqat izohlar","Faqat jadvallarda"]},{"q":"Sahifadagi elementni sichqoncha bilan tanlab tekshirish uchun?","options":["Inspektorning yuqori chap burchagidagi tugma yoki o‘ng tugma → Inspect","F5","Ctrl+S","Console da clear()"]},{"q":"Styles bo‘limi nimani ko‘rsatadi?","options":["Elementga qo‘llangan CSS qoidalarini","Yakuniy hisoblangan qiymatlarni","Hodisalarni","Tarmoq so‘rovlarini"]},{"q":"Computed bo‘limi?","options":["Kaskaddan keyingi yakuniy CSS xossalari","Faqat inline stillar","JS kodi","DOM daraxti"]},{"q":"Konsolda Elements da tanlangan element?","options":["<code>$0</code>","<code>$el</code>","<code>this</code>","<code>document.selected</code>"]},{"q":"Undan oldin tanlangan element?","options":["<code>$1</code>","<code>$0</code>","<code>$prev</code>","<code>$-1</code>"]},{"q":"Elements ostida konsolni ochish?","options":["<code>Esc</code>","<code>Enter</code>","<code>Tab</code>","<code>F12</code>"]},{"q":"node o‘zgaruvchisini Elements da ko‘rish?","options":["<code>inspect(node)</code>","<code>show(node)</code>","<code>console.dir(node)</code>","<code>select(node)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&lt;div id=&quot;d&quot;&gt;\n  &lt;p&gt;a&lt;/p&gt;\n&lt;/div&gt;\n&lt;script&gt;alert(d.childNodes.length)&lt;/script&gt;</code></pre>","options":["<code>3</code>","<code>1</code>","<code>2</code>","<code>0</code>"]},{"q":"Asosiy qoida?","options":["HTML da nima bo‘lsa, DOM da ham bo‘ladi","DOM HTML dan farq qiladi","Izohlar o‘chiriladi","Bo‘sh joylar e’tiborsiz"]}]}
+{
+ "id": "96.1",
+ "topic": 96,
+ "title": "DOM daraxti",
+ "html": "<h2>DOM nima</h2>\n<p><b>DOM</b> (Document Object Model) — HTML hujjatını <b>tugunlar daraxtı</b> ko'rinishida ifodalaydı: har bir teg — <b>obyekt</b> (element-tugun), ichma-ich teglar — <b>bolalar</b>, teg ichidagı matn — ham obyekt. Hammasıga JavaScript orqalı kirιsh mumkın. Kirish nuqtası — <b><code>document</code></b>.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;p&gt;Matn&lt;/p&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"t\">document</span>.body.tagName);                    <span class=\"c\">// BODY</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.body.querySelector(<span class=\"s\">\"p\"</span>).tagName); <span class=\"c\">// P — ichkaridagi element</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.querySelector(<span class=\"s\">\"p\"</span>).textContent);  <span class=\"c\">// Matn</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">BODY\nP\nMatn</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;p&gt;Matn&lt;/p&gt;&quot;, &quot;js&quot;: &quot;console.log(document.body.tagName);                    // BODY\\nconsole.log(document.body.querySelector(\\&quot;p\\&quot;).tagName); // P — ichkaridagi element\\nconsole.log(document.querySelector(\\&quot;p\\&quot;).textContent);  // Matn&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Element va matn tugunları (nodeType)</h2>\n<p>Teglar — <b>element-tugunlar</b> (<code>nodeType === 1</code>), matn — <b>matn tugunları</b> (<code>#text</code>, <code>nodeType === 3</code>). Matn tuguni avlodsız — har doim eng quyı darajada.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.getElementById(<span class=\"s\">\"box\"</span>);\nbox.innerHTML = <span class=\"s\">\"&lt;b&gt;qalin&lt;/b&gt; matn\"</span>;\n\n<span class=\"k\">for</span> (<span class=\"k\">let</span> node <span class=\"k\">of</span> box.childNodes) {\n  <span class=\"t\">console</span>.log(node.nodeType + <span class=\"s\">\" \"</span> + node.nodeName);\n}\n<span class=\"c\">// 1 = element, 3 = matn</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 B\n3 #text</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;let box = document.getElementById(\\&quot;box\\&quot;);\\nbox.innerHTML = \\&quot;&lt;b&gt;qalin&lt;/b&gt; matn\\&quot;;\\n\\nfor (let node of box.childNodes) {\\n  console.log(node.nodeType + \\&quot; \\&quot; + node.nodeName);\\n}\\n// 1 = element, 3 = matn&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Bo'shliqlar ham matn tugunı</h2>\n<p><b>Bo'sh joylar va qator ko'chishları</b> ham to'laqon belgilar — ular <b>matn tugunlarını</b> hosil qiladı va DOM daraxtıning qismı bo'ladı.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.getElementById(<span class=\"s\">\"box\"</span>);\nbox.innerHTML = <span class=\"s\">\"\\n  &lt;span&gt;a&lt;/span&gt;\\n  &lt;span&gt;b&lt;/span&gt;\\n\"</span>;\n\n<span class=\"t\">console</span>.log(box.childNodes.length);   <span class=\"c\">// 5: matn, span, matn, span, matn</span>\n<span class=\"t\">console</span>.log([...box.childNodes].map((n) =&gt; n.nodeType).join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// 3,1,3,1,3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5\n3,1,3,1,3</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;let box = document.getElementById(\\&quot;box\\&quot;);\\nbox.innerHTML = \\&quot;\\\\n  &lt;span&gt;a&lt;/span&gt;\\\\n  &lt;span&gt;b&lt;/span&gt;\\\\n\\&quot;;\\n\\nconsole.log(box.childNodes.length);   // 5: matn, span, matn, span, matn\\nconsole.log([...box.childNodes].map((n) =&gt; n.nodeType).join(\\&quot;,\\&quot;));   // 3,1,3,1,3&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Avtotuzatιsh</h2>\n<p>Brauzer <b>noto'g'rı</b> HTML'nı DOM qurishda <b>avtomatik tuzatadı</b>: yopilmagan teglarnı yopadı, yetishmagan qismlarnı tiklaydı.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.getElementById(<span class=\"s\">\"box\"</span>);\nbox.innerHTML = <span class=\"s\">\"&lt;p&gt;Salom&lt;li&gt;Ona&lt;li&gt;va&lt;li&gt;Ota\"</span>;   <span class=\"c\">// teglar yopilmagan</span>\n\n<span class=\"t\">console</span>.log([...box.children].map((e) =&gt; e.tagName).join(<span class=\"s\">\",\"</span>));   <span class=\"c\">// P,LI,LI,LI</span>\n<span class=\"t\">console</span>.log(box.querySelectorAll(<span class=\"s\">\"li\"</span>).length);                   <span class=\"c\">// 3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">P,LI,LI,LI\n3</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;let box = document.getElementById(\\&quot;box\\&quot;);\\nbox.innerHTML = \\&quot;&lt;p&gt;Salom&lt;li&gt;Ona&lt;li&gt;va&lt;li&gt;Ota\\&quot;;   // teglar yopilmagan\\n\\nconsole.log([...box.children].map((e) =&gt; e.tagName).join(\\&quot;,\\&quot;));   // P,LI,LI,LI\\nconsole.log(box.querySelectorAll(\\&quot;li\\&quot;).length);                   // 3&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Jadvallar har doim &lt;tbody&gt; ga ega</h2>\n<p>Muhim maxsus holat: DOM standartıga ko'ra jadvalda <b><code>&lt;tbody&gt;</code></b> bo'lιshi kerak. HTML'da uni yozmasa ham, brauzer DOM'ga <b>o'zı qo'shadı</b>.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.getElementById(<span class=\"s\">\"box\"</span>);\nbox.innerHTML = <span class=\"s\">\"&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\"</span>;   <span class=\"c\">// tbody yo'q</span>\n\n<span class=\"k\">let</span> table = box.querySelector(<span class=\"s\">\"table\"</span>);\n<span class=\"t\">console</span>.log(table.firstElementChild.tagName);         <span class=\"c\">// TBODY — o'zi paydo bo'ldi</span>\n<span class=\"t\">console</span>.log(table.querySelector(<span class=\"s\">\"tbody\"</span>) !== <span class=\"k\">null</span>);   <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(table.innerHTML);                          <span class=\"c\">// &lt;tbody&gt;...</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">TBODY\ntrue\n&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;let box = document.getElementById(\\&quot;box\\&quot;);\\nbox.innerHTML = \\&quot;&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\\&quot;;   // tbody yo&#x27;q\\n\\nlet table = box.querySelector(\\&quot;table\\&quot;);\\nconsole.log(table.firstElementChild.tagName);         // TBODY — o&#x27;zi paydo bo&#x27;ldi\\nconsole.log(table.querySelector(\\&quot;tbody\\&quot;) !== null);   // true\\nconsole.log(table.innerHTML);                          // &lt;tbody&gt;...&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Tugunlarning boshqa turları (izoh)</h2>\n<p>HTML'dagi <b>hamma narsa</b> DOM'da bo'ladı — <b>izohlar</b> ham (<code>#comment</code>, <code>nodeType === 8</code>). Ular vizual ko'rinishga ta'sir qilmasa ham, JS uchun DOM'da o'qiladi.</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> box = <span class=\"t\">document</span>.getElementById(<span class=\"s\">\"box\"</span>);\nbox.innerHTML = <span class=\"s\">\"&lt;ol&gt;&lt;li&gt;bir&lt;/li&gt;&lt;!-- izoh --&gt;&lt;li&gt;ikki&lt;/li&gt;&lt;/ol&gt;\"</span>;\n\n<span class=\"k\">let</span> ol = box.querySelector(<span class=\"s\">\"ol\"</span>);\n<span class=\"k\">for</span> (<span class=\"k\">let</span> node <span class=\"k\">of</span> ol.childNodes) {\n  <span class=\"k\">let</span> name = node.nodeType === 1 ? node.tagName\n           : node.nodeType === 3 ? <span class=\"s\">\"#text\"</span>\n           : <span class=\"s\">\"#comment\"</span>;\n  <span class=\"t\">console</span>.log(name);\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">LI\n#comment\nLI</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;let box = document.getElementById(\\&quot;box\\&quot;);\\nbox.innerHTML = \\&quot;&lt;ol&gt;&lt;li&gt;bir&lt;/li&gt;&lt;!-- izoh --&gt;&lt;li&gt;ikki&lt;/li&gt;&lt;/ol&gt;\\&quot;;\\n\\nlet ol = box.querySelector(\\&quot;ol\\&quot;);\\nfor (let node of ol.childNodes) {\\n  let name = node.nodeType === 1 ? node.tagName\\n           : node.nodeType === 3 ? \\&quot;#text\\&quot;\\n           : \\&quot;#comment\\&quot;;\\n  console.log(name);\\n}&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>4 asosiy tugun turı</h2>\n<p>Tugunlarning <b>12</b> turı bor, amalda asosan <b>4 tası</b>: <b><code>document</code></b> (nodeType 9, kirish nuqtası), <b>element</b> (1), <b>matn</b> (3), <b>izoh</b> (8).</p>\n<p class=\"ex-title\">📄 index.html</p><pre class=\"out\">&lt;div id=\"box\"&gt;&lt;/div&gt;</pre>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"t\">document</span>.nodeType);                  <span class=\"c\">// 9 — document</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.documentElement.tagName);   <span class=\"c\">// HTML — ildiz element</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.body.nodeType);             <span class=\"c\">// 1 — element</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.createTextNode(<span class=\"s\">\"x\"</span>).nodeType);  <span class=\"c\">// 3 — matn</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.createComment(<span class=\"s\">\"y\"</span>).nodeType);   <span class=\"c\">// 8 — izoh</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">9\nHTML\n1\n3\n8</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&lt;div id=\\&quot;box\\&quot;&gt;&lt;/div&gt;&quot;, &quot;js&quot;: &quot;console.log(document.nodeType);                  // 9 — document\\nconsole.log(document.documentElement.tagName);   // HTML — ildiz element\\nconsole.log(document.body.nodeType);             // 1 — element\\nconsole.log(document.createTextNode(\\&quot;x\\&quot;).nodeType);  // 3 — matn\\nconsole.log(document.createComment(\\&quot;y\\&quot;).nodeType);   // 8 — izoh&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>DOM</b> — HTML'ning tugunlar daraxtı; kirish nuqtası <b><code>document</code></b>.</li><li><b>element-tugun</b> (nodeType 1), <b>matn</b> (<code>#text</code>, 3) — bo'shliq/qator ko'chishı ham matn tugunı.</li><li>Brauzer noto'g'rı HTML'nı <b>avtotuzatadı</b>; jadvalga <b><code>&lt;tbody&gt;</code></b> o'zı qo'shiladi.</li><li>HTML'dagi <b>hamma narsa</b> DOM'da — <b>izohlar</b> (<code>#comment</code>, 8) ham.</li><li>Amaliy 4 tur: <b><code>document</code></b> (9), <b>element</b> (1), <b>matn</b> (3), <b>izoh</b> (8).</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Hujjatga kirish nuqtası (tugun)?"
+  },
+  {
+   "q": "Element-tugun nodeType'ı?"
+  },
+  {
+   "q": "Matn tugunı nodeType'ı?"
+  },
+  {
+   "q": "Izoh tugunı nodeType'ı?"
+  },
+  {
+   "q": "Jadvalga brauzer o'zı qo'shadıgan teg?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bo'sh joy DOM'da nima?",
+   "options": [
+    "Matn tugunı",
+    "Izoh",
+    "E'tiborsız",
+    "Element"
+   ]
+  },
+  {
+   "q": "<code>nodeType === 1</code>?",
+   "options": [
+    "Matn",
+    "Document",
+    "Element",
+    "Izoh"
+   ]
+  },
+  {
+   "q": "<code>nodeType === 3</code>?",
+   "options": [
+    "Element",
+    "Matn (#text)",
+    "Izoh",
+    "Document"
+   ]
+  },
+  {
+   "q": "Yopilmagan teglarnı brauzer?",
+   "options": [
+    "Hech",
+    "Tashlaydı",
+    "Xato",
+    "O'zı yopadı (avtotuzatιsh)"
+   ]
+  },
+  {
+   "q": "<code>&lt;table&gt;&lt;tr&gt;</code> DOM'da?",
+   "options": [
+    "tbody o'zı qo'shiladi",
+    "tr to'g'ridan",
+    "Bo'sh",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Izohlar DOM'da?",
+   "options": [
+    "O'chadı",
+    "Yo'q",
+    "Faqat JS",
+    "Bor (#comment)"
+   ]
+  },
+  {
+   "q": "<code>document</code> nodeType'ı?",
+   "options": [
+    "3",
+    "8",
+    "1",
+    "9"
+   ]
+  },
+  {
+   "q": "Matn tugunıning avlodı?",
+   "options": [
+    "Faqat matn",
+    "Bo'ladı",
+    "Element",
+    "Bo'lmaydi"
+   ]
+  }
+ ]
+}
