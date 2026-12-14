@@ -1,1 +1,98 @@
-{"id":"93.1","topic":93,"title":"Intl: JavaScript da internatsionalizatsiya","html":"","hasInit":false,"interactive":true,"sections":11,"exercises":[],"quiz":[{"q":"Intl qaysi standartga asoslangan?","options":["<code>ECMA 402</code>","<code>ECMA 262</code>","<code>RFC 2616</code>","<code>ISO 8601</code>"]},{"q":"Satrlarni to‘g‘ri saralash uchun qaysi obyekt?","options":["<code>Intl.Collator</code>","<code>Intl.DateTimeFormat</code>","<code>Intl.NumberFormat</code>","<code>Intl.Locale</code>"]},{"q":"Lokal qaysi qismlardan iborat bo‘lishi mumkin?","options":["Til, yozuv usuli, mamlakat kodlari","Faqat mamlakat","Til va vaqt zonasi","Valyuta va til"]},{"q":"&quot;uz-Cyrl&quot; nimani bildiradi?","options":["O‘zbek tili, kirill yozuvida","O‘zbekiston mamlakati","Kirill tili","O‘zbek tili, lotin yozuvida"]},{"q":"Lokal ko‘rsatilmasa nima bo‘ladi?","options":["Muhitning (brauzerning) standart lokali ishlatiladi","Xato","Har doim en-US","Har doim uz"]},{"q":"&quot;lookup&quot; algoritmi qanday ishlaydi?","options":["Oxiridan qismlarni kesib qidiradi: zh-Hans-CN → zh-Hans → zh","Tasodifiy tanlaydi","Faqat birinchi lokalni oladi","Brauzer afzalliklaridan foydalanadi"]},{"q":"localeMatcher standart qiymati?","options":["<code>&quot;best fit&quot;</code>","<code>&quot;lookup&quot;</code>","<code>&quot;basic&quot;</code>","<code>&quot;exact&quot;</code>"]},{"q":"&quot;th-TH-u-nu-thai&quot; dagi -u- nima?","options":["Lokal kengaytmasi (bu yerda — sonlar tizimi)","Unicode belgisi","Foydalanuvchi","Xato"]},{"q":"collator.compare(a, b) nima qaytaradi?","options":["-1, 0 yoki 1","true/false","Saralangan massiv","Satr"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( new Intl.Collator(&quot;uz&quot;).compare(&quot;oʻrik&quot;, &quot;zebra&quot;) );</code></pre>","options":["<code>1</code>","<code>-1</code>","<code>0</code>","<code>Xato</code>"]},{"q":"sensitivity: &quot;base&quot; nimani hisobga oladi?","options":["Faqat har xil harflarni (diakritik va registrsiz)","Hammasini","Faqat registrni","Faqat diakritikni"]},{"q":"Standart sensitivity qiymati?","options":["<code>&quot;variant&quot;</code>","<code>&quot;base&quot;</code>","<code>&quot;accent&quot;</code>","<code>&quot;case&quot;</code>"]},{"q":"sensitivity: &quot;accent&quot; da &quot;Olma&quot; va &quot;olma&quot;?","options":["<code>0 (teng)</code>","<code>1</code>","<code>-1</code>","<code>Xato</code>"]},{"q":"numeric: true nima qiladi?","options":["Satrdagi sonlarni son sifatida solishtiradi (2 &lt; 10)","Faqat sonlarni saralaydi","Sonlarni satrga aylantiradi","Hech narsa"]},{"q":"caseFirst: &quot;upper&quot;?","options":["Saralashda bosh harflar birinchi","Hammasini katta harfga","Faqat bosh harflarni qoldiradi","Registrni e’tiborsiz qoldiradi"]},{"q":"Massivni saralashda collatorni qanday uzatish mumkin?","options":["<code>arr.sort(collator.compare)</code>","<code>arr.sort(collator)</code>","<code>collator.sort(arr)</code>","<code>arr.collate()</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( new Intl.DateTimeFormat(&quot;en-US&quot;).format(new Date(2014, 11, 31)) );</code></pre>","options":["<code>12/31/2014</code>","<code>31.12.2014</code>","<code>31/12/2014</code>","<code>2014-12-31</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( new Intl.DateTimeFormat(&quot;ru&quot;).format(new Date(2014, 11, 31)) );</code></pre>","options":["<code>31.12.2014</code>","<code>12/31/2014</code>","<code>31/12/2014</code>","<code>2014.12.31</code>"]},{"q":"Faqat vaqtni ko‘rsatish uchun qaysi sozlamalar?","options":["<code>hour, minute, second</code>","<code>year, month, day</code>","<code>weekday</code>","<code>timeZone</code>"]},{"q":"month qiymatlari qaysilar?","options":["2-digit, numeric, narrow, short, long","faqat numeric","short, long","1-12"]},{"q":"12 soatlik format uchun?","options":["<code>hour12: true</code>","<code>format: 12</code>","<code>ampm: true</code>","<code>hourCycle: 24</code>"]},{"q":"Valyutani formatlash uchun style?","options":["<code>&quot;currency&quot;</code>","<code>&quot;money&quot;</code>","<code>&quot;decimal&quot;</code>","<code>&quot;percent&quot;</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( new Intl.NumberFormat(&quot;uz&quot;, { style: &quot;percent&quot; }).format(0.256) );</code></pre>","options":["<code>26%</code>","<code>0,256%</code>","<code>25,6%</code>","<code>256%</code>"]},{"q":"maximumSignificantDigits: 3 bilan 1234567890.123 (ru)?","options":["<code>1 230 000 000</code>","<code>1 234 567 890,123</code>","<code>123</code>","<code>1,23e9</code>"]},{"q":"currencyDisplay: &quot;code&quot; nima ko‘rsatadi?","options":["Valyuta kodini (USD)","Belgini ($)","To‘liq nomini","Hech narsa"]},{"q":"str.localeCompare(other, &quot;uz&quot;) nimaning qisqa varianti?","options":["<code>new Intl.Collator(&quot;uz&quot;).compare(str, other)</code>","<code>str &gt; other</code>","<code>Intl.DateTimeFormat</code>","<code>str.normalize()</code>"]},{"q":"date.toLocaleDateString() standart ravishda nimani ko‘rsatadi?","options":["Yil, oy, kun","Soat, daqiqa, soniya","Hammasini","Faqat hafta kunini"]},{"q":"(1234567.89).toLocaleString(&quot;en-US&quot;)?","options":["<code>1,234,567.89</code>","<code>1 234 567,89</code>","<code>1.234.567,89</code>","<code>1234567.89</code>"]},{"q":"Nega katta massivni saralashda Intl.Collator ni bir marta yaratgan yaxshi?","options":["localeCompare har chaqiruvda yangi obyekt yaratishi mumkin — sekinroq","localeCompare noto‘g‘ri ishlaydi","Collator faqat bir marta ishlaydi","Farqi yo‘q"]},{"q":"&quot;ёжик&quot; &gt; &quot;яблоко&quot; nega true?","options":["ё ning kodi я nikidan katta — kodlar solishtiriladi","ёжик uzunroq","Rus tilida shunday","Xato"]}]}
+{
+ "id": "93.1",
+ "topic": 93,
+ "title": "Intl: JavaScript da internatsionalizatsiya",
+ "html": "<div class=\"idea\"><b>💡 Maslahat:</b> Lokal ma'lumotları <b>muhitga bog'lıq</b>. Node.js to'liq ICU bilan keladı; brauzer so'ralgan lokalnı bilmasa, xato bermaydi — standartnı ishlatadı.</div>\n<h2>Muammo</h2>\n<p>Satrlar, sanalar va sonlar foydalanuvchining tili/mamlakatidan <b>bexabar</b>. Satrlar <b>belgı kodları</b> bo'yicha taqqoslanadı (noto'g'rı), sanalar har xil yoziladi, sonlarda guruhlash har xil. <b>ECMA 402</b> (<code>Intl</code>) buni hal qiladı.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"a\"</span> &gt; <span class=\"s\">\"Z\"</span>);          <span class=\"c\">// kichik harf kodi kattaroq</span>\n<span class=\"t\">console</span>.log(<span class=\"s\">\"oʻrik\"</span> &gt; <span class=\"s\">\"zebra\"</span>);  <span class=\"c\">// false, lekin alifboda oʻ z dan keyin!</span>\n<span class=\"k\">let</span> date = <span class=\"k\">new</span> <span class=\"t\">Date</span>(2014, 11, 31);\n<span class=\"t\">console</span>.log(date.toLocaleDateString(<span class=\"s\">\"en-US\"</span>));  <span class=\"c\">// AQSh yozuvi</span>\n<span class=\"t\">console</span>.log(date.toLocaleDateString(<span class=\"s\">\"uz\"</span>));     <span class=\"c\">// Oʻzbekiston yozuvi</span>\n<span class=\"t\">console</span>.log((1234567.89).toLocaleString(<span class=\"s\">\"uz\"</span>));     <span class=\"c\">// guruhlash: bo'sh joy</span>\n<span class=\"t\">console</span>.log((1234567.89).toLocaleString(<span class=\"s\">\"en-US\"</span>));  <span class=\"c\">// guruhlash: vergul</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfalse\n12/31/2014\n31/12/2014\n1 234 567,89\n1,234,567.89</pre></details>\n<h2>Lokal va Intl.NumberFormat</h2>\n<p><b>Lokal</b> — barcha metodlarning asosiy argumentı: <code>til-Yozuv-Mamlakat</code> (masalan <code>uz</code>, <code>uz-Latn-UZ</code>, <code>en-US</code>, <code>zh-Hans-CN</code>). Kengaytma <code>-u-*</code> (masalan <code>th-TH-u-nu-thai</code> — tay raqamları). Lokal <b>massiv</b> ham bo'lıshi mumkın.</p>\n<pre><span class=\"k\">for</span> (<span class=\"k\">let</span> loc <span class=\"k\">of</span> [<span class=\"s\">\"uz\"</span>, <span class=\"s\">\"uz-Cyrl\"</span>, <span class=\"s\">\"en-US\"</span>, <span class=\"s\">\"th-TH-u-nu-thai\"</span>]) {\n  <span class=\"t\">console</span>.log(loc + <span class=\"s\">\" -&gt; \"</span> + <span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(loc).format(1234567.5));\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">uz -&gt; 1 234 567,5\nuz-Cyrl -&gt; 1 234 567,5\nen-US -&gt; 1,234,567.5\nth-TH-u-nu-thai -&gt; ๑,๒๓๔,๕๖๗.๕</pre></details>\n<h2>Satrlar: Intl.Collator</h2>\n<p><b><code>new Intl.Collator([locales], [options])</code></b> satrlarnı <b>to'g'rı</b> taqqoslaydı. <b><code>compare(a, b)</code></b> → 1/0/-1. Oddiy <code>sort()</code> kodlar bo'yicha (noto'g'rı), Collator alifbo bo'yicha.</p>\n<pre><span class=\"k\">let</span> words = [<span class=\"s\">\"shaftoli\"</span>, <span class=\"s\">\"sabzi\"</span>, <span class=\"s\">\"olma\"</span>, <span class=\"s\">\"oʻrik\"</span>, <span class=\"s\">\"gʻoz\"</span>, <span class=\"s\">\"zebra\"</span>, <span class=\"s\">\"chumoli\"</span>, <span class=\"s\">\"ari\"</span>];\n<span class=\"t\">console</span>.log([...words].sort().join(<span class=\"s\">\",\"</span>));                                <span class=\"c\">// kodlar bo'yicha</span>\n<span class=\"t\">console</span>.log([...words].sort(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.Collator(<span class=\"s\">\"uz\"</span>).compare).join(<span class=\"s\">\",\"</span>));  <span class=\"c\">// alifbo bo'yicha</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">ari,chumoli,gʻoz,olma,oʻrik,sabzi,shaftoli,zebra\nari,olma,sabzi,zebra,oʻrik,gʻoz,shaftoli,chumoli</pre></details>\n<h2>Sezgirlık va numeric</h2>\n<p><b><code>sensitivity</code></b>: <code>base</code> (faqat harflar), <code>accent</code> (+ diakritik), <code>case</code> (+ registr), <code>variant</code> (hamması, standart). <b><code>numeric: true</code></b> — sonlarnı son sifatıda (<code>dars2 &lt; dars10</code>).</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.Collator().compare(<span class=\"s\">\"OLMA\"</span>, <span class=\"s\">\"olma\"</span>));                 <span class=\"c\">// registrni farqlaydi</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.Collator(<span class=\"k\">undefined</span>, { sensitivity: <span class=\"s\">\"base\"</span> }).compare(<span class=\"s\">\"OLMA\"</span>, <span class=\"s\">\"olma\"</span>)); <span class=\"c\">// farqlamaydi</span>\n\n<span class=\"k\">let</span> files = [<span class=\"s\">\"dars10.js\"</span>, <span class=\"s\">\"dars2.js\"</span>, <span class=\"s\">\"dars1.js\"</span>];\n<span class=\"t\">console</span>.log([...files].sort().join(<span class=\"s\">\",\"</span>));                                  <span class=\"c\">// matn sifatida</span>\n<span class=\"t\">console</span>.log([...files].sort(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.Collator(<span class=\"k\">undefined</span>, { numeric: <span class=\"k\">true</span> }).compare).join(<span class=\"s\">\",\"</span>)); <span class=\"c\">// son sifatida</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1\n0\ndars1.js,dars10.js,dars2.js\ndars1.js,dars2.js,dars10.js</pre></details>\n<h2>Sanalar: Intl.DateTimeFormat</h2>\n<p><b><code>new Intl.DateTimeFormat([locales], [options])</code></b> sananı lokalga mos formatlaydı. <code>format(date)</code> — satr qaytaradı.</p>\n<pre><span class=\"k\">let</span> d = <span class=\"k\">new</span> <span class=\"t\">Date</span>(2014, 11, 31, 12, 30, 0);\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"en-US\"</span>).format(d));  <span class=\"c\">// AQSh</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"uz\"</span>).format(d));     <span class=\"c\">// Oʻzbekiston</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"de\"</span>).format(d));     <span class=\"c\">// Germaniya</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12/31/2014\n31/12/2014\n31.12.2014</pre></details>\n<h2>Uzun sana</h2>\n<p><code>options</code> da qaysı qismlarnı (<code>weekday</code>, <code>year</code>, <code>month</code>, <code>day</code>...) va qanday (<code>long</code>/<code>short</code>/<code>numeric</code>) ko'rsatιshnı tanlaymız.</p>\n<pre><span class=\"k\">let</span> d = <span class=\"k\">new</span> <span class=\"t\">Date</span>(2014, 11, 31, 12, 30, 0);\n<span class=\"k\">let</span> opts = { weekday: <span class=\"s\">\"long\"</span>, year: <span class=\"s\">\"numeric\"</span>, month: <span class=\"s\">\"long\"</span>, day: <span class=\"s\">\"numeric\"</span> };\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"uz\"</span>, opts).format(d));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"en-US\"</span>, opts).format(d));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">chorshanba, 31-dekabr, 2014\nWednesday, December 31, 2014</pre></details>\n<h2>Faqat vaqt</h2>\n<p><code>hour</code>, <code>minute</code>, <code>second</code> + <code>hour12</code> (12/24 soat), <code>timeZone</code> (masalan <code>UTC</code>, <code>Asia/Tashkent</code>).</p>\n<pre><span class=\"k\">let</span> d = <span class=\"k\">new</span> <span class=\"t\">Date</span>(<span class=\"t\">Date</span>.UTC(2014, 11, 31, 12, 30));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"en-US\"</span>, { hour: <span class=\"s\">\"numeric\"</span>, minute: <span class=\"s\">\"numeric\"</span>, hour12: <span class=\"k\">true</span>, timeZone: <span class=\"s\">\"UTC\"</span> }).format(d));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.DateTimeFormat(<span class=\"s\">\"uz\"</span>, { hour: <span class=\"s\">\"numeric\"</span>, minute: <span class=\"s\">\"numeric\"</span>, second: <span class=\"s\">\"numeric\"</span>, timeZone: <span class=\"s\">\"UTC\"</span> }).format(d));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">12:30 PM\n12:30:00</pre></details>\n<h2>Sonlar: Intl.NumberFormat</h2>\n<p>Guruhlash va kasr ajratgichını lokalga moslaydı. <code>maximumSignificantDigits</code> — muhim raqamlar sonı.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(<span class=\"s\">\"uz\"</span>).format(1234567890.123));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(<span class=\"s\">\"uz\"</span>, { maximumSignificantDigits: 3 }).format(1234567890.123));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 234 567 890,123\n1 230 000 000</pre></details>\n<h2>Valyuta va foiz</h2>\n<p><b><code>style: \"currency\"</code></b> + <code>currency</code> (<code>GBP</code>, <code>UZS</code>, <code>USD</code>), <b><code>style: \"percent\"</code></b> — foiz. <code>minimumFractionDigits</code>/<code>maximumFractionDigits</code> kasr xonalar.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(<span class=\"s\">\"uz\"</span>, { style: <span class=\"s\">\"currency\"</span>, currency: <span class=\"s\">\"GBP\"</span> }).format(1234.5));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(<span class=\"s\">\"uz\"</span>, { style: <span class=\"s\">\"currency\"</span>, currency: <span class=\"s\">\"UZS\"</span>, maximumFractionDigits: 0 }).format(1250000));\n<span class=\"t\">console</span>.log(<span class=\"k\">new</span> <span class=\"t\">Intl</span>.NumberFormat(<span class=\"s\">\"uz\"</span>, { style: <span class=\"s\">\"percent\"</span> }).format(0.256));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">1 234,50 £\n1 250 000 soʻm\n26%</pre></details>\n<h2>Date/String/Number metodları</h2>\n<p>Qisqa yo'llar: <b><code>str.localeCompare</code></b>, <b><code>date.toLocaleString/toLocaleDateString/toLocaleTimeString</code></b>, <b><code>num.toLocaleString</code></b> — ichkı <code>Intl</code> ni ishlatadı, options ham qabul qiladı.</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"s\">\"olma\"</span>.localeCompare(<span class=\"s\">\"zebra\"</span>, <span class=\"s\">\"uz\"</span>));\n<span class=\"t\">console</span>.log((1234.5).toLocaleString(<span class=\"s\">\"uz\"</span>, { style: <span class=\"s\">\"currency\"</span>, currency: <span class=\"s\">\"USD\"</span> }));\n<span class=\"t\">console</span>.log((0.256).toLocaleString(<span class=\"s\">\"uz\"</span>, { style: <span class=\"s\">\"percent\"</span> }));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">-1\n1 234,50 US$\n26%</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>Intl</code></b> (ECMA 402) — satr/sana/sonnı <b>lokalga</b> mos taqqoslash va formatlash.</li><li><b><code>Intl.Collator</code></b> — to'g'rı saralash (<code>compare</code>, <code>sensitivity</code>, <code>numeric</code>).</li><li><b><code>Intl.DateTimeFormat</code></b> — sana/vaqt (<code>weekday</code>, <code>year</code>, <code>hour</code>, <code>timeZone</code>...).</li><li><b><code>Intl.NumberFormat</code></b> — sonlar (<code>style: currency/percent</code>, guruhlash, kasr xonalar).</li><li>Qisqa yo'llar: <b><code>localeCompare</code></b>, <b><code>toLocaleString</code></b>, <b><code>toLocaleDateString</code></b> — ichkı <code>Intl</code>.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Satrlarnı to'g'rı taqqoslaydıgan Intl obyektı?"
+  },
+  {
+   "q": "Sananı formatlaydıgan Intl obyektı?"
+  },
+  {
+   "q": "Sonnı formatlaydıgan Intl obyektı?"
+  },
+  {
+   "q": "Collator.compare natijaları?"
+  },
+  {
+   "q": "Valyuta uchun style qiymatı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nega oddiy <code>sort()</code> noto'g'rı?",
+   "options": [
+    "Xato beradı",
+    "Belgı kodları bo'yicha",
+    "Sekin",
+    "Tasodifiy"
+   ]
+  },
+  {
+   "q": "Lokal formatı?",
+   "options": [
+    "Son",
+    "Faqat til",
+    "Mamlakat-til",
+    "til-Yozuv-Mamlakat"
+   ]
+  },
+  {
+   "q": "<code>Intl.Collator().compare</code> nima qaytaradı?",
+   "options": [
+    "1/0/-1",
+    "true/false",
+    "Massiv",
+    "Satr"
+   ]
+  },
+  {
+   "q": "<code>numeric: true</code> nima beradı?",
+   "options": [
+    "dars2 &lt; dars10",
+    "Tezlik",
+    "dars10 &lt; dars2",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>sensitivity: \"base\"</code>?",
+   "options": [
+    "Hamması",
+    "Faqat harflar (registr/urg'u yo'q)",
+    "Registr",
+    "Urg'u"
+   ]
+  },
+  {
+   "q": "Lokal topilmasa brauzer?",
+   "options": [
+    "Xato beradı",
+    "undefined",
+    "Standartnı ishlatadı",
+    "Yiqiladı"
+   ]
+  },
+  {
+   "q": "<code>style: \"percent\"</code> 0.256?",
+   "options": [
+    "25.6",
+    "256%",
+    "26%",
+    "0.256%"
+   ]
+  },
+  {
+   "q": "<code>toLocaleString</code> ichida nima?",
+   "options": [
+    "Math",
+    "JSON",
+    "Intl",
+    "Date"
+   ]
+  }
+ ]
+}
