@@ -1273,73 +1273,6 @@
     "toString ning JSON’dagi analogi."
    ]
   },
-  "92.1": {
-   "exercises": [],
-   "quiz": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "explain": [
-    "U+007A.",
-    "Ikki o‘n oltilik raqam.",
-    "0000–FFFF.",
-    "0 … 10FFFF.",
-    "Standart.",
-    "Kod birligi 2 bayt.",
-    "UTF-16 mexanizmi.",
-    "Surrogat juft.",
-    "Spread kod nuqtalari bo‘yicha.",
-    "Ajratilgan.",
-    "Ajratilgan.",
-    "Faqat 1-qism.",
-    "Butun belgi.",
-    "Juftning 2-yarmi.",
-    "fromCodePoint.",
-    "Bir xil belgi.",
-    "slice kod birliklari bilan ishlaydi.",
-    "Iterator surrogatlarni biladi.",
-    "Birlashtiruvchi belgi.",
-    "Tartib har xil.",
-    "Unicode normallashtirish.",
-    "U+1E68 ga yig‘iladi.",
-    "Ṩ «yetarlicha keng tarqalgan».",
-    "Yig‘ilgan shakl.",
-    "e + U+0301.",
-    "Ikkalasi ©.",
-    "at ham kod birligi bilan ishlaydi — faqat quyi surrogat.",
-    "Tarixiy sabab.",
-    "Array.from ham iterator orqali.",
-    "Masalan, oila emojisi bir nechta kod nuqtasidan iborat."
-   ]
-  },
   "93.1": {
    "exercises": [],
    "quiz": [
@@ -5366,6 +5299,51 @@
     "Faqat butun."
    ]
   },
+  "92.1": {
+   "exercises": [
+    [
+     "\\uXXXX",
+     "uXXXX"
+    ],
+    [
+     "\\u{X…XXXXXX}",
+     "\\u{}",
+     "u{}"
+    ],
+    [
+     "2"
+    ],
+    [
+     "codePointAt",
+     "fromCodePoint"
+    ],
+    [
+     "normalize",
+     "str.normalize",
+     "normalize()"
+    ]
+   ],
+   "quiz": [
+    2,
+    0,
+    1,
+    0,
+    3,
+    0,
+    0,
+    2
+   ],
+   "explain": [
+    "U+007A.",
+    "2 raqam.",
+    "UTF-16.",
+    "Standart.",
+    "codePointAt biladı.",
+    "[...str] xavfsız.",
+    "Normalize kerak.",
+    "NFC/NFD."
+   ]
+  },
   "106.1": {
    "exercises": [
     [
@@ -7335,6 +7313,13 @@
    1,
    2,
    3
+  ],
+  "92": [
+   1,
+   2,
+   2,
+   0,
+   0
   ],
   "106": [
    0,

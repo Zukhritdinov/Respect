@@ -1478,20 +1478,19 @@
   },
   {
    "id": 92,
-   "title": "Unicode, satrlarning ichki tuzilishi",
-   "emoji": "📘",
-   "description": "Satrlar ichida qanday tuzilgan: \\xXX, \\uXXXX, \\u{X…XXXXXX} yozuvlari, UTF-16 va surrogat juftlar, codePointAt/fromCodePoint, satrni xavfsiz kesish, diakritik belgilar…",
    "group": "Chuqur",
+   "title": "Unicode, satrlarning ichki tuzilishi",
+   "emoji": "🔬",
+   "description": "Satrlar ichida qanday tuzilgan: \\xXX, \\uXXXX, \\u{X…XXXXXX} yozuvlari, UTF-16 va surrogat juftlar, codePointAt/fromCodePoint, satrni xavfsiz kesish, diakritik belgilar va normalize().",
    "lessons": [
     {
      "id": "92.1",
      "title": "Unicode, satrlarning ichki tuzilishi",
-     "quiz": 30,
-     "exercises": 8,
-     "sections": 10
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) Bitta emojını <code>\\u{…}</code> bilan yozıb, <code>length</code> va <code>[...str].length</code> farqını ko'ring.</p><p>2) <code>codePointAt</code> va <code>charCodeAt</code> natijalarını surrogat juftlı belgıda solishtiring.</p><p>3) <code>normalize(\"NFD\")</code> + <code>replace</code> bilan diakritiklarnı olıb tashlab, qidiruvga tayyorlang.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 93,
@@ -5791,6 +5790,53 @@
      "Tezlik",
      "Kasrlar",
      "Haqiqatan katta butun sonlar"
+    ]
+   }
+  ],
+  "92": [
+   {
+    "q": "<code>\\uXXXX</code> nechta raqam?",
+    "options": [
+     "6",
+     "Aynan 4",
+     "1–6",
+     "2"
+    ]
+   },
+   {
+    "q": "Nega emoji length 2?",
+    "options": [
+     "Xato",
+     "Ikkı belgı",
+     "UTF-16 surrogat juft",
+     "Bayt"
+    ]
+   },
+   {
+    "q": "<code>String.fromCodePoint(0x1F602)</code>?",
+    "options": [
+     "Raqam",
+     "Xato",
+     "Butun emojını yasaydı",
+     "1 qism"
+    ]
+   },
+   {
+    "q": "<code>[...\"hi 😂\"].length</code>?",
+    "options": [
+     "4 (kod nuqtaları)",
+     "2",
+     "3",
+     "5"
+    ]
+   },
+   {
+    "q": "NFC va NFD farqı?",
+    "options": [
+     "Yig'ilgan / ajratilgan",
+     "Xato",
+     "Til",
+     "Tezlik"
     ]
    }
   ],
