@@ -1,1 +1,98 @@
-{"id":"88.1","topic":88,"title":"Karring (currying)","html":"","hasInit":false,"interactive":true,"sections":5,"exercises":[],"quiz":[{"q":"Karring nima?","options":["f(a, b, c) ni f(a)(b)(c) ko‘rinishida chaqiriladigan qilib o‘zgartirish","Funksiyani chaqirish","Funksiyani nusxalash","Argumentlarni saralash"]},{"q":"Karring funksiyani chaqiradimi?","options":["Yo‘q — faqat o‘zgartiradi","Ha, darhol","Faqat birinchi argument bilan","Ikki marta"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function curry(f) {\n  return a =&gt; b =&gt; f(a, b);\n}\nalert( curry((a, b) =&gt; a * b)(3)(4) );</code></pre>","options":["<code>12</code>","<code>7</code>","<code>34</code>","<code>function</code>"]},{"q":"Oddiy curry(f) ning birinchi chaqiruvi argumentni qayerda saqlaydi?","options":["Leksik muhitda (yopilish)","Global o‘zgaruvchida","this da","Argumentlar massivida"]},{"q":"lodash dagi _.curry ning afzalligi?","options":["Ham odatdagidek, ham qisman chaqirish mumkin","Tezroq","Faqat 2 argument","Sinxron"]},{"q":"«Qisman qo‘llanilgan funksiya» nima?","options":["Ba’zi argumentlari qotirilgan funksiya","Yarim yozilgan funksiya","Xatoli funksiya","Asinxron funksiya"]},{"q":"log = curry(log) dan keyin log(date, imp, msg)?","options":["Odatdagidek ishlaydi","Xato","Funksiya qaytaradi","undefined"]},{"q":"let logNow = log(new Date()) — logNow nima?","options":["Sanasi qotirilgan qisman funksiya","Log yozuvi","Sana","undefined"]},{"q":"Ilg‘or curry da func.length nima uchun kerak?","options":["Argumentlar yetarlimi — solishtirish uchun","Natijani hisoblash uchun","this uchun","Hech narsa uchun"]},{"q":"args.length &gt;= func.length bo‘lsa?","options":["func.apply(this, args) — chaqiriladi","pass qaytariladi","Xato","undefined"]},{"q":"Argumentlar yetarli bo‘lmasa?","options":["pass o‘rovchisi qaytariladi","Funksiya chaqiriladi","Xato tashlanadi","null"]},{"q":"pass nima qiladi?","options":["Oldingi va yangi argumentlarni birlashtirib, curried ni qayta chaqiradi","Funksiyani o‘chiradi","Argumentlarni tozalaydi","this ni o‘zgartiradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let s = curry((a, b, c) =&gt; a + b + c);\nalert( s(1)(2, 3) );</code></pre>","options":["<code>6</code>","<code>function</code>","<code>3</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let s = curry((a, b, c) =&gt; a + b + c);\nalert( s(1, 2, 3) );</code></pre>","options":["<code>6</code>","<code>function</code>","<code>1</code>","<code>Xato</code>"]},{"q":"sum(a, b, c) uchun sum.length?","options":["<code>3</code>","<code>0</code>","<code>1</code>","<code>undefined</code>"]},{"q":"Qoldiq parametrli f(...args) ning length i?","options":["<code>0</code>","<code>Cheksiz</code>","<code>1</code>","<code>undefined</code>"]},{"q":"Karring uchun qanday funksiya kerak?","options":["Argumentlari soni qat’iy","Istalgan","Faqat strelkali","Faqat async"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let s = curry((a, b) =&gt; a + b);\nlet add10 = s(10);\nalert( add10(1) + add10(2) );</code></pre>","options":["<code>23</code>","<code>13</code>","<code>function</code>","<code>NaN</code>"]},{"q":"Ta’rif bo‘yicha karring nimani beradi?","options":["sum(a)(b)(c)","sum(a, b)(c) faqat","sum([a, b, c])","sum(c)(b)(a)"]},{"q":"JavaScript dagi ko‘pchilik karring amalga oshirishlari?","options":["Bir nechta argument bilan chaqirishga ham ruxsat beradi","Faqat bittadan","Faqat async","Argumentlarni tekshirmaydi"]},{"q":"curried.apply(this, …) da this nega uzatiladi?","options":["Metod sifatida chaqirilganda kontekst saqlanishi uchun","Tezlik uchun","Majburiy sintaksis","Argumentlar uchun"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let s = curry((a, b, c) =&gt; a + b + c);\nlet p = s(1);\nalert( p(2)(3) + p(10)(10) );</code></pre>","options":["<code>27</code>","<code>6</code>","<code>21</code>","<code>function</code>"]},{"q":"Karring va bind farqi?","options":["bind argumentlarni (va this ni) qotiradi; karring argumentlarni bosqichma-bosqich yig‘ishga imkon beradi","Farqi yo‘q","bind funksiyani chaqiradi","Karring this ni qotiradi"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let s = curry((a, b) =&gt; a - b);\nalert( s(10)(3) );</code></pre>","options":["<code>7</code>","<code>-7</code>","<code>13</code>","<code>function</code>"]},{"q":"debugNow = logNow(&quot;DEBUG&quot;) — nechta argument qotirilgan?","options":["2 ta (sana va muhimlik)","1 ta","3 ta","0"]},{"q":"Ortiqcha argument berilsa (s(1,2,3,4) uchun 3-argumentli)?","options":["func chaqiriladi, ortiqchasi ham uzatiladi","Xato","pass qaytadi","undefined"]},{"q":"Karring qayerlarda ishlatiladi?","options":["Funksional dasturlashda, qisman funksiyalar yasashda (JS va boshqa tillarda)","Faqat CSS da","Faqat DOM da","Hech qayerda"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function curry(f) { return a =&gt; b =&gt; f(a, b); }\nlet c = curry((a, b) =&gt; a + b);\nalert( typeof c(1) );</code></pre>","options":["<code>function</code>","<code>number</code>","<code>undefined</code>","<code>string</code>"]},{"q":"curry(f) ning birinchi natijasi (ilg‘or)?","options":["<code>curried o‘rovchisi</code>","<code>f ning natijasi</code>","<code>pass</code>","<code>undefined</code>"]},{"q":"Karringdan keyin funksiya oddiy chaqiruvni yo‘qotadimi (ilg‘or curry)?","options":["Yo‘q","Ha","Faqat 3+ argumentda","Faqat this bilan"]}]}
+{
+ "id": "88.1",
+ "topic": 88,
+ "title": "Karring (currying)",
+ "html": "<h2>Karring nima?</h2>\n<p><b>Karring (currying)</b> — funksiyanı shunday o'zgartirιshkı, u argumentlarnı <code>f(a, b, c)</code> emas, <b><code>f(a)(b)(c)</code></b> ko'rinishıda qabul qilsın. Karring funksiyanı <b>chaqirmaydi</b> — faqat <b>o'zgartiradı</b>. Ikkı argumentlı oddiy <code>curry(f)</code> — ikkita o'rovchı: birinchı chaqiruv <code>a</code> nı leksik muhitda eslaydı, ikkinchisı asl funksiyanı chaqiradı.</p>\n<pre><span class=\"k\">function</span> curry(f) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> (a) {\n    <span class=\"k\">return</span> <span class=\"k\">function</span> (b) {\n      <span class=\"k\">return</span> f(a, b);\n    };\n  };\n}\n\n<span class=\"k\">function</span> sum(a, b) { <span class=\"k\">return</span> a + b; }\n\n<span class=\"k\">let</span> curriedSum = curry(sum);\n<span class=\"t\">console</span>.log(curriedSum(1)(2));   <span class=\"c\">// 3</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3</pre></details>\n<h2>Ilg'or amalga oshirιsh (ikkı xil chaqiruv)</h2>\n<p>Ilg'orroq <code>curry</code> (lodash'ning <code>_.curry</code> kabı) funksiyanı <b>ham odatdagidek</b>, <b>ham qisman</b> chaqirιsh imkonını beradı: argumentlar yetarlı bo'lsa — darhol chaqiradı, aks holda <b>qisman qo'llanilgan</b> funksiyanı qaytaradı.</p>\n<pre><span class=\"k\">function</span> curry(func) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> curried(...args) {\n    <span class=\"k\">if</span> (args.length &gt;= func.length) {\n      <span class=\"k\">return</span> func.apply(<span class=\"k\">this</span>, args);              <span class=\"c\">// (1) yetarli — chaqiramiz</span>\n    } <span class=\"k\">else</span> {\n      <span class=\"k\">return</span> <span class=\"k\">function</span> (...args2) {\n        <span class=\"k\">return</span> curried.apply(<span class=\"k\">this</span>, args.concat(args2));  <span class=\"c\">// (2) qisman — yig'amiz</span>\n      };\n    }\n  };\n}\n\n<span class=\"k\">function</span> sum(a, b) { <span class=\"k\">return</span> a + b; }\n\n<span class=\"k\">let</span> curriedSum = curry(sum);\n<span class=\"t\">console</span>.log(curriedSum(1, 2));   <span class=\"c\">// 3 — odatdagidek</span>\n<span class=\"t\">console</span>.log(curriedSum(1)(2));   <span class=\"c\">// 3 — qisman</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">3\n3</pre></details>\n<h2>Karring? Nima uchun? (qisman qo'llash)</h2>\n<p>Karring <b>qisman funksiyalarnı</b> oson yasaydı. Masalan, <code>log(time, level, message)</code> — karringdan keyin <b>hamon odatdagidek</b> ishlaydı, lekin birinchı argumentnı qotirıb (<code>logNow = log(\"10:00\")</code>) qulay yordamchı funksiyalar yasaymız.</p>\n<pre><span class=\"k\">function</span> curry(func) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> curried(...args) {\n    <span class=\"k\">if</span> (args.length &gt;= func.length) {\n      <span class=\"k\">return</span> func.apply(<span class=\"k\">this</span>, args);              <span class=\"c\">// (1) yetarli — chaqiramiz</span>\n    } <span class=\"k\">else</span> {\n      <span class=\"k\">return</span> <span class=\"k\">function</span> (...args2) {\n        <span class=\"k\">return</span> curried.apply(<span class=\"k\">this</span>, args.concat(args2));  <span class=\"c\">// (2) qisman — yig'amiz</span>\n      };\n    }\n  };\n}\n\n<span class=\"k\">function</span> log(time, level, message) {\n  <span class=\"k\">return</span> <span class=\"s\">\"[\"</span> + time + <span class=\"s\">\"] [\"</span> + level + <span class=\"s\">\"] \"</span> + message;\n}\n\nlog = curry(log);\n\n<span class=\"t\">console</span>.log(log(<span class=\"s\">\"10:00\"</span>, <span class=\"s\">\"DEBUG\"</span>, <span class=\"s\">\"ishga tushdi\"</span>));   <span class=\"c\">// to'liq</span>\n<span class=\"t\">console</span>.log(log(<span class=\"s\">\"10:00\"</span>)(<span class=\"s\">\"DEBUG\"</span>)(<span class=\"s\">\"ishga tushdi\"</span>));   <span class=\"c\">// karringli</span>\n\n<span class=\"k\">let</span> logNow = log(<span class=\"s\">\"10:00\"</span>);          <span class=\"c\">// birinchi argument qotirildi</span>\n<span class=\"t\">console</span>.log(logNow(<span class=\"s\">\"INFO\"</span>, <span class=\"s\">\"xabar\"</span>));\n\n<span class=\"k\">let</span> debugNow = logNow(<span class=\"s\">\"DEBUG\"</span>);     <span class=\"c\">// yana bir qisman qo'llash</span>\n<span class=\"t\">console</span>.log(debugNow(<span class=\"s\">\"xabar\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">[10:00] [DEBUG] ishga tushdi\n[10:00] [DEBUG] ishga tushdi\n[10:00] [INFO] xabar\n[10:00] [DEBUG] xabar</pre></details>\n<h2>Ilg'or karring — qanday ishlaydı</h2>\n<p><code>curried(...args)</code>: agar <b><code>args.length &gt;= func.length</code></b> (argumentlar yetarlı) bo'lsa — asl funksiyanı chaqiradı <b>(1)</b>; aks holda oldingı argumentlarnı yangilarıga <b>qo'shıb</b> <code>curried</code> nı qayta chaqiradıgan o'rovchı qaytaradı <b>(2)</b>. <code>sum(a,b,c)</code> da <code>sum.length = 3</code>, shuning uchun argumentlar har xil guruhlansa ham, funksiya <b>faqat 3 ta yig'ilgach</b> chaqiladi.</p>\n<pre><span class=\"k\">function</span> curry(func) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> curried(...args) {\n    <span class=\"k\">if</span> (args.length &gt;= func.length) {\n      <span class=\"k\">return</span> func.apply(<span class=\"k\">this</span>, args);              <span class=\"c\">// (1) yetarli — chaqiramiz</span>\n    } <span class=\"k\">else</span> {\n      <span class=\"k\">return</span> <span class=\"k\">function</span> (...args2) {\n        <span class=\"k\">return</span> curried.apply(<span class=\"k\">this</span>, args.concat(args2));  <span class=\"c\">// (2) qisman — yig'amiz</span>\n      };\n    }\n  };\n}\n\n<span class=\"k\">function</span> sum(a, b, c) { <span class=\"k\">return</span> a + b + c; }\n\n<span class=\"k\">let</span> curriedSum = curry(sum);\n<span class=\"t\">console</span>.log(curriedSum(1, 2, 3));   <span class=\"c\">// 6 — odatdagidek</span>\n<span class=\"t\">console</span>.log(curriedSum(1)(2, 3));   <span class=\"c\">// 6 — guruhlangan</span>\n<span class=\"t\">console</span>.log(curriedSum(1)(2)(3));   <span class=\"c\">// 6 — to'liq karring</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">6\n6\n6</pre></details>\n<h2>Faqat argumentları soni qat'iy funksiyalar</h2>\n<p>Karring uchun funksiyanıng argumentları soni <b>qat'iy</b> bo'lιshi kerak. <b>Qoldıq parametrlı</b> (<code>f(...args)</code>) funksiyanı karring qilıb bo'lmaydi — uning <b><code>length</code>'ı 0</b>, shuning uchun u darhol chaqiladı.</p>\n<pre><span class=\"k\">function</span> curry(func) {\n  <span class=\"k\">return</span> <span class=\"k\">function</span> curried(...args) {\n    <span class=\"k\">if</span> (args.length &gt;= func.length) {\n      <span class=\"k\">return</span> func.apply(<span class=\"k\">this</span>, args);              <span class=\"c\">// (1) yetarli — chaqiramiz</span>\n    } <span class=\"k\">else</span> {\n      <span class=\"k\">return</span> <span class=\"k\">function</span> (...args2) {\n        <span class=\"k\">return</span> curried.apply(<span class=\"k\">this</span>, args.concat(args2));  <span class=\"c\">// (2) qisman — yig'amiz</span>\n      };\n    }\n  };\n}\n\n<span class=\"k\">function</span> sumAll(...nums) {\n  <span class=\"k\">return</span> nums.reduce((a, b) =&gt; a + b, 0);\n}\n<span class=\"t\">console</span>.log(sumAll.length);   <span class=\"c\">// 0</span>\n\n<span class=\"k\">let</span> c = curry(sumAll);\n<span class=\"t\">console</span>.log(c(1));   <span class=\"c\">// 1 — args.length (1) &gt;= 0, darhol chaqirildi</span>\n\n<span class=\"k\">try</span> {\n  c(1)(2);   <span class=\"c\">// c(1) son qaytardi — uni chaqirib bo'lmaydi</span>\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\n1\nTypeError</pre></details>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Karring</b> — <code>f(a, b, c)</code> nı <b><code>f(a)(b)(c)</code></b> ga aylantiradı; funksiyanı <b>chaqirmaydi</b>, o'zgartiradı.</li><li>Oddiy <code>curry</code> — bir nechta o'rovchı; har chaqiruv argumentnı <b>leksik muhitda</b> eslaydı.</li><li>Ilg'or <code>curry</code> <b>ikkı xil</b> chaqiruvnı qo'llaydı: yetarlı bo'lsa chaqiradı, aks holda <b>qisman</b> qaytaradı.</li><li>Karring <b>qisman funksiyalarnı</b> oson yasaydı (<code>logNow = log(\"10:00\")</code>).</li><li>Karring uchun argumentları soni <b>qat'iy</b> bo'lsın — qoldıq parametrlı (<code>length = 0</code>) funksiya mos emas.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "f(a,b,c) nı f(a)(b)(c) ga aylantirιsh?"
+  },
+  {
+   "q": "Karring funksiyanı chaqiradımı?"
+  },
+  {
+   "q": "Argument qotirιb yasalgan funksiya nomı?"
+  },
+  {
+   "q": "Ilg'or curry nechanchı argumentda chaqiradı?"
+  },
+  {
+   "q": "Qoldıq parametrlı funksiyaning length'ı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Karring nima qiladı?",
+   "options": [
+    "Tezlashtiradı",
+    "Chaqiradı",
+    "O'chiradı",
+    "Funksiyanı o'zgartiradı (f(a)(b))"
+   ]
+  },
+  {
+   "q": "<code>curriedSum(1)(2)</code> oddiy curry'da?",
+   "options": [
+    "1",
+    "3",
+    "Xato",
+    "Funksiya"
+   ]
+  },
+  {
+   "q": "Ilg'or curry'da <code>curriedSum(1, 2)</code>?",
+   "options": [
+    "3 (odatdagidek)",
+    "Funksiya",
+    "1",
+    "Xato"
+   ]
+  },
+  {
+   "q": "Argument yetarlı bo'lmasa?",
+   "options": [
+    "Qisman funksiya qaytaradı",
+    "Xato",
+    "undefined",
+    "0"
+   ]
+  },
+  {
+   "q": "<code>log = curry(log)</code> dan keyin <code>log(a,b,c)</code>?",
+   "options": [
+    "undefined",
+    "Hamon ishlaydı",
+    "Qisman",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>func.length</code> nimani bildiradı?",
+   "options": [
+    "Uzunlık",
+    "Natija",
+    "E'londagi argumentlar soni",
+    "Chaqiruvlar"
+   ]
+  },
+  {
+   "q": "Qoldıq parametrlı funksiya karring?",
+   "options": [
+    "Mos",
+    "Mos emas (length=0)",
+    "Xato yo'q",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "Qisman qo'llashning foydası?",
+   "options": [
+    "Xato kam",
+    "Xotira",
+    "Tezlik",
+    "Qulay yordamchı funksiyalar"
+   ]
+  }
+ ]
+}
