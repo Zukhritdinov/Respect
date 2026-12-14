@@ -1,1 +1,98 @@
-{"id":"94.1","topic":94,"title":"WeakRef va FinalizationRegistry","html":"","hasInit":false,"interactive":true,"sections":10,"exercises":[],"quiz":[{"q":"Kuchli havola nima?","options":["Obyektni axlat yig‘uvchi o‘chirishiga to‘sqinlik qiluvchi havola","Tezroq ishlaydigan havola","const bilan e’lon qilingan havola","Faqat global havola"]},{"q":"Kuchsiz havola nima?","options":["Obyektni yig‘ilishidan saqlamaydigan havola","Null ga teng havola","Faqat o‘qiladigan havola","Proxy"]},{"q":"JavaScript da oddiy o‘zgaruvchi havolalari qanday?","options":["<code>Kuchli</code>","<code>Kuchsiz</code>","<code>Aralash</code>","<code>Vaqtinchalik</code>"]},{"q":"WeakRef qanday yaratiladi?","options":["<code>new WeakRef(obj)</code>","<code>WeakRef(obj)</code>","<code>obj.weak()</code>","<code>new WeakMap(obj)</code>"]},{"q":"WeakRef dan obyektni olish metodi?","options":["<code>deref()</code>","<code>get()</code>","<code>value</code>","<code>unwrap()</code>"]},{"q":"Yig‘ilgan obyekt uchun deref()?","options":["<code>undefined</code>","<code>null</code>","<code>Xato</code>","<code>{}</code>"]},{"q":"new WeakRef(&quot;satr&quot;) natijasi?","options":["<code>TypeError</code>","<code>WeakRef satr bilan</code>","<code>undefined</code>","<code>&quot;satr&quot;</code>"]},{"q":"Kuchli havola yo‘q, faqat WeakRef bor — obyekt...","options":["Istalgan payt yig‘ilishi mumkin; aniq qachonligini bilmaymiz","Darhol o‘chiriladi","Hech qachon o‘chirilmaydi","Xato chiqadi"]},{"q":"WeakRef asosan nima uchun ishlatiladi?","options":["Resurs talab qiladigan obyektlar keshi uchun","Tezlikni oshirish uchun","Obyektni nusxalash uchun","Xatolarni ushlash uchun"]},{"q":"Nega kesh uchun oddiy Map yaramaydi?","options":["Qiymatlarni kuchli ushlaydi — xotira bo‘shamaydi","Map satr kalit qabul qilmaydi","Map sekin","Map tartibni saqlamaydi"]},{"q":"WeakMap da qaysi tomoni kuchsiz?","options":["<code>Kalitlari</code>","<code>Qiymatlari</code>","<code>Ikkalasi</code>","<code>Hech biri</code>"]},{"q":"Map + WeakRef keshining kamchiligi?","options":["Qiymati yig‘ilgan «o‘lik» kalitlar qolib ketadi","Juda sekin","Satr kalitlar ishlamaydi","Obyektlar hech qachon yig‘ilmaydi"]},{"q":"cachedImg?.deref() dagi ?. nima uchun?","options":["Keshda yozuv bo‘lmasa (undefined) xato chiqmasligi uchun","Tezlik uchun","Kuchsiz havola yaratish uchun","Majburiy sintaksis"]},{"q":"DOM logger misolida WeakRef nima beradi?","options":["Element o‘chirilib, yig‘ilganini kuzatish — tashqi kodni xabardor qilmasdan","Elementni tezroq chizish","Elementni o‘chirishni taqiqlaydi","Hodisalarni bloklaydi"]},{"q":"Element DOM dan .remove() bilan o‘chirilgach, deref()...","options":["Darhol emas — GC uni yig‘magunga qadar hali elementni qaytarishi mumkin","Darhol undefined","Xato","null"]},{"q":"Chrome da GC ni qo‘lda qanday ishga tushirish mumkin?","options":["DevTools → Performance → 🗑 Collect garbage","window.gc() har doim","delete window","location.reload()"]},{"q":"Koddan GC ni boshqarish mumkinmi?","options":["<code>Yo‘q</code>","<code>Ha, gc() bilan</code>","<code>Ha, WeakRef.collect()</code>","<code>Ha, FinalizationRegistry.run()</code>"]},{"q":"FinalizationRegistry konstruktori nimani qabul qiladi?","options":["<code>Tozalash kolbekini</code>","<code>Obyektni</code>","<code>Map ni</code>","<code>Hech narsa</code>"]},{"q":"register metodining argumentlari?","options":["<code>target, heldValue [, unregisterToken]</code>","<code>heldValue, target</code>","<code>callback, target</code>","<code>target faqat</code>"]},{"q":"Tozalash kolbeki qaysi argument bilan chaqiriladi?","options":["<code>heldValue</code>","<code>target</code>","<code>unregisterToken</code>","<code>undefined</code>"]},{"q":"unregisterToken sifatida odatda nima ishlatiladi?","options":["<code>target obyektining o‘zi</code>","<code>Satr</code>","<code>Son</code>","<code>heldValue</code>"]},{"q":"unregister(token) nima qaytaradi?","options":["true — ro‘yxatdan chiqarilgan bo‘lsa, aks holda false","undefined","Obyektni","Promise"]},{"q":"Reyestr target ga qanday havola saqlaydi?","options":["<code>Kuchsiz</code>","<code>Kuchli</code>","<code>Hech qanday</code>","<code>Nusxasini</code>"]},{"q":"register(obj, obj) natijasi?","options":["<code>TypeError</code>","<code>Ishlaydi</code>","<code>undefined</code>","<code>Cheksiz sikl</code>"]},{"q":"Finalizator qachon chaqirilmasligi mumkin?","options":["Dastur tugaganda yoki reyestr erishib bo‘lmas bo‘lganda","Hech qachon — doim chaqiriladi","Faqat Node.js da","Obyekt kichik bo‘lsa"]},{"q":"Kesh finalizatorida nega yozuvni qayta tekshirish kerak?","options":["Finalizator ishga tushguncha shu kalit bilan yangi «tirik» qiymat qo‘yilgan bo‘lishi mumkin","Tezlik uchun","Map talab qiladi","Shart emas"]},{"q":"Foto-kollaj misolida CACHED_IMAGE nimani bildiradi?","options":["Rasm GC yig‘ishidan oldin kuchsiz keshdan olindi","Rasm tarmoqdan yuklandi","Rasm o‘chirildi","Xato"]},{"q":"CLEANED_IMAGE nimani bildiradi?","options":["Rasm yig‘ildi va finalizator kalitni keshdan o‘chirdi","Rasm yuklandi","Rasm keshdan olindi","Kollaj tozalandi"]},{"q":"Oxirgi kollajda 4 tadan 3 tasi keshdan — tejash?","options":["<code>≈75%</code>","<code>25%</code>","<code>100%</code>","<code>50%</code>"]},{"q":"WeakRef/FinalizationRegistry haqida asosiy tavsiya?","options":["Iloji bo‘lsa ishlatmang; bashorat qilinadigan natija kerak bo‘lsa — oddiy boshqariladigan kesh","Har doim Map o‘rniga ishlating","Har bir obyekt uchun ishlating","Faqat DOM uchun"]}]}
+{
+ "id": "94.1",
+ "topic": 94,
+ "title": "WeakRef va FinalizationRegistry",
+ "html": "<div class=\"idea\"><b>💡 Maslahat:</b> Juda <b>tor</b> mavzu — ko'p dasturchilar amalda unga kam duch keladı. To'g'rı qo'llash puxta o'ylash talab qiladı; iloji bo'lsa, ulardan foydalanmaslik yaxshiroq.</div>\n<h2>Erishuvchanlık va kuchli havola</h2>\n<p>JavaScript dvigateli <b>erishib bo'ladıgan</b> qiymatlarnı xotirada saqlaydı. Obyektga oddiy havola — <b>kuchli havola</b>: u obyektnı «tirik» ushlab turadı. Havola yo'qolsa, obyekt axlat yig'uvchı tomonidan o'chiriladi.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };   <span class=\"c\">// obyektga kuchli havola</span>\n\nuser = <span class=\"k\">null</span>;   <span class=\"c\">// havolani qayta yozdik</span>\n\n<span class=\"t\">console</span>.log(user);   <span class=\"c\">// null — obyekt endi erishib bo'lmaydi, o'chiriladi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">null</pre></details>\n<h2>Ikkita kuchli havola</h2>\n<p>Havola <b>nusxalansa</b>, obyekt faqat <b>barcha</b> kuchli havolalar yo'qolgandagina o'chiriladi.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"k\">let</span> admin = user;   <span class=\"c\">// kuchli havolani nusxaladik</span>\n\nuser = <span class=\"k\">null</span>;        <span class=\"c\">// bitta havola yo'qoldi, lekin admin qoldi</span>\n\n<span class=\"t\">console</span>.log(admin.name);   <span class=\"c\">// John — obyekt hali mavjud</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">John</pre></details>\n<h2>WeakRef va deref()</h2>\n<p><b><code>new WeakRef(target)</code></b> — obyektga <b>kuchsiz havola</b>: u obyektnı «tirik» ushlab turmaydi. <b><code>deref()</code></b> obyekt hali xotirada bo'lsa uni qaytaradı, axlat yig'uvchı o'chirgan bo'lsa — <b><code>undefined</code></b>. <code>WeakRef</code> faqat obyekt (yoki ro'yxatdan o'tmagan Symbol) qabul qiladı.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n<span class=\"k\">let</span> admin = <span class=\"k\">new</span> WeakRef(user);   <span class=\"c\">// kuchsiz havola</span>\n\n<span class=\"t\">console</span>.log(admin.deref() === user);   <span class=\"c\">// true — deref() obyektning o'zini qaytaradi</span>\n<span class=\"t\">console</span>.log(admin.deref().name);       <span class=\"c\">// John</span>\n\n<span class=\"c\">// obyekt tirik ekan, deref() uni qaytaradi:</span>\n<span class=\"k\">let</span> ref = admin.deref();\n<span class=\"t\">console</span>.log(ref ? <span class=\"s\">\"hali tirik: \"</span> + ref.name : <span class=\"s\">\"o'chirilgan\"</span>);\n\n<span class=\"c\">// WeakRef faqat obyekt qabul qiladi:</span>\n<span class=\"k\">try</span> {\n  <span class=\"k\">new</span> WeakRef(<span class=\"s\">\"satr\"</span>);\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nJohn\nhali tirik: John\nTypeError</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <code>user = null</code> dan keyin obyekt <b>«Shryodinger mushugı»</b>ga aylanadı: faqat kuchsiz havolalar qolsa, axlat yig'uvchı uni <b>istalgan payt</b> o'chirιshi mumkın — <code>deref()</code> undefined qaytarιshi mumkın. Axlat yig'ιshnı <b>koddan boshqarıb bo'lmaydi</b>.</div>\n<h2>1-misol: kuchsiz kesh</h2>\n<p><b><code>Map</code> (satr kalit) + qiymatları <code>WeakRef</code></b> — resurs talab qiladıgan obyektlar (rasmlar) keshı uchun ideal: kesh ularnı <b>ushlab turmaydi</b>, kerak bo'lsa qayta yuklanadı. Quyıda <code>a</code> obyektnı tirik ushlab turgani uchun ikkinchı so'rov <b>keshdan</b> keladı.</p>\n<pre><span class=\"k\">let</span> fetchCount = 0;\n\n<span class=\"k\">function</span> fetchImg(name) {       <span class=\"c\">// rasm yuklashning abstrakt funksiyasi</span>\n  fetchCount++;\n  <span class=\"k\">return</span> { name, data: <span class=\"k\">new</span> ArrayBuffer(1024) };\n}\n\n<span class=\"k\">function</span> weakRefCache(fetchImg) {\n  <span class=\"k\">const</span> imgCache = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  <span class=\"k\">return</span> (name) =&gt; {\n    <span class=\"k\">const</span> cached = imgCache.<span class=\"k\">get</span>(name);\n    <span class=\"k\">if</span> (cached?.deref()) <span class=\"k\">return</span> cached.deref();      <span class=\"c\">// keshdan</span>\n    <span class=\"k\">const</span> img = fetchImg(name);\n    imgCache.<span class=\"k\">set</span>(name, <span class=\"k\">new</span> WeakRef(img));            <span class=\"c\">// kuchsiz havola sifatida saqlaymiz</span>\n    <span class=\"k\">return</span> img;\n  };\n}\n\n<span class=\"k\">const</span> getImg = weakRefCache(fetchImg);\n\n<span class=\"k\">let</span> a = getImg(<span class=\"s\">\"tog.jpg\"</span>);\n<span class=\"k\">let</span> b = getImg(<span class=\"s\">\"tog.jpg\"</span>);     <span class=\"c\">// keshdan (a obyektni tirik ushlab turibdi)</span>\n<span class=\"k\">let</span> c = getImg(<span class=\"s\">\"dengiz.jpg\"</span>);\n\n<span class=\"t\">console</span>.log(a === b);      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(fetchCount);   <span class=\"c\">// 2 — \"tog.jpg\" faqat bir marta yuklandi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\n2</pre></details>\n<h2>2-misol: DOM elementlarını kuzatιsh (brauzer)</h2>\n<p>Brauzerda <code>new WeakRef(element)</code> bilan DOM elementnı kuzatιsh mumkın: <code>setInterval</code> ichida <b><code>deref()</code></b> tekshiriladı — element DOM'dan o'chirilsa, <code>deref()</code> oxir-oqibat <code>undefined</code> qaytaradı va timer to'xtatiladı. (Node'da DOM yo'q — bu faqat tushuntirιsh.)</p>\n<h2>FinalizationRegistry</h2>\n<p><b><code>new FinalizationRegistry(callback)</code></b> — obyekt yig'ilganda <b>tozalash kolbeki</b>nı chaqiradı. <b><code>register(target, heldValue, [unregisterToken])</code></b> — ro'yxatga qo'shadı; <code>heldValue</code> kolbekka uzatiladi. <b><code>unregister(token)</code></b> — chiqaradı (topilsa <code>true</code>). <code>target</code> va <code>heldValue</code> <b>bir xil bo'lishi mumkın emas</b>.</p>\n<pre><span class=\"k\">let</span> user = { name: <span class=\"s\">\"John\"</span> };\n\n<span class=\"k\">const</span> registry = <span class=\"k\">new</span> FinalizationRegistry((heldValue) =&gt; {\n  <span class=\"t\">console</span>.log(heldValue + <span class=\"s\">\" yig'ildi\"</span>);   <span class=\"c\">// yig'ilganda chaqiriladi (kechikadi)</span>\n});\n\n<span class=\"c\">// ro'yxatdan o'tkazish: target, heldValue, unregisterToken</span>\nregistry.register(user, user.name, user);\n\n<span class=\"t\">console</span>.log(registry.unregister(user));   <span class=\"c\">// true  — topildi va chiqarildi</span>\n<span class=\"t\">console</span>.log(registry.unregister(user));   <span class=\"c\">// false — endi ro'yxatda yo'q</span>\n\n<span class=\"c\">// target === heldValue taqiqlangan (aks holda obyekt hech qachon yig'ilmaydi):</span>\n<span class=\"k\">try</span> {\n  registry.register(user, user);\n} <span class=\"k\">catch</span> (e) {\n  <span class=\"t\">console</span>.log(e.name);   <span class=\"c\">// TypeError</span>\n}</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\nfalse\nTypeError</pre></details>\n<h2>FinalizationRegistry bilan keshnı tozalash</h2>\n<p>Kesh obyektı yig'ilganda <b>registry kolbeki</b> eski yozuvnı <code>Map</code>'dan o'chiradı — «o'lik» yozuvlar to'planmaydi. Quyıda yuklash/kesh jurnalı ko'rinadı.</p>\n<pre><span class=\"k\">let</span> log = [];\n\n<span class=\"k\">function</span> fetchImg(name) {\n  log.push(<span class=\"s\">\"FETCHED: \"</span> + name);\n  <span class=\"k\">return</span> { name };\n}\n\n<span class=\"k\">function</span> weakRefCache(fetchImg) {\n  <span class=\"k\">const</span> imgCache = <span class=\"k\">new</span> <span class=\"t\">Map</span>();\n  <span class=\"k\">const</span> registry = <span class=\"k\">new</span> FinalizationRegistry((name) =&gt; {\n    <span class=\"k\">const</span> c = imgCache.<span class=\"k\">get</span>(name);\n    <span class=\"k\">if</span> (c &amp;&amp; !c.deref()) imgCache.<span class=\"k\">delete</span>(name);   <span class=\"c\">// o'lik yozuvni tozalaymiz</span>\n  });\n\n  <span class=\"k\">return</span> (name) =&gt; {\n    <span class=\"k\">const</span> cached = imgCache.<span class=\"k\">get</span>(name);\n    <span class=\"k\">if</span> (cached?.deref()) { log.push(<span class=\"s\">\"CACHED: \"</span> + name); <span class=\"k\">return</span> cached.deref(); }\n    <span class=\"k\">const</span> img = fetchImg(name);\n    imgCache.<span class=\"k\">set</span>(name, <span class=\"k\">new</span> WeakRef(img));\n    registry.register(img, name);\n    <span class=\"k\">return</span> img;\n  };\n}\n\n<span class=\"k\">const</span> getImg = weakRefCache(fetchImg);\n<span class=\"k\">let</span> img1 = getImg(<span class=\"s\">\"bog.jpg\"</span>);\n<span class=\"k\">let</span> img2 = getImg(<span class=\"s\">\"bog.jpg\"</span>);       <span class=\"c\">// keshdan</span>\n<span class=\"k\">let</span> img3 = getImg(<span class=\"s\">\"shahar.jpg\"</span>);\n\n<span class=\"t\">console</span>.log(log.join(<span class=\"s\">\"\\n\"</span>));</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">FETCHED: bog.jpg\nCACHED: bog.jpg\nFETCHED: shahar.jpg</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Finalizatorlar <b>kafolatlanmagan</b> — ular <b>kechikadı</b> yoki umuman chaqirilmasligi mumkın (masalan dastur tugasa). Ularga muhim mantıqnı <b>bog'lamang</b> — faqat qo'shimcha tozalash uchun.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b>Kuchli havola</b> obyektnı tirik ushlaydı; <b>kuchsiz havola</b> (<code>WeakRef</code>) — yo'q.</li><li><b><code>new WeakRef(obj)</code></b> + <b><code>deref()</code></b>: obyekt tirik bo'lsa qaytaradı, aks holda <code>undefined</code>.</li><li>Amaliy: <b><code>Map</code> (satr kalit) + <code>WeakRef</code> qiymatlar</b> — resurs talab qiladıgan keshlar.</li><li><b><code>FinalizationRegistry</code></b> — obyekt yig'ilganda tozalash kolbeki (<code>register</code>/<code>unregister</code>).</li><li>Axlat yig'ιsh <b>koddan boshqarilmaydi</b>; finalizatorlar kechikadı/chaqirilmasligi mumkın — muhim mantıq bog'lamang.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kuchsiz havola yaratadıgan konstruktor?"
+  },
+  {
+   "q": "WeakRef'dan obyektnı oladıgan metod?"
+  },
+  {
+   "q": "deref() obyekt o'chirilgan bo'lsa?"
+  },
+  {
+   "q": "Obyekt yig'ilganda kolbek chaqiradıgan obyekt?"
+  },
+  {
+   "q": "Ro'yxatga qo'shadıgan metod?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Oddiy obyekt havolası qanday?",
+   "options": [
+    "Kuchli",
+    "WeakRef",
+    "Kuchsiz",
+    "Yo'q"
+   ]
+  },
+  {
+   "q": "<code>WeakRef</code> obyektnı tirik ushlaydımı?",
+   "options": [
+    "Ha",
+    "Yo'q",
+    "Doim",
+    "Ba'zan"
+   ]
+  },
+  {
+   "q": "<code>deref()</code> tirik obyektda?",
+   "options": [
+    "null",
+    "Obyektnı qaytaradı",
+    "undefined",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>new WeakRef(\"satr\")</code>?",
+   "options": [
+    "null",
+    "TypeError",
+    "undefined",
+    "OK"
+   ]
+  },
+  {
+   "q": "Kesh uchun qaysı tuzilma?",
+   "options": [
+    "Map + WeakRef qiymatlar",
+    "Map",
+    "WeakMap",
+    "Set"
+   ]
+  },
+  {
+   "q": "<code>FinalizationRegistry</code> qachon kolbek?",
+   "options": [
+    "Hech",
+    "Obyekt yig'ilganda",
+    "Darhol",
+    "Yaratilganda"
+   ]
+  },
+  {
+   "q": "<code>register(user, user)</code> (bir xil)?",
+   "options": [
+    "OK",
+    "undefined",
+    "TypeError",
+    "true"
+   ]
+  },
+  {
+   "q": "Finalizatorga muhim mantıq?",
+   "options": [
+    "Doim ishlaydı",
+    "Bog'lang",
+    "Tezroq",
+    "Bog'lamang (kafolatsız)"
+   ]
+  }
+ ]
+}
