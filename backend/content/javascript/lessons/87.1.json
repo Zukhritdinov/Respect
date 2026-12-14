@@ -1,1 +1,98 @@
-{"id":"87.1","topic":87,"title":"Eval: kod satrini bajarish","html":"","hasInit":false,"interactive":true,"sections":8,"exercises":[],"quiz":[{"q":"eval nima qiladi?","options":["Kod satrini bajaradi","Satrni raqamga aylantiradi","JSON ni tahlil qiladi","Funksiya yaratadi"]},{"q":"eval natijasi?","options":["Oxirgi ko‘rsatma natijasi","Birinchi ko‘rsatma natijasi","Har doim undefined","Massiv"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( eval('2 * 3') );</code></pre>","options":["<code>6</code>","<code>'2 * 3'</code>","<code>undefined</code>","<code>NaN</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let v = eval('let i = 0; ++i');\nalert(v);</code></pre>","options":["<code>1</code>","<code>0</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Oddiy eval qaysi leksik muhitda ishlaydi?","options":["Joriy (chaqirilgan joydagi)","Har doim globalda","Alohida bo‘sh muhitda","Modul muhitida"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function f() {\n  let a = 2;\n  eval('alert(a)');\n}\nf();</code></pre>","options":["<code>2</code>","<code>undefined</code>","<code>ReferenceError</code>","<code>1</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 5;\neval(&quot;x = 10&quot;);\nalert(x);</code></pre>","options":["<code>10</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Qat’iy rejimda eval ichidagi e’lonlar?","options":["Tashqaridan ko‘rinmaydi — eval ning o‘z muhiti bor","Global bo‘ladi","Tashqi funksiyaga chiqadi","Xato beradi"]},{"q":"Qat’iy rejimsiz eval ichidagi var va funksiya e’lonlari?","options":["Tashqi sohaga «oqib chiqadi»","Ko‘rinmaydi","Xato beradi","Faqat let chiqadi"]},{"q":"«eval is evil» iborasining sababi?","options":["Bugun eval ga ehtiyoj yo‘q, u esa yon ta’sirlar, xavfsizlik va siqish muammolarini keltiradi","eval ishlamaydi","eval sekin, boshqa sabab yo‘q","eval faqat Node.js da"]},{"q":"Minifikatorlar eval bilan nima qiladi?","options":["eval dan kirish mumkin bo‘lgan o‘zgaruvchilar nomlariga tegmaydi — siqish yomonlashadi","eval ni o‘chiradi","eval ni tezlashtiradi","Hech narsa"]},{"q":"Tashqi o‘zgaruvchilar kerak bo‘lmasa eval ni qanday chaqirish kerak?","options":["<code>window.eval(code)</code>","<code>eval.local(code)</code>","<code>new eval(code)</code>","<code>eval(code, true)</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let x = 1;\n{\n  let x = 5;\n  window.eval('alert(x)');\n}</code></pre>","options":["<code>1</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Lokal ma’lumotlar kerak bo‘lsa eval o‘rniga?","options":["new Function — ma’lumotlarni argument sifatida uzatib","window.eval","setTimeout satr bilan","with"]},{"q":"new Function qaysi sohada funksiya yaratadi?","options":["Global","Joriy lokal","Modul","Blok"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let f = new Function('a', 'return a * 2');\nalert( f(5) );</code></pre>","options":["<code>10</code>","<code>5</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>function g() {\n  let secret = 1;\n  return new Function('return typeof secret')();\n}\nalert( g() );</code></pre>","options":["<code>undefined</code>","<code>number</code>","<code>1</code>","<code>ReferenceError</code>"]},{"q":"Foydalanuvchi kiritgan satrni eval ga berish?","options":["Xavfli — begona kod bajarilishi mumkin","Xavfsiz","Faqat raqamlar bo‘lsa xavfli","Tavsiya etiladi"]},{"q":"JSON satrni tahlil qilish uchun eval o‘rniga?","options":["<code>JSON.parse</code>","<code>String</code>","<code>Number</code>","<code>new Function</code>"]},{"q":"eval qachondan beri deyarli keraksiz?","options":["O‘n yildan ko‘proq vaqtdan beri","Hech qachon kerak bo‘lmagan","2023 dan","Hali ham zarur"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>eval('function hi() { return &quot;salom&quot;; }');\nalert( hi() );\n// qat’iy rejimsiz skript</code></pre>","options":["<code>salom</code>","<code>ReferenceError</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>&quot;use strict&quot;;\neval('function hi() {}');\nalert( typeof hi );</code></pre>","options":["<code>undefined</code>","<code>function</code>","<code>object</code>","<code>Xato</code>"]},{"q":"let bilan eval ichidagi e’lon qat’iy rejimsiz?","options":["eval ichida qoladi (tashqariga chiqmaydi)","Tashqariga chiqadi","Global bo‘ladi","Xato"]},{"q":"eval satrida qator o‘tkazishlar bo‘lishi mumkinmi?","options":["Ha — istalgan kod","Yo‘q","Faqat bitta ifoda","Faqat raqamlar"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( eval('') );</code></pre>","options":["<code>undefined</code>","<code>''</code>","<code>null</code>","<code>Xato</code>"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>alert( eval(42) );</code></pre>","options":["<code>42</code>","<code>'42'</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"eval o‘rniga ko‘pincha nima ishlatsa bo‘ladi?","options":["Zamonaviy konstruksiyalar yoki modullar","with","document.write","setInterval"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>let n = 3;\nalert( eval('n * n') + 1 );</code></pre>","options":["<code>10</code>","<code>9</code>","<code>'91'</code>","<code>NaN</code>"]},{"q":"Kodni siqishda eval ning salbiy ta’siri?","options":["Siqish darajasi yomonlashadi","Kod buziladi doim","Tezlashadi","Ta’siri yo‘q"]},{"q":"Kalkulyator vazifasida ifodani tekshirish kerakmi (materialga ko‘ra)?","options":["Yo‘q — faqat hisoblash","Ha, majburiy","Faqat bo‘lishni","Faqat qavslarni"]}]}
+{
+ "id": "87.1",
+ "topic": 87,
+ "title": "Eval: kod satrini bajarish",
+ "html": "<h2>eval sintaksisı</h2>\n<p>O'rnatilgan <b><code>eval(code)</code></b> funksiyası <b>kod satrini</b> bajaradı. Satr katta bo'lιshi, qator o'tkazishlar, funksiya e'lonları va o'zgaruvchilarnı o'z ichiga olιshi mumkın.</p>\n<pre><span class=\"k\">let</span> code = <span class=\"s\">'console.log(\"Salom\")'</span>;\neval(code);   <span class=\"c\">// Salom</span>\n\neval(<span class=\"s\">`\n  function sum(a, b) { return a + b; }\n  console.log(sum(2, 3));   // 5\n`</span>);</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">Salom\n5</pre></details>\n<h2>Natija — oxirgı ko'rsatma</h2>\n<p><code>eval</code> nıng <b>natijası</b> — <b>oxirgı</b> ko'rsatmanı bajarιsh natijası.</p>\n<pre><span class=\"t\">console</span>.log(eval(<span class=\"s\">\"1 + 1\"</span>));            <span class=\"c\">// 2</span>\n<span class=\"t\">console</span>.log(eval(<span class=\"s\">\"let i = 0; ++i\"</span>));   <span class=\"c\">// 1 — oxirgi ko'rsatma natijasi</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n1</pre></details>\n<h2>Joriy leksik muhit</h2>\n<p><b>Oddiy (to'g'ridan-to'g'rı) <code>eval</code></b> kod <b>joriy leksik muhitda</b> bajariladı — tashqı o'zgaruvchilarnı <b>ko'radı</b> va <b>o'zgartira oladı</b>.</p>\n<pre><span class=\"k\">let</span> a = 1;\n\n<span class=\"k\">function</span> f() {\n  <span class=\"k\">let</span> a = 2;\n  eval(<span class=\"s\">\"console.log(a)\"</span>);   <span class=\"c\">// 2 — joriy muhitdagi a</span>\n}\nf();\n\n<span class=\"k\">let</span> x = 5;\neval(<span class=\"s\">\"x = 10\"</span>);             <span class=\"c\">// tashqi o'zgaruvchini o'zgartiradi</span>\n<span class=\"t\">console</span>.log(x);             <span class=\"c\">// 10</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">2\n10</pre></details>\n<h2>Qat'iy rejimda — o'z muhitı</h2>\n<p><b>Qat'iy rejimda</b> (modullar har doim strict) <code>eval</code> nıng <b>o'z leksik muhitı</b> bor: unda e'lon qilingan <code>var</code>/funksiyalar <b>tashqarıga oqib chiqmaydi</b>. Qat'iy rejimsız (masalan <code>new Function</code> tanasıda) esა <code>var</code>/funksiya e'lonları <b>tashqarıga ko'rinadı</b>.</p>\n<pre><span class=\"c\">// modul (strict): eval'ning o'z muhiti</span>\neval(<span class=\"s\">\"var y = 5; function g() {}\"</span>);\n<span class=\"t\">console</span>.log(<span class=\"s\">\"strict: typeof y = \"</span> + <span class=\"k\">typeof</span> y + <span class=\"s\">\", typeof g = \"</span> + <span class=\"k\">typeof</span> g);\n\n<span class=\"c\">// new Function tanasi — qat'iy rejimsiz: eval e'lonlari tashqariga oqadi</span>\n<span class=\"k\">new</span> Function(<span class=\"s\">`\n  eval(\"var yy = 5; function gg() {}\");\n  console.log(\"non-strict: typeof yy = \" + typeof yy + \", typeof gg = \" + typeof gg);\n`</span>)();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">strict: typeof y = undefined, typeof g = undefined\nnon-strict: typeof yy = number, typeof gg = function</pre></details>\n<h2>Global sohada bajarιsh</h2>\n<p><code>eval</code> kod tashqı o'zgaruvchilardan <b>foydalanmasa</b>, uni <b>global sohada</b> bajarιsh xavfsizroq: brauzerda <b><code>window.eval(code)</code></b>, Node'da <b><code>globalThis.eval</code></b> yoki <b>«bilvosita» <code>(0, eval)(code)</code></b>. Bunda lokal o'zgaruvchilar <b>ko'rinmaydi</b>.</p>\n<pre><span class=\"k\">let</span> value = 5;\n\n<span class=\"k\">function</span> outer() {\n  <span class=\"k\">let</span> value = 10;\n  <span class=\"t\">console</span>.log(eval(<span class=\"s\">\"value\"</span>));             <span class=\"c\">// 10 — oddiy eval lokalni ko'radi</span>\n  <span class=\"t\">console</span>.log((0, eval)(<span class=\"s\">\"typeof value\"</span>)); <span class=\"c\">// undefined — bilvosita eval global sohada, lokalni ko'rmaydi</span>\n}\nouter();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">10\nundefined</pre></details>\n<h2>eval o'rniga new Function</h2>\n<p><code>eval</code>'dagi kodga tashqı ma'lumot kerak bo'lsa, uni <b><code>new Function</code></b> ga almashtiring va kerakli narsanı <b>argument</b> sifatıda uzating. <code>new Function</code> satrdan <b>global sohada</b> funksiya yasaydı — lokal o'zgaruvchilar unga ko'rinmaydi, lekin argument orqalı beriladı.</p>\n<pre><span class=\"k\">let</span> f = <span class=\"k\">new</span> Function(<span class=\"s\">\"a\"</span>, <span class=\"s\">\"console.log(a)\"</span>);\nf(5);   <span class=\"c\">// 5</span>\n\n<span class=\"k\">function</span> run() {\n  <span class=\"k\">let</span> secret = 42;\n  <span class=\"k\">let</span> g = <span class=\"k\">new</span> Function(<span class=\"s\">\"s\"</span>, <span class=\"s\">\"return s * 2\"</span>);\n  <span class=\"t\">console</span>.log(g(secret));   <span class=\"c\">// 84 — lokalni argument sifatida uzatamiz</span>\n}\nrun();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">5\n84</pre></details>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b>«eval is evil»</b>: zamonaviy JS'da <code>eval</code> deyarlı kerak emas. <b>Xavfsizlık</b>: foydalanuvchı kiritgan yoki tashqarıdan kelgan satrnı <b>hech qachon</b> <code>eval</code> ga bermانg (begona kod ishga tushadı — XSS). Ma'lumot uchun <b><code>JSON.parse</code></b> kabı xavfsız vositalarnı ishlating.</div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li><b><code>eval(code)</code></b> kod satrini bajaradı va <b>oxirgı ko'rsatma</b> natijasını qaytaradı.</li><li>Oddiy (to'g'ridan-to'g'rı) <code>eval</code> <b>joriy muhitda</b> — tashqı o'zgaruvchilarnı ko'radı/o'zgartiradı.</li><li><b>Qat'iy rejimda</b> <code>eval</code> nıng <b>o'z muhitı</b> bor — e'lonları oqib chiqmaydi.</li><li>Global sohada uchun <b><code>window.eval</code></b> / bilvosita <code>(0, eval)</code>; lokal o'zgaruvchilar ko'rinmaydi.</li><li>Ma'lumot kerak bo'lsa <b><code>new Function</code></b> + argument; <code>eval</code> xavfsız emas, kam ishlating.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Kod satrini bajaradıgan funksiya?"
+  },
+  {
+   "q": "<code>eval</code> natijası — qaysı ko'rsatma?"
+  },
+  {
+   "q": "Oddiy <code>eval</code> qaysı muhitda?"
+  },
+  {
+   "q": "Global sohada eval uchun?"
+  },
+  {
+   "q": "<code>eval</code> o'rniga tavsiya?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "<code>eval('2+2')</code> natijası?",
+   "options": [
+    "\"2+2\"",
+    "4",
+    "undefined",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>eval('a; b; c')</code> nimani qaytaradı?",
+   "options": [
+    "undefined",
+    "a",
+    "c (oxirgı)",
+    "Hammasını"
+   ]
+  },
+  {
+   "q": "Oddiy <code>eval</code> tashqı o'zgaruvchını?",
+   "options": [
+    "Xato",
+    "Ko'radı va o'zgartiradı",
+    "Ko'rmaydi",
+    "Faqat o'qiydı"
+   ]
+  },
+  {
+   "q": "Qat'iy rejimda eval e'lonları?",
+   "options": [
+    "Oqadı",
+    "Tashqarıga oqmaydi",
+    "Xato",
+    "Global"
+   ]
+  },
+  {
+   "q": "<code>window.eval</code> qaysı sohada?",
+   "options": [
+    "Global",
+    "Joriy",
+    "Yo'q",
+    "Lokal"
+   ]
+  },
+  {
+   "q": "<code>new Function</code> qaysı sohada yaratiladi?",
+   "options": [
+    "Global",
+    "Joriy",
+    "Lokal",
+    "eval"
+   ]
+  },
+  {
+   "q": "Foydalanuvchı satrını eval qilιsh?",
+   "options": [
+    "Tavsiya",
+    "Xavfli (XSS)",
+    "Xavfsız",
+    "Tezroq"
+   ]
+  },
+  {
+   "q": "Nega «eval is evil»?",
+   "options": [
+    "Strict",
+    "Kam kerak, xavfli, sekin",
+    "Zarur",
+    "Tezroq"
+   ]
+  }
+ ]
+}
