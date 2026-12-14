@@ -1270,20 +1270,19 @@
   },
   {
    "id": 79,
-   "title": "Mikrovazifalar",
-   "emoji": "📘",
-   "description": "Promis ishlovchilari .then/.catch/.finally har doim asinxron: promis allaqachon bajarilgan bo‘lsa ham, ular joriy kod tugagandan keyin ishlaydi. Sababi —…",
    "group": "Chuqur",
+   "title": "Mikrovazifalar",
+   "emoji": "⏳",
+   "description": "Promis ishlovchilari .then/.catch/.finally har doim asinxron: promis allaqachon bajarilgan bo'lsa ham, ular joriy kod tugagandan keyin ishlaydi. Sababi — mikrovazifalar navbati (microtask queue). Ushlanmagan xato aynan qachon aniqlanadi.",
    "lessons": [
     {
      "id": "79.1",
      "title": "Mikrovazifalar",
-     "quiz": 30,
-     "exercises": 7,
-     "sections": 6
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>Promise.resolve().then(...)</code> dan keyin oddiy <code>console.log</code> yozıb, tartibnı ko'ring.</p><p>2) Ikkı <code>.then</code> zanjirı va bitta <code>setTimeout(…, 0)</code> qo'yıb, chiqış tartibını bashorat qiling, so'ng tekshiring.</p><p>3) <code>.catch</code>sız <code>Promise.reject</code> ga <code>process.on(\"unhandledRejection\")</code> qo'shιb, hodisanı kuzating.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 80,
@@ -5193,6 +5192,53 @@
      "Sekin",
      "Massiv kerak",
      "Xato"
+    ]
+   }
+  ],
+  "79": [
+   {
+    "q": "Promis ishlovchisı qachon navbatga tushadı?",
+    "options": [
+     "Darhol ishlaydı",
+     "setTimeout bilan",
+     "Promis bajarilganda",
+     "Hech qachon"
+    ]
+   },
+   {
+    "q": "Vazifa qachon navbatdan olinadı?",
+    "options": [
+     "Darhol",
+     "Joriy kod bo'shaganda",
+     "Hech qachon",
+     "Tasodifiy"
+    ]
+   },
+   {
+    "q": "<code>.then().then()</code> — har bir bosqich?",
+    "options": [
+     "Alohida mikrovazifa",
+     "Makrovazifa",
+     "Bir vaqtda",
+     "Sinxron"
+    ]
+   },
+   {
+    "q": "<code>unhandledRejection</code> qayerda tekshiriladı?",
+    "options": [
+     "Darhol",
+     "Hech qayerda",
+     "setTimeout'da",
+     "Navbat oxirıda"
+    ]
+   },
+   {
+    "q": "Mikro va makro navbat — qaysı avval?",
+    "options": [
+     "Bir vaqtda",
+     "Mikro (barchası), keyin makro",
+     "Teskarı",
+     "Makro avval"
     ]
    }
   ],
