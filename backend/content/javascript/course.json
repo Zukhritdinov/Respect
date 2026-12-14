@@ -1286,20 +1286,19 @@
   },
   {
    "id": 80,
-   "title": "Async/await",
-   "emoji": "📘",
-   "description": "async/await — promislar bilan ishlash uchun maxsus sintaksis. async funksiya har doim promis qaytaradi, await esa promis bajarilguncha funksiyani «to‘xtatib turadi».…",
    "group": "Chuqur",
+   "title": "Async/await",
+   "emoji": "⚡",
+   "description": "async/await — promislar bilan ishlash uchun maxsus sintaksis. async funksiya har doim promis qaytaradi, await esa promis bajarilguncha funksiyani «to'xtatib turadi». Xatolarni try..catch bilan ushlash va Promise.all bilan birga ishlatish.",
    "lessons": [
     {
      "id": "80.1",
      "title": "Async/await",
-     "quiz": 30,
-     "exercises": 6,
-     "sections": 11
+     "quiz": 8,
+     "exercises": 5
     }
    ],
-   "homework": ""
+   "homework": "<div class=\"card\"><h3>🏠 Uy vazifasi</h3><p>1) <code>delay(ms, v)</code> yordamchisını yozıb, <code>async</code> funksiyada ikkı marta <code>await</code> qiling.</p><p>2) <code>await Promise.reject(...)</code> nı <code>try..catch</code> bilan o'rab, xatonı ushlang.</p><p>3) Ikkı <code>delay</code> nı avval ketma-ket, keyin <code>await Promise.all</code> bilan parallel kutıb, farqını his qiling.</p><div class=\"idea\">💡 Vazifani bajargach, <b>mavzu yakuniy testi</b>ni topshiring.</div></div>"
   },
   {
    "id": 81,
@@ -5239,6 +5238,53 @@
      "Mikro (barchası), keyin makro",
      "Teskarı",
      "Makro avval"
+    ]
+   }
+  ],
+  "80": [
+   {
+    "q": "async funksiya 1 qaytarsa, <code>.then</code> nima oladı?",
+    "options": [
+     "1 (promisga o'ralgan)",
+     "undefined",
+     "Promis",
+     "Xato"
+    ]
+   },
+   {
+    "q": "<code>await</code> kutayotganda protsessor?",
+    "options": [
+     "To'xtaydı",
+     "Bloklanadı",
+     "Yuklanadı",
+     "Band bo'lmaydi"
+    ]
+   },
+   {
+    "q": "<code>await</code> «sintaktık shakar»mı?",
+    "options": [
+     "Ha, promise.then uchun",
+     "Yo'q",
+     "Sinxron",
+     "Faqat xato"
+    ]
+   },
+   {
+    "q": "try bloki necha qatornı o'raydı?",
+    "options": [
+     "Hech qancha",
+     "Bir nechta",
+     "Faqat await",
+     "Faqat bittani"
+    ]
+   },
+   {
+    "q": "Yuqorı darajada await (oddiy skript)?",
+    "options": [
+     "Ishlaydı",
+     "undefined",
+     "Kutadı",
+     "SyntaxError (modulda ruxsat)"
     ]
    }
   ],
