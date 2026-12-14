@@ -1,1 +1,98 @@
-{"id":"104.1","topic":104,"title":"Oyna o‘lchamlari va aylantirish","html":"","hasInit":false,"interactive":true,"sections":6,"exercises":[],"quiz":[{"q":"Oynaning ko‘rinadigan kengligi (aylantirishsiz)?","options":["<code>document.documentElement.clientWidth</code>","<code>window.innerWidth</code>","<code>screen.width</code>","<code>document.body.offsetWidth</code>"]},{"q":"window.innerWidth nimani o‘z ichiga oladi?","options":["Aylantirish chizig‘ini ham","Faqat kontentni","Ekran kengligini","Hujjat kengligini"]},{"q":"Joylashtirish uchun qaysi kenglik kerak?","options":["documentElement.clientWidth","innerWidth","outerWidth","screen.availWidth"]},{"q":"DOCTYPE bo‘lmasa?","options":["Yuqori darajadagi geometrik xossalar g‘alati ishlashi mumkin","Hech narsa o‘zgarmaydi","Sahifa ochilmaydi","Faqat CSS buziladi"]},{"q":"Hujjatning to‘liq balandligini ishonchli olish?","options":["Bir nechta scrollHeight/offsetHeight/clientHeight ning maksimali","documentElement.scrollHeight","body.offsetHeight","window.innerHeight"]},{"q":"documentElement.scrollHeight clientHeight dan kichik bo‘lishi mumkinmi?","options":["Ha, ba’zi brauzerlarda aylantirish bo‘lmasa","Hech qachon","Faqat Firefox da","Faqat mobil"]},{"q":"Sahifaning joriy vertikal aylantirishi?","options":["<code>window.pageYOffset</code>","<code>window.scrollTop</code>","<code>document.scrollTop</code>","<code>window.offsetY</code>"]},{"q":"pageYOffset ning sinonimi?","options":["<code>scrollY</code>","<code>scrollTop</code>","<code>pageY</code>","<code>offsetTop</code>"]},{"q":"pageXOffset ni o‘zgartirish mumkinmi?","options":["Yo‘q, faqat o‘qish","Ha","Faqat smooth bilan","Faqat body da"]},{"q":"Eski Safari da sahifa aylantirishi qayerda?","options":["document.body.scrollTop","documentElement.scrollTop","window.scroll","html.scroll"]},{"q":"Joriy joyga nisbatan aylantirish?","options":["<code>window.scrollBy(x, y)</code>","<code>window.scrollTo(x, y)</code>","<code>window.scroll(x)</code>","<code>window.move(x, y)</code>"]},{"q":"Absolyut koordinatalarga aylantirish?","options":["<code>window.scrollTo(pageX, pageY)</code>","<code>window.scrollBy</code>","<code>window.goTo</code>","<code>scrollIntoView</code>"]},{"q":"Eng boshiga aylantirish?","options":["<code>window.scrollTo(0, 0)</code>","<code>window.scrollBy(0, 0)</code>","<code>window.top()</code>","<code>scrollTo(-1)</code>"]},{"q":"Silliq aylantirish?","options":["<code>scrollTo({top: 100, behavior: 'smooth'})</code>","<code>scrollTo(100, 'smooth')</code>","<code>smoothScroll(100)</code>","<code>scrollTo({smooth: true})</code>"]},{"q":"behavior: 'auto' nimaga bog‘liq?","options":["CSS scroll-behavior xossasiga","Brauzer versiyasiga","Ekran o‘lchamiga","Hech narsaga"]},{"q":"&lt;head&gt; dagi skriptdan aylantirish?","options":["Ishlamaydi — DOM qurilmagan","Ishlaydi","Xato","Faqat smooth"]},{"q":"elem.scrollIntoView() standartda?","options":["Element oynaning yuqorisiga tekislanadi","Pastiga","Markazga","Hech narsa"]},{"q":"elem.scrollIntoView(false)?","options":["Element pastki qirrasi oyna pastiga","Yuqorisiga","Markazga","Bekor qilinadi"]},{"q":"scrollIntoView da block standart qiymati?","options":["<code>start</code>","<code>center</code>","<code>end</code>","<code>nearest</code>"]},{"q":"scrollIntoView da inline standart qiymati?","options":["<code>nearest</code>","<code>start</code>","<code>center</code>","<code>end</code>"]},{"q":"Markazga aylantirish?","options":["<code>elem.scrollIntoView({block: 'center'})</code>","<code>elem.scrollIntoView('center')</code>","<code>elem.center()</code>","<code>scrollTo('center')</code>"]},{"q":"Sahifa aylantirishini taqiqlash?","options":["<code>document.body.style.overflow = 'hidden'</code>","<code>window.scroll = false</code>","<code>document.lock()</code>","<code>body.scrollTop = 0</code>"]},{"q":"overflow hidden ning kamchiligi?","options":["Aylantirish chizig‘i yo‘qoladi — kontent «sakraydi»","Ishlamaydi","Sahifa o‘chadi","Sekin"]},{"q":"«Sakrash» ni oldini olish?","options":["body ga aylantirish kengligicha padding qo‘shish","margin olib tashlash","width: 100%","Hech qanday"]},{"q":"Aylantirish chizig‘i kengligi (oyna uchun)?","options":["<code>innerWidth - documentElement.clientWidth</code>","<code>innerWidth - outerWidth</code>","<code>scrollWidth - clientWidth</code>","<code>0</code>"]},{"q":"Boshqa elementlar aylantirishini ham muzlatish mumkinmi?","options":["Ha, xuddi shu usulda","Yo‘q","Faqat body","Faqat iframe"]},{"q":"Natija nima bo‘ladi?<pre class=\"qcode\"><code>window.scrollTo(0, 300);\nalert(window.pageYOffset); // sahifa uzun</code></pre>","options":["<code>300</code>","<code>0</code>","<code>undefined</code>","<code>Xato</code>"]},{"q":"window.scrollBy(0, -50)?","options":["50px yuqoriga","50px pastga","Xato","Hech narsa"]},{"q":"scrollTo va scrollLeft/scrollTop ni o‘rnatish?","options":["Bir xil effekt","Har xil","scrollTo faqat x","scrollTop faqat body"]},{"q":"Hujjat oxirida ekanini tekshirish?","options":["pageYOffset + clientHeight &gt;= to‘liq balandlik","pageYOffset == 0","scrollY &gt; 1000","clientHeight == scrollHeight"]}]}
+{
+ "id": "104.1",
+ "topic": 104,
+ "title": "Oyna o'lchamlari va aylantirish",
+ "html": "<h2>Oynaning kengligı/balandligı</h2>\n<p>Ko'rinadıgan soha o'lchamı uchun <b><code>document.documentElement.clientWidth/clientHeight</code></b> (ildız element — <code>&lt;html&gt;</code>). <b><code>window.innerWidth/innerHeight</code></b> ham bor, lekin ular <b>scrollbarnı ham</b> qo'shıb sanaydı. Chizιsh/joylashtirιsh uchun odatda <b><code>clientWidth/Height</code></b> kerak (scrollbarsız, mavjud joy).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">document</span>.documentElement.clientWidth);    <span class=\"c\">// number</span>\n<span class=\"t\">console</span>.log(<span class=\"k\">typeof</span> <span class=\"t\">document</span>.documentElement.clientHeight);   <span class=\"c\">// number</span>\n\n<span class=\"c\">// innerWidth scrollbarni ham sanaydi, shuning uchun &gt;= clientWidth:</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.innerWidth &gt;= <span class=\"t\">document</span>.documentElement.clientWidth);  <span class=\"c\">// true</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">number\nnumber\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(typeof document.documentElement.clientWidth);    // number\\nconsole.log(typeof document.documentElement.clientHeight);   // number\\n\\n// innerWidth scrollbarni ham sanaydi, shuning uchun &gt;= clientWidth:\\nconsole.log(window.innerWidth &gt;= document.documentElement.clientWidth);  // true&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> <b><code>&lt;!DOCTYPE HTML&gt;</code></b> shart! Usız yuqorı darajadagı geometrik xossalar <b>g'alatı</b> ishlashi mumkın. Zamonaviy HTML'da doim DOCTYPE ko'rsating.</div>\n<h2>Hujjatning to'liq balandligı</h2>\n<p>Hujjatning <b>aylantiriladıgan qism bilan</b> to'liq balandligını ishonchli olιsh uchun bir nechta xossanıng <b>maksimumı</b> olinadı (brauzerlar orasidagı eski nomuvofiqlıklar sabablı).</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"c\">// uzun tarkib qo'shamiz</span>\n<span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"5000px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n\n<span class=\"k\">let</span> fullHeight = <span class=\"t\">Math</span>.max(\n  <span class=\"t\">document</span>.body.scrollHeight, <span class=\"t\">document</span>.documentElement.scrollHeight,\n  <span class=\"t\">document</span>.body.offsetHeight, <span class=\"t\">document</span>.documentElement.offsetHeight,\n  <span class=\"t\">document</span>.body.clientHeight, <span class=\"t\">document</span>.documentElement.clientHeight\n);\n\n<span class=\"t\">console</span>.log(fullHeight &gt;= 5000);                                      <span class=\"c\">// true</span>\n<span class=\"t\">console</span>.log(fullHeight &gt; <span class=\"t\">document</span>.documentElement.clientHeight);     <span class=\"c\">// true</span>\n\ntall.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">true\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;// uzun tarkib qo&#x27;shamiz\\nlet tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;5000px\\&quot;;\\ndocument.body.append(tall);\\n\\nlet fullHeight = Math.max(\\n  document.body.scrollHeight, document.documentElement.scrollHeight,\\n  document.body.offsetHeight, document.documentElement.offsetHeight,\\n  document.body.clientHeight, document.documentElement.clientHeight\\n);\\n\\nconsole.log(fullHeight &gt;= 5000);                                      // true\\nconsole.log(fullHeight &gt; document.documentElement.clientHeight);     // true\\n\\ntall.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Joriy aylantirιshnı olιsh</h2>\n<p>Sahifanıng joriy aylantirιsh holatı: <b><code>window.pageYOffset</code></b> (yuqoridan) va <b><code>window.pageXOffset</code></b> (chapdan) — <b>faqat o'qιsh</b> uchun. <b><code>window.scrollY</code>/<code>scrollX</code></b> — ularning sinonimları.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"5000px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n\n<span class=\"t\">window</span>.scrollTo(0, 300);   <span class=\"c\">// misol uchun aylantiramiz</span>\n\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);                   <span class=\"c\">// 300</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageXOffset);                   <span class=\"c\">// 0</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.scrollY === <span class=\"t\">window</span>.pageYOffset); <span class=\"c\">// true — sinonim</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\ntall.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">300\n0\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;5000px\\&quot;;\\ndocument.body.append(tall);\\n\\nwindow.scrollTo(0, 300);   // misol uchun aylantiramiz\\n\\nconsole.log(window.pageYOffset);                   // 300\\nconsole.log(window.pageXOffset);                   // 0\\nconsole.log(window.scrollY === window.pageYOffset); // true — sinonim\\n\\nwindow.scrollTo(0, 0);\\ntall.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Aylantirιsh: scrollTo, scrollBy</h2>\n<p><b><code>window.scrollBy(x, y)</code></b> — joriy holatga <b>nisbatan</b> aylantiradı. <b><code>window.scrollTo(pageX, pageY)</code></b> — <b>absolyut</b> koordinataga (boshıga: <code>scrollTo(0, 0)</code>). Ikkalası <code>{top, left, behavior: \"smooth\"}</code> obyektını ham qabul qiladı.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"5000px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);   <span class=\"c\">// 0</span>\n\n<span class=\"t\">window</span>.scrollBy(0, 200);           <span class=\"c\">// nisbiy: +200</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);   <span class=\"c\">// 200</span>\n\n<span class=\"t\">window</span>.scrollBy(0, 100);           <span class=\"c\">// yana +100</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);   <span class=\"c\">// 300</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 50);            <span class=\"c\">// absolyut: 50</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);   <span class=\"c\">// 50</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\ntall.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\n200\n300\n50</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;5000px\\&quot;;\\ndocument.body.append(tall);\\n\\nwindow.scrollTo(0, 0);\\nconsole.log(window.pageYOffset);   // 0\\n\\nwindow.scrollBy(0, 200);           // nisbiy: +200\\nconsole.log(window.pageYOffset);   // 200\\n\\nwindow.scrollBy(0, 100);           // yana +100\\nconsole.log(window.pageYOffset);   // 300\\n\\nwindow.scrollTo(0, 50);            // absolyut: 50\\nconsole.log(window.pageYOffset);   // 50\\n\\nwindow.scrollTo(0, 0);\\ntall.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"warn\"><b>⚠️ Xato qilmang:</b> Sahifanı JS'dan aylantirιsh uchun DOM <b>to'liq qurilgan</b> bo'lιshi kerak. <code>&lt;head&gt;</code> dagı skriptdan aylantirιsh <b>ishlamaydi</b>.</div>\n<h2>scrollIntoView</h2>\n<p><b><code>elem.scrollIntoView(top)</code></b> — sahifanı <code>elem</code> ko'rinadıgan bo'ladıgan qilıb aylantiradı. <code>top=true</code> (standart) — elem <b>yuqorıda</b>, <code>top=false</code> — <b>pastda</b>. <code>{behavior, block, inline}</code> obyektı ham mumkın.</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"k\">let</span> tall = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntall.style.height = <span class=\"s\">\"5000px\"</span>;\n<span class=\"k\">let</span> target = <span class=\"t\">document</span>.createElement(<span class=\"s\">\"div\"</span>);\ntarget.style.height = <span class=\"s\">\"50px\"</span>;\n<span class=\"t\">document</span>.body.append(tall);\n<span class=\"t\">document</span>.body.append(target);   <span class=\"c\">// pastda, ekrandan tashqarida</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset);       <span class=\"c\">// 0</span>\n\ntarget.scrollIntoView();                <span class=\"c\">// targetni ko'rinadigan qilamiz</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">window</span>.pageYOffset &gt; 0);   <span class=\"c\">// true — pastga aylantirdi</span>\n\n<span class=\"t\">window</span>.scrollTo(0, 0);\ntall.remove();\ntarget.remove();</pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">0\ntrue</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;let tall = document.createElement(\\&quot;div\\&quot;);\\ntall.style.height = \\&quot;5000px\\&quot;;\\nlet target = document.createElement(\\&quot;div\\&quot;);\\ntarget.style.height = \\&quot;50px\\&quot;;\\ndocument.body.append(tall);\\ndocument.body.append(target);   // pastda, ekrandan tashqarida\\n\\nwindow.scrollTo(0, 0);\\nconsole.log(window.pageYOffset);       // 0\\n\\ntarget.scrollIntoView();                // targetni ko&#x27;rinadigan qilamiz\\nconsole.log(window.pageYOffset &gt; 0);   // true — pastga aylantirdi\\n\\nwindow.scrollTo(0, 0);\\ntall.remove();\\ntarget.remove();&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<h2>Aylantirιshnı taqiqlash</h2>\n<p>Aylantirιshnı <b>to'xtatιsh</b> uchun <b><code>document.body.style.overflow = \"hidden\"</code></b>. Tiklash — bo'sh satr. (Masalan modal oyna ochilganda foydalı.)</p>\n<p class=\"ex-title\">🧪 Dastur</p>\n<pre><span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(<span class=\"t\">document</span>.body.style.overflow));   <span class=\"c\">// \"\" — taqiq yo'q</span>\n\n<span class=\"t\">document</span>.body.style.overflow = <span class=\"s\">\"hidden\"</span>;                     <span class=\"c\">// aylantirishni to'xtat</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">document</span>.body.style.overflow);                   <span class=\"c\">// hidden</span>\n\n<span class=\"t\">document</span>.body.style.overflow = <span class=\"s\">\"\"</span>;                           <span class=\"c\">// tikla</span>\n<span class=\"t\">console</span>.log(<span class=\"t\">JSON</span>.stringify(<span class=\"t\">document</span>.body.style.overflow));   <span class=\"c\">// \"\"</span></pre>\n<details class=\"out\"><summary>▶ Natijani ko'rish</summary><pre class=\"out\">\"\"\nhidden\n\"\"</pre></details>\n<div class=\"js-live\" data-live=\"{&quot;html&quot;: &quot;&quot;, &quot;js&quot;: &quot;console.log(JSON.stringify(document.body.style.overflow));   // \\&quot;\\&quot; — taqiq yo&#x27;q\\n\\ndocument.body.style.overflow = \\&quot;hidden\\&quot;;                     // aylantirishni to&#x27;xtat\\nconsole.log(document.body.style.overflow);                   // hidden\\n\\ndocument.body.style.overflow = \\&quot;\\&quot;;                           // tikla\\nconsole.log(JSON.stringify(document.body.style.overflow));   // \\&quot;\\&quot;&quot;, &quot;css&quot;: &quot;&quot;}\"></div>\n<div class=\"summary\"><b>📝 Xulosa</b><ul><li>Oyna o'lchamı: <b><code>documentElement.clientWidth/Height</code></b> (scrollbarsız, afzal); <code>innerWidth/Height</code> — scrollbar bilan.</li><li>Hujjatning to'liq balandligı — bir nechta xossanıng <b><code>Math.max</code></b>'ı.</li><li>Joriy aylantirιsh: <b><code>pageYOffset</code>/<code>pageXOffset</code></b> (= <code>scrollY</code>/<code>scrollX</code>), faqat o'qιsh.</li><li>Aylantirιsh: <b><code>scrollBy(x,y)</code></b> (nisbiy), <b><code>scrollTo(x,y)</code></b> (absolyut), <b><code>scrollIntoView</code></b>; <code>behavior:\"smooth\"</code> — silliq.</li><li>Aylantirιshnı taqiqlash: <b><code>body.style.overflow = \"hidden\"</code></b>; <code>&lt;!DOCTYPE HTML&gt;</code> shart.</li></ul></div>",
+ "hasInit": false,
+ "exercises": [
+  {
+   "q": "Ko'rinadıgan kenglik (scrollbarsız)?"
+  },
+  {
+   "q": "Yuqoridan joriy aylantirιsh?"
+  },
+  {
+   "q": "Nisbiy aylantirιsh metodı?"
+  },
+  {
+   "q": "Absolyut aylantirιsh metodı?"
+  },
+  {
+   "q": "Elementnı ko'rinadıgan qiladı?"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Mavjud kenglik uchun qaysı?",
+   "options": [
+    "scrollWidth",
+    "innerWidth",
+    "clientWidth",
+    "offsetWidth"
+   ]
+  },
+  {
+   "q": "<code>innerWidth</code> scrollbarnı?",
+   "options": [
+    "Sanamaydi",
+    "Ba'zan",
+    "Xato",
+    "Sanaydı"
+   ]
+  },
+  {
+   "q": "<code>pageYOffset</code> yozιsh mumkınmı?",
+   "options": [
+    "Ba'zan",
+    "Xato",
+    "Ha",
+    "Yo'q (o'qιsh)"
+   ]
+  },
+  {
+   "q": "<code>scrollBy(0, 10)</code>?",
+   "options": [
+    "Boshıga",
+    "Joriyga nisbatan +10",
+    "Absolyut 10",
+    "Xato"
+   ]
+  },
+  {
+   "q": "<code>scrollTo(0, 0)</code>?",
+   "options": [
+    "+0",
+    "Xato",
+    "Oxirıga",
+    "Boshıga"
+   ]
+  },
+  {
+   "q": "<code>scrollY</code> va <code>pageYOffset</code>?",
+   "options": [
+    "Sinonim",
+    "Har xil",
+    "Xato",
+    "Biri yozιsh"
+   ]
+  },
+  {
+   "q": "Aylantirιshnı taqiqlash?",
+   "options": [
+    "Xato",
+    "display none",
+    "overflow = hidden",
+    "scrollTo"
+   ]
+  },
+  {
+   "q": "DOCTYPE bo'lmasa?",
+   "options": [
+    "Tez",
+    "Hech",
+    "Geometriya g'alatı",
+    "Xato"
+   ]
+  }
+ ]
+}
